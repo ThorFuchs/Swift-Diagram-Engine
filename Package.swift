@@ -6,8 +6,9 @@ import PackageDescription
 // holds the whole app; `swift run diagram-gallery` opens it, and
 // App/DiagramGallery.xcodeproj builds a sandboxed Mac app around it.
 //
-// Engines that are not released yet are followed on their branches. Each
-// switches to `from:` with its first release.
+// Until the engines release their example catalogues and the fixes these
+// examples rely on, the gallery follows their `claude/example-catalog`
+// branches; each switches to `from:` with its next release.
 let package = Package(
     name: "DiagramGallery",
     platforms: [.macOS(.v27)],
@@ -16,11 +17,11 @@ let package = Package(
         .executable(name: "diagram-gallery", targets: ["DiagramGalleryMac"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-KaTeX.git", from: "0.6.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.1.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", branch: "claude/vectorkit-pdf"),
-        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", branch: "claude/initial-engine"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", branch: "claude/example-catalog"),
+        .package(url: "https://github.com/ThorFuchs/Swift-KaTeX.git", branch: "claude/example-catalog"),
+        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", branch: "claude/example-catalog"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", branch: "claude/example-catalog"),
+        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", branch: "claude/example-catalog"),
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", branch: "claude/diagram-grammars"),
         // Swift-GraphViz and Swift-PlantUML join with the first Swift-GraphViz
         // release, whose bridge download they need:
