@@ -1,0 +1,108 @@
+import SwiftUI
+import SwiftHighlight
+import SwiftHighlightEditor
+
+/// The diagram drawn live: while a new version draws, the last one stays
+/// in place; when the source doesn't draw, the engine's message floats
+/// over the last good drawing.
+struct LiveCanvas: View {
+    let key: DrawingKey
+    let store: DrawingStore
+    @State private var shown: Drawing?
+
+    private var failure: DrawingFailure? {
+        if case .failed(let failure) = store.state(key) { failure } else { nil }
+    }
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            if let shown {
+                Page(paper: !key.engine.drawsDark) {
+                    PDFCanvas(pdf: shown.pdf, paper: !key.engine.drawsDark)
+                }
+                .padding(20)
+                .opacity(failure == nil ? 1 : 0.35)
+                .blur(radius: failure == nil ? 0 : 2)
+            } else if failure == nil {
+                ProgressView("Drawing…")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            if let failure {
+                FailureView(failure: failure)
+                    .frame(maxHeight: shown == nil ? .infinity : nil)
+                    .padding(24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .animation(.smooth(duration: 0.25), value: failure)
+        .task(id: key) {
+            if case .drawn(let drawing) = store.state(key) { shown = drawing; return }
+            await store.load(key)
+            if case .drawn(let drawing) = store.state(key) {
+                withAnimation(.smooth(duration: 0.2)) { shown = drawing }
+            }
+        }
+    }
+}
+
+/// The source in Swift-Highlight's editor, with the engine's grammar and
+/// the line an error names underlined.
+struct SourceEditor: View {
+    @Binding var text: String
+    let engine: DiagramEngine
+    let failure: DrawingFailure?
+
+    var body: some View {
+        CodeEditor(text: $text, language: engine.language)
+            .codeTheme(.xcode)
+            .codeBracketClosing()
+            .codeBracketMatching()
+            .codeDiagnostics(diagnostics)
+            .accessibilityLabel("\(engine.title) source")
+    }
+
+    private var diagnostics: [CodeDiagnostic] {
+        guard let failure, let range = Self.range(of: failure, in: text) else { return [] }
+        return [CodeDiagnostic(range: range, severity: .error, message: failure.message, source: engine.title)]
+    }
+
+    /// The UTF-16 range from the error's column to the end of its line.
+    static func range(of failure: DrawingFailure, in text: String) -> NSRange? {
+        guard let line = failure.line, line >= 1 else { return nil }
+        let lines = text.components(separatedBy: "\n")
+        guard line <= lines.count else { return nil }
+        let start = lines[..<(line - 1)].reduce(0) { $0 + $1.utf16.count + 1 }
+        let length = lines[line - 1].utf16.count
+        let column = min(max((failure.column ?? 1) - 1, 0), length)
+        return NSRange(location: start + column, length: max(length - column, min(1, length)))
+    }
+}
+
+/// Copy, Save As and the render time, as one glass group.
+struct DrawingActions: View {
+    let drawing: Drawing?
+    let source: String
+    let engine: DiagramEngine
+    let name: String
+
+    var body: some View {
+        Button("Copy", systemImage: "doc.on.doc") {
+            if let drawing { Export.copy(drawing, source: source) }
+        }
+        .disabled(drawing == nil)
+        .help("Copy the drawing as PDF and PNG, with its source")
+        .keyboardShortcut("c", modifiers: [.command, .shift])
+        Menu("Save As", systemImage: "square.and.arrow.down") {
+            ForEach(ExportFormat.allCases) { format in
+                Button("\(format.title)…", systemImage: format.symbol) {
+                    Export.save(format, drawing: drawing, source: source, engine: engine, name: name)
+                }
+                .disabled(!format.isAvailable(for: drawing))
+            }
+            Divider()
+            Button("Copy Source", systemImage: "doc.plaintext") { Export.copySource(source) }
+        }
+        .help("Save the drawing as PDF, SVG or PNG, or its source")
+    }
+}

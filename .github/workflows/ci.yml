@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  examples:
+    name: Example manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 Scripts/check-examples.py
+  macos:
+    name: macOS 27
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: swift --version
+      - run: swift build
+      - name: Draw every example with its engine
+        run: swift test
+        timeout-minutes: 30
+      - run: swift build -c release --product diagram-gallery
+      - name: Build the sandboxed Mac app
+        run: xcodebuild -project App/DiagramGallery.xcodeproj -scheme "Diagram Gallery" -destination 'generic/platform=macOS' build CODE_SIGNING_ALLOWED=NO

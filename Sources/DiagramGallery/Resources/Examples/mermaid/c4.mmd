@@ -1,0 +1,10 @@
+C4Context
+    title A story studio
+    Person(reader, "Reader", "Discovers stories")
+    System(studio, "Story Studio", "A home for stories")
+    Person(editor, "Editor", "Curates collections")
+    System_Ext(delivery, "Delivery", "Sends updates")
+    Rel(reader, studio, "Reads")
+    Rel(editor, studio, "Curates")
+    Rel(studio, delivery, "Sends updates")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")

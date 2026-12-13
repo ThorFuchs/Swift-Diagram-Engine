@@ -1,0 +1,194 @@
+{
+  "sections": [
+    {
+      "title": "Flows and processes",
+      "symbol": "point.3.connected.trianglepath.dotted",
+      "examples": [
+        {
+          "file": "flowchart.mmd",
+          "title": "From idea to impact",
+          "summary": "Give a good idea somewhere to go."
+        },
+        {
+          "file": "state.mmd",
+          "title": "The creative process",
+          "summary": "Every great idea has a journey."
+        },
+        {
+          "file": "swimlane.mmd",
+          "title": "A story moves through the studio",
+          "summary": "Follow the handoffs behind a shared project."
+        },
+        {
+          "file": "agentflow.mmd",
+          "title": "A thoughtful review",
+          "summary": "Make the steps of an assistant visible."
+        },
+        {
+          "file": "eventmodeling.mmd",
+          "title": "A story finds its reader",
+          "summary": "Trace actions, events, and the resulting view."
+        },
+        {
+          "file": "block.mmd",
+          "title": "A thoughtful little system",
+          "summary": "See how simple pieces fit together."
+        },
+        {
+          "file": "railroad.mmd",
+          "title": "The shape of a story title",
+          "summary": "Turn a small grammar into a readable path."
+        }
+      ]
+    },
+    {
+      "title": "Software structure",
+      "symbol": "square.stack.3d.up",
+      "examples": [
+        {
+          "file": "sequence.mmd",
+          "title": "A little collaboration",
+          "summary": "A conversation, beautifully in sync."
+        },
+        {
+          "file": "class.mmd",
+          "title": "Stories and their parts",
+          "summary": "The building blocks behind a good story."
+        },
+        {
+          "file": "er.mmd",
+          "title": "A world of stories",
+          "summary": "A little universe, thoughtfully connected."
+        },
+        {
+          "file": "c4.mmd",
+          "title": "A little story studio",
+          "summary": "See how people and systems work together."
+        },
+        {
+          "file": "architecture.mmd",
+          "title": "A place for stories",
+          "summary": "Connect the services behind a creative space."
+        },
+        {
+          "file": "requirement.mmd",
+          "title": "From promise to proof",
+          "summary": "Connect a product need with its verification."
+        },
+        {
+          "file": "usecase.mmd",
+          "title": "A reader meets a story",
+          "summary": "Describe what people can do with a system."
+        },
+        {
+          "file": "packet.mmd",
+          "title": "A message in pieces",
+          "summary": "Give a binary format a clear visual shape."
+        },
+        {
+          "file": "treeview.mmd",
+          "title": "A little library of stories",
+          "summary": "Give a collection an easy-to-scan shape."
+        }
+      ]
+    },
+    {
+      "title": "Planning and time",
+      "symbol": "calendar",
+      "examples": [
+        {
+          "file": "gantt.mmd",
+          "title": "A plan comes together",
+          "summary": "From the first spark to launch day."
+        },
+        {
+          "file": "timeline.mmd",
+          "title": "A year of little milestones",
+          "summary": "Celebrate the moments that make a project."
+        },
+        {
+          "file": "kanban.mmd",
+          "title": "A gentle plan for making",
+          "summary": "Keep the next small steps in view."
+        },
+        {
+          "file": "gitgraph.mmd",
+          "title": "A story in branches",
+          "summary": "Follow an idea from its first commit to release."
+        },
+        {
+          "file": "journey.mmd",
+          "title": "The path to a first story",
+          "summary": "A small experience, from curiosity to delight."
+        }
+      ]
+    },
+    {
+      "title": "Charts and data",
+      "symbol": "chart.pie",
+      "examples": [
+        {
+          "file": "pie.mmd",
+          "title": "Make room for joy",
+          "summary": "A little balance makes all the difference."
+        },
+        {
+          "file": "xychart.mmd",
+          "title": "A little progress every day",
+          "summary": "Watch an idea grow, one week at a time."
+        },
+        {
+          "file": "sankey.mmd",
+          "title": "Where creative energy goes",
+          "summary": "Follow ideas as they flow into finished work."
+        },
+        {
+          "file": "quadrant.mmd",
+          "title": "Choose what matters",
+          "summary": "Find the sweet spot between effort and impact."
+        },
+        {
+          "file": "radar.mmd",
+          "title": "A balanced creative practice",
+          "summary": "Compare the qualities that shape a project."
+        },
+        {
+          "file": "treemap.mmd",
+          "title": "A mosaic of creative time",
+          "summary": "See the pieces that make up a week."
+        },
+        {
+          "file": "venn.mmd",
+          "title": "Where good ideas meet",
+          "summary": "Find a shared space for people, craft, and play."
+        }
+      ]
+    },
+    {
+      "title": "Ideas and strategy",
+      "symbol": "sparkles",
+      "examples": [
+        {
+          "file": "mindmap.mmd",
+          "title": "A creative life",
+          "summary": "Follow a thought and see where it leads."
+        },
+        {
+          "file": "ishikawa.mmd",
+          "title": "Make space for focus",
+          "summary": "Explore the many roots of one challenge."
+        },
+        {
+          "file": "wardley.mmd",
+          "title": "A story studio value chain",
+          "summary": "Map the pieces of an experience as they evolve."
+        },
+        {
+          "file": "cynefin.mmd",
+          "title": "Choose how to respond",
+          "summary": "Match a response to the situation at hand."
+        }
+      ]
+    }
+  ]
+}

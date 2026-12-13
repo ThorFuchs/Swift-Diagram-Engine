@@ -1,0 +1,80 @@
+import SwiftUI
+
+/// One example, drawn large and live, with its source in the editor below:
+/// edit it and the drawing follows; reset restores the original.
+struct ExampleDetail: View {
+    @Bindable var model: GalleryModel
+    let example: GalleryExample
+    @State private var settled: String?
+    @State private var showsSource = true
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var source: String { model.source(of: example) }
+    private var edited: Bool { source != example.source }
+    private var key: DrawingKey {
+        DrawingKey(engine: example.engine, source: settled ?? source, dark: example.engine.drawsDark && colorScheme == .dark)
+    }
+    private var drawing: Drawing? {
+        if case .drawn(let drawing) = model.store.state(key) { drawing } else { nil }
+    }
+    private var failure: DrawingFailure? {
+        if case .failed(let failure) = model.store.state(key) { failure } else { nil }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            LiveCanvas(key: key, store: model.store)
+                .frame(minHeight: 260)
+            if showsSource {
+                SourceEditor(text: Binding(get: { source }, set: { model.setSource($0, of: example) }),
+                             engine: example.engine, failure: failure)
+                    .frame(minHeight: 140, idealHeight: 240, maxHeight: 360)
+                    .clipShape(.rect(cornerRadius: 18))
+                    .glassEffect(.regular, in: .rect(cornerRadius: 18))
+                    .padding([.horizontal, .bottom], 16)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .background { AuroraBackground(tint: example.engine.tint).ignoresSafeArea() }
+        .navigationTitle(example.title)
+        .navigationSubtitle(example.summary)
+        .toolbar {
+            ToolbarItem(placement: .status) {
+                if let drawing {
+                    Text("\(drawing.milliseconds, format: .number.precision(.fractionLength(0))) ms")
+                        .font(.callout.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .help("Drawn on this Mac by \(example.engine.package)")
+                }
+            }
+            ToolbarItemGroup(placement: .primaryAction) {
+                if edited {
+                    Button("Reset", systemImage: "arrow.uturn.backward") {
+                        withAnimation(.smooth) { model.setSource(example.source, of: example) }
+                    }
+                    .help("Restore the original example")
+                }
+                Button("Open in Playground", systemImage: "pencil.and.scribble") {
+                    model.openInPlayground(source, engine: example.engine)
+                }
+                .help("Continue with this example in the playground")
+            }
+            ToolbarSpacer(.fixed, placement: .primaryAction)
+            ToolbarItemGroup(placement: .primaryAction) {
+                DrawingActions(drawing: drawing, source: source, engine: example.engine, name: example.title.fileName)
+            }
+            ToolbarSpacer(.fixed, placement: .primaryAction)
+            ToolbarItem(placement: .primaryAction) {
+                Toggle(isOn: $showsSource.animation(.smooth)) {
+                    Label("Source", systemImage: "chevron.left.forwardslash.chevron.right")
+                }
+                .help("Show or hide the source")
+            }
+        }
+        .task(id: source) {
+            if settled != nil { try? await Task.sleep(for: .milliseconds(300)) }
+            guard !Task.isCancelled else { return }
+            settled = source
+        }
+    }
+}

@@ -1,0 +1,16 @@
+stateDiagram-v2
+    direction TB
+    [*] --> Dreaming
+    Dreaming --> Sketching: make
+    Dreaming --> Gathering: explore
+    Sketching --> Refining
+    Gathering --> Refining
+    Refining --> Shared
+    Shared --> [*]
+
+    classDef lilac fill:#EBE8FF,stroke:#A8A1E5,color:#37345E
+    classDef mint fill:#DFF4EC,stroke:#84BEAA,color:#285A4D
+    classDef peach fill:#FFEADF,stroke:#E7AA92,color:#684239
+    class Dreaming lilac
+    class Sketching,Gathering,Refining peach
+    class Shared mint
