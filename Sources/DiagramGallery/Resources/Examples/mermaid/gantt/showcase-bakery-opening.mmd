@@ -1,0 +1,25 @@
+%%{init: {"theme": "base", "gantt": {"barHeight": 26, "barGap": 8, "topPadding": 50, "leftPadding": 110, "rightPadding": 40, "fontSize": 14, "sectionFontSize": 14, "numberSectionStyles": 4}, "themeVariables": {"primaryTextColor": "#334155", "titleColor": "#334155", "sectionBkgColor": "#EEF2FF", "altSectionBkgColor": "#F0FDFA", "sectionBkgColor2": "#FFF1EE", "taskBkgColor": "#818CF8", "taskBorderColor": "#4F46E5", "taskTextColor": "#FFFFFF", "taskTextOutsideColor": "#334155", "taskTextLightColor": "#FFFFFF", "taskTextDarkColor": "#1E1B4B", "activeTaskBkgColor": "#2DD4BF", "activeTaskBorderColor": "#0D9488", "doneTaskBkgColor": "#C7D2FE", "doneTaskBorderColor": "#818CF8", "critBkgColor": "#FDA4AF", "critBorderColor": "#E11D48", "gridColor": "#E2E8F0", "fontSize": "14px"}}}%%
+gantt
+    title Opening a neighbourhood bakery
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    tickInterval 1week
+    todayMarker off
+
+    section Space
+    Sign the lease          :done, lease, 2025-02-03, 4d
+    Renovate the shop       :done, reno, after lease, 18d
+    Install the oven        :crit, done, oven, after reno, 3d
+
+    section Menu
+    Test sourdough recipes  :done, recipes, 2025-02-10, 14d
+    Pick the opening menu   :active, menu, after recipes, 5d
+    Source local flour      :active, flour, 2025-02-24, 8d
+
+    section People
+    Hire two bakers         :hire, 2025-02-17, 12d
+    Training week           :train, after oven hire, 5d
+
+    section Launch
+    Soft opening            :crit, soft, after train, 3d
+    Grand opening           :milestone, after soft, 0d

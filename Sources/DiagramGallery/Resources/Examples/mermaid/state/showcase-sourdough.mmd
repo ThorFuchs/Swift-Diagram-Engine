@@ -1,0 +1,29 @@
+%%{init: {"theme": "forest", "themeVariables": {"fontSize": "15px"}}}%%
+stateDiagram-v2
+    direction TB
+    [*] --> Starter : feed at 9:00
+    Starter --> Mix : bubbly and doubled
+    state Bulk {
+        direction LR
+        [*] --> Rest
+        Rest --> Fold : 30 min
+        Fold --> Rest : 4 rounds
+        Fold --> [*] : dough is airy
+    }
+    Mix --> Bulk
+    Bulk --> Shape
+    state fork_proof <<fork>>
+    Shape --> fork_proof
+    fork_proof --> ColdProof : overnight
+    fork_proof --> PreheatOven : next morning
+    state join_bake <<join>>
+    ColdProof --> join_bake
+    PreheatOven --> join_bake
+    join_bake --> Bake : 250 °C
+    Bake --> Cool : hollow knock
+    Cool --> [*] : slice after 1 h
+
+    classDef warm fill:#FFFBEB,stroke:#F59E0B,color:#78350F,stroke-width:2px
+    classDef hot fill:#FFF1EE,stroke:#F97362,color:#7C2D12,stroke-width:2px
+    class Starter,Mix warm
+    class Bake hot

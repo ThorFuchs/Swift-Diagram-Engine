@@ -1,0 +1,1455 @@
+{
+  "schemaVersion": 1,
+  "engine": "mermaid",
+  "tiers": [
+    "simple",
+    "advanced",
+    "showcase"
+  ],
+  "types": [
+    {
+      "id": "flowchart",
+      "title": "Flowchart",
+      "symbol": "point.3.connected.trianglepath.dotted",
+      "summary": "Steps and decisions connected by arrows.",
+      "examples": [
+        {
+          "file": "flowchart/simple-morning-coffee.mmd",
+          "tier": "simple",
+          "title": "Morning coffee",
+          "summary": "Five steps and one decision, in the default theme.",
+          "features": [
+            "decision",
+            "edge labels",
+            "loop back"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "flowchart/advanced-bakery-orders.mmd",
+          "tier": "advanced",
+          "title": "Bakery orders",
+          "summary": "An online order flowing through the kitchen and the counter.",
+          "features": [
+            "subgraphs",
+            "subgraph direction",
+            "node shapes",
+            "dotted and thick links",
+            "multi-target links"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "flowchart/showcase-library-release.mmd",
+          "tier": "showcase",
+          "title": "Releasing a library",
+          "summary": "Four stages of an open-source release on a soft indigo, teal, amber and coral palette.",
+          "features": [
+            "base theme with themeVariables",
+            "classDef",
+            "expanded node shapes (@{ shape })",
+            "markdown labels",
+            "subgraph styles",
+            "links between subgraphs"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "title": "Sequence diagram",
+      "symbol": "arrow.left.arrow.right",
+      "summary": "Messages exchanged between participants over time.",
+      "examples": [
+        {
+          "file": "sequence/simple-cafe-order.mmd",
+          "tier": "simple",
+          "title": "Café order",
+          "summary": "A guest and a barista exchange four messages.",
+          "features": [
+            "participants",
+            "solid and dashed messages"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "sequence/advanced-bike-share-unlock.mmd",
+          "tier": "advanced",
+          "title": "Unlocking a shared bike",
+          "summary": "An app, two cloud services and a dock coordinate a rental.",
+          "features": [
+            "autonumber",
+            "actor and boxes",
+            "alt/else",
+            "loop and opt",
+            "activation",
+            "notes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "sequence/showcase-greenhouse-watering.mmd",
+          "tier": "showcase",
+          "title": "Greenhouse watering",
+          "summary": "Sensors, a hub and a gardener, highlighted with soft background bands.",
+          "features": [
+            "base theme with themeVariables",
+            "rect highlights",
+            "critical/option",
+            "par/and",
+            "async messages",
+            "sequence config"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "class",
+      "title": "Class diagram",
+      "symbol": "square.stack.3d.up",
+      "summary": "Types, their members and how they relate.",
+      "examples": [
+        {
+          "file": "class/simple-library-loans.mmd",
+          "tier": "simple",
+          "title": "Library loans",
+          "summary": "Three classes with attributes, a method and two associations.",
+          "features": [
+            "attributes and methods",
+            "multiplicity",
+            "association labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "class/advanced-recipe-app.mmd",
+          "tier": "advanced",
+          "title": "Recipe app model",
+          "summary": "Recipes, steps and ingredients with inheritance and an interface.",
+          "features": [
+            "namespace",
+            "generics",
+            "abstract and interface annotations",
+            "enumeration",
+            "composition and aggregation",
+            "note"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "class/showcase-story-studio.mmd",
+          "tier": "showcase",
+          "title": "Story studio",
+          "summary": "Seven classes in the neutral theme with palette-coloured groups.",
+          "features": [
+            "neutral theme",
+            "classDef with :::",
+            "hideEmptyMembersBox",
+            "composition",
+            "direction LR"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "title": "State diagram",
+      "symbol": "arrow.triangle.2.circlepath",
+      "summary": "States of a thing and the events that move it between them.",
+      "examples": [
+        {
+          "file": "state/simple-kettle.mmd",
+          "tier": "simple",
+          "title": "Electric kettle",
+          "summary": "Three states and their transitions.",
+          "features": [
+            "start state",
+            "transition labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "state/advanced-parcel-delivery.mmd",
+          "tier": "advanced",
+          "title": "Parcel delivery",
+          "summary": "A parcel moving through hubs, lockers and delivery.",
+          "features": [
+            "composite states",
+            "choice",
+            "concurrent regions",
+            "notes",
+            "end states"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "state/showcase-sourdough.mmd",
+          "tier": "showcase",
+          "title": "Baking sourdough",
+          "summary": "A loaf from starter to slice, drawn in the forest theme.",
+          "features": [
+            "forest theme",
+            "composite state with direction",
+            "fork and join",
+            "classDef",
+            "transition labels"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "er",
+      "title": "Entity relationship",
+      "symbol": "tablecells",
+      "summary": "Entities, their attributes and the relationships between them.",
+      "examples": [
+        {
+          "file": "er/simple-online-shop.mmd",
+          "tier": "simple",
+          "title": "Online shop",
+          "summary": "Four entities with one-to-many relationships.",
+          "features": [
+            "cardinality",
+            "relationship labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "er/advanced-community-garden.mmd",
+          "tier": "advanced",
+          "title": "Community garden",
+          "summary": "Plots, members, crops and harvests with keys and comments.",
+          "features": [
+            "attributes",
+            "PK, FK and UK keys",
+            "attribute comments",
+            "identifying and non-identifying relationships",
+            "direction LR"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "er/showcase-music-festival.mmd",
+          "tier": "showcase",
+          "title": "Music festival",
+          "summary": "Stages, artists, tickets and visitors, each entity in its own palette colour.",
+          "features": [
+            "base theme with themeVariables",
+            "style per entity",
+            "many-to-many",
+            "attribute comments"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "gantt",
+      "title": "Gantt chart",
+      "symbol": "chart.bar.doc.horizontal",
+      "summary": "Tasks laid out on a calendar.",
+      "examples": [
+        {
+          "file": "gantt/simple-weekend-trip.mmd",
+          "tier": "simple",
+          "title": "Weekend trip",
+          "summary": "Four tasks with a dependency, in the default theme.",
+          "features": [
+            "dateFormat",
+            "after dependencies"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "gantt/advanced-open-source-release.mmd",
+          "tier": "advanced",
+          "title": "Open-source release",
+          "summary": "Planning, building and releasing version 2.0 on working days.",
+          "features": [
+            "sections",
+            "milestones",
+            "crit, done and active",
+            "excludes weekends",
+            "axisFormat",
+            "multiple dependencies"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "gantt/showcase-bakery-opening.mmd",
+          "tier": "showcase",
+          "title": "Opening a bakery",
+          "summary": "Four tracks towards an opening day on the shared palette.",
+          "features": [
+            "base theme with themeVariables",
+            "section colours",
+            "gantt config",
+            "tickInterval",
+            "milestone"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "title": "Pie chart",
+      "symbol": "chart.pie",
+      "summary": "Parts of a whole as slices.",
+      "examples": [
+        {
+          "file": "pie/simple-trail-mix.mmd",
+          "tier": "simple",
+          "title": "Trail mix",
+          "summary": "Four slices with a title.",
+          "features": [
+            "title",
+            "slices"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "pie/advanced-household-water.mmd",
+          "tier": "advanced",
+          "title": "Household water use",
+          "summary": "Seven slices with values shown in the legend.",
+          "features": [
+            "showData",
+            "textPosition"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "pie/showcase-joyful-week.mmd",
+          "tier": "showcase",
+          "title": "A joyful week",
+          "summary": "Six palette slices with white separators and large labels.",
+          "features": [
+            "base theme with themeVariables",
+            "pie colours",
+            "stroke and opacity",
+            "showData"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "mindmap",
+      "title": "Mindmap",
+      "symbol": "brain",
+      "summary": "Ideas branching out from a central topic.",
+      "examples": [
+        {
+          "file": "mindmap/simple-picnic.mmd",
+          "tier": "simple",
+          "title": "Picnic",
+          "summary": "A root with three branches.",
+          "features": [
+            "indentation",
+            "root shape"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "mindmap/advanced-learning-to-sail.mmd",
+          "tier": "advanced",
+          "title": "Learning to sail",
+          "summary": "Five branches, each with a different node shape.",
+          "features": [
+            "square, rounded, hexagon shapes",
+            "bang and cloud shapes",
+            "nested levels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "mindmap/showcase-creative-life.mmd",
+          "tier": "showcase",
+          "title": "A creative life",
+          "summary": "Five colour-coded branches around a bold centre.",
+          "features": [
+            "base theme with themeVariables",
+            "branch colour scale",
+            "markdown label"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "title": "User journey",
+      "symbol": "figure.walk",
+      "summary": "How people feel at each step of an experience.",
+      "examples": [
+        {
+          "file": "journey/simple-first-library-visit.mmd",
+          "tier": "simple",
+          "title": "First library visit",
+          "summary": "Two sections with scores and actors.",
+          "features": [
+            "sections",
+            "scores",
+            "actors"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "journey/advanced-moving-house.mmd",
+          "tier": "advanced",
+          "title": "Moving house",
+          "summary": "Four stages of a move with several people involved.",
+          "features": [
+            "multiple actors",
+            "sections",
+            "scores from 1 to 5"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "journey/showcase-first-marathon.mmd",
+          "tier": "showcase",
+          "title": "First marathon",
+          "summary": "The ups and downs of training, in the forest theme.",
+          "features": [
+            "forest theme",
+            "journey config",
+            "multiple actors"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "symbol": "calendar.day.timeline.left",
+      "summary": "Events in order along a line.",
+      "examples": [
+        {
+          "file": "timeline/simple-tea-history.mmd",
+          "tier": "simple",
+          "title": "Day at the tea house",
+          "summary": "Four periods with one or two events each.",
+          "features": [
+            "periods",
+            "multiple events"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "timeline/advanced-observatory.mmd",
+          "tier": "advanced",
+          "title": "Town observatory",
+          "summary": "Twenty-six years of a club observatory in three sections.",
+          "features": [
+            "sections",
+            "multi-line events",
+            "title"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "timeline/showcase-year-of-making.mmd",
+          "tier": "showcase",
+          "title": "A year of making",
+          "summary": "Four seasons of making a picture book in palette colours.",
+          "features": [
+            "base theme with themeVariables",
+            "colour scale",
+            "sections"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "gitgraph",
+      "title": "Git graph",
+      "symbol": "arrow.triangle.merge",
+      "summary": "Commits, branches and merges of a repository.",
+      "examples": [
+        {
+          "file": "gitgraph/simple-first-feature.mmd",
+          "tier": "simple",
+          "title": "First feature",
+          "summary": "One branch and one merge.",
+          "features": [
+            "commit ids",
+            "branch",
+            "merge"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "gitgraph/advanced-release-train.mmd",
+          "tier": "advanced",
+          "title": "Release train",
+          "summary": "Feature, release and hotfix branches with tags.",
+          "features": [
+            "tags",
+            "commit types",
+            "hotfix",
+            "merging main back"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "gitgraph/showcase-story-in-branches.mmd",
+          "tier": "showcase",
+          "title": "A story in branches",
+          "summary": "A story written on four branches, top to bottom in the dark theme.",
+          "features": [
+            "dark theme with themeVariables",
+            "TB orientation",
+            "custom main branch name",
+            "branch colours",
+            "tags"
+          ],
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "quadrant",
+      "title": "Quadrant chart",
+      "symbol": "square.grid.2x2",
+      "summary": "Items placed on two axes and four quadrants.",
+      "examples": [
+        {
+          "file": "quadrant/simple-weekend-chores.mmd",
+          "tier": "simple",
+          "title": "Weekend chores",
+          "summary": "Four chores on two axes.",
+          "features": [
+            "axes",
+            "points"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "quadrant/advanced-feature-triage.mmd",
+          "tier": "advanced",
+          "title": "Feature triage",
+          "summary": "Eight features sorted by effort and value.",
+          "features": [
+            "quadrant labels",
+            "axis labels",
+            "title"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "quadrant/showcase-coffee-beans.mmd",
+          "tier": "showcase",
+          "title": "Coffee beans",
+          "summary": "Coffees placed by taste, with coloured and sized points.",
+          "features": [
+            "base theme with themeVariables",
+            "point radius and colour",
+            "quadrant fills",
+            "chart config"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "xychart",
+      "title": "XY chart",
+      "symbol": "chart.xyaxis.line",
+      "summary": "Bars and lines on x and y axes.",
+      "examples": [
+        {
+          "file": "xychart/simple-cups-of-tea.mmd",
+          "tier": "simple",
+          "title": "Cups of tea",
+          "summary": "One bar series over five days.",
+          "features": [
+            "bar series",
+            "y-axis range"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "xychart/advanced-cafe-sales.mmd",
+          "tier": "advanced",
+          "title": "Café sales",
+          "summary": "Monthly sales as bars with a target line.",
+          "features": [
+            "bar and line",
+            "axis titles",
+            "categorical x-axis"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "xychart/showcase-solar-garden.mmd",
+          "tier": "showcase",
+          "title": "Solar garden",
+          "summary": "A year of solar energy with two lines on palette colours.",
+          "features": [
+            "base theme with xyChart variables",
+            "plotColorPalette",
+            "several series",
+            "chart size"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "C4 diagram",
+      "symbol": "square.3.layers.3d",
+      "summary": "Software architecture at context, container and deployment level.",
+      "examples": [
+        {
+          "file": "c4/simple-bike-shop-context.mmd",
+          "tier": "simple",
+          "title": "Bike repair booking",
+          "summary": "A system context with a person and two systems.",
+          "features": [
+            "C4Context",
+            "Person and System",
+            "relationships"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "c4/advanced-library-containers.mmd",
+          "tier": "advanced",
+          "title": "Library containers",
+          "summary": "Containers of a library platform inside a system boundary.",
+          "features": [
+            "C4Container",
+            "System_Boundary",
+            "ContainerDb and ContainerQueue",
+            "technology labels",
+            "layout config"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "c4/showcase-ferry-deployment.mmd",
+          "tier": "showcase",
+          "title": "Ferry deployment",
+          "summary": "Where the parts of a ferry ticket system run, with palette element styles.",
+          "features": [
+            "C4Deployment",
+            "nested Deployment_Node",
+            "UpdateElementStyle",
+            "UpdateRelStyle"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "requirement",
+      "title": "Requirement diagram",
+      "symbol": "checkmark.seal",
+      "summary": "Requirements and the elements that satisfy or verify them.",
+      "examples": [
+        {
+          "file": "requirement/simple-kettle-safety.mmd",
+          "tier": "simple",
+          "title": "Kettle safety",
+          "summary": "One requirement satisfied by one element.",
+          "features": [
+            "requirement",
+            "element",
+            "satisfies"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "requirement/advanced-reading-app.mmd",
+          "tier": "advanced",
+          "title": "Reading app",
+          "summary": "Four kinds of requirements traced to code and tests.",
+          "features": [
+            "requirement types",
+            "contains, traces, verifies",
+            "docref",
+            "direction LR"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "requirement/showcase-rover-safety.mmd",
+          "tier": "showcase",
+          "title": "Garden rover safety",
+          "summary": "Safety requirements of a garden robot with palette classes.",
+          "features": [
+            "base theme with themeVariables",
+            "classDef",
+            "risk and verification",
+            "contains"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "sankey",
+      "title": "Sankey diagram",
+      "symbol": "water.waves",
+      "summary": "Flows whose width shows their size.",
+      "examples": [
+        {
+          "file": "sankey/simple-pocket-money.mmd",
+          "tier": "simple",
+          "title": "Pocket money",
+          "summary": "One source split into three flows.",
+          "features": [
+            "source, target, value rows",
+            "sankey-beta header"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "sankey/advanced-city-energy.mmd",
+          "tier": "advanced",
+          "title": "City energy",
+          "summary": "Energy from four sources to its uses, in two stages.",
+          "features": [
+            "multi-stage flows",
+            "comments"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "sankey/showcase-creative-energy.mmd",
+          "tier": "showcase",
+          "title": "Creative energy",
+          "summary": "Hours flowing from inspiration to finished work, with gradient links.",
+          "features": [
+            "gradient links",
+            "value suffix",
+            "node alignment",
+            "sankey config"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "title": "Block diagram",
+      "symbol": "square.grid.3x3",
+      "summary": "Blocks placed in columns, nested and connected.",
+      "examples": [
+        {
+          "file": "block/simple-home-network.mmd",
+          "tier": "simple",
+          "title": "Home network",
+          "summary": "Five devices in a three-column grid.",
+          "features": [
+            "columns",
+            "space",
+            "arrow"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "block/advanced-weather-station.mmd",
+          "tier": "advanced",
+          "title": "Weather station",
+          "summary": "Sensors, power and outputs of a garden weather station.",
+          "features": [
+            "nested block",
+            "block widths",
+            "block shapes",
+            "space rows"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "block/showcase-thoughtful-system.mmd",
+          "tier": "showcase",
+          "title": "A thoughtful system",
+          "summary": "People, app and storage layers in palette colours.",
+          "features": [
+            "base theme with themeVariables",
+            "classDef",
+            "block styles",
+            "links between groups"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture diagram",
+      "symbol": "server.rack",
+      "summary": "Services and groups connected at their sides.",
+      "examples": [
+        {
+          "file": "architecture/simple-blog.mmd",
+          "tier": "simple",
+          "title": "Blog",
+          "summary": "A browser, a server and a database.",
+          "features": [
+            "services",
+            "icons",
+            "edge sides"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "architecture/advanced-photo-sharing.mmd",
+          "tier": "advanced",
+          "title": "Photo sharing",
+          "summary": "Edge, service and storage groups with a junction.",
+          "features": [
+            "nested groups",
+            "junction",
+            "undirected and directed edges"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "architecture/showcase-place-for-stories.mmd",
+          "tier": "showcase",
+          "title": "A place for stories",
+          "summary": "A story platform with large icons and indigo groups.",
+          "features": [
+            "base theme with themeVariables",
+            "architecture config",
+            "nested groups"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "kanban",
+      "title": "Kanban board",
+      "symbol": "rectangle.split.3x1",
+      "summary": "Tasks in columns by status.",
+      "examples": [
+        {
+          "file": "kanban/simple-garden-tasks.mmd",
+          "tier": "simple",
+          "title": "Garden tasks",
+          "summary": "Three columns of garden work.",
+          "features": [
+            "columns",
+            "cards"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "kanban/advanced-podcast-season.mmd",
+          "tier": "advanced",
+          "title": "Podcast season",
+          "summary": "Episodes moving through production with owners and priorities.",
+          "features": [
+            "assigned",
+            "ticket",
+            "priority"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "kanban/showcase-gentle-plan.mmd",
+          "tier": "showcase",
+          "title": "A gentle plan",
+          "summary": "Four palette-coloured columns for a small creative project.",
+          "features": [
+            "base theme with themeVariables",
+            "column colour scale",
+            "card metadata"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "packet",
+      "title": "Packet diagram",
+      "symbol": "rectangle.split.3x3",
+      "summary": "The bit layout of a binary message.",
+      "examples": [
+        {
+          "file": "packet/simple-sensor-reading.mmd",
+          "tier": "simple",
+          "title": "Sensor reading",
+          "summary": "Three fields in 32 bits.",
+          "features": [
+            "bit ranges",
+            "title"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "packet/advanced-game-message.mmd",
+          "tier": "advanced",
+          "title": "Game message",
+          "summary": "A 128-bit multiplayer message with ten fields.",
+          "features": [
+            "bit ranges",
+            "multi-row fields"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "packet/showcase-friendly-message.mmd",
+          "tier": "showcase",
+          "title": "A friendly message",
+          "summary": "Sixteen bits per row with palette blocks styled through theme CSS.",
+          "features": [
+            "themeCSS",
+            "relative bit counts (+n)",
+            "bitsPerRow",
+            "packet config"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "radar",
+      "title": "Radar chart",
+      "symbol": "hexagon",
+      "summary": "Several values compared on axes around a centre.",
+      "examples": [
+        {
+          "file": "radar/simple-pizza-review.mmd",
+          "tier": "simple",
+          "title": "Pizza review",
+          "summary": "One curve on four axes.",
+          "features": [
+            "axes",
+            "curve",
+            "max"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "radar/advanced-hiking-boots.mmd",
+          "tier": "advanced",
+          "title": "Hiking boots",
+          "summary": "Three boots compared on six qualities.",
+          "features": [
+            "several curves",
+            "polygon graticule",
+            "ticks",
+            "legend",
+            "margins"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "radar/showcase-balanced-practice.mmd",
+          "tier": "showcase",
+          "title": "A balanced practice",
+          "summary": "Two smooth palette curves on a circular grid.",
+          "features": [
+            "base theme with radar variables",
+            "curve tension",
+            "circle graticule",
+            "chart size and margins"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "treemap",
+      "title": "Treemap",
+      "symbol": "square.grid.3x1.below.line.grid.1x2",
+      "summary": "Nested rectangles sized by value.",
+      "examples": [
+        {
+          "file": "treemap/simple-pantry.mmd",
+          "tier": "simple",
+          "title": "Pantry",
+          "summary": "Four items in one group.",
+          "features": [
+            "group",
+            "values"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "treemap/advanced-club-budget.mmd",
+          "tier": "advanced",
+          "title": "Club budget",
+          "summary": "A cycling club budget in three groups.",
+          "features": [
+            "nested groups",
+            "values"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "treemap/showcase-creative-week.mmd",
+          "tier": "showcase",
+          "title": "A creative week",
+          "summary": "Four colour-coded groups with formatted values.",
+          "features": [
+            "base theme with themeVariables",
+            "colour scale",
+            "valueFormat",
+            "padding"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "venn",
+      "title": "Venn diagram",
+      "symbol": "circle.lefthalf.filled",
+      "summary": "Sets and the regions where they overlap.",
+      "examples": [
+        {
+          "file": "venn/simple-pets.mmd",
+          "tier": "simple",
+          "title": "Pets",
+          "summary": "Two sets and their overlap.",
+          "features": [
+            "sets",
+            "union",
+            "style"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "venn/advanced-language-skills.mmd",
+          "tier": "advanced",
+          "title": "Language skills",
+          "summary": "Three sets sized by count, with labelled overlaps.",
+          "features": [
+            "set labels",
+            "set sizes",
+            "three-way union",
+            "style per set"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "venn/showcase-sweet-spot.mmd",
+          "tier": "showcase",
+          "title": "A creative sweet spot",
+          "summary": "Three palette sets with labelled overlaps and inner text.",
+          "features": [
+            "base theme with themeVariables",
+            "text in sets",
+            "style per set"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "swimlane",
+      "title": "Swimlane diagram",
+      "symbol": "rectangle.split.1x2",
+      "summary": "A flowchart whose steps sit in lanes for each role.",
+      "examples": [
+        {
+          "file": "swimlane/simple-lost-and-found.mmd",
+          "tier": "simple",
+          "title": "Lost and found",
+          "summary": "Three steps in two lanes.",
+          "features": [
+            "lanes",
+            "links between lanes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "swimlane/advanced-repair-cafe.mmd",
+          "tier": "advanced",
+          "title": "Repair café",
+          "summary": "A repair moving between visitor, host and fixer.",
+          "features": [
+            "decisions",
+            "edge labels",
+            "loops",
+            "TB lanes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "swimlane/showcase-story-studio.mmd",
+          "tier": "showcase",
+          "title": "Story studio",
+          "summary": "Four roles making a picture book, coloured by lane.",
+          "features": [
+            "base theme with themeVariables",
+            "classDef",
+            "TB lanes",
+            "node shapes"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "usecase",
+      "title": "Use case diagram",
+      "symbol": "person.2",
+      "summary": "What people can do with a system.",
+      "examples": [
+        {
+          "file": "usecase/simple-vending-machine.mmd",
+          "tier": "simple",
+          "title": "Vending machine",
+          "summary": "One actor and two use cases.",
+          "features": [
+            "actor",
+            "system boundary"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "usecase/advanced-tool-library.mmd",
+          "tier": "advanced",
+          "title": "Tool library",
+          "summary": "Members, volunteers and a payment service around a tool library.",
+          "features": [
+            "several actors",
+            "external actor",
+            "extend relationship",
+            "direction LR"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "usecase/showcase-reader-meets-story.mmd",
+          "tier": "showcase",
+          "title": "A reader meets a story",
+          "summary": "Readers and editors in an indigo-themed story studio.",
+          "features": [
+            "base theme with themeVariables",
+            "include relationship",
+            "direction LR"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "ishikawa",
+      "title": "Ishikawa diagram",
+      "symbol": "fish",
+      "summary": "Causes of a problem grouped on a fishbone.",
+      "examples": [
+        {
+          "file": "ishikawa/simple-burnt-toast.mmd",
+          "tier": "simple",
+          "title": "Burnt toast",
+          "summary": "Three causes of one problem.",
+          "features": [
+            "effect",
+            "categories",
+            "causes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "ishikawa/advanced-late-trains.mmd",
+          "tier": "advanced",
+          "title": "Late trains",
+          "summary": "Five categories of causes, some nested.",
+          "features": [
+            "five categories",
+            "nested causes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "ishikawa/showcase-calmer-day.mmd",
+          "tier": "showcase",
+          "title": "A calmer creative day",
+          "summary": "Four groups of conditions in indigo.",
+          "features": [
+            "base theme with themeVariables",
+            "nested causes",
+            "font size"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "treeview",
+      "title": "Tree view",
+      "symbol": "list.bullet.indent",
+      "summary": "A folder and file hierarchy.",
+      "examples": [
+        {
+          "file": "treeview/simple-recipe-folder.mmd",
+          "tier": "simple",
+          "title": "Recipe folder",
+          "summary": "Two folders with three files.",
+          "features": [
+            "folders",
+            "files",
+            "indentation"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "treeview/advanced-swift-package.mmd",
+          "tier": "advanced",
+          "title": "Swift package",
+          "summary": "The layout of a small Swift package with descriptions.",
+          "features": [
+            "nested folders",
+            "descriptions (##)"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "treeview/showcase-story-library.mmd",
+          "tier": "showcase",
+          "title": "Story library",
+          "summary": "A studio folder with quoted names, notes and softened colours.",
+          "features": [
+            "base theme with treeView variables",
+            "quoted names",
+            "descriptions"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "eventmodeling",
+      "title": "Event modeling",
+      "symbol": "rectangle.stack",
+      "summary": "Screens, commands, events and views along a timeline.",
+      "examples": [
+        {
+          "file": "eventmodeling/simple-save-story.mmd",
+          "tier": "simple",
+          "title": "Saving a story",
+          "summary": "A screen, a command, an event and a read model.",
+          "features": [
+            "time frames",
+            "ui, cmd, evt, rmo"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "eventmodeling/advanced-table-booking.mmd",
+          "tier": "advanced",
+          "title": "Table booking",
+          "summary": "Booking and seating guests with namespaced lanes.",
+          "features": [
+            "namespaces as lanes",
+            "source frames (->>)",
+            "read model fed by two events"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "eventmodeling/showcase-library-loans.mmd",
+          "tier": "showcase",
+          "title": "Library loans",
+          "summary": "Holds, loans and reminders across members, librarians and an automation.",
+          "features": [
+            "processor (pcr)",
+            "several streams",
+            "multiple sources"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "railroad",
+      "title": "Railroad diagram",
+      "symbol": "point.topleft.down.to.point.bottomright.curvepath",
+      "summary": "A grammar drawn as tracks to follow.",
+      "examples": [
+        {
+          "file": "railroad/simple-greeting.mmd",
+          "tier": "simple",
+          "title": "Greeting",
+          "summary": "One rule with a choice and an optional word.",
+          "features": [
+            "railroad-beta",
+            "sequence, choice, optional"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "railroad/advanced-recipe-quantity.mmd",
+          "tier": "advanced",
+          "title": "Recipe quantity",
+          "summary": "An EBNF grammar for quantities such as \"2 cups of flour\".",
+          "features": [
+            "railroad-ebnf-beta",
+            "repetition",
+            "optional",
+            "alternatives"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "railroad/showcase-train-ticket-code.mmd",
+          "tier": "showcase",
+          "title": "Train ticket code",
+          "summary": "An ABNF grammar for ticket codes, in indigo.",
+          "features": [
+            "railroad-abnf-beta",
+            "base theme with themeVariables",
+            "repetition counts",
+            "value ranges"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "wardley",
+      "title": "Wardley map",
+      "symbol": "map",
+      "summary": "Components placed by visibility and evolution.",
+      "examples": [
+        {
+          "file": "wardley/simple-tea-stall.mmd",
+          "tier": "simple",
+          "title": "Tea stall",
+          "summary": "An anchor and three components.",
+          "features": [
+            "anchor",
+            "components",
+            "links"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "wardley/advanced-bike-share.mmd",
+          "tier": "advanced",
+          "title": "Bike share",
+          "summary": "A city bike service with strategies, inertia and an evolution.",
+          "features": [
+            "evolution stages",
+            "build, buy, outsource",
+            "inertia",
+            "evolve",
+            "note",
+            "size"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "wardley/showcase-publishing-studio.mmd",
+          "tier": "showcase",
+          "title": "Publishing studio",
+          "summary": "A picture-book studio with a pipeline and an annotation.",
+          "features": [
+            "pipeline",
+            "annotations",
+            "evolve",
+            "label offsets",
+            "base theme with themeVariables"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "cynefin",
+      "title": "Cynefin framework",
+      "symbol": "square.split.2x2",
+      "summary": "Situations sorted into the five Cynefin domains.",
+      "examples": [
+        {
+          "file": "cynefin/simple-kitchen.mmd",
+          "tier": "simple",
+          "title": "Running a kitchen",
+          "summary": "One example in each of four domains.",
+          "features": [
+            "domains",
+            "items"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "cynefin/advanced-product-team.mmd",
+          "tier": "advanced",
+          "title": "Product team",
+          "summary": "Team situations in all five domains with transitions.",
+          "features": [
+            "confusion domain",
+            "transitions",
+            "transition labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "cynefin/showcase-project-in-motion.mmd",
+          "tier": "showcase",
+          "title": "A project in motion",
+          "summary": "A creative project with palette colours and outlined labels.",
+          "features": [
+            "base theme with cynefin variables",
+            "themeCSS",
+            "cynefin config",
+            "transitions"
+          ],
+          "darkSafe": false
+        }
+      ]
+    },
+    {
+      "id": "agentflow",
+      "title": "Agent flow",
+      "symbol": "sparkles",
+      "summary": "The steps, tools and decisions of an AI assistant.",
+      "examples": [
+        {
+          "file": "agentflow/simple-summarise.mmd",
+          "tier": "simple",
+          "title": "Summarise a note",
+          "summary": "An input and one task.",
+          "features": [
+            "flow",
+            "input and task shapes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "agentflow/advanced-trip-planner.mmd",
+          "tier": "advanced",
+          "title": "Trip planner",
+          "summary": "An assistant that drafts a trip, calls tools and checks a budget.",
+          "features": [
+            "tool shape",
+            "decision",
+            "reference document",
+            "action",
+            "fan-out with &"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "agentflow/showcase-thoughtful-review.mmd",
+          "tier": "showcase",
+          "title": "A thoughtful review",
+          "summary": "A story review assistant with tools, a loop and a hand-off.",
+          "features": [
+            "all agent shapes",
+            "labelled links",
+            "review loop"
+          ],
+          "darkSafe": true
+        }
+      ]
+    }
+  ]
+}

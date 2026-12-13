@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Heating : switch on
+    Heating --> Boiling : 100 °C
+    Boiling --> Idle : auto off
+    Heating --> Idle : switch off

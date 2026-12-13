@@ -1,0 +1,22 @@
+C4Container
+    title City library: containers
+    Person(member, "Library member", "Searches and reserves books")
+    Person(librarian, "Librarian", "Manages the catalogue")
+
+    System_Boundary(lib, "Library platform") {
+        Container(web, "Web catalogue", "TypeScript", "Search and reservations")
+        Container(app, "Staff app", "Swift", "Lending desk and returns")
+        Container(api, "Catalogue API", "Go", "Books, copies, holds")
+        ContainerDb(db, "Catalogue database", "PostgreSQL", "Titles, copies, members")
+        ContainerQueue(events, "Event stream", "Queue", "Loan and return events")
+    }
+    System_Ext(mail, "Mail service", "Sends due-date reminders")
+
+    Rel(member, web, "Uses", "HTTPS")
+    Rel(librarian, app, "Uses")
+    Rel(web, api, "Reads and writes", "JSON")
+    Rel(app, api, "Reads and writes", "JSON")
+    Rel(api, db, "SQL")
+    Rel(api, events, "Publishes")
+    Rel(events, mail, "Triggers reminders")
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
