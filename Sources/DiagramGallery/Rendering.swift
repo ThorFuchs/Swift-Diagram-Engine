@@ -212,7 +212,7 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
     }
 
     /// The 1-based line and UTF-16 column of a UTF-8 offset.
-    static func lineAndColumn(utf8Offset: Int, in source: String) -> (Int, Int) {
+    nonisolated static func lineAndColumn(utf8Offset: Int, in source: String) -> (Int, Int) {
         let utf8 = source.utf8
         let clamped = min(max(utf8Offset, 0), utf8.count)
         let index = utf8.index(utf8.startIndex, offsetBy: clamped)

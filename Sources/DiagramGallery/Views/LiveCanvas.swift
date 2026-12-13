@@ -68,7 +68,7 @@ struct SourceEditor: View {
     }
 
     /// The UTF-16 range from the error's column to the end of its line.
-    static func range(of failure: DrawingFailure, in text: String) -> NSRange? {
+    nonisolated static func range(of failure: DrawingFailure, in text: String) -> NSRange? {
         guard let line = failure.line, line >= 1 else { return nil }
         let lines = text.components(separatedBy: "\n")
         guard line <= lines.count else { return nil }
