@@ -23,6 +23,20 @@ public struct Drawing: Sendable {
     public let milliseconds: Double
 }
 
+/// What an example tells the engine besides its source: the size a chart
+/// is designed for and the Graphviz layout engine.
+public struct RenderHints: Hashable, Sendable {
+    public var size: CGSize?
+    public var layout: String?
+
+    public init(size: CGSize? = nil, layout: String? = nil) {
+        self.size = size
+        self.layout = layout
+    }
+
+    public static let none = RenderHints()
+}
+
 /// Why a diagram did not draw, with the place in the source where the
 /// engine names one (1-based line and column).
 public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible {
@@ -51,7 +65,9 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
     /// The size the chart engines draw at, when the source doesn't set one.
     static let chartSize = CGSize(width: 760, height: 480)
 
-    public static func draw(_ engine: DiagramEngine, source: String, dark: Bool) async throws(DrawingFailure) -> Drawing {
+    public static func draw(_ engine: DiagramEngine, source: String, dark: Bool,
+                            hints: RenderHints = .none) async throws(DrawingFailure) -> Drawing {
+        let chart = hints.size ?? chartSize
         let start = ContinuousClock.now
         func finish(pdf: Data, svg: String?, size: CGSize) -> Drawing {
             let elapsed = ContinuousClock.now - start
@@ -73,19 +89,19 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
                 }.value
                 return finish(pdf: pdf, svg: nil, size: firstPageSize(pdf))
             case .echarts:
-                let options = EChartsOptions(width: chartSize.width, height: chartSize.height, theme: dark ? .dark : .default)
+                let options = EChartsOptions(width: chart.width, height: chart.height, theme: dark ? .dark : .default)
                 let artwork = try await EChartsRenderer.shared.render(source, options: options)
                 return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
             case .vegalite:
                 let artwork = try await VegaLiteRenderer.shared.render(source, options: VegaLiteOptions(theme: dark ? .dark : .default))
                 return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
             case .antv:
-                let options = G2Options(width: chartSize.width, height: chartSize.height, theme: dark ? .classicDark : .classic)
+                let options = G2Options(width: chart.width, height: chart.height, theme: dark ? .classicDark : .classic)
                 let artwork = try await G2Renderer.shared.render(source, options: options)
                 return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
             case .graphviz:
                 #if canImport(GraphViz)
-                let layout = graphvizLayout(source)
+                let layout = graphvizLayout(hints.layout ?? graphvizLayoutName(source))
                 let (pdf, svg, size) = try await Task.detached(priority: .userInitiated) {
                     let drawing = try GraphvizEngine().svg(source, options: GraphvizOptions(layout: layout))
                     let pdf = try drawing.pdf()
@@ -132,8 +148,8 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
     }
 
     #if canImport(GraphViz)
-    nonisolated static func graphvizLayout(_ source: String) -> GraphvizLayout {
-        graphvizLayoutName(source).flatMap(GraphvizLayout.init(rawValue:)) ?? .dot
+    nonisolated static func graphvizLayout(_ name: String?) -> GraphvizLayout {
+        name.flatMap(GraphvizLayout.init(rawValue:)) ?? .dot
     }
     #endif
 

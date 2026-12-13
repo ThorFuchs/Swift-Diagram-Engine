@@ -116,14 +116,26 @@ private struct DetailColumn: View {
     }
 }
 
-/// An engine's examples under their section headings.
+/// An engine's examples under their diagram types, each with its simple,
+/// advanced and showcase example; the toolbar narrows them to one tier.
 struct ExampleList: View {
     @Bindable var model: GalleryModel
     let engine: DiagramEngine
 
+    private var sections: [GallerySection] {
+        model.catalogue.sections(of: engine).compactMap { section in
+            guard let tier = model.tierFilter else { return section }
+            let examples = section.examples.filter { $0.tier == tier }
+            return examples.isEmpty ? nil : GallerySection(engine: engine, title: section.title, symbol: section.symbol,
+                                                           summary: section.summary, examples: examples)
+        }
+    }
+
     var body: some View {
+        let sections = sections
+        let count = sections.reduce(0) { $0 + $1.examples.count }
         List(selection: Binding(get: { model.selectedExample[engine] }, set: { model.selectedExample[engine] = $0 })) {
-            ForEach(model.catalogue.sections(of: engine)) { section in
+            ForEach(sections) { section in
                 Section {
                     ForEach(section.examples) { example in
                         ExampleRow(model: model, example: example, showsEngine: false)
@@ -131,15 +143,51 @@ struct ExampleList: View {
                     }
                 } header: {
                     Label(section.title, systemImage: section.symbol)
+                        .help(section.summary ?? section.title)
                 }
             }
         }
         .navigationTitle(engine.title)
-        .navigationSubtitle("\(model.catalogue.examples(of: engine).count) examples")
+        .navigationSubtitle("\(count) examples in \(sections.count) types")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Picker("Tier", selection: $model.tierFilter.animation(.smooth)) {
+                    Text("All tiers").tag(ExampleTier?.none)
+                    ForEach(ExampleTier.allCases) { tier in
+                        Label(tier.title, systemImage: tier.symbol).tag(ExampleTier?.some(tier))
+                    }
+                }
+                .pickerStyle(.menu)
+                .help("Show every example, or only the simple, advanced or showcase ones")
+            }
+        }
         .overlay {
-            if model.catalogue.examples(of: engine).isEmpty {
+            if count == 0 {
                 ContentUnavailableView("No examples", systemImage: engine.symbol, description: Text(engine.tagline))
             }
+        }
+    }
+}
+
+/// A small capsule naming an example's tier.
+struct TierBadge: View {
+    let tier: ExampleTier
+
+    var body: some View {
+        Label(tier.title, systemImage: tier.symbol)
+            .font(.caption2.weight(.semibold))
+            .labelStyle(.titleAndIcon)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
+            .foregroundStyle(tint)
+            .background(tint.opacity(0.14), in: .capsule)
+    }
+
+    private var tint: Color {
+        switch tier {
+        case .simple: .teal
+        case .advanced: .indigo
+        case .showcase: .orange
         }
     }
 }
@@ -153,20 +201,23 @@ struct ExampleRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            let dark = example.engine.drawsDark && colorScheme == .dark
-            DrawingView(key: DrawingKey(engine: example.engine, source: model.source(of: example), dark: dark),
-                        store: model.store) { drawing in
+            let key = DrawingKey(example: example, source: model.source(of: example), darkAppearance: colorScheme == .dark)
+            let paper = key.paper(darkAppearance: colorScheme == .dark)
+            DrawingView(key: key, store: model.store) { drawing in
                 PDFThumbnail(pdf: drawing.pdf)
-                    .padding(example.engine.drawsDark ? 0 : 3)
-                    .background(example.engine.drawsDark ? Color.clear : .white, in: .rect(cornerRadius: 6))
+                    .padding(paper ? 3 : 0)
+                    .background(paper ? Color.white : .clear, in: .rect(cornerRadius: 6))
             }
             .frame(width: 72, height: 54)
             .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 3) {
-                if showsEngine {
-                    Text(example.engine.title.uppercased())
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(example.engine.tint)
+                HStack(spacing: 6) {
+                    if showsEngine {
+                        Text(example.engine.title.uppercased())
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(example.engine.tint)
+                    }
+                    if let tier = example.tier { TierBadge(tier: tier) }
                 }
                 Text(example.title)
                     .font(.headline)

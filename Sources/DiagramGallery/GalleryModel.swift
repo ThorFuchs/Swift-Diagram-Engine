@@ -13,6 +13,28 @@ struct DrawingKey: Hashable, Sendable {
     let engine: DiagramEngine
     let source: String
     let dark: Bool
+    var hints: RenderHints = .none
+
+    /// The key for an example: drawn for dark mode only where the engine
+    /// and the example both read well on dark.
+    init(example: GalleryExample, source: String, darkAppearance: Bool) {
+        engine = example.engine
+        self.source = source
+        dark = darkAppearance && example.engine.drawsDark && example.darkSafe
+        hints = example.hints
+    }
+
+    init(engine: DiagramEngine, source: String, darkAppearance: Bool) {
+        self.engine = engine
+        self.source = source
+        dark = darkAppearance && engine.drawsDark
+    }
+
+    /// Whether the drawing needs a white page under it: always for engines
+    /// that only draw on white, and in dark mode for a light drawing.
+    func paper(darkAppearance: Bool) -> Bool {
+        !engine.drawsDark || (darkAppearance && !dark)
+    }
 }
 
 enum DrawingState: Sendable {
@@ -37,7 +59,7 @@ enum DrawingState: Sendable {
         defer { inFlight.remove(key) }
         let state: DrawingState
         do {
-            state = .drawn(try await DiagramRenderer.draw(key.engine, source: key.source, dark: key.dark))
+            state = .drawn(try await DiagramRenderer.draw(key.engine, source: key.source, dark: key.dark, hints: key.hints))
         } catch {
             state = .failed(error)
         }
@@ -60,6 +82,8 @@ enum DrawingState: Sendable {
     /// The example shown in the detail column, per engine.
     var selectedExample: [DiagramEngine: GalleryExample.ID] = [:]
     var search = ""
+    /// Shows only the examples of one tier.
+    var tierFilter: ExampleTier?
     /// Edited sources, by example id. Edits live only in the running app.
     var edits: [String: String] = [:]
 

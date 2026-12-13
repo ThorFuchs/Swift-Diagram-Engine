@@ -12,7 +12,7 @@ struct ExampleDetail: View {
     private var source: String { model.source(of: example) }
     private var edited: Bool { source != example.source }
     private var key: DrawingKey {
-        DrawingKey(engine: example.engine, source: settled ?? source, dark: example.engine.drawsDark && colorScheme == .dark)
+        DrawingKey(example: example, source: settled ?? source, darkAppearance: colorScheme == .dark)
     }
     private var drawing: Drawing? {
         if case .drawn(let drawing) = model.store.state(key) { drawing } else { nil }
@@ -23,8 +23,11 @@ struct ExampleDetail: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LiveCanvas(key: key, store: model.store)
+            LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark))
                 .frame(minHeight: 260)
+            if example.tier != nil || !example.features.isEmpty {
+                features
+            }
             if showsSource {
                 SourceEditor(text: Binding(get: { source }, set: { model.setSource($0, of: example) }),
                              engine: example.engine, failure: failure)
@@ -36,6 +39,7 @@ struct ExampleDetail: View {
             }
         }
         .background { AuroraBackground(tint: example.engine.tint).ignoresSafeArea() }
+        .animation(.smooth, value: showsSource)
         .navigationTitle(example.title)
         .navigationSubtitle(example.summary)
         .toolbar {
@@ -76,5 +80,29 @@ struct ExampleDetail: View {
             guard !Task.isCancelled else { return }
             settled = source
         }
+    }
+
+    /// The example's tier and the features it demonstrates, as glass chips.
+    private var features: some View {
+        ScrollView(.horizontal) {
+            GlassEffectContainer(spacing: 6) {
+                HStack(spacing: 6) {
+                    if let tier = example.tier { TierBadge(tier: tier) }
+                    Text(example.section)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    ForEach(example.features, id: \.self) { feature in
+                        Text(feature)
+                            .font(.caption)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .glassEffect(.regular, in: .capsule)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 6)
+            }
+        }
+        .scrollIndicators(.hidden)
     }
 }

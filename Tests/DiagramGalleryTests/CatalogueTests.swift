@@ -15,14 +15,25 @@ struct CatalogueTests {
         let root = try #require(Catalogue.examplesFolder)
         for engine in DiagramEngine.allCases {
             let folder = root.appending(path: engine.rawValue)
-            guard let data = try? Data(contentsOf: folder.appending(path: "sections.json")) else { continue }
-            let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
-            let sections = try #require(json["sections"] as? [[String: Any]])
-            for section in sections {
-                for entry in section["examples"] as? [[String: Any]] ?? [] {
-                    let file = try #require(entry["file"] as? String)
-                    #expect(FileManager.default.fileExists(atPath: folder.appending(path: file).path), "\(engine)/\(file) is missing")
+            for (manifest, listKey) in [("catalog.json", "types"), ("sections.json", "sections")] {
+                guard let data = try? Data(contentsOf: folder.appending(path: manifest)) else { continue }
+                let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+                let groups = try #require(json[listKey] as? [[String: Any]], "\(engine)/\(manifest) has no \(listKey)")
+                for group in groups {
+                    for entry in group["examples"] as? [[String: Any]] ?? [] {
+                        let file = try #require(entry["file"] as? String)
+                        #expect(FileManager.default.fileExists(atPath: folder.appending(path: file).path), "\(engine)/\(file) is missing")
+                    }
                 }
+            }
+        }
+    }
+
+    @Test func catalogueTypesHaveEveryTierOnce() {
+        let catalogue = Catalogue.load()
+        for engine in DiagramEngine.available {
+            for section in catalogue.sections(of: engine) where section.examples.contains(where: { $0.tier != nil }) {
+                #expect(section.examples.compactMap(\.tier) == ExampleTier.allCases, "\(engine.title) · \(section.title)")
             }
         }
     }
@@ -62,9 +73,15 @@ struct CatalogueTests {
 @MainActor struct RenderingTests {
     @Test(arguments: Catalogue.load().allExamples)
     func exampleDraws(_ example: GalleryExample) async throws {
-        let drawing = try await DiagramRenderer.draw(example.engine, source: example.source, dark: false)
+        let drawing = try await DiagramRenderer.draw(example.engine, source: example.source, dark: false, hints: example.hints)
         #expect(!drawing.pdf.isEmpty)
         #expect(drawing.size.width > 0 && drawing.size.height > 0)
+    }
+
+    @Test(arguments: Catalogue.load().allExamples.filter { $0.darkSafe && $0.engine.drawsDark && $0.tier == .showcase })
+    func darkSafeShowcasesDrawDark(_ example: GalleryExample) async throws {
+        let drawing = try await DiagramRenderer.draw(example.engine, source: example.source, dark: true, hints: example.hints)
+        #expect(!drawing.pdf.isEmpty)
     }
 
     @Test(arguments: DiagramEngine.available)

@@ -8,9 +8,12 @@ struct HomeView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
 
-    /// The first example of every engine.
+    /// The first showcase example of every engine.
     private var featured: [GalleryExample] {
-        model.engines.compactMap { model.catalogue.examples(of: $0).first }
+        model.engines.compactMap { engine in
+            let examples = model.catalogue.examples(of: engine)
+            return examples.first { $0.tier == .showcase } ?? examples.first
+        }
     }
 
     var body: some View {
@@ -53,11 +56,10 @@ struct HomeView: View {
 
     private var hero: some View {
         let example = featured[index % featured.count]
-        let dark = example.engine.drawsDark && colorScheme == .dark
+        let key = DrawingKey(example: example, source: model.source(of: example), darkAppearance: colorScheme == .dark)
         return VStack(spacing: 16) {
-            DrawingView(key: DrawingKey(engine: example.engine, source: model.source(of: example), dark: dark),
-                        store: model.store) { drawing in
-                Page(paper: !example.engine.drawsDark) {
+            DrawingView(key: key, store: model.store) { drawing in
+                Page(paper: key.paper(darkAppearance: colorScheme == .dark)) {
                     PDFThumbnail(pdf: drawing.pdf)
                 }
             }

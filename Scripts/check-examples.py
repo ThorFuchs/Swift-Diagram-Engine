@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Checks the gallery's example manifests without building the app.
 
-Every `Sources/DiagramGallery/Resources/Examples/<engine>/sections.json`
-must parse, name only files that exist beside it, and every file there
-must be listed; JSON examples must parse; titles and summaries must be
-present. Runs in CI on Linux; the macOS job then draws every example.
+Each engine folder under `Sources/DiagramGallery/Resources/Examples/` holds
+either a `catalog.json` copied from the engine repository (types, each with a
+simple, an advanced and a showcase example) or the older `sections.json`.
+The manifest must parse, name only files that exist, and list every file;
+JSON examples must parse; titles and summaries must be present. Runs in CI
+on Linux; the macOS job then draws every example.
 """
 import json
 import pathlib
@@ -18,18 +20,24 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
     if folder.name not in ENGINES:
         problems.append(f"{folder.name}: not an engine id")
         continue
-    manifest = folder / "sections.json"
+    catalog, legacy = folder / "catalog.json", folder / "sections.json"
+    manifest = catalog if catalog.exists() else legacy
     try:
-        sections = json.loads(manifest.read_text(encoding="utf-8"))["sections"]
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        groups = data["types"] if manifest == catalog else data["sections"]
     except Exception as error:  # noqa: BLE001 - report any manifest failure
         problems.append(f"{manifest}: {error}")
         continue
-    listed = set()
-    for section in sections:
+    listed = {manifest.name, "SOURCE.json", "README.md"}
+    for group in groups:
         for key in ("title", "symbol", "examples"):
-            if not section.get(key):
+            if not group.get(key):
                 problems.append(f"{folder.name}: section without {key}")
-        for entry in section.get("examples", []):
+        if manifest == catalog:
+            tiers = [entry.get("tier") for entry in group.get("examples", [])]
+            if tiers != ["simple", "advanced", "showcase"]:
+                problems.append(f"{folder.name}/{group.get('id')}: tiers are {tiers}")
+        for entry in group.get("examples", []):
             name = entry.get("file", "")
             listed.add(name)
             count += 1
@@ -47,9 +55,10 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
                     json.loads(text)
                 except json.JSONDecodeError as error:
                     problems.append(f"{folder.name}/{name}: {error}")
-    for path in folder.iterdir():
-        if path.name != "sections.json" and path.name not in listed:
-            problems.append(f"{folder.name}/{path.name}: not listed in sections.json")
+    for path in sorted(p for p in folder.rglob("*") if p.is_file()):
+        relative = str(path.relative_to(folder))
+        if relative not in listed:
+            problems.append(f"{folder.name}/{relative}: not listed in {manifest.name}")
 if problems:
     print("\n".join(problems))
     sys.exit(1)

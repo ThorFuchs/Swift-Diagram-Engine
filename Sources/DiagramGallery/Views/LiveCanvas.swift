@@ -8,6 +8,8 @@ import SwiftHighlightEditor
 struct LiveCanvas: View {
     let key: DrawingKey
     let store: DrawingStore
+    /// A white page under the drawing.
+    let paper: Bool
     @State private var shown: Drawing?
 
     private var failure: DrawingFailure? {
@@ -17,8 +19,8 @@ struct LiveCanvas: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             if let shown {
-                Page(paper: !key.engine.drawsDark) {
-                    PDFCanvas(pdf: shown.pdf, paper: !key.engine.drawsDark)
+                Page(paper: paper) {
+                    PDFCanvas(pdf: shown.pdf, paper: paper)
                 }
                 .padding(20)
                 .opacity(failure == nil ? 1 : 0.35)

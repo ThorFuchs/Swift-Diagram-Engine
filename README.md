@@ -72,27 +72,42 @@ Capabilities, and run the *Diagram Gallery* scheme.
 | `Sources/DiagramGallery/Engine.swift` | The engines: names, colours, grammars, file types, starters. |
 | `Sources/DiagramGallery/Rendering.swift` | One `draw` call over the eight packages, and one failure type with line and column. |
 | `Sources/DiagramGallery/Catalogue.swift` | Reads the examples. |
-| `Sources/DiagramGallery/Resources/Examples/<engine>/` | The example sources and `sections.json`, which lists them under headings. |
+| `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
 | `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`. |
 | `Tests/DiagramGalleryTests` | Draws every example and every starter, in light and dark, on macOS CI. |
+| `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the engines' catalogues into the gallery. |
 | `Scripts/check-examples.py` | Checks the manifests and JSON examples without building. |
 
-## Adding an example
+## Where the examples come from
 
-Put the source file in `Sources/DiagramGallery/Resources/Examples/<engine>/` and
-list it in that folder's `sections.json`:
+The engine repositories own the examples. Each has an `Examples/Catalog/`
+folder whose `catalog.json` lists every diagram type the engine supports, each
+with three examples:
 
-```json
-{"sections": [{"title": "Flows and processes", "symbol": "point.3.connected.trianglepath.dotted",
-  "examples": [{"file": "flowchart.mmd", "title": "From idea to impact", "summary": "Give a good idea somewhere to go."}]}]}
+- **Simple:** the smallest diagram that shows what the type is for.
+- **Advanced:** a realistic case with the type's important features.
+- **Showcase:** a polished, custom-styled example.
+
+`Scripts/sync-examples.py` copies those folders into
+`Sources/DiagramGallery/Resources/Examples/<engine>/` and records the repository,
+ref and commit in `SOURCE.json`; the refs are in `Scripts/example-sources.json`.
+The app reads only the copies and never fetches at run time. To change an
+example, change it in its engine repository, then sync:
+
+```bash
+python3 Scripts/sync-examples.py                    # all engines
+python3 Scripts/sync-examples.py --local typst=../Swift-Typst   # from a checkout
+python3 Scripts/sync-examples.py --check            # is the gallery up to date?
 ```
 
-`python3 Scripts/check-examples.py` checks the manifests; `swift test` draws
-every example with its engine.
+`python3 Scripts/check-examples.py` checks the copies without building;
+`swift test` draws every example with its engine. In the app, the middle column
+shows each type with its three examples and a tier badge, and the toolbar
+narrows the list to one tier.
 
 ## License
 
 Apache License 2.0. The examples are original to the Swift diagram family
-repositories; see [NOTICE](NOTICE).
+repositories, which own them; see [NOTICE](NOTICE).
