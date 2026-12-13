@@ -1,0 +1,1 @@
+{"series":[{"type":"graph","layout":"force","force":{"repulsion":200,"edgeLength":60,"layoutAnimation":false},"label":{"show":true},"data":[{"name":"A"},{"name":"B"},{"name":"C"},{"name":"D"},{"name":"E"}],"links":[{"source":"A","target":"B"},{"source":"B","target":"C"},{"source":"C","target":"D"},{"source":"A","target":"E"}]}]}

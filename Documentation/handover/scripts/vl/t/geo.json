@@ -1,0 +1,5 @@
+{"width":300,"height":200,"layer":[
+{"data":{"sphere":true},"mark":{"type":"geoshape","fill":"#0EA5E9","opacity":0.1}},
+{"data":{"graticule":{"step":[10,10]}},"mark":{"type":"geoshape","stroke":"#888","strokeWidth":0.5,"filled":false}},
+{"data":{"values":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"A"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[0,5],[5,5],[5,0],[0,0]]]}}]},"format":{"type":"json","property":"features"}},"mark":"geoshape","encoding":{"color":{"field":"properties.name","type":"nominal"}}}
+],"projection":{"type":"orthographic","rotate":[-5,-10,0]}}

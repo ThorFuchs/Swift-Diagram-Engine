@@ -1,0 +1,1 @@
+{"matrix":{"x":{"data":["Q1","Q2","Q3"]},"y":{"data":["North","South"]}},"visualMap":{"min":0,"max":10,"show":false},"series":[{"type":"heatmap","coordinateSystem":"matrix","label":{"show":true},"data":[["Q1","North",3],["Q2","North",7],["Q3","North",9],["Q1","South",1],["Q2","South",5],["Q3","South",8]]}]}

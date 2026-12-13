@@ -1,0 +1,1 @@
+{"yAxis":{"breaks":[{"start":200,"end":900,"gap":"2%"}],"breakArea":{}},"xAxis":{"data":["a","b","c"]},"series":[{"type":"bar","data":[100,150,1000]}]}

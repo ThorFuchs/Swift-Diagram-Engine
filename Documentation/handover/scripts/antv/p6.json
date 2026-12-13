@@ -1,0 +1,5 @@
+{
+ "expr1": {"type":"interval","data":[{"x":"a","y":0.314},{"x":"b","y":0.52}],"encode":{"x":"x","y":"y"},"labels":[{"text":"{(a.y * 100).toFixed(1) + '%'}"}]},
+ "expr2": {"type":"interval","data":[{"x":"a","y":0.314},{"x":"b","y":0.52}],"encode":{"x":"x","y":"y"},"labels":[{"text":"{Math.round(a.y * 100) + '%'}"}]},
+ "fmt": {"type":"interval","data":[{"x":"a","y":31400},{"x":"b","y":52000}],"encode":{"x":"x","y":"y"},"axis":{"y":{"labelFormatter":"~s"}},"labels":[{"text":"y","formatter":",.0f"}]}
+}

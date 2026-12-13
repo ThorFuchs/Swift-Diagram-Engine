@@ -1,0 +1,1 @@
+{"polar":{},"angleAxis":{"type":"value","max":360},"radiusAxis":{"max":10},"series":[{"type":"effectScatter","coordinateSystem":"polar","symbolSize":14,"data":[[4,40],[7,200]]}]}

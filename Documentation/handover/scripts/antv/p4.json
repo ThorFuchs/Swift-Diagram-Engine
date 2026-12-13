@@ -1,0 +1,6 @@
+{
+ "grad": {"type":"area","data":[{"x":1,"y":3},{"x":2,"y":5},{"x":3,"y":4}],"encode":{"x":"x","y":"y"},"style":{"fill":"l(270) 0:#ffffff 1:#4F46E5"}},
+ "gradbar": {"type":"interval","data":[{"x":"a","y":3},{"x":"b","y":5}],"encode":{"x":"x","y":"y"},"style":{"fill":"l(90) 0:#818CF8 1:#4F46E5","radius":8}},
+ "cdark": {"type":"interval","theme":{"type":"classicDark"},"data":[{"x":"a","y":3},{"x":"b","y":5}],"encode":{"x":"x","y":"y"}},
+ "academy": {"type":"interval","theme":{"type":"academy"},"data":[{"x":"a","y":3},{"x":"b","y":5}],"encode":{"x":"x","y":"y","color":"x"}}
+}

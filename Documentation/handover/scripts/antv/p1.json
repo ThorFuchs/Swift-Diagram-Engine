@@ -1,0 +1,16 @@
+{
+ "force": {"type":"forceGraph","data":{"value":{"nodes":[{"id":"a"},{"id":"b"},{"id":"c"},{"id":"d"}],"links":[{"source":"a","target":"b"},{"source":"b","target":"c"},{"source":"a","target":"d"}]}},"encode":{"color":"id"}},
+ "tree": {"type":"tree","data":{"value":{"name":"root","children":[{"name":"a","children":[{"name":"a1"},{"name":"a2"}]},{"name":"b"}]}},"layout":{"sortBy":null},"style":{"nodeFill":"#4F46E5"}},
+ "gauge": {"type":"gauge","data":{"value":{"target":120,"total":400,"name":"score"}}},
+ "liquid": {"type":"liquid","data":0.3},
+ "chord": {"type":"chord","data":{"value":{"links":[{"source":"a","target":"b","value":10},{"source":"b","target":"c","value":5},{"source":"c","target":"a","value":7}]}}},
+ "sankey": {"type":"sankey","data":{"value":{"links":[{"source":"a","target":"b","value":10},{"source":"a","target":"c","value":5}]}}},
+ "vector": {"type":"vector","data":[{"x":1,"y":1,"r":10,"a":0.5},{"x":2,"y":1,"r":8,"a":1.5},{"x":1,"y":2,"r":12,"a":2.5}],"encode":{"x":"x","y":"y","size":"r","rotate":"a"}},
+ "polygon": {"type":"polygon","data":[{"x":[0,1,1],"y":[0,0,1]},{"x":[2,3,3],"y":[2,2,3]}],"encode":{"x":"x","y":"y","color":"x"}},
+ "density": {"type":"density","data":{"value":[{"g":"a","v":1},{"g":"a","v":2},{"g":"a","v":2.5},{"g":"b","v":3},{"g":"b","v":4},{"g":"b","v":4.2}],"transform":[{"type":"kde","field":"v","groupBy":["g"]}]},"encode":{"x":"g","y":"y","size":"size","color":"g","series":"g"}},
+ "link": {"type":"link","data":[{"x1":0,"y1":0,"x2":2,"y2":3},{"x1":1,"y1":2,"x2":3,"y2":1}],"encode":{"x":["x1","x2"],"y":["y1","y2"]}},
+ "connector": {"type":"view","data":[{"x":"A","y":10},{"x":"B","y":20}],"children":[{"type":"interval","encode":{"x":"x","y":"y"}},{"type":"connector","data":[{"x1":"A","x2":"B","y1":10,"y2":20}],"encode":{"x":["x1","x2"],"y":["y1","y2"]},"labels":[{"text":"+100%"}]}]},
+ "repeat": {"type":"repeatMatrix","data":[{"a":1,"b":2,"c":3},{"a":2,"b":3,"c":1},{"a":3,"b":1,"c":2}],"encode":{"position":["a","b","c"]},"children":[{"type":"point"}]},
+ "spaceFlex": {"type":"spaceFlex","children":[{"type":"interval","data":[{"x":"a","y":1},{"x":"b","y":2}],"encode":{"x":"x","y":"y"}},{"type":"line","data":[{"x":"a","y":1},{"x":"b","y":2}],"encode":{"x":"x","y":"y"}}]},
+ "indented": {"type":"tree","data":{"value":{"name":"root","children":[{"name":"a"},{"name":"b"}]}}, "coordinate":{"transform":[{"type":"transpose"}]}}
+}

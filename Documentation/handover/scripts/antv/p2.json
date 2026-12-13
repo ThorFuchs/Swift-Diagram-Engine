@@ -1,0 +1,8 @@
+{
+ "tree": {"type":"tree","data":{"value":{"name":"root","children":[{"name":"a","children":[{"name":"a1"},{"name":"a2"}]},{"name":"b"}]}},"style":{"nodeFill":"#4F46E5"}},
+ "conn1": {"type":"view","data":[{"x":"A","y":10},{"x":"B","y":20}],"children":[{"type":"interval","encode":{"x":"x","y":"y"}},{"type":"connector","data":[{"x1":"A","x2":"B","y1":10,"y2":20}],"encode":{"x":["x1","x2"],"y":["y1","y2"]}}]},
+ "conn2": {"type":"view","data":[{"x":"A","y":10},{"x":"B","y":20}],"children":[{"type":"interval","encode":{"x":"x","y":"y"}},{"type":"connector","data":[{"x1":"A","x2":"B","y1":10,"y2":20}],"encode":{"x":["x1","x2"],"y":["y1","y2"]},"style":{"endMarker":false}}]},
+ "facet": {"type":"facetRect","data":[{"a":1,"b":2,"g":"x"},{"a":2,"b":3,"g":"y"}],"encode":{"x":"g"},"children":[{"type":"point","encode":{"x":"a","y":"b"}}]},
+ "layer": {"type":"spaceLayer","children":[{"type":"interval","data":[{"x":"a","y":1},{"x":"b","y":2}],"encode":{"x":"x","y":"y"}}]},
+ "flexTheme": {"type":"spaceFlex","theme":{"type":"dark"},"children":[{"type":"interval","data":[{"x":"a","y":1},{"x":"b","y":2}],"encode":{"x":"x","y":"y"}}]}
+}

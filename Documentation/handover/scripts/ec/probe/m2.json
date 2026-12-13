@@ -1,0 +1,4 @@
+{"matrix":{"left":80,"right":30,"top":60,"bottom":30,"x":{"data":[{"value":"H1","children":["Q1","Q2"]},{"value":"H2","children":["Q3","Q4"]}]},"y":{"data":["North","South"]},"body":{"itemStyle":{"borderColor":"rgba(128,128,128,0.3)"}}},
+"series":[{"type":"pie","coordinateSystem":"matrix","coord":["Q1","North"],"radius":"30%","label":{"show":false},"data":[{"value":3},{"value":5}]},
+{"type":"pie","coordinateSystem":"matrix","coord":["Q3","South"],"radius":["15%","35%"],"data":[{"value":3},{"value":5}],"label":{"show":false}},
+{"type":"scatter","coordinateSystem":"matrix","symbolSize":20,"data":[["Q2","North"],["Q4","South"]]}]}
