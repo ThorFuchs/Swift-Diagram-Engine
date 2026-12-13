@@ -76,7 +76,10 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
         do {
             switch engine {
             case .mermaid:
-                let artwork = try await MermaidRenderer.shared.render(source, theme: dark ? .dark : .default)
+                // The catalogue's advanced and showcase diagrams set their own theme
+                // with %%{init}%% or front matter, so the source may change it.
+                let options = MermaidRenderOptions(theme: dark ? .dark : .default, lockTheme: false)
+                let artwork = try await MermaidRenderer.shared.render(source, options: options)
                 return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
             case .katex:
                 let artwork = try await KaTeXRenderer.shared.render(source, displayMode: true, fontSize: 30,
