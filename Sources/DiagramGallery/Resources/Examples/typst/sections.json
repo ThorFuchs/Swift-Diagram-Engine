@@ -1,0 +1,61 @@
+{
+  "sections": [
+    {
+      "title": "Documents",
+      "symbol": "doc.richtext",
+      "examples": [
+        {
+          "file": "01-editorial.typ",
+          "title": "The art of noticing",
+          "summary": "An editorial page with two columns, a drop cap and a pull quote."
+        },
+        {
+          "file": "02-mathematics.typ",
+          "title": "A little calculus",
+          "summary": "Prose with inline and display equations and a highlighted formula block."
+        },
+        {
+          "file": "03-report.typ",
+          "title": "A better working day",
+          "summary": "A report with stat cards, a comparison table and a quotation."
+        },
+        {
+          "file": "04-invoice.typ",
+          "title": "Invoice",
+          "summary": "An invoice laid out with grids, a line-item table and totals."
+        },
+        {
+          "file": "05-resume.typ",
+          "title": "Résumé",
+          "summary": "A two-column résumé with a sidebar and section labels."
+        },
+        {
+          "file": "06-letter.typ",
+          "title": "A letter from the studio",
+          "summary": "A short letter with a centred letterhead and an accent quote."
+        }
+      ]
+    },
+    {
+      "title": "Showcase",
+      "symbol": "sparkles",
+      "examples": [
+        {
+          "file": "07-math-cheat-sheet.typ",
+          "title": "Calculus cheat sheet",
+          "summary": "A compact page of colour-coded cards with math in a grid."
+        },
+        {
+          "file": "08-styled-table.typ",
+          "title": "The planets at a glance",
+          "summary": "A table generated from data with conditional fills, pills and gradient bars."
+        },
+        {
+          "file": "09-shapes-diagram.typ",
+          "title": "How a diagram is rendered",
+          "summary": "A diagram drawn with rect, circle, line, polygon and curve."
+        }
+      ]
+    }
+  ]
+}

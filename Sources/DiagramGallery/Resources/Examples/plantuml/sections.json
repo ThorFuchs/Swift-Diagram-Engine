@@ -1,0 +1,108 @@
+{
+  "sections": [
+    {
+      "title": "Behaviour",
+      "symbol": "arrow.left.arrow.right",
+      "examples": [
+        {
+          "file": "checkout-sequence.puml",
+          "title": "Checkout with payment retry",
+          "summary": "Sequence diagram with boxes, autonumbering, loop and alt/else groups, activation bars and notes."
+        },
+        {
+          "file": "order-fulfilment-activity.puml",
+          "title": "Order fulfilment across teams",
+          "summary": "Activity diagram with coloured swimlanes, decisions, a fork, repeat and while loops."
+        },
+        {
+          "file": "thermostat-state.puml",
+          "title": "Smart thermostat",
+          "summary": "State machine with nested composite states and concurrent regions."
+        },
+        {
+          "file": "sensor-timing.puml",
+          "title": "I²C temperature read",
+          "summary": "Timing diagram with clock, binary, concise and robust signals and a highlighted window."
+        },
+        {
+          "file": "library-usecase.puml",
+          "title": "Public library services",
+          "summary": "Use case diagram with actor inheritance, include/extend relations and a bundled theme."
+        }
+      ]
+    },
+    {
+      "title": "Structure",
+      "symbol": "square.stack.3d.up",
+      "examples": [
+        {
+          "file": "rendering-pipeline-class.puml",
+          "title": "Document rendering pipeline",
+          "summary": "Class diagram with packages, generics, stereotypes, visibility and every relation type."
+        },
+        {
+          "file": "web-platform-component.puml",
+          "title": "Streaming platform components",
+          "summary": "Component diagram with packages, a cloud, provided interfaces, a queue and storage."
+        },
+        {
+          "file": "cloud-deployment.puml",
+          "title": "Production deployment",
+          "summary": "Deployment diagram with nested nodes, artifacts, databases and labelled connections."
+        },
+        {
+          "file": "invoice-object.puml",
+          "title": "Invoice snapshot at runtime",
+          "summary": "Object diagram with field values, a map object and multiplicities."
+        }
+      ]
+    },
+    {
+      "title": "Planning & ideas",
+      "symbol": "lightbulb",
+      "examples": [
+        {
+          "file": "product-launch-mindmap.puml",
+          "title": "Product launch plan",
+          "summary": "Two-sided mind map styled with depth selectors and custom classes."
+        },
+        {
+          "file": "mobile-app-wbs.puml",
+          "title": "Mobile banking app work breakdown",
+          "summary": "Work breakdown structure with left-hanging branches and styling."
+        },
+        {
+          "file": "release-gantt.puml",
+          "title": "Version 3.0 release plan",
+          "summary": "Gantt chart with dependencies, closed days, progress, milestones and colours."
+        },
+        {
+          "file": "signup-salt.puml",
+          "title": "Sign-up form wireframe",
+          "summary": "Salt wireframe with inputs, a drop-down, radio buttons, tabs and a table."
+        }
+      ]
+    },
+    {
+      "title": "Data",
+      "symbol": "tablecells",
+      "examples": [
+        {
+          "file": "bookstore-er.puml",
+          "title": "Online bookstore schema",
+          "summary": "Entity-relationship diagram in crow's foot (IE) notation with keys."
+        },
+        {
+          "file": "service-config-json.puml",
+          "title": "Feature-flag service configuration",
+          "summary": "JSON document drawn as a tree with highlighted paths."
+        },
+        {
+          "file": "deployment-yaml.puml",
+          "title": "Kubernetes deployment manifest",
+          "summary": "YAML document drawn as a tree with a highlighted block."
+        }
+      ]
+    }
+  ]
+}

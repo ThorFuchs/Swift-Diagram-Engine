@@ -1,0 +1,34 @@
+digraph dependencies {
+  graph [rankdir=BT, fontname="Helvetica", splines=true, nodesep=0.3, ranksep=0.6,
+         label="Swift package graph  (arrows point to dependencies)", labelloc=b, fontsize=10, fontcolor="#52606D"];
+  node  [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, penwidth=1.2];
+  edge  [arrowsize=0.6, color="#7B8794"];
+
+  node [fillcolor="#1F4E79", fontcolor=white, color="#1F4E79"];
+  App [label="DiagramGallery\n(app)"];
+
+  node [fillcolor="#DCEBFA", fontcolor="#102A43", color="#5B7DA8"];
+  PlantUML; GraphViz; KaTeX; Typst; Mermaid;
+
+  node [fillcolor="#E2F5E1", color="#5E9E58"];
+  VectorKit; JSCore [label="JavaScriptCore\nhost"];
+
+  node [fillcolor="#FFF4E0", color="#C98B2B", style="filled,dashed,rounded"];
+  graphviz_pure [label="graphviz-pure\n(Rust)"]; typst_rs [label="typst 0.15\n(Rust)"]; resvg [label="resvg\n(Rust)"];
+
+  node [fillcolor="#F2F2F2", color="#9AA5B1", style="filled,rounded"];
+  Foundation; SwiftUI;
+
+  App -> {PlantUML GraphViz KaTeX Typst Mermaid SwiftUI};
+  PlantUML -> {GraphViz JSCore VectorKit};
+  Mermaid -> {JSCore VectorKit};
+  KaTeX -> {JSCore};
+  GraphViz -> {graphviz_pure VectorKit};
+  Typst -> typst_rs;
+  VectorKit -> resvg;
+  {JSCore VectorKit} -> Foundation;
+  PlantUML -> Foundation [style=invis];
+
+  { rank=same; graphviz_pure; typst_rs; resvg; }
+  { rank=same; Foundation; }
+}

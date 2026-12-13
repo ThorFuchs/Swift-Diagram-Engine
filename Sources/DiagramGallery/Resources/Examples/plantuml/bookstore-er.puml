@@ -1,0 +1,62 @@
+@startuml
+title Online bookstore schema
+hide circle
+skinparam linetype ortho
+
+entity "customer" as customer {
+  * id : uuid <<PK>>
+  --
+  * email : varchar(255) <<unique>>
+  * name : varchar(120)
+  created_at : timestamptz
+}
+
+entity "order" as order {
+  * id : uuid <<PK>>
+  --
+  * customer_id : uuid <<FK>>
+  * placed_at : timestamptz
+  status : order_status
+}
+
+entity "order_line" as line {
+  * order_id : uuid <<PK, FK>>
+  * book_id : uuid <<PK, FK>>
+  --
+  * quantity : int
+  * unit_price : numeric(8,2)
+}
+
+entity "book" as book {
+  * id : uuid <<PK>>
+  --
+  * isbn : char(13) <<unique>>
+  * title : text
+  publisher_id : uuid <<FK>>
+}
+
+entity "author" as author {
+  * id : uuid <<PK>>
+  --
+  * name : text
+}
+
+entity "book_author" as ba {
+  * book_id : uuid <<FK>>
+  * author_id : uuid <<FK>>
+}
+
+entity "publisher" as pub {
+  * id : uuid <<PK>>
+  --
+  * name : text
+  country : char(2)
+}
+
+customer ||--o{ order : places
+order ||--|{ line : contains
+book ||--o{ line : "sold as"
+book ||--|{ ba
+author ||--o{ ba
+pub |o--o{ book : publishes
+@enduml

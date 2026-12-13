@@ -1,0 +1,25 @@
+graph ring {
+  graph [layout=circo, fontname="Helvetica", label="Consistent hashing ring with virtual nodes", labelloc=t, fontsize=13, mindist=0.5];
+  node  [shape=circle, style=filled, fontname="Helvetica", fontsize=9, width=0.55, fixedsize=true, color=white, penwidth=2];
+  edge  [color="#BCCCDC", penwidth=3];
+
+  a1 [label="A1", fillcolor="#1F4E79", fontcolor=white];
+  b1 [label="B1", fillcolor="#3B7A36", fontcolor=white];
+  c1 [label="C1", fillcolor="#C98B2B", fontcolor=white];
+  a2 [label="A2", fillcolor="#1F4E79", fontcolor=white];
+  d1 [label="D1", fillcolor="#B04A74", fontcolor=white];
+  b2 [label="B2", fillcolor="#3B7A36", fontcolor=white];
+  c2 [label="C2", fillcolor="#C98B2B", fontcolor=white];
+  d2 [label="D2", fillcolor="#B04A74", fontcolor=white];
+  a3 [label="A3", fillcolor="#1F4E79", fontcolor=white];
+  b3 [label="B3", fillcolor="#3B7A36", fontcolor=white];
+  c3 [label="C3", fillcolor="#C98B2B", fontcolor=white];
+  d3 [label="D3", fillcolor="#B04A74", fontcolor=white];
+
+  a1 -- b1 -- c1 -- a2 -- d1 -- b2 -- c2 -- d2 -- a3 -- b3 -- c3 -- d3 -- a1;
+
+  node [shape=box, style="rounded,filled", fillcolor="#FFF8D6", color="#C9B458", fixedsize=false, fontsize=8, penwidth=1, width=0, height=0];
+  edge [penwidth=1, style=dashed, color="#C9B458"];
+  k1 [label="user:42"]; k2 [label="cart:9f"]; k3 [label="img:avatar"];
+  k1 -- b2; k2 -- a3; k3 -- d1;
+}

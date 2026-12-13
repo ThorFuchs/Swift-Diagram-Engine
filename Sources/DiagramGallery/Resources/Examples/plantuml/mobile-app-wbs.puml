@@ -1,0 +1,33 @@
+@startwbs
+title Mobile banking app: work breakdown
+<style>
+wbsDiagram {
+  :depth(0) { BackgroundColor #1F4E79; FontColor white }
+  :depth(1) { BackgroundColor #DCEBFA }
+  arrow { LineColor #5B7DA8 }
+}
+</style>
+* Mobile banking 2.0
+** Discovery
+*** Stakeholder workshops
+*** Regulatory review (PSD2)
+** Design
+*** Information architecture
+*** Visual design system
+*** Usability testing
+** Build
+*** Authentication
+**** Face ID / Touch ID
+**** Device binding
+*** Accounts & transfers
+*** Card controls
+*** Push notifications
+** Quality
+***< Automated UI tests
+***< Penetration test
+***< Performance budget
+** Release
+*** App Store review
+*** Staged rollout
+*** Post-launch monitoring
+@endwbs

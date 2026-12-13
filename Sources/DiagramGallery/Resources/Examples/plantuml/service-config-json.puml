@@ -1,0 +1,25 @@
+@startjson
+title Feature-flag service configuration
+#highlight "flags" / "0" / "rollout"
+#highlight "flags" / "1" / "enabled"
+{
+  "service": "flagship",
+  "version": "2.4.1",
+  "regions": ["eu-central-1", "us-east-1"],
+  "flags": [
+    {
+      "key": "new-checkout",
+      "enabled": true,
+      "rollout": {"percentage": 25, "sticky": "userId"},
+      "segments": ["beta-testers", "staff"]
+    },
+    {
+      "key": "dark-mode-v2",
+      "enabled": false,
+      "rollout": null,
+      "segments": []
+    }
+  ],
+  "cache": {"ttlSeconds": 30, "staleWhileRevalidate": true}
+}
+@endjson

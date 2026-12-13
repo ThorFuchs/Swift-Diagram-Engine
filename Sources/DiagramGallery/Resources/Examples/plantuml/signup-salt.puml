@@ -1,0 +1,28 @@
+@startsalt
+title Sign-up form wireframe
+{+
+  {* File | Edit | Help }
+  ==
+  <b>Create your account
+  .
+  Full name     | "Ada Lovelace        "
+  E-mail        | "ada@example.org     "
+  Password      | "****                "
+  Plan          | ^Personal (free)^
+  .
+  { (X) Monthly | () Yearly (save 20 %) }
+  .
+  [X] Send me the product newsletter
+  [ ] I accept the terms of service
+  .
+  {/ <b>Profile | Security | Billing }
+  {#
+    Device | Last seen | Trusted
+    MacBook Pro | today | yes
+    iPhone 16 | yesterday | yes
+    iPad | 3 weeks ago | no
+  }
+  .
+  { [Cancel] | [  Create account  ] }
+}
+@endsalt

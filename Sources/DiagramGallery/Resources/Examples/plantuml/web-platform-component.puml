@@ -1,0 +1,46 @@
+@startuml
+title Streaming platform components
+skinparam componentStyle uml2
+
+package "Clients" {
+  [iOS app] as ios
+  [Web player] as web
+  [Smart TV app] as tv
+}
+
+cloud "Edge" {
+  [CDN] as cdn
+  [API gateway] as gw
+}
+
+package "Services" #F5F8FC {
+  interface "GraphQL" as gql
+  interface "DRM licence" as drm
+  [Catalogue] as cat
+  [Playback] as play
+  [Recommendations] as rec <<ML>>
+  [Billing] as bill
+}
+
+database "Metadata" as meta
+storage "Video segments" as seg
+queue "Event stream" as events
+
+ios --> gw
+web --> gw
+tv --> gw
+ios ..> cdn : HLS
+tv ..> cdn : DASH
+cdn --> seg
+gw --> gql
+gql - cat
+gw --> drm
+drm - play
+gw --> bill
+cat --> meta
+play --> events : playback events
+events --> rec
+events --> bill : usage
+rec --> meta
+
+@enduml

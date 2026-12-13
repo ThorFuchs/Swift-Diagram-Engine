@@ -1,0 +1,59 @@
+@startuml
+title Checkout with payment retry
+autonumber "<b>[00]"
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor Shopper as U
+box "Storefront" #EEF4FF
+  participant "Web app" as Web
+  participant "Checkout API" as API
+end box
+box "Back office" #F3FBEF
+  participant "Inventory" as Inv
+  database "Orders DB" as DB
+end box
+participant "Payment gateway" as Pay #FFF4E0
+queue "Events" as Bus
+
+U -> Web : Place order
+activate Web
+Web -> API : POST /checkout {cart, card token}
+activate API
+
+API -> Inv : reserve(items)
+activate Inv
+Inv --> API : reservation #R-2207
+deactivate Inv
+
+== Payment ==
+
+loop up to 3 attempts
+  API -> Pay : authorize(€84.90)
+  activate Pay
+  alt approved
+    Pay --> API : auth code
+    deactivate Pay
+    note right of API : Stop retrying once\nthe card is approved
+  else soft decline (timeout, 3-D Secure)
+    Pay --> API : retry later
+    API -> API : back off 2^n s
+  else hard decline
+    Pay --> API : declined
+    API -> Inv : release(#R-2207)
+    API --> Web : 402 Payment required
+    Web --> U : Try another card
+  end
+end
+
+API -> DB : insert order (status = PAID)
+activate DB
+DB --> API : order #10442
+deactivate DB
+API ->> Bus : OrderPlaced
+note over Bus : Consumed by e-mail,\nanalytics and warehouse
+API --> Web : 201 Created
+deactivate API
+Web --> U : Confirmation page
+deactivate Web
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+title Document rendering pipeline
+skinparam classAttributeIconSize 0
+
+package "Core" #EEF4FF {
+  interface Renderer<Output> {
+    + render(source: String): Output
+    + {abstract} supports(type: MediaType): Bool
+  }
+  abstract class Engine {
+    # cache: LRUCache<String, Artwork>
+    - lock: Mutex
+    + {static} shared: Engine
+    + warmUp()
+  }
+  enum MediaType {
+    SVG
+    PDF
+    PNG
+  }
+  class "Result<T, E>" as Result <<value>> {
+    + value: T?
+    + error: E?
+  }
+}
+
+package "Engines" #F3FBEF {
+  class DiagramEngine <<actor>> {
+    - layout: LayoutStrategy
+    + render(source: String): Artwork
+  }
+  class MathEngine <<actor>> {
+    + displayMode: Bool
+    + render(source: String): Artwork
+  }
+}
+
+package "Layout" #FFF4E0 {
+  interface LayoutStrategy {
+    + place(nodes: [Node]): [Point]
+  }
+  class LayeredLayout
+  class ForceLayout
+  class Node {
+    + id: String
+    + size: Size
+  }
+}
+
+class Artwork <<struct>> {
+  + svg: String
+  + size: Size
+  + pdf(): Data
+}
+
+Engine <|-- DiagramEngine
+Engine <|-- MathEngine
+Renderer <|.. DiagramEngine : <Artwork>
+Renderer <|.. MathEngine : <Artwork>
+DiagramEngine *-- "1" LayoutStrategy
+LayoutStrategy <|.. LayeredLayout
+LayoutStrategy <|.. ForceLayout
+LayoutStrategy ..> "*" Node : arranges
+Engine o-- "0..*" Artwork : caches
+Renderer ..> MediaType
+DiagramEngine ..> Result : returns
+@enduml

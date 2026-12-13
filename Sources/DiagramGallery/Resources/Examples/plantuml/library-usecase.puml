@@ -1,0 +1,33 @@
+@startuml
+title Public library services
+left to right direction
+!theme cerulean
+
+actor Member as M
+actor "Guest" as G
+actor Librarian as L
+actor "Payment provider" as PP <<system>>
+M --|> G
+
+rectangle "Library system" {
+  usecase "Search catalogue" as UC1
+  usecase "Borrow a book" as UC2
+  usecase "Renew a loan" as UC3
+  usecase "Reserve a title" as UC4
+  usecase "Pay late fee" as UC5
+  usecase "Check membership" as UC6
+  usecase "Manage inventory" as UC7
+}
+
+G --> UC1
+M --> UC2
+M --> UC3
+M --> UC4
+UC2 .> UC6 : <<include>>
+UC3 .> UC6 : <<include>>
+UC5 .> UC2 : <<extend>>
+UC5 --> PP
+L --> UC7
+L --> UC2
+note right of UC5 : Only when a loan\nis overdue
+@enduml

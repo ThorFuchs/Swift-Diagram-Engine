@@ -1,0 +1,30 @@
+digraph tcp {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.5, ranksep=0.45, label="TCP connection states", labelloc=t, fontsize=13];
+  node  [shape=ellipse, style=filled, fillcolor="#EEF4FF", color="#5B7DA8", fontname="Helvetica", fontsize=10, width=1.4];
+  edge  [fontname="Helvetica", fontsize=8, color="#52606D", arrowsize=0.6];
+
+  start [shape=point, width=0.15, fillcolor=black];
+  CLOSED [shape=doublecircle, fillcolor="#1F4E79", fontcolor=white, width=0.9];
+  ESTABLISHED [fillcolor="#E2F5E1", color="#5E9E58", penwidth=2];
+
+  start -> CLOSED;
+  CLOSED -> LISTEN [label="passive open"];
+  CLOSED -> SYN_SENT [label="active open\n/ SYN"];
+  LISTEN -> SYN_RCVD [label="SYN / SYN+ACK"];
+  SYN_SENT -> SYN_RCVD [label="SYN / ACK"];
+  SYN_SENT -> ESTABLISHED [label="SYN+ACK / ACK", color="#5E9E58", penwidth=1.5];
+  SYN_RCVD -> ESTABLISHED [label="ACK", color="#5E9E58", penwidth=1.5];
+  ESTABLISHED -> FIN_WAIT_1 [label="close / FIN"];
+  ESTABLISHED -> CLOSE_WAIT [label="FIN / ACK"];
+  FIN_WAIT_1 -> FIN_WAIT_2 [label="ACK"];
+  FIN_WAIT_1 -> CLOSING [label="FIN / ACK"];
+  FIN_WAIT_2 -> TIME_WAIT [label="FIN / ACK"];
+  CLOSING -> TIME_WAIT [label="ACK"];
+  CLOSE_WAIT -> LAST_ACK [label="close / FIN"];
+  LAST_ACK -> CLOSED [label="ACK", style=dashed];
+  TIME_WAIT -> CLOSED [label="2 MSL timeout", style=dashed];
+
+  { rank=same; LISTEN; SYN_SENT; }
+  { rank=same; FIN_WAIT_1; CLOSE_WAIT; }
+  { rank=same; TIME_WAIT; LAST_ACK; }
+}

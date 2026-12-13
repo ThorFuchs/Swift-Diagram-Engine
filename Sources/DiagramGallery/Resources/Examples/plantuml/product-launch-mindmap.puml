@@ -1,0 +1,33 @@
+@startmindmap
+title Product launch plan
+<style>
+mindmapDiagram {
+  node { Padding 8; Margin 6; RoundCorner 14 }
+  :depth(0) { BackgroundColor #1F4E79; FontColor white; FontStyle bold }
+  :depth(1) { BackgroundColor #DCEBFA }
+  .risk { BackgroundColor #FFE4E1 }
+  .done { BackgroundColor #E2F5E1 }
+}
+</style>
+* Launch "Aurora" app
+** Research
+*** Customer interviews <<done>>
+*** Competitor teardown <<done>>
+*** Pricing survey
+** Product
+*** Beta programme
+**** 200 testers
+**** Feedback triage
+*** Accessibility audit <<risk>>
+*** Localisation
+**** German
+**** Japanese
+-- Marketing
+--- Landing page
+--- Launch video
+--- Press kit
+-- Support
+--- Help centre articles
+--- Escalation rota <<risk>>
+--- Status page
+@endmindmap
