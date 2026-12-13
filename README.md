@@ -9,7 +9,6 @@ engine and a playground to write your own.
 | Mermaid | [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | Mermaid |
 | PlantUML | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | PlantUML |
 | Graphviz | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | DOT |
-| Typst | [Swift-Typst](https://github.com/ThorFuchs/Swift-Typst) | Typst markup |
 | KaTeX | [Swift-KaTeX](https://github.com/ThorFuchs/Swift-KaTeX) | TeX math |
 | Vega-Lite | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | Vega-Lite JSON |
 | ECharts | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | ECharts option JSON |
@@ -27,13 +26,13 @@ under *Coming soon*. The lines to enable are commented in `Package.swift`.
   draws the selected example large, zoomable and scrollable like Preview.
 - **Live sources.** Under every drawing sits its source in the
   [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) code editor,
-  highlighted with the engine's grammar (`mermaid`, `plantuml`, `dot`, `typst`,
-  `latex`, `json`). Edit it and the drawing follows a moment after you stop
+  highlighted with the engine's grammar (`mermaid`, `plantuml`, `dot`, `latex`,
+  `json`). Edit it and the drawing follows a moment after you stop
   typing; when it doesn't draw, the engine's message floats over the last good
   drawing and the line it names is underlined in the editor. Reset restores the
   example.
 - **Playground.** Choose an engine, start from a blank starter, an example or a
-  file, and write. ⌘O opens `.mmd`, `.puml`, `.dot`/`.gv`, `.typ`, `.tex` and
+  file, and write. ⌘O opens `.mmd`, `.puml`, `.dot`/`.gv`, `.tex` and
   `.json` files; for JSON the engine is chosen from the content (Vega-Lite's
   `$schema` or `mark`, ECharts' `series`, G2's `type` and `encode`) and can be
   changed in the toolbar.
@@ -42,10 +41,10 @@ under *Coming soon*. The lines to enable are commented in `Package.swift`.
   Preview. Save As writes PDF, SVG (where the engine makes one), PNG at three
   pixels per point, or the source.
 - **Appearance.** Engines that have a dark theme draw for dark mode; Graphviz
-  and Typst draw on a white page.
+  draws on a white page, and so does any example that isn't dark-safe.
 - **Home.** One diagram of each engine on glass over a drifting gradient in the
   engine's colour, the gallery's numbers, and a tile per engine.
-- **Menus.** ⌘1 to ⌘8 choose an engine, ⇧⌘H and ⇧⌘P open Home and the
+- **Menus.** ⌘1 to ⌘7 choose an engine, ⇧⌘H and ⇧⌘P open Home and the
   Playground, ⌘O opens a file.
 
 Everything is drawn on the device. The engines bundle their JavaScript or Rust
@@ -70,7 +69,7 @@ Capabilities, and run the *Diagram Gallery* scheme.
 | --- | --- |
 | `Package.swift` | The `DiagramGallery` library (the whole app), the `diagram-gallery` executable and the tests. |
 | `Sources/DiagramGallery/Engine.swift` | The engines: names, colours, grammars, file types, starters. |
-| `Sources/DiagramGallery/Rendering.swift` | One `draw` call over the eight packages, and one failure type with line and column. |
+| `Sources/DiagramGallery/Rendering.swift` | One `draw` call over the seven packages, and one failure type with line and column. |
 | `Sources/DiagramGallery/Catalogue.swift` | Reads the examples. |
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, home page and live canvas. |
@@ -98,7 +97,7 @@ example, change it in its engine repository, then sync:
 
 ```bash
 python3 Scripts/sync-examples.py                    # all engines
-python3 Scripts/sync-examples.py --local typst=../Swift-Typst   # from a checkout
+python3 Scripts/sync-examples.py --local katex=../Swift-KaTeX   # from a checkout
 python3 Scripts/sync-examples.py --check            # is the gallery up to date?
 ```
 

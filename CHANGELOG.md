@@ -7,5 +7,5 @@
   Swift-Highlight editor with error lines underlined, a playground for every
   engine, Open, Copy (PDF, PNG, SVG and source) and Save As (PDF, SVG, PNG,
   source), and a sandboxed Xcode app.
-- Engines: Mermaid, Typst, KaTeX, Vega-Lite, ECharts and AntV G2. Graphviz and
+- Engines: Mermaid, KaTeX, Vega-Lite, ECharts and AntV G2. Graphviz and
   PlantUML follow with the first Swift-GraphViz release.

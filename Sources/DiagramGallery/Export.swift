@@ -107,7 +107,7 @@ enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.title = "Open a Diagram"
-        panel.message = "Mermaid, PlantUML, DOT, Typst, TeX, or a Vega-Lite, ECharts or G2 JSON file"
+        panel.message = "Mermaid, PlantUML, DOT, TeX, or a Vega-Lite, ECharts or G2 JSON file"
         return panel.runModal() == .OK ? panel.url : nil
     }
 

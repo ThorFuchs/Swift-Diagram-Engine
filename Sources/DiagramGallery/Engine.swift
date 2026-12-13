@@ -3,11 +3,11 @@ import UniformTypeIdentifiers
 
 /// A diagram engine of the Swift diagram family.
 ///
-/// Every engine turns text (a diagram language, TeX or Typst markup, or a
-/// JSON chart specification) into vector artwork. ``available`` lists the
+/// Every engine turns text (a diagram language, TeX math, or a JSON chart
+/// specification) into vector artwork. ``available`` lists the
 /// engines this build links.
 public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
-    case mermaid, plantuml, graphviz, typst, katex, vegalite, echarts, antv
+    case mermaid, plantuml, graphviz, katex, vegalite, echarts, antv
 
     public var id: Self { self }
 
@@ -42,7 +42,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "Mermaid"
         case .plantuml: "PlantUML"
         case .graphviz: "Graphviz"
-        case .typst: "Typst"
         case .katex: "KaTeX"
         case .vegalite: "Vega-Lite"
         case .echarts: "ECharts"
@@ -56,7 +55,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "Flowcharts, sequences, timelines and 30 more diagram types from text."
         case .plantuml: "UML and beyond: sequence, class, activity, mind maps and Gantt charts."
         case .graphviz: "Graphs laid out automatically, from DOT."
-        case .typst: "Typeset documents, from markup."
         case .katex: "Mathematical formulas, from TeX."
         case .vegalite: "Statistical charts, from a JSON grammar of graphics."
         case .echarts: "Rich business charts, from a JSON option object."
@@ -70,7 +68,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "Swift-Mermaid"
         case .plantuml: "Swift-PlantUML"
         case .graphviz: "Swift-GraphViz"
-        case .typst: "Swift-Typst"
         case .katex: "Swift-KaTeX"
         case .vegalite: "Swift-Vega-Lite"
         case .echarts: "Swift-ECharts"
@@ -84,7 +81,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "point.3.connected.trianglepath.dotted"
         case .plantuml: "rectangle.connected.to.line.below"
         case .graphviz: "circle.grid.cross"
-        case .typst: "doc.richtext"
         case .katex: "function"
         case .vegalite: "chart.bar.xaxis"
         case .echarts: "chart.pie"
@@ -98,7 +94,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: .pink
         case .plantuml: .orange
         case .graphviz: .green
-        case .typst: .teal
         case .katex: .indigo
         case .vegalite: .blue
         case .echarts: .red
@@ -112,7 +107,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mermaid"
         case .plantuml: "plantuml"
         case .graphviz: "dot"
-        case .typst: "typst"
         case .katex: "latex"
         case .vegalite, .echarts, .antv: "json"
         }
@@ -124,7 +118,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mmd"
         case .plantuml: "puml"
         case .graphviz: "dot"
-        case .typst: "typ"
         case .katex: "tex"
         case .vegalite, .echarts, .antv: "json"
         }
@@ -137,7 +130,7 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// drawn on a light page.
     public var drawsDark: Bool {
         switch self {
-        case .graphviz, .typst: false
+        case .graphviz: false
         default: true
         }
     }
@@ -169,12 +162,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
                 source -> parse -> layout -> render
                 layout -> source [style=dashed, label="edit"]
             }
-            """
-        case .typst:
-            """
-            #set page(width: 12cm, height: auto, margin: 1cm)
-            = Hello, Typst
-            The area of a circle is $A = pi r^2$.
             """
         case .katex:
             #"\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}"#
@@ -220,7 +207,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
             case "mmd", "mermaid": candidates = [.mermaid]
             case "puml", "plantuml", "pu", "iuml", "wsd": candidates = [.plantuml]
             case "dot", "gv": candidates = [.graphviz]
-            case "typ": candidates = [.typst]
             case "tex", "latex", "katex": candidates = [.katex]
             case "json": candidates = [jsonEngine(source)]
             default: return nil
@@ -245,7 +231,7 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
 
     /// The file types Open accepts.
     public static var openableTypes: [UTType] {
-        let extensions = ["mmd", "mermaid", "puml", "plantuml", "pu", "iuml", "wsd", "dot", "gv", "typ", "tex", "latex"]
+        let extensions = ["mmd", "mermaid", "puml", "plantuml", "pu", "iuml", "wsd", "dot", "gv", "tex", "latex"]
         return extensions.compactMap { UTType(filenameExtension: $0, conformingTo: .plainText) } + [.json, .plainText]
     }
 }

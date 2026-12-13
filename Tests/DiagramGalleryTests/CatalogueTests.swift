@@ -40,7 +40,7 @@ struct CatalogueTests {
 
     @Test func filesChooseTheirEngine() {
         #expect(DiagramEngine.detect(fileName: "a.mmd", source: "") == .mermaid)
-        #expect(DiagramEngine.detect(fileName: "a.typ", source: "") == .typst)
+        #expect(DiagramEngine.detect(fileName: "a.typ", source: "") == nil)
         #expect(DiagramEngine.detect(fileName: "a.tex", source: "") == .katex)
         #expect(DiagramEngine.detect(fileName: "chart.vl.json", source: "{}") == .vegalite)
         #expect(DiagramEngine.detect(fileName: "a.json", source: #"{"mark": "bar"}"#) == .vegalite)
@@ -49,7 +49,7 @@ struct CatalogueTests {
         #expect(DiagramEngine.detect(fileName: "a.txt", source: "") == nil)
     }
 
-    @Test func typstOffsetsBecomeLinesAndColumns() {
+    @Test func utf8OffsetsBecomeLinesAndColumns() {
         let source = "= Title\nä #oops\n"
         let offset = Array("= Title\nä ".utf8).count
         let (line, column) = DiagramRenderer.lineAndColumn(utf8Offset: offset, in: source)
@@ -101,10 +101,10 @@ struct CatalogueTests {
             #expect(!error.message.isEmpty)
         }
         do {
-            _ = try await DiagramRenderer.draw(.typst, source: "= Title\n#let x = (", dark: false)
-            Issue.record("Broken Typst compiled")
+            _ = try await DiagramRenderer.draw(.vegalite, source: "{\"mark\": \"bar\",\n  \"data\": {\"values\": [}", dark: false)
+            Issue.record("Broken JSON drew")
         } catch {
-            #expect(error.line != nil)
+            #expect(!error.message.isEmpty)
         }
     }
 }

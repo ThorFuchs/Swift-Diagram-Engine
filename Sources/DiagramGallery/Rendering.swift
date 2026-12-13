@@ -2,7 +2,6 @@ import Foundation
 import CoreGraphics
 import Mermaid
 import KaTeX
-import SwiftTypst
 import ECharts
 import VegaLite
 import AntV
@@ -83,11 +82,6 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
                 let artwork = try await KaTeXRenderer.shared.render(source, displayMode: true, fontSize: 30,
                                                                      color: dark ? "#FFFFFF" : "#000000")
                 return finish(pdf: artwork.pdf, svg: nil, size: artwork.size)
-            case .typst:
-                let pdf = try await Task.detached(priority: .userInitiated) {
-                    try TypstCompiler().compilePDF(source).pdf
-                }.value
-                return finish(pdf: pdf, svg: nil, size: firstPageSize(pdf))
             case .echarts:
                 let options = EChartsOptions(width: chart.width, height: chart.height, theme: dark ? .dark : .default)
                 let artwork = try await EChartsRenderer.shared.render(source, options: options)
@@ -193,8 +187,6 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
             case .tooLong: DrawingFailure("The specification is too long.")
             case .invalidOptions(let message), .engine(let message): DrawingFailure(message)
             }
-        case let error as TypstError:
-            typstFailure(error, source: source)
         default:
             otherFailure(error)
         }
@@ -216,15 +208,6 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
         }
         #endif
         return DrawingFailure(String(describing: error))
-    }
-
-    /// Typst names UTF-8 byte ranges; the editor wants a line and column.
-    static func typstFailure(_ error: TypstError, source: String) -> DrawingFailure {
-        let diagnostic = error.diagnostics.first { $0.severity == .error } ?? error.diagnostics.first
-        guard let diagnostic, let offset = diagnostic.start else { return DrawingFailure(error.description) }
-        let (line, column) = lineAndColumn(utf8Offset: offset, in: source)
-        let hint = diagnostic.hints.first.map { " (\($0.message))" } ?? ""
-        return DrawingFailure(diagnostic.message + hint, line: line, column: column)
     }
 
     /// The 1-based line and UTF-16 column of a UTF-8 offset.

@@ -18,7 +18,6 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-KaTeX.git", from: "0.6.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typst.git", from: "1.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", branch: "claude/vectorkit-pdf"),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", branch: "claude/initial-engine"),
@@ -34,7 +33,6 @@ let package = Package(
             dependencies: [
                 .product(name: "Mermaid", package: "Swift-Mermaid"),
                 .product(name: "KaTeX", package: "Swift-KaTeX"),
-                .product(name: "SwiftTypst", package: "Swift-Typst"),
                 .product(name: "ECharts", package: "Swift-ECharts"),
                 .product(name: "VegaLite", package: "Swift-Vega-Lite"),
                 .product(name: "AntV", package: "Swift-AntV"),
