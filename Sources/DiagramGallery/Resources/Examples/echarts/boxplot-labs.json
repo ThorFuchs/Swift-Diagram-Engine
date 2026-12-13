@@ -1,0 +1,119 @@
+{
+  "title": {
+    "text": "Speed of light measured by six labs",
+    "left": "center",
+    "top": 8,
+    "subtext": "Invented repeated measurements, km/s, 20 runs per lab"
+  },
+  "grid": {
+    "left": 80,
+    "right": 30,
+    "top": 80,
+    "bottom": 50
+  },
+  "xAxis": {
+    "type": "category",
+    "data": [
+      "Lab A",
+      "Lab B",
+      "Lab C",
+      "Lab D",
+      "Lab E",
+      "Lab F"
+    ],
+    "boundaryGap": true
+  },
+  "yAxis": {
+    "type": "value",
+    "name": "km/s",
+    "scale": true,
+    "splitArea": {
+      "show": true
+    }
+  },
+  "series": [
+    {
+      "name": "Measurements",
+      "type": "boxplot",
+      "data": [
+        [
+          299746,
+          299768,
+          299787,
+          299809,
+          299833
+        ],
+        [
+          299684,
+          299729,
+          299749,
+          299772,
+          299834
+        ],
+        [
+          299719,
+          299742,
+          299785,
+          299810,
+          299841
+        ],
+        [
+          299691,
+          299729,
+          299750,
+          299770,
+          299826
+        ],
+        [
+          299675,
+          299733,
+          299756,
+          299793,
+          299852
+        ],
+        [
+          299703,
+          299741,
+          299793,
+          299806,
+          299880
+        ]
+      ],
+      "itemStyle": {
+        "color": "#e8f1fb",
+        "borderColor": "#3b6fb6",
+        "borderWidth": 1.5
+      }
+    },
+    {
+      "name": "Outliers",
+      "type": "scatter",
+      "data": [
+        [
+          "Lab B",
+          299871
+        ],
+        [
+          "Lab D",
+          299662
+        ],
+        [
+          "Lab E",
+          299633
+        ],
+        [
+          "Lab E",
+          299929
+        ],
+        [
+          "Lab F",
+          299914
+        ]
+      ],
+      "symbolSize": 8,
+      "itemStyle": {
+        "color": "#d9534f"
+      }
+    }
+  ]
+}

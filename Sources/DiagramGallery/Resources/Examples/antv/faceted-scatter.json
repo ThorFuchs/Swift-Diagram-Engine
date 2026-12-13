@@ -1,0 +1,566 @@
+{
+  "type": "facetRect",
+  "title": {
+    "title": "Sleep and daily steps",
+    "subtitle": "Faceted scatter plots by schedule; point size shows age"
+  },
+  "data": [
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.66,
+      "steps": 8817,
+      "age": 34
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 6.78,
+      "steps": 8290,
+      "age": 27
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.69,
+      "steps": 8062,
+      "age": 30
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 9.17,
+      "steps": 9534,
+      "age": 45
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.57,
+      "steps": 8588,
+      "age": 28
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 6.68,
+      "steps": 9219,
+      "age": 30
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 6.36,
+      "steps": 6903,
+      "age": 29
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 6.95,
+      "steps": 9721,
+      "age": 60
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 6.58,
+      "steps": 7220,
+      "age": 59
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.86,
+      "steps": 9347,
+      "age": 44
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 8.24,
+      "steps": 7625,
+      "age": 49
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 5.46,
+      "steps": 6415,
+      "age": 49
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 8.27,
+      "steps": 8127,
+      "age": 53
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.65,
+      "steps": 8867,
+      "age": 50
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 5.73,
+      "steps": 7704,
+      "age": 23
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.68,
+      "steps": 8688,
+      "age": 59
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 7.46,
+      "steps": 9027,
+      "age": 20
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Morning people",
+      "sleep": 8.39,
+      "steps": 9916,
+      "age": 30
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 8.58,
+      "steps": 6762,
+      "age": 50
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 6.21,
+      "steps": 4808,
+      "age": 35
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 7.79,
+      "steps": 6609,
+      "age": 50
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 8.93,
+      "steps": 7877,
+      "age": 54
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 6.44,
+      "steps": 5885,
+      "age": 26
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 5.8,
+      "steps": 5616,
+      "age": 53
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 6.53,
+      "steps": 5482,
+      "age": 32
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 6.12,
+      "steps": 4488,
+      "age": 45
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 7.57,
+      "steps": 5574,
+      "age": 41
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 8.51,
+      "steps": 6748,
+      "age": 43
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 6.06,
+      "steps": 4912,
+      "age": 37
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 8.84,
+      "steps": 7370,
+      "age": 37
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 7.08,
+      "steps": 4273,
+      "age": 35
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 7.83,
+      "steps": 5532,
+      "age": 41
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 6.76,
+      "steps": 5679,
+      "age": 59
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 5.57,
+      "steps": 2272,
+      "age": 58
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 8.2,
+      "steps": 6831,
+      "age": 55
+    },
+    {
+      "schedule": "Weekday",
+      "chronotype": "Night owls",
+      "sleep": 7.08,
+      "steps": 6705,
+      "age": 51
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 7.65,
+      "steps": 7607,
+      "age": 21
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 5.62,
+      "steps": 8213,
+      "age": 42
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 7.55,
+      "steps": 8310,
+      "age": 36
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 7.61,
+      "steps": 8674,
+      "age": 53
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.35,
+      "steps": 9780,
+      "age": 30
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 6.37,
+      "steps": 7364,
+      "age": 28
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 7.59,
+      "steps": 9502,
+      "age": 64
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 5.65,
+      "steps": 7975,
+      "age": 47
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.04,
+      "steps": 9909,
+      "age": 63
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.22,
+      "steps": 9529,
+      "age": 36
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 7.8,
+      "steps": 7837,
+      "age": 48
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.23,
+      "steps": 11745,
+      "age": 61
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.04,
+      "steps": 10131,
+      "age": 65
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 6.77,
+      "steps": 8672,
+      "age": 35
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 6.78,
+      "steps": 7708,
+      "age": 45
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.53,
+      "steps": 8967,
+      "age": 43
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 5.3,
+      "steps": 7430,
+      "age": 24
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Morning people",
+      "sleep": 8.19,
+      "steps": 9871,
+      "age": 47
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 5.86,
+      "steps": 2558,
+      "age": 60
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 6.26,
+      "steps": 3371,
+      "age": 59
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 7.29,
+      "steps": 4402,
+      "age": 41
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 6.78,
+      "steps": 3097,
+      "age": 36
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 7.41,
+      "steps": 4734,
+      "age": 57
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 5.37,
+      "steps": 3336,
+      "age": 27
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 7.24,
+      "steps": 2124,
+      "age": 47
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 5.85,
+      "steps": 2469,
+      "age": 24
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 5.36,
+      "steps": 1945,
+      "age": 44
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 6.93,
+      "steps": 4241,
+      "age": 57
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 6.81,
+      "steps": 5080,
+      "age": 53
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 8.82,
+      "steps": 5517,
+      "age": 24
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 8.53,
+      "steps": 5842,
+      "age": 23
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 7.15,
+      "steps": 4569,
+      "age": 39
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 7.13,
+      "steps": 4138,
+      "age": 38
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 5.29,
+      "steps": 1971,
+      "age": 62
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 5.91,
+      "steps": 1064,
+      "age": 23
+    },
+    {
+      "schedule": "Weekend",
+      "chronotype": "Night owls",
+      "sleep": 6.73,
+      "steps": 3307,
+      "age": 64
+    }
+  ],
+  "encode": {
+    "x": "schedule"
+  },
+  "axis": {
+    "x": {
+      "title": false
+    }
+  },
+  "children": [
+    {
+      "type": "point",
+      "encode": {
+        "x": "sleep",
+        "y": "steps",
+        "color": "chronotype",
+        "size": "age",
+        "shape": "point"
+      },
+      "scale": {
+        "size": {
+          "range": [
+            3,
+            9
+          ]
+        },
+        "color": {
+          "range": [
+            "#e8684a",
+            "#5b8ff9"
+          ]
+        }
+      },
+      "axis": {
+        "x": {
+          "title": "Sleep (hours)"
+        },
+        "y": {
+          "title": "Steps"
+        }
+      },
+      "legend": {
+        "color": {
+          "position": "top"
+        },
+        "size": false
+      },
+      "style": {
+        "fillOpacity": 0.65,
+        "stroke": "#ffffff",
+        "lineWidth": 0.5
+      }
+    }
+  ]
+}

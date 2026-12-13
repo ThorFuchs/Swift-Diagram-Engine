@@ -1,0 +1,345 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Daily mean temperature with forecast range",
+    "subtitle": "June 2026, widening uncertainty after the last observation"
+  },
+  "width": 560,
+  "height": 300,
+  "data": {
+    "values": [
+      {
+        "date": "2026-06-01",
+        "temp": 11,
+        "low": 11,
+        "high": 11,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-02",
+        "temp": 12.9,
+        "low": 12.9,
+        "high": 12.9,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-03",
+        "temp": 13.6,
+        "low": 13.6,
+        "high": 13.6,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-04",
+        "temp": 13.1,
+        "low": 13.1,
+        "high": 13.1,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-05",
+        "temp": 13.5,
+        "low": 13.5,
+        "high": 13.5,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-06",
+        "temp": 15,
+        "low": 15,
+        "high": 15,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-07",
+        "temp": 17.1,
+        "low": 17.1,
+        "high": 17.1,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-08",
+        "temp": 16.9,
+        "low": 16.9,
+        "high": 16.9,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-09",
+        "temp": 17.2,
+        "low": 17.2,
+        "high": 17.2,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-10",
+        "temp": 16.6,
+        "low": 16.6,
+        "high": 16.6,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-11",
+        "temp": 17.1,
+        "low": 17.1,
+        "high": 17.1,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-12",
+        "temp": 18.8,
+        "low": 18.8,
+        "high": 18.8,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-13",
+        "temp": 20.1,
+        "low": 20.1,
+        "high": 20.1,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-14",
+        "temp": 18.5,
+        "low": 18.5,
+        "high": 18.5,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-15",
+        "temp": 18.9,
+        "low": 18.9,
+        "high": 18.9,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-16",
+        "temp": 18.7,
+        "low": 18.7,
+        "high": 18.7,
+        "kind": "Observed"
+      },
+      {
+        "date": "2026-06-17",
+        "temp": 20.8,
+        "low": 19.6,
+        "high": 21.9,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-18",
+        "temp": 19.3,
+        "low": 17.8,
+        "high": 20.8,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-19",
+        "temp": 19.4,
+        "low": 17.6,
+        "high": 21.3,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-20",
+        "temp": 19.6,
+        "low": 17.4,
+        "high": 21.8,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-21",
+        "temp": 19.5,
+        "low": 16.9,
+        "high": 22,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-22",
+        "temp": 20.3,
+        "low": 17.4,
+        "high": 23.2,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-23",
+        "temp": 19.3,
+        "low": 16.1,
+        "high": 22.6,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-24",
+        "temp": 18.9,
+        "low": 15.3,
+        "high": 22.5,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-25",
+        "temp": 17.4,
+        "low": 13.5,
+        "high": 21.4,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-26",
+        "temp": 17.2,
+        "low": 12.9,
+        "high": 21.5,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-27",
+        "temp": 17.9,
+        "low": 13.2,
+        "high": 22.5,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-28",
+        "temp": 17.2,
+        "low": 12.2,
+        "high": 22.2,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-29",
+        "temp": 17.3,
+        "low": 12,
+        "high": 22.7,
+        "kind": "Forecast"
+      },
+      {
+        "date": "2026-06-30",
+        "temp": 14.8,
+        "low": 9.1,
+        "high": 20.5,
+        "kind": "Forecast"
+      }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": null,
+      "axis": {
+        "format": "%b %d"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.kind == 'Forecast'"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "opacity": 0.25,
+        "color": "#f4a261",
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "y": {
+          "field": "low",
+          "type": "quantitative",
+          "title": "Temperature (°C)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "y2": {
+          "field": "high"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "monotone",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "y": {
+          "field": "temp",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Observed",
+              "Forecast"
+            ],
+            "range": [
+              "#264653",
+              "#e76f51"
+            ]
+          }
+        },
+        "strokeDash": {
+          "field": "kind",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Observed",
+              "Forecast"
+            ],
+            "range": [
+              [
+                1,
+                0
+              ],
+              [
+                6,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.date == '2026-06-16'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          2,
+          2
+        ],
+        "color": "#888888"
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.date == '2026-06-16'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "text": "Today",
+        "dx": 4,
+        "align": "left",
+        "baseline": "top",
+        "color": "#888888"
+      },
+      "encoding": {
+        "y": {
+          "value": 4
+        }
+      }
+    }
+  ]
+}

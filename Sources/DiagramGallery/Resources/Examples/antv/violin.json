@@ -1,0 +1,1342 @@
+{
+  "type": "view",
+  "title": {
+    "title": "Waiting times at four clinics",
+    "subtitle": "Violins from a kernel density estimate with box plots, minutes"
+  },
+  "data": [
+    {
+      "clinic": "North clinic",
+      "wait": 23.7
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 11.2
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 20.8
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 11.3
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 14.9
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 17.3
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 15.7
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 26
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 18.9
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 18.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 17.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 21.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 13.3
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 19.7
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 31.7
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 22.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 29
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 17.1
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 20.5
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 8.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 14.3
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 28.1
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 17.9
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 20.9
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 18.7
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 12.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 12.4
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 14.4
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 31.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 19.5
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 20.4
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 13.6
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 11.2
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 17.3
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 11
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 25.5
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 19
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 16.2
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 28.9
+    },
+    {
+      "clinic": "North clinic",
+      "wait": 19.4
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 48.5
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 23
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 45
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 37.9
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 35.4
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 33
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 43.3
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 37.2
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 40.3
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 37.5
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 46.5
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 24.9
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 34.7
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 41.9
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 35.9
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 13.1
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 29.5
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 8.8
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 39
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 37.7
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 41.4
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 33.9
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 28.3
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 26.3
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 28.9
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 12.7
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 29.1
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 62.6
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 43.5
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 26.1
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 28.4
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 23.1
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 29.2
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 24.6
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 35.1
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 47.1
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 27.6
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 51.5
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 28
+    },
+    {
+      "clinic": "Riverside",
+      "wait": 33.1
+    },
+    {
+      "clinic": "Old town",
+      "wait": 19.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 20.9
+    },
+    {
+      "clinic": "Old town",
+      "wait": 28.5
+    },
+    {
+      "clinic": "Old town",
+      "wait": 17
+    },
+    {
+      "clinic": "Old town",
+      "wait": 18.3
+    },
+    {
+      "clinic": "Old town",
+      "wait": 28.7
+    },
+    {
+      "clinic": "Old town",
+      "wait": 19.8
+    },
+    {
+      "clinic": "Old town",
+      "wait": 29.5
+    },
+    {
+      "clinic": "Old town",
+      "wait": 22.7
+    },
+    {
+      "clinic": "Old town",
+      "wait": 22.7
+    },
+    {
+      "clinic": "Old town",
+      "wait": 26.6
+    },
+    {
+      "clinic": "Old town",
+      "wait": 24.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 25.9
+    },
+    {
+      "clinic": "Old town",
+      "wait": 17.2
+    },
+    {
+      "clinic": "Old town",
+      "wait": 25.1
+    },
+    {
+      "clinic": "Old town",
+      "wait": 22.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 25.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 23.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 30.2
+    },
+    {
+      "clinic": "Old town",
+      "wait": 20.5
+    },
+    {
+      "clinic": "Old town",
+      "wait": 23.8
+    },
+    {
+      "clinic": "Old town",
+      "wait": 23.3
+    },
+    {
+      "clinic": "Old town",
+      "wait": 33.2
+    },
+    {
+      "clinic": "Old town",
+      "wait": 24.1
+    },
+    {
+      "clinic": "Old town",
+      "wait": 26.8
+    },
+    {
+      "clinic": "Old town",
+      "wait": 24.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 28.3
+    },
+    {
+      "clinic": "Old town",
+      "wait": 24.1
+    },
+    {
+      "clinic": "Old town",
+      "wait": 7.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 25.6
+    },
+    {
+      "clinic": "Old town",
+      "wait": 25.9
+    },
+    {
+      "clinic": "Old town",
+      "wait": 28.7
+    },
+    {
+      "clinic": "Old town",
+      "wait": 22.1
+    },
+    {
+      "clinic": "Old town",
+      "wait": 29
+    },
+    {
+      "clinic": "Old town",
+      "wait": 26.4
+    },
+    {
+      "clinic": "Old town",
+      "wait": 18.9
+    },
+    {
+      "clinic": "Old town",
+      "wait": 23.6
+    },
+    {
+      "clinic": "Old town",
+      "wait": 34
+    },
+    {
+      "clinic": "Old town",
+      "wait": 20.9
+    },
+    {
+      "clinic": "Old town",
+      "wait": 30
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 49.9
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 36.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 40.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 53.5
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 31.3
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 45.7
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 42.5
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 43.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 22.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 42.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 35.3
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 38.4
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 45.7
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 47.7
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 17.5
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 33.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 64.7
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 28.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 35.7
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 22.5
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 33.8
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 57.4
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 40.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 41.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 43.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 48.3
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 41.2
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 23.8
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 49.5
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 30.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 69.1
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 18.5
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 40
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 37.3
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 65.8
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 46.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 43.6
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 35
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 37.4
+    },
+    {
+      "clinic": "Harbour",
+      "wait": 12.3
+    }
+  ],
+  "axis": {
+    "x": {
+      "title": false
+    },
+    "y": {
+      "title": "Wait (minutes)"
+    }
+  },
+  "legend": false,
+  "children": [
+    {
+      "type": "density",
+      "data": {
+        "type": "inline",
+        "value": [
+          {
+            "clinic": "North clinic",
+            "wait": 23.7
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 11.2
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 20.8
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 11.3
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 14.9
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 17.3
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 15.7
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 26
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 18.9
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 18.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 17.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 21.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 13.3
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 19.7
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 31.7
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 22.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 29
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 17.1
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 20.5
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 8.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 14.3
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 28.1
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 17.9
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 20.9
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 18.7
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 12.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 12.4
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 14.4
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 31.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 19.5
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 20.4
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 13.6
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 11.2
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 17.3
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 11
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 25.5
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 19
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 16.2
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 28.9
+          },
+          {
+            "clinic": "North clinic",
+            "wait": 19.4
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 48.5
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 23
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 45
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 37.9
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 35.4
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 33
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 43.3
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 37.2
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 40.3
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 37.5
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 46.5
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 24.9
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 34.7
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 41.9
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 35.9
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 13.1
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 29.5
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 8.8
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 39
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 37.7
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 41.4
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 33.9
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 28.3
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 26.3
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 28.9
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 12.7
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 29.1
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 62.6
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 43.5
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 26.1
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 28.4
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 23.1
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 29.2
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 24.6
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 35.1
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 47.1
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 27.6
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 51.5
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 28
+          },
+          {
+            "clinic": "Riverside",
+            "wait": 33.1
+          },
+          {
+            "clinic": "Old town",
+            "wait": 19.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 20.9
+          },
+          {
+            "clinic": "Old town",
+            "wait": 28.5
+          },
+          {
+            "clinic": "Old town",
+            "wait": 17
+          },
+          {
+            "clinic": "Old town",
+            "wait": 18.3
+          },
+          {
+            "clinic": "Old town",
+            "wait": 28.7
+          },
+          {
+            "clinic": "Old town",
+            "wait": 19.8
+          },
+          {
+            "clinic": "Old town",
+            "wait": 29.5
+          },
+          {
+            "clinic": "Old town",
+            "wait": 22.7
+          },
+          {
+            "clinic": "Old town",
+            "wait": 22.7
+          },
+          {
+            "clinic": "Old town",
+            "wait": 26.6
+          },
+          {
+            "clinic": "Old town",
+            "wait": 24.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 25.9
+          },
+          {
+            "clinic": "Old town",
+            "wait": 17.2
+          },
+          {
+            "clinic": "Old town",
+            "wait": 25.1
+          },
+          {
+            "clinic": "Old town",
+            "wait": 22.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 25.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 23.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 30.2
+          },
+          {
+            "clinic": "Old town",
+            "wait": 20.5
+          },
+          {
+            "clinic": "Old town",
+            "wait": 23.8
+          },
+          {
+            "clinic": "Old town",
+            "wait": 23.3
+          },
+          {
+            "clinic": "Old town",
+            "wait": 33.2
+          },
+          {
+            "clinic": "Old town",
+            "wait": 24.1
+          },
+          {
+            "clinic": "Old town",
+            "wait": 26.8
+          },
+          {
+            "clinic": "Old town",
+            "wait": 24.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 28.3
+          },
+          {
+            "clinic": "Old town",
+            "wait": 24.1
+          },
+          {
+            "clinic": "Old town",
+            "wait": 7.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 25.6
+          },
+          {
+            "clinic": "Old town",
+            "wait": 25.9
+          },
+          {
+            "clinic": "Old town",
+            "wait": 28.7
+          },
+          {
+            "clinic": "Old town",
+            "wait": 22.1
+          },
+          {
+            "clinic": "Old town",
+            "wait": 29
+          },
+          {
+            "clinic": "Old town",
+            "wait": 26.4
+          },
+          {
+            "clinic": "Old town",
+            "wait": 18.9
+          },
+          {
+            "clinic": "Old town",
+            "wait": 23.6
+          },
+          {
+            "clinic": "Old town",
+            "wait": 34
+          },
+          {
+            "clinic": "Old town",
+            "wait": 20.9
+          },
+          {
+            "clinic": "Old town",
+            "wait": 30
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 49.9
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 36.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 40.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 53.5
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 31.3
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 45.7
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 42.5
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 43.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 22.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 42.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 35.3
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 38.4
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 45.7
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 47.7
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 17.5
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 33.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 64.7
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 28.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 35.7
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 22.5
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 33.8
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 57.4
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 40.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 41.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 43.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 48.3
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 41.2
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 23.8
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 49.5
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 30.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 69.1
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 18.5
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 40
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 37.3
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 65.8
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 46.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 43.6
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 35
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 37.4
+          },
+          {
+            "clinic": "Harbour",
+            "wait": 12.3
+          }
+        ],
+        "transform": [
+          {
+            "type": "kde",
+            "field": "wait",
+            "groupBy": [
+              "clinic"
+            ],
+            "size": 30
+          }
+        ]
+      },
+      "encode": {
+        "x": "clinic",
+        "y": "y",
+        "size": "size",
+        "color": "clinic",
+        "series": "clinic"
+      },
+      "style": {
+        "fillOpacity": 0.45
+      }
+    },
+    {
+      "type": "boxplot",
+      "encode": {
+        "x": "clinic",
+        "y": "wait",
+        "color": "clinic",
+        "shape": "violin"
+      },
+      "style": {
+        "opacity": 0.8,
+        "strokeOpacity": 0.8,
+        "point": false
+      }
+    }
+  ]
+}

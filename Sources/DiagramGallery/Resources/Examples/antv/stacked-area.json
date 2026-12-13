@@ -1,0 +1,353 @@
+{
+  "type": "view",
+  "title": {
+    "title": "Streaming hours by device",
+    "subtitle": "Millions of hours per month, quarterly averages, stacked with stackY"
+  },
+  "data": [
+    {
+      "quarter": "Q1 2024",
+      "device": "Smart TV",
+      "hours": 235
+    },
+    {
+      "quarter": "Q1 2024",
+      "device": "Phone",
+      "hours": 175
+    },
+    {
+      "quarter": "Q1 2024",
+      "device": "Laptop",
+      "hours": 132
+    },
+    {
+      "quarter": "Q1 2024",
+      "device": "Tablet",
+      "hours": 65
+    },
+    {
+      "quarter": "Q1 2024",
+      "device": "Console",
+      "hours": 40
+    },
+    {
+      "quarter": "Q2 2024",
+      "device": "Smart TV",
+      "hours": 227
+    },
+    {
+      "quarter": "Q2 2024",
+      "device": "Phone",
+      "hours": 160
+    },
+    {
+      "quarter": "Q2 2024",
+      "device": "Laptop",
+      "hours": 114
+    },
+    {
+      "quarter": "Q2 2024",
+      "device": "Tablet",
+      "hours": 55
+    },
+    {
+      "quarter": "Q2 2024",
+      "device": "Console",
+      "hours": 41
+    },
+    {
+      "quarter": "Q3 2024",
+      "device": "Smart TV",
+      "hours": 217
+    },
+    {
+      "quarter": "Q3 2024",
+      "device": "Phone",
+      "hours": 157
+    },
+    {
+      "quarter": "Q3 2024",
+      "device": "Laptop",
+      "hours": 96
+    },
+    {
+      "quarter": "Q3 2024",
+      "device": "Tablet",
+      "hours": 48
+    },
+    {
+      "quarter": "Q3 2024",
+      "device": "Console",
+      "hours": 47
+    },
+    {
+      "quarter": "Q4 2024",
+      "device": "Smart TV",
+      "hours": 272
+    },
+    {
+      "quarter": "Q4 2024",
+      "device": "Phone",
+      "hours": 186
+    },
+    {
+      "quarter": "Q4 2024",
+      "device": "Laptop",
+      "hours": 101
+    },
+    {
+      "quarter": "Q4 2024",
+      "device": "Tablet",
+      "hours": 56
+    },
+    {
+      "quarter": "Q4 2024",
+      "device": "Console",
+      "hours": 57
+    },
+    {
+      "quarter": "Q1 2025",
+      "device": "Smart TV",
+      "hours": 314
+    },
+    {
+      "quarter": "Q1 2025",
+      "device": "Phone",
+      "hours": 223
+    },
+    {
+      "quarter": "Q1 2025",
+      "device": "Laptop",
+      "hours": 123
+    },
+    {
+      "quarter": "Q1 2025",
+      "device": "Tablet",
+      "hours": 64
+    },
+    {
+      "quarter": "Q1 2025",
+      "device": "Console",
+      "hours": 65
+    },
+    {
+      "quarter": "Q2 2025",
+      "device": "Smart TV",
+      "hours": 310
+    },
+    {
+      "quarter": "Q2 2025",
+      "device": "Phone",
+      "hours": 209
+    },
+    {
+      "quarter": "Q2 2025",
+      "device": "Laptop",
+      "hours": 93
+    },
+    {
+      "quarter": "Q2 2025",
+      "device": "Tablet",
+      "hours": 47
+    },
+    {
+      "quarter": "Q2 2025",
+      "device": "Console",
+      "hours": 60
+    },
+    {
+      "quarter": "Q3 2025",
+      "device": "Smart TV",
+      "hours": 299
+    },
+    {
+      "quarter": "Q3 2025",
+      "device": "Phone",
+      "hours": 209
+    },
+    {
+      "quarter": "Q3 2025",
+      "device": "Laptop",
+      "hours": 74
+    },
+    {
+      "quarter": "Q3 2025",
+      "device": "Tablet",
+      "hours": 38
+    },
+    {
+      "quarter": "Q3 2025",
+      "device": "Console",
+      "hours": 60
+    },
+    {
+      "quarter": "Q4 2025",
+      "device": "Smart TV",
+      "hours": 347
+    },
+    {
+      "quarter": "Q4 2025",
+      "device": "Phone",
+      "hours": 227
+    },
+    {
+      "quarter": "Q4 2025",
+      "device": "Laptop",
+      "hours": 85
+    },
+    {
+      "quarter": "Q4 2025",
+      "device": "Tablet",
+      "hours": 52
+    },
+    {
+      "quarter": "Q4 2025",
+      "device": "Console",
+      "hours": 66
+    },
+    {
+      "quarter": "Q1 2026",
+      "device": "Smart TV",
+      "hours": 386
+    },
+    {
+      "quarter": "Q1 2026",
+      "device": "Phone",
+      "hours": 257
+    },
+    {
+      "quarter": "Q1 2026",
+      "device": "Laptop",
+      "hours": 91
+    },
+    {
+      "quarter": "Q1 2026",
+      "device": "Tablet",
+      "hours": 54
+    },
+    {
+      "quarter": "Q1 2026",
+      "device": "Console",
+      "hours": 75
+    },
+    {
+      "quarter": "Q2 2026",
+      "device": "Smart TV",
+      "hours": 387
+    },
+    {
+      "quarter": "Q2 2026",
+      "device": "Phone",
+      "hours": 263
+    },
+    {
+      "quarter": "Q2 2026",
+      "device": "Laptop",
+      "hours": 76
+    },
+    {
+      "quarter": "Q2 2026",
+      "device": "Tablet",
+      "hours": 49
+    },
+    {
+      "quarter": "Q2 2026",
+      "device": "Console",
+      "hours": 72
+    },
+    {
+      "quarter": "Q3 2026",
+      "device": "Smart TV",
+      "hours": 374
+    },
+    {
+      "quarter": "Q3 2026",
+      "device": "Phone",
+      "hours": 250
+    },
+    {
+      "quarter": "Q3 2026",
+      "device": "Laptop",
+      "hours": 56
+    },
+    {
+      "quarter": "Q3 2026",
+      "device": "Tablet",
+      "hours": 39
+    },
+    {
+      "quarter": "Q3 2026",
+      "device": "Console",
+      "hours": 76
+    },
+    {
+      "quarter": "Q4 2026",
+      "device": "Smart TV",
+      "hours": 429
+    },
+    {
+      "quarter": "Q4 2026",
+      "device": "Phone",
+      "hours": 290
+    },
+    {
+      "quarter": "Q4 2026",
+      "device": "Laptop",
+      "hours": 71
+    },
+    {
+      "quarter": "Q4 2026",
+      "device": "Tablet",
+      "hours": 38
+    },
+    {
+      "quarter": "Q4 2026",
+      "device": "Console",
+      "hours": 73
+    }
+  ],
+  "encode": {
+    "x": "quarter",
+    "y": "hours",
+    "color": "device"
+  },
+  "transform": [
+    {
+      "type": "stackY"
+    }
+  ],
+  "axis": {
+    "x": {
+      "title": false,
+      "labelAutoHide": true
+    },
+    "y": {
+      "title": "Hours (millions)"
+    }
+  },
+  "legend": {
+    "color": {
+      "position": "top",
+      "layout": {
+        "justifyContent": "center"
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "area",
+      "style": {
+        "fillOpacity": 0.75,
+        "shape": "smooth"
+      }
+    },
+    {
+      "type": "line",
+      "style": {
+        "stroke": "#ffffff",
+        "lineWidth": 1,
+        "shape": "smooth"
+      }
+    }
+  ]
+}

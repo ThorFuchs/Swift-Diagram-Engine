@@ -1,0 +1,137 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Share of trips made by bicycle",
+    "subtitle": "Fifteen mid-sized European cities, invented survey data"
+  },
+  "width": 520,
+  "height": 360,
+  "data": {
+    "values": [
+      {
+        "city": "Groningen",
+        "share": 54.8
+      },
+      {
+        "city": "Utrecht",
+        "share": 53.5
+      },
+      {
+        "city": "Copenhagen",
+        "share": 51.6
+      },
+      {
+        "city": "Münster",
+        "share": 50.7
+      },
+      {
+        "city": "Ferrara",
+        "share": 49.9
+      },
+      {
+        "city": "Malmö",
+        "share": 37
+      },
+      {
+        "city": "Antwerp",
+        "share": 34.3
+      },
+      {
+        "city": "Ghent",
+        "share": 30.2
+      },
+      {
+        "city": "Freiburg",
+        "share": 29.6
+      },
+      {
+        "city": "Bern",
+        "share": 29.5
+      },
+      {
+        "city": "Oulu",
+        "share": 28.9
+      },
+      {
+        "city": "Bologna",
+        "share": 24.4
+      },
+      {
+        "city": "Leiden",
+        "share": 23.3
+      },
+      {
+        "city": "Delft",
+        "share": 22.5
+      },
+      {
+        "city": "Tartu",
+        "share": 22.4
+      }
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "city",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "title": "Trips by bicycle (%)",
+      "scale": {
+        "domain": [
+          0,
+          65
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "color": "#9db4c0"
+      },
+      "encoding": {
+        "x2": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 140,
+        "opacity": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "share",
+          "type": "quantitative",
+          "scale": {
+            "scheme": "tealblues"
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dx": 12,
+        "align": "left",
+        "fontSize": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "share",
+          "format": ".1f"
+        }
+      }
+    }
+  ]
+}

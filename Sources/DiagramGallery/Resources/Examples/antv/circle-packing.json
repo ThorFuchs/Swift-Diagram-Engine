@@ -1,0 +1,138 @@
+{
+  "type": "pack",
+  "title": {
+    "title": "Company headcount by team",
+    "subtitle": "Circle packing of 22 teams in five divisions"
+  },
+  "data": {
+    "value": {
+      "name": "Company",
+      "children": [
+        {
+          "name": "Product",
+          "children": [
+            {
+              "name": "Design",
+              "value": 14
+            },
+            {
+              "name": "Research",
+              "value": 6
+            },
+            {
+              "name": "Product management",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "name": "Engineering",
+          "children": [
+            {
+              "name": "Platform",
+              "value": 32
+            },
+            {
+              "name": "Mobile",
+              "value": 18
+            },
+            {
+              "name": "Web",
+              "value": 24
+            },
+            {
+              "name": "Data",
+              "value": 16
+            },
+            {
+              "name": "Security",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "name": "Go to market",
+          "children": [
+            {
+              "name": "Sales",
+              "value": 27
+            },
+            {
+              "name": "Marketing",
+              "value": 15
+            },
+            {
+              "name": "Partnerships",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "name": "Operations",
+          "children": [
+            {
+              "name": "Finance",
+              "value": 9
+            },
+            {
+              "name": "People",
+              "value": 7
+            },
+            {
+              "name": "Legal",
+              "value": 4
+            },
+            {
+              "name": "Facilities",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "name": "Support",
+          "children": [
+            {
+              "name": "Customer support",
+              "value": 21
+            },
+            {
+              "name": "Success",
+              "value": 11
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "layout": {
+    "padding": 6
+  },
+  "encode": {
+    "value": "value",
+    "color": "depth"
+  },
+  "scale": {
+    "color": {
+      "domain": [
+        0,
+        1,
+        2
+      ],
+      "range": [
+        "#e8eef7",
+        "#9db8e0",
+        "#3d6fb6"
+      ]
+    }
+  },
+  "legend": false,
+  "style": {
+    "labelText": "{a.depth === 2 ? a.data.name : ''}",
+    "labelFontSize": 10,
+    "labelFill": "#ffffff",
+    "labelWordWrap": true,
+    "labelMaxLines": 2,
+    "stroke": "#ffffff",
+    "lineWidth": 1
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "sections": [
+    {
+      "title": "Comparisons",
+      "symbol": "chart.bar",
+      "examples": [
+        {
+          "file": "dodged-bars.json",
+          "title": "Museum attendance by season",
+          "summary": "Grouped bars with dodgeX, a custom colour range and value labels."
+        },
+        {
+          "file": "radial-bars.json",
+          "title": "Repositories by language",
+          "summary": "Rounded bars on a radial coordinate with a sequential colour scale."
+        },
+        {
+          "file": "radar-profile.json",
+          "title": "Team skill profiles",
+          "summary": "A radar chart layering area, line and point marks on a polar coordinate."
+        }
+      ]
+    },
+    {
+      "title": "Trends over time",
+      "symbol": "chart.line.uptrend.xyaxis",
+      "examples": [
+        {
+          "file": "stacked-area.json",
+          "title": "Streaming hours by device",
+          "summary": "Smooth stacked areas outlined by a white line layer."
+        },
+        {
+          "file": "normalized-area.json",
+          "title": "Browser market share",
+          "summary": "Stacked areas normalized to 100% with labels on the last values."
+        },
+        {
+          "file": "streamgraph.json",
+          "title": "Podcast listening by genre",
+          "summary": "A streamgraph centred around zero with symmetryY."
+        },
+        {
+          "file": "temperature-range.json",
+          "title": "Monthly temperature ranges",
+          "summary": "Floating range bars, a mean line and annotated record points."
+        }
+      ]
+    },
+    {
+      "title": "Part to whole",
+      "symbol": "chart.pie",
+      "examples": [
+        {
+          "file": "donut-labels.json",
+          "title": "Monthly budget donut",
+          "summary": "A donut with expression labels and centred summary text."
+        },
+        {
+          "file": "treemap.json",
+          "title": "App store revenue",
+          "summary": "A squarified treemap coloured by category."
+        },
+        {
+          "file": "circle-packing.json",
+          "title": "Company headcount",
+          "summary": "Circle packing of a three-level hierarchy."
+        },
+        {
+          "file": "sunburst-partition.json",
+          "title": "Disk usage by folder",
+          "summary": "A partition mark turned into a sunburst by a polar coordinate."
+        }
+      ]
+    },
+    {
+      "title": "Distributions & flows",
+      "symbol": "point.3.connected.trianglepath.dotted",
+      "examples": [
+        {
+          "file": "violin.json",
+          "title": "Clinic waiting times",
+          "summary": "Violins from a KDE data transform overlaid with box plots."
+        },
+        {
+          "file": "faceted-scatter.json",
+          "title": "Sleep and daily steps",
+          "summary": "A facetRect of bubble scatter plots with colour and size channels."
+        },
+        {
+          "file": "sankey-journeys.json",
+          "title": "Web shop visitor journeys",
+          "summary": "A Sankey diagram of sessions from traffic source to purchase."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Salary spread by department",
+    "subtitle": "Box plots with Tukey whiskers and outliers, thousands of US dollars"
+  },
+  "width": 520,
+  "height": 300,
+  "data": {
+    "values": [
+      {
+        "department": "Engineering",
+        "salary": 91
+      },
+      {
+        "department": "Engineering",
+        "salary": 101
+      },
+      {
+        "department": "Engineering",
+        "salary": 127
+      },
+      {
+        "department": "Engineering",
+        "salary": 124
+      },
+      {
+        "department": "Engineering",
+        "salary": 110
+      },
+      {
+        "department": "Engineering",
+        "salary": 119
+      },
+      {
+        "department": "Engineering",
+        "salary": 145
+      },
+      {
+        "department": "Engineering",
+        "salary": 121
+      },
+      {
+        "department": "Engineering",
+        "salary": 115
+      },
+      {
+        "department": "Engineering",
+        "salary": 186
+      },
+      {
+        "department": "Design",
+        "salary": 80
+      },
+      {
+        "department": "Design",
+        "salary": 93
+      },
+      {
+        "department": "Design",
+        "salary": 86
+      },
+      {
+        "department": "Design",
+        "salary": 96
+      },
+      {
+        "department": "Design",
+        "salary": 96
+      },
+      {
+        "department": "Design",
+        "salary": 91
+      },
+      {
+        "department": "Design",
+        "salary": 82
+      },
+      {
+        "department": "Design",
+        "salary": 117
+      },
+      {
+        "department": "Design",
+        "salary": 65
+      },
+      {
+        "department": "Design",
+        "salary": 138
+      },
+      {
+        "department": "Marketing",
+        "salary": 95
+      },
+      {
+        "department": "Marketing",
+        "salary": 97
+      },
+      {
+        "department": "Marketing",
+        "salary": 56
+      },
+      {
+        "department": "Marketing",
+        "salary": 91
+      },
+      {
+        "department": "Marketing",
+        "salary": 95
+      },
+      {
+        "department": "Marketing",
+        "salary": 75
+      },
+      {
+        "department": "Marketing",
+        "salary": 92
+      },
+      {
+        "department": "Marketing",
+        "salary": 90
+      },
+      {
+        "department": "Marketing",
+        "salary": 94
+      },
+      {
+        "department": "Marketing",
+        "salary": 140
+      },
+      {
+        "department": "Sales",
+        "salary": 70
+      },
+      {
+        "department": "Sales",
+        "salary": 59
+      },
+      {
+        "department": "Sales",
+        "salary": 52
+      },
+      {
+        "department": "Sales",
+        "salary": 85
+      },
+      {
+        "department": "Sales",
+        "salary": 38
+      },
+      {
+        "department": "Sales",
+        "salary": 38
+      },
+      {
+        "department": "Sales",
+        "salary": 94
+      },
+      {
+        "department": "Sales",
+        "salary": 78
+      },
+      {
+        "department": "Sales",
+        "salary": 73
+      },
+      {
+        "department": "Sales",
+        "salary": 154
+      },
+      {
+        "department": "Support",
+        "salary": 72
+      },
+      {
+        "department": "Support",
+        "salary": 68
+      },
+      {
+        "department": "Support",
+        "salary": 66
+      },
+      {
+        "department": "Support",
+        "salary": 65
+      },
+      {
+        "department": "Support",
+        "salary": 67
+      },
+      {
+        "department": "Support",
+        "salary": 51
+      },
+      {
+        "department": "Support",
+        "salary": 54
+      },
+      {
+        "department": "Support",
+        "salary": 62
+      },
+      {
+        "department": "Support",
+        "salary": 58
+      },
+      {
+        "department": "Support",
+        "salary": 86
+      },
+      {
+        "department": "Finance",
+        "salary": 68
+      },
+      {
+        "department": "Finance",
+        "salary": 96
+      },
+      {
+        "department": "Finance",
+        "salary": 86
+      },
+      {
+        "department": "Finance",
+        "salary": 110
+      },
+      {
+        "department": "Finance",
+        "salary": 107
+      },
+      {
+        "department": "Finance",
+        "salary": 86
+      },
+      {
+        "department": "Finance",
+        "salary": 104
+      },
+      {
+        "department": "Finance",
+        "salary": 121
+      },
+      {
+        "department": "Finance",
+        "salary": 102
+      },
+      {
+        "department": "Finance",
+        "salary": 150
+      }
+    ]
+  },
+  "mark": {
+    "type": "boxplot",
+    "extent": 1.5,
+    "size": 34,
+    "median": {
+      "color": "white",
+      "strokeWidth": 2
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "department",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "op": "median",
+        "field": "salary",
+        "order": "descending"
+      },
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "salary",
+      "type": "quantitative",
+      "title": "Annual salary ($K)",
+      "scale": {
+        "zero": false
+      }
+    },
+    "color": {
+      "field": "department",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "scheme": "tableau10"
+      }
+    }
+  }
+}

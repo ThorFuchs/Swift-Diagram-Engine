@@ -1,0 +1,120 @@
+{
+  "title": {
+    "text": "Visitor sources and regional reach",
+    "left": "center",
+    "top": 8,
+    "subtext": "A labelled donut beside a Nightingale rose"
+  },
+  "legend": {
+    "bottom": 6,
+    "type": "scroll"
+  },
+  "series": [
+    {
+      "name": "Sources",
+      "type": "pie",
+      "radius": [
+        "34%",
+        "58%"
+      ],
+      "center": [
+        "27%",
+        "52%"
+      ],
+      "avoidLabelOverlap": true,
+      "itemStyle": {
+        "borderRadius": 6,
+        "borderColor": "#ffffff",
+        "borderWidth": 2
+      },
+      "label": {
+        "formatter": "{b}\n{d}%",
+        "fontSize": 11
+      },
+      "labelLine": {
+        "length": 8,
+        "length2": 8
+      },
+      "data": [
+        {
+          "name": "Organic search",
+          "value": 1840
+        },
+        {
+          "name": "Direct",
+          "value": 1120
+        },
+        {
+          "name": "Newsletter",
+          "value": 760
+        },
+        {
+          "name": "Social",
+          "value": 640
+        },
+        {
+          "name": "Referral",
+          "value": 420
+        },
+        {
+          "name": "Paid ads",
+          "value": 380
+        }
+      ]
+    },
+    {
+      "name": "Regions",
+      "type": "pie",
+      "roseType": "area",
+      "radius": [
+        "10%",
+        "58%"
+      ],
+      "center": [
+        "74%",
+        "52%"
+      ],
+      "itemStyle": {
+        "borderRadius": 5
+      },
+      "label": {
+        "formatter": "{b}",
+        "fontSize": 11
+      },
+      "data": [
+        {
+          "name": "North",
+          "value": 28
+        },
+        {
+          "name": "East",
+          "value": 22
+        },
+        {
+          "name": "South",
+          "value": 34
+        },
+        {
+          "name": "West",
+          "value": 40
+        },
+        {
+          "name": "Central",
+          "value": 18
+        },
+        {
+          "name": "Islands",
+          "value": 12
+        },
+        {
+          "name": "Coast",
+          "value": 26
+        },
+        {
+          "name": "Highlands",
+          "value": 15
+        }
+      ]
+    }
+  ]
+}

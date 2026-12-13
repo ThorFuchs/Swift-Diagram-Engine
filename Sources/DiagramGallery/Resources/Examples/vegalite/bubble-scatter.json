@@ -1,0 +1,333 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Rent versus wellbeing in 34 towns",
+    "subtitle": "Bubble area shows population (thousands); invented data"
+  },
+  "width": 560,
+  "height": 340,
+  "data": {
+    "values": [
+      {
+        "city": "Aldermoor",
+        "climate": "Desert",
+        "population": 238,
+        "rent": 783,
+        "wellbeing": 7.77
+      },
+      {
+        "city": "Brightwater",
+        "climate": "Continental",
+        "population": 1598,
+        "rent": 1162,
+        "wellbeing": 6.78
+      },
+      {
+        "city": "Caldera Bay",
+        "climate": "Coastal",
+        "population": 1619,
+        "rent": 1793,
+        "wellbeing": 6.16
+      },
+      {
+        "city": "Dunmore",
+        "climate": "Mountain",
+        "population": 167,
+        "rent": 1024,
+        "wellbeing": 8.47
+      },
+      {
+        "city": "Eastvale",
+        "climate": "Mountain",
+        "population": 320,
+        "rent": 665,
+        "wellbeing": 7.07
+      },
+      {
+        "city": "Fernhill",
+        "climate": "Desert",
+        "population": 91,
+        "rent": 1078,
+        "wellbeing": 7.43
+      },
+      {
+        "city": "Glenrock",
+        "climate": "Coastal",
+        "population": 278,
+        "rent": 1289,
+        "wellbeing": 7.08
+      },
+      {
+        "city": "Harrowgate",
+        "climate": "Desert",
+        "population": 163,
+        "rent": 915,
+        "wellbeing": 7.51
+      },
+      {
+        "city": "Ironbridge",
+        "climate": "Coastal",
+        "population": 139,
+        "rent": 1076,
+        "wellbeing": 7.8
+      },
+      {
+        "city": "Juniper Falls",
+        "climate": "Desert",
+        "population": 1447,
+        "rent": 964,
+        "wellbeing": 7.08
+      },
+      {
+        "city": "Kingsport",
+        "climate": "Mountain",
+        "population": 905,
+        "rent": 1183,
+        "wellbeing": 6.55
+      },
+      {
+        "city": "Lakemont",
+        "climate": "Desert",
+        "population": 135,
+        "rent": 752,
+        "wellbeing": 6.97
+      },
+      {
+        "city": "Millbrook",
+        "climate": "Continental",
+        "population": 262,
+        "rent": 943,
+        "wellbeing": 7.53
+      },
+      {
+        "city": "Northwick",
+        "climate": "Coastal",
+        "population": 903,
+        "rent": 1600,
+        "wellbeing": 7.22
+      },
+      {
+        "city": "Oakridge",
+        "climate": "Coastal",
+        "population": 2326,
+        "rent": 2107,
+        "wellbeing": 5.69
+      },
+      {
+        "city": "Port Lyra",
+        "climate": "Desert",
+        "population": 1716,
+        "rent": 1240,
+        "wellbeing": 6.62
+      },
+      {
+        "city": "Queensbury",
+        "climate": "Mountain",
+        "population": 289,
+        "rent": 975,
+        "wellbeing": 7.14
+      },
+      {
+        "city": "Riverton",
+        "climate": "Coastal",
+        "population": 433,
+        "rent": 1221,
+        "wellbeing": 6.79
+      },
+      {
+        "city": "Stonehaven",
+        "climate": "Desert",
+        "population": 1287,
+        "rent": 907,
+        "wellbeing": 6.34
+      },
+      {
+        "city": "Thornbury",
+        "climate": "Mountain",
+        "population": 113,
+        "rent": 879,
+        "wellbeing": 7.58
+      },
+      {
+        "city": "Upton Vale",
+        "climate": "Continental",
+        "population": 114,
+        "rent": 980,
+        "wellbeing": 8.14
+      },
+      {
+        "city": "Westmere",
+        "climate": "Desert",
+        "population": 822,
+        "rent": 1269,
+        "wellbeing": 6.68
+      },
+      {
+        "city": "Yarrowby",
+        "climate": "Coastal",
+        "population": 81,
+        "rent": 1027,
+        "wellbeing": 7.83
+      },
+      {
+        "city": "Zephyr Point",
+        "climate": "Mountain",
+        "population": 1811,
+        "rent": 1436,
+        "wellbeing": 6.5
+      },
+      {
+        "city": "Ashford",
+        "climate": "Desert",
+        "population": 419,
+        "rent": 611,
+        "wellbeing": 6.6
+      },
+      {
+        "city": "Briarwood",
+        "climate": "Continental",
+        "population": 1343,
+        "rent": 1191,
+        "wellbeing": 7.01
+      },
+      {
+        "city": "Coldharbour",
+        "climate": "Continental",
+        "population": 115,
+        "rent": 857,
+        "wellbeing": 7.62
+      },
+      {
+        "city": "Driftwood",
+        "climate": "Mountain",
+        "population": 1219,
+        "rent": 1097,
+        "wellbeing": 6.68
+      },
+      {
+        "city": "Elmstead",
+        "climate": "Desert",
+        "population": 85,
+        "rent": 773,
+        "wellbeing": 7.82
+      },
+      {
+        "city": "Foxley",
+        "climate": "Desert",
+        "population": 956,
+        "rent": 1221,
+        "wellbeing": 6.35
+      },
+      {
+        "city": "Greystone",
+        "climate": "Desert",
+        "population": 1711,
+        "rent": 1365,
+        "wellbeing": 5.81
+      },
+      {
+        "city": "Highcliff",
+        "climate": "Coastal",
+        "population": 2369,
+        "rent": 1785,
+        "wellbeing": 5.44
+      },
+      {
+        "city": "Ivydale",
+        "climate": "Desert",
+        "population": 71,
+        "rent": 666,
+        "wellbeing": 6.9
+      },
+      {
+        "city": "Kestrel Bay",
+        "climate": "Coastal",
+        "population": 658,
+        "rent": 1368,
+        "wellbeing": 7.21
+      }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "rent",
+      "type": "quantitative",
+      "title": "Median monthly rent ($)",
+      "scale": {
+        "zero": false
+      }
+    },
+    "y": {
+      "field": "wellbeing",
+      "type": "quantitative",
+      "title": "Wellbeing score (0–10)",
+      "scale": {
+        "zero": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.7,
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "size": {
+          "field": "population",
+          "type": "quantitative",
+          "title": "Population (K)",
+          "scale": {
+            "range": [
+              30,
+              1600
+            ]
+          }
+        },
+        "color": {
+          "field": "climate",
+          "type": "nominal",
+          "title": "Climate",
+          "scale": {
+            "scheme": "dark2"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.population > 1300"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "dy": -14
+      },
+      "encoding": {
+        "text": {
+          "field": "city"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#888888",
+        "strokeDash": [
+          4,
+          3
+        ]
+      },
+      "transform": [
+        {
+          "regression": "wellbeing",
+          "on": "rent"
+        }
+      ]
+    }
+  ]
+}

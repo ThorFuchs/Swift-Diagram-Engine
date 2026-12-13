@@ -1,0 +1,714 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Electricity generation mix",
+    "subtitle": "Share of a fictional grid, 2006 to 2026"
+  },
+  "width": 560,
+  "height": 300,
+  "data": {
+    "values": [
+      {
+        "year": 2006,
+        "source": "Coal",
+        "twh": 38.5
+      },
+      {
+        "year": 2006,
+        "source": "Natural gas",
+        "twh": 22
+      },
+      {
+        "year": 2006,
+        "source": "Nuclear",
+        "twh": 17.9
+      },
+      {
+        "year": 2006,
+        "source": "Hydro",
+        "twh": 11.5
+      },
+      {
+        "year": 2006,
+        "source": "Wind",
+        "twh": 1.8
+      },
+      {
+        "year": 2006,
+        "source": "Solar",
+        "twh": 1.1
+      },
+      {
+        "year": 2007,
+        "source": "Coal",
+        "twh": 36.7
+      },
+      {
+        "year": 2007,
+        "source": "Natural gas",
+        "twh": 22
+      },
+      {
+        "year": 2007,
+        "source": "Nuclear",
+        "twh": 17.5
+      },
+      {
+        "year": 2007,
+        "source": "Hydro",
+        "twh": 11.8
+      },
+      {
+        "year": 2007,
+        "source": "Wind",
+        "twh": 3.6
+      },
+      {
+        "year": 2007,
+        "source": "Solar",
+        "twh": 1
+      },
+      {
+        "year": 2008,
+        "source": "Coal",
+        "twh": 35
+      },
+      {
+        "year": 2008,
+        "source": "Natural gas",
+        "twh": 22.9
+      },
+      {
+        "year": 2008,
+        "source": "Nuclear",
+        "twh": 17.6
+      },
+      {
+        "year": 2008,
+        "source": "Hydro",
+        "twh": 11.5
+      },
+      {
+        "year": 2008,
+        "source": "Wind",
+        "twh": 4.7
+      },
+      {
+        "year": 2008,
+        "source": "Solar",
+        "twh": 2.5
+      },
+      {
+        "year": 2009,
+        "source": "Coal",
+        "twh": 32.8
+      },
+      {
+        "year": 2009,
+        "source": "Natural gas",
+        "twh": 22.6
+      },
+      {
+        "year": 2009,
+        "source": "Nuclear",
+        "twh": 17.1
+      },
+      {
+        "year": 2009,
+        "source": "Hydro",
+        "twh": 12
+      },
+      {
+        "year": 2009,
+        "source": "Wind",
+        "twh": 5
+      },
+      {
+        "year": 2009,
+        "source": "Solar",
+        "twh": 3.8
+      },
+      {
+        "year": 2010,
+        "source": "Coal",
+        "twh": 31.1
+      },
+      {
+        "year": 2010,
+        "source": "Natural gas",
+        "twh": 22.4
+      },
+      {
+        "year": 2010,
+        "source": "Nuclear",
+        "twh": 16.9
+      },
+      {
+        "year": 2010,
+        "source": "Hydro",
+        "twh": 11.6
+      },
+      {
+        "year": 2010,
+        "source": "Wind",
+        "twh": 5.9
+      },
+      {
+        "year": 2010,
+        "source": "Solar",
+        "twh": 4.6
+      },
+      {
+        "year": 2011,
+        "source": "Coal",
+        "twh": 30.4
+      },
+      {
+        "year": 2011,
+        "source": "Natural gas",
+        "twh": 22.6
+      },
+      {
+        "year": 2011,
+        "source": "Nuclear",
+        "twh": 16.7
+      },
+      {
+        "year": 2011,
+        "source": "Hydro",
+        "twh": 11.8
+      },
+      {
+        "year": 2011,
+        "source": "Wind",
+        "twh": 7.5
+      },
+      {
+        "year": 2011,
+        "source": "Solar",
+        "twh": 5.5
+      },
+      {
+        "year": 2012,
+        "source": "Coal",
+        "twh": 29
+      },
+      {
+        "year": 2012,
+        "source": "Natural gas",
+        "twh": 22.8
+      },
+      {
+        "year": 2012,
+        "source": "Nuclear",
+        "twh": 17
+      },
+      {
+        "year": 2012,
+        "source": "Hydro",
+        "twh": 12.7
+      },
+      {
+        "year": 2012,
+        "source": "Wind",
+        "twh": 8.2
+      },
+      {
+        "year": 2012,
+        "source": "Solar",
+        "twh": 7.9
+      },
+      {
+        "year": 2013,
+        "source": "Coal",
+        "twh": 27
+      },
+      {
+        "year": 2013,
+        "source": "Natural gas",
+        "twh": 23.2
+      },
+      {
+        "year": 2013,
+        "source": "Nuclear",
+        "twh": 17.2
+      },
+      {
+        "year": 2013,
+        "source": "Hydro",
+        "twh": 12.9
+      },
+      {
+        "year": 2013,
+        "source": "Wind",
+        "twh": 10.3
+      },
+      {
+        "year": 2013,
+        "source": "Solar",
+        "twh": 9.2
+      },
+      {
+        "year": 2014,
+        "source": "Coal",
+        "twh": 25.7
+      },
+      {
+        "year": 2014,
+        "source": "Natural gas",
+        "twh": 23.1
+      },
+      {
+        "year": 2014,
+        "source": "Nuclear",
+        "twh": 16.2
+      },
+      {
+        "year": 2014,
+        "source": "Hydro",
+        "twh": 12
+      },
+      {
+        "year": 2014,
+        "source": "Wind",
+        "twh": 10.8
+      },
+      {
+        "year": 2014,
+        "source": "Solar",
+        "twh": 10.3
+      },
+      {
+        "year": 2015,
+        "source": "Coal",
+        "twh": 24
+      },
+      {
+        "year": 2015,
+        "source": "Natural gas",
+        "twh": 23.7
+      },
+      {
+        "year": 2015,
+        "source": "Nuclear",
+        "twh": 15.9
+      },
+      {
+        "year": 2015,
+        "source": "Hydro",
+        "twh": 12
+      },
+      {
+        "year": 2015,
+        "source": "Wind",
+        "twh": 11.4
+      },
+      {
+        "year": 2015,
+        "source": "Solar",
+        "twh": 12
+      },
+      {
+        "year": 2016,
+        "source": "Coal",
+        "twh": 22
+      },
+      {
+        "year": 2016,
+        "source": "Natural gas",
+        "twh": 23.9
+      },
+      {
+        "year": 2016,
+        "source": "Nuclear",
+        "twh": 15.5
+      },
+      {
+        "year": 2016,
+        "source": "Hydro",
+        "twh": 12.8
+      },
+      {
+        "year": 2016,
+        "source": "Wind",
+        "twh": 13.2
+      },
+      {
+        "year": 2016,
+        "source": "Solar",
+        "twh": 13
+      },
+      {
+        "year": 2017,
+        "source": "Coal",
+        "twh": 20.6
+      },
+      {
+        "year": 2017,
+        "source": "Natural gas",
+        "twh": 23.8
+      },
+      {
+        "year": 2017,
+        "source": "Nuclear",
+        "twh": 15.9
+      },
+      {
+        "year": 2017,
+        "source": "Hydro",
+        "twh": 12.3
+      },
+      {
+        "year": 2017,
+        "source": "Wind",
+        "twh": 14.6
+      },
+      {
+        "year": 2017,
+        "source": "Solar",
+        "twh": 14.8
+      },
+      {
+        "year": 2018,
+        "source": "Coal",
+        "twh": 19.3
+      },
+      {
+        "year": 2018,
+        "source": "Natural gas",
+        "twh": 23.8
+      },
+      {
+        "year": 2018,
+        "source": "Nuclear",
+        "twh": 15.4
+      },
+      {
+        "year": 2018,
+        "source": "Hydro",
+        "twh": 13.1
+      },
+      {
+        "year": 2018,
+        "source": "Wind",
+        "twh": 15.1
+      },
+      {
+        "year": 2018,
+        "source": "Solar",
+        "twh": 16.5
+      },
+      {
+        "year": 2019,
+        "source": "Coal",
+        "twh": 16.9
+      },
+      {
+        "year": 2019,
+        "source": "Natural gas",
+        "twh": 25
+      },
+      {
+        "year": 2019,
+        "source": "Nuclear",
+        "twh": 15
+      },
+      {
+        "year": 2019,
+        "source": "Hydro",
+        "twh": 12.7
+      },
+      {
+        "year": 2019,
+        "source": "Wind",
+        "twh": 16.8
+      },
+      {
+        "year": 2019,
+        "source": "Solar",
+        "twh": 19.2
+      },
+      {
+        "year": 2020,
+        "source": "Coal",
+        "twh": 15.8
+      },
+      {
+        "year": 2020,
+        "source": "Natural gas",
+        "twh": 25.2
+      },
+      {
+        "year": 2020,
+        "source": "Nuclear",
+        "twh": 15
+      },
+      {
+        "year": 2020,
+        "source": "Hydro",
+        "twh": 12.6
+      },
+      {
+        "year": 2020,
+        "source": "Wind",
+        "twh": 17.8
+      },
+      {
+        "year": 2020,
+        "source": "Solar",
+        "twh": 21.3
+      },
+      {
+        "year": 2021,
+        "source": "Coal",
+        "twh": 14
+      },
+      {
+        "year": 2021,
+        "source": "Natural gas",
+        "twh": 25.4
+      },
+      {
+        "year": 2021,
+        "source": "Nuclear",
+        "twh": 15.2
+      },
+      {
+        "year": 2021,
+        "source": "Hydro",
+        "twh": 12.5
+      },
+      {
+        "year": 2021,
+        "source": "Wind",
+        "twh": 18.6
+      },
+      {
+        "year": 2021,
+        "source": "Solar",
+        "twh": 22.5
+      },
+      {
+        "year": 2022,
+        "source": "Coal",
+        "twh": 12.1
+      },
+      {
+        "year": 2022,
+        "source": "Natural gas",
+        "twh": 25.5
+      },
+      {
+        "year": 2022,
+        "source": "Nuclear",
+        "twh": 14.7
+      },
+      {
+        "year": 2022,
+        "source": "Hydro",
+        "twh": 12.4
+      },
+      {
+        "year": 2022,
+        "source": "Wind",
+        "twh": 20
+      },
+      {
+        "year": 2022,
+        "source": "Solar",
+        "twh": 24.7
+      },
+      {
+        "year": 2023,
+        "source": "Coal",
+        "twh": 10.3
+      },
+      {
+        "year": 2023,
+        "source": "Natural gas",
+        "twh": 25.7
+      },
+      {
+        "year": 2023,
+        "source": "Nuclear",
+        "twh": 14.8
+      },
+      {
+        "year": 2023,
+        "source": "Hydro",
+        "twh": 12.4
+      },
+      {
+        "year": 2023,
+        "source": "Wind",
+        "twh": 20.4
+      },
+      {
+        "year": 2023,
+        "source": "Solar",
+        "twh": 26.9
+      },
+      {
+        "year": 2024,
+        "source": "Coal",
+        "twh": 9.3
+      },
+      {
+        "year": 2024,
+        "source": "Natural gas",
+        "twh": 25.4
+      },
+      {
+        "year": 2024,
+        "source": "Nuclear",
+        "twh": 14.4
+      },
+      {
+        "year": 2024,
+        "source": "Hydro",
+        "twh": 12.8
+      },
+      {
+        "year": 2024,
+        "source": "Wind",
+        "twh": 21.2
+      },
+      {
+        "year": 2024,
+        "source": "Solar",
+        "twh": 29.9
+      },
+      {
+        "year": 2025,
+        "source": "Coal",
+        "twh": 7.6
+      },
+      {
+        "year": 2025,
+        "source": "Natural gas",
+        "twh": 25.5
+      },
+      {
+        "year": 2025,
+        "source": "Nuclear",
+        "twh": 13.6
+      },
+      {
+        "year": 2025,
+        "source": "Hydro",
+        "twh": 13
+      },
+      {
+        "year": 2025,
+        "source": "Wind",
+        "twh": 22.7
+      },
+      {
+        "year": 2025,
+        "source": "Solar",
+        "twh": 32.3
+      },
+      {
+        "year": 2026,
+        "source": "Coal",
+        "twh": 6.5
+      },
+      {
+        "year": 2026,
+        "source": "Natural gas",
+        "twh": 26.2
+      },
+      {
+        "year": 2026,
+        "source": "Nuclear",
+        "twh": 13.6
+      },
+      {
+        "year": 2026,
+        "source": "Hydro",
+        "twh": 13.2
+      },
+      {
+        "year": 2026,
+        "source": "Wind",
+        "twh": 23.9
+      },
+      {
+        "year": 2026,
+        "source": "Solar",
+        "twh": 34.6
+      }
+    ]
+  },
+  "mark": {
+    "type": "area",
+    "interpolate": "monotone",
+    "line": {
+      "strokeWidth": 0.5
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "axis": {
+        "format": "d",
+        "tickCount": 10
+      },
+      "scale": {
+        "nice": false
+      }
+    },
+    "y": {
+      "field": "twh",
+      "type": "quantitative",
+      "stack": "normalize",
+      "title": "Share of generation",
+      "axis": {
+        "format": "%"
+      }
+    },
+    "color": {
+      "field": "source",
+      "type": "nominal",
+      "title": "Source",
+      "sort": [
+        "Coal",
+        "Natural gas",
+        "Nuclear",
+        "Hydro",
+        "Wind",
+        "Solar"
+      ],
+      "scale": {
+        "domain": [
+          "Coal",
+          "Natural gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar"
+        ],
+        "range": [
+          "#5c5c5c",
+          "#e9a03b",
+          "#9b5de5",
+          "#277da1",
+          "#43aa8b",
+          "#f9c74f"
+        ]
+      }
+    },
+    "order": {
+      "field": "source_order",
+      "type": "quantitative"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "indexof(['Coal','Natural gas','Nuclear','Hydro','Wind','Solar'], datum.source)",
+      "as": "source_order"
+    }
+  ]
+}

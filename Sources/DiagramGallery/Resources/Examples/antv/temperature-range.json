@@ -1,0 +1,166 @@
+{
+  "type": "view",
+  "title": {
+    "title": "Monthly temperatures in a coastal town",
+    "subtitle": "Daily low to high range, mean line and record highs, °C"
+  },
+  "data": [
+    {
+      "month": "Jan",
+      "low": -3.3,
+      "high": 8.6,
+      "mean": 2.6,
+      "record": 17.9
+    },
+    {
+      "month": "Feb",
+      "low": -0.8,
+      "high": 8.3,
+      "mean": 3.8,
+      "record": 15.3
+    },
+    {
+      "month": "Mar",
+      "low": 1.5,
+      "high": 11.1,
+      "mean": 6.3,
+      "record": 20.7
+    },
+    {
+      "month": "Apr",
+      "low": 7,
+      "high": 18,
+      "mean": 12.5,
+      "record": 26.6
+    },
+    {
+      "month": "May",
+      "low": 11.7,
+      "high": 21.7,
+      "mean": 16.7,
+      "record": 30.4
+    },
+    {
+      "month": "Jun",
+      "low": 16.6,
+      "high": 25,
+      "mean": 20.8,
+      "record": 31.1
+    },
+    {
+      "month": "Jul",
+      "low": 17,
+      "high": 26,
+      "mean": 21.5,
+      "record": 35.4
+    },
+    {
+      "month": "Aug",
+      "low": 15,
+      "high": 24.8,
+      "mean": 19.9,
+      "record": 31.8
+    },
+    {
+      "month": "Sep",
+      "low": 13.3,
+      "high": 21.7,
+      "mean": 17.5,
+      "record": 31.4
+    },
+    {
+      "month": "Oct",
+      "low": 6.6,
+      "high": 18.1,
+      "mean": 12.4,
+      "record": 25.5
+    },
+    {
+      "month": "Nov",
+      "low": 0.6,
+      "high": 11.4,
+      "mean": 6,
+      "record": 18.9
+    },
+    {
+      "month": "Dec",
+      "low": -0.4,
+      "high": 8.5,
+      "mean": 4.1,
+      "record": 17
+    }
+  ],
+  "axis": {
+    "x": {
+      "title": false
+    },
+    "y": {
+      "title": "Temperature (°C)"
+    }
+  },
+  "children": [
+    {
+      "type": "interval",
+      "encode": {
+        "x": "month",
+        "y": [
+          "low",
+          "high"
+        ],
+        "color": "mean"
+      },
+      "scale": {
+        "color": {
+          "type": "sequential",
+          "palette": "rdYlBu",
+          "domain": [
+            26,
+            0
+          ]
+        }
+      },
+      "legend": false,
+      "style": {
+        "radius": 6,
+        "fillOpacity": 0.85
+      }
+    },
+    {
+      "type": "line",
+      "encode": {
+        "x": "month",
+        "y": "mean"
+      },
+      "style": {
+        "stroke": "#555555",
+        "lineWidth": 2,
+        "shape": "smooth"
+      }
+    },
+    {
+      "type": "point",
+      "encode": {
+        "x": "month",
+        "y": "record",
+        "shape": "triangle"
+      },
+      "style": {
+        "fill": "#d62728",
+        "r": 4
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "x": "month",
+        "y": "record",
+        "text": "record"
+      },
+      "style": {
+        "dy": -10,
+        "fontSize": 9,
+        "textAlign": "center"
+      }
+    }
+  ]
+}

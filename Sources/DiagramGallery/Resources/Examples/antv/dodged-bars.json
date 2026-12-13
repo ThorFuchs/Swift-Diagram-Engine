@@ -1,0 +1,157 @@
+{
+  "type": "interval",
+  "title": {
+    "title": "Museum attendance by season",
+    "subtitle": "Thousands of visitors in 2026, grouped with dodgeX"
+  },
+  "data": [
+    {
+      "museum": "Harbour Gallery",
+      "season": "Spring",
+      "visitors": 45
+    },
+    {
+      "museum": "Harbour Gallery",
+      "season": "Summer",
+      "visitors": 60
+    },
+    {
+      "museum": "Harbour Gallery",
+      "season": "Autumn",
+      "visitors": 34
+    },
+    {
+      "museum": "Harbour Gallery",
+      "season": "Winter",
+      "visitors": 29
+    },
+    {
+      "museum": "Science Hall",
+      "season": "Spring",
+      "visitors": 64
+    },
+    {
+      "museum": "Science Hall",
+      "season": "Summer",
+      "visitors": 92
+    },
+    {
+      "museum": "Science Hall",
+      "season": "Autumn",
+      "visitors": 58
+    },
+    {
+      "museum": "Science Hall",
+      "season": "Winter",
+      "visitors": 48
+    },
+    {
+      "museum": "Natural History",
+      "season": "Spring",
+      "visitors": 55
+    },
+    {
+      "museum": "Natural History",
+      "season": "Summer",
+      "visitors": 85
+    },
+    {
+      "museum": "Natural History",
+      "season": "Autumn",
+      "visitors": 54
+    },
+    {
+      "museum": "Natural History",
+      "season": "Winter",
+      "visitors": 38
+    },
+    {
+      "museum": "Modern Art",
+      "season": "Spring",
+      "visitors": 34
+    },
+    {
+      "museum": "Modern Art",
+      "season": "Summer",
+      "visitors": 51
+    },
+    {
+      "museum": "Modern Art",
+      "season": "Autumn",
+      "visitors": 32
+    },
+    {
+      "museum": "Modern Art",
+      "season": "Winter",
+      "visitors": 23
+    },
+    {
+      "museum": "Maritime",
+      "season": "Spring",
+      "visitors": 22
+    },
+    {
+      "museum": "Maritime",
+      "season": "Summer",
+      "visitors": 43
+    },
+    {
+      "museum": "Maritime",
+      "season": "Autumn",
+      "visitors": 23
+    },
+    {
+      "museum": "Maritime",
+      "season": "Winter",
+      "visitors": 15
+    }
+  ],
+  "encode": {
+    "x": "museum",
+    "y": "visitors",
+    "color": "season"
+  },
+  "transform": [
+    {
+      "type": "dodgeX"
+    }
+  ],
+  "scale": {
+    "color": {
+      "range": [
+        "#7bc96f",
+        "#f6c445",
+        "#e0803a",
+        "#5b8ff9"
+      ]
+    }
+  },
+  "axis": {
+    "x": {
+      "title": false
+    },
+    "y": {
+      "title": "Visitors (thousands)"
+    }
+  },
+  "legend": {
+    "color": {
+      "position": "top",
+      "layout": {
+        "justifyContent": "center"
+      }
+    }
+  },
+  "style": {
+    "radiusTopLeft": 3,
+    "radiusTopRight": 3
+  },
+  "labels": [
+    {
+      "text": "visitors",
+      "position": "top",
+      "fontSize": 9,
+      "dy": -2
+    }
+  ]
+}

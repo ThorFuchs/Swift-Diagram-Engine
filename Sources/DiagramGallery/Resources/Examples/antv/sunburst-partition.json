@@ -1,0 +1,113 @@
+{
+  "type": "partition",
+  "title": {
+    "title": "Disk usage by folder",
+    "subtitle": "A partition mark on a polar coordinate, gigabytes"
+  },
+  "data": [
+    {
+      "name": "Disk",
+      "value": 518,
+      "children": [
+        {
+          "name": "Media",
+          "value": 266,
+          "children": [
+            {
+              "name": "Photos",
+              "value": 86
+            },
+            {
+              "name": "Videos",
+              "value": 142
+            },
+            {
+              "name": "Music",
+              "value": 38
+            }
+          ]
+        },
+        {
+          "name": "Applications",
+          "value": 133,
+          "children": [
+            {
+              "name": "Creative tools",
+              "value": 34
+            },
+            {
+              "name": "Developer tools",
+              "value": 41
+            },
+            {
+              "name": "Games",
+              "value": 58
+            }
+          ]
+        },
+        {
+          "name": "Documents",
+          "value": 48,
+          "children": [
+            {
+              "name": "Projects",
+              "value": 22
+            },
+            {
+              "name": "Archives",
+              "value": 17
+            },
+            {
+              "name": "Mail",
+              "value": 9
+            }
+          ]
+        },
+        {
+          "name": "System",
+          "value": 71,
+          "children": [
+            {
+              "name": "Caches",
+              "value": 14
+            },
+            {
+              "name": "Libraries",
+              "value": 26
+            },
+            {
+              "name": "Snapshots",
+              "value": 31
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "encode": {
+    "value": "value",
+    "name": "name"
+  },
+  "coordinate": {
+    "type": "polar",
+    "innerRadius": 0.2
+  },
+  "labels": [
+    {
+      "text": "name",
+      "position": "inside",
+      "fontSize": 10,
+      "transform": [
+        {
+          "type": "overflowHide"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "stroke": "#ffffff",
+    "lineWidth": 1
+  },
+  "axis": false,
+  "legend": false
+}

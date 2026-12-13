@@ -1,0 +1,176 @@
+{
+  "title": {
+    "text": "Online versus in-store orders",
+    "left": "center",
+    "top": 8,
+    "subtext": "2026, orders per month"
+  },
+  "legend": {
+    "top": 58,
+    "data": [
+      "Online",
+      "In store"
+    ]
+  },
+  "grid": {
+    "left": 60,
+    "right": 30,
+    "top": 100,
+    "bottom": 40
+  },
+  "xAxis": {
+    "type": "category",
+    "data": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
+  },
+  "yAxis": {
+    "type": "value",
+    "name": "Orders"
+  },
+  "series": [
+    {
+      "name": "Online",
+      "type": "bar",
+      "data": [
+        336,
+        360,
+        431,
+        451,
+        473,
+        455,
+        455,
+        455,
+        424,
+        440,
+        515,
+        573
+      ],
+      "itemStyle": {
+        "color": {
+          "type": "linear",
+          "x": 0,
+          "y": 0,
+          "x2": 0,
+          "y2": 1,
+          "colorStops": [
+            {
+              "offset": 0,
+              "color": "#5470c6"
+            },
+            {
+              "offset": 1,
+              "color": "#91a7ff"
+            }
+          ]
+        },
+        "borderRadius": [
+          4,
+          4,
+          0,
+          0
+        ]
+      },
+      "markPoint": {
+        "data": [
+          {
+            "type": "max",
+            "name": "Peak"
+          },
+          {
+            "type": "min",
+            "name": "Low"
+          }
+        ]
+      },
+      "markLine": {
+        "data": [
+          {
+            "type": "average",
+            "name": "Average"
+          }
+        ],
+        "lineStyle": {
+          "type": "dashed"
+        }
+      }
+    },
+    {
+      "name": "In store",
+      "type": "bar",
+      "data": [
+        464,
+        445,
+        458,
+        385,
+        363,
+        348,
+        326,
+        284,
+        305,
+        334,
+        339,
+        366
+      ],
+      "itemStyle": {
+        "color": {
+          "type": "linear",
+          "x": 0,
+          "y": 0,
+          "x2": 0,
+          "y2": 1,
+          "colorStops": [
+            {
+              "offset": 0,
+              "color": "#ee6666"
+            },
+            {
+              "offset": 1,
+              "color": "#ffb3b3"
+            }
+          ]
+        },
+        "borderRadius": [
+          4,
+          4,
+          0,
+          0
+        ]
+      },
+      "markPoint": {
+        "data": [
+          {
+            "type": "max",
+            "name": "Peak"
+          },
+          {
+            "type": "min",
+            "name": "Low"
+          }
+        ]
+      },
+      "markLine": {
+        "data": [
+          {
+            "type": "average",
+            "name": "Average"
+          }
+        ],
+        "lineStyle": {
+          "type": "dashed"
+        }
+      }
+    }
+  ]
+}

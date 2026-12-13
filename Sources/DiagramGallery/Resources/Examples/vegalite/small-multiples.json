@@ -1,0 +1,619 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Climate normals for six cities",
+    "subtitle": "Faceted small multiples: mean temperature with the daily range",
+    "anchor": "middle"
+  },
+  "data": {
+    "values": [
+      {
+        "station": "Reykjavík",
+        "month": "Jan",
+        "temp": 11.2,
+        "low": 6.1,
+        "high": 16.4
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Feb",
+        "temp": 11,
+        "low": 6.1,
+        "high": 15.9
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Mar",
+        "temp": 7.7,
+        "low": 1.6,
+        "high": 13.9
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Apr",
+        "temp": 6,
+        "low": 1,
+        "high": 11
+      },
+      {
+        "station": "Reykjavík",
+        "month": "May",
+        "temp": 3.2,
+        "low": -2.8,
+        "high": 9.2
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Jun",
+        "temp": 1.5,
+        "low": -4,
+        "high": 6.9
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Jul",
+        "temp": 0.8,
+        "low": -5.2,
+        "high": 6.7
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Aug",
+        "temp": 2.4,
+        "low": -2.7,
+        "high": 7.5
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Sep",
+        "temp": 2.8,
+        "low": -2.1,
+        "high": 7.8
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Oct",
+        "temp": 6.4,
+        "low": 0.9,
+        "high": 11.9
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Nov",
+        "temp": 8.1,
+        "low": 2.2,
+        "high": 14
+      },
+      {
+        "station": "Reykjavík",
+        "month": "Dec",
+        "temp": 10.8,
+        "low": 5.7,
+        "high": 16
+      },
+      {
+        "station": "Lisbon",
+        "month": "Jan",
+        "temp": 22.7,
+        "low": 16.8,
+        "high": 28.6
+      },
+      {
+        "station": "Lisbon",
+        "month": "Feb",
+        "temp": 22.2,
+        "low": 16.2,
+        "high": 28.2
+      },
+      {
+        "station": "Lisbon",
+        "month": "Mar",
+        "temp": 19.9,
+        "low": 14,
+        "high": 25.8
+      },
+      {
+        "station": "Lisbon",
+        "month": "Apr",
+        "temp": 17.7,
+        "low": 11.4,
+        "high": 24.1
+      },
+      {
+        "station": "Lisbon",
+        "month": "May",
+        "temp": 14.5,
+        "low": 9.4,
+        "high": 19.7
+      },
+      {
+        "station": "Lisbon",
+        "month": "Jun",
+        "temp": 12.1,
+        "low": 6.4,
+        "high": 17.8
+      },
+      {
+        "station": "Lisbon",
+        "month": "Jul",
+        "temp": 10.5,
+        "low": 5.4,
+        "high": 15.7
+      },
+      {
+        "station": "Lisbon",
+        "month": "Aug",
+        "temp": 11.6,
+        "low": 5.9,
+        "high": 17.3
+      },
+      {
+        "station": "Lisbon",
+        "month": "Sep",
+        "temp": 14.2,
+        "low": 7.7,
+        "high": 20.7
+      },
+      {
+        "station": "Lisbon",
+        "month": "Oct",
+        "temp": 17.5,
+        "low": 12.3,
+        "high": 22.6
+      },
+      {
+        "station": "Lisbon",
+        "month": "Nov",
+        "temp": 19.8,
+        "low": 14.5,
+        "high": 25.1
+      },
+      {
+        "station": "Lisbon",
+        "month": "Dec",
+        "temp": 22.2,
+        "low": 15.7,
+        "high": 28.7
+      },
+      {
+        "station": "Cairo",
+        "month": "Jan",
+        "temp": 29.7,
+        "low": 23.8,
+        "high": 35.6
+      },
+      {
+        "station": "Cairo",
+        "month": "Feb",
+        "temp": 27.4,
+        "low": 20.9,
+        "high": 33.9
+      },
+      {
+        "station": "Cairo",
+        "month": "Mar",
+        "temp": 24.5,
+        "low": 17.7,
+        "high": 31.3
+      },
+      {
+        "station": "Cairo",
+        "month": "Apr",
+        "temp": 22.2,
+        "low": 16.3,
+        "high": 28.1
+      },
+      {
+        "station": "Cairo",
+        "month": "May",
+        "temp": 17.5,
+        "low": 11.3,
+        "high": 23.7
+      },
+      {
+        "station": "Cairo",
+        "month": "Jun",
+        "temp": 14.8,
+        "low": 8.3,
+        "high": 21.3
+      },
+      {
+        "station": "Cairo",
+        "month": "Jul",
+        "temp": 14.5,
+        "low": 8.4,
+        "high": 20.7
+      },
+      {
+        "station": "Cairo",
+        "month": "Aug",
+        "temp": 14.7,
+        "low": 8.9,
+        "high": 20.5
+      },
+      {
+        "station": "Cairo",
+        "month": "Sep",
+        "temp": 17.4,
+        "low": 10.4,
+        "high": 24.4
+      },
+      {
+        "station": "Cairo",
+        "month": "Oct",
+        "temp": 20.9,
+        "low": 15.1,
+        "high": 26.6
+      },
+      {
+        "station": "Cairo",
+        "month": "Nov",
+        "temp": 25.3,
+        "low": 18.4,
+        "high": 32.1
+      },
+      {
+        "station": "Cairo",
+        "month": "Dec",
+        "temp": 28.7,
+        "low": 22.4,
+        "high": 35.1
+      },
+      {
+        "station": "Singapore",
+        "month": "Jan",
+        "temp": 27.8,
+        "low": 23.6,
+        "high": 31.9
+      },
+      {
+        "station": "Singapore",
+        "month": "Feb",
+        "temp": 28.3,
+        "low": 23.6,
+        "high": 32.9
+      },
+      {
+        "station": "Singapore",
+        "month": "Mar",
+        "temp": 27.7,
+        "low": 23.4,
+        "high": 31.9
+      },
+      {
+        "station": "Singapore",
+        "month": "Apr",
+        "temp": 28.3,
+        "low": 24,
+        "high": 32.5
+      },
+      {
+        "station": "Singapore",
+        "month": "May",
+        "temp": 27.8,
+        "low": 24.3,
+        "high": 31.4
+      },
+      {
+        "station": "Singapore",
+        "month": "Jun",
+        "temp": 27,
+        "low": 23.4,
+        "high": 30.6
+      },
+      {
+        "station": "Singapore",
+        "month": "Jul",
+        "temp": 27.5,
+        "low": 23,
+        "high": 32
+      },
+      {
+        "station": "Singapore",
+        "month": "Aug",
+        "temp": 26.7,
+        "low": 22,
+        "high": 31.3
+      },
+      {
+        "station": "Singapore",
+        "month": "Sep",
+        "temp": 26.7,
+        "low": 23.1,
+        "high": 30.2
+      },
+      {
+        "station": "Singapore",
+        "month": "Oct",
+        "temp": 27.5,
+        "low": 23.7,
+        "high": 31.4
+      },
+      {
+        "station": "Singapore",
+        "month": "Nov",
+        "temp": 28,
+        "low": 24.2,
+        "high": 31.9
+      },
+      {
+        "station": "Singapore",
+        "month": "Dec",
+        "temp": 29.1,
+        "low": 25.1,
+        "high": 33.1
+      },
+      {
+        "station": "Sydney",
+        "month": "Jan",
+        "temp": 13.8,
+        "low": 11.2,
+        "high": 16.4
+      },
+      {
+        "station": "Sydney",
+        "month": "Feb",
+        "temp": 14.4,
+        "low": 12.7,
+        "high": 16.1
+      },
+      {
+        "station": "Sydney",
+        "month": "Mar",
+        "temp": 14.7,
+        "low": 11.9,
+        "high": 17.5
+      },
+      {
+        "station": "Sydney",
+        "month": "Apr",
+        "temp": 17.3,
+        "low": 15.1,
+        "high": 19.5
+      },
+      {
+        "station": "Sydney",
+        "month": "May",
+        "temp": 21,
+        "low": 19.3,
+        "high": 22.7
+      },
+      {
+        "station": "Sydney",
+        "month": "Jun",
+        "temp": 22.3,
+        "low": 19.9,
+        "high": 24.6
+      },
+      {
+        "station": "Sydney",
+        "month": "Jul",
+        "temp": 23.4,
+        "low": 21.1,
+        "high": 25.8
+      },
+      {
+        "station": "Sydney",
+        "month": "Aug",
+        "temp": 22.6,
+        "low": 20.4,
+        "high": 24.8
+      },
+      {
+        "station": "Sydney",
+        "month": "Sep",
+        "temp": 20.4,
+        "low": 18.3,
+        "high": 22.6
+      },
+      {
+        "station": "Sydney",
+        "month": "Oct",
+        "temp": 18.7,
+        "low": 16.1,
+        "high": 21.2
+      },
+      {
+        "station": "Sydney",
+        "month": "Nov",
+        "temp": 15.6,
+        "low": 12.8,
+        "high": 18.4
+      },
+      {
+        "station": "Sydney",
+        "month": "Dec",
+        "temp": 13.3,
+        "low": 11.4,
+        "high": 15.1
+      },
+      {
+        "station": "Montréal",
+        "month": "Jan",
+        "temp": 20.5,
+        "low": 11.4,
+        "high": 29.6
+      },
+      {
+        "station": "Montréal",
+        "month": "Feb",
+        "temp": 18.8,
+        "low": 9.5,
+        "high": 28
+      },
+      {
+        "station": "Montréal",
+        "month": "Mar",
+        "temp": 13.7,
+        "low": 5.5,
+        "high": 22
+      },
+      {
+        "station": "Montréal",
+        "month": "Apr",
+        "temp": 4.7,
+        "low": -3.8,
+        "high": 13.2
+      },
+      {
+        "station": "Montréal",
+        "month": "May",
+        "temp": -1.5,
+        "low": -10.3,
+        "high": 7.3
+      },
+      {
+        "station": "Montréal",
+        "month": "Jun",
+        "temp": -8,
+        "low": -17,
+        "high": 1
+      },
+      {
+        "station": "Montréal",
+        "month": "Jul",
+        "temp": -9.6,
+        "low": -18.4,
+        "high": -0.7
+      },
+      {
+        "station": "Montréal",
+        "month": "Aug",
+        "temp": -7.8,
+        "low": -16.7,
+        "high": 1.1
+      },
+      {
+        "station": "Montréal",
+        "month": "Sep",
+        "temp": -1.6,
+        "low": -9.9,
+        "high": 6.7
+      },
+      {
+        "station": "Montréal",
+        "month": "Oct",
+        "temp": 5.5,
+        "low": -3.8,
+        "high": 14.8
+      },
+      {
+        "station": "Montréal",
+        "month": "Nov",
+        "temp": 12.9,
+        "low": 3.8,
+        "high": 22
+      },
+      {
+        "station": "Montréal",
+        "month": "Dec",
+        "temp": 18.2,
+        "low": 8.9,
+        "high": 27.4
+      }
+    ]
+  },
+  "facet": {
+    "field": "station",
+    "type": "nominal",
+    "title": null,
+    "header": {
+      "labelFontSize": 13,
+      "labelFontWeight": "bold"
+    }
+  },
+  "columns": 3,
+  "spec": {
+    "width": 170,
+    "height": 120,
+    "encoding": {
+      "x": {
+        "field": "month",
+        "type": "ordinal",
+        "sort": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "title": null,
+        "axis": {
+          "labelExpr": "substring(datum.label, 0, 1)",
+          "labelAngle": 0
+        }
+      }
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "area",
+          "opacity": 0.3,
+          "interpolate": "monotone"
+        },
+        "encoding": {
+          "y": {
+            "field": "low",
+            "type": "quantitative",
+            "title": "Temperature (°C)"
+          },
+          "y2": {
+            "field": "high"
+          },
+          "color": {
+            "field": "station",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "scheme": "tableau10"
+            }
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "interpolate": "monotone",
+          "point": {
+            "size": 16,
+            "filled": true
+          }
+        },
+        "encoding": {
+          "y": {
+            "field": "temp",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "station",
+            "type": "nominal",
+            "legend": null
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "rule",
+          "color": "#999999",
+          "strokeDash": [
+            2,
+            2
+          ]
+        },
+        "encoding": {
+          "y": {
+            "datum": 0
+          }
+        }
+      }
+    ]
+  }
+}
