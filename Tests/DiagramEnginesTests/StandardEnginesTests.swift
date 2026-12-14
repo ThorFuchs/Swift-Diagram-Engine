@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Diagrams
+import DiagramEngines
+import Foundation
+import Testing
+
+/// Draws a small diagram with every linked engine. WebKit and the
+/// JavaScriptCore engines run one at a time.
+@MainActor
+@Suite(.serialized)
+struct StandardEnginesTests {
+    static let samples: [DiagramLanguage: String] = [
+        .mermaid: """
+            flowchart LR
+                A[Write] --> B{Leave block?}
+                B -->|yes| C[Render]
+            """,
+        .vegaLite: """
+            {"data": {"values": [{"a": "A", "b": 28}, {"a": "B", "b": 55}]},
+             "mark": "bar",
+             "encoding": {"x": {"field": "a", "type": "nominal"}, "y": {"field": "b", "type": "quantitative"}}}
+            """,
+        .echarts: """
+            {"xAxis": {"data": ["Mon", "Tue", "Wed"]}, "yAxis": {}, "series": [{"type": "bar", "data": [5, 20, 36]}]}
+            """,
+        .g2: """
+            {"type": "interval", "data": [{"genre": "Sports", "sold": 275}, {"genre": "Strategy", "sold": 115}],
+             "encode": {"x": "genre", "y": "sold"}}
+            """,
+        .graphviz: "digraph G { source -> parse -> render }",
+        .plantUML: """
+            @startuml
+            Reader -> App : Open
+            @enduml
+            """,
+    ]
+
+    static let broken: [DiagramLanguage: String] = [
+        .mermaid: "flowchart LR\n  A --> -->",
+        .vegaLite: "{\"mark\": ",
+        .echarts: "{\"series\": [",
+        .g2: "{\"type\": ",
+        .graphviz: "digraph G { a -> }",
+        .plantUML: "@startuml\nthis is not plantuml ->\n@enduml",
+    ]
+
+    let registry = DiagramRegistry.standard()
+
+    @Test func registersTheLinkedEngines() {
+        let languages = registry.languages
+        #expect(languages.first == .mermaid)
+        #expect(languages.contains(.vegaLite))
+        #expect(languages.contains(.echarts))
+        #if os(macOS) || os(iOS)
+        #expect(languages.contains(.g2))
+        #endif
+        #expect(registry.language(forFence: "mermaid") == .mermaid)
+        #expect(registry.language(forFence: "vega-lite") == .vegaLite)
+        #expect(registry.language(forFence: "echarts") == .echarts)
+        #expect(registry.language(forFileName: "chart.vl.json") == .vegaLite)
+        #expect(registry.language(forFileName: "flow.mmd") == .mermaid)
+        #expect(registry.language(forFileName: "data.json") == nil)
+        for descriptor in registry.descriptors {
+            #expect(!descriptor.engineVersion.isEmpty)
+            #expect(!descriptor.upstreamVersion.isEmpty)
+            #expect(descriptor.maximumSourceLength > 0)
+        }
+    }
+
+    @Test(arguments: [DiagramAppearance.light, .dark])
+    func rendersEveryLinkedLanguage(appearance: DiagramAppearance) async throws {
+        for language in registry.languages {
+            let source = try #require(Self.samples[language], "no sample for \(language)")
+            let request = DiagramRequest(language: language, source: source, appearance: appearance)
+            let artwork = try await registry.render(request)
+            #expect(artwork.language == language)
+            #expect(artwork.width > 0 && artwork.height > 0, "\(language)")
+            #expect(artwork.pdf.starts(with: Data("%PDF".utf8)), "\(language)")
+            #expect(artwork.engineVersion == registry.descriptor(for: language)?.engineVersion, "\(language)")
+            if case .success(let cached)? = registry.cached(request) {
+                #expect(cached == artwork, "\(language)")
+            }
+        }
+    }
+
+    @Test func reportsParseErrors() async throws {
+        for language in registry.languages {
+            let source = try #require(Self.broken[language])
+            do {
+                _ = try await registry.render(DiagramRequest(language: language, source: source))
+                Issue.record("\(language) accepted a broken source")
+            } catch let error as DiagramError {
+                guard case .parse(let diagnostic) = error else {
+                    Issue.record("\(language): expected a parse error, got \(error)")
+                    continue
+                }
+                #expect(!diagnostic.message.isEmpty, "\(language)")
+            }
+        }
+    }
+
+    @Test func rejectsTooLongSources() async throws {
+        let descriptor = try #require(registry.descriptor(for: .mermaid))
+        let source = "flowchart LR\n" + String(repeating: "A-->B\n", count: descriptor.maximumSourceLength / 6 + 1)
+        await #expect(throws: DiagramError.tooLong(limit: descriptor.maximumSourceLength)) {
+            try await registry.render(DiagramRequest(language: .mermaid, source: source))
+        }
+    }
+
+    @Test func chartSizeReachesTheChartEngines() async throws {
+        let source = try #require(Self.samples[.echarts])
+        let small = try await registry.render(DiagramRequest(language: .echarts, source: source,
+                                                             chartSize: DiagramSize(width: 300, height: 200)))
+        #expect(abs(small.width - 300) < 1 && abs(small.height - 200) < 1)
+    }
+
+    @Test func pngHasTheArtworkSize() async throws {
+        let artwork = try await registry.render(DiagramRequest(language: .vegaLite, source: Self.samples[.vegaLite]!))
+        let png = try artwork.png(scale: 2)
+        let provider = try #require(CGDataProvider(data: png as CFData))
+        let image = try #require(CGImage(pngDataProviderSource: provider, decode: nil, shouldInterpolate: false,
+                                         intent: .defaultIntent))
+        #expect(image.width == Int((artwork.width * 2).rounded(.up)))
+        #expect(throws: DiagramError.self) { try artwork.png(scale: 0) }
+    }
+
+    @Test func artworkIsCodable() async throws {
+        let artwork = try await registry.render(DiagramRequest(language: .echarts, source: Self.samples[.echarts]!))
+        let decoded = try JSONDecoder().decode(DiagramArtwork.self, from: JSONEncoder().encode(artwork))
+        #expect(decoded == artwork)
+    }
+}
