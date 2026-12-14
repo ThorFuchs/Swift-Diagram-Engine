@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  apple:
+    name: Apple platforms / Xcode 27.2
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcodebuild -version | grep -Fx 'Xcode 27.2'
+      - name: Resolve dependencies
+        run: swift package resolve && cat Package.resolved
+      - name: Test macOS
+        run: swift test
+      - name: Build macOS release
+        run: swift build -c release
+      - name: Build iOS simulator
+        run: >-
+          xcodebuild build -scheme Swift-Diagrams-Package
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+      - name: Build visionOS simulator
+        run: >-
+          xcodebuild build -scheme Swift-Diagrams-Package
+          -destination 'generic/platform=visionOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
