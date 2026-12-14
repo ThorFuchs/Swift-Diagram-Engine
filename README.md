@@ -13,10 +13,10 @@ points and the engine version.
 
 | Language | Fence | Files | Engine package | Status |
 | --- | --- | --- | --- | --- |
-| Mermaid | `mermaid` | `.mmd`, `.mermaid` | [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | linked |
-| Vega-Lite | `vega-lite` | `.vl.json` | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | linked (revision pin) |
-| ECharts | `echarts` | `.echarts.json` | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | linked |
-| AntV G2 | `g2` | `.g2.json` | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | linked on macOS and iOS (revision pin) |
+| Mermaid | `mermaid` | `.mmd`, `.mermaid` | [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | linked, 0.4.x |
+| Vega-Lite | `vega-lite` | `.vl.json` | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | linked, 0.1.x |
+| ECharts | `echarts` | `.echarts.json` | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | linked, 0.2.x |
+| AntV G2 | `g2` | `.g2.json` | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | linked on macOS and iOS, 0.1.x |
 | Graphviz | `dot`, `graphviz` | `.dot`, `.gv` | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | adapter ready, waits for the first release |
 | PlantUML | `plantuml` | `.puml`, `.plantuml`, … | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | adapter ready, waits for Swift-GraphViz |
 
@@ -80,9 +80,10 @@ Swift-VectorKit's Rust bridge and are macOS and iOS only.
 
 ## Releasing
 
-A versioned package can't depend on a revision. Before Swift-Diagrams 0.1.0
-is tagged, Swift-Vega-Lite and Swift-AntV need releases and their pins in
-`Package.swift` become `from:` requirements.
+Every engine is required as a released version with a minor-compatible
+range (`.upToNextMinor`), because the engines are pre-1.0. Moving to an
+engine's next minor is a change here, released as a new Swift-Diagrams
+version. Swift-GraphViz and Swift-PlantUML join with their first releases.
 
 ## Related projects
 

@@ -10,9 +10,8 @@ import PackageDescription
 // - `DiagramEngines` links the engines and adapts each one to the protocol.
 //   Apps depend on it and call `DiagramRegistry.standard()`.
 //
-// Engines that have no release yet are pinned to a tested revision. Before
-// Swift-Diagrams is tagged, every pin must become a `from:` requirement,
-// because a versioned package can't depend on a revision.
+// Every engine is a released version with a minor-compatible range: the
+// engines are pre-1.0, so a new minor may change their API or output.
 // Swift-GraphViz and Swift-PlantUML join with the first Swift-GraphViz
 // release, whose prebuilt bridge they need; their adapters are already in
 // `DiagramEngines` behind `#if canImport`.
@@ -24,14 +23,12 @@ let package = Package(
         .library(name: "DiagramEngines", targets: ["DiagramEngines"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.1.0"),
-        // No release yet: main as of 2026-12-14 (CI green).
-        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", revision: "167a5d7055d6bf827bffe61833fd8e4d4b1a0ac2"),
-        // No release yet: claude/initial-engine as of 2026-12-14 (CI green).
-        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", revision: "c136863aee21a1d4b1c218ba51744d5995090ee0"),
-        // .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.1.0"),
-        // .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", .upToNextMinor(from: "0.1.0")),
+        // .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.1.0")),
+        // .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
         .target(name: "Diagrams"),
