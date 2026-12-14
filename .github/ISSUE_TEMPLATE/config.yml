@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/ThorFuchs/Swift-Diagrams/security/advisories/new
+    about: Please keep security-sensitive details out of public issues.
+  - name: A diagram draws wrongly
+    url: https://github.com/ThorFuchs/Swift-Diagrams#related-projects
+    about: Rendering problems usually belong to the engine package for that language.
