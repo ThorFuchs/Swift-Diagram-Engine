@@ -1,5 +1,10 @@
 # Swift Diagram Gallery
 
+[![CI](https://github.com/ThorFuchs/Swift-Diagram-Gallery/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/Swift-Diagram-Gallery/actions/workflows/ci.yml)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://www.swift.org)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%2027-lightgrey.svg)](#running-it)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 A macOS 27 app that shows every engine of the Swift diagram family side by
 side, drawn live on the Mac, in Liquid Glass: a gallery of examples for each
 engine and a playground to write your own.
@@ -105,6 +110,30 @@ python3 Scripts/sync-examples.py --check            # is the gallery up to date?
 `swift test` draws every example with its engine. In the app, the middle column
 shows each type with its three examples and a tier badge, and the toolbar
 narrows the list to one tier.
+
+## Related projects
+
+The gallery is the demo app of the Swift diagram family. Each engine package
+owns its examples; [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams)
+puts the engines behind one API.
+
+| Package | What it is |
+| --- | --- |
+| [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) | One API for every engine below: a registry that finds the engine by fence or file extension, shared request, artwork and error types, and the adapters. Apps that show more than one kind of diagram depend on this. |
+| [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | Mermaid diagrams (flowcharts, sequence, class, state, Gantt and more), drawn by bundled Mermaid in offscreen WebKit. |
+| [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | PlantUML diagrams, drawn by PlantUML's JavaScript build in JavaScriptCore with Graphviz from Swift-GraphViz. |
+| [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | DOT graphs with all eight Graphviz layout engines, from a Rust port of Graphviz linked into the app. |
+| [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | Vega-Lite charts from JSON, drawn in JavaScriptCore. |
+| [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | Apache ECharts charts from JSON, drawn in JavaScriptCore. |
+| [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | AntV G2 charts from JSON, drawn in JavaScriptCore. |
+| [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit) | SVG to vector PDF and PNG without WebKit; the shared rendering core of the engines. |
+
+Also in the gallery:
+
+| Package | Relationship |
+| --- | --- |
+| [Swift-KaTeX](https://github.com/ThorFuchs/Swift-KaTeX) | TeX mathematics for SwiftUI, shown in the gallery's KaTeX section. |
+| [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) | The code editor under every drawing, with the diagram grammars. |
 
 ## License
 

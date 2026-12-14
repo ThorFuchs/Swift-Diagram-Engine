@@ -22,7 +22,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", branch: "claude/example-catalog"),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", branch: "claude/example-catalog"),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", branch: "claude/example-catalog"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", branch: "claude/diagram-grammars"),
+        // The diagram grammars shipped in 1.6.0.
+        .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
         // Swift-GraphViz and Swift-PlantUML join with the first Swift-GraphViz
         // release, whose bridge download they need:
         // .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.1.0"),
