@@ -12,8 +12,7 @@ import PackageDescription
 //
 // Every engine is a released version with a minor-compatible range: the
 // engines are pre-1.0, so a new minor may change their API or output.
-// Swift-GraphViz and Swift-PlantUML join with the first Swift-GraphViz
-// release, whose prebuilt bridge they need; their adapters are already in
+// Swift-PlantUML joins with its first release; its adapter is already in
 // `DiagramEngines` behind `#if canImport`.
 let package = Package(
     name: "Swift-Diagrams",
@@ -27,7 +26,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", .upToNextMinor(from: "0.1.0")),
-        // .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.1.0")),
         // .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
@@ -41,7 +40,7 @@ let package = Package(
                 .product(name: "VegaLite", package: "Swift-Vega-Lite"),
                 // Swift-AntV links Swift-VectorKit's Rust bridge, which has no visionOS build.
                 .product(name: "AntV", package: "Swift-AntV", condition: .when(platforms: [.macOS, .iOS])),
-                // .product(name: "GraphViz", package: "Swift-GraphViz", condition: .when(platforms: [.macOS, .iOS])),
+                .product(name: "GraphViz", package: "Swift-GraphViz", condition: .when(platforms: [.macOS, .iOS])),
                 // .product(name: "PlantUML", package: "Swift-PlantUML", condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),
