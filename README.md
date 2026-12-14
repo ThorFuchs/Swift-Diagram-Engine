@@ -23,6 +23,17 @@ points and the engine version.
 Every engine runs locally and offline; see each package for its host,
 security model and limits.
 
+## Installation
+
+Add the package to `Package.swift`:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Diagrams.git", from: "0.1.0"),
+```
+
+and add `DiagramEngines` to an app target, or only `Diagrams` to a package
+that routes diagrams without linking the engines.
+
 ## Products
 
 - **`Diagrams`**: the engine-free core. `DiagramLanguage`, `DiagramRequest`,
@@ -80,10 +91,8 @@ Swift-VectorKit's Rust bridge and are macOS and iOS only.
 
 ## Releasing
 
-Every engine is required as a released version with a minor-compatible
-range (`.upToNextMinor`), because the engines are pre-1.0. Moving to an
-engine's next minor is a change here, released as a new Swift-Diagrams
-version. Swift-GraphViz and Swift-PlantUML join with their first releases.
+Every engine is required as a released version with a minor-compatible range;
+see [RELEASING.md](RELEASING.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Related projects
 
@@ -110,6 +119,13 @@ Users and neighbours:
 | [SwiftUI-MD](https://github.com/ThorFuchs/SwiftUI-MD) | Markdown views for SwiftUI that draw diagram code fences. |
 | [Swift-MD](https://github.com/ThorFuchs/Swift-MD) | A Swift Markdown compiler with HTML and document export. |
 | [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) | Syntax highlighting and a code editor, with grammars for the diagram languages. |
+
+## Contributing and support
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, ask
+questions and report bugs as described in [SUPPORT.md](SUPPORT.md), and report
+vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Everyone
+taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 
