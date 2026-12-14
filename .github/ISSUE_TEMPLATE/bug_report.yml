@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem with the gallery app.
+labels: [bug]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The engine, the example or source, and the steps in the app.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Gallery commit, macOS and Xcode versions.
+    validations:
+      required: true

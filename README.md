@@ -135,6 +135,13 @@ Also in the gallery:
 | [Swift-KaTeX](https://github.com/ThorFuchs/Swift-KaTeX) | TeX mathematics for SwiftUI, shown in the gallery's KaTeX section. |
 | [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) | The code editor under every drawing, with the diagram grammars. |
 
+## Contributing and support
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, ask
+questions and report bugs as described in [SUPPORT.md](SUPPORT.md), and report
+vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Everyone
+taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
 Apache License 2.0. The examples are original to the Swift diagram family
