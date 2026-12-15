@@ -17,7 +17,7 @@ points and the engine version.
 | Vega-Lite | `vega-lite` | `.vl.json` | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | linked, 0.1.x |
 | ECharts | `echarts` | `.echarts.json` | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | linked, 0.2.x |
 | AntV G2 | `g2` | `.g2.json` | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | linked on macOS and iOS, 0.1.x |
-| Graphviz | `dot`, `graphviz` | `.dot`, `.gv` | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | adapter ready, waits for the first release |
+| Graphviz | `dot`, `graphviz` | `.dot`, `.gv` | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | linked on macOS and iOS, 0.1.x |
 | PlantUML | `plantuml` | `.puml`, `.plantuml`, … | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | adapter ready, waits for Swift-GraphViz |
 
 Every engine runs locally and offline; see each package for its host,

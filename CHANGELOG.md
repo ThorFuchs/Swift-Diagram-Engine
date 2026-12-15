@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (0.2.0)
+
+- Graphviz: Swift-GraphViz 0.1.x is linked on macOS and iOS (`dot` and
+  `graphviz` fences, `.dot` and `.gv` files). Graphs are drawn for a light
+  background.
+
 ## 0.1.0
 
 - Engines: Swift-Mermaid 0.4.x, Swift-ECharts 0.2.x, Swift-Vega-Lite 0.1.x and
