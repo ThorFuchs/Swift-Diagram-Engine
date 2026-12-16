@@ -94,6 +94,23 @@ Swift-VectorKit's Rust bridge and are macOS and iOS only.
 Every engine is required as a released version with a minor-compatible range;
 see [RELEASING.md](RELEASING.md) and [CHANGELOG.md](CHANGELOG.md).
 
+## Security and limits
+
+Swift-Diagrams draws nothing itself: every source goes to its engine package,
+which treats it as data, rejects references to files and the network, and
+bounds its size and work. Each engine documents its safeguards in its own
+security guide (see [Related projects](#related-projects)). The registry adds
+exact name matching for fences and file extensions and rejects conflicting
+registrations. Report vulnerabilities privately as described in
+[SECURITY.md](SECURITY.md).
+
+## Documentation
+
+The DocC reference and guides (getting started, errors and caching, adding an
+engine) are published on the
+[Swift Package Index](https://swiftpackageindex.com/ThorFuchs/Swift-Diagrams).
+In Xcode, choose **Product > Build Documentation** to browse them locally.
+
 ## Related projects
 
 Swift-Diagrams is the consolidation layer of the Swift diagram family: it
