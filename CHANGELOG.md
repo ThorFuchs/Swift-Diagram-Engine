@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (0.2.0)
+## 0.3.0
+
+- PlantUML: Swift-PlantUML 0.1.x is linked on macOS and iOS (`plantuml`
+  fence, `.puml`, `.plantuml`, `.pu`, `.iuml` and `.wsd` files).
+- Engine floors raised to the patch releases: Swift-Mermaid 0.4.1,
+  Swift-ECharts 0.2.1, Swift-Vega-Lite 0.1.1 and Swift-AntV 0.1.1.
+
+## 0.2.0
 
 - Graphviz: Swift-GraphViz 0.1.x is linked on macOS and iOS (`dot` and
   `graphviz` fences, `.dot` and `.gv` files). Graphs are drawn for a light
