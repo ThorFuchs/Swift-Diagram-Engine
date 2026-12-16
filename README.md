@@ -13,12 +13,12 @@ points and the engine version.
 
 | Language | Fence | Files | Engine package | Status |
 | --- | --- | --- | --- | --- |
-| Mermaid | `mermaid` | `.mmd`, `.mermaid` | [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | linked, 0.4.x |
-| Vega-Lite | `vega-lite` | `.vl.json` | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | linked, 0.1.x |
-| ECharts | `echarts` | `.echarts.json` | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | linked, 0.2.x |
-| AntV G2 | `g2` | `.g2.json` | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | linked on macOS and iOS, 0.1.x |
+| Mermaid | `mermaid` | `.mmd`, `.mermaid` | [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | linked, 0.4.x (from 0.4.1) |
+| Vega-Lite | `vega-lite` | `.vl.json` | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | linked, 0.1.x (from 0.1.1) |
+| ECharts | `echarts` | `.echarts.json` | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | linked, 0.2.x (from 0.2.1) |
+| AntV G2 | `g2` | `.g2.json` | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | linked on macOS and iOS, 0.1.x (from 0.1.1) |
 | Graphviz | `dot`, `graphviz` | `.dot`, `.gv` | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | linked on macOS and iOS, 0.1.x |
-| PlantUML | `plantuml` | `.puml`, `.plantuml`, … | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | adapter ready, waits for Swift-GraphViz |
+| PlantUML | `plantuml` | `.puml`, `.plantuml`, … | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | linked on macOS and iOS, 0.1.x |
 
 Every engine runs locally and offline; see each package for its host,
 security model and limits.
@@ -28,7 +28,7 @@ security model and limits.
 Add the package to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Diagrams.git", from: "0.1.0"),
+.package(url: "https://github.com/ThorFuchs/Swift-Diagrams.git", .upToNextMinor(from: "0.3.0")),
 ```
 
 and add `DiagramEngines` to an app target, or only `Diagrams` to a package

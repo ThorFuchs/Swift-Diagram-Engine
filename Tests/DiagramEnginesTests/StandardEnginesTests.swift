@@ -54,6 +54,11 @@ struct StandardEnginesTests {
         #expect(languages.contains(.echarts))
         #if os(macOS) || os(iOS)
         #expect(languages.contains(.g2))
+        #expect(languages.contains(.graphviz))
+        #expect(languages.contains(.plantUML))
+        #expect(registry.language(forFence: "dot") == .graphviz)
+        #expect(registry.language(forFence: "plantuml") == .plantUML)
+        #expect(registry.language(forFileName: "flow.puml") == .plantUML)
         #endif
         #expect(registry.language(forFence: "mermaid") == .mermaid)
         #expect(registry.language(forFence: "vega-lite") == .vegaLite)

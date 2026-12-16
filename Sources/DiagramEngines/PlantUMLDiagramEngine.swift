@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compiled once Package.swift links Swift-PlantUML (after Swift-GraphViz's first release).
+// Swift-PlantUML is linked on macOS and iOS only.
 #if canImport(PlantUML)
 import CoreGraphics
 import Diagrams
