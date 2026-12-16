@@ -1,5 +1,0 @@
-{
- "t1": {"type":"text","data":[{"x":1,"y":1,"t":"Hello"}],"encode":{"x":"x","y":"y","text":"t"}},
- "t2": {"type":"text","style":{"text":"Hello","x":"50%","y":"50%"}},
- "t3": {"type":"view","children":[{"type":"text","data":[{"x":1,"y":1,"t":"Hello"}],"encode":{"x":"x","y":"y","text":"t"}}]}
-}

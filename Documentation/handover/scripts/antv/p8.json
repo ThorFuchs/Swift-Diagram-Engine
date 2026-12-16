@@ -1,5 +1,0 @@
-{
- "lab1": {"type":"interval","data":[{"x":"a","y":3},{"x":"b","y":5}],"encode":{"x":"x","y":"y"},"labels":[{"text":"y","position":"top"}]},
- "lab2": {"type":"interval","data":[{"x":"a","y":3},{"x":"b","y":5}],"encode":{"x":"x","y":"y"},"labels":[{"text":"y","position":"top","textBaseline":"bottom","dy":-4}]},
- "rad": {"type":"interval","data":[{"x":"a","y":3,"s":"p"},{"x":"a","y":5,"s":"q"}],"encode":{"x":"x","y":"y","color":"s"},"transform":[{"type":"dodgeX"}],"style":{"radiusTopLeft":8,"radiusTopRight":8}}
-}

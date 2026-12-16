@@ -1,1 +1,0 @@
-{"title":{"text":"First line\nSecond line"},"series":[{"type":"pie","data":[{"name":"A\nB","value":1},{"name":"C","value":2}],"label":{"formatter":"{b}\n{d}%"}}]}
