@@ -1,0 +1,16 @@
+agentflow-beta TB
+    flow planner["Trip planner"]
+        request["Traveller request"]@{ shape: input }
+        plan["Draft an itinerary"]@{ shape: task }
+        weather["Check the forecast"]@{ shape: tool }
+        trains["Look up trains"]@{ shape: tool }
+        fits{"Fits the budget?"}@{ shape: decision }
+        guide["Travel guide notes"]@{ shape: refdoc }
+        send["Send the plan"]@{ shape: action }
+        request --> plan
+        guide -- informs --> plan
+        plan --> weather & trains
+        weather & trains --> fits
+        fits -- no --> plan
+        fits -- yes --> send
+    end

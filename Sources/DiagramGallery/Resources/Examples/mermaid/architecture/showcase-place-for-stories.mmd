@@ -1,0 +1,18 @@
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#334155", "lineColor": "#4F46E5", "archEdgeColor": "#64748B", "archEdgeArrowColor": "#64748B", "archGroupBorderColor": "#A5B4FC"}, "architecture": {"iconSize": 64, "padding": 48, "fontSize": 15}}}%%
+architecture-beta
+    group studio(cloud)[Story Studio]
+    group data(database)[Data] in studio
+
+    service reader(internet)[Reader app]
+    service gateway(server)[Gateway] in studio
+    service stories(server)[Stories] in studio
+    service search(server)[Search] in studio
+    service catalog(database)[Catalogue] in data
+    service media(disk)[Media] in data
+
+    reader:R --> L:gateway
+    gateway:R --> L:stories
+    gateway:B --> T:search
+    stories:R --> L:catalog
+    stories:B --> T:media
+    search:R --> L:media

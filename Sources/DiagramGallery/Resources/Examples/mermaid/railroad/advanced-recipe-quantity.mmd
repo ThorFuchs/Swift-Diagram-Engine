@@ -1,0 +1,8 @@
+railroad-ebnf-beta
+    title A quantity in a recipe
+    quantity = number, [ unit ], [ "of" ], ingredient ;
+    number = digit, { digit }, [ ".", digit, { digit } ] | fraction ;
+    fraction = digit, "/", digit ;
+    unit = "g" | "kg" | "ml" | "cup" | "tbsp" | "tsp" ;
+    ingredient = word, { " ", word } ;
+    digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;

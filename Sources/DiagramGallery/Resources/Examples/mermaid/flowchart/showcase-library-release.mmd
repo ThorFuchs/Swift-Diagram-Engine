@@ -1,0 +1,45 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#334155", "lineColor": "#64748B", "clusterBkg": "#F8FAFC", "clusterBorder": "#CBD5E1", "edgeLabelBackground": "#FFFFFF", "titleColor": "#334155", "fontSize": "15px"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 48}}}%%
+flowchart TB
+    subgraph plan ["`**1 · Plan**`"]
+        direction LR
+        idea@{ shape: stadium, label: "Feature idea" }
+        rfc@{ shape: doc, label: "Design note" }
+        vote@{ shape: hex, label: "Maintainers agree" }
+        idea --> rfc --> vote
+    end
+    subgraph build ["`**2 · Build**`"]
+        direction LR
+        code@{ shape: rounded, label: "Implement" }
+        tests@{ shape: diam, label: "CI green?" }
+        docs@{ shape: docs, label: "Docs and examples" }
+        code --> tests
+        tests -->|yes| docs
+        tests -.->|no| code
+    end
+    subgraph land ["`**3 · Land**`"]
+        direction LR
+        review@{ shape: rounded, label: "Code review" }
+        main@{ shape: cyl, label: "main" }
+        review -->|approved| main
+    end
+    subgraph release ["`**4 · Release**`"]
+        direction LR
+        notes@{ shape: lin-doc, label: "Release notes" }
+        tag@{ shape: flag, label: "Tag v2.4" }
+        ship@{ shape: stadium, label: "Shipped" }
+        notes --> tag --> ship
+    end
+    plan ==> build ==> land ==> release
+
+    classDef indigo fill:#EEF2FF,stroke:#4F46E5,color:#312E81,stroke-width:2px
+    classDef teal fill:#F0FDFA,stroke:#0D9488,color:#134E4A,stroke-width:2px
+    classDef amber fill:#FFFBEB,stroke:#F59E0B,color:#78350F,stroke-width:2px
+    classDef coral fill:#FFF1EE,stroke:#F97362,color:#7C2D12,stroke-width:2px
+    class idea,rfc,vote indigo
+    class code,tests,docs teal
+    class review,main amber
+    class notes,tag,ship coral
+    style plan fill:#FAFAFF,stroke:#C7D2FE,stroke-dasharray:5 4
+    style build fill:#F7FEFC,stroke:#99F6E4,stroke-dasharray:5 4
+    style land fill:#FFFDF5,stroke:#FDE68A,stroke-dasharray:5 4
+    style release fill:#FFFAF9,stroke:#FECACA,stroke-dasharray:5 4

@@ -1,0 +1,45 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#1E1B4B", "secondaryColor": "#F8FAFC", "tertiaryColor": "#FFFFFF", "lineColor": "#64748B", "attributeBackgroundColorOdd": "#FFFFFF", "attributeBackgroundColorEven": "#F8FAFC", "fontSize": "15px"}, "er": {"layoutDirection": "LR", "minEntityWidth": 130}}}%%
+erDiagram
+    FESTIVAL ||--|{ STAGE : "sets up"
+    STAGE ||--o{ PERFORMANCE : hosts
+    ARTIST ||--o{ PERFORMANCE : plays
+    FESTIVAL ||--o{ TICKET : sells
+    VISITOR ||--|{ TICKET : holds
+    VISITOR }o--o{ PERFORMANCE : "saves to schedule"
+
+    FESTIVAL {
+        string name PK
+        date opens
+        date closes
+    }
+    STAGE {
+        string code PK
+        string name
+        int capacity
+    }
+    ARTIST {
+        int id PK
+        string name
+        string genre
+    }
+    PERFORMANCE {
+        int id PK
+        string stage FK
+        int artist FK
+        datetime starts
+    }
+    TICKET {
+        string barcode PK
+        string kind "day or weekend"
+    }
+    VISITOR {
+        int id PK
+        string nickname
+    }
+
+    style FESTIVAL fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px
+    style STAGE fill:#F5F3FF,stroke:#8B5CF6,stroke-width:2px
+    style PERFORMANCE fill:#FFF1EE,stroke:#F97362,stroke-width:2px
+    style ARTIST fill:#FFFBEB,stroke:#F59E0B,stroke-width:2px
+    style TICKET fill:#F0FDFA,stroke:#0D9488,stroke-width:2px
+    style VISITOR fill:#F0F9FF,stroke:#0EA5E9,stroke-width:2px

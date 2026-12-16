@@ -1,0 +1,27 @@
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryTextColor": "#334155", "lineColor": "#64748B"}}}%%
+wardley-beta
+    title A creative publishing studio
+    size [760, 500]
+    evolution Genesis -> Custom -> Product -> Commodity
+    anchor Reader [0.95, 0.55]
+    component Picture books [0.84, 0.48] label [12, -6]
+    component Storytelling [0.72, 0.18] (build)
+    component Illustration [0.66, 0.32] (build)
+    component Curation [0.6, 0.42]
+    component Printing [0.42, 0.7] (outsource)
+    component Web shop [0.48, 0.82] (buy)
+    component Storage [0.18, 0.9]
+    Reader -> Picture books
+    Picture books -> Storytelling
+    Picture books -> Illustration
+    Picture books -> Curation
+    Curation -> Web shop
+    Picture books -> Printing
+    Web shop -> Storage
+    evolve Illustration 0.5
+    pipeline Printing {
+      component Offset print [0.6]
+      component Print on demand [0.82]
+    }
+    annotation 1, [0.7, 0.1] "Our craft: keep it custom"
+    annotations [0.08, 0.05]

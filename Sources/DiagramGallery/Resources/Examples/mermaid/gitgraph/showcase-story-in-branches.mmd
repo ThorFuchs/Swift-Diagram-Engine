@@ -1,0 +1,23 @@
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15px", "git0": "#818CF8", "git1": "#2DD4BF", "git2": "#FDA4AF", "git3": "#FCD34D", "gitBranchLabel0": "#1E1B4B", "gitBranchLabel1": "#042F2E", "gitBranchLabel2": "#4C0519", "gitBranchLabel3": "#3B2A05", "commitLabelColor": "#E2E8F0", "commitLabelBackground": "#1E293B", "tagLabelColor": "#1E1B4B", "tagLabelBackground": "#C4B5FD", "tagLabelBorder": "#8B5CF6"}, "gitGraph": {"mainBranchName": "story", "showCommitLabel": true, "rotateCommitLabel": false}}}%%
+gitGraph TB:
+    commit id: "first line"
+    branch characters
+    checkout characters
+    commit id: "the fox"
+    commit id: "the owl"
+    checkout story
+    branch art
+    checkout art
+    commit id: "sketches"
+    checkout story
+    merge characters id: "meet in the woods"
+    checkout art
+    commit id: "colour pass"
+    checkout story
+    merge art id: "illustrated" tag: "draft 1"
+    branch edits
+    checkout edits
+    commit id: "tighten"
+    commit id: "new ending" type: HIGHLIGHT
+    checkout story
+    merge edits id: "final" tag: "print"

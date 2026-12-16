@@ -1,0 +1,7 @@
+C4Context
+    title Bike repair booking
+    Person(cyclist, "Cyclist", "Books a repair slot")
+    System(booking, "Booking site", "Shows free slots")
+    System_Ext(sms, "Text messages", "Sends reminders")
+    Rel(cyclist, booking, "Books a slot")
+    Rel(booking, sms, "Sends reminder")

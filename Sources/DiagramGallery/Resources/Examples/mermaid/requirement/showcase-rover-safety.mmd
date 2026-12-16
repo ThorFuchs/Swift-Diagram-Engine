@@ -1,0 +1,43 @@
+%%{init: {"theme": "base", "themeVariables": {"requirementBackground": "#EEF2FF", "requirementBorderColor": "#4F46E5", "requirementTextColor": "#312E81", "relationColor": "#64748B", "relationLabelBackground": "#FFFFFF", "relationLabelColor": "#334155", "fontSize": "14px"}}}%%
+requirementDiagram
+    direction TB
+    requirement stop_safely {
+      id: S1
+      text: "The garden rover stops within 20 cm of a person"
+      risk: high
+      verifymethod: test
+    }
+    performanceRequirement detect_fast {
+      id: S1.1
+      text: "Obstacles are detected within 100 ms"
+      risk: high
+      verifymethod: analysis
+    }
+    interfaceRequirement bumper {
+      id: S1.2
+      text: "A physical bumper cuts motor power"
+      risk: medium
+      verifymethod: inspection
+    }
+    element lidar {
+      type: "sensor"
+    }
+    element brake_ctrl {
+      type: "firmware"
+    }
+    element field_trial {
+      type: "test plan"
+    }
+
+    stop_safely - contains -> detect_fast
+    stop_safely - contains -> bumper
+    lidar - satisfies -> detect_fast
+    brake_ctrl - satisfies -> bumper
+    field_trial - verifies -> stop_safely
+
+    classDef safety fill:#FFF1EE,stroke:#F97362,color:#7C2D12,stroke-width:2px
+    classDef part fill:#F0FDFA,stroke:#0D9488,color:#134E4A,stroke-width:2px
+    classDef check fill:#FFFBEB,stroke:#F59E0B,color:#78350F,stroke-width:2px
+    class stop_safely safety
+    class lidar,brake_ctrl part
+    class field_trial check

@@ -1,0 +1,10 @@
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#312E81", "lineColor": "#64748B"}}}%%
+railroad-abnf-beta
+    title A ticket code on the island railway
+    ticket = route "-" date "-" class [ "-" extra ] ;
+    route = 2ALPHA 1*2DIGIT ;
+    date = 8DIGIT ;
+    class = "1" / "2" / "S" ;
+    extra = "BIKE" / "DOG" / "PRAM" ;
+    ALPHA = %x41-5A ;
+    DIGIT = %x30-39 ;

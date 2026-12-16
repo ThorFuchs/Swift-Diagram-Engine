@@ -1,0 +1,29 @@
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#312E81", "lineColor": "#64748B", "edgeLabelBackground": "#FFFFFF"}}}%%
+swimlane-beta TB
+    subgraph Writer
+      Idea([Find an idea])
+      Draft[Write a draft]
+    end
+    subgraph Editor
+      Review{Ready?}
+      Layout[Lay out the pages]
+    end
+    subgraph Illustrator
+      Sketch[Sketch the scenes]
+      Paint[Paint the spreads]
+    end
+    subgraph Reader
+      Discover([Discover the story])
+    end
+    Idea --> Draft --> Review
+    Review -->|not yet| Draft
+    Review -->|yes| Sketch --> Paint --> Layout --> Discover
+
+    classDef writer fill:#EEF2FF,stroke:#4F46E5,color:#312E81,stroke-width:2px
+    classDef editor fill:#FFFBEB,stroke:#F59E0B,color:#78350F,stroke-width:2px
+    classDef artist fill:#F0FDFA,stroke:#0D9488,color:#134E4A,stroke-width:2px
+    classDef reader fill:#FFF1EE,stroke:#F97362,color:#7C2D12,stroke-width:2px
+    class Idea,Draft writer
+    class Review,Layout editor
+    class Sketch,Paint artist
+    class Discover reader
