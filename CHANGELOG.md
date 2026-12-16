@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.3.0)
+## 0.3.0
 
 - PlantUML: Swift-PlantUML 0.1.x is linked on macOS and iOS (`plantuml`
   fence, `.puml`, `.plantuml`, `.pu`, `.iuml` and `.wsd` files).

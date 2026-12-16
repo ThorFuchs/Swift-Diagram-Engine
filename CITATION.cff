@@ -8,7 +8,8 @@ authors:
     family-names: Fuchs
 repository-code: https://github.com/ThorFuchs/Swift-Diagrams
 license: Apache-2.0
-version: 0.1.0
+version: 0.3.0
+date-released: 2026-12-16
 keywords:
   - swift
   - swiftui
