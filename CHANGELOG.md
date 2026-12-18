@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The engine-free core (`DiagramEngine`, `DiagramRequest`, `DiagramArtwork`,
+  `DiagramError`, `DiagramLanguage`, `DiagramRegistry`) moved unchanged to
+  Swift-DiagramKit 0.2, below the engines. `Diagrams` re-exports it, so
+  `import Diagrams` keeps working.
 - `DiagramCatalog`: the engine-independent semantic catalogue moves here from
   VizDocs. Taxonomy X06 (`model/family/profile`), 143 specimens with JSON
   Schemas, payload validation and the mapping from catalogue engines to
