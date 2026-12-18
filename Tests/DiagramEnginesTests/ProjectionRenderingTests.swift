@@ -6,13 +6,13 @@ import Diagrams
 import Testing
 
 /// The end-to-end slice: one catalogue specimen, projected by Liquid recipes
-/// onto two engines with each candidate theme, drawn by the linked engines.
+/// onto three engines with each candidate theme, drawn by the linked engines.
 @MainActor
 @Suite(.serialized)
 struct ProjectionRenderingTests {
     let registry = DiagramRegistry.standard()
 
-    @Test(arguments: ["vega-lite", "echarts"], ["editorial", "midnight"])
+    @Test(arguments: ["vega-lite", "echarts", "plot"], ["editorial", "midnight"])
     func rendersGroupedColumn(engine: String, theme: String) async throws {
         let projector = try Projector.bundled()
         let selector = try #require(ProfileSelector("keyed-measures/bar/grouped-column"))

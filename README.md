@@ -234,7 +234,7 @@ import DiagramProjection
 let projector = try Projector.bundled()
 let input = ProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
                             data: data, context: context, theme: ["theme": "midnight"])
-let projection = try await projector.project(input, engine: "vega-lite")   // or "echarts"
+let projection = try await projector.project(input, engine: "vega-lite")   // or "echarts", "plot"
 let artwork = try await DiagramRegistry.standard().render(projection.request)
 ```
 
@@ -247,4 +247,4 @@ Recipes live in `Sources/DiagramProjection/Resources/Recipes/` as
 `<specimen>.<engine>.liquid`. A recipe sees `data`, `context`, `parameters`
 and `style`, and writes every value through the `to_json` filter; unknown
 filters are errors. The first slice has one specimen
-(`keyed-measures/bar/grouped-column`) for Vega-Lite and ECharts.
+(`keyed-measures/bar/grouped-column`) for Vega-Lite, ECharts and Observable Plot.

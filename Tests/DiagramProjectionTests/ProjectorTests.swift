@@ -22,7 +22,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
     }
 
     @Test func bundledRecipesCoverTwoEngines() {
-        #expect(projector.engines(for: groupedColumn) == ["echarts", "vega-lite"])
+        #expect(projector.engines(for: groupedColumn) == ["echarts", "plot", "vega-lite"])
     }
 
     @Test func projectsGroupedColumnOntoVegaLite() async throws {
@@ -55,6 +55,17 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         #expect(option["color"]?.arrayValue?.count == 3)
     }
 
+    @Test func projectsGroupedColumnOntoPlot() async throws {
+        let projection = try await projector.project(example(), engine: "plot")
+        #expect(projection.request.language == DiagramLanguage(id: "observable-plot"))
+        let spec = try JSONValue(json: projection.request.source)
+        #expect(spec["fx"]?["domain"] == .array([.string("North"), .string("South")]))
+        #expect(spec["color"]?["range"] == .array(["#ACD2BD", "#B5D2F0", "#E9C382"].map(JSONValue.string)))
+        #expect(spec["style"]?["background"] == .string("#222D36"))
+        #expect(spec["data"]?["rows"] == projector.catalog.specimen("grouped-column")?.example.data)
+        #expect(spec["marks"]?.arrayValue?.first?["mark"] == .string("barY"))
+    }
+
     @Test func themeAndParametersChangeTheSource() async throws {
         let light = try await projector.project(example(theme: "editorial", parameters: .object(["showLegend": .bool(false), "grid": .bool(false)])),
                                                 engine: "echarts")
@@ -75,7 +86,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         input.data = .array([.object(["category": .string(label), "segment": .string("Direct"), "value": .number(1.5)])])
         input.context = .object(["categoryOrder": .array([.string(label)]), "segmentOrder": .array([.string("Direct")]),
                                  "unit": .string("€")])
-        for engine in ["vega-lite", "echarts"] {
+        for engine in ["vega-lite", "echarts", "plot"] {
             let source = try await projector.project(input, engine: engine).request.source
             let parsed = try JSONValue(json: source)
             #expect(source.contains("1.5"))

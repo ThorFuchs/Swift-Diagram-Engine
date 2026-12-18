@@ -48,6 +48,7 @@ public struct RecipeBook: Sendable {
         let names = [
             "grouped-column.vega-lite",
             "grouped-column.echarts",
+            "grouped-column.plot",
         ]
         return try RecipeBook(names.map { name in
             guard let url = Bundle.module.url(forResource: name, withExtension: "liquid", subdirectory: "Resources/Recipes")
