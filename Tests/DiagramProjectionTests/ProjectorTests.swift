@@ -96,10 +96,10 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         await #expect(throws: ProjectionError.noRecipe(specimen: "grouped-column", engine: "graphviz")) {
             try await projector.project(example(), engine: "graphviz")
         }
-        var withPlot = projector
-        withPlot.recipes.add(try Recipe(specimen: "grouped-column", engine: "plot", source: "{}"))
-        await #expect(throws: ProjectionError.engineHasNoLanguage("plot")) {
-            try await withPlot.project(example(), engine: "plot")
+        var withTemporal = projector
+        withTemporal.recipes.add(try Recipe(specimen: "grouped-column", engine: "temporal-graphics", source: "{}"))
+        await #expect(throws: ProjectionError.engineHasNoLanguage("temporal-graphics")) {
+            try await withTemporal.project(example(), engine: "temporal-graphics")
         }
         await #expect(throws: ProjectionError.unknownSelector("a/b/c")) {
             try await projector.project(ProjectionInput(selector: ProfileSelector("a/b/c")!, data: .array([])), engine: "echarts")
