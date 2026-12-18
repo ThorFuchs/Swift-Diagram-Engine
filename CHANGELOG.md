@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `DiagramProjection`: a recipe projects `keyed-measures/bar/grouped-column`
+  onto Observable Plot (Swift-Plot specifications) as well.
 - `DiagramProjection`: the first end-to-end slice from the catalogue to the
   engines. A `Projector` validates a specimen payload, fills in parameter
   defaults, resolves a DTCG theme into style roles and renders a Swift-Liquid
