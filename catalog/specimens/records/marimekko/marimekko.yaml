@@ -1,0 +1,152 @@
+schemaVersion: 0.1.0
+id: marimekko
+group: records
+family: marimekko
+name: Marimekko
+status: draft
+semantics:
+  purpose: Compare relative sizes of category populations and composition within them.
+  relations:
+  - width=whole magnitude
+  - height=conditional fraction
+  - area=joint share
+  recommendWhen:
+  - Compare relative sizes of category populations and composition within them.
+  avoidWhen:
+  - Components overlap, populations have unrelated denominators, or precise length comparison is needed.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x1:
+          description: Left cumulative share
+          type: number
+          minimum: 0
+          maximum: 1
+        x2:
+          description: Right cumulative share
+          type: number
+          minimum: 0
+          maximum: 1
+        y1:
+          description: Lower cumulative conditional share
+          type: number
+          minimum: 0
+          maximum: 1
+        y2:
+          description: Upper cumulative conditional share
+          type: number
+          minimum: 0
+          maximum: 1
+        group:
+          description: Whole identity
+          type: string
+          minLength: 1
+        component:
+          description: Part identity
+          type: string
+          minLength: 1
+      required:
+      - x1
+      - x2
+      - y1
+      - y2
+      - group
+      - component
+  constraints:
+  - Each group's x-width is its share of a common total.
+  - Each column partitions [0,1] with non-overlapping parts.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller derives cumulative shares and conditional partitions.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showLegend:
+        type: boolean
+        default: true
+        description: showLegend; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: marimekko.marimekko
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-083
+    title: Marimekko chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/rect
+  notebookUrl: https://observablehq.com/@observablehq/plot-marimekko
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - x1: 0
+    x2: 0.4
+    y1: 0
+    y2: 0.25
+    group: A
+    component: X
+  - x1: 0
+    x2: 0.4
+    y1: 0.25
+    y2: 1
+    group: A
+    component: Y
+  - x1: 0.4
+    x2: 1
+    y1: 0
+    y2: 0.7
+    group: B
+    component: X
+  - x1: 0.4
+    x2: 1
+    y1: 0.7
+    y2: 1
+    group: B
+    component: Y
+  context:
+    unit: declared-common-unit
+  parameters:
+    showLegend: true
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.rect(data,{x1:"x1",x2:"x2",y1:"y1",y2:"y2",fill:"component",inset:1})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

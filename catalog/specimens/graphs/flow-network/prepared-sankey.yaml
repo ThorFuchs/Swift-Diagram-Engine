@@ -1,0 +1,272 @@
+schemaVersion: "0.2.0"
+id: "prepared-sankey"
+group: "graphs"
+family: "flow-network"
+name: "Prepared Weighted Sankey"
+status: "draft"
+semantics:
+  purpose: "Expose the distribution, joining and branching of a measurable directed flow through a network."
+  relations:
+    - "Directed graph incidence"
+    - "Edge width proportional to positive edge weight"
+    - "Shared flow unit and conservation at internal nodes"
+    - "Node position from external layout"
+  recommendWhen:
+    - "Weighted edges represent a common measurable flow."
+    - "The topology is a directed acyclic graph and internal balances can be declared."
+  avoidWhen:
+    - "Only unweighted connectivity is known."
+    - "Full individual category paths are the data authority; consider Parallel Sets."
+    - "Flows are cyclic, incomparable or unbalanced without an explicit loss/gain model."
+input:
+  sourceShape: "Directed weighted acyclic graph with independently prepared node rectangles and ribbon endpoints; mixed closed-role records for rendering."
+  dataSchema:
+    type: "array"
+    items:
+      oneOf:
+        -
+          type: "object"
+          properties:
+            kind:
+              type: "string"
+              const: "node"
+            node:
+              type: "string"
+              minLength: 1
+            role:
+              type: "string"
+              enum:
+                - "source"
+                - "internal"
+                - "sink"
+            x0:
+              type: "number"
+            x1:
+              type: "number"
+            y0:
+              type: "number"
+            y1:
+              type: "number"
+          required:
+            - "kind"
+            - "node"
+            - "role"
+            - "x0"
+            - "x1"
+            - "y0"
+            - "y1"
+          additionalProperties: false
+        -
+          type: "object"
+          properties:
+            kind:
+              type: "string"
+              const: "ribbon"
+            edge:
+              type: "string"
+              minLength: 1
+            source:
+              type: "string"
+              minLength: 1
+            target:
+              type: "string"
+              minLength: 1
+            weight:
+              type: "number"
+              exclusiveMinimum: 0
+            point:
+              type: "integer"
+              enum:
+                - 0
+                - 1
+            x:
+              type: "number"
+            lower:
+              type: "number"
+            upper:
+              type: "number"
+          required:
+            - "kind"
+            - "edge"
+            - "source"
+            - "target"
+            - "weight"
+            - "point"
+            - "x"
+            - "lower"
+            - "upper"
+          additionalProperties: false
+    minItems: 1
+  constraints:
+    - "Node IDs unique; edge IDs resolve exactly one source and target; no directed cycle in this initial specimen."
+    - "Each edge has exactly two ordered endpoint samples with identical positive weight and endpoint IDs."
+    - "Ribbon endpoint thickness upper-lower equals its edge weight; endpoints lie on the appropriate node sides and within its vertical interval."
+    - "Endpoint intervals at a node do not overlap and account for its total incident weight on that side. Internal incoming and outgoing totals equal; source/sink roles explicit."
+    - "Layout is external. No inferred causal connection, conservation correction, missing edges or loss/gain."
+  qualification: "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification."
+  derivationBoundary: "Graph validation, flow balancing, layout and collision handling are upstream responsibilities (e.g. D3 Sankey adapter). Plot renders prepared geometry only; no native layout claim."
+  contextSchema:
+    type: "object"
+    properties:
+      unit:
+        type: "string"
+        minLength: 1
+      layout:
+        type: "string"
+        const: "prepared-dag"
+      conservation:
+        type: "string"
+        const: "internal-nodes-balanced"
+      widthScale:
+        type: "string"
+        const: "one-coordinate-unit-per-flow-unit"
+    required:
+      - "unit"
+      - "layout"
+      - "conservation"
+      - "widthScale"
+    additionalProperties: false
+parameters:
+  schema:
+    type: "object"
+    properties:
+      width:
+        type: "integer"
+        minimum: 240
+        maximum: 1600
+      height:
+        type: "integer"
+        minimum: 120
+        maximum: 1200
+    required: []
+    additionalProperties: false
+  semantics: "Optional dimensions. No visual style changes the semantic relationship."
+implementation:
+  engine: "observable-plot"
+  apiVersion: "0.6.19"
+  recipeGroupCandidate: "flow-network"
+  recipeStatus: "not-authored"
+  qualification: "not-runtime-tested"
+inspiration:
+  sources:
+    -
+      occurrenceId: "D-E-002"
+      sourceId: "r2d-ee2dev-plot"
+      sourceUrl: "https://observablehq.com/@ee2dev/-/collection/plot"
+      role: "direct-inspiration"
+    -
+      occurrenceId: "D-S-2"
+      sourceId: "r2d-sankey-layout-doc"
+      sourceUrl: "https://github.com/d3/d3-sankey"
+      role: "adjacent-inspiration"
+  documentation:
+    - "https://github.com/d3/d3-sankey"
+    - "https://observablehq.com/plot/marks/area"
+    - "https://observablehq.com/plot/marks/rect"
+  reusePolicy: "References and idiom-level inspiration only; independently authored synthetic fixture and Plot sketch. No upstream source, data or notebook copied."
+example:
+  data:
+    -
+      kind: "node"
+      node: "Supply"
+      role: "source"
+      x0: 0
+      x1: 0.1
+      y0: 0
+      y1: 6
+    -
+      kind: "node"
+      node: "Hub"
+      role: "internal"
+      x0: 0.45
+      x1: 0.55
+      y0: 0
+      y1: 6
+    -
+      kind: "node"
+      node: "A"
+      role: "sink"
+      x0: 0.9
+      x1: 1
+      y0: 0
+      y1: 4
+    -
+      kind: "node"
+      node: "B"
+      role: "sink"
+      x0: 0.9
+      x1: 1
+      y0: 5
+      y1: 7
+    -
+      kind: "ribbon"
+      edge: "e0"
+      source: "Supply"
+      target: "Hub"
+      weight: 6
+      point: 0
+      x: 0.1
+      lower: 0
+      upper: 6
+    -
+      kind: "ribbon"
+      edge: "e0"
+      source: "Supply"
+      target: "Hub"
+      weight: 6
+      point: 1
+      x: 0.45
+      lower: 0
+      upper: 6
+    -
+      kind: "ribbon"
+      edge: "e1"
+      source: "Hub"
+      target: "A"
+      weight: 4
+      point: 0
+      x: 0.55
+      lower: 0
+      upper: 4
+    -
+      kind: "ribbon"
+      edge: "e1"
+      source: "Hub"
+      target: "A"
+      weight: 4
+      point: 1
+      x: 0.9
+      lower: 0
+      upper: 4
+    -
+      kind: "ribbon"
+      edge: "e2"
+      source: "Hub"
+      target: "B"
+      weight: 2
+      point: 0
+      x: 0.55
+      lower: 4
+      upper: 6
+    -
+      kind: "ribbon"
+      edge: "e2"
+      source: "Hub"
+      target: "B"
+      weight: 2
+      point: 1
+      x: 0.9
+      lower: 5
+      upper: 7
+  context:
+    unit: "synthetic volume units"
+    layout: "prepared-dag"
+    conservation: "internal-nodes-balanced"
+    widthScale: "one-coordinate-unit-per-flow-unit"
+  parameters: {}
+  plotCode: "const nodes = data.filter(d=>d.kind===\"node\");\nconst edges = data.filter(d=>d.kind===\"ribbon\").sort((a,b)=>a.edge.localeCompare(b.edge)||a.point-b.point);\nPlot.plot({width:620,height:340,x:{axis:null,domain:[-.04,1.04]},y:{axis:null,domain:[-.4,7.4]},color:{legend:true},marks:[\n  Plot.areaY(edges,{x:\"x\",y1:\"lower\",y2:\"upper\",z:\"edge\",fill:\"source\",curve:\"bump-x\",fillOpacity:.45}),\n  Plot.rect(nodes,{x1:\"x0\",x2:\"x1\",y1:\"y0\",y2:\"y1\",fill:\"node\",stroke:\"white\"}),\n  Plot.text(nodes,{x:d=>(d.x0+d.x1)/2,y:d=>(d.y0+d.y1)/2,text:\"node\",fill:\"white\",fontWeight:\"bold\"})\n]});"
+  executionStatus: "not-run"
+  codeLanguage: "javascript"
+  notes:
+    - "Original conserved synthetic split graph: 6 = 4 + 2. Layout coordinates authored independently."
+    - "Only endpoint ribbon geometry is supplied; actual curve and width behavior needs runtime qualification."

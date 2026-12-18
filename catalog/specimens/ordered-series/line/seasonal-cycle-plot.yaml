@@ -1,0 +1,139 @@
+schemaVersion: 0.2.0
+id: seasonal-cycle-plot
+group: ordered-series
+family: line
+name: Seasonal Cycle Plot
+status: draft
+semantics:
+  purpose: Expose recurring seasonal patterns and within-season evolution across repeated periods.
+  relations:
+  - season membership
+  - within-season chronology
+  - season comparison
+  recommendWhen:
+  - Expose recurring seasonal patterns and within-season evolution across repeated periods.
+  avoidWhen:
+  - Only a single nonrecurring sequence or incomparable seasons are available.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        season:
+          description: Stable recurring phase
+          type: string
+          minLength: 1
+        period:
+          description: Period ordinal
+          type: integer
+          minimum: 0
+        value:
+          description: Comparable value
+          type: number
+      required:
+      - season
+      - period
+      - value
+  constraints:
+  - One observation per season/period; common seasonal definition and units.
+  - Order seasons explicitly, missing periods are not zero; shared value scale.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller provides normalized role data.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      cycle:
+        description: Declared cycle
+        type: string
+        minLength: 1
+      period:
+        description: Declared period
+        type: string
+        minLength: 1
+      seasonOrder:
+        description: Declared seasonOrder
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - cycle
+    - period
+    - seasonOrder
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: line.seasonal-cycle-plot
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-line-006
+    sourceId: jo-wood-line
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-line
+    role: direct-inspiration
+  - occurrenceId: B-J-line-007
+    sourceId: jo-wood-line
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-line
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - season: Q1
+    period: 1
+    value: 3
+  - season: Q1
+    period: 2
+    value: 5
+  - season: Q2
+    period: 1
+    value: 8
+  - season: Q2
+    period: 2
+    value: 7
+  - season: Q3
+    period: 1
+    value: 5
+  - season: Q3
+    period: 2
+    value: 6
+  context:
+    unit: count
+    cycle: quarters
+    period: year
+    seasonOrder: Q1,Q2,Q3
+  parameters: {}
+  plotCode: Plot.plot({fx:{domain:["Q1","Q2","Q3"]},marks:[Plot.line(data,{fx:"season",x:"period",y:"value",stroke:"#317a98"}),Plot.dot(data,{fx:"season",x:"period",y:"value",r:3})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

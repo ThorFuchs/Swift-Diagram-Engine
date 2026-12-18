@@ -1,0 +1,143 @@
+schemaVersion: 0.1.0
+id: vertical-category-column
+group: records
+family: bar
+name: Vertical Category Column
+status: draft
+semantics:
+  purpose: Compare discrete categories or externally ordered stages on a horizontal domain.
+  relations:
+  - common-baseline length
+  - categorical magnitude
+  - domain order
+  recommendWhen:
+  - Few categories or naturally ordered discrete stages.
+  - Category order conveys context.
+  avoidWhen:
+  - Long labels or many categories where horizontal ranking is clearer.
+  - Continuous values that imply interpolation.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - category
+      - value
+      properties:
+        category:
+          type: string
+          minLength: 1
+          description: Stable nonempty category label; also identifies the category in this normalized
+            fixture.
+        value:
+          type: number
+          description: Comparable magnitude in a declared common unit.
+  constraints:
+  - Exactly one row per category; no implicit aggregation.
+  - All values share a unit; zero baseline.
+  - Input category order is the declared default; not automatically ranked.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    - categoryOrder
+    properties:
+      unit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      categoryOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: Declared category order, used as tie order if ranking.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      order:
+        type: string
+        description: Category ordering.
+        enum:
+        - input
+        - ascending
+        - descending
+        default: input
+      showZeroRule:
+        type: boolean
+        description: Display zero line.
+        default: true
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.single
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-040
+    title: Vertical bar chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-048
+    title: Vertical bars, rotated labels
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  notebookUrl: https://observablehq.com/@observablehq/plot-vertical-bar-chart
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+example:
+  data:
+  - category: Research
+    value: 27
+  - category: Design
+    value: 18
+  - category: Delivery
+    value: 34
+  parameters:
+    order: input
+  plotCode: |-
+    Plot.plot({y: {grid: true}, x: {domain: ["Research", "Design", "Delivery"]}, marks: [
+      Plot.barY(data, {x: "category", y: "value", fill: "#527a9b", inset: 3}),
+      Plot.ruleY([0])
+    ]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    unit: count
+    categoryOrder:
+    - Research
+    - Design
+    - Delivery

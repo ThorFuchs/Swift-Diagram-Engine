@@ -1,0 +1,124 @@
+schemaVersion: 0.1.0
+id: geographic-hexbin
+group: geography
+family: geo-density
+name: Geographic Hexbin Count
+status: draft
+semantics:
+  purpose: Aggregate projected geographic observations into visible spatial bins.
+  relations:
+  - geographic neighborhood
+  - local point count
+  recommendWhen:
+  - Aggregate projected geographic observations into visible spatial bins.
+  avoidWhen:
+  - Population rates or true equal-area geographically bounded aggregations are required.
+input:
+  sourceShape: Place-associated List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        lon:
+          description: WGS84 longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        lat:
+          description: WGS84 latitude
+          type: number
+          minimum: -90
+          maximum: 90
+      required:
+      - lon
+      - lat
+  constraints:
+  - Same projection, viewport and binWidth required for comparison.
+  - Counts per screen-space bin do not constitute area-normalized geographic density.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Explicit projection and screen-space aggregation; runtime projection compatibility
+    needs qualification.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      coordinateSystem:
+        description: Explicit coordinateSystem identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - coordinateSystem
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      binWidth:
+        type: number
+        default: 18
+        description: binWidth; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: geo-density.geographic-hexbin
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-146
+    title: Hexbin map
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#geo
+  - galleryId: PG-147
+    title: Centroid hexbin
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#geo
+  documentation:
+  - https://observablehq.github.io/plot/transforms/hexbin
+  notebookUrl: https://observablehq.com/@observablehq/plot-hexbin-map
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - lon: 0
+    lat: 49
+  - lon: 0.2
+    lat: 49.2
+  - lon: 1
+    lat: 50
+  - lon: 5
+    lat: 47
+  context:
+    coordinateSystem: WGS84 longitude latitude
+    unit: count
+  parameters:
+    binWidth: 18
+  plotCode: Plot.plot({projection:{type:"equal-earth"},color:{legend:true},marks:[Plot.sphere(),Plot.dot(data,Plot.hexbin({fill:"count"},{x:"lon",y:"lat",binWidth:18,symbol:"hexagon"}))]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

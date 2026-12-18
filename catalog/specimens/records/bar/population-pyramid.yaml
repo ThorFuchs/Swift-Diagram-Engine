@@ -1,0 +1,135 @@
+schemaVersion: 0.1.0
+id: population-pyramid
+group: records
+family: bar
+name: Population Pyramid
+status: draft
+semantics:
+  purpose: Compare two cohorts across the same ordered strata using mirrored bars.
+  relations:
+  - paired magnitude
+  - ordered strata
+  - symmetry
+  recommendWhen:
+  - Compare two cohorts across the same ordered strata using mirrored bars.
+  avoidWhen:
+  - More than two cohorts or no natural paired comparison.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        stratum:
+          description: Ordered stratum
+          type: string
+          minLength: 1
+        side:
+          type: string
+          enum:
+          - left
+          - right
+          description: Assigned mirror side; cohort identity declared in context.
+        count:
+          description: Nonnegative cohort magnitude
+          type: number
+          minimum: 0
+      required:
+      - stratum
+      - side
+      - count
+  constraints:
+  - Exactly two cohorts; left/right assignment explicit.
+  - Nonnegative values mapped to signed display positions only; balanced axis domain.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      leftCohort:
+        description: Explicit leftCohort identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      rightCohort:
+        description: Explicit rightCohort identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - leftCohort
+    - rightCohort
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showZeroRule:
+        type: boolean
+        default: true
+        description: showZeroRule; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.population-pyramid
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-110
+    title: Population pyramid
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  notebookUrl: https://observablehq.com/@observablehq/plot-population-pyramid
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - stratum: young
+    side: left
+    count: 4
+  - stratum: young
+    side: right
+    count: 6
+  - stratum: older
+    side: left
+    count: 3
+  - stratum: older
+    side: right
+    count: 2
+  context:
+    unit: count
+    leftCohort: left
+    rightCohort: right
+  parameters:
+    showZeroRule: true
+  plotCode: Plot.plot({x:{domain:[-7,7],tickFormat:Math.abs},marks:[Plot.barX(data,{x:d=>d.side==="left"?-d.count:d.count,y:"stratum",fill:"side"}),Plot.ruleX([0])]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

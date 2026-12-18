@@ -1,0 +1,145 @@
+schemaVersion: 0.1.0
+id: indented-tree
+group: trees
+family: tree
+name: Indented Hierarchical Outline
+status: draft
+semantics:
+  purpose: Reveal ancestry and depth in a readable ordered outline.
+  relations:
+  - hierarchical indentation
+  - preorder
+  - identity
+  recommendWhen:
+  - Reveal ancestry and depth in a readable ordered outline.
+  avoidWhen:
+  - Branching geometry or quantitative link weights matter more than labels.
+input:
+  sourceShape: Tree (prepared node records)
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        node:
+          description: Unique node ID
+          type: string
+          minLength: 1
+        parent:
+          description: Parent ID or root sentinel
+          type: string
+          minLength: 1
+        depth:
+          description: Hierarchy depth
+          type: integer
+          minimum: 0
+        row:
+          description: Preorder row
+          type: integer
+          minimum: 0
+        label:
+          description: Node label
+          type: string
+          minLength: 1
+      required:
+      - node
+      - parent
+      - depth
+      - row
+      - label
+  constraints:
+  - Root depth zero; parent precedes children; depth increments by one.
+  - Unique ID and preorder, no cycles.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller supplies validated preorder and depth.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      rootSentinel:
+        description: Explicit rootSentinel identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      rowOrder:
+        description: Explicit rowOrder identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - rootSentinel
+    - rowOrder
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showLabels:
+        type: boolean
+        default: true
+        description: showLabels; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: tree.indented-tree
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-167
+    title: Indented tree diagram
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector
+  documentation:
+  - https://observablehq.github.io/plot/marks/text
+  notebookUrl: https://observablehq.com/@observablehq/plot-custom-tree-layout
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - node: root
+    parent: ROOT
+    depth: 0
+    row: 0
+    label: Project
+  - node: a
+    parent: root
+    depth: 1
+    row: 1
+    label: Design
+  - node: b
+    parent: a
+    depth: 2
+    row: 2
+    label: Sketches
+  - node: c
+    parent: root
+    depth: 1
+    row: 3
+    label: Build
+  context:
+    rootSentinel: ROOT
+    rowOrder: preorder
+  parameters:
+    showLabels: true
+  plotCode: Plot.plot({x:{axis:null},y:{reverse:true,axis:null},marks:[Plot.text(data,{x:"depth",y:"row",text:"label",textAnchor:"start"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

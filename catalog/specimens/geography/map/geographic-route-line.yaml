@@ -1,0 +1,162 @@
+schemaVersion: 0.2.0
+id: geographic-route-line
+group: geography
+family: map
+name: Geographic Route Line
+status: draft
+semantics:
+  purpose: Trace ordered geographic waypoints with explicit geodesic segment interpretation.
+  relations:
+  - geographic location
+  - ordered route
+  - path
+  recommendWhen:
+  - Trace ordered geographic waypoints with explicit geodesic segment interpretation.
+  avoidWhen:
+  - Road-following navigation, physical travel duration, or planar interpolation is needed.
+input:
+  sourceShape: Place-associated List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        route:
+          description: Route identity
+          type: string
+          minLength: 1
+        order:
+          description: Waypoint ordinal
+          type: integer
+          minimum: 0
+        lon:
+          description: WGS84 longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        lat:
+          description: WGS84 latitude
+          type: number
+          minimum: -90
+          maximum: 90
+      required:
+      - route
+      - order
+      - lon
+      - lat
+  constraints:
+  - Unique ordered waypoint per route; declare geodesic interpolation, projection and antimeridian policy.
+  - Route follows supplied coordinates and does not infer a road/network route.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      coordinateSystem:
+        description: Explicit coordinateSystem identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      segmentModel:
+        description: Explicit segmentModel identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      antimeridian:
+        description: Explicit antimeridian identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - coordinateSystem
+    - segmentModel
+    - antimeridian
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showWaypoints:
+        type: boolean
+        default: true
+        description: showWaypoints; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: map.geographic-route-line
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: D-marks-line-017
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/line
+    role: direct-inspiration
+  - occurrenceId: D-marks-line-018
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/line
+    role: direct-inspiration
+  - occurrenceId: D-marks-link-003
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/link
+    role: direct-inspiration
+  - occurrenceId: D-marks-raster-005
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/raster
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - route: A
+    order: 0
+    lon: -10
+    lat: 45
+  - route: A
+    order: 1
+    lon: 15
+    lat: 51
+  - route: A
+    order: 2
+    lon: 30
+    lat: 39
+  - route: B
+    order: 0
+    lon: 0
+    lat: 20
+  - route: B
+    order: 1
+    lon: 30
+    lat: 25
+  context:
+    coordinateSystem: WGS84
+    segmentModel: great-circle
+    antimeridian: projection clipping
+  parameters:
+    showWaypoints: true
+  plotCode: 'const points=data.slice().sort((a,b)=>a.route.localeCompare(b.route)||a.order-b.order);
+
+    Plot.plot({projection:{type:"equal-earth"},marks:[Plot.sphere(),Plot.line(points,{x:"lon",y:"lat",z:"route",stroke:"route"}),Plot.dot(points,{x:"lon",y:"lat",fill:"route",r:3})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

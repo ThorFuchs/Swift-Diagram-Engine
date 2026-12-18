@@ -1,0 +1,130 @@
+schemaVersion: 0.1.0
+id: zero-baseline-area
+group: ordered-series
+family: area
+name: Zero-Baseline Area
+status: draft
+semantics:
+  purpose: Show the magnitude of an ordered nonnegative series against zero.
+  relations:
+  - level
+  - filled extent
+  - ordered variation
+  recommendWhen:
+  - Visual emphasis on extent from meaningful zero.
+  avoidWhen:
+  - Arbitrary baseline or signed deviation that needs distinct encoding.
+  - Data are unrelated categories.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - y
+      properties:
+        x:
+          type: number
+          description: Independent numeric domain value; not row index.
+        y:
+          type: number
+          description: Established nonnegative magnitude.
+          minimum: 0
+  constraints:
+  - Strictly increasing x; no duplicate x; comparable y unit and meaningful zero.
+  - No hidden interpolation beyond declared curve; area under curve is not an integral claim unless separately
+    defined.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - xUnit
+    - yUnit
+    properties:
+      xUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      yUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      curve:
+        type: string
+        description: Interpolation.
+        enum:
+        - linear
+        - step
+        default: linear
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: area.ordered
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-091
+    title: Area chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  - galleryId: PG-092
+    title: Area chart with gradient
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/area
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+  notebookUrl: https://observablehq.com/@observablehq/plot-area-chart
+example:
+  data:
+  - x: 1
+    y: 13
+  - x: 2
+    y: 17
+  - x: 3
+    y: 14
+  - x: 4
+    y: 23
+  - x: 5
+    y: 29
+  parameters: {}
+  plotCode: 'Plot.plot({y: {grid: true}, marks: [Plot.areaY(data, {x: "x", y: "y", fill: "#8fb0c6", line:
+    true}), Plot.ruleY([0])]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    xUnit: day-index
+    yUnit: count

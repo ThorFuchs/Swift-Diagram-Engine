@@ -1,0 +1,411 @@
+status: draft
+features:
+- id: background-and-images
+  purpose: Compose a trusted point glyph or spatial reference layer without changing the primary role
+    contract.
+  occurrenceIds:
+  - D-marks-image-005
+- id: dodge-and-labels
+  purpose: Reduce overlap while preserving the original encoded position or documenting displacement.
+  occurrenceIds:
+  - D-transforms-dodge-010
+  - K-071
+  - N-027
+- id: faceting
+  purpose: Divide data into comparable panels with explicit shared or independent scale policy.
+  occurrenceIds:
+  - D-marks-auto-014
+  - D-marks-axis-014
+  - D-features-projections-006
+  - D-features-facets-001
+  - D-features-facets-002
+  - D-features-facets-003
+  - D-features-facets-004
+  - D-features-facets-005
+  - D-features-facets-006
+  - D-features-facets-007
+  - D-features-facets-008
+- id: ordering
+  purpose: Declare stable category, series, drawing and stack order for meaningful comparisons and occlusion.
+  occurrenceIds:
+  - D-marks-dot-013
+  - D-transforms-sort-001
+  - D-transforms-sort-002
+  - D-transforms-sort-003
+  - D-transforms-stack-005
+  - D-transforms-stack-006
+  - D-features-plots-005
+- id: scale-and-interval
+  purpose: Select explicit scale domain, scale type and interval semantics without changing the selected
+    recipe.
+  occurrenceIds:
+  - D-marks-bar-006
+  - D-marks-cell-006
+  - D-features-scales-001
+  - D-features-scales-002
+  - D-features-scales-003
+  - D-features-scales-004
+  - D-features-scales-005
+  - D-features-scales-006
+  - D-features-scales-007
+  - D-features-scales-008
+  - D-features-scales-009
+  - D-features-scales-010
+  - D-features-scales-011
+  - D-features-scales-012
+  - D-features-scales-013
+  - D-features-scales-014
+  - D-features-scales-015
+  - D-features-scales-016
+  - D-features-scales-017
+  - D-features-scales-018
+  - D-features-scales-019
+  - D-features-scales-020
+  - D-features-scales-021
+  - D-features-scales-027
+  - D-features-scales-028
+  - D-features-scales-029
+  - D-features-scales-030
+  - D-features-scales-031
+- id: gradient-and-color
+  purpose: Encode a declared variable or emphasize a mark through a legend-governed scale.
+  occurrenceIds:
+  - D-marks-dot-010
+  - D-marks-dot-011
+  - D-features-scales-022
+  - D-features-scales-023
+  - D-features-scales-024
+  - D-features-scales-026
+  - D-features-scales-032
+  - D-features-scales-033
+  - D-features-scales-034
+  - D-features-scales-035
+  - D-features-scales-036
+  - C-014
+  - C-019
+- id: projection
+  purpose: Map coordinate domains to screen coordinates with explicit clipping and metric limitations.
+  occurrenceIds:
+  - D-marks-geo-003
+  - D-features-projections-002
+  - D-features-projections-003
+  - D-features-projections-004
+  - N-014
+- id: axis-presentation
+  purpose: Format readable axis ticks, labels, units and guides; keep axis meaning intact.
+  occurrenceIds:
+  - D-marks-axis-001
+  - D-marks-axis-002
+  - D-marks-axis-003
+  - D-marks-axis-004
+  - D-marks-axis-005
+  - D-marks-axis-006
+  - D-marks-axis-007
+  - D-marks-axis-008
+  - D-marks-axis-009
+  - D-marks-axis-010
+  - D-marks-axis-011
+  - D-marks-axis-012
+  - D-marks-axis-013
+  - D-marks-axis-015
+  - D-marks-axis-016
+  - D-marks-grid-001
+  - D-marks-grid-002
+  - D-marks-grid-003
+  - D-marks-grid-004
+  - D-marks-hexgrid-001
+  - D-transforms-hexbin-008
+  - D-features-formats-001
+  - D-features-formats-002
+  - C-006
+- id: pointer-and-crosshair
+  purpose: Locate and highlight selected marks using explicit nearest-target semantics.
+  occurrenceIds:
+  - D-features-interactions-002
+  - D-interactions-crosshair-001
+  - D-interactions-crosshair-002
+  - D-interactions-crosshair-003
+  - D-interactions-crosshair-004
+  - D-interactions-pointer-001
+  - D-interactions-pointer-002
+  - D-interactions-pointer-003
+  - D-interactions-pointer-004
+  - D-interactions-pointer-005
+- id: annotations
+  purpose: Attach explanatory references, labels or notes to declared data or coordinates.
+  occurrenceIds:
+  - D-marks-rule-003
+  - D-marks-rule-004
+  - D-marks-rule-007
+  - D-marks-text-001
+  - D-marks-tip-002
+  - D-transforms-select-001
+  - D-transforms-select-002
+  - D-transforms-select-003
+  - D-features-plots-008
+  - D-features-shorthand-007
+  - D-features-shorthand-010
+  - D-features-shorthand-019
+- id: tips
+  purpose: Present supplementary data roles on selectable marks with explicit precision and formatting.
+  occurrenceIds:
+  - D-marks-tip-001
+  - D-marks-tip-003
+  - D-marks-tip-004
+  - D-marks-tip-005
+  - D-marks-tip-006
+  - D-marks-tip-007
+  - D-marks-tip-008
+  - D-marks-tip-009
+  - D-marks-tip-010
+  - D-features-interactions-001
+- id: auto-inference
+  purpose: Choose a mark/transform only under declared inference rules and validated data roles.
+  occurrenceIds:
+  - D-marks-auto-010
+  - D-marks-auto-011
+  - D-marks-auto-012
+- id: layout
+  purpose: Compose chart/mark frames with explicit viewport and alignment constraints.
+  occurrenceIds:
+  - D-marks-frame-001
+  - D-marks-frame-002
+  - D-marks-frame-003
+  - D-marks-frame-004
+  - D-marks-frame-005
+  - D-marks-frame-006
+  - D-features-plots-001
+  - D-features-plots-006
+  - D-features-plots-007
+  - C-037
+- id: annotation-links
+  purpose: Add visual references between prepared positions without implying graph incidence.
+  occurrenceIds:
+  - D-marks-link-001
+  - D-marks-link-004
+- id: filtering
+  purpose: Select included rows under declared deterministic predicate and missing-value policy.
+  occurrenceIds:
+  - D-transforms-filter-001
+  - D-transforms-filter-002
+  - D-transforms-filter-003
+  - D-transforms-filter-004
+- id: data-binding
+  purpose: Normalize field access, explicit channels, missing values, scalar and array shorthand without
+    implicit coercion.
+  occurrenceIds:
+  - D-features-marks-012
+  - D-features-marks-013
+  - D-features-marks-015
+  - D-features-marks-016
+  - D-features-marks-017
+  - D-features-marks-018
+  - D-features-marks-019
+  - D-features-marks-020
+  - D-features-marks-021
+  - D-features-marks-022
+  - D-features-marks-023
+  - D-features-marks-024
+- id: legend
+  purpose: Explain a declared encoding channel and its domain; legends are not chart identities.
+  occurrenceIds:
+  - D-features-legends-001
+  - D-features-legends-002
+  - D-features-legends-003
+- id: curve-interpolation
+  purpose: Specify interpolation between ordered samples, with no silent model inference.
+  occurrenceIds:
+  - D-features-curves-001
+- id: markers
+  purpose: Show sample positions or line direction without changing the underlying relationship.
+  occurrenceIds:
+  - D-features-markers-001
+- id: animation
+  purpose: Represent presentation state/transition with stable identity and explicit temporal interpolation.
+  occurrenceIds:
+  - K-014
+  - K-017
+  - K-061
+  - K-062
+  - N-028
+  - N-029
+  - N-034
+- id: collision-layout
+  purpose: Position glyphs without false precision or inferring data values from layout.
+  occurrenceIds:
+  - K-027
+holds:
+- id: image-dodge
+  question: Combined identity images and collision handling need asset and dodge contracts.
+  occurrenceIds:
+  - D-marks-image-003
+- id: creative-text-layout
+  question: Spiral typography needs a separate text-layout objective and rules.; Text-only poetic composition
+    is not yet a quantitative chart contract.
+  occurrenceIds:
+  - D-marks-text-005
+  - D-marks-text-006
+  - C-060
+- id: stem-and-leaf
+  question: Exact Gallery title differs from target slug; do not assume conventional histogram or stem/leaf
+    decomposition.
+  occurrenceIds:
+  - D-marks-text-004
+- id: geographic-extent
+  question: Boundary bounding boxes need separate geometry approximation and CRS contract.
+  occurrenceIds:
+  - D-marks-rect-001
+- id: horizon-folding
+  question: Signed folded bands require fold count, baseline and magnitude legend contract.; Alternative
+    horizon fold layout should share a qualified horizon contract.
+  occurrenceIds: []
+- id: geodesic-path
+  question: Spherical line segment interpolation and varying stroke require geographic path semantics.
+  occurrenceIds: []
+- id: traffic-pattern
+  question: Sorted temporal groups need code-level check for the exact independent and comparison roles.
+  occurrenceIds: []
+- id: bivariate-choropleth
+  question: Two independently classified variables and a bivariate legend need their own schema.
+  occurrenceIds: []
+- id: geographic-field-contours
+  question: GeoTIFF CRS, raster sampling and projected contour geometry need explicit joint contract.;
+    Projection and scalar field coordinate system distinguish from planar isolines.; Geophysical scalar
+    field on sphere requires coordinate and interpolation contract.
+  occurrenceIds:
+  - D-marks-contour-006
+  - D-marks-contour-008
+- id: astronomical-glyphs
+  question: Moon phase glyphs encode cyclic state and geometry; separate specialty candidate.
+  occurrenceIds: []
+- id: spike-map
+  question: Spike height versus proportional symbol area requires projected local height and baseline
+    contract.
+  occurrenceIds: []
+- id: spherical-voronoi
+  question: Geographic nearest-site regions require explicit planar vs spherical distance.; Store catchments
+    are geometric partitions, not observed service territories.; Centroid derivation and geographic metric
+    must be preserved.; Comparison explicitly distinguishes metric; no silent approximation.
+  occurrenceIds:
+  - D-marks-delaunay-007
+  - D-transforms-centroid-002
+- id: domain-notebook
+  question: Title-level domain case; inspect rendered views and code before selecting a specific chart.
+  occurrenceIds:
+  - C-008
+  - C-012
+  - C-030
+  - C-038
+  - C-043
+  - C-045
+  - C-047
+  - C-056
+  - K-045
+- id: auto-matrix
+  question: Separate per-cell role inference, scale sharing and pairwise matrix intent.
+  occurrenceIds:
+  - C-010
+- id: nested-collection
+  question: Child examples have not been independently enumerated; this row describes parent only.
+  occurrenceIds:
+  - C-032
+  - C-041
+- id: topological-subsampling
+  question: Require explicit sample preservation, geometry metric and error policy.
+  occurrenceIds:
+  - C-036
+- id: color-space
+  question: Perceptual color coordinate model and geometry are not established.
+  occurrenceIds:
+  - C-049
+- id: cluster-binning
+  question: Nonuniform cluster partition and bin normalization require qualification.
+  occurrenceIds:
+  - C-061
+- id: geodesic-expansion
+  question: Spherical radius/time model and geometry supplied by native Geo authority.
+  occurrenceIds:
+  - D-marks-geo-004
+- id: geographic-field-raster
+  question: Projection, data grid CRS and physical interpolation require explicit adapter.
+  occurrenceIds:
+  - D-marks-raster-013
+- id: text-frequency-layout
+  question: Text placement/language layout semantics are not established.
+  occurrenceIds:
+  - D-marks-text-007
+- id: custom-transform
+  question: Custom executable transform is not automatically an admitted recipe; require explicit data-preparation
+    contract.
+  occurrenceIds:
+  - D-features-transforms-006
+- id: hierarchical-area
+  question: Area/packing layout requires validated hierarchy weights and external geometry algorithm.
+  occurrenceIds:
+  - K-011
+  - K-022
+  - K-049
+  - K-069
+  - K-079
+  - K-080
+  - K-081
+  - N-016
+  - N-020
+  - N-025
+  - N-033
+- id: rank-animation
+  question: Temporal rank evolution and transition identity policy need a separate contract.
+  occurrenceIds:
+  - K-016
+  - N-017
+- id: scatterplot-matrix
+  question: Require pairwise variable and shared-scale matrix contract, linked selection policy.
+  occurrenceIds:
+  - K-020
+  - K-060
+- id: chord-layout
+  question: Require graph incidence, edge mass and circular ribbon layout.
+  occurrenceIds:
+  - K-024
+- id: force-layout
+  question: Require explicit node and edge layout algorithm, determinism and force configuration.
+  occurrenceIds:
+  - K-030
+  - K-033
+  - K-034
+  - K-047
+  - K-066
+- id: simulation-layout
+  question: Simulation visualization needs an externally authorized data/model contract.
+  occurrenceIds:
+  - K-031
+  - N-026
+- id: hierarchical-bar
+  question: Require hierarchy traversal, aggregates and drilldown interaction.
+  occurrenceIds:
+  - K-038
+- id: hierarchical-edge-bundling
+  question: Require hierarchy-derived edge route geometry and graph identities.
+  occurrenceIds:
+  - K-039
+  - K-040
+- id: parallel-sets
+  question: Require ordered categorical paths and conserved flow counts; separate layout.
+  occurrenceIds:
+  - K-053
+  - N-030
+- id: sankey-layout
+  question: Require directed flow conservation and external layout geometry; no native Plot mark asserted.
+  occurrenceIds:
+  - K-059
+- id: celestial-map
+  question: Require astronomical coordinate/time model.
+  occurrenceIds:
+  - K-064
+- id: voronoi-stippling
+  question: Require iterative site generation and metric/error policy.
+  occurrenceIds:
+  - K-072
+nativeRouting:
+- calendar-engine
+- geo-engine

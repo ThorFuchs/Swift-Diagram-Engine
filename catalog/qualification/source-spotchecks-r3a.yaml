@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+scope: Public search excerpts, not revision or full cell coverage.
+checks:
+- source: https://old.observablehq.com/@fil/the-arpanet-in-december-1969?collection=%40fil%2Fplot-experiments
+  evidence: Indexed link, dot and text composition with prepared node coordinates and links, without arrowheads.
+  decision: candidate
+  candidate: undirected-prepared-network
+  rationale: Existing network family covers incidence; whether a straight undirected network deserves its own specimen or a carefully declared directionality option is a qualification question. Do not select the directed specimen for undirected data.
+- source: https://observablehq.com/@ee2dev/displaying-multiple-plots-of-the-whole-dataset-a-collectio
+  evidence: Indexed multiple per-dimension tick plots and per-region dot plots.
+  decision: feature
+  candidate: composition-or-small-multiples
+  rationale: Existing sample and category positions; composition is host responsibility unless the shared visual relation changes. Parent notebook hold retained.
+- source: https://old.observablehq.com/@ee2dev/the-function-mark-a-collection-of-plot-examples
+  evidence: Indexed custom SVG path and circle supplied by function marks.
+  decision: feature
+  candidate: custom-render-extension
+  rationale: Not a mathematical function evaluator; not proof of a new semantic chart. Parent notebook hold retained.
+- source: https://old.observablehq.com/@fil/experimental-plot-beeswarm?collection=%40fil%2Fplot-experiments
+  evidence: Indexed sample-position and beeswarm helper composition.
+  decision: existing
+  candidate: beeswarm
+  rationale: Sample collision layout does not encode numerical density; custom helper is not proof of native support.
+- source: https://old.observablehq.com/@fil/distance-angle-voronoi?collection=%40fil%2Fplot
+  evidence: Exact linked target could not be opened; listing title confirmed.
+  decision: hold
+  candidate: non-euclidean-voronoi
+  rationale: No metric or topology body verified.

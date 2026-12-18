@@ -46,3 +46,26 @@ jobs:
           xcodebuild build -scheme Swift-Diagrams-Package
           -destination 'generic/platform=visionOS Simulator'
           CODE_SIGNING_ALLOWED=NO
+
+  catalog:
+    name: Catalogue validators
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-catalog.txt
+      - name: Swift resources are up to date
+        run: python3 tools/build_swift_resources.py --check
+      - name: Validators
+        run: |
+          set -e
+          for tool in tools/validate_*.py tools/x07b_style_spike.py tools/design_resources_r0.py; do
+            echo "::group::$tool"
+            python3 "$tool" > /dev/null
+            echo "::endgroup::"
+          done

@@ -1,0 +1,143 @@
+schemaVersion: 0.1.0
+id: ridgeline-density
+group: records
+family: density
+name: Ridgeline Distribution
+status: draft
+semantics:
+  purpose: Compare shapes of many aligned sample distributions as vertically separated density curves.
+  relations:
+  - distribution shape
+  - ordered groups
+  - relative peaks
+  recommendWhen:
+  - Compare shapes of many aligned sample distributions as vertically separated density curves.
+  avoidWhen:
+  - Precise comparison of individual samples or independently normalized heights is required.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Common evaluation coordinate
+          type: number
+        group:
+          description: Distribution identity
+          type: string
+          minLength: 1
+        density:
+          description: Prepared probability density
+          type: number
+          minimum: 0
+      required:
+      - x
+      - group
+      - density
+  constraints:
+  - Common evaluation domain and density estimator; each curve ordered by x.
+  - Prepared density values nonnegative; overlap policy must preserve comparison.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller provides comparable density curves; this independent sketch uses separated
+    facets before overlap qualification.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: Explicit xUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      densityUnit:
+        description: Explicit densityUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      estimator:
+        description: Explicit estimator identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - densityUnit
+    - estimator
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      curveOverlap:
+        type: number
+        minimum: 0
+        default: 0
+        description: curveOverlap; numeric drawing or estimator setting.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: density.ridgeline-density
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-104
+    title: Ridgeline plot
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  - galleryId: PG-105
+    title: PSR B1919+21
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/area
+  notebookUrl: https://observablehq.com/@observablehq/plot-ridgeline
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - x: 0
+    group: A
+    density: 0
+  - x: 1
+    group: A
+    density: 0.7
+  - x: 2
+    group: A
+    density: 0
+  - x: 0
+    group: B
+    density: 0
+  - x: 1
+    group: B
+    density: 0.4
+  - x: 2
+    group: B
+    density: 0.3
+  context:
+    xUnit: score
+    densityUnit: 1/score
+    estimator: declared bandwidth
+  parameters:
+    curveOverlap: 0
+  plotCode: Plot.plot({fy:{label:null},marks:[Plot.areaY(data,{x:"x",y:"density",fy:"group",fill:"#8dbdcb"}),Plot.line(data,{x:"x",y:"density",fy:"group",stroke:"#317d8d"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

@@ -1,0 +1,130 @@
+schemaVersion: 0.1.0
+id: waffle-composition
+group: records
+family: unit
+name: Waffle Composition
+status: draft
+semantics:
+  purpose: Show part-to-whole in an equal-area finite grid of unit cells.
+  relations:
+  - part-to-whole
+  - unit count
+  - equal area
+  recommendWhen:
+  - Show part-to-whole in an equal-area finite grid of unit cells.
+  avoidWhen:
+  - Exact continuous proportions with very small components.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        column:
+          description: Column index
+          type: integer
+          minimum: 0
+        row:
+          description: Row index
+          type: integer
+          minimum: 0
+        component:
+          description: Assigned component
+          type: string
+          minLength: 1
+      required:
+      - column
+      - row
+      - component
+  constraints:
+  - Each grid cell unique and exactly one component.
+  - Declared grid is completely allocated; approximation/rounding explicit.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller allocates discrete equal units with explicit grid-size and rounding policy.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      allocation:
+        description: Explicit allocation identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      rounding:
+        description: Explicit rounding identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - allocation
+    - rounding
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showLegend:
+        type: boolean
+        default: true
+        description: showLegend; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: unit.waffle-composition
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-074
+    title: Stacked waffles
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-075
+    title: Survey waffle
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/cell
+  notebookUrl: https://observablehq.com/@observablehq/plot-stacked-waffles
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - column: 0
+    row: 0
+    component: A
+  - column: 1
+    row: 0
+    component: A
+  - column: 0
+    row: 1
+    component: A
+  - column: 1
+    row: 1
+    component: B
+  context:
+    allocation: four equal units
+    rounding: largest remainder with stable order
+  parameters:
+    showLegend: true
+  plotCode: Plot.plot({aspectRatio:1,color:{legend:true},marks:[Plot.cell(data,{x:"column",y:"row",fill:"component",inset:1})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

@@ -1,0 +1,131 @@
+schemaVersion: 0.1.0
+id: categorical-heatmap
+group: records
+family: heatmap-records
+name: Categorical Heatmap
+status: draft
+semantics:
+  purpose: Compare an aggregate over pairs of categorical identities.
+  relations:
+  - two-dimensional category
+  - color magnitude
+  recommendWhen:
+  - Compare an aggregate over pairs of categorical identities.
+  avoidWhen:
+  - An ordered numeric grid with physical spacing needs a continuous coordinate contract.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        row:
+          description: Row category
+          type: string
+          minLength: 1
+        column:
+          description: Column category
+          type: string
+          minLength: 1
+        value:
+          description: Cell measure
+          type: number
+      required:
+      - row
+      - column
+      - value
+  constraints:
+  - One record per row/column pair; duplicates rejected or explicitly reduced.
+  - Missing cells are absent, never silently zero.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showLegend:
+        type: boolean
+        default: true
+        description: showLegend; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: heatmap-records.categorical-heatmap
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-070
+    title: The Impact of Vaccines
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-072
+    title: Sorted heatmap
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-073
+    title: Simpsons IMDB ratings
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-079
+    title: Auto mark, heatmap
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-080
+    title: Auto mark, heatmap 2
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/cell
+  notebookUrl: https://observablehq.com/@observablehq/plot-impact-of-vaccines
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - row: A
+    column: N
+    value: 5
+  - row: A
+    column: S
+    value: 2
+  - row: B
+    column: N
+    value: 8
+  - row: B
+    column: S
+    value: 3
+  context:
+    unit: declared-common-unit
+  parameters:
+    showLegend: true
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.cell(data,{x:"column",y:"row",fill:"value",inset:1})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

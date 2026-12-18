@@ -1,0 +1,154 @@
+schemaVersion: 0.1.0
+id: wiggle-streamgraph
+group: ordered-series
+family: area
+name: Wiggle Streamgraph
+status: draft
+semantics:
+  purpose: Reveal evolving relative layer thicknesses and broad compositional trends without a fixed common
+    baseline.
+  relations:
+  - stacked layer thickness
+  - relative evolution
+  - composition over ordered domain
+  recommendWhen:
+  - A compact qualitative comparison of many additive series is desired.
+  avoidWhen:
+  - Precise comparisons to a common baseline matter.
+  - Negative or non-additive series.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 4
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - series
+      - x
+      - y
+      properties:
+        series:
+          type: string
+          minLength: 1
+          description: Stable series or subgroup identity.
+        x:
+          type: number
+          description: Independent numeric domain value; not row index.
+        y:
+          type: number
+          description: Nonnegative additive measure.
+          minimum: 0
+  constraints:
+  - Complete shared x grid for each series; unique (series,x), per-series x ascending.
+  - Same additive unit; stack order and offset are declared.
+  - No implicit fill for absent observations; not an absolute-level chart.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: Explicit wiggle stacking selected; stacking qualification and order deferred.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - xUnit
+    - yUnit
+    - seriesOrder
+    properties:
+      xUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      yUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      seriesOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: Declared stable series order for visual encoding; does not assert stack order where
+          a special offset determines it.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      showLegend:
+        type: boolean
+        description: Show series legend.
+        default: true
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: area.stacked
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-111
+    title: Wiggle streamgraph
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/area
+  - https://observablehq.github.io/plot/transforms/stack
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+  notebookUrl: https://observablehq.com/d/4a3e4f5743489f6f
+example:
+  data:
+  - series: Amber
+    x: 1
+    y: 6
+  - series: Amber
+    x: 2
+    y: 9
+  - series: Amber
+    x: 3
+    y: 8
+  - series: Slate
+    x: 1
+    y: 11
+  - series: Slate
+    x: 2
+    y: 10
+  - series: Slate
+    x: 3
+    y: 14
+  parameters: {}
+  plotCode: |-
+    Plot.plot({y: {axis: null}, color: {legend: true}, marks: [
+      Plot.areaY(data, Plot.stackY({offset: "wiggle"}, {x: "x", y: "y", z: "series", fill: "series"}))
+    ]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    xUnit: day-index
+    yUnit: count
+    seriesOrder:
+    - Amber
+    - Slate

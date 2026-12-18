@@ -1,0 +1,145 @@
+schemaVersion: 0.2.0
+id: prepared-semicircular-seat-map
+group: records
+family: seat-layout
+name: Prepared Semicircular Seat Map
+status: draft
+semantics:
+  purpose: Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph
+    per seat.
+  relations:
+  - seat identity
+  - group membership
+  - unit count
+  recommendWhen:
+  - Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat.
+  avoidWhen:
+  - Need precise comparison of counts across many similarly sized groups; use bars.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        seat:
+          description: Unique seat identity
+          type: string
+          minLength: 1
+        group:
+          description: Group membership
+          type: string
+          minLength: 1
+        x:
+          description: Prepared x coordinate
+          type: number
+        y:
+          description: Prepared y coordinate
+          type: number
+      required:
+      - seat
+      - group
+      - x
+      - y
+  constraints:
+  - One seat one glyph and unique positions; external allocation matches total per group.
+  - Semicircular geometry and spacing validated; equal dot area, no overlapping glyphs.
+  - Declared ordering does not imply numeric ideology or actual seat location.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host allocates counts to unique prepared seats; Plot renders equal-sized dots.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      layout:
+        description: Declared layout
+        type: string
+        minLength: 1
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      ordering:
+        description: Declared ordering
+        type: string
+        minLength: 1
+    required:
+    - layout
+    - unit
+    - ordering
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: seat-layout.prepared-semicircular-seat-map
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-F-1-024
+    sourceId: fil-plot-examples-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot-examples
+    role: adjacent-inspiration
+  - occurrenceId: C-B-F-2-014
+    sourceId: fil-plot-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - seat: s1
+    group: A
+    x: -0.8
+    y: 0.2
+  - seat: s2
+    group: A
+    x: -0.5
+    y: 0.6
+  - seat: s3
+    group: A
+    x: 0
+    y: 0.8
+  - seat: s4
+    group: B
+    x: 0.5
+    y: 0.6
+  - seat: s5
+    group: B
+    x: 0.8
+    y: 0.2
+  - seat: s6
+    group: C
+    x: 0
+    y: 0.4
+  context:
+    layout: external semicircular arrangement
+    unit: seat
+    ordering: declared group order
+  parameters: {}
+  plotCode: Plot.plot({width:480,height:260,aspectRatio:1,x:{axis:null,domain:[-1,1]},y:{axis:null,domain:[0,1]},color:{legend:true},marks:[Plot.dot(data,{x:"x",y:"y",fill:"group",r:8,tip:true})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

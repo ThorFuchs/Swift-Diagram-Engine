@@ -1,0 +1,109 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+id: packet-layout
+model: role-structured
+name: Packet Bit Layout
+purpose: Depict the full bit-domain partition of a declared frame; preserve field offset and size independent
+  of row wrapping.
+sourceModel: role-structured
+roleIdentityAuthority: profile-typed-open
+assignmentAuthority: author-offset
+dataSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    fields:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          label: &id001
+            type: string
+            minLength: 1
+          offset:
+            type: integer
+            minimum: 0
+          width: &id002
+            type: integer
+            minimum: 1
+          kind:
+            enum:
+            - data
+            - reserved
+            - padding
+        required:
+        - id
+        - label
+        - offset
+        - width
+        - kind
+      minItems: 1
+  required:
+  - fields
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    subject: *id001
+    totalBits: *id002
+    offsetConvention:
+      const: zero-based-half-open
+    coverage:
+      const: complete-frame
+  required:
+  - subject
+  - totalBits
+  - offsetConvention
+  - coverage
+semanticConstraints:
+- Field IDs unique, offsets nonnegative, widths positive; interval end <= totalBits; no overlap or undeclared
+  gap.
+- Row-wrap witness must partition each field into consecutive half-open segments; no loss or duplication
+  of bits.
+boundedScope:
+- Field order is derived from numeric offset, not incoming list order.
+- Exactly cover [0,totalBits); gaps must be explicit reserved or padding fields.
+- No variable-length fields, overlays/unions, endian decoding, byte order, wire parser or DSL adapters
+  in this bounded profile.
+- Row width is a layout parameter only, not a data-domain cardinality; split fields retain the same ID.
+example:
+  data:
+    fields:
+    - id: header
+      label: Header
+      offset: 0
+      width: 5
+      kind: data
+    - id: reserved
+      label: Reserved
+      offset: 5
+      width: 3
+      kind: reserved
+    - id: body
+      label: Body
+      offset: 8
+      width: 20
+      kind: data
+    - id: tail
+      label: Trailer
+      offset: 28
+      width: 4
+      kind: data
+  context:
+    subject: Synthetic message frame
+    totalBits: 32
+    offsetConvention: zero-based-half-open
+    coverage: complete-frame
+recipeStatus: not-authored
+runtimeStatus: not-run
+layoutParameterSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    bitsPerRow: *id002
+  required:
+  - bitsPerRow

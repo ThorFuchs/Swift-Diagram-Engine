@@ -1,0 +1,109 @@
+schemaVersion: 0.1.0
+status: proposed-not-admitted
+baselineCommit: 09b242f0cd2c0f964414573f1f799cdef3adb534
+classificationPolicy: >
+  A semantic data model specifies a relation and its domain authority, not a
+  container type or visual mark. Bind each specimen to exactly one primary
+  model; a stable chart family may be indexed under more than one model when
+  its specimens have different data relations. Preserve legacy group IDs,
+  taxonomy paths and existing profile IDs pending an explicit migration.
+  Candidates for additional Diagram profiles are separate from the 143 Plot
+  drafts and do not imply Plot support.
+cardinalityPolicies:
+  open: The number of populated entities, categories or observations is data-defined, subject to the specimen's minimum and other constraints.
+  declared-domain: The caller or provider declares axis identities, order, support or permissible domain; not necessarily a rectangular complete grid.
+  fixed-arity: Exactly a specified number of measurement, component, cohort or stage roles, whose domain identities may be caller-defined.
+  derived-domain: Bins, cells, positions or geometric entities are derived from data and declared preparation or layout policy.
+  derived-combinations: Region or membership roles derive from set identities and a membership algebra; materialized combinations require explicit completeness policy.
+  declared-stages: Ordered stage identities and categorical paths are input-defined; path membership/weight semantics constrain the topology.
+domainRolePolicies:
+  no-framework-slots: The specimen has measurement roles and data-domain constraints, but no domain-specific framework slot identities.
+  open-identities: Role semantics are stable but identity set and cardinality are input-defined (e.g. categories).
+  caller-defined-arity: Profile fixes number or positional roles; caller supplies domain identities (e.g. ternary components).
+  framework-fixed: Profile fixes domain-specific slot identities and semantics, not just field names (e.g. SWOT).
+  rule-derived: Region identities follow from an explicit rule, e.g. set membership algebra or threshold partition.
+  caller-schema: Caller declares an explicit domain role schema; payload must conform; no universal diagram is inferred.
+carrierPrinciples:
+  - Distinguish source carrier, semantic data model, profile data contract, normalized wire carrier and rendering geometry.
+  - Existing specimen dataSchema validates normalized arrays of role-named records. Other carriers are candidates only; adapters not implemented.
+  - A rank-2 numeric tensor with two columns can encode observations, an indexed series or a semantic matrix; shape alone never selects a profile.
+  - Role identity authority and payload assignment authority are independent (e.g. fixed BCG quadrants with rule-derived assignments).
+  - Fixed field arity (e.g. x/y, OHLC, ternary a/b/c) is not fixed named semantic layout regions.
+  - Fixed slots are exact domain identities even when their payloads are empty; missing/unknown differs from explicit empty.
+  - Semantic admissibility is independent of readability and runtime resource budgets; no assertion that arbitrary cardinality renders legibly.
+models:
+- id: keyed-measures
+  name: Values & Keyed Measures
+  purpose: Compare one or more measures, estimates or quantities associated with caller-selected identities or components.
+  relations: Identity to measure; relative magnitude; additive composition; explicit comparative roles.
+  qualification: Stable keys, comparable units, explicit reducer/denominator and category order; no inferred continuity.
+  carrierCandidates: [Scalar, Dictionary, List of values, List of tuples, List of records, Tensor with explicit role binding]
+  selectionBoundary: Choose when key-associated quantities are the primary relation; not every record is a measure or every keyed series a categorical chart.
+- id: sample-populations
+  name: Samples & Distributions
+  purpose: Reveal distribution, concentration, uncertainty or population characteristics from raw samples or explicitly prepared summaries.
+  relations: Sample multiplicity, weights, frequency, density, cumulative mass, statistical comparison.
+  qualification: Distinguish raw samples from prepared statistics; declare population, estimator, units, bin/weight and missing rules.
+  carrierCandidates: [List of values, List of tuples, List of records, Tensor with observation axis, Prepared statistical summary]
+  selectionBoundary: Select for statistical population meaning even when input is paired tuples or prepared indexed distribution values.
+- id: multivariate-observations
+  name: Paired & Multivariate Observations
+  purpose: Expose relationships, profiles and paired states across quantitative or mixed-role measurements of identifiable observations.
+  relations: Association, joint position, multivariate profiles, paired displacements, constrained compositions.
+  qualification: Preserve observation identity and field roles, units/domains, paired population and required arity; row order is not continuity.
+  carrierCandidates: [List of tuples, List of records, Rank-2 tensor with observation and feature axes]
+  selectionBoundary: Primary relation is observation to associated attributes; a derived scatter matrix is not a source matrix of cell values.
+- id: indexed-series
+  name: Indexed Series & Intervals
+  purpose: Expose evolution, ordering, aligned domain responses, events and interval extents.
+  relations: Meaningful order, domain position, duration, phase, alignment and change.
+  qualification: Declare independent domain, ordering, gaps, duplicate and interpolation policy; time/instant/civil domain distinct.
+  carrierCandidates: [Indexed vector, List of tuples, Ordered list of records, Tensor with explicit domain axis, Interval records]
+  selectionBoundary: Meaningful independent order is essential; a line mark alone does not establish order or continuity.
+- id: indexed-grids
+  name: Indexed Matrices & Grids
+  purpose: Reveal values at intersections of semantically meaningful indexed axes.
+  relations: Cell identity, adjacency, paired dimensions, grid extent and symmetry where relevant.
+  qualification: Declare axis identities, shape, sparse/completeness and missing policy; distinguish layout lattice and statistic from supplied semantic grid.
+  carrierCandidates: [Tensor, Labeled matrix, Explicit cell records, Sparse keyed grid]
+  selectionBoundary: Axis/cell meaning survives flattening; a record table's row and column layout alone is not a semantic grid.
+- id: role-structured
+  name: Semantic Records & Role-Structured Relations
+  purpose: Realize a declared framework of domain-specific roles or a rule-derived relational structure whose meaning is not interchangeable with arbitrary data labels.
+  relations: Named perspectives, fixed semantic slots, membership combinations, stage-path membership and rule-derived region assignment.
+  qualification: Declare role identity authority, cardinality/algebra, allowed payload kind and multiplicity, exact/partial completeness, assignment/provenance and placement mapping.
+  carrierCandidates: [Record of role-keyed payloads, Dictionary with closed role schema, List of role-tagged records, Prepared rule-derived region records]
+  selectionBoundary: >
+    Use when roles or relation topology are constitutive of the profile, not merely required measurement
+    fields, arbitrary category labels or fixed array arity. A named four-region framework differs from
+    an ordinary scatterplot with reference lines. Caller-defined frameworks need an explicit role schema.
+    Some profiles (e.g. threshold-classified growth/share) can also accept another semantic model
+    via an explicitly declared projection into the role contract.
+- id: trees
+  name: Trees & Hierarchy
+  purpose: Reveal rooted ancestry, branching and containment.
+  relations: Parent-child relation, paths, levels and nested weights.
+  qualification: Stable identities, root, acyclicity, parent uniqueness and declared geometry/weight provider.
+  carrierCandidates: [Tree, Explicit rooted node records]
+  selectionBoundary: Rooted hierarchy dominates even if rendered as flattened regions.
+- id: graphs
+  name: Graphs & Relational Networks
+  purpose: Reveal entity incidence, adjacency, connectivity, direction and quantitative flow.
+  relations: Edges, endpoints, direction, weights and graph topology.
+  qualification: Stable node and edge identities, referential integrity, direction and layout authority.
+  carrierCandidates: [Graph, Node and edge records, Adjacency matrix with explicit graph contract]
+  selectionBoundary: A matched before/after record is not a graph merely because an arrow is drawn.
+- id: geography
+  name: Places & Geography
+  purpose: Expose Earth-referenced geometry, distribution, movement and associated values.
+  relations: Position, region topology, proximity, geographic field and direction.
+  qualification: CRS, geometry validity, join identity, metric, projection and antimeridian policy.
+  carrierCandidates: [Place, GeoPath, Geographic features, Georeferenced records, Georeferenced grid]
+  selectionBoundary: Geographic coordinate meaning remains authoritative over planar carrier.
+- id: fields
+  name: Fields, Functions & Geometric Domains
+  purpose: Expose behavior of established functions, fields and constructions in geometric domains.
+  relations: Function values, isolines, vector components, metric adjacency and partitions.
+  qualification: Domain, sampling, metric, interpolation and geometry provider; no implicit expression evaluation.
+  carrierCandidates: [Function with explicit sampling contract, Sampled field, Indexed samples, Geometric sites, Vector components]
+  selectionBoundary: Field/function or geometric metric defines semantics rather than merely the storage of samples.

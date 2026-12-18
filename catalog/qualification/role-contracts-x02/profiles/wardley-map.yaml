@@ -1,0 +1,164 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+id: wardley-map
+model: role-structured
+name: Wardley Dependency and Evolution Map
+purpose: Locate value-chain dependencies in a semantic visibility/evolution space; optionally show authored
+  forward evolution.
+sourceModel: role-structured
+roleIdentityAuthority: framework-fixed-axis
+assignmentAuthority: author-positioned
+dataSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    anchors:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id: &id002
+            type: string
+            minLength: 1
+          label: &id003
+            type: string
+            minLength: 1
+          visibility: &id001
+            type: number
+            minimum: 0
+            maximum: 1
+          evolution: *id001
+        required:
+        - id
+        - label
+        - visibility
+        - evolution
+      minItems: 1
+    components:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id: *id002
+          label: *id003
+          visibility: *id001
+          evolution: *id001
+          strategy:
+            enum:
+            - build
+            - buy
+            - outsource
+          inertia:
+            type: boolean
+        required:
+        - id
+        - label
+        - visibility
+        - evolution
+    dependencies:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id: *id002
+          consumer: *id002
+          provider: *id002
+        required:
+        - id
+        - consumer
+        - provider
+    evolutions:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          component: *id002
+          targetEvolution: *id001
+        required:
+        - component
+        - targetEvolution
+  required:
+  - anchors
+  - components
+  - dependencies
+  - evolutions
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    subject: *id003
+    visibilityAxis:
+      const: low-to-high-visibility
+    evolutionAxis:
+      const: genesis-to-commodity
+    stageBreaks:
+      type: array
+      items:
+        type: number
+        exclusiveMinimum: 0
+        exclusiveMaximum: 1
+      minItems: 3
+      maxItems: 3
+  required:
+  - subject
+  - visibilityAxis
+  - evolutionAxis
+  - stageBreaks
+semanticConstraints:
+- Distinct node IDs across anchors and components; unique dependency IDs and directed endpoint pairs;
+  no self-dependency.
+- All endpoints resolve; provider must be component; evolution references existing component only, at
+  most once.
+- Coordinates and stage boundaries finite; boundaries strictly increasing; equality belongs to next stage.
+boundedScope:
+- Axis meanings and four ordered evolution stages are intrinsic; normalized coordinate convention and
+  stage boundaries are explicit, not inferred or universal.
+- Anchors/components are caller-defined identities, not fixed region slots.
+- Dependency direction is consumer to provider; only components can provide. Cycles are not rejected by
+  this candidate.
+- One optional forward evolution per component, target strictly greater than current evolution; no trajectory
+  or forecast inference.
+- Pipelines, annotations and reverse/alternative evolution scenarios held for later profiles; no engine
+  support claim.
+example:
+  data:
+    anchors:
+    - id: reader
+      label: Reader
+      visibility: 1
+      evolution: 0.5
+    components:
+    - id: catalog
+      label: Catalog
+      visibility: 0.8
+      evolution: 0.4
+      strategy: build
+    - id: storage
+      label: Storage
+      visibility: 0.3
+      evolution: 0.82
+      strategy: buy
+    dependencies:
+    - id: d1
+      consumer: reader
+      provider: catalog
+    - id: d2
+      consumer: catalog
+      provider: storage
+    evolutions:
+    - component: catalog
+      targetEvolution: 0.6
+  context:
+    subject: Synthetic reading service
+    visibilityAxis: low-to-high-visibility
+    evolutionAxis: genesis-to-commodity
+    stageBreaks:
+    - 0.25
+    - 0.5
+    - 0.75
+recipeStatus: not-authored
+runtimeStatus: not-run

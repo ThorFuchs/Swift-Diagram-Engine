@@ -1,0 +1,135 @@
+schemaVersion: 0.2.0
+id: roc-curve
+group: records
+family: model-diagnostic
+name: ROC Curve
+status: draft
+semantics:
+  purpose: Compare true-positive and false-positive rates over classifier thresholds.
+  relations:
+  - false-positive rate
+  - true-positive rate
+  - threshold order
+  - chance reference
+  recommendWhen:
+  - Compare true-positive and false-positive rates over classifier thresholds.
+  avoidWhen:
+  - Precision/recall, calibration or costs rather than discrimination are primary.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        order:
+          description: Threshold ordinal
+          type: integer
+          minimum: 0
+        fpr:
+          description: False-positive fraction
+          type: number
+          minimum: 0
+          maximum: 1
+        tpr:
+          description: True-positive fraction
+          type: number
+          minimum: 0
+          maximum: 1
+      required:
+      - order
+      - fpr
+      - tpr
+  constraints:
+  - Rates use the same evaluation population and binary labels; both nondecreasing by threshold order.
+  - Handle ties, class definition and missing rates explicitly; AUC not inferred by rendering.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller derives ROC points; adjacent source exposes rate computation, not a native
+    Plot chart.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      population:
+        description: Declared population
+        type: string
+        minLength: 1
+      positiveLabel:
+        description: Declared positiveLabel
+        type: string
+        minLength: 1
+      thresholdOrder:
+        description: Declared thresholdOrder
+        type: string
+        minLength: 1
+    required:
+    - population
+    - positiveLabel
+    - thresholdOrder
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: model-diagnostic.roc-curve
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-F-1-010
+    sourceId: fil-plot-examples-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot-examples
+    role: adjacent-inspiration
+  - occurrenceId: B-F-2-036
+    sourceId: fil-plot-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - order: 0
+    fpr: 0
+    tpr: 0
+  - order: 1
+    fpr: 0.1
+    tpr: 0.55
+  - order: 2
+    fpr: 0.3
+    tpr: 0.8
+  - order: 3
+    fpr: 0.6
+    tpr: 0.92
+  - order: 4
+    fpr: 1
+    tpr: 1
+  context:
+    population: synthetic held-out population
+    positiveLabel: positive
+    thresholdOrder: descending
+  parameters: {}
+  plotCode: Plot.plot({aspectRatio:1,x:{domain:[0,1]},y:{domain:[0,1]},marks:[Plot.line([[0,0],[1,1]],{stroke:"#aaa",strokeDasharray:"4,4"}),Plot.line(data,{x:"fpr",y:"tpr",stroke:"#257b9b"}),Plot.dot(data,{x:"fpr",y:"tpr",r:3})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

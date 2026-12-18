@@ -1,0 +1,120 @@
+schemaVersion: 0.2.0
+id: category-change-arrow
+group: records
+family: dot
+name: Category Change Arrow
+status: draft
+semantics:
+  purpose: Compare paired before and after measures across named categories, emphasizing direction of
+    change.
+  relations:
+  - matched category
+  - endpoints
+  - signed displacement
+  recommendWhen:
+  - Compare paired before and after measures across named categories, emphasizing direction of change.
+  avoidWhen:
+  - Unmatched populations or more than two ordered periods are required.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Stable category
+          type: string
+          minLength: 1
+        before:
+          description: Earlier measure
+          type: number
+        after:
+          description: Later measure
+          type: number
+      required:
+      - category
+      - before
+      - after
+  constraints:
+  - Exactly one pair per category; both measures share unit and scale.
+  - Direction follows earlier to later; zero change explicitly marked.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller provides normalized role data.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      earlier:
+        description: Declared earlier
+        type: string
+        minLength: 1
+      later:
+        description: Declared later
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - earlier
+    - later
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: dot.category-change-arrow
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-F-1-032
+    sourceId: fil-plot-examples-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot-examples
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/arrow
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - category: A
+    before: 8
+    after: 5
+  - category: B
+    before: 4
+    after: 7
+  - category: C
+    before: 6
+    after: 6
+  context:
+    unit: count
+    earlier: baseline
+    later: comparison
+  parameters: {}
+  plotCode: Plot.plot({marks:[Plot.arrow(data.filter(d=>d.before!==d.after),{x1:"before",x2:"after",y:"category",stroke:d=>d.after>d.before?"#347c70":"#bd5d54"}),Plot.dot(data,{x:"before",y:"category",fill:"#999",r:3}),Plot.dot(data,{x:"after",y:"category",fill:"#325d70",r:3})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

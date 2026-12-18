@@ -1,0 +1,120 @@
+schemaVersion: 0.1.0
+id: diverging-stacked-bar
+group: records
+family: bar
+name: Diverging Stacked Bar
+status: draft
+semantics:
+  purpose: Compare signed component magnitudes around a shared zero reference.
+  relations:
+  - signed length
+  - component identity
+  - net contrast
+  recommendWhen:
+  - Compare signed component magnitudes around a shared zero reference.
+  avoidWhen:
+  - Negative signs do not represent meaningful opposing quantities.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Compared category
+          type: string
+          minLength: 1
+        component:
+          description: Component
+          type: string
+          minLength: 1
+        value:
+          description: Signed magnitude
+          type: number
+      required:
+      - category
+      - component
+      - value
+  constraints:
+  - Common units; signed values may stack only on their own side of zero.
+  - One row per category/component.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showZeroRule:
+        type: boolean
+        default: true
+        description: showZeroRule; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.diverging-stacked-bar
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-044
+    title: Diverging stacked bars
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  notebookUrl: https://observablehq.com/@observablehq/plot-diverging-stacked-bar
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - category: A
+    component: loss
+    value: -2
+  - category: A
+    component: gain
+    value: 4
+  - category: B
+    component: loss
+    value: -3
+  - category: B
+    component: gain
+    value: 2
+  context:
+    unit: declared-common-unit
+  parameters:
+    showZeroRule: true
+  plotCode: 'Plot.plot({marks: [Plot.barX(data,Plot.stackX({x:"value",y:"category",fill:"component"})),Plot.ruleX([0])]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

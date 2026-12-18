@@ -1,0 +1,176 @@
+schemaVersion: 0.1.0
+id: sampled-contours
+group: fields
+family: contour
+name: Sampled Scalar Contours
+status: draft
+semantics:
+  purpose: Expose equal-value boundaries of a sampled scalar field.
+  relations:
+  - isoline
+  - field gradient
+  - spatial continuity
+  recommendWhen:
+  - Expose equal-value boundaries of a sampled scalar field.
+  avoidWhen:
+  - Samples lack defensible interpolation or discrete categories are intended.
+input:
+  sourceShape: Sampled field; explicitly indexed records
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Sample x coordinate
+          type: number
+        y:
+          description: Sample y coordinate
+          type: number
+        value:
+          description: Scalar sample
+          type: number
+      required:
+      - x
+      - y
+      - value
+  constraints:
+  - Distinct regular-grid samples; declared spacing, extent and interpolation.
+  - Thresholds ordered and expressed in scalar units; contours are model-dependent.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller supplies sampled field and interpolation policy; arbitrary function execution
+    excluded.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: Explicit xUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      yUnit:
+        description: Explicit yUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      valueUnit:
+        description: Explicit valueUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      sampling:
+        description: Explicit sampling identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - valueUnit
+    - sampling
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      thresholdCount:
+        type: number
+        default: 3
+        description: thresholdCount; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+      showFilledContours:
+        type: boolean
+        default: false
+        description: showFilledContours; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: contour.sampled-contours
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-169
+    title: Function contour
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  - galleryId: PG-170
+    title: Faceted function contour
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  - galleryId: PG-174
+    title: Function contour 2
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  - galleryId: PG-176
+    title: Blurred contours
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  - galleryId: PG-178
+    title: Small grid contours
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  - galleryId: PG-179
+    title: Filled contours
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  - galleryId: PG-180
+    title: Stroked contours
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#contour-raster-density
+  documentation:
+  - https://observablehq.github.io/plot/marks/contour
+  notebookUrl: https://observablehq.com/@observablehq/plot-function-contour
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - x: 0
+    y: 0
+    value: 0
+  - x: 1
+    y: 0
+    value: 1
+  - x: 2
+    y: 0
+    value: 2
+  - x: 0
+    y: 1
+    value: 1
+  - x: 1
+    y: 1
+    value: 2
+  - x: 2
+    y: 1
+    value: 3
+  - x: 0
+    y: 2
+    value: 2
+  - x: 1
+    y: 2
+    value: 3
+  - x: 2
+    y: 2
+    value: 4
+  context:
+    xUnit: m
+    yUnit: m
+    valueUnit: score
+    sampling: regular grid
+  parameters:
+    thresholdCount: 3
+    showFilledContours: false
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.contour(data,{x:"x",y:"y",value:"value",thresholds:[1,2,3],stroke:"value",fill:"none"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

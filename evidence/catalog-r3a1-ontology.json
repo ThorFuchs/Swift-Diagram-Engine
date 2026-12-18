@@ -1,0 +1,226 @@
+{
+  "status": "PASS_R3A1_BINDING_AND_ROLE_CONTRACTS",
+  "baseline": "09b242f0cd2c0f964414573f1f799cdef3adb534",
+  "models": 10,
+  "specimens": 143,
+  "original_scope_specimens": 109,
+  "original_scope_families": 42,
+  "stable_families": 60,
+  "family_placements": 68,
+  "multi_model_families": {
+    "bar": [
+      "indexed-series",
+      "keyed-measures"
+    ],
+    "directional": [
+      "indexed-series",
+      "sample-populations"
+    ],
+    "dot": [
+      "keyed-measures",
+      "sample-populations"
+    ],
+    "model-diagnostic": [
+      "indexed-series",
+      "sample-populations"
+    ],
+    "scatter": [
+      "indexed-grids",
+      "multivariate-observations",
+      "sample-populations"
+    ],
+    "tensor-heatmap": [
+      "indexed-grids",
+      "indexed-series"
+    ],
+    "unit": [
+      "keyed-measures",
+      "sample-populations"
+    ]
+  },
+  "model_counts": {
+    "graphs": 4,
+    "sample-populations": 30,
+    "geography": 15,
+    "fields": 8,
+    "indexed-grids": 5,
+    "keyed-measures": 25,
+    "indexed-series": 35,
+    "trees": 6,
+    "multivariate-observations": 13,
+    "role-structured": 2
+  },
+  "original_scope_model_counts": {
+    "sample-populations": 30,
+    "indexed-grids": 5,
+    "keyed-measures": 25,
+    "indexed-series": 35,
+    "multivariate-observations": 12,
+    "role-structured": 2
+  },
+  "candidate_profiles": 3,
+  "positive_cases": 15,
+  "schema_negative_cases": 8,
+  "schema_valid_semantic_negative_cases": 7,
+  "test_results": {
+    "positive": [
+      {
+        "profile": "growth-share-matrix",
+        "case": "original-example"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "original-example"
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "original-example"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "four-slots-0-payload-items"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "four-slots-1-payload-items"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "four-slots-1000-payload-items"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "four-slots-2000-payload-items"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "same-text-different-entry-identity"
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "threshold-equality-high"
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "threshold-equality-low"
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "four-empty-roles"
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "three-sets-seven-explicit-empty-regions"
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "unordered-membership-identity"
+      },
+      {
+        "profile": "horizontal-ranked-bar",
+        "case": "2-data-defined-category-keys"
+      },
+      {
+        "profile": "horizontal-ranked-bar",
+        "case": "2000-data-defined-category-keys"
+      }
+    ],
+    "schema_negative": [
+      {
+        "profile": "swot-matrix",
+        "case": "three-slots-missing-role"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "seven-slots"
+      },
+      {
+        "profile": "swot-matrix",
+        "case": "unknown-not-empty"
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "negative-share-ratio"
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "missing-empty-region"
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "outside-union-not-supported"
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "negative-region-count"
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "four-sets-unsupported-profile"
+      }
+    ],
+    "semantic_negative": [
+      {
+        "profile": "swot-matrix",
+        "case": "duplicate-entry-across-slots",
+        "expected": "DUPLICATE_ENTRY_ID",
+        "observed": [
+          "DUPLICATE_ENTRY_ID"
+        ]
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "wrong-threshold-boundary-high",
+        "expected": "REGION_ASSIGNMENT",
+        "observed": [
+          "REGION_ASSIGNMENT"
+        ]
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "wrong-threshold-boundary-low",
+        "expected": "REGION_ASSIGNMENT",
+        "observed": [
+          "REGION_ASSIGNMENT"
+        ]
+      },
+      {
+        "profile": "growth-share-matrix",
+        "case": "duplicate-portfolio-id",
+        "expected": "DUPLICATE_ENTRY_ID",
+        "observed": [
+          "DUPLICATE_ENTRY_ID"
+        ]
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "missing-one-of-seven",
+        "expected": "INCOMPLETE_MEMBERSHIP_DOMAIN",
+        "observed": [
+          "INCOMPLETE_MEMBERSHIP_DOMAIN"
+        ]
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "duplicate-region",
+        "expected": "DUPLICATE_COMBINATION",
+        "observed": [
+          "DUPLICATE_COMBINATION",
+          "INCOMPLETE_MEMBERSHIP_DOMAIN"
+        ]
+      },
+      {
+        "profile": "venn-membership-regions",
+        "case": "unknown-set",
+        "expected": "UNKNOWN_SET",
+        "observed": [
+          "INCOMPLETE_MEMBERSHIP_DOMAIN",
+          "UNKNOWN_SET"
+        ]
+      }
+    ]
+  },
+  "production_admitted": 0,
+  "rendering_executed": false,
+  "adapters_implemented": false
+}

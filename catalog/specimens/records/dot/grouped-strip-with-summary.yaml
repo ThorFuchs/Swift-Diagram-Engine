@@ -1,0 +1,135 @@
+schemaVersion: 0.2.0
+id: grouped-strip-with-summary
+group: records
+family: dot
+name: Grouped Sample Strip with Summary
+status: draft
+semantics:
+  purpose: Compare individual observations across groups while emphasizing an explicit central summary.
+  relations:
+  - individual samples
+  - within-group dispersion
+  - summary comparator
+  recommendWhen:
+  - Compare individual observations across groups while emphasizing an explicit central summary.
+  avoidWhen:
+  - A summary-only estimate with sampling uncertainty; use point interval.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        group:
+          description: Sample population
+          type: string
+          minLength: 1
+        sample:
+          description: Observation identity
+          type: string
+          minLength: 1
+        value:
+          description: Measured value
+          type: number
+      required:
+      - group
+      - sample
+      - value
+  constraints:
+  - Retain sample identities and repeats. Common unit; nonempty groups.
+  - Median and mean require an explicit choice; ordering and optional ranges are presentation features.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Plot group reducer; raw sample records supplied.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      summary:
+        description: Declared summary
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - summary
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showRange:
+        type: boolean
+        default: false
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: dot.grouped-strip-with-summary
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-PG-138
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-sorted-groups
+    role: direct-inspiration
+  - occurrenceId: C-S-SUMMARY
+    sourceId: r2c-stat-summary
+    sourceUrl: https://observablehq.com/@ee2dev/distributions-and-summary-statistics-a-collection-of-plot
+    role: direct-inspiration
+  - occurrenceId: C-S-TRAFFIC
+    sourceId: r2c-traffic-fork
+    sourceUrl: https://observablehq.com/d/69f7b7e2197cd519
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/tick
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - group: Bench A
+    sample: a1
+    value: 2
+  - group: Bench A
+    sample: a2
+    value: 5
+  - group: Bench A
+    sample: a3
+    value: 6
+  - group: Bench B
+    sample: b1
+    value: 1
+  - group: Bench B
+    sample: b2
+    value: 2
+  - group: Bench B
+    sample: b3
+    value: 9
+  context:
+    unit: milliseconds
+    summary: median
+  parameters:
+    showRange: false
+  plotCode: Plot.plot({x:{grid:true},marks:[Plot.tickX(data,{x:"value",y:"group",strokeOpacity:0.45}),Plot.dot(data,Plot.groupY({x:"median"},{x:"value",y:"group",fill:"#b35b2c",r:5}))]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

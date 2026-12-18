@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Project the YAML/TSV/JSON catalogue into the JSON resources of the
+`DiagramCatalog` module of Swift-Diagrams.
+
+The catalogue files under catalog/, schema/ and contracts/ stay the source of
+truth. This script only reshapes them into plain JSON so that the Swift
+package decodes them with Foundation and needs no YAML dependency.
+
+    python3 tools/build_swift_resources.py           # regenerate
+    python3 tools/build_swift_resources.py --check   # fail if stale (CI)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "Sources/DiagramCatalog/Resources"
+X06 = ROOT / "catalog/unified-x06"
+SPECIMENS = ROOT / "catalog/specimens"
+BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
+
+# The DTCG style inputs under contracts/design/ are not bundled here: the
+# resolver and its candidate themes ship in Swift-DesignTokens, which this
+# module depends on.
+
+
+def tsv(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def split(value: str) -> list[str]:
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
+def opt(value: str | None) -> str | None:
+    return value if value else None
+
+
+def plain(value):
+    """YAML may yield dates; JSON resources carry them as ISO strings."""
+    if isinstance(value, dict):
+        return {str(k): plain(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [plain(v) for v in value]
+    if isinstance(value, (dt.date, dt.datetime)):
+        return value.isoformat()
+    return value
+
+
+def build_taxonomy() -> dict:
+    taxonomy = yaml.safe_load((X06 / "taxonomy.yaml").read_text(encoding="utf-8"))
+    families_tsv = {row["qualified_family_id"]: row for row in tsv(X06 / "families.tsv")}
+    profiles_tsv = {row["qualified_profile_id"]: row for row in tsv(X06 / "profiles.tsv")}
+    seen: set[str] = set()
+
+    models = []
+    for group in taxonomy["groups"]:
+        definition = group["definition"]
+        model_id = group["model"]
+        families = []
+        for family in group["families"]:
+            qualified_family = f"{model_id}/{family['id']}"
+            family_row = families_tsv.get(qualified_family, {})
+            profiles = []
+            for profile_id in family["profiles"]:
+                qualified = f"{qualified_family}/{profile_id}"
+                row = profiles_tsv.get(qualified)
+                if row is None:
+                    raise SystemExit(f"profile {qualified} missing from profiles.tsv")
+                seen.add(qualified)
+                profiles.append({
+                    "id": profile_id,
+                    "purpose": row["purpose"],
+                    "contract": opt(row["contract"]),
+                    "status": row["status"],
+                    "parameters": opt(row["parameters"]),
+                    "historicalEngines": split(row["engines"]),
+                    "candidateEngines": split(row["candidate_engines"]),
+                    "historicalEvidenceCount": int(row["historical_evidence_count"] or 0),
+                    "supplementalCaseCount": int(row["supplemental_declaration_or_case_count"] or 0),
+                    "semanticInput": opt(row["semantic_input"]),
+                    "requiredChecks": opt(row["required_checks"]),
+                    "decisionStatus": row["decision_status"],
+                    "realizationEvidence": row["realization_evidence"],
+                    "runtimeAdmission": row["runtime_admission"],
+                    "contractMaturity": row["contract_maturity"],
+                })
+            families.append({
+                "id": family["id"],
+                "name": family["name"],
+                "purpose": family["purpose"],
+                "qualification": family["qualification"],
+                "origin": family["origin"],
+                "contextualIntent": opt(family_row.get("contextual_intent", "")),
+                "profiles": profiles,
+            })
+        models.append({
+            "id": model_id,
+            "classification": group["classification"],
+            "name": definition["name"],
+            "purpose": definition["purpose"],
+            "relations": definition.get("relations"),
+            "qualification": definition.get("qualification"),
+            "carrierCandidates": definition.get("carrierCandidates", []),
+            "selectionBoundary": definition.get("selectionBoundary"),
+            "families": families,
+        })
+
+    unplaced = set(profiles_tsv) - seen
+    if unplaced:
+        raise SystemExit(f"profiles.tsv rows without taxonomy placement: {sorted(unplaced)[:5]}")
+    return {
+        "schemaVersion": taxonomy["schemaVersion"],
+        "status": taxonomy["status"],
+        "policy": taxonomy["policy"],
+        "models": models,
+    }
+
+
+def build_engines() -> dict:
+    scope = yaml.safe_load((X06 / "active-engine-scope.yaml").read_text(encoding="utf-8"))
+    engines = []
+    for engine in scope["engines"]:
+        engines.append({
+            "id": engine["id"],
+            "name": engine["name"],
+            "package": engine.get("package"),
+            "repository": engine.get("repository"),
+            "lane": engine["lane"],
+            "lifecycle": engine["lifecycle"],
+            "technicalDispatch": engine.get("technicalDispatch"),
+            "input": engine.get("input"),
+            "realization": engine.get("realization"),
+            "scope": engine.get("scope"),
+            "holds": engine.get("holds"),
+        })
+    return {
+        "schemaVersion": scope["schemaVersion"],
+        "status": scope["status"],
+        "asOf": plain(scope["asOf"]),
+        "engines": engines,
+        "excluded": plain(scope.get("excluded", [])),
+    }
+
+
+def build_specimens(taxonomy: dict) -> dict:
+    bare: dict[str, list[str]] = {}
+    for model in taxonomy["models"]:
+        for family in model["families"]:
+            for profile in family["profiles"]:
+                bare.setdefault(profile["id"], []).append(f"{model['id']}/{family['id']}/{profile['id']}")
+    bindings = {row["specimen_id"]: row for row in tsv(BINDINGS)}
+
+    specimens = []
+    for path in sorted(SPECIMENS.rglob("*.yaml")):
+        record = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
+        binding = bindings.get(record["id"])
+        if binding is None:
+            raise SystemExit(f"{path}: no R3A.1 binding")
+        candidates = bare.get(record["id"], [])
+        if len(candidates) > 1:
+            candidates = [c for c in candidates if c.startswith(binding["primary_model"] + "/")]
+        if len(candidates) != 1:
+            raise SystemExit(f"{path}: cannot resolve profile selector from {candidates}")
+        record["selector"] = candidates[0]
+        record["binding"] = {
+            "primaryModel": binding["primary_model"],
+            "domainPolicy": binding["domain_policy"],
+            "normalizedWire": binding["normalized_wire"],
+            "requiredRoles": [r for r in binding["normalized_required_roles"].split("+") if r],
+            "reason": binding["binding_reason"],
+            "status": binding["status"],
+        }
+        record["sourcePath"] = path.relative_to(ROOT).as_posix()
+        specimens.append(record)
+    return {"source": "catalog/specimens", "specimens": specimens}
+
+
+def dump(value) -> str:
+    return json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+
+
+def outputs() -> dict[str, str]:
+    taxonomy = build_taxonomy()
+    files = {
+        "taxonomy.json": dump(taxonomy),
+        "engines.json": dump(build_engines()),
+        "specimens.json": dump(build_specimens(taxonomy)),
+    }
+    return files
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="fail if resources are stale")
+    args = parser.parse_args()
+    stale = []
+    for name, text in outputs().items():
+        target = OUT / name
+        if args.check:
+            if not target.exists() or target.read_text(encoding="utf-8") != text:
+                stale.append(name)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+    if stale:
+        print("stale Swift resources: " + ", ".join(stale), file=sys.stderr)
+        print("run: python3 tools/build_swift_resources.py", file=sys.stderr)
+        return 1
+    print("ok" if args.check else f"wrote {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

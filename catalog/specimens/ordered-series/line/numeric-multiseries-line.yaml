@@ -1,0 +1,152 @@
+schemaVersion: 0.1.0
+id: numeric-multiseries-line
+group: ordered-series
+family: line
+name: Ordered Multi-Series Line
+status: draft
+semantics:
+  purpose: Compare trajectories of multiple series on a shared independent domain.
+  relations:
+  - series identity
+  - relative level
+  - trajectory comparison
+  recommendWhen:
+  - Multiple comparable trends with shared axis meaning.
+  avoidWhen:
+  - Series require incompatible units; use independent panels rather than misleading shared scale.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 4
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - series
+      - x
+      - y
+      properties:
+        series:
+          type: string
+          minLength: 1
+          description: Stable series or subgroup identity.
+        x:
+          type: number
+          description: Independent numeric domain value; not row index.
+        y:
+          type: number
+          description: Established quantitative y coordinate.
+  constraints:
+  - Unique (series, x); increasing x within each series; at least two observations per series.
+  - Common independent domain meaning and comparable y unit.
+  - No implicit gap filling or resampling; shared domain alignment may be incomplete but gaps are not
+    silently imputed.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - xUnit
+    - yUnit
+    - seriesOrder
+    properties:
+      xUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      yUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      seriesOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: Declared stable series order for visual encoding; does not assert stack order where
+          a special offset determines it.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      showLegend:
+        type: boolean
+        description: Show series legend.
+        default: true
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: line.ordered
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-087
+    title: Multi-line chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  - galleryId: PG-088
+    title: Labeled multi-line chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  notebookUrl: https://observablehq.com/@observablehq/plot-labeled-multi-line-chart
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+example:
+  data:
+  - series: Amber
+    x: 1
+    y: 6
+  - series: Amber
+    x: 2
+    y: 9
+  - series: Amber
+    x: 3
+    y: 8
+  - series: Slate
+    x: 1
+    y: 11
+  - series: Slate
+    x: 2
+    y: 10
+  - series: Slate
+    x: 3
+    y: 14
+  parameters: {}
+  plotCode: 'Plot.plot({grid: true, color: {legend: true}, marks: [Plot.lineY(data, {x: "x", y: "y", z:
+    "series", stroke: "series"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    xUnit: day-index
+    yUnit: count
+    seriesOrder:
+    - Amber
+    - Slate

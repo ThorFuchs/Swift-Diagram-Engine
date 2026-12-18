@@ -1,0 +1,114 @@
+{
+  "status": "documentation-evidence-not-runtime-admission",
+  "baseline": "0e10b4cccfe555349f03791f8b7cac3968e3ee88",
+  "dtcg": [
+    "https://www.designtokens.org/tr/2025.10/format/",
+    "https://www.designtokens.org/tr/2025.10/color/",
+    "https://www.designtokens.org/tr/2025.10/resolver/"
+  ],
+  "engines": {
+    "plot": {
+      "repository": "ThorFuchs/Swift-Plot",
+      "ref": "0e10b4cccfe555349f03791f8b7cac3968e3ee88",
+      "path": "catalog/specimens/records/bar/vertical-category-column.yaml",
+      "sha": "3824c6490859878b3c470d640d5206826bd40d36",
+      "version": "0.6.19 candidate",
+      "upstream": [
+        "https://observablehq.com/plot/features/plots",
+        "https://observablehq.com/plot/marks/axis",
+        "https://observablehq.com/plot/features/legends",
+        "https://observablehq.com/plot/features/marks",
+        "https://observablehq.com/plot/features/scales"
+      ]
+    },
+    "vega-lite": {
+      "repository": "ThorFuchs/Swift-Vega-Lite",
+      "ref": "0a521eb9443f3ddd66146a26c186aae47b2fb123",
+      "path": "README.md",
+      "sha": "fbdcaeef96cd71abe5095ccf5e7eba0f30820fbe",
+      "upstream": [
+        "https://vega.github.io/vega-lite/docs/config.html",
+        "https://vega.github.io/vega-lite/docs/axis.html",
+        "https://vega.github.io/vega-lite/docs/legend.html",
+        "https://vega.github.io/vega-lite/docs/mark.html"
+      ]
+    },
+    "echarts": {
+      "repository": "ThorFuchs/Swift-ECharts",
+      "ref": "8f13575ecfa7d4f54c26e6171ce9d1d39e1432cf",
+      "path": "README.md",
+      "sha": "0ce73b21e02cb0b84a4dce7ae6f1975515fd9e9e",
+      "upstream": [
+        "https://echarts.apache.org/handbook/en/concepts/style/",
+        "https://echarts.apache.org/handbook/en/concepts/axis/"
+      ]
+    },
+    "antv-g2": {
+      "repository": "ThorFuchs/Swift-AntV",
+      "ref": "9877a6ab9207d72e904395cc57e2633db07c3ccc",
+      "path": "README.md",
+      "sha": "7da142843350dc0d8aba26b959828aaa2e775668",
+      "upstream": [
+        "https://g2.antv.antgroup.com/en/manual/core/style",
+        "https://g2.antv.antgroup.com/en/manual/core/theme",
+        "https://g2.antv.antgroup.com/en/manual/component/axis",
+        "https://g2.antv.antgroup.com/en/manual/component/legend"
+      ]
+    },
+    "mermaid": {
+      "repository": "ThorFuchs/Swift-Mermaid",
+      "ref": "475e5ccf4c6f04a591cf424a55cd531a818be196",
+      "path": "README.md",
+      "sha": "66f47f4c85ec084117a62b53f6b902b7d601a5c4",
+      "upstream": [
+        "https://mermaid.js.org/config/theming",
+        "https://mermaid.js.org/syntax/flowchart.html",
+        "https://mermaid.js.org/syntax/stateDiagram.html"
+      ]
+    },
+    "plantuml": {
+      "repository": "ThorFuchs/Swift-PlantUML",
+      "ref": "cd70f229e52801731af4e22ed33286ccfc91edc3",
+      "path": "README.md",
+      "sha": "d1b245cf5f53dc133b224839c5e1812137689cbd",
+      "upstream": [
+        "https://plantuml.com/style-evolution",
+        "https://plantuml.com/style"
+      ]
+    },
+    "graphviz": {
+      "repository": "ThorFuchs/Swift-GraphViz",
+      "ref": "8aa18c81831f24bfecc8cdfcdeb03624d43e86fc",
+      "path": "README.md",
+      "sha": "8972001c4fec1cffe238735e977546de9cbcedd2",
+      "upstream": [
+        "https://graphviz.org/docs/attrs/fontname/",
+        "https://graphviz.org/docs/attrs/fontsize/",
+        "https://graphviz.org/docs/attrs/fillcolor/",
+        "https://graphviz.org/docs/attrs/penwidth/",
+        "https://graphviz.org/docs/attr-types/style/"
+      ]
+    },
+    "temporal-graphics": {
+      "repository": "ThorFuchs/Swift-Temporal-Graphics",
+      "ref": "9db39d906346cedae4a297d43d7bc4d98079daae",
+      "path": "Design/Tokens/atlas-tokens.json",
+      "sha": "84f562e39d7e2550d1b73dd9db3eacd413a0f151",
+      "upstream": []
+    },
+    "cartography": {
+      "repository": "ThorFuchs/Swift-Cartography",
+      "ref": "556ee6d8bcc9e00c6ea04a1f0a57d90309678b88",
+      "path": "docs/declarations.md",
+      "sha": "1ddc407826a607b23e79646e3e1147b721be639a",
+      "upstream": []
+    },
+    "color-graphics": {
+      "repository": "ThorFuchs/Swift-Color-Graphics",
+      "ref": "dc2107f6d9676becb9cf2ccc265ebb39ffca8c10",
+      "path": "Design/Declarations.md",
+      "sha": "267f2d47fa94c975bf035fbd81458f416554bf12",
+      "upstream": []
+    }
+  }
+}

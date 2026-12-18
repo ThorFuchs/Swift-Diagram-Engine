@@ -44,6 +44,13 @@ that routes diagrams without linking the engines.
   keeps working.
 - **`DiagramEngines`**: the adapters for the engine packages and
   `DiagramRegistry.standard()`. Apps depend on this.
+- **`DiagramCatalog`**: the engine-independent semantic catalogue above the
+  engines. A diagram is chosen by `model/family/profile` and described by
+  data JSON, parameters and style tokens; the catalogue holds the taxonomy,
+  143 specimens with JSON Schemas for data, context and parameters, and the
+  payload validation. It links no engine. Style comes from
+  [Swift-DesignTokens](https://github.com/ThorFuchs/Swift-DesignTokens).
+  See [The catalogue](#the-catalogue).
 
 ## Usage
 
@@ -160,3 +167,52 @@ taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 Apache License 2.0. The engine packages bundle third-party engines under their
 own licences (among them elkjs under EPL-2.0 in Swift-Mermaid); each package's
 `Licenses/` folder lists them, and apps must ship those notices.
+
+## The catalogue
+
+`DiagramCatalog` describes diagrams independently of an engine. The canonical
+key is **`model/family/profile`** (taxonomy X06): 12 semantic models, 122
+family ids (130 placements), 294 semantic profiles, plus 3 accounting lanes
+with 13 auxiliary placements, and 143 specimens. Bare profile ids are not
+unique, so select by the full key.
+
+```swift
+import DiagramCatalog
+
+let catalog = try Catalog.bundled()
+let selector = ProfileSelector("fields/contour/sampled-contours")!
+let specimen = catalog.specimens(for: selector).first!
+
+let violations = catalog.validate(data: myData, context: myContext,
+                                  parameters: myParameters, for: specimen)
+
+catalog.selectors(realizableBy: "graphviz")    // profiles an engine may realise
+catalog.engine(for: .vegaLite)?.id             // "vega-lite"
+
+let theme = try DTCGResolver.candidate().resolve(context: ["theme": "midnight"])
+let roles = try StyleBindings.candidate()
+theme.color(roles.roleBindings["background"]!)
+```
+
+Every entry is a **design candidate**: no profile is admitted for runtime
+yet, and no Liquid recipe projects a specimen onto an engine's native source
+yet. That projection is the next layer.
+
+| Path | Content |
+| --- | --- |
+| `catalog/unified-x06/` | Current taxonomy, model/family/profile indexes, engine scope |
+| `catalog/specimens/` | 143 specimen YAML files, the source of truth |
+| `catalog/ontology/`, `catalog/qualification/`, `catalog/sources/`, `catalog/unified-x04/`, `catalog/unified-x05/` | Discovery, qualification and earlier snapshots |
+| `contracts/design/` | DTCG resolver, bindings, foundation tokens, palettes, fonts (the resolver and its themes ship in Swift-DesignTokens) |
+| `schema/` | Specimen and taxonomy JSON Schemas |
+| `docs/` | Design notes per wave, the [catalogue history](docs/catalog-history.md) and the [architecture](docs/architecture.md) |
+| `evidence/` | Validation receipts |
+| `tools/` | Python validators and the resource exporter |
+
+After changing a YAML or TSV source, regenerate the bundled JSON and run the
+validators (Python 3.12, `pip install -r requirements-catalog.txt`):
+
+```sh
+python3 tools/build_swift_resources.py
+for tool in tools/validate_*.py tools/x07b_style_spike.py tools/design_resources_r0.py; do python3 "$tool"; done
+```

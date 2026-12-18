@@ -1,0 +1,33 @@
+{
+  "status": "PASS_CATALOG_STRUCTURE",
+  "groups": 7,
+  "families": 41,
+  "gallery_occurrences": 221,
+  "gallery_sections": 10,
+  "distinct_gallery_titles": 220,
+  "specimens": 85,
+  "r0_seed_specimens": 17,
+  "r1_new_specimens": 68,
+  "reviewed_gallery_occurrences": 221,
+  "exact_gallery_target_urls": 221,
+  "unique_gallery_target_urls": 220,
+  "observed_code_targets": 32,
+  "observed_code_occurrences_including_duplicate": 33,
+  "notebooks_exhaustively_reviewed": false,
+  "dispositions": {
+    "existing": 15,
+    "specimen": 67,
+    "variant": 86,
+    "feature": 31,
+    "hold": 19,
+    "native": 3
+  },
+  "metadata_checks": 85,
+  "fixture_schema_checks": 255,
+  "negative_fixture_checks": 255,
+  "javascript_syntax_checks": 85,
+  "javascript_syntax_status": "checked",
+  "semantic_constraint_execution": "NOT_PERFORMED",
+  "plot_runtime_execution": "NOT_PERFORMED",
+  "liquid_recipe_execution": "NOT_PERFORMED"
+}

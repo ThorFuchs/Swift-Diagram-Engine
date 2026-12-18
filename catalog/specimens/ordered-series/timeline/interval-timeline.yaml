@@ -1,0 +1,121 @@
+schemaVersion: 0.1.0
+id: interval-timeline
+group: ordered-series
+family: timeline
+name: Interval Timeline
+status: draft
+semantics:
+  purpose: Show when named events or activities begin and end, including overlaps.
+  relations:
+  - start/end
+  - duration
+  - overlap
+  recommendWhen:
+  - Show when named events or activities begin and end, including overlaps.
+  avoidWhen:
+  - The native calendar engine is required for recurrence, layout or calendar arithmetic.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        label:
+          description: Interval identity
+          type: string
+          minLength: 1
+        start:
+          description: Inclusive start
+          type: string
+          format: date
+        end:
+          description: Exclusive end
+          type: string
+          format: date
+      required:
+      - label
+      - start
+      - end
+  constraints:
+  - Start precedes end; calendar and timezone declared.
+  - Intervals may overlap on distinct lanes.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      calendar:
+        description: Explicit calendar identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      timeZone:
+        description: Explicit timeZone identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - calendar
+    - timeZone
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showGrid:
+        type: boolean
+        default: true
+        description: showGrid; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: timeline.interval-timeline
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-058
+    title: Civilizations timeline
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/rect
+  notebookUrl: https://observablehq.com/@observablehq/plot-civilizations-timeline
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - label: Survey
+    start: '2026-01-02'
+    end: '2026-01-12'
+  - label: Build
+    start: '2026-01-08'
+    end: '2026-01-28'
+  context:
+    calendar: gregorian
+    timeZone: UTC
+  parameters:
+    showGrid: true
+  plotCode: 'Plot.plot({marks: [Plot.rectX(data,{x1:d=>new Date(d.start+"T00:00:00Z"),x2:d=>new Date(d.end+"T00:00:00Z"),y:"label",fill:"#49879a"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

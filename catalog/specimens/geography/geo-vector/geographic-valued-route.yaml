@@ -1,0 +1,157 @@
+schemaVersion: 0.2.0
+id: geographic-valued-route
+group: geography
+family: geo-vector
+name: Value-Colored Geographic Route
+status: draft
+semantics:
+  purpose: Reveal how a scalar quantity changes along an ordered route on a map.
+  relations:
+  - geographic path
+  - ordered segment
+  - scalar color
+  recommendWhen:
+  - Reveal how a scalar quantity changes along an ordered route on a map.
+  avoidWhen:
+  - Direction or values cannot be inferred from unordered points.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        route:
+          description: Route identity
+          type: string
+          minLength: 1
+        order:
+          description: Waypoint ordinal
+          type: integer
+          minimum: 0
+        lon:
+          description: Longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        lat:
+          description: Latitude
+          type: number
+          minimum: -90
+          maximum: 90
+        value:
+          description: Scalar for outgoing segment
+          type: number
+      required:
+      - route
+      - order
+      - lon
+      - lat
+      - value
+  constraints:
+  - At least two distinct ordered waypoints per route; unique order.
+  - Value associates with outgoing segment; terminal value retained but does not assert another segment.
+  - Declare shortest spherical segment interpolation and missing/antimeridian policy.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host supplies validated ordered route; Plot handles projected geodesic line and
+    stroke segmentation.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      crs:
+        description: Declared crs
+        type: string
+        minLength: 1
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      segmentPolicy:
+        description: Declared segmentPolicy
+        type: string
+        minLength: 1
+      projection:
+        description: Declared projection
+        type: string
+        minLength: 1
+    required:
+    - crs
+    - unit
+    - segmentPolicy
+    - projection
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: geo-vector.geographic-valued-route
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-PG-125
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-spherical-line-with-a-varying-stroke
+    role: direct-inspiration
+  - occurrenceId: C-S-LINE
+    sourceId: r2c-line-doc
+    sourceUrl: https://github.com/observablehq/plot/blob/main/docs/marks/line.md
+    role: supporting-primitive
+  documentation:
+  - https://observablehq.com/plot/marks/line
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - route: survey
+    order: 0
+    lon: -65
+    lat: 18
+    value: 3
+  - route: survey
+    order: 1
+    lon: -42
+    lat: 31
+    value: 9
+  - route: survey
+    order: 2
+    lon: -17
+    lat: 37
+    value: 5
+  - route: survey
+    order: 3
+    lon: 4
+    lat: 42
+    value: 5
+  context:
+    crs: WGS84 longitude/latitude
+    unit: measurement-units
+    segmentPolicy: outgoing-vertex
+    projection: equal-earth
+  parameters: {}
+  plotCode: 'const sorted=data.slice().sort((a,b)=>a.route.localeCompare(b.route)||a.order-b.order);
+
+    Plot.plot({projection:"equal-earth",color:{legend:true},marks:[Plot.graticule(),Plot.line(sorted,{x:"lon",y:"lat",z:"route",stroke:"value",strokeWidth:3}),Plot.dot(sorted,{x:"lon",y:"lat",r:2})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

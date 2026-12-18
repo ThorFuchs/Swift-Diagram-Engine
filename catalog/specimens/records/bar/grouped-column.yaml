@@ -1,0 +1,156 @@
+schemaVersion: 0.1.0
+id: grouped-column
+group: records
+family: bar
+name: Grouped Column
+status: draft
+semantics:
+  purpose: Compare subgroup quantities side by side within each discrete category.
+  relations:
+  - common baseline
+  - within-category subgroup comparison
+  - between-category comparison
+  recommendWhen:
+  - Absolute subgroup comparisons matter.
+  - Common unit and manageable subgroup count.
+  avoidWhen:
+  - Primary goal is proportional composition.
+  - Missing subgroup values are ambiguous.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - category
+      - segment
+      - value
+      properties:
+        category:
+          type: string
+          minLength: 1
+          description: Stable nonempty category label; also identifies the category in this normalized
+            fixture.
+        segment:
+          type: string
+          minLength: 1
+          description: Stable series or subgroup identity.
+        value:
+          type: number
+          description: Comparable magnitude in a declared common unit.
+  constraints:
+  - Unique (category, segment) pair; require complete category-by-segment grid or explicit missing-data
+    rejection.
+  - Comparable units; zero baseline; explicit category and segment order.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    - categoryOrder
+    - segmentOrder
+    properties:
+      unit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      categoryOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: Declared category order, used as tie order if ranking.
+      segmentOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: Declared component or subgroup display order.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      showLegend:
+        type: boolean
+        description: Show legend for segment color.
+        default: true
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.grouped
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-041
+    title: Grouped bar chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-042
+    title: Grouped bar chart 2
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+example:
+  data:
+  - category: North
+    segment: Direct
+    value: 14
+  - category: North
+    segment: Partner
+    value: 9
+  - category: South
+    segment: Direct
+    value: 11
+  - category: South
+    segment: Partner
+    value: 17
+  parameters:
+    showLegend: true
+  plotCode: |-
+    Plot.plot({color: {legend: true}, y: {grid: true}, marks: [
+      Plot.barY(data, {fx: "category", x: "segment", y: "value", fill: "segment", inset: 3}),
+      Plot.ruleY([0])
+    ]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    unit: count
+    categoryOrder:
+    - North
+    - South
+    segmentOrder:
+    - Direct
+    - Partner

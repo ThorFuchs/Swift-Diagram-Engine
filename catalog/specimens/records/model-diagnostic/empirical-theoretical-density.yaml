@@ -1,0 +1,127 @@
+schemaVersion: 0.2.0
+id: empirical-theoretical-density
+group: records
+family: model-diagnostic
+name: Empirical versus Theoretical Density
+status: draft
+semantics:
+  purpose: Compare a prepared observed density with a reference probability model on the same standardized
+    domain.
+  relations:
+  - density shape
+  - reference model
+  - deviation
+  recommendWhen:
+  - Compare a prepared observed density with a reference probability model on the same standardized domain.
+  avoidWhen:
+  - A quantile test, hypothesis test or unstandardized raw comparison is primary.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Standardized value
+          type: number
+        empirical:
+          description: Estimated density
+          type: number
+          minimum: 0
+        reference:
+          description: Model density
+          type: number
+          minimum: 0
+      required:
+      - x
+      - empirical
+      - reference
+  constraints:
+  - Common increasing standardized x; comparable density units; common evaluation support.
+  - State empirical bandwidth/model fit and model parameters; finite grid quadrature and tails explicit.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller supplies comparable sampled densities and fit parameters; no implicit fitting.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      referenceModel:
+        description: Declared referenceModel
+        type: string
+        minLength: 1
+      estimator:
+        description: Declared estimator
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - referenceModel
+    - estimator
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: model-diagnostic.empirical-theoretical-density
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-distribution-017
+    sourceId: jo-wood-distribution
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-distribution
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/area
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - x: -2
+    empirical: 0.06
+    reference: 0.054
+  - x: -1
+    empirical: 0.22
+    reference: 0.242
+  - x: 0
+    empirical: 0.48
+    reference: 0.399
+  - x: 1
+    empirical: 0.19
+    reference: 0.242
+  - x: 2
+    empirical: 0.05
+    reference: 0.054
+  context:
+    unit: density per standard unit
+    referenceModel: standard normal
+    estimator: synthetic prepared KDE
+  parameters: {}
+  plotCode: Plot.plot({marks:[Plot.areaY(data,{x:"x",y:"empirical",fill:"#79a7b9",fillOpacity:.35}),Plot.line(data,{x:"x",y:"reference",stroke:"#824d4d",strokeDasharray:"5,3"}),Plot.line(data,{x:"x",y:"empirical",stroke:"#257b9b"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

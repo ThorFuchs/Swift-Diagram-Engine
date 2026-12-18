@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+
+/// The engine-independent diagram catalogue: taxonomy, engine scope,
+/// and specimens with their JSON Schemas. Style comes from Swift-DesignTokens.
+public struct Catalog: Sendable {
+    public var taxonomy: Taxonomy
+    public var engineScope: EngineScope
+    public var specimens: [Specimen]
+
+    public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen]) {
+        self.taxonomy = taxonomy
+        self.engineScope = engineScope
+        self.specimens = specimens
+    }
+
+    /// Loads the catalogue bundled with this package.
+    public static func bundled() throws -> Catalog {
+        try Catalog(
+            taxonomy: decode(Taxonomy.self, resource: "taxonomy"),
+            engineScope: decode(EngineScope.self, resource: "engines"),
+            specimens: decode(SpecimenFile.self, resource: "specimens").specimens
+        )
+    }
+
+    // MARK: Taxonomy
+
+    public var models: [SemanticModel] { taxonomy.models }
+
+    /// Only the semantic models, without accounting lanes.
+    public var semanticModels: [SemanticModel] {
+        taxonomy.models.filter { $0.classification == .semanticModel }
+    }
+
+    public var engines: [Engine] { engineScope.engines }
+
+    public func model(_ id: String) -> SemanticModel? {
+        taxonomy.models.first { $0.id == id }
+    }
+
+    public func family(model: String, family: String) -> Family? {
+        self.model(model)?.families.first { $0.id == family }
+    }
+
+    public func profile(_ selector: ProfileSelector) -> Profile? {
+        family(model: selector.model, family: selector.family)?.profiles.first { $0.id == selector.profile }
+    }
+
+    /// Every profile placement as its canonical selector.
+    public var selectors: [ProfileSelector] {
+        taxonomy.models.flatMap { model in
+            model.families.flatMap { family in
+                family.profiles.map { ProfileSelector(model: model.id, family: family.id, profile: $0.id) }
+            }
+        }
+    }
+
+    /// All placements of a bare profile ID. More than one result means the
+    /// caller must choose the model context explicitly.
+    public func selectors(forProfileID id: String) -> [ProfileSelector] {
+        selectors.filter { $0.profile == id }
+    }
+
+    /// Profiles an engine may realize, by historical evidence or proposal.
+    public func selectors(realizableBy engine: String) -> [ProfileSelector] {
+        selectors.filter { profile($0)?.engines.contains(engine) == true }
+    }
+
+    // MARK: Specimens
+
+    public func specimen(_ id: String) -> Specimen? {
+        specimens.first { $0.id == id }
+    }
+
+    public func specimens(for selector: ProfileSelector) -> [Specimen] {
+        specimens.filter { $0.selector == selector }
+    }
+
+    /// Validates a request payload against a specimen's data, context and
+    /// parameter schemas. An empty result means the payload conforms.
+    public func validate(
+        data: JSONValue,
+        context: JSONValue? = nil,
+        parameters: JSONValue? = nil,
+        for specimen: Specimen
+    ) -> [SchemaViolation] {
+        var violations = SchemaValidator.validate(data, against: specimen.input.dataSchema, at: "data")
+        if let schema = specimen.input.contextSchema {
+            violations += SchemaValidator.validate(context ?? .object([:]), against: schema, at: "context")
+        }
+        violations += SchemaValidator.validate(parameters ?? .object([:]), against: specimen.parameters.schema, at: "parameters")
+        return violations
+    }
+
+    // MARK: Resources
+
+    private struct SpecimenFile: Decodable {
+        var specimens: [Specimen]
+    }
+
+    static func resourceData(_ name: String, subdirectory: String? = nil) throws -> Data {
+        let directory = ["Resources", subdirectory].compactMap { $0 }.joined(separator: "/")
+        guard let url = Bundle.module.url(forResource: name, withExtension: "json", subdirectory: directory) else {
+            throw CatalogError.missingResource("\(directory)/\(name).json")
+        }
+        return try Data(contentsOf: url)
+    }
+
+    static func decode<T: Decodable>(_ type: T.Type, resource: String, subdirectory: String? = nil) throws -> T {
+        try JSONDecoder().decode(T.self, from: resourceData(resource, subdirectory: subdirectory))
+    }
+}
+
+public enum CatalogError: Error, Equatable {
+    case missingResource(String)
+}

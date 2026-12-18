@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "discovery-only",
+  "gallery": {
+    "repository": "ThorFuchs/Swift-Diagram-Gallery",
+    "sourceCommit": "492d37fb0cdd5763367a3e7177ce067f3cfba3b5",
+    "sourceBranch": "claude/project-thread-thne1c",
+    "otherIdenticalExamplesCommit": "716a38f6874f6ae996769f6bb5348d7cfce789a9",
+    "mainCommit": "c91408a6e456e1c97b1bffa22d6b38249a152abf",
+    "examplePrefix": "Sources/DiagramGallery/Resources/Examples/",
+    "exampleTreeFiles": 515,
+    "examples": 501,
+    "engineTypes": 167,
+    "manifestCatalogs": {
+      "antv": {
+        "manifestBlob": "3343d45e3d23ba179e8676c2871d8b71e8bb55c2",
+        "examples": 90,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/antv/catalog.json"
+      },
+      "echarts": {
+        "manifestBlob": "cf1ba78e3d07af9f8db96567a4040327290c0ca8",
+        "examples": 78,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/echarts/catalog.json"
+      },
+      "graphviz": {
+        "manifestBlob": "22da459c78f2d2bf31b8432ec9207fd83c3cdbd6",
+        "examples": 45,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/graphviz/catalog.json"
+      },
+      "katex": {
+        "manifestBlob": "9ca4147bf5ba5b14d1fc855b06cbb487ceb9b0a4",
+        "examples": 57,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/katex/catalog.json"
+      },
+      "mermaid": {
+        "manifestBlob": "d78dac9a9c9fb17830db1a8cb732e3c0ceda989a",
+        "examples": 96,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/mermaid/catalog.json"
+      },
+      "plantuml": {
+        "manifestBlob": "f6128302e3711c5946a898c87996ebf9ef5fa7d2",
+        "examples": 72,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/plantuml/catalog.json"
+      },
+      "vegalite": {
+        "manifestBlob": "4629970921176868ac9baabd5727e0311a94084d",
+        "examples": 63,
+        "sourceFile": "Sources/DiagramGallery/Resources/Examples/vegalite/catalog.json"
+      }
+    },
+    "verification": "All 501 manifest-referenced source blobs fetched and Git SHA-1 recalculated from UTF-8 bytes; 501 matched. Both development branches have identical 515 example-directory blobs (501 examples + 14 metadata)."
+  },
+  "rhoe": {
+    "repository": "ThorFuchs/Rhoe-Graphics",
+    "commit": "b2240e2ec10d810aa9935a8ae4da8353ab9e0e61",
+    "documents": [
+      {
+        "path": "spec/subsystems/visualizations-draft.md",
+        "blob": "edbabb4cbdf88636b20fec0ccb5f7d94e908e920"
+      },
+      {
+        "path": "clusters/visualizations/record-adapters/discovery.md",
+        "blob": "2a12ec0433de6f5c858382c3995acde777207e25"
+      },
+      {
+        "path": "clusters/visualizations/record-adapters/profile-inventory.tsv",
+        "blob": "ecd63d5f36cb711972d3a5d8a476c9dd019b4f50"
+      },
+      {
+        "path": "clusters/visualizations/record-adapters/boundary-matrix.tsv",
+        "blob": "576e76095fff423d8589fe76983438827ba4ea26"
+      },
+      {
+        "path": "clusters/visualizations/board/discovery.md",
+        "blob": "0e7963b7868124f68e87bfd8d17155eba9f8a853"
+      },
+      {
+        "path": "clusters/visualizations/family-admission/discovery.md",
+        "blob": "71b6ccc10047cd360120cd69d0c83a065ba9490b"
+      }
+    ]
+  },
+  "plotBase": "54effd18b0db719ad39144ad8001c1e4837cdbe3",
+  "plotSpecimens": 143
+}

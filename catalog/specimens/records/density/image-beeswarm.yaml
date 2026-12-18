@@ -1,0 +1,127 @@
+schemaVersion: 0.2.0
+id: image-beeswarm
+group: records
+family: density
+name: Image Beeswarm
+status: draft
+semantics:
+  purpose: Show individual positioned observations with an identifying image while avoiding overlap.
+  relations:
+  - sample position
+  - individual identity
+  - display displacement
+  recommendWhen:
+  - Show individual positioned observations with an identifying image while avoiding overlap.
+  avoidWhen:
+  - Images obscure fine comparisons or are untrusted remote assets.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        value:
+          description: Observed coordinate
+          type: number
+        label:
+          description: Image identity
+          type: string
+          minLength: 1
+        glyph:
+          description: Trusted image reference
+          type: string
+          minLength: 1
+      required:
+      - value
+      - label
+      - glyph
+  constraints:
+  - One row per sample; retain ties.
+  - Host resolves trusted local image references and enforces size; displaced axis has no quantitative
+    meaning.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller provides normalized role data.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      assetPolicy:
+        description: Declared assetPolicy
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - assetPolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      radius:
+        type: number
+        minimum: 0
+        default: 10
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: density.image-beeswarm
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-PG-014
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-image-dodge
+    role: direct-inspiration
+  - occurrenceId: B-F-2-004
+    sourceId: fil-plot-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/image
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - value: 1
+    label: A
+    glyph: a
+  - value: 1.05
+    label: B
+    glyph: b
+  - value: 2
+    label: C
+    glyph: c
+  context:
+    unit: seconds
+    assetPolicy: local trusted glyphs
+  parameters:
+    radius: 10
+  plotCode: 'const colors={a:"#387a98",b:"#9d664c",c:"#57814e"}; const glyph=d=>"data:image/svg+xml,"+encodeURIComponent(''<svg
+    xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="''+colors[d.glyph]+''"/></svg>'');
+
+    Plot.plot({marks:[Plot.image(data,Plot.dodgeY({x:"value",src:glyph,r:10,tip:true}))]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

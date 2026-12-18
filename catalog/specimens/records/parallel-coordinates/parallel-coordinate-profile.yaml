@@ -1,0 +1,133 @@
+schemaVersion: 0.1.0
+id: parallel-coordinate-profile
+group: records
+family: parallel-coordinates
+name: Parallel Coordinates
+status: draft
+semantics:
+  purpose: Compare multivariate records by tracing their values across ordered dimension axes.
+  relations:
+  - multivariate profile
+  - cross-axis association
+  recommendWhen:
+  - Compare multivariate records by tracing their values across ordered dimension axes.
+  avoidWhen:
+  - Precise original units or too many intersecting profiles impair interpretation.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        entity:
+          description: Record identity
+          type: string
+          minLength: 1
+        axis:
+          description: Dimension order
+          type: integer
+          minimum: 0
+        normalized:
+          description: Normalized value
+          type: number
+          minimum: 0
+          maximum: 1
+      required:
+      - entity
+      - axis
+      - normalized
+  constraints:
+  - All entities share axis order and set of dimensions.
+  - Each normalized value has documented original-unit domain and direction.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller normalizes and expands multivariate records into axis-indexed values.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      axisOrder:
+        description: Explicit axisOrder identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      normalization:
+        description: Explicit normalization identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - axisOrder
+    - normalization
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showLegend:
+        type: boolean
+        default: true
+        description: showLegend; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: parallel-coordinates.parallel-coordinate-profile
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-197
+    title: Parallel coordinates
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  notebookUrl: https://observablehq.com/@observablehq/plot-parcoords
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - entity: A
+    axis: 0
+    normalized: 0.1
+  - entity: A
+    axis: 1
+    normalized: 0.6
+  - entity: A
+    axis: 2
+    normalized: 0.8
+  - entity: B
+    axis: 0
+    normalized: 0.6
+  - entity: B
+    axis: 1
+    normalized: 0.3
+  - entity: B
+    axis: 2
+    normalized: 0.4
+  context:
+    axisOrder: Speed,Yield,Quality
+    normalization: independent declared 0–1 ranges
+  parameters:
+    showLegend: true
+  plotCode: Plot.plot({x:{domain:[0,1,2],tickFormat:i=>["Speed","Yield","Quality"][i]},y:{domain:[0,1]},marks:[Plot.ruleX([0,1,2]),Plot.line(data,{x:"axis",y:"normalized",z:"entity",stroke:"entity"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.
