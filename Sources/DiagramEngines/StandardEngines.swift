@@ -12,10 +12,13 @@ import GraphViz
 #if canImport(PlantUML)
 import PlantUML
 #endif
+#if canImport(Plot)
+import Plot
+#endif
 
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
-    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2.
+    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations = [MermaidDiagramEngine.registration]
         #if canImport(PlantUML)
@@ -28,6 +31,10 @@ extension DiagramRegistry {
         registrations.append(EChartsDiagramEngine.registration)
         #if canImport(AntV)
         registrations.append(G2DiagramEngine.registration)
+        #endif
+        #if canImport(Plot)
+        // Swift-Plot is built on DiagramKit and brings its own engine.
+        registrations.append(PlotDiagramEngine.registration)
         #endif
         return registrations
     }

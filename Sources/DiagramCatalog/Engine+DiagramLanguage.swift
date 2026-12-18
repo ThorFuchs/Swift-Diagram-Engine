@@ -15,6 +15,8 @@ extension Engine {
         case "vega-lite": .vegaLite
         case "echarts": .echarts
         case "antv-g2": .g2
+        // Swift-Plot defines this language; DiagramCatalog doesn't link the engine.
+        case "plot": DiagramLanguage(id: "observable-plot")
         default: nil
         }
     }
