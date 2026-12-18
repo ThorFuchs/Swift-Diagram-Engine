@@ -52,6 +52,9 @@ that routes diagrams without linking the engines.
   payload validation. It links no engine. Style comes from
   [Swift-DesignTokens](https://github.com/ThorFuchs/Swift-DesignTokens).
   See [The catalogue](#the-catalogue).
+- **`DiagramProjection`**: projects a catalogue specimen onto an engine's
+  native source with a Liquid recipe and returns the `DiagramRequest` to
+  render. See [Projection](#projection).
 
 ## Usage
 
@@ -217,3 +220,31 @@ validators (Python 3.12, `pip install -r requirements-catalog.txt`):
 python3 tools/build_swift_resources.py
 for tool in tools/validate_*.py tools/x07b_style_spike.py tools/design_resources_r0.py; do python3 "$tool"; done
 ```
+
+## Projection
+
+`DiagramProjection` closes the loop from the catalogue to the engines. A
+caller names a specimen, passes data, context, parameters and a theme, and
+picks an engine; a Liquid recipe writes that engine's native source.
+
+```swift
+import DiagramEngines
+import DiagramProjection
+
+let projector = try Projector.bundled()
+let input = ProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
+                            data: data, context: context, theme: ["theme": "midnight"])
+let projection = try await projector.project(input, engine: "vega-lite")   // or "echarts"
+let artwork = try await DiagramRegistry.standard().render(projection.request)
+```
+
+The steps are fixed: validate the payload against the specimen's schemas,
+fill in parameter defaults, resolve the DTCG theme into style roles
+(background, label colour and type, stroke, palette), render the recipe.
+Nothing is projected from an invalid payload.
+
+Recipes live in `Sources/DiagramProjection/Resources/Recipes/` as
+`<specimen>.<engine>.liquid`. A recipe sees `data`, `context`, `parameters`
+and `style`, and writes every value through the `to_json` filter; unknown
+filters are errors. The first slice has one specimen
+(`keyed-measures/bar/grouped-column`) for Vega-Lite and ECharts.

@@ -1,0 +1,35 @@
+{%- comment -%}
+keyed-measures/bar/grouped-column → Vega-Lite 5.
+Bars per segment side by side within each category, zero baseline, declared orders.
+{%- endcomment -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | to_json }}},
+  "mark": {"type": "bar"},
+  "encoding": {
+    "x": {"field": "category", "type": "nominal", "sort": {{ context.categoryOrder | to_json }}, "title": null,
+          "axis": {"labelAngle": 0}},
+    "xOffset": {"field": "segment", "type": "nominal", "sort": {{ context.segmentOrder | to_json }}},
+    "y": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
+          "scale": {"zero": true}, "axis": {"grid": {{ parameters.grid }}}},
+    "color": {"field": "segment", "type": "nominal",
+              "scale": {"domain": {{ context.segmentOrder | to_json }}, "range": {{ style.palette | to_json }}},
+              "legend": {% if parameters.showLegend %}{"title": null, "orient": "top"}{% else %}null{% endif %}}
+  },
+  "config": {
+    "font": {{ style.fontFamily | to_json }},
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }}}
+  }
+}

@@ -16,6 +16,9 @@ import PackageDescription
 //   Schemas, and payload validation. Its YAML sources live in `catalog/`;
 //   `tools/build_swift_resources.py` projects them into JSON resources. It
 //   links no engine; style tokens come from Swift-DesignTokens.
+// - `DiagramProjection` projects a catalogue specimen onto an engine's native
+//   source with a Liquid recipe (Swift-Liquid) and returns the
+//   `DiagramRequest` that `DiagramEngines` renders. It links no engine.
 //
 // Every engine is a released version with a minor-compatible range: the
 // engines are pre-1.0, so a new minor may change their API or output.
@@ -32,9 +35,12 @@ let package = Package(
         .library(name: "Diagrams", targets: ["Diagrams"]),
         .library(name: "DiagramEngines", targets: ["DiagramEngines"]),
         .library(name: "DiagramCatalog", targets: ["DiagramCatalog"]),
+        .library(name: "DiagramProjection", targets: ["DiagramProjection"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.2.1")),
@@ -65,9 +71,19 @@ let package = Package(
             dependencies: ["Diagrams", .product(name: "DesignTokens", package: "Swift-DesignTokens")],
             resources: [.copy("Resources")]
         ),
+        .target(
+            name: "DiagramProjection",
+            dependencies: [
+                "Diagrams", "DiagramCatalog",
+                .product(name: "ColorKit", package: "Swift-Color"),
+                .product(name: "Liquid", package: "Swift-Liquid"),
+            ],
+            resources: [.copy("Resources")]
+        ),
         .testTarget(name: "DiagramsTests", dependencies: ["Diagrams"]),
-        .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines"]),
+        .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),
         .testTarget(name: "DiagramCatalogTests", dependencies: ["DiagramCatalog"]),
+        .testTarget(name: "DiagramProjectionTests", dependencies: ["DiagramProjection"]),
     ],
     swiftLanguageModes: [.v6]
 )

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `DiagramProjection`: the first end-to-end slice from the catalogue to the
+  engines. A `Projector` validates a specimen payload, fills in parameter
+  defaults, resolves a DTCG theme into style roles and renders a Swift-Liquid
+  recipe into a `DiagramRequest`. Recipes for `keyed-measures/bar/grouped-column`
+  on Vega-Lite and ECharts; depends on Swift-Liquid 3.x.
 - The engine-free core (`DiagramEngine`, `DiagramRequest`, `DiagramArtwork`,
   `DiagramError`, `DiagramLanguage`, `DiagramRegistry`) moved unchanged to
   Swift-DiagramKit 0.2, below the engines. `Diagrams` re-exports it, so
