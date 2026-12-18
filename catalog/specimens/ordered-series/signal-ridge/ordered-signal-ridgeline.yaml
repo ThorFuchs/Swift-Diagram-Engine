@@ -1,0 +1,181 @@
+schemaVersion: 0.2.0
+id: ordered-signal-ridgeline
+group: ordered-series
+family: signal-ridge
+name: Ordered Signal Ridgeline
+status: draft
+semantics:
+  purpose: Compare repeated measured profiles without interpreting their shapes as probability densities.
+  relations:
+  - ordered position
+  - signal amplitude
+  - group baseline
+  recommendWhen:
+  - Compare repeated measured profiles without interpreting their shapes as probability densities.
+  avoidWhen:
+  - Estimated probability density or independent per-lane normalization.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        profile:
+          description: Profile identity
+          type: string
+          minLength: 1
+        lane:
+          description: Declared group order
+          type: integer
+          minimum: 0
+        position:
+          description: Independent ordered coordinate
+          type: number
+        amplitude:
+          description: Measured signal
+          type: number
+      required:
+      - profile
+      - lane
+      - position
+      - amplitude
+  constraints:
+  - Common independent sample positions and measurement unit; unique positions per profile and declared
+    lane order.
+  - Fixed additive lane spacing, common amplitude scale; overlap and occlusion disclosed.
+  - No density fitting, normalization or probability inference.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host supplies ordered aligned measurements and common display offset; no density
+    estimator.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      positionUnit:
+        description: Declared positionUnit
+        type: string
+        minLength: 1
+      amplitudeUnit:
+        description: Declared amplitudeUnit
+        type: string
+        minLength: 1
+      offsetPolicy:
+        description: Declared offsetPolicy
+        type: string
+        minLength: 1
+    required:
+    - positionUnit
+    - amplitudeUnit
+    - offsetPolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      laneSpacing:
+        type: number
+        minimum: 0
+        default: 0.9
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: signal-ridge.ordered-signal-ridgeline
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-K-056
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-K-058
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-J-area-011
+    sourceId: jo-wood-area
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-area
+    role: direct-inspiration
+  - occurrenceId: C-B-PG-105
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-psr-b1919-21
+    role: direct-inspiration
+  - occurrenceId: C-B-N-022
+    sourceId: observable-notebooks-2
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/notebooks-2-0
+    role: direct-inspiration
+  - occurrenceId: C-S-RIDGE
+    sourceId: r2c-ridge-kit
+    sourceUrl: https://observablehq.github.io/notebook-kit/ex/d3/ridgeline
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/line
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - profile: A
+    lane: 0
+    position: 0
+    amplitude: 0
+  - profile: A
+    lane: 0
+    position: 1
+    amplitude: 1.3
+  - profile: A
+    lane: 0
+    position: 2
+    amplitude: 0.2
+  - profile: B
+    lane: 1
+    position: 0
+    amplitude: 0.2
+  - profile: B
+    lane: 1
+    position: 1
+    amplitude: 0.7
+  - profile: B
+    lane: 1
+    position: 2
+    amplitude: 0.1
+  - profile: C
+    lane: 2
+    position: 0
+    amplitude: 0
+  - profile: C
+    lane: 2
+    position: 1
+    amplitude: 1.1
+  - profile: C
+    lane: 2
+    position: 2
+    amplitude: 0.4
+  context:
+    positionUnit: seconds
+    amplitudeUnit: volts
+    offsetPolicy: common-additive-baseline
+  parameters:
+    laneSpacing: 0.9
+  plotCode: 'const stride=0.9;const ordered=data.slice().sort((a,b)=>a.lane-b.lane||a.position-b.position);
+
+    Plot.plot({y:{axis:null},marks:[Plot.line(ordered,{x:"position",y:d=>d.lane*stride+d.amplitude,z:"profile",stroke:"#315f80",strokeWidth:1.6})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

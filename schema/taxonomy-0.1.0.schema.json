@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Swift-Plot taxonomy 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "classificationPolicy",
+    "groups",
+    "families"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "const": "draft"
+    },
+    "classificationPolicy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "carriers",
+          "semantics",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "carriers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "semantics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "purpose",
+              "relations",
+              "qualification"
+            ],
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relations": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qualification": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "status": {
+            "const": "candidate"
+          }
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "group",
+          "name",
+          "semantics",
+          "status",
+          "plotSupport"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "purpose",
+              "relations",
+              "qualification"
+            ],
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relations": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qualification": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "status": {
+            "const": "candidate"
+          },
+          "plotSupport": {
+            "enum": [
+              "unqualified",
+              "to-qualify"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+schemaVersion: 0.2.0
+id: scatterplot-matrix
+group: records
+family: scatter-matrix
+name: Scatterplot Matrix
+status: draft
+semantics:
+  purpose: Inspect pairwise associations among several quantitative variables for the same observations.
+  relations:
+  - paired observations
+  - variable-pair cell
+  - consistent per-variable domain
+  recommendWhen:
+  - Inspect pairwise associations among several quantitative variables for the same observations.
+  avoidWhen:
+  - One pair or rank correlation only; use scatter or correlation matrix.
+input:
+  sourceShape: List<Record> multivariate measurements normalized to long role records
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          description: Observation identity
+          type: string
+          minLength: 1
+        dimension:
+          description: Measurement role
+          type: string
+          minLength: 1
+        value:
+          description: Observed numeric value
+          type: number
+      required:
+      - id
+      - dimension
+      - value
+  constraints:
+  - One value per identity and dimension; numeric dimensions, at least two; complete observations for
+    this draft.
+  - Per-dimension min/max normalization fixed across all cells; reject constant domain or declare handling.
+  - Off-diagonal only; diagonal summary is another composition choice. Missing data must not silently
+    change pair populations.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host role alignment and per-variable scale normalization; Plot facets render the
+    pairs.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      dimensionDomains:
+        description: Declared dimensionDomains
+        type: string
+        minLength: 1
+      missingPolicy:
+        description: Declared missingPolicy
+        type: string
+        minLength: 1
+      diagonalPolicy:
+        description: Declared diagonalPolicy
+        type: string
+        minLength: 1
+    required:
+    - dimensionDomains
+    - missingPolicy
+    - diagonalPolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: scatter-matrix.scatterplot-matrix
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-C-010
+    sourceId: plot-example-collection
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/plot-examples
+    role: direct-inspiration
+  - occurrenceId: C-B-K-020
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-K-060
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-S-SPLOM
+    sourceId: r2c-splom
+    sourceUrl: https://observablehq.com/@fil/plot-splom
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - id: a
+    dimension: Heat
+    value: 10
+  - id: a
+    dimension: Output
+    value: 3
+  - id: a
+    dimension: Load
+    value: 7
+  - id: b
+    dimension: Heat
+    value: 20
+  - id: b
+    dimension: Output
+    value: 4
+  - id: b
+    dimension: Load
+    value: 9
+  - id: c
+    dimension: Heat
+    value: 15
+  - id: c
+    dimension: Output
+    value: 7
+  - id: c
+    dimension: Load
+    value: 5
+  context:
+    dimensionDomains: min-max per selected variable
+    missingPolicy: complete records only
+    diagonalPolicy: blank
+  parameters: {}
+  plotCode: 'const dims=[...new Set(data.map(d=>d.dimension))];
+
+    const ids=[...new Set(data.map(d=>d.id))];
+
+    const byDim=new Map(dims.map(k=>[k,data.filter(d=>d.dimension===k)]));
+
+    const scale=(k,id)=>{const a=byDim.get(k),v=a.find(d=>d.id===id).value,m=Math.min(...a.map(d=>d.value)),M=Math.max(...a.map(d=>d.value));return
+    (v-m)/(M-m);};
+
+    const pairs=dims.flatMap(row=>dims.filter(col=>col!==row).flatMap(col=>ids.map(id=>({row,col,id,x:scale(col,id),y:scale(row,id)}))));
+
+    Plot.plot({fx:{domain:dims},fy:{domain:dims},x:{domain:[0,1],axis:null},y:{domain:[0,1],axis:null},marks:[Plot.dot(pairs,{fx:"col",fy:"row",x:"x",y:"y",tip:true}),Plot.frame()]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

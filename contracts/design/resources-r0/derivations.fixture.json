@@ -1,0 +1,147 @@
+{
+  "base": "color.ramp.blue.500",
+  "algorithm": "oklab-neutral-mix-r0",
+  "results": {
+    "tint": {
+      "0": {
+        "colorSpace": "srgb",
+        "components": [
+          0.094587708,
+          0.506664576,
+          0.945250924
+        ],
+        "alpha": 1
+      },
+      "0.25": {
+        "colorSpace": "srgb",
+        "components": [
+          0.374303715,
+          0.63854546,
+          0.970423872
+        ],
+        "alpha": 1
+      },
+      "0.5": {
+        "colorSpace": "srgb",
+        "components": [
+          0.587158035,
+          0.762698033,
+          0.988495718
+        ],
+        "alpha": 1
+      },
+      "0.75": {
+        "colorSpace": "srgb",
+        "components": [
+          0.793208132,
+          0.88261295,
+          0.998678313
+        ],
+        "alpha": 1
+      },
+      "1": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      }
+    },
+    "shade": {
+      "0": {
+        "colorSpace": "srgb",
+        "components": [
+          0.094587708,
+          0.506664576,
+          0.945250924
+        ],
+        "alpha": 1
+      },
+      "0.25": {
+        "colorSpace": "srgb",
+        "components": [
+          0.049405347,
+          0.337015841,
+          0.64312874
+        ],
+        "alpha": 1
+      },
+      "0.5": {
+        "colorSpace": "srgb",
+        "components": [
+          0.014863374,
+          0.181150866,
+          0.365553686
+        ],
+        "alpha": 1
+      },
+      "0.75": {
+        "colorSpace": "srgb",
+        "components": [
+          0.001857922,
+          0.044289208,
+          0.121821043
+        ],
+        "alpha": 1
+      },
+      "1": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1
+      }
+    },
+    "tone": {
+      "0": {
+        "colorSpace": "srgb",
+        "components": [
+          0.094587708,
+          0.506664576,
+          0.945250924
+        ],
+        "alpha": 1
+      },
+      "0.25": {
+        "colorSpace": "srgb",
+        "components": [
+          0.223473119,
+          0.485168479,
+          0.804358657
+        ],
+        "alpha": 1
+      },
+      "0.5": {
+        "colorSpace": "srgb",
+        "components": [
+          0.295429614,
+          0.458386159,
+          0.665478596
+        ],
+        "alpha": 1
+      },
+      "0.75": {
+        "colorSpace": "srgb",
+        "components": [
+          0.347755145,
+          0.426276312,
+          0.527700408
+        ],
+        "alpha": 1
+      },
+      "1": {
+        "colorSpace": "srgb",
+        "components": [
+          0.388572859,
+          0.388572859,
+          0.388572859
+        ],
+        "alpha": 1
+      }
+    }
+  }
+}

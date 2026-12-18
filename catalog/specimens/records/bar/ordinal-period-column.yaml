@@ -1,0 +1,120 @@
+schemaVersion: 0.1.0
+id: ordinal-period-column
+group: records
+family: bar
+name: Ordinal Period Column
+status: draft
+semantics:
+  purpose: Compare a measure in equally spaced named periods without encoding elapsed duration.
+  relations:
+  - ordinal period order
+  - common-baseline magnitude
+  recommendWhen:
+  - Compare a measure in equally spaced named periods without encoding elapsed duration.
+  avoidWhen:
+  - Different elapsed durations or irregular temporal spacing are semantically important; choose temporal-period-column.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        period:
+          description: Ordered period label
+          type: string
+          minLength: 1
+        value:
+          description: Comparable period measure
+          type: number
+      required:
+      - period
+      - value
+  constraints:
+  - One row per named period; explicit chronological order.
+  - Equal display widths intentionally do not represent exact elapsed duration.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      periodOrder:
+        description: Explicit periodOrder identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      periodMeaning:
+        description: Explicit periodMeaning identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - periodOrder
+    - periodMeaning
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showZeroRule:
+        type: boolean
+        default: true
+        description: showZeroRule; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.ordinal-period-column
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-051
+    title: Ordinal time bar chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  notebookUrl: https://observablehq.com/@observablehq/plot-ordinal-bar-chart
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - period: Jan
+    value: 9
+  - period: Feb
+    value: 13
+  - period: Mar
+    value: 11
+  context:
+    unit: count
+    periodOrder: Jan,Feb,Mar
+    periodMeaning: named periods
+  parameters:
+    showZeroRule: true
+  plotCode: Plot.plot({x:{domain:["Jan","Feb","Mar"]},marks:[Plot.barY(data,{x:"period",y:"value",fill:"#457d97"}),Plot.ruleY([0])]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

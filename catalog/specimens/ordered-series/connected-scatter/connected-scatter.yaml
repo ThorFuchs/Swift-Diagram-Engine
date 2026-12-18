@@ -1,0 +1,131 @@
+schemaVersion: 0.1.0
+id: connected-scatter
+group: ordered-series
+family: connected-scatter
+name: Connected Scatterplot
+status: draft
+semantics:
+  purpose: Show the path of a bivariate state evolving through an ordered sequence.
+  relations:
+  - bivariate position
+  - trajectory
+  - sequence
+  recommendWhen:
+  - Show the path of a bivariate state evolving through an ordered sequence.
+  avoidWhen:
+  - Order is meaningless or x itself is the sole independent variable.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        order:
+          description: Increasing sequence index
+          type: integer
+          minimum: 0
+        x:
+          description: First state dimension
+          type: number
+        y:
+          description: Second state dimension
+          type: number
+      required:
+      - order
+      - x
+      - y
+  constraints:
+  - Unique explicit sequence index; sort by index, not x.
+  - State dimensions use fixed units; connecting segments imply ordered succession only.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: Explicit xUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      yUnit:
+        description: Explicit yUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      orderMeaning:
+        description: Explicit orderMeaning identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - orderMeaning
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showMarkers:
+        type: boolean
+        default: true
+        description: showMarkers; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: connected-scatter.connected-scatter
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-123
+    title: Connected scatterplot
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  notebookUrl: https://observablehq.com/@observablehq/plot-connected-scatterplot
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - order: 0
+    x: 2
+    y: 3
+  - order: 1
+    x: 4
+    y: 5
+  - order: 2
+    x: 1
+    y: 6
+  - order: 3
+    x: 2
+    y: 2
+  context:
+    xUnit: score
+    yUnit: score
+    orderMeaning: observation sequence
+  parameters:
+    showMarkers: true
+  plotCode: 'Plot.plot({marks: [Plot.line(data.slice().sort((a,b)=>a.order-b.order),{x:"x",y:"y",stroke:"#3c8093",markerEnd:"arrow"}),Plot.dot(data,{x:"x",y:"y",r:4})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

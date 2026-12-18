@@ -1,0 +1,161 @@
+schemaVersion: 0.2.0
+id: prepared-icicle
+group: trees
+family: hierarchy-layout
+name: Prepared Icicle
+status: draft
+semantics:
+  purpose: Compare nested weighted hierarchy as consecutive depth bands.
+  relations:
+  - hierarchical depth
+  - parent interval containment
+  - weighted width
+  recommendWhen:
+  - Compare nested weighted hierarchy as consecutive depth bands.
+  avoidWhen:
+  - Need node-link branching or radial topology instead.
+input:
+  sourceShape: Tree plus prepared interval-per-node records
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        node:
+          description: Node ID
+          type: string
+          minLength: 1
+        parent:
+          description: Parent ID or root sentinel
+          type: string
+          minLength: 1
+        depth:
+          description: Depth band
+          type: integer
+          minimum: 0
+        weight:
+          description: Aggregate weight
+          type: number
+          exclusiveMinimum: 0
+        x0:
+          description: Normalized lower interval
+          type: number
+          minimum: 0
+          maximum: 1
+        x1:
+          description: Normalized upper interval
+          type: number
+          minimum: 0
+          maximum: 1
+      required:
+      - node
+      - parent
+      - depth
+      - weight
+      - x0
+      - x1
+  constraints:
+  - Root and unique acyclic ancestry; child depth exactly parent depth + 1 and child interval within parent.
+  - Siblings disjoint, interval width proportional to weight; internal weights sum children.
+  - Depth is ordinal, not a measured value.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host hierarchy partition yields normalized intervals and depth; Plot renders depth
+    bands.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      layout:
+        description: Declared layout
+        type: string
+        minLength: 1
+      rootSentinel:
+        description: Declared rootSentinel
+        type: string
+        minLength: 1
+      weightUnit:
+        description: Declared weightUnit
+        type: string
+        minLength: 1
+    required:
+    - layout
+    - rootSentinel
+    - weightUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: hierarchy-layout.prepared-icicle
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-K-079
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/rect
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - node: root
+    parent: ROOT
+    depth: 0
+    weight: 10
+    x0: 0
+    x1: 1
+  - node: Sensors
+    parent: root
+    depth: 1
+    weight: 6
+    x0: 0
+    x1: 0.6
+  - node: Control
+    parent: root
+    depth: 1
+    weight: 4
+    x0: 0.6
+    x1: 1
+  - node: Indoor
+    parent: Sensors
+    depth: 2
+    weight: 2
+    x0: 0
+    x1: 0.2
+  - node: Outdoor
+    parent: Sensors
+    depth: 2
+    weight: 4
+    x0: 0.2
+    x1: 0.6
+  context:
+    layout: external weighted depth partition
+    rootSentinel: ROOT
+    weightUnit: items
+  parameters: {}
+  plotCode: Plot.plot({x:{domain:[0,1],axis:null},y:{reverse:true,axis:null},marks:[Plot.rect(data,{x1:"x0",x2:"x1",y1:"depth",y2:d=>d.depth+0.9,fill:"depth",stroke:"white",tip:true}),Plot.text(data,{x:d=>(d.x0+d.x1)/2,y:d=>d.depth+0.45,text:"node",clip:true})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

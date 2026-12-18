@@ -1,0 +1,28 @@
+{
+  "status": "PASS_CATALOG_STRUCTURE_AND_NUMERICAL_FIXTURES_ONLY",
+  "namedColors": 148,
+  "transparentToken": 1,
+  "rampFamilies": 15,
+  "rampLevels": 11,
+  "rampColors": 165,
+  "rampBaseAliases": 15,
+  "dimensionScales": 5,
+  "dimensionSteps": 7,
+  "paletteCount": 10,
+  "fontCandidates": 18,
+  "coreCandidates": 6,
+  "tokenCount": 411,
+  "fontBinaries": 0,
+  "runtimeQualifiedEngines": 0,
+  "limitations": [
+    "no full DTCG validator",
+    "no exact font-release/license/coverage admission",
+    "no engine color fidelity or palette CVD qualification",
+    "no wide-gamut conversion implementation"
+  ],
+  "sha256": {
+    "foundation.tokens.json": "898f3f959c2ba13d68c0a285600a704cbeda23247d3cc085b1fa4707872628fd",
+    "palettes.json": "11916a47f35b503350fe7190f0c829bcae2c8e7d418afffd65d73ffa3c42ccef",
+    "derivations.fixture.json": "35924a4d5c59d2af1b1a5e9d8b50fc33f2ca58464fe690a5c947f913362c89df"
+  }
+}

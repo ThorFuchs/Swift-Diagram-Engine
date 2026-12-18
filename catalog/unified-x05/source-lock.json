@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "baseX04": {
+    "repository": "ThorFuchs/Swift-Plot",
+    "commit": "a0743bcd984f8e80e537e2ebd2bcf2243506e897",
+    "sourceLock": "catalog/unified-x04/source-lock.json",
+    "sourceLockBlob": "b9f7e9329679e8c46818f02caeec6ef0dc9e56f8"
+  },
+  "cartography": {
+    "repository": "ThorFuchs/Swift-Cartography",
+    "commit": "556ee6d8bcc9e00c6ea04a1f0a57d90309678b88",
+    "files": [
+      {
+        "path": "docs/specimens.md",
+        "blob": "0b971ac3196666db31b15bdcc64b8882c2ca59f7"
+      },
+      {
+        "path": "docs/declarations.md",
+        "blob": "1ddc407826a607b23e79646e3e1147b721be639a"
+      },
+      {
+        "path": "Examples/MapDeclarations/SC-R3.json",
+        "blob": "8ff46d2b7ef40cf0c4e3459efa3b1e55854a9a49"
+      },
+      {
+        "path": "docs/architecture.md",
+        "blob": "8a2b5c2a4b5955f1691e8dcf437307c0dc7745cb"
+      }
+    ]
+  },
+  "rhoeColor": {
+    "repository": "ThorFuchs/Rhoe-Graphics",
+    "commit": "b2240e2ec10d810aa9935a8ae4da8353ab9e0e61",
+    "files": [
+      {
+        "path": "intake/dossiers/RhoeCore_COL1_Appendix_A_Named_Color_Systems_v0.1.md",
+        "blob": "f59f9d661667a4e99b4b5eb640e811231912d217"
+      },
+      {
+        "path": "intake/dossiers/RhoeCore_COL1_Appendix_B_Color_Native_Visualizations_v0.1.md",
+        "blob": "576451e187d50087eae8e1347eba844b86abc0e9"
+      },
+      {
+        "path": "intake/dossiers/RhoeCore_COL1_Color_Value_Domain_v0.1.md",
+        "blob": "22c34fa99e6bc4cc4f48285c3cdfea4ca2050010"
+      },
+      {
+        "path": "clusters/core-types/color-core/discovery.md",
+        "blob": "d6c11eef0c87901075eab39c7135ecb13c030966"
+      }
+    ]
+  },
+  "externalReferences": {
+    "status": "bibliographic-only; exact resource versions and redistribution rights not admitted",
+    "urls": [
+      "https://www.w3.org/TR/css-color-4/",
+      "https://www.designtokens.org/TR/2025.10/color/",
+      "https://www.designtokens.org/tr/2025.10/format/",
+      "https://m3.material.io/styles/color/the-color-system/",
+      "https://github.com/material-foundation/material-color-utilities",
+      "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "https://tailwindcss.com/docs/colors",
+      "https://colorbrewer2.org/learnmore/schemes.html",
+      "https://support.pantone.com/en/which-pantone-connect-license-is-best-for-me",
+      "https://support.pantone.com/en/finding-cmyk-values-in-pantone-connect"
+    ]
+  }
+}

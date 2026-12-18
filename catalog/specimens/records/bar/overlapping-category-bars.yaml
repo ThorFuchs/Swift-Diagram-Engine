@@ -1,0 +1,125 @@
+schemaVersion: 0.2.0
+id: overlapping-category-bars
+group: records
+family: bar
+name: Overlapping Category Bars
+status: draft
+semantics:
+  purpose: Compare two independent non-additive group magnitudes per category through overlapping common-baseline
+    bars.
+  relations:
+  - common baseline
+  - overlap
+  - within-category comparison
+  recommendWhen:
+  - Compare two independent non-additive group magnitudes per category through overlapping common-baseline
+    bars.
+  avoidWhen:
+  - More groups obscure each other; grouped bars are usually preferable.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Category identity
+          type: string
+          minLength: 1
+        group:
+          description: Independent group identity
+          type: string
+          minLength: 1
+        value:
+          description: Comparable magnitude
+          type: number
+          minimum: 0
+      required:
+      - category
+      - group
+      - value
+  constraints:
+  - One value per category/group; groups must not be interpreted as additive components.
+  - Use a stable layer order, transparency and common baseline.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      opacity:
+        type: number
+        minimum: 0
+        default: 0.4
+        description: opacity; numeric drawing or estimator setting.
+        maximum: 1
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.overlapping-category-bars
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: D-transforms-group-006
+    sourceId: api-transforms
+    sourceUrl: https://observablehq.github.io/plot/transforms/group
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - category: A
+    group: Plan
+    value: 5
+  - category: A
+    group: Actual
+    value: 7
+  - category: B
+    group: Plan
+    value: 8
+  - category: B
+    group: Actual
+    value: 3
+  context:
+    unit: declared-common-unit
+  parameters:
+    opacity: 0.4
+  plotCode: 'Plot.plot({marks: [Plot.barY(data,{x:"category",y1:0,y2:"value",fill:"group",fillOpacity:.4,stroke:"group"}),Plot.ruleY([0])]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

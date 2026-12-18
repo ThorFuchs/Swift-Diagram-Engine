@@ -1,0 +1,130 @@
+schemaVersion: 0.1.0
+id: prebinned-frequency
+group: records
+family: histogram
+name: Prepared Frequency Histogram
+status: draft
+semantics:
+  purpose: Show frequency over supplied ordered, equally wide measurement bins.
+  relations:
+  - bin interval
+  - frequency
+  - distribution shape
+  recommendWhen:
+  - Bin boundaries and counts are already established.
+  avoidWhen:
+  - Unequal widths unless density rather than count is encoded.
+  - Raw records require a separately declared binning contract.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - lower
+      - upper
+      - count
+      properties:
+        lower:
+          type: number
+          description: Lower bin boundary.
+        upper:
+          type: number
+          description: Upper bin boundary.
+        count:
+          type: integer
+          minimum: 0
+          description: Prepared count in bin.
+  constraints:
+  - lower < upper; sorted contiguous disjoint equal-width bins; unit consistent.
+  - Half-open bins except last bin may include final upper edge; provenance must specify closure.
+  - Counts are established inputs, not computed.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    - binClosure
+    properties:
+      unit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      binClosure:
+        const: left-closed-right-open-last-closed
+        description: Requested bin membership convention, including right edge of final bin.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: histogram.prepared
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-066
+    title: Pre-binned histogram
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/rect
+  - https://observablehq.github.io/plot/transforms/bin
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+example:
+  data:
+  - lower: 0
+    upper: 10
+    count: 3
+  - lower: 10
+    upper: 20
+    count: 9
+  - lower: 20
+    upper: 30
+    count: 16
+  - lower: 30
+    upper: 40
+    count: 7
+  - lower: 40
+    upper: 50
+    count: 2
+  parameters: {}
+  plotCode: |-
+    Plot.plot({y: {grid: true}, marks: [
+      Plot.rectY(data, {x1: "lower", x2: "upper", y1: 0, y2: "count", fill: "#527a9b", insetLeft: 1}),
+      Plot.ruleY([0])
+    ]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    unit: ms
+    binClosure: left-closed-right-open-last-closed

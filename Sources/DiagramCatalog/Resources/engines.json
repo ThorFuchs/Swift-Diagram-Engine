@@ -1,0 +1,155 @@
+{
+ "asOf": "2026-12-16",
+ "engines": [
+  {
+   "holds": "no Swift runtime, Liquid adapter or render admission established by this catalogue",
+   "id": "plot",
+   "input": null,
+   "lane": "quantitative-charts",
+   "lifecycle": "catalogue-candidate",
+   "name": "Observable Plot",
+   "package": "Swift-Plot",
+   "realization": null,
+   "repository": "ThorFuchs/Swift-Plot",
+   "scope": "statistical and quantitative chart profiles; graph, field and geographic profile candidates only where explicitly contracted",
+   "technicalDispatch": "not-linked"
+  },
+  {
+   "holds": null,
+   "id": "vega-lite",
+   "input": "Vega-Lite JSON with inline data",
+   "lane": "quantitative-charts",
+   "lifecycle": "existing-package",
+   "name": "Vega-Lite",
+   "package": "Swift-Vega-Lite",
+   "realization": "Vega-Lite and Vega via JavaScriptCore, SVG and platform-specific artwork paths",
+   "repository": "ThorFuchs/Swift-Vega-Lite",
+   "scope": "declarative statistical graphics, multi-view composition",
+   "technicalDispatch": "linked"
+  },
+  {
+   "holds": null,
+   "id": "echarts",
+   "input": "ECharts option JSON",
+   "lane": "quantitative-charts",
+   "lifecycle": "existing-package",
+   "name": "Apache ECharts",
+   "package": "Swift-ECharts",
+   "realization": "JavaScriptCore, SVG and platform-specific artwork paths",
+   "repository": "ThorFuchs/Swift-ECharts",
+   "scope": "quantitative charts, complex series and visual encodings, selected relational and spatial views",
+   "technicalDispatch": "linked"
+  },
+  {
+   "holds": null,
+   "id": "antv-g2",
+   "input": "G2 chart options JSON",
+   "lane": "quantitative-charts",
+   "lifecycle": "existing-package",
+   "name": "AntV G2",
+   "package": "Swift-AntV",
+   "realization": "G2 and G SVG renderer in JavaScriptCore; Swift-VectorKit for artwork",
+   "repository": "ThorFuchs/Swift-AntV",
+   "scope": "grammar of graphics, marks, transforms, coordinates, statistical and selected hierarchy/flow charts",
+   "technicalDispatch": "linked-macos-ios"
+  },
+  {
+   "holds": null,
+   "id": "mermaid",
+   "input": "Mermaid DSL",
+   "lane": "relational-and-typed-diagrams",
+   "lifecycle": "existing-package",
+   "name": "Mermaid",
+   "package": "Swift-Mermaid",
+   "realization": "bundled Mermaid, documented WebKit and vector-artwork path",
+   "repository": "ThorFuchs/Swift-Mermaid",
+   "scope": "diagram DSL for flows, interactions, graph/tree and domain-specific role structures",
+   "technicalDispatch": "linked"
+  },
+  {
+   "holds": "Manifest linkage verified; runtime/build qualification not repeated by X06.",
+   "id": "plantuml",
+   "input": "PlantUML DSL",
+   "lane": "relational-and-typed-diagrams",
+   "lifecycle": "existing-package",
+   "name": "PlantUML",
+   "package": "Swift-PlantUML",
+   "realization": "official JavaScript build in JavaScriptCore, Swift-GraphViz and Swift-VectorKit",
+   "repository": "ThorFuchs/Swift-PlantUML",
+   "scope": "engineering and UML diagrams, interactions, grammar, packet and other typed projections",
+   "technicalDispatch": "linked-macos-ios-manifest"
+  },
+  {
+   "holds": null,
+   "id": "graphviz",
+   "input": "DOT",
+   "lane": "relational-and-typed-diagrams",
+   "lifecycle": "existing-package",
+   "name": "Graphviz",
+   "package": "Swift-GraphViz",
+   "realization": "graphviz-pure Rust bridge with SVG; Swift-VectorKit for artwork",
+   "repository": "ThorFuchs/Swift-GraphViz",
+   "scope": "graph topology and multiple layout algorithms; typed semantic constraints remain profile-owned",
+   "technicalDispatch": "linked-macos-ios"
+  },
+  {
+   "holds": "Parallel branch is a pinned review candidate; no branch merge or render replay in X06; legacy R2 atlas and cases preserved. Clock design profiles not inferred implemented.",
+   "id": "temporal-graphics",
+   "input": "typed civil dates, times, instants/durations and explicitly admitted presentation content",
+   "lane": "native-specialist",
+   "lifecycle": "implementation-candidate",
+   "name": "Temporal Graphics",
+   "package": "Swift-Temporal-Graphics",
+   "realization": "native Swift core, Foundation.Calendar bridge, scene geometry and passive SVG",
+   "repository": "ThorFuchs/Swift-Temporal-Graphics",
+   "scope": "Static civil calendars, clocks, fiscal variants and source-bound astronomical calendar overlays; no astrology interpretation, live scheduling, Gantt or full ephemeris visualization.",
+   "technicalDispatch": "separate-native-path"
+  },
+  {
+   "holds": "no implementation, admitted source packs or qualified render output claimed by SC-R3",
+   "id": "cartography",
+   "input": "WGS 84 features, Place, GeoPath, separately bound catalog and typed MapSpec",
+   "lane": "native-specialist",
+   "lifecycle": "architecture-candidate",
+   "name": "Cartography",
+   "package": "Swift-Cartography",
+   "realization": "native Swift projection and clipping; D3 Geo differential reference only; Natural Earth offline build-selected 50m Standard or 10m Detail",
+   "repository": "ThorFuchs/Swift-Cartography",
+   "scope": "pure static vector cartography, geographic reference and locator maps; no statistical data encodings, satellites, tiles, street routing or terrain",
+   "technicalDispatch": "not-linked"
+  },
+  {
+   "holds": "Design and bounded synthetic histogram reference validation only; no Swift build, rendered specimens, catalog rights admission, color fidelity or accessibility certification.",
+   "id": "color-graphics",
+   "input": "Color as data, named Swatch and catalogs, ordered or keyed palettes, Gradient, Matrix of Color, explicit role schemas and theme bindings",
+   "lane": "native-specialist",
+   "lifecycle": "architecture-candidate",
+   "name": "Color Graphics",
+   "package": "Swift-Color-Graphics",
+   "realization": "proposed native layout and vector scene, shared color/paint codecs and catalog resolver; no separate foundational Color type",
+   "repository": "ThorFuchs/Swift-Color-Graphics",
+   "scope": "CG-R1 static color identity, palette, gradient, grids/tones/hues, role systems, image-derived palettes, shares, pair contrast and optional simulated vision previews. No interactive editor, general color management or physical spectrum.",
+   "technicalDispatch": "not-linked"
+  }
+ ],
+ "excluded": [
+  {
+   "id": "katex",
+   "reason": "Typesetting is a separate domain; all 57 X01 mathematical notation examples excluded from active catalogue; historical source evidence retained."
+  },
+  {
+   "id": "penrose",
+   "reason": "Deliberately deferred by owner; no inventory or admission in X04."
+  },
+  {
+   "id": "story-board",
+   "reason": "Rhoe Graphics Story projection / executive board is separate; no admission."
+  },
+  {
+   "id": "icons-flags-fonts",
+   "reason": "Standalone graphic assets, flag/index catalogues, icon libraries and font/type specimens are excluded as engines. Glyphs, flag markers and fonts may be rendering dependencies or decoration; never autonomous semantic profiles here."
+  }
+ ],
+ "schemaVersion": 1,
+ "status": "scope-design-baseline-not-runtime-admission"
+}

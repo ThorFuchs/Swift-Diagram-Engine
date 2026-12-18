@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- `DiagramCatalog`: the engine-independent semantic catalogue moves here from
+  VizDocs. Taxonomy X06 (`model/family/profile`), 143 specimens with JSON
+  Schemas, payload validation and the mapping from catalogue engines to
+  `DiagramLanguage`. Its YAML sources, schemas, design contracts, notes and
+  validators live in `catalog/`, `schema/`, `contracts/`, `docs/`,
+  `evidence/` and `tools/`.
+- Depends on Swift-DesignTokens 0.2.x for `JSONValue`, the DTCG resolver and
+  the style roles.
+
 ## 0.3.0
 
 - PlantUML: Swift-PlantUML 0.1.x is linked on macOS and iOS (`plantuml`

@@ -1,0 +1,135 @@
+schemaVersion: 0.2.0
+id: rectangular-binned-bubble
+group: records
+family: scatter
+name: Rectangular Binned Bubble Plot
+status: draft
+semantics:
+  purpose: Compare joint numeric-bin frequencies by circle area rather than point-level count or hexagonal
+    bins.
+  relations:
+  - numeric X and Y bins
+  - aggregate count
+  - circle area
+  recommendWhen:
+  - Compare joint numeric-bin frequencies by circle area rather than point-level count or hexagonal bins.
+  avoidWhen:
+  - Exact locations or hexagonal bins are primary.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Bin center X
+          type: number
+        y:
+          description: Bin center Y
+          type: number
+        count:
+          description: Bin weight
+          type: number
+          minimum: 0
+      required:
+      - x
+      - y
+      - count
+  constraints:
+  - Fixed declared nonoverlapping rectangular grid with one row per occupied cell.
+  - Circle area scales with weight; omitted zero versus missing explicit.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller prepares rectangular bins, centres and counts; area scale qualification pending.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: Declared xUnit
+        type: string
+        minLength: 1
+      yUnit:
+        description: Declared yUnit
+        type: string
+        minLength: 1
+      binWidthX:
+        description: Declared binWidthX
+        type: string
+        minLength: 1
+      binWidthY:
+        description: Declared binWidthY
+        type: string
+        minLength: 1
+      weightUnit:
+        description: Declared weightUnit
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - binWidthX
+    - binWidthY
+    - weightUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: scatter.rectangular-binned-bubble
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-scatter-012
+    sourceId: jo-wood-scatter
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-scatter
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - x: 0
+    y: 0
+    count: 3
+  - x: 0
+    y: 1
+    count: 8
+  - x: 1
+    y: 0
+    count: 6
+  - x: 1
+    y: 1
+    count: 1
+  context:
+    xUnit: declared X
+    yUnit: declared Y
+    binWidthX: '1'
+    binWidthY: '1'
+    weightUnit: count
+  parameters: {}
+  plotCode: Plot.plot({r:{range:[0,14]},marks:[Plot.dot(data,{x:"x",y:"y",r:"count",fill:"#317c9a",fillOpacity:.7})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

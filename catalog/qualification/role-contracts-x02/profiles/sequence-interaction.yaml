@@ -1,0 +1,221 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+id: sequence-interaction
+model: role-structured
+name: Ordered Sequence Interaction
+purpose: Preserve ordered interaction events, participant identity, activation stack semantics and nested
+  conditional/repeated fragments.
+sourceModel: role-structured
+roleIdentityAuthority: profile-typed-open
+assignmentAuthority: author-ordered
+dataSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    participants:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id: &id001
+            type: string
+            minLength: 1
+          label: &id002
+            type: string
+            minLength: 1
+          kind:
+            enum:
+            - actor
+            - participant
+            - database
+            - queue
+        required:
+        - id
+        - label
+        - kind
+      minItems: 1
+    events:
+      type: array
+      items: &id003
+        $ref: '#/$defs/event'
+  required:
+  - participants
+  - events
+  $defs:
+    event:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          id: *id001
+          kind:
+            const: message
+          from: *id001
+          to: *id001
+          messageKind:
+            enum:
+            - call
+            - reply
+            - signal
+          label: *id002
+        required:
+        - id
+        - kind
+        - from
+        - to
+        - messageKind
+        - label
+      - type: object
+        additionalProperties: false
+        properties:
+          id: *id001
+          kind:
+            const: activation-start
+          participant: *id001
+          activation: *id001
+        required:
+        - id
+        - kind
+        - participant
+        - activation
+      - type: object
+        additionalProperties: false
+        properties:
+          id: *id001
+          kind:
+            const: activation-end
+          participant: *id001
+          activation: *id001
+        required:
+        - id
+        - kind
+        - participant
+        - activation
+      - type: object
+        additionalProperties: false
+        properties:
+          id: *id001
+          kind:
+            const: note
+          participants:
+            type: array
+            items: *id001
+            minItems: 1
+            uniqueItems: true
+          text: *id002
+        required:
+        - id
+        - kind
+        - participants
+        - text
+      - type: object
+        additionalProperties: false
+        properties:
+          id: *id001
+          kind:
+            const: fragment
+          operator:
+            enum:
+            - alt
+            - opt
+            - loop
+          branches:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                label: *id002
+                events:
+                  type: array
+                  items: *id003
+              required:
+              - label
+              - events
+            minItems: 1
+        required:
+        - id
+        - kind
+        - operator
+        - branches
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    subject: *id002
+    timeSemantics:
+      const: ordinal-event-order-not-duration
+    participantOrder:
+      const: declared-list-order
+  required:
+  - subject
+  - timeSemantics
+  - participantOrder
+semanticConstraints:
+- Participant and all event IDs globally unique in their namespaces, including mutually exclusive branches;
+  activation-start IDs globally unique.
+- All message/note/activation participant references resolve.
+- Activation end matches the top of that participant stack; cannot close an activation inherited from
+  outside a branch.
+- Every branch returns to its entry activation state; root exits with all stacks empty; fragment branch
+  count and distinct labels enforced.
+boundedScope:
+- Participant list order is placement order for this candidate; one participant and self-message allowed.
+- Events have recursive ordered branch lists, not global timestamps. Reply is an authored message kind,
+  not matched automatically to a call.
+- alt has >=2 branches; opt and loop exactly 1; each branch must preserve its incoming activation stack,
+  including opt/loop zero-iteration safety.
+- Parallel/critical/option fragments, creation/destruction, explicit timing and engine DSL conversion
+  are not admitted.
+- Empty root event list and empty branch are explicit and allowed.
+example:
+  data:
+    participants:
+    - id: client
+      label: Client
+      kind: actor
+    - id: service
+      label: Service
+      kind: participant
+    events:
+    - id: m1
+      kind: message
+      from: client
+      to: service
+      messageKind: call
+      label: Request
+    - id: a1
+      kind: activation-start
+      participant: service
+      activation: act1
+    - id: f1
+      kind: fragment
+      operator: alt
+      branches:
+      - label: available
+        events:
+        - id: m2
+          kind: message
+          from: service
+          to: client
+          messageKind: reply
+          label: Result
+      - label: unavailable
+        events:
+        - id: m3
+          kind: message
+          from: service
+          to: client
+          messageKind: reply
+          label: Unavailable
+    - id: a2
+      kind: activation-end
+      participant: service
+      activation: act1
+  context:
+    subject: Synthetic service request
+    timeSemantics: ordinal-event-order-not-duration
+    participantOrder: declared-list-order
+recipeStatus: not-authored
+runtimeStatus: not-run

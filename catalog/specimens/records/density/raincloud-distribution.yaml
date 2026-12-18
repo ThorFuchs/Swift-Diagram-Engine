@@ -1,0 +1,215 @@
+schemaVersion: "0.2.0"
+id: "raincloud-distribution"
+group: "records"
+family: "density"
+name: "Raincloud Distribution"
+status: "draft"
+semantics:
+  purpose: "Compare a distribution's estimated shape, individual observations and robust summary on a shared measurement axis."
+  relations:
+    - "Unilateral density profile over the common measurement domain"
+    - "Individual sample identity and measured position"
+    - "Quartiles and median on the same measurement axis"
+    - "Vertical lane offset is layout, not a sample measurement"
+  recommendWhen:
+    - "Sample-level variability and distribution shape both matter."
+    - "A distribution summary alone would hide sample observations."
+  avoidWhen:
+    - "Only a summary is available and raw observations cannot be established."
+    - "Density estimator and bandwidth cannot be stated."
+    - "Different measurement populations or units are silently combined."
+input:
+  sourceShape: "One quantitative sample distribution with prepared density grid and explicit summary; normalized mixed records with separate sample, density and summary roles."
+  dataSchema:
+    type: "array"
+    items:
+      oneOf:
+        -
+          type: "object"
+          properties:
+            kind:
+              type: "string"
+              const: "sample"
+            id:
+              type: "string"
+              minLength: 1
+            value:
+              type: "number"
+          required:
+            - "kind"
+            - "id"
+            - "value"
+          additionalProperties: false
+        -
+          type: "object"
+          properties:
+            kind:
+              type: "string"
+              const: "density"
+            x:
+              type: "number"
+            density:
+              type: "number"
+              minimum: 0
+          required:
+            - "kind"
+            - "x"
+            - "density"
+          additionalProperties: false
+        -
+          type: "object"
+          properties:
+            kind:
+              type: "string"
+              const: "summary"
+            q1:
+              type: "number"
+            median:
+              type: "number"
+            q3:
+              type: "number"
+          required:
+            - "kind"
+            - "q1"
+            - "median"
+            - "q3"
+          additionalProperties: false
+    minItems: 1
+  constraints:
+    - "Sample IDs unique and complete; density and summary refer to exactly the same population and unit."
+    - "Density x values strictly increasing; nonnegative density; normalization, bandwidth and grid integration tolerance declared by provider."
+    - "Exactly one summary; q1 <= median <= q3; stated quantile convention applies to supplied sample."
+    - "All components share the measurement x scale; density height alone is quantitative on its lane, sample y displacement and summary lane position are layout."
+    - "This first specimen uses one group; group/facet composition is a separate extension."
+  qualification: "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification."
+  derivationBoundary: "Estimator and quantiles are prepared externally; no implicit distribution fitting, arbitrary expressions or sample reconstruction."
+  contextSchema:
+    type: "object"
+    properties:
+      unit:
+        type: "string"
+        minLength: 1
+      estimator:
+        type: "string"
+        const: "triangular-kernel"
+      bandwidth:
+        type: "number"
+        exclusiveMinimum: 0
+      quartileConvention:
+        type: "string"
+        const: "type-7"
+      samplePolicy:
+        type: "string"
+        const: "same-complete-population"
+      lanePolicy:
+        type: "string"
+        const: "density-above-summary-and-samples-below"
+    required:
+      - "unit"
+      - "estimator"
+      - "bandwidth"
+      - "quartileConvention"
+      - "samplePolicy"
+      - "lanePolicy"
+    additionalProperties: false
+parameters:
+  schema:
+    type: "object"
+    properties:
+      width:
+        type: "integer"
+        minimum: 240
+        maximum: 1600
+      height:
+        type: "integer"
+        minimum: 120
+        maximum: 1200
+    required: []
+    additionalProperties: false
+  semantics: "Optional dimensions. No visual style changes the semantic relationship."
+implementation:
+  engine: "observable-plot"
+  apiVersion: "0.6.19"
+  recipeGroupCandidate: "density"
+  recipeStatus: "not-authored"
+  qualification: "not-runtime-tested"
+inspiration:
+  sources:
+    -
+      occurrenceId: "D-E-014"
+      sourceId: "r2d-ee2dev-plot"
+      sourceUrl: "https://observablehq.com/@ee2dev/-/collection/plot"
+      role: "direct-inspiration"
+    -
+      occurrenceId: "D-A-011"
+      sourceId: "r2d-official-examples-ascending"
+      sourceUrl: "https://observablehq.com/@observablehq/-/collection/plot-examples?dir=asc"
+      role: "direct-inspiration"
+    -
+      occurrenceId: "D-S-3"
+      sourceId: "r2d-raincloud-method"
+      sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486177/"
+      role: "adjacent-inspiration"
+  documentation:
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486177/"
+    - "https://observablehq.com/plot/marks/area"
+    - "https://observablehq.com/plot/marks/dot"
+    - "https://observablehq.com/plot/marks/rule"
+  reusePolicy: "References and idiom-level inspiration only; independently authored synthetic fixture and Plot sketch. No upstream source, data or notebook copied."
+example:
+  data:
+    -
+      kind: "sample"
+      id: "s1"
+      value: -1
+    -
+      kind: "sample"
+      id: "s2"
+      value: 0
+    -
+      kind: "sample"
+      id: "s3"
+      value: 0
+    -
+      kind: "sample"
+      id: "s4"
+      value: 1
+    -
+      kind: "density"
+      x: -2
+      density: 0
+    -
+      kind: "density"
+      x: -1
+      density: 0.25
+    -
+      kind: "density"
+      x: 0
+      density: 0.5
+    -
+      kind: "density"
+      x: 1
+      density: 0.25
+    -
+      kind: "density"
+      x: 2
+      density: 0
+    -
+      kind: "summary"
+      q1: -0.25
+      median: 0
+      q3: 0.25
+  context:
+    unit: "synthetic measurement units"
+    estimator: "triangular-kernel"
+    bandwidth: 1
+    quartileConvention: "type-7"
+    samplePolicy: "same-complete-population"
+    lanePolicy: "density-above-summary-and-samples-below"
+  parameters: {}
+  plotCode: "const density=data.filter(d=>d.kind===\"density\").sort((a,b)=>a.x-b.x);\nconst summary=data.filter(d=>d.kind===\"summary\");\nconst samples=data.filter(d=>d.kind===\"sample\").map((d,i)=>({...d,lane:-.39-.075*(i%2)}));\nPlot.plot({width:560,height:290,x:{label:\"Measurement\"},y:{axis:null,domain:[-.6,.6]},marks:[\n  Plot.ruleY([0],{stroke:\"#aaa\"}),\n  Plot.areaY(density,{x:\"x\",y:\"density\",fill:\"#5b91ae\",fillOpacity:.6}),\n  Plot.line(density,{x:\"x\",y:\"density\",stroke:\"#386a8d\"}),\n  Plot.ruleY(summary,{y:-.22,x1:\"q1\",x2:\"q3\",strokeWidth:6,stroke:\"#45576c\"}),\n  Plot.dot(summary,{x:\"median\",y:-.22,r:4,fill:\"white\",stroke:\"#45576c\"}),\n  Plot.dot(samples,{x:\"value\",y:\"lane\",r:4,fill:\"#386a8d\",tip:true}),\n  Plot.text([{x:-2,y:.53,label:\"Density (prepared)\"},{x:-2,y:-.22,label:\"IQR\"},{x:-2,y:-.51,label:\"Samples\"}],{x:\"x\",y:\"y\",text:\"label\",textAnchor:\"start\"})\n]});"
+  executionStatus: "not-run"
+  codeLanguage: "javascript"
+  notes:
+    - "Independent triangular-kernel example, not copied from either named Plot notebook. Prepared type-7 quartiles are -0.25, 0, 0.25."
+    - "Named notebook mark bodies were not accessible; method evidence and our own construction support a draft specimen only."

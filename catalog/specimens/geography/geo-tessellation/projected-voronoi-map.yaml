@@ -1,0 +1,156 @@
+schemaVersion: 0.2.0
+id: projected-voronoi-map
+group: geography
+family: geo-tessellation
+name: Projected Voronoi Map
+status: draft
+semantics:
+  purpose: Show nearest-site regions under the declared display-space metric of a geographic projection.
+  relations:
+  - projected distance
+  - geographic site
+  - nearest region
+  recommendWhen:
+  - Show nearest-site regions under the declared display-space metric of a geographic projection.
+  avoidWhen:
+  - Use true spherical regions or road-network accessibility for those respective tasks.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        site:
+          description: Unique site
+          type: string
+          minLength: 1
+        lon:
+          description: Longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        lat:
+          description: Latitude
+          type: number
+          minimum: -90
+          maximum: 90
+      required:
+      - site
+      - lon
+      - lat
+  constraints:
+  - Distinct sites after projection; fixed projection, viewport and clip.
+  - Metric is Euclidean distance after projection, not great-circle, driving time or actual service area.
+  - Projection changes may change nearest membership.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Plot computes display-space partition. Native Geo must supply true spherical or
+    network-distance regions separately.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      crs:
+        description: Declared crs
+        type: string
+        minLength: 1
+      distanceMetric:
+        description: Declared distanceMetric
+        type: string
+        minLength: 1
+      projection:
+        description: Declared projection
+        type: string
+        minLength: 1
+      clip:
+        description: Declared clip
+        type: string
+        minLength: 1
+    required:
+    - crs
+    - distanceMetric
+    - projection
+    - clip
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: geo-tessellation.projected-voronoi-map
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-PG-201
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-voronoi-map
+    role: direct-inspiration
+  - occurrenceId: C-B-PG-202
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-walmart-voronoi
+    role: direct-inspiration
+  - occurrenceId: C-B-PG-203
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-centroid-voronoi
+    role: direct-inspiration
+  - occurrenceId: C-B-D-marks-delaunay-007
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/delaunay
+    role: direct-inspiration
+  - occurrenceId: C-B-D-transforms-centroid-002
+    sourceId: api-transforms
+    sourceUrl: https://observablehq.github.io/plot/transforms/centroid
+    role: direct-inspiration
+  - occurrenceId: C-S-VORONOI
+    sourceId: r2c-delaunay-doc
+    sourceUrl: https://observablehq.com/plot/marks/delaunay
+    role: supporting-primitive
+  documentation:
+  - https://observablehq.com/plot/marks/delaunay
+  - https://github.com/observablehq/plot/blob/v0.6.19/src/marks/delaunay.js#L214-L246
+  - https://github.com/observablehq/plot/blob/v0.6.19/src/projection.js#L310-L321
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - site: A
+    lon: -42
+    lat: 20
+  - site: B
+    lon: -10
+    lat: 52
+  - site: C
+    lon: 23
+    lat: 30
+  - site: D
+    lon: 8
+    lat: -12
+  context:
+    crs: WGS84 longitude/latitude
+    distanceMetric: projected screen Euclidean
+    projection: equal-earth
+    clip: sphere
+  parameters: {}
+  plotCode: Plot.plot({projection:"equal-earth",color:{legend:true},marks:[Plot.sphere(),Plot.voronoi(data,{x:"lon",y:"lat",fill:"site",fillOpacity:0.35,clip:"sphere"}),Plot.dot(data,{x:"lon",y:"lat",fill:"site",r:4})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

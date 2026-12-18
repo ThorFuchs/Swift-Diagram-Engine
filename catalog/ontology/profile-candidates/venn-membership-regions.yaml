@@ -1,0 +1,110 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+model: role-structured
+id: venn-membership-regions
+familyCandidate: set-membership-regions
+name: Venn Exact Membership Regions
+purpose: Show exclusive membership combinations and overlaps of two or three named sets.
+sourceModel: role-structured
+roleContract:
+  roleIds: all nonempty subsets of declared set identities
+  roleCount: 2^k - 1, k in {2,3}
+  payloadCardinality: one nonnegative exact count per region
+  completeness: every nonempty membership combination exactly once
+  emptyPolicy: explicit count zero is known empty; omitted combination invalid; outside union excluded
+    by design
+  roles: Generated from unordered set identity membership; geometry must preserve region identity.
+  derivation:
+    kind: nonempty-powerset
+    setIdsPath: context.sets
+    minSetCount: 2
+    maxSetCount: 3
+    combinationIdentity: unordered-set
+    outsideUnion: false
+sourceCarrierCandidates:
+- Set collection with common element identity and explicitly derived exact counts
+- Explicit membership records
+- Prepared exact-region counts
+normalizedCarrier: List<Record<IncludedSetIDs,Count>>
+dataSchema:
+  type: array
+  items:
+    type: object
+    additionalProperties: false
+    properties:
+      included:
+        type: array
+        items:
+          type: string
+          minLength: 1
+        minItems: 1
+        maxItems: 3
+        uniqueItems: true
+      count:
+        type: integer
+        minimum: 0
+    required:
+    - included
+    - count
+  minItems: 3
+  maxItems: 7
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    sets:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      minItems: 2
+      maxItems: 3
+      uniqueItems: true
+    population:
+      type: string
+      minLength: 1
+    coverage:
+      const: union-only
+    areaEncoding:
+      const: schematic-not-proportional
+  required:
+  - sets
+  - population
+  - coverage
+  - areaEncoding
+semanticConstraints:
+- Set IDs are distinct and caller-defined; each included combination is a subset of declared sets.
+- Canonicalize each combination as an unordered identity set. Require all nonempty subsets exactly once;
+  no outside-union count.
+- Counts are exclusive region cardinalities of one population; inclusive set sizes derive by summing region
+  counts. Provenance remains external.
+rendererBoundary: Candidate schematic Diagram region geometry with explicit membership labels/counts;
+  no numerical area encoding or arbitrary circle-realizability claim. For many sets or area constraints
+  prefer a separately qualified representation such as UpSet.
+example:
+  data:
+  - included:
+    - A
+    count: 4
+  - included:
+    - B
+    count: 3
+  - included:
+    - A
+    - B
+    count: 2
+  context:
+    sets:
+    - A
+    - B
+    population: synthetic collection of unique items
+    coverage: union-only
+    areaEncoding: schematic-not-proportional
+references:
+- kind: user-provided-design-example
+  note: Original exact-region fixture. Shared set-algebra meaning with existing upset-intersections; different
+    layout and fixed supported arity.
+recipeStatus: not-authored
+runtimeStatus: not-run
+roleIdentityAuthority: rule-derived
+assignmentAuthority: provider-prepared-exact-membership

@@ -1,0 +1,141 @@
+schemaVersion: 0.2.0
+id: ternary-composition
+group: records
+family: ternary
+name: Ternary Composition Scatterplot
+status: draft
+semantics:
+  purpose: Compare mixtures of three nonnegative parts constrained to a common total.
+  relations:
+  - barycentric position
+  - three shares
+  - simplex
+  recommendWhen:
+  - Compare mixtures of three nonnegative parts constrained to a common total.
+  avoidWhen:
+  - Three unconstrained measurements or a fourth part are essential.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          description: Mixture identity
+          type: string
+          minLength: 1
+        a:
+          description: Part A
+          type: number
+          minimum: 0
+          maximum: 1
+        b:
+          description: Part B
+          type: number
+          minimum: 0
+          maximum: 1
+        c:
+          description: Part C
+          type: number
+          minimum: 0
+          maximum: 1
+      required:
+      - id
+      - a
+      - b
+      - c
+  constraints:
+  - Nonnegative shares sum to one within declared tolerance; vertex identities and denominator fixed.
+  - Distance in projected simplex not automatically compositional statistical distance.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller validates simplex membership; independent Cartesian barycentric geometry.
+    Vertex labels and ternary grid need runtime qualification.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      partA:
+        description: Declared partA
+        type: string
+        minLength: 1
+      partB:
+        description: Declared partB
+        type: string
+        minLength: 1
+      partC:
+        description: Declared partC
+        type: string
+        minLength: 1
+      denominator:
+        description: Declared denominator
+        type: string
+        minLength: 1
+    required:
+    - partA
+    - partB
+    - partC
+    - denominator
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: ternary.ternary-composition
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-F-2-002
+    sourceId: fil-plot-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - id: M1
+    a: 0.5
+    b: 0.3
+    c: 0.2
+  - id: M2
+    a: 0.2
+    b: 0.25
+    c: 0.55
+  - id: M3
+    a: 0.1
+    b: 0.7
+    c: 0.2
+  context:
+    partA: A
+    partB: B
+    partC: C
+    denominator: sum of three parts
+  parameters: {}
+  plotCode: 'const pts=data.map(d=>({...d,x:d.b+d.c/2,y:d.c*Math.sqrt(3)/2}));const triangle=[[0,0],[1,0],[.5,Math.sqrt(3)/2],[0,0]];
+
+    Plot.plot({aspectRatio:1,x:{axis:null},y:{axis:null},marks:[Plot.line(triangle,{stroke:"#555"}),Plot.dot(pts,{x:"x",y:"y",fill:"#327b95",r:5}),Plot.text(pts,{x:"x",y:"y",text:"id",dy:-10})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

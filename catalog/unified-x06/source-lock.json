@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "baseX05": {
+    "repository": "ThorFuchs/Swift-Plot",
+    "commit": "ecfa94a006d22f9dbe8183a4a3f881625de6579c",
+    "files": {
+      "catalog/unified-x05/taxonomy.yaml": "c17152fbb2020f4481ecf12f29deac33701e3dc9",
+      "catalog/unified-x05/profiles.tsv": "f017474ba4958dacd6c1ab119978686ba8acb69c",
+      "catalog/unified-x05/source-lock.json": "ba233ff02b180a148618026ccfe315dd086cdb58"
+    }
+  },
+  "inheritedEvidence": "catalog/unified-x04/source-lock.json; catalog/unified-x05/source-lock.json (unchanged)",
+  "engineSourceHeadReconciliation": [
+    {
+      "engine": "antv-g2",
+      "repository": "ThorFuchs/Swift-AntV",
+      "observedMainCommit": "9877a6ab9207d72e904395cc57e2633db07c3ccc",
+      "status": "equal-X04-pinned-source"
+    },
+    {
+      "engine": "echarts",
+      "repository": "ThorFuchs/Swift-ECharts",
+      "observedMainCommit": "8f13575ecfa7d4f54c26e6171ce9d1d39e1432cf",
+      "status": "equal-X04-pinned-source"
+    },
+    {
+      "engine": "graphviz",
+      "repository": "ThorFuchs/Swift-GraphViz",
+      "observedMainCommit": "8aa18c81831f24bfecc8cdfcdeb03624d43e86fc",
+      "status": "equal-X04-pinned-source"
+    },
+    {
+      "engine": "mermaid",
+      "repository": "ThorFuchs/Swift-Mermaid",
+      "observedMainCommit": "475e5ccf4c6f04a591cf424a55cd531a818be196",
+      "status": "equal-X04-pinned-source"
+    },
+    {
+      "engine": "plantuml",
+      "repository": "ThorFuchs/Swift-PlantUML",
+      "observedMainCommit": "cd70f229e52801731af4e22ed33286ccfc91edc3",
+      "status": "equal-X04-pinned-source"
+    },
+    {
+      "engine": "vega-lite",
+      "repository": "ThorFuchs/Swift-Vega-Lite",
+      "observedMainCommit": "0a521eb9443f3ddd66146a26c186aae47b2fb123",
+      "status": "equal-X04-pinned-source"
+    }
+  ],
+  "temporalMain": {
+    "repository": "ThorFuchs/Swift-Temporal-Graphics",
+    "commit": "cc60248a77df9819a0d52349fb171f7fcef48f80",
+    "status": "R2 profile/specimen blobs unchanged from X04"
+  },
+  "temporalParallelSnapshot": {
+    "repository": "ThorFuchs/Swift-Temporal-Graphics",
+    "ref": "work/astro-r2-visual-specimens",
+    "commit": "9db39d906346cedae4a297d43d7bc4d98079daae",
+    "status": "read-only snapshot; not merged or rerun",
+    "files": {
+      "Qualification/TG07/qualify.py": "1582db764297dc0962d51b8cd946d21ebf64f361",
+      "Qualification/TG08/qualify.py": "4cdd05c55a17decf04c98df4eda5b77ac47e26b2",
+      "Qualification/AstroR2/verify.py": "9aa3e285397f72a37f9d938211fcadf11ab964f3",
+      "Design/Astro-R2-Visual-Specimens.md": "c1fb6926031162d90df22efe0ad3b8d4a2e51213",
+      "Sources/TemporalAstroSpecimens/AstroSpecimenMain.swift": "7cb1ce7cb048dcb3f67e6d5fecc94bf8d2003606"
+    }
+  },
+  "color": {
+    "repository": "ThorFuchs/Swift-Color-Graphics",
+    "commit": "dc2107f6d9676becb9cf2ccc265ebb39ffca8c10",
+    "files": {
+      "Catalogue/R1/profiles.json": "278ee1c9dc816c277a39082859194cc8fa61b5a2",
+      "Examples/Catalog/R1/specimens.json": "f3cbd566ac6c1b4812d65cc298bbff40698b7b04",
+      "Reports/CG-R1/validation.json": "05815b7c03f93a6d598ae1d2a93873183ab21f4f"
+    }
+  },
+  "cartography": {
+    "repository": "ThorFuchs/Swift-Cartography",
+    "commit": "556ee6d8bcc9e00c6ea04a1f0a57d90309678b88",
+    "files": [
+      {
+        "path": "docs/specimens.md",
+        "blob": "0b971ac3196666db31b15bdcc64b8882c2ca59f7"
+      },
+      {
+        "path": "docs/declarations.md",
+        "blob": "1ddc407826a607b23e79646e3e1147b721be639a"
+      },
+      {
+        "path": "Examples/MapDeclarations/SC-R3.json",
+        "blob": "8ff46d2b7ef40cf0c4e3459efa3b1e55854a9a49"
+      },
+      {
+        "path": "docs/architecture.md",
+        "blob": "8a2b5c2a4b5955f1691e8dcf437307c0dc7745cb"
+      }
+    ]
+  },
+  "technicalManifest": {
+    "repository": "ThorFuchs/Swift-Diagrams",
+    "commit": "021e5327aad8f0fa7466d298a8e66d7124d96d50",
+    "files": {
+      "Package.swift": "ca09429adea0fb3fdf0067443d6b2eb0eb9c707c"
+    }
+  },
+  "gallery": {
+    "status": "moving playground; historical source census remains pinned X01; six source repositories equal X04 pins"
+  }
+}

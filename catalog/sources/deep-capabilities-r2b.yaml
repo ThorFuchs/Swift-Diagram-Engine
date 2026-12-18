@@ -1,0 +1,790 @@
+feature:
+- id: background-and-images
+  occurrenceIds:
+  - B-PG-013
+  - B-D-marks-image-005
+  exampleRationale: An image backdrop is a compositing layer, not a data encoding on its own.
+- id: dodge-and-labels
+  occurrenceIds:
+  - B-PG-023
+  - B-PG-026
+  - B-D-transforms-dodge-010
+  - B-N-027
+  - B-F-2-007
+  exampleRationale: Text collision or label positioning is independent of chart family.
+- id: faceting
+  occurrenceIds:
+  - B-PG-031
+  - B-PG-032
+  - B-PG-120
+  - B-D-marks-auto-014
+  - B-D-marks-axis-014
+  - B-D-features-projections-006
+  - B-D-features-facets-001
+  - B-D-features-facets-002
+  - B-D-features-facets-003
+  - B-D-features-facets-004
+  - B-D-features-facets-005
+  - B-D-features-facets-006
+  - B-D-features-facets-007
+  - B-D-features-facets-008
+  exampleRationale: Two facet dimensions divide comparable observations.
+- id: ordering
+  occurrenceIds:
+  - B-PG-035
+  - B-PG-109
+  - B-D-marks-dot-013
+  - B-D-transforms-sort-001
+  - B-D-transforms-sort-002
+  - B-D-transforms-sort-003
+  - B-D-transforms-stack-005
+  - B-D-transforms-stack-006
+  - B-D-features-plots-005
+  - B-F-2-019
+  exampleRationale: Draw order controls occlusion, not chart semantics.
+- id: scale-and-interval
+  occurrenceIds:
+  - B-PG-052
+  - B-D-marks-bar-006
+  - B-D-marks-cell-006
+  - B-D-features-scales-001
+  - B-D-features-scales-002
+  - B-D-features-scales-003
+  - B-D-features-scales-004
+  - B-D-features-scales-005
+  - B-D-features-scales-006
+  - B-D-features-scales-007
+  - B-D-features-scales-008
+  - B-D-features-scales-009
+  - B-D-features-scales-010
+  - B-D-features-scales-011
+  - B-D-features-scales-012
+  - B-D-features-scales-013
+  - B-D-features-scales-014
+  - B-D-features-scales-015
+  - B-D-features-scales-016
+  - B-D-features-scales-017
+  - B-D-features-scales-018
+  - B-D-features-scales-019
+  - B-D-features-scales-020
+  - B-D-features-scales-021
+  - B-D-features-scales-027
+  - B-D-features-scales-028
+  - B-D-features-scales-029
+  - B-D-features-scales-030
+  - B-D-features-scales-031
+  - B-J-distribution-005
+  - B-J-scatter-008
+  - B-F-1-007
+  - B-F-1-018
+  exampleRationale: Explicit scale interval affects axis and bin domain, not semantic objective.
+- id: gradient-and-color
+  occurrenceIds:
+  - B-PG-090
+  - B-D-marks-dot-010
+  - B-D-marks-dot-011
+  - B-D-features-scales-022
+  - B-D-features-scales-023
+  - B-D-features-scales-024
+  - B-D-features-scales-026
+  - B-D-features-scales-032
+  - B-D-features-scales-033
+  - B-D-features-scales-034
+  - B-D-features-scales-035
+  - B-D-features-scales-036
+  - B-C-014
+  - B-C-019
+  - B-J-bar-017
+  - B-J-area-002
+  - B-F-1-017
+  - B-F-2-025
+  exampleRationale: Color varies along a mark; channel and interpolation policy must be explicit.
+- id: projection
+  occurrenceIds:
+  - B-PG-140
+  - B-PG-142
+  - B-D-marks-geo-003
+  - B-D-features-projections-002
+  - B-D-features-projections-003
+  - B-D-features-projections-004
+  - B-N-014
+  exampleRationale: Polar coordinate projection is a coordinate transform.
+- id: axis-presentation
+  occurrenceIds:
+  - B-PG-191
+  - B-PG-192
+  - B-PG-193
+  - B-PG-194
+  - B-PG-195
+  - B-PG-196
+  - B-D-marks-axis-001
+  - B-D-marks-axis-002
+  - B-D-marks-axis-003
+  - B-D-marks-axis-004
+  - B-D-marks-axis-005
+  - B-D-marks-axis-006
+  - B-D-marks-axis-007
+  - B-D-marks-axis-008
+  - B-D-marks-axis-009
+  - B-D-marks-axis-010
+  - B-D-marks-axis-011
+  - B-D-marks-axis-012
+  - B-D-marks-axis-013
+  - B-D-marks-axis-015
+  - B-D-marks-axis-016
+  - B-D-marks-grid-001
+  - B-D-marks-grid-002
+  - B-D-marks-grid-003
+  - B-D-marks-grid-004
+  - B-D-marks-hexgrid-001
+  - B-D-transforms-hexbin-008
+  - B-D-features-formats-001
+  - B-D-features-formats-002
+  - B-C-006
+  - B-J-line-005
+  - B-F-1-022
+  exampleRationale: Wrapping labels changes typography, not dimensions.
+- id: pointer-and-crosshair
+  occurrenceIds:
+  - B-PG-206
+  - B-PG-207
+  - B-PG-208
+  - B-PG-209
+  - B-PG-210
+  - B-PG-211
+  - B-PG-213
+  - B-PG-214
+  - B-D-features-interactions-002
+  - B-D-interactions-crosshair-001
+  - B-D-interactions-crosshair-002
+  - B-D-interactions-crosshair-003
+  - B-D-interactions-crosshair-004
+  - B-D-interactions-pointer-001
+  - B-D-interactions-pointer-002
+  - B-D-interactions-pointer-003
+  - B-D-interactions-pointer-004
+  - B-D-interactions-pointer-005
+  exampleRationale: Two-dimensional cursor reference guides coordinate reading.
+- id: annotations
+  occurrenceIds:
+  - B-PG-216
+  - B-D-marks-rule-003
+  - B-D-marks-rule-004
+  - B-D-marks-rule-007
+  - B-D-marks-text-001
+  - B-D-marks-tip-002
+  - B-D-transforms-select-001
+  - B-D-transforms-select-002
+  - B-D-transforms-select-003
+  - B-D-features-plots-008
+  - B-D-features-shorthand-007
+  - B-D-features-shorthand-010
+  - B-D-features-shorthand-019
+  exampleRationale: Static annotations provide contextual text or reference marks.
+- id: tips
+  occurrenceIds:
+  - B-PG-217
+  - B-PG-218
+  - B-PG-219
+  - B-PG-220
+  - B-D-marks-tip-001
+  - B-D-marks-tip-003
+  - B-D-marks-tip-004
+  - B-D-marks-tip-005
+  - B-D-marks-tip-006
+  - B-D-marks-tip-007
+  - B-D-marks-tip-008
+  - B-D-marks-tip-009
+  - B-D-marks-tip-010
+  - B-D-features-interactions-001
+  exampleRationale: Long tooltip text is content and layout treatment.
+- id: auto-inference
+  occurrenceIds:
+  - B-D-marks-auto-010
+  - B-D-marks-auto-011
+  - B-D-marks-auto-012
+  exampleRationale: 'Choose a mark/transform only under declared inference rules and validated data roles.
+    Observed API symbols: auto.'
+- id: layout
+  occurrenceIds:
+  - B-D-marks-frame-001
+  - B-D-marks-frame-002
+  - B-D-marks-frame-003
+  - B-D-marks-frame-004
+  - B-D-marks-frame-005
+  - B-D-marks-frame-006
+  - B-D-features-plots-001
+  - B-D-features-plots-006
+  - B-D-features-plots-007
+  - B-C-037
+  exampleRationale: 'Compose chart/mark frames with explicit viewport and alignment constraints. Observed
+    API symbols: frame.'
+- id: annotation-links
+  occurrenceIds:
+  - B-D-marks-link-001
+  - B-D-marks-link-004
+  exampleRationale: 'Add visual references between prepared positions without implying graph incidence.
+    Observed API symbols: plot, link, text.'
+- id: filtering
+  occurrenceIds:
+  - B-D-transforms-filter-001
+  - B-D-transforms-filter-002
+  - B-D-transforms-filter-003
+  - B-D-transforms-filter-004
+  exampleRationale: 'Select included rows under declared deterministic predicate and missing-value policy.
+    Observed API symbols: plot, dot, text.'
+- id: data-binding
+  occurrenceIds:
+  - B-D-features-marks-012
+  - B-D-features-marks-013
+  - B-D-features-marks-015
+  - B-D-features-marks-016
+  - B-D-features-marks-017
+  - B-D-features-marks-018
+  - B-D-features-marks-019
+  - B-D-features-marks-020
+  - B-D-features-marks-021
+  - B-D-features-marks-022
+  - B-D-features-marks-023
+  - B-D-features-marks-024
+  - B-F-2-017
+  exampleRationale: 'Normalize field access, explicit channels, missing values, scalar and array shorthand
+    without implicit coercion. Observed API symbols: lineY.'
+- id: legend
+  occurrenceIds:
+  - B-D-features-legends-001
+  - B-D-features-legends-002
+  - B-D-features-legends-003
+  exampleRationale: 'Explain a declared encoding channel and its domain; legends are not chart identities.
+    Observed API symbols: plot, dot.'
+- id: curve-interpolation
+  occurrenceIds:
+  - B-D-features-curves-001
+  exampleRationale: 'Specify interpolation between ordered samples, with no silent model inference. Observed
+    API symbols: plot, lineY, dotY.'
+- id: markers
+  occurrenceIds:
+  - B-D-features-markers-001
+  exampleRationale: 'Show sample positions or line direction without changing the underlying relationship.
+    Observed API symbols: plot, ruleY, lineY.'
+- id: animation
+  occurrenceIds:
+  - B-N-028
+  - B-N-029
+  - B-N-034
+  - B-F-2-024
+  exampleRationale: Represent presentation state/transition with stable identity and explicit temporal
+    interpolation.
+- id: mark-styling
+  occurrenceIds:
+  - B-J-line-002
+  - B-J-scatter-005
+  - B-F-2-009
+  - B-F-2-016
+  exampleRationale: Point marker presentation.
+- id: interpolation
+  occurrenceIds:
+  - B-J-line-003
+  exampleRationale: Curve setting, not new idiom.
+- id: host-mount
+  occurrenceIds:
+  - B-F-1-004
+  - B-F-2-038
+  exampleRationale: DOM integration, not a statistical idiom.
+- id: adaptive-binning
+  occurrenceIds:
+  - B-F-1-013
+  - B-F-2-030
+  exampleRationale: Externally determined bin edges and estimator.
+- id: subsampling
+  occurrenceIds:
+  - B-F-1-019
+  - B-F-2-023
+  exampleRationale: Order-aware downsampling policy.
+- id: accessibility
+  occurrenceIds:
+  - B-F-2-008
+  exampleRationale: Structured chart navigation and alternate views.
+- id: smoothing
+  occurrenceIds:
+  - B-F-2-011
+  exampleRationale: External smoothing operator.
+- id: api-exploration
+  occurrenceIds:
+  - B-F-2-034
+  exampleRationale: Historical API demos; not one chart idiom.
+hold:
+- id: creative-text-layout
+  occurrenceIds:
+  - B-PG-024
+  - B-PG-025
+  - B-D-marks-text-005
+  - B-D-marks-text-006
+  - B-C-060
+  exampleRationale: Spiral typography needs a separate text-layout objective and rules.
+- id: geographic-extent
+  occurrenceIds:
+  - B-PG-085
+  - B-D-marks-rect-001
+  exampleRationale: Boundary bounding boxes need separate geometry approximation and CRS contract.
+- id: geodesic-path
+  occurrenceIds:
+  - B-PG-125
+  exampleRationale: Route specimen exists, but varying along-arc attribute and spherical segmentation
+    require a distinct contract.
+- id: traffic-pattern
+  occurrenceIds:
+  - B-PG-138
+  exampleRationale: Sorted temporal groups need code-level check for the exact independent and comparison
+    roles.
+- id: geographic-field-contours
+  occurrenceIds:
+  - B-PG-155
+  - B-PG-175
+  - B-PG-177
+  - B-D-marks-contour-006
+  - B-D-marks-contour-008
+  exampleRationale: GeoTIFF CRS, raster sampling and projected contour geometry need explicit joint contract.
+- id: astronomical-glyphs
+  occurrenceIds:
+  - B-PG-161
+  exampleRationale: Moon phase glyphs encode cyclic state and geometry; separate specialty candidate.
+- id: spherical-voronoi
+  occurrenceIds:
+  - B-PG-201
+  - B-PG-202
+  - B-PG-203
+  - B-PG-204
+  - B-D-marks-delaunay-007
+  - B-D-transforms-centroid-002
+  exampleRationale: Geographic nearest-site regions require explicit planar vs spherical distance.
+- id: geodesic-expansion
+  occurrenceIds:
+  - B-D-marks-geo-004
+  exampleRationale: 'Spherical radius/time model and geometry supplied by native Geo authority. Observed
+    API symbols: plot, geo, sphere.'
+- id: image-dodge
+  occurrenceIds:
+  - B-D-marks-image-003
+  exampleRationale: 'Combined identity images and collision handling need asset and dodge contracts. Observed
+    API symbols: plot, image, dodgeY.'
+- id: geographic-field-raster
+  occurrenceIds:
+  - B-D-marks-raster-013
+  exampleRationale: 'Projection, data grid CRS and physical interpolation require explicit adapter. Observed
+    API symbols: plot, raster, identity, sphere.'
+- id: stem-and-leaf
+  occurrenceIds:
+  - B-D-marks-text-004
+  exampleRationale: 'Exact Gallery title differs from target slug; do not assume conventional histogram
+    or stem/leaf decomposition. Observed API symbols: plot, text, identity, stackX2, ruleX.'
+- id: text-frequency-layout
+  occurrenceIds:
+  - B-D-marks-text-007
+  exampleRationale: 'Text placement/language layout semantics are not established. Observed API symbols:
+    plot, text.'
+- id: custom-transform
+  occurrenceIds:
+  - B-D-features-transforms-006
+  exampleRationale: 'Custom executable transform is not automatically an admitted recipe; require explicit
+    data-preparation contract. Observed API symbols: plot, ruleY, line.'
+- id: domain-notebook
+  occurrenceIds:
+  - B-C-008
+  - B-C-012
+  - B-C-030
+  - B-C-038
+  - B-C-043
+  - B-C-045
+  - B-C-047
+  - B-C-056
+  exampleRationale: Exact chart composition is not visible in indexed content.
+- id: auto-matrix
+  occurrenceIds:
+  - B-C-010
+  exampleRationale: Matrix of inferred plots needs explicit pairwise role and selection rules.
+- id: nested-collection
+  occurrenceIds:
+  - B-C-032
+  - B-C-041
+  exampleRationale: Additional internal examples require independent enumeration.
+- id: topological-subsampling
+  occurrenceIds:
+  - B-C-036
+  exampleRationale: Sampling algorithm requires coverage and error policy.
+- id: color-space
+  occurrenceIds:
+  - B-C-049
+  exampleRationale: Color-space experiment may require geometry and perceptual conventions.
+- id: cluster-binning
+  occurrenceIds:
+  - B-C-061
+  exampleRationale: Non-regular data partition requires domain and algorithm validation.
+- id: hierarchical-area
+  occurrenceIds:
+  - B-N-016
+  - B-N-020
+  - B-N-025
+  - B-N-033
+  exampleRationale: Area/packing layout requires validated hierarchy weights and external geometry algorithm.
+- id: rank-animation
+  occurrenceIds:
+  - B-N-017
+  exampleRationale: Temporal rank evolution and transition identity policy need a separate contract.
+- id: simulation-layout
+  occurrenceIds:
+  - B-N-026
+  exampleRationale: Simulation visualization needs an externally authorized data/model contract.
+- id: parallel-sets
+  occurrenceIds:
+  - B-N-030
+  exampleRationale: Require ordered categorical paths and conserved flow counts; separate layout.
+- id: centered-heatlane
+  occurrenceIds:
+  - B-J-bar-014
+  exampleRationale: Centered stacked histogram heatlane; verify baseline and category semantics before
+    admitting a distinct type.
+- id: ridgeline-series
+  occurrenceIds:
+  - B-J-area-011
+  exampleRationale: Joy plot of ordered weekly profiles; distinguish temporal ridges from probability
+    density.
+- id: missing-value-scatter
+  occurrenceIds:
+  - B-J-scatter-014
+  exampleRationale: Null-value policy must make omitted observations explicit.
+- id: projected-3d
+  occurrenceIds:
+  - B-F-1-009
+  exampleRationale: Prepared projected geometry; no true 3D mark proof.
+- id: domain-example-review
+  occurrenceIds:
+  - B-F-1-014
+  - B-F-1-015
+  - B-F-1-020
+  - B-F-1-021
+  - B-F-1-028
+  - B-F-1-029
+  - B-F-1-030
+  - B-F-2-021
+  - B-F-2-022
+  - B-F-2-027
+  - B-F-2-029
+  - B-F-2-037
+  exampleRationale: Weather source loading observed; chart not proven.
+- id: parliament-layout
+  occurrenceIds:
+  - B-F-1-024
+  - B-F-2-014
+  exampleRationale: Semicircular seat packing; explicit seat allocation and geometry needed.
+- id: route-computation
+  occurrenceIds:
+  - B-F-1-025
+  - B-F-2-006
+  exampleRationale: External constrained shortest-path model; not a native chart.
+- id: hexagon-topology
+  occurrenceIds:
+  - B-F-2-003
+  exampleRationale: Derived union geometry; no direct Plot call observed.
+- id: non-euclidean-voronoi
+  occurrenceIds:
+  - B-F-2-005
+  exampleRationale: Distance/angle metric must be explicit.
+- id: stereohistogram-extension
+  occurrenceIds:
+  - B-F-2-020
+  exampleRationale: Notebook-specific helper; surface and semantics not native.
+- id: astronomical-model
+  occurrenceIds:
+  - B-F-2-039
+  exampleRationale: Time/solar-position model; renderer not yet proven.
+helper:
+- id: data-loading
+  occurrenceIds:
+  - B-J-distribution-001
+  - B-J-distribution-026
+  - B-J-bar-020
+  - B-J-area-004
+  - B-J-area-012
+  - B-J-area-014
+  - B-J-line-016
+  - B-J-radial-002
+  - B-J-radial-017
+  exampleRationale: Source data preparation.
+- id: density-estimator
+  occurrenceIds:
+  - B-J-distribution-007
+  - B-J-distribution-008
+  exampleRationale: External density1d dependency.
+- id: ecdf-derivation
+  occurrenceIds:
+  - B-J-distribution-013
+  exampleRationale: Construct ranked cumulative proportions.
+- id: theoretical-density
+  occurrenceIds:
+  - B-J-distribution-016
+  exampleRationale: Analytical reference density.
+- id: qq-import
+  occurrenceIds:
+  - B-J-distribution-018
+  exampleRationale: External quantile helper.
+- id: quantile-derivation
+  occurrenceIds:
+  - B-J-distribution-019
+  exampleRationale: Inverse distribution samples.
+- id: animation-clock
+  occurrenceIds:
+  - B-J-distribution-023
+  exampleRationale: Timed frame refresh.
+- id: frame-resampling
+  occurrenceIds:
+  - B-J-distribution-024
+  exampleRationale: Resample independent outcomes.
+- id: geometry-style
+  occurrenceIds:
+  - B-J-area-003
+  exampleRationale: Prepared geometry/style support.
+- id: rank-derivation
+  occurrenceIds:
+  - B-J-line-012
+  exampleRationale: Prepare ordered rank.
+- id: dimension-normalization
+  occurrenceIds:
+  - B-J-line-014
+  exampleRationale: Normalize axes.
+- id: radial-geometry
+  occurrenceIds:
+  - B-J-radial-001
+  - B-J-radial-008
+  exampleRationale: Geometry/import preparation.
+- id: directional-binning
+  occurrenceIds:
+  - B-J-radial-012
+  exampleRationale: Prepare wind direction bins.
+- id: directional-geometry
+  occurrenceIds:
+  - B-J-radial-014
+  exampleRationale: Prepare polar geometry.
+native:
+- id: calendar-engine
+  occurrenceIds:
+  - B-PG-076
+  - B-PG-077
+  - B-D-marks-cell-002
+  - B-C-052
+  - B-C-053
+  exampleRationale: Civil calendar week/month boundaries belong to Foundation/native temporal engine.
+- id: geo-engine
+  occurrenceIds:
+  - B-PG-139
+  - B-D-features-projections-005
+  - B-N-032
+  exampleRationale: Floor plan is planar geometry plus layout, not generic geographic coordinate plotting.
+adjacent-d3:
+- id: hierarchical-area
+  occurrenceIds:
+  - B-K-011
+  - B-K-022
+  - B-K-049
+  - B-K-069
+  - B-K-079
+  - B-K-080
+  - B-K-081
+  exampleRationale: Adjacent D3 example only; Animated hierarchy and layout transition; D3 layout only.
+- id: geo-engine
+  occurrenceIds:
+  - B-K-012
+  - B-K-048
+  - B-K-055
+  - B-K-070
+  - B-K-075
+  - B-K-076
+  exampleRationale: Adjacent D3 example only; Antimeridian cutting is spatial topology/projection authority.
+- id: arc-network
+  occurrenceIds:
+  - B-K-013
+  - B-K-051
+  exampleRationale: Adjacent D3 example only; Ordered graph edge spans; adjacent D3 implementation.
+- id: animation
+  occurrenceIds:
+  - B-K-014
+  - B-K-017
+  - B-K-061
+  - B-K-062
+  exampleRationale: Adjacent D3 example only; Arc interpolation is presentation of changing geometry.
+- id: vertical-category-column
+  occurrenceIds:
+  - B-K-015
+  - B-K-078
+  exampleRationale: Adjacent D3 example only; Common-baseline categorical magnitude.
+- id: rank-animation
+  occurrenceIds:
+  - B-K-016
+  exampleRationale: Adjacent D3 example only; Rank transition animation requires time and identity semantics.
+- id: bivariate-region-choropleth
+  occurrenceIds:
+  - B-K-018
+  exampleRationale: Adjacent D3 example only; Two classified regional measures; adjacent D3 example only.
+- id: parallel-coordinate-profile
+  occurrenceIds:
+  - B-K-019
+  - B-K-052
+  exampleRationale: Adjacent D3 example only; Profile visualization with brush selection; D3 example.
+- id: scatterplot-matrix
+  occurrenceIds:
+  - B-K-020
+  - B-K-060
+  exampleRationale: Adjacent D3 example only; Multi-view matrix with linked selection; separate composition
+    contract.
+- id: xy-scatter
+  occurrenceIds:
+  - B-K-021
+  - B-K-036
+  exampleRationale: Adjacent D3 example only; Two quantitative coordinates; brushing independent.
+- id: calendar-engine
+  occurrenceIds:
+  - B-K-023
+  exampleRationale: Adjacent D3 example only; Calendar layout derives civil date slots.
+- id: chord-layout
+  occurrenceIds:
+  - B-K-024
+  exampleRationale: Adjacent D3 example only; Circular relation ribbon topology needs layout engine.
+- id: region-choropleth
+  occurrenceIds:
+  - B-K-025
+  exampleRationale: Adjacent D3 example only; Regional measure joined to geometry.
+- id: tidy-tree
+  occurrenceIds:
+  - B-K-026
+  - B-K-057
+  - B-K-068
+  exampleRationale: Adjacent D3 example only; Hierarchy with collapse/expand; interaction separate.
+- id: collision-layout
+  occurrenceIds:
+  - B-K-027
+  exampleRationale: Adjacent D3 example only; Collision simulation is layout, not a chart data relationship.
+- id: connected-scatter
+  occurrenceIds:
+  - B-K-028
+  exampleRationale: Adjacent D3 example only; Ordered trajectory of bivariate quantitative states.
+- id: bivariate-density-contours
+  occurrenceIds:
+  - B-K-029
+  exampleRationale: Adjacent D3 example only; Joint sample concentration.
+- id: force-layout
+  occurrenceIds:
+  - B-K-030
+  - B-K-033
+  - B-K-034
+  - B-K-047
+  - B-K-066
+  exampleRationale: Adjacent D3 example only; Force-directed graph layout is not a native Plot proof.
+- id: simulation-layout
+  occurrenceIds:
+  - B-K-031
+  exampleRationale: Adjacent D3 example only; Mechanical simulation not a generic chart contract.
+- id: diverging-value-stripes
+  occurrenceIds:
+  - B-K-035
+  exampleRationale: Adjacent D3 example only; Temperature trend comparison candidate; exact chart not
+    inferred from title.
+- id: geographic-hexbin
+  occurrenceIds:
+  - B-K-037
+  exampleRationale: Adjacent D3 example only; Projected geographic point aggregation.
+- id: hierarchical-bar
+  occurrenceIds:
+  - B-K-038
+  exampleRationale: Adjacent D3 example only; Drilldown hierarchy levels require explicit interaction
+    and carrier.
+- id: hierarchical-edge-bundling
+  occurrenceIds:
+  - B-K-039
+  - B-K-040
+  exampleRationale: Adjacent D3 example only; Hierarchy-aware curved graph routes need external layout.
+- id: folded-horizon-series
+  occurrenceIds:
+  - B-K-041
+  exampleRationale: Adjacent D3 example only; Folded time bands, D3 implementation adjacent.
+- id: population-pyramid
+  occurrenceIds:
+  - B-K-042
+  exampleRationale: Adjacent D3 example only; Age cohort distribution over time; exact view varies.
+- id: categorical-heatmap
+  occurrenceIds:
+  - B-K-043
+  exampleRationale: Adjacent D3 example only; Two-dimensional population measure.
+- id: relative-index-line
+  occurrenceIds:
+  - B-K-044
+  exampleRationale: Adjacent D3 example only; Normalized index comparison.
+- id: domain-notebook
+  occurrenceIds:
+  - B-K-045
+  exampleRationale: Adjacent D3 example only; Domain-specific comparison not certified as one archetype.
+- id: route-time-diagram
+  occurrenceIds:
+  - B-K-046
+  exampleRationale: Adjacent D3 example only; Shared route progress and elapsed time.
+- id: zero-baseline-area
+  occurrenceIds:
+  - B-K-050
+  - B-K-077
+  exampleRationale: Adjacent D3 example only; Area view with pan behavior.
+- id: parallel-sets
+  occurrenceIds:
+  - B-K-053
+  exampleRationale: Adjacent D3 example only; Categorical flow bands require topology and conservation.
+- id: radial-part-to-whole
+  occurrenceIds:
+  - B-K-054
+  exampleRationale: Adjacent D3 example only; Part-to-whole arc updates, adjacent D3 not native Plot proof.
+- id: ridgeline-density
+  occurrenceIds:
+  - B-K-056
+  - B-K-058
+  exampleRationale: Adjacent D3 example only; Stacked waveforms are adjacent, not probability density
+    without adapter.
+- id: sankey-layout
+  occurrenceIds:
+  - B-K-059
+  exampleRationale: Adjacent D3 example only; Conserved link flow and layout need a different engine.
+- id: stacked-absolute-column
+  occurrenceIds:
+  - B-K-063
+  exampleRationale: Adjacent D3 example only; Stack/group transition changes mode, not proof of Plot behavior.
+- id: celestial-map
+  occurrenceIds:
+  - B-K-064
+  exampleRationale: Adjacent D3 example only; Astronomical coordinate semantics need domain-specific geometry.
+- id: wiggle-streamgraph
+  occurrenceIds:
+  - B-K-065
+  exampleRationale: Adjacent D3 example only; Stack offset with transition.
+- id: cluster-dendrogram
+  occurrenceIds:
+  - B-K-067
+  exampleRationale: Adjacent D3 example only; Rooted taxonomy cluster candidate.
+- id: dodge-and-labels
+  occurrenceIds:
+  - B-K-071
+  exampleRationale: Adjacent D3 example only; Geometric label placement and collision.
+- id: voronoi-stippling
+  occurrenceIds:
+  - B-K-072
+  exampleRationale: Adjacent D3 example only; Point generation/iterative approximation, not basic Voronoi
+    alone.
+- id: geographic-point-map
+  occurrenceIds:
+  - B-K-073
+  exampleRationale: Adjacent D3 example only; Temporal site locations candidate; D3 animation not native
+    Plot proof.
+- id: proportional-area-bubble
+  occurrenceIds:
+  - B-K-074
+  exampleRationale: Adjacent D3 example only; D3 animation with possible Plot legend; not Plot chart implementation.
+- id: waterfall-contributions
+  occurrenceIds:
+  - B-X-waterfall-001
+  exampleRationale: Adjacent D3 example only; Independent D3 waterfall example plus documented Plot interval
+    bar and cumulative-sum primitives; draft is newly composed, not a native Plot chart.

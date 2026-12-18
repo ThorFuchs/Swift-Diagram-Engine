@@ -1,0 +1,144 @@
+schemaVersion: 0.1.0
+id: hexbin-count
+group: records
+family: hexbin
+name: 2D Hexbin Count
+status: draft
+semantics:
+  purpose: Show spatial concentration of paired observations in a dense Cartesian scatterplot.
+  relations:
+  - two-dimensional position
+  - bin occupancy
+  - local concentration
+  recommendWhen:
+  - Overplotting obscures point density; screen-space bins are appropriate.
+  avoidWhen:
+  - Physical-area density or map comparisons without declared projection/area correction.
+  - Precise individual observations are the main message.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - y
+      properties:
+        x:
+          type: number
+          description: Established quantitative x coordinate.
+        y:
+          type: number
+          description: Established quantitative y coordinate.
+  constraints:
+  - Established quantitative pairs; repeated pairs count separately.
+  - Bin width in layout pixels, not source units; output changes with layout/scale.
+  - Count per bin and color legend require explicit derivation policy.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: Explicit layout-space bin aggregation; resolution-dependent derived result must
+    be qualified.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - xUnit
+    - yUnit
+    - aggregationSpace
+    properties:
+      xUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      yUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      aggregationSpace:
+        const: screen
+        description: Layout-space aggregation, not source-coordinate density.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      binWidth:
+        type: integer
+        description: Distance between neighboring hexagon centers in pixels.
+        minimum: 2
+        maximum: 200
+        default: 30
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: hexbin.count
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-020
+    title: Hexbin heatmap
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#dot-image-text
+  documentation:
+  - https://observablehq.github.io/plot/transforms/hexbin
+  notebookUrl: https://observablehq.com/@observablehq/plot-olympians-hexbin
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+example:
+  data:
+  - x: 3
+    y: 9
+  - x: 7
+    y: 13
+  - x: 9
+    y: 11
+  - x: 12
+    y: 18
+  - x: 16
+    y: 20
+  - x: 20
+    y: 25
+  - x: 7
+    y: 13
+  - x: 7.2
+    y: 13.1
+  - x: 7.1
+    y: 12.9
+  - x: 12
+    y: 18
+  parameters:
+    binWidth: 30
+  plotCode: |-
+    Plot.plot({color: {scheme: "Blues", legend: true}, marks: [
+      Plot.dot(data, Plot.hexbin({fill: "count"}, {x: "x", y: "y", binWidth: 30}))
+    ]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    xUnit: cm
+    yUnit: kg
+    aggregationSpace: screen

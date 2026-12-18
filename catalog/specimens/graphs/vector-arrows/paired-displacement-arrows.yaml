@@ -1,0 +1,144 @@
+schemaVersion: 0.1.0
+id: paired-displacement-arrows
+group: graphs
+family: vector-arrows
+name: Paired Displacement Arrows
+status: draft
+semantics:
+  purpose: Compare paired initial and final states with signed direction and displacement.
+  relations:
+  - endpoint correspondence
+  - direction
+  - displacement
+  recommendWhen:
+  - Compare paired initial and final states with signed direction and displacement.
+  avoidWhen:
+  - Start and end observations cannot be paired.
+input:
+  sourceShape: List<Record> of explicitly paired endpoints
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          description: Pair identity
+          type: string
+          minLength: 1
+        x1:
+          description: Initial x
+          type: number
+        y1:
+          description: Initial y
+          type: number
+        x2:
+          description: Final x
+          type: number
+        y2:
+          description: Final y
+          type: number
+      required:
+      - id
+      - x1
+      - y1
+      - x2
+      - y2
+  constraints:
+  - Each pair represents the same entity under two conditions.
+  - Coordinates share axis units per dimension; screen angle is not physical angle unless scales equal.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: Explicit xUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      yUnit:
+        description: Explicit yUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      pairMeaning:
+        description: Explicit pairMeaning identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - pairMeaning
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      headLength:
+        type: number
+        default: 8
+        description: headLength; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: vector-arrows.paired-displacement-arrows
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-158
+    title: Arrow variation chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector
+  - galleryId: PG-159
+    title: Difference arrows
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector
+  - galleryId: PG-160
+    title: Barley Trellis plot with arrows
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector
+  documentation:
+  - https://observablehq.github.io/plot/marks/arrow
+  notebookUrl: https://observablehq.com/@observablehq/plot-arrow-variation-chart
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - id: A
+    x1: 1
+    y1: 2
+    x2: 3
+    y2: 3
+  - id: B
+    x1: 3
+    y1: 5
+    x2: 2
+    y2: 4
+  context:
+    xUnit: score
+    yUnit: score
+    pairMeaning: before/after
+  parameters:
+    headLength: 8
+  plotCode: 'Plot.plot({marks: [Plot.arrow(data,{x1:"x1",y1:"y1",x2:"x2",y2:"y2",stroke:"#37849b"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

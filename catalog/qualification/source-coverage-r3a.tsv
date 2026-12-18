@@ -1,0 +1,38 @@
+source_id	original_registry	source_url	r2b_rows	r2c_rows	r2d_rows	disposition	remaining
+official-gallery	True	https://observablehq.com/@observablehq/plot-gallery	221	14	1	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+plot-example-collection	True	https://observablehq.com/@observablehq/-/collection/plot-examples	40	15	10	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+api-marks	True	https://observablehq.github.io/plot/features/marks	232	11	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+api-transforms	True	https://observablehq.github.io/plot/features/transforms	92	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+api-index	True	https://observablehq.github.io/plot/api	0	0	0	reference-or-container-reviewed	not a chart inventory
+jo-wood-scatter	True	https://observablehq.com/@jwolondon/plot-gallery-scatter	25	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-bar	True	https://observablehq.com/@jwolondon/plot-gallery-bar	20	1	1	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-line	True	https://observablehq.com/@jwolondon/plot-gallery-line	18	0	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-area	True	https://observablehq.com/@jwolondon/plot-gallery-area	14	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-distribution	True	https://observablehq.com/@jwolondon/plot-gallery-distribution	26	0	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-radial	True	https://observablehq.com/@jwolondon/plot-gallery-radial	17	0	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+community-gallery-announcement	True	https://talk.observablehq.com/t/gallery-of-plot-examples-with-observable-2-0/10791	0	0	0	reference-or-container-reviewed	not a chart inventory
+notebook-kit-gallery	True	https://observablehq.github.io/notebook-kit/gallery	71	70	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+notebook-license-policy	True	https://observablehq.github.io/documentation/collaboration/licenses	0	0	0	reference-or-container-reviewed	not a chart inventory
+api-features	False	https://observablehq.github.io/plot/features/marks	117	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+api-interactions	False	https://observablehq.github.io/plot/interactions/pointer	9	0	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+observable-notebooks-2	False	https://observablehq.com/@observablehq/-/collection/notebooks-2-0	28	8	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-legacy-radial	False	https://observablehq.com/@jwolondon/gallery-radial	4	0	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+waterfall-adjacent	False	https://observablehq.com/d/3611d92e841428db	1	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+fil-legacy-matrix	False	https://old.observablehq.com/@fil/matrix-diagram?collection=%40fil%2Fplot-examples	1	0	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+fil-plot-collection	False	https://observablehq.com/@fil/-/collection/plot	40	11	6	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+fil-plot-examples-collection	False	https://observablehq.com/@fil/-/collection/plot-examples	32	10	8	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+jo-wood-gallery-2026-collection	False	https://observablehq.com/@jwolondon/-/collection/plot-gallery-2026	0	0	0	reference-or-container-reviewed	not a chart inventory
+r2c-splom	False	https://observablehq.com/@fil/plot-splom	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-line-doc	False	https://github.com/observablehq/plot/blob/main/docs/marks/line.md	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-ridge-kit	False	https://observablehq.github.io/notebook-kit/ex/d3/ridgeline	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-treemap-doc	False	https://d3js.org/d3-hierarchy/treemap	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-pack-doc	False	https://d3js.org/d3-hierarchy/pack	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-stat-summary	False	https://observablehq.com/@ee2dev/distributions-and-summary-statistics-a-collection-of-plot	0	2	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-traffic-fork	False	https://observablehq.com/d/69f7b7e2197cd519	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2c-delaunay-doc	False	https://observablehq.com/plot/marks/delaunay	0	1	0	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2d-fil-experiments	False	https://observablehq.com/@fil/-/collection/plot-experiments	0	0	28	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2d-ee2dev-plot	False	https://observablehq.com/@ee2dev/-/collection/plot	0	0	45	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2d-official-examples-ascending	False	https://observablehq.com/@observablehq/-/collection/plot-examples?dir=asc	0	0	40	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2d-logo-author-mirror	False	https://fil.github.io/pangea/varia/sequence-logos	0	0	1	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2d-sankey-layout-doc	False	https://github.com/d3/d3-sankey	0	0	1	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified
+r2d-raincloud-method	False	https://pmc.ncbi.nlm.nih.gov/articles/PMC6486177/	0	0	1	bounded-evidence-reviewed	source revisions and hidden/nested cells not certified

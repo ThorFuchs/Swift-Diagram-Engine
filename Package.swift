@@ -9,6 +9,11 @@ import PackageDescription
 //   only route diagrams (SwiftUI-MD, Swift-MD) depend on it alone.
 // - `DiagramEngines` links the engines and adapts each one to the protocol.
 //   Apps depend on it and call `DiagramRegistry.standard()`.
+// - `DiagramCatalog` is the engine-independent semantic catalogue above that
+//   layer: taxonomy (model/family/profile), specimens with their JSON
+//   Schemas, and payload validation. Its YAML sources live in `catalog/`;
+//   `tools/build_swift_resources.py` projects them into JSON resources. It
+//   links no engine; style tokens come from Swift-DesignTokens.
 //
 // Every engine is a released version with a minor-compatible range: the
 // engines are pre-1.0, so a new minor may change their API or output.
@@ -19,8 +24,10 @@ let package = Package(
     products: [
         .library(name: "Diagrams", targets: ["Diagrams"]),
         .library(name: "DiagramEngines", targets: ["DiagramEngines"]),
+        .library(name: "DiagramCatalog", targets: ["DiagramCatalog"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.2.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.1.1")),
@@ -43,8 +50,14 @@ let package = Package(
                 .product(name: "PlantUML", package: "Swift-PlantUML", condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),
+        .target(
+            name: "DiagramCatalog",
+            dependencies: ["Diagrams", .product(name: "DesignTokens", package: "Swift-DesignTokens")],
+            resources: [.copy("Resources")]
+        ),
         .testTarget(name: "DiagramsTests", dependencies: ["Diagrams"]),
         .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines"]),
+        .testTarget(name: "DiagramCatalogTests", dependencies: ["DiagramCatalog"]),
     ],
     swiftLanguageModes: [.v6]
 )

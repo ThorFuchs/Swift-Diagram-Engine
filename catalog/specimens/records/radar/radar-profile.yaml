@@ -1,0 +1,140 @@
+schemaVersion: 0.1.0
+id: radar-profile
+group: records
+family: radar
+name: Radar Profile
+status: draft
+semantics:
+  purpose: Compare normalized profiles across explicitly ordered dimensions arranged around a common center.
+  relations:
+  - radial magnitude
+  - cyclic ordering
+  - profile shape
+  recommendWhen:
+  - Compare normalized profiles across explicitly ordered dimensions arranged around a common center.
+  avoidWhen:
+  - Dimensions have no meaningful common normalization or exact comparison dominates.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        axis:
+          description: Zero-based dimension ordinal
+          type: integer
+          minimum: 0
+        series:
+          description: Profile identity
+          type: string
+          minLength: 1
+        value:
+          description: Normalized dimension value
+          type: number
+          minimum: 0
+          maximum: 1
+      required:
+      - axis
+      - series
+      - value
+  constraints:
+  - At least three dimensions, same ordered axis set for every profile.
+  - Values normalized on common meaningful 0–1 scale; labels and normalization domain explicit.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller supplies normalized values and axis order; illustrative 3-axis coordinate
+    construction only.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      axisOrder:
+        description: Explicit axisOrder identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      normalization:
+        description: Explicit normalization identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - axisOrder
+    - normalization
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showMarkers:
+        type: boolean
+        default: true
+        description: showMarkers; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: radar.radar-profile
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-127
+    title: Radar chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  - galleryId: PG-128
+    title: Radar chart, small multiples
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  notebookUrl: https://observablehq.com/@observablehq/plot-radar-chart
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - axis: 0
+    series: A
+    value: 0.4
+  - axis: 1
+    series: A
+    value: 0.8
+  - axis: 2
+    series: A
+    value: 0.6
+  - axis: 0
+    series: B
+    value: 0.7
+  - axis: 1
+    series: B
+    value: 0.5
+  - axis: 2
+    series: B
+    value: 0.9
+  context:
+    axisOrder: '0: speed; 1: quality; 2: reliability'
+    normalization: share of independently declared reference
+  parameters:
+    showMarkers: true
+  plotCode: 'const a = data.map(d=>({...d,px:Math.sin(d.axis*2*Math.PI/3)*d.value,py:Math.cos(d.axis*2*Math.PI/3)*d.value}));
+
+    Plot.plot({aspectRatio:1,x:{domain:[-1,1],axis:null},y:{domain:[-1,1],axis:null},marks:[Plot.line(a,{x:"px",y:"py",z:"series",stroke:"series",curve:"linear-closed"}),Plot.dot(a,{x:"px",y:"py",stroke:"series"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

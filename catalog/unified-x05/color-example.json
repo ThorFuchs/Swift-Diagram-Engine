@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "status": "illustrative-not-admitted",
+  "swatches": [
+    {
+      "id": "brand-blue",
+      "name": "Ocean Blue",
+      "color": {
+        "space": "srgb",
+        "components": [
+          0.12,
+          0.32,
+          0.53
+        ]
+      },
+      "source": {
+        "kind": "author"
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "color": {
+        "space": "srgb",
+        "components": [
+          0.98,
+          0.98,
+          0.96
+        ]
+      },
+      "source": {
+        "kind": "author"
+      }
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "color": {
+        "space": "srgb",
+        "components": [
+          0.09,
+          0.12,
+          0.15
+        ]
+      },
+      "source": {
+        "kind": "author"
+      }
+    },
+    {
+      "id": "deep-blue",
+      "name": "Deep Blue",
+      "color": {
+        "space": "srgb",
+        "components": [
+          0.08,
+          0.2,
+          0.34
+        ]
+      },
+      "source": {
+        "kind": "author"
+      }
+    }
+  ],
+  "roleSchema": {
+    "id": "example.brand",
+    "version": 1,
+    "roles": [
+      {
+        "id": "primary",
+        "label": "Primary",
+        "group": "Brand",
+        "required": true
+      },
+      {
+        "id": "onPrimary",
+        "label": "On primary",
+        "group": "Brand",
+        "required": true
+      },
+      {
+        "id": "surface",
+        "label": "Surface",
+        "group": "Surfaces",
+        "required": true
+      },
+      {
+        "id": "onSurface",
+        "label": "On surface",
+        "group": "Surfaces",
+        "required": true
+      }
+    ]
+  },
+  "themes": [
+    {
+      "id": "light",
+      "bindings": {
+        "primary": "brand-blue",
+        "onPrimary": "paper",
+        "surface": "paper",
+        "onSurface": "ink"
+      }
+    },
+    {
+      "id": "dark",
+      "bindings": {
+        "primary": "deep-blue",
+        "onPrimary": "paper",
+        "surface": "ink",
+        "onSurface": "paper"
+      }
+    }
+  ],
+  "request": {
+    "profile": "color-theme-matrix",
+    "roleSchema": "example.brand",
+    "themeIDs": [
+      "light",
+      "dark"
+    ],
+    "labels": [
+      "role",
+      "name",
+      "hex"
+    ],
+    "frame": {
+      "width": 720,
+      "height": 460,
+      "unit": "pt"
+    }
+  }
+}

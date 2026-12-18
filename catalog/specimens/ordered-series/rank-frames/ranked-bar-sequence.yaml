@@ -1,0 +1,148 @@
+schemaVersion: 0.2.0
+id: ranked-bar-sequence
+group: ordered-series
+family: rank-frames
+name: Ranked Bar Sequence
+status: draft
+semantics:
+  purpose: Show rank and magnitude changes across explicitly selected temporal frames.
+  relations:
+  - persistent identity
+  - ordered frames
+  - rank and magnitude
+  recommendWhen:
+  - Show rank and magnitude changes across explicitly selected temporal frames.
+  avoidWhen:
+  - Simultaneous trajectory comparison is primary; use rank bump or numeric multiseries line.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        frame:
+          description: Ordered frame index
+          type: integer
+          minimum: 0
+        id:
+          description: Entity identity
+          type: string
+          minLength: 1
+        value:
+          description: Comparable nonnegative magnitude
+          type: number
+          minimum: 0
+      required:
+      - frame
+      - id
+      - value
+  constraints:
+  - Each frame has one value per identity; complete identity set for draft; absent and zero distinct.
+  - Fixed common quantitative domain across frames; descending rank and deterministic identity tie-break.
+  - Host owns frame changes and reduced-motion behavior; sketch renders one frame only.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host frame selection and optional animation; Plot renders individual static frames.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      frameSemantics:
+        description: Declared frameSemantics
+        type: string
+        minLength: 1
+      tiePolicy:
+        description: Declared tiePolicy
+        type: string
+        minLength: 1
+      missingPolicy:
+        description: Declared missingPolicy
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - frameSemantics
+    - tiePolicy
+    - missingPolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      frame:
+        type: integer
+        minimum: 0
+        default: 1
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: rank-frames.ranked-bar-sequence
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-K-016
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-N-017
+    sourceId: observable-notebooks-2
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/notebooks-2-0
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/bar
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - frame: 0
+    id: Cedar
+    value: 6
+  - frame: 0
+    id: Birch
+    value: 3
+  - frame: 0
+    id: Pine
+    value: 4
+  - frame: 1
+    id: Cedar
+    value: 5
+  - frame: 1
+    id: Birch
+    value: 9
+  - frame: 1
+    id: Pine
+    value: 4
+  context:
+    unit: units
+    frameSemantics: ordered snapshots
+    tiePolicy: identity ascending
+    missingPolicy: complete identity set
+  parameters:
+    frame: 1
+  plotCode: 'const frame=1;const snapshot=data.filter(d=>d.frame===frame).sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id));
+
+    Plot.plot({x:{domain:[0,Math.max(...data.map(d=>d.value))]},y:{domain:snapshot.map(d=>d.id)},marks:[Plot.barX(snapshot,{x:"value",y:"id",fill:"id",tip:true})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

@@ -1,0 +1,287 @@
+schemaVersion: 0.1.0
+snapshotDate: '2026-12-15'
+status: CATALOG-R2D-final-discovery-draft-partial-notebook-review
+gallery:
+  visibleOccurrences: 221
+  distinctTitles: 220
+  sections: 10
+  readingStatus: every occurrence mapped; exact target URL observed; partial code-symbol evidence only
+  notebooksExhaustivelyReviewed: false
+  otherCollectionsEnumerated: false
+  exactTargetLinks: 221
+  uniqueTargetUrls: 220
+  codeEvidenceOccurrences: 33
+  codeEvidenceDistinctTargets: 32
+  dispositions:
+    existing: 15
+    specimen: 67
+    variant: 86
+    feature: 31
+    hold: 19
+    native: 3
+taxonomy:
+  groups: 7
+  families: 60
+  admittedFamilies: 0
+specimens:
+  draft: 143
+  implemented: 0
+  runtimeQualified: 0
+  recipeAuthored: 0
+  r0Seed: 17
+  r1New: 68
+  familiesRepresented: 60
+  r2New: 26
+  r2bNew: 14
+  r2cNew: 15
+  r2dNew: 3
+pending:
+- R2C queried 396 R2B targets and 38 hold retries plus 15 companion searches, using the public search
+  index. Same-path indexed snippets do not establish revision identity, all cells or native runtime behavior.
+- Retain source-cell holds, especially nested collections, spherical Voronoi, celestial geometry, 3D and
+  unproven custom extensions; revisit direct source access when allowed.
+- Qualify analytical predicates, geometry layout adapters, responsive/accessible behavior, runtime and
+  Liquid recipe implementation separately.
+extendedDiscovery:
+  rows: 603
+  pinnedDocumentationPages: 61
+  pinnedDocumentationBlocks: 450
+  bySource:
+    api-marks: 232
+    api-transforms: 92
+    api-features: 117
+    api-interactions: 9
+    plot-example-collection: 40
+    notebook-kit-gallery: 71
+    observable-notebooks-2: 28
+    jo-wood-scatter: 6
+    jo-wood-line: 2
+    jo-wood-legacy-radial: 4
+    waterfall-adjacent: 1
+    fil-legacy-matrix: 1
+  byDisposition:
+    existing-specimen-candidate: 293
+    new-specimen-candidate: 37
+    feature: 162
+    native: 5
+    hold: 35
+    adjacent-d3: 71
+  exactTargetURLRowsExcludingExcerpts: 542
+  distinctExactTargetURLsExcludingExcerpts: 463
+  rowsWithR1SameTargetURL: 172
+  r2SharedTargetRows: 79
+  notebookKitD3OrMixed: 70
+  communityGalleryExhaustive: false
+  nestedCollectionsExhaustive: false
+  allDistinctChartsCounted: false
+deepDiscovery:
+  priorTargetURLs: 559
+  targetRows: 611
+  occurrenceRows: 1008
+  priorOccurrenceRows: 824
+  joVisibleCells: 112
+  joPlotOrQQCells: 88
+  filCollectionOccurrences: 72
+  filUniqueTargets: 58
+  filVisibleCodeTargets: 56
+  filPlotSymbolTargets: 45
+  r1LiveAttempted: 140
+  r1LiveCodeOccurrences: 112
+  r1LiveFailed: 26
+  r1LiveNoCode: 2
+  r1LiveNotAttempted: 81
+  r1ExactURLSequenceFNV1a: 43659e64
+  webOpenStatuses:
+    dynamic-shell: 446
+    indexed-page-no-engine-code: 44
+    indexed-code-excerpt: 67
+    unavailable: 2
+  byDecision:
+    existing: 595
+    feature: 221
+    new: 17
+    hold: 72
+    native: 8
+    adjacent-d3: 71
+    helper: 24
+  newSpecimenIds:
+  - category-change-arrow
+  - directional-frequency-rose
+  - directional-line-profile
+  - empirical-cdf
+  - empirical-theoretical-density
+  - hypothetical-outcome-swarm
+  - image-beeswarm
+  - rectangular-binned-bubble
+  - renko-price-chart
+  - residual-over-time
+  - roc-curve
+  - seasonal-cycle-plot
+  - stem-and-leaf
+  - ternary-composition
+  exhaustiveNotebookReview: false
+closureDiscovery:
+  baselineTargetRows: 611
+  reconciledTargetRows: 611
+  searchAttempts: 449
+  waveC1Attempts: 396
+  waveC2Attempts: 53
+  waveC1ByStatus:
+    related-only: 159
+    same-path-symbols: 85
+    no-parsed-result: 132
+    same-path-no-symbols: 20
+  waveC2ByStatus:
+    related-only: 37
+    same-path-symbols: 12
+    same-path-no-symbols: 4
+  targetBestStatus:
+    not-requeried: 215
+    related-only: 163
+    same-path-symbols: 91
+    no-parsed-result: 123
+    same-path-no-symbols: 19
+  samePathSymbolTargets: 91
+  priorHoldOccurrences: 72
+  holdReconciliationByDecision:
+    out-of-scope: 6
+    new: 26
+    native: 7
+    hold: 26
+    existing: 2
+    feature: 5
+  reviewRows: 154
+  priorAdjacentOccurrences: 71
+  newCompanionEvidenceRows: 9
+  byDecision:
+    out-of-scope: 6
+    new: 35
+    native: 7
+    hold: 26
+    existing: 5
+    feature: 5
+    adjacent: 70
+  newSpecimenIds:
+  - count-proportion-unit-strip
+  - geographic-bounding-boxes
+  - geographic-grid-contours
+  - geographic-grid-raster
+  - geographic-valued-route
+  - grouped-strip-with-summary
+  - ordered-signal-ridgeline
+  - prepared-circle-packing
+  - prepared-icicle
+  - prepared-parallel-sets
+  - prepared-semicircular-seat-map
+  - prepared-treemap
+  - projected-voronoi-map
+  - ranked-bar-sequence
+  - scatterplot-matrix
+  exhaustiveNotebookReview: false
+  runtimeQualified: false
+  searchRevisionIdentityVerified: false
+finalDiscovery:
+  reviewRows: 142
+  priorHoldOccurrences: 26
+  priorHoldDistinctTargets: 21
+  priorHoldDispositions:
+    existing: 2
+    feature: 1
+    hold: 21
+    native: 1
+    out-of-scope: 1
+  collectionMembershipRows: 85
+  collectionDistinctTargets: 83
+  collectionTargetsNotInR2B: 41
+  nestedCompositionRows: 28
+  companionEvidenceRows: 3
+  collectionBySource:
+    r2d-ee2dev-plot: 17
+    r2d-fil-experiments: 28
+    r2d-official-examples-ascending: 40
+  byDecision:
+    candidate: 15
+    existing: 45
+    feature: 23
+    hold: 43
+    native: 6
+    new: 7
+    out-of-scope: 3
+  byEvidence:
+    adjacent-method: 4
+    author-mirror: 1
+    indexed-code: 5
+    indexed-composition: 11
+    indexed-composition-excerpt: 28
+    named-source-methodology: 2
+    opened-heading-only: 56
+    prior-classification-reused: 14
+    unresolved-source: 21
+  newSpecimenIds:
+    - "frequency-sequence-logo"
+    - "prepared-sankey"
+    - "raincloud-distribution"
+  newFamilyIds:
+    - "flow-network"
+    - "sequence-logo"
+  exhaustiveNotebookReview: false
+  runtimeQualified: false
+qualificationR3A:
+  discoveryDisposition: bounded-closure-with-explicit-deferrals
+  originalRegistrySources: 14
+  registrySources: 37
+  groups: 7
+  families: 60
+  specimens: 143
+  deferredR2DOccurrences: 43
+  deferredR2DDistinctURLStrings: 31
+  additionalListingRows: 128
+  listingDispositions:
+    prior-title-or-slug-match: 85
+    pinned-topic-covered: 40
+    feature-candidate: 2
+    hold-domain: 1
+  familyDecisions:
+    retain: 53
+    refine: 3
+    boundary-review: 4
+  specimenDecisions:
+    contract-retained: 120
+    refined-parent-contract: 18
+    boundary-review: 5
+  selectedPredicateSpecimens: 15
+  selectedPredicatesPositive: 15
+  selectedPredicatesSchemaValidNegative: 40
+  allNotebookCellsVerified: false
+  fullSemanticAdmission: false
+  runtimeQualified: false
+  recipesAuthored: false
+structuralOntologyR3A1:
+  status: proposed-not-admitted
+  semanticModels: 10
+  specimenBindings: 143
+  originalScopeSpecimens: 109
+  originalScopeFamilies: 42
+  stableFamilies: 60
+  modelFamilyPlacements: 68
+  multiModelFamilies: 7
+  byModel:
+    keyed-measures: 25
+    sample-populations: 30
+    multivariate-observations: 13
+    indexed-series: 35
+    indexed-grids: 5
+    role-structured: 2
+    trees: 6
+    graphs: 4
+    geography: 15
+    fields: 8
+  separateRoleProfileCandidates: 3
+  positiveRoleAndCardinalityCases: 15
+  schemaNegativeCases: 8
+  schemaValidSemanticNegativeCases: 7
+  legacyTaxonomyMigrated: false
+  legacySpecimensChanged: 0
+  productionAdmitted: 0
+  renderingExecuted: false
+  carrierAdaptersImplemented: false

@@ -1,0 +1,115 @@
+schemaVersion: 0.2.0
+id: stem-and-leaf
+group: records
+family: stem-and-leaf
+name: Stem and Leaf Plot
+status: draft
+semantics:
+  purpose: Preserve exact observed values while revealing a numeric distribution.
+  relations:
+  - numeric stem
+  - digit leaf
+  - frequency
+  recommendWhen:
+  - Preserve exact observed values while revealing a numeric distribution.
+  avoidWhen:
+  - Large sample size or a continuous density approximation is primary.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        stem:
+          description: Nonnegative integer stem
+          type: integer
+          minimum: 0
+        leaf:
+          description: Decimal leaf digit
+          type: integer
+          minimum: 0
+          maximum: 9
+      required:
+      - stem
+      - leaf
+  constraints:
+  - One row per observation; retain repeated leaves; decimal base 10 in this draft.
+  - Stem and leaf represent stem*10+leaf times declared leaf unit; signed samples are out of scope.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller provides normalized role data.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      leafUnit:
+        description: Declared leafUnit
+        type: string
+        minLength: 1
+      radix:
+        description: Declared radix
+        type: string
+        minLength: 1
+    required:
+    - leafUnit
+    - radix
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: stem-and-leaf.stem-and-leaf
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-PG-027
+    sourceId: official-gallery
+    sourceUrl: https://observablehq.com/@observablehq/plot-caltrain-schedule
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/text
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - stem: 1
+    leaf: 2
+  - stem: 1
+    leaf: 4
+  - stem: 1
+    leaf: 4
+  - stem: 2
+    leaf: 0
+  - stem: 2
+    leaf: 5
+  context:
+    leafUnit: '1'
+    radix: '10'
+  parameters: {}
+  plotCode: 'const ordered=data.slice().sort((a,b)=>a.stem-b.stem||a.leaf-b.leaf);const counts=new Map();const
+    items=ordered.map(d=>({...d,index:(counts.set(d.stem,(counts.get(d.stem)||0)+1),counts.get(d.stem))}));
+
+    Plot.plot({x:{axis:null},y:{type:"band",reverse:true},marks:[Plot.text(items,{x:"index",y:"stem",text:"leaf",fontFamily:"monospace"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

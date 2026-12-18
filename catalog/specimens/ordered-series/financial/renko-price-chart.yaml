@@ -1,0 +1,129 @@
+schemaVersion: 0.2.0
+id: renko-price-chart
+group: ordered-series
+family: financial
+name: Renko Price Bricks
+status: draft
+semantics:
+  purpose: Expose price changes sampled by fixed price movement instead of clock intervals.
+  relations:
+  - event sequence
+  - price interval
+  - direction
+  recommendWhen:
+  - Expose price changes sampled by fixed price movement instead of clock intervals.
+  avoidWhen:
+  - Elapsed time, OHLC wicks or trading signals are the primary task.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        brick:
+          description: Prepared event ordinal
+          type: integer
+          minimum: 0
+        open:
+          description: Brick opening level
+          type: number
+        close:
+          description: Brick closing level
+          type: number
+      required:
+      - brick
+      - open
+      - close
+  constraints:
+  - Unique consecutive index; each brick has absolute size equal to declared threshold.
+  - Reversal rule and price basis explicit; sequence does not encode elapsed time.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller computes brick sequence under explicit threshold and reversal model; no trading
+    recommendation or real market data.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      brickSize:
+        description: Declared brickSize
+        type: string
+        minLength: 1
+      reversalRule:
+        description: Declared reversalRule
+        type: string
+        minLength: 1
+      priceBasis:
+        description: Declared priceBasis
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - brickSize
+    - reversalRule
+    - priceBasis
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: financial.renko-price-chart
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-F-1-003
+    sourceId: fil-plot-examples-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot-examples
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/rect
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - brick: 0
+    open: 10
+    close: 12
+  - brick: 1
+    open: 12
+    close: 14
+  - brick: 2
+    open: 14
+    close: 12
+  - brick: 3
+    open: 12
+    close: 10
+  context:
+    unit: currency units
+    brickSize: '2'
+    reversalRule: one-brick illustration
+    priceBasis: prepared synthetic price
+  parameters: {}
+  plotCode: Plot.plot({x:{label:"Brick index"},marks:[Plot.rect(data,{x1:d=>d.brick-.42,x2:d=>d.brick+.42,y1:"open",y2:"close",fill:d=>d.close>d.open?"#2d7b6f":"#b95d57"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

@@ -1,0 +1,110 @@
+[
+  {
+    "repo": "ThorFuchs/Swift-Mermaid",
+    "commit": "475e5ccf4c6f04a591cf424a55cd531a818be196",
+    "path": "README.md",
+    "blob": "66f47f4c85ec084117a62b53f6b902b7d601a5c4"
+  },
+  {
+    "repo": "ThorFuchs/Swift-PlantUML",
+    "commit": "cd70f229e52801731af4e22ed33286ccfc91edc3",
+    "path": "README.md",
+    "blob": "d1b245cf5f53dc133b224839c5e1812137689cbd"
+  },
+  {
+    "repo": "ThorFuchs/Swift-GraphViz",
+    "commit": "8aa18c81831f24bfecc8cdfcdeb03624d43e86fc",
+    "path": "README.md",
+    "blob": "8972001c4fec1cffe238735e977546de9cbcedd2"
+  },
+  {
+    "repo": "ThorFuchs/Swift-KaTeX",
+    "commit": "f585c33940b3accdf2789100145a405061b018f1",
+    "path": "README.md",
+    "blob": "1902a887c516a4705a78b34a76e9cbba07218aa2"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Vega-Lite",
+    "commit": "0a521eb9443f3ddd66146a26c186aae47b2fb123",
+    "path": "README.md",
+    "blob": "fbdcaeef96cd71abe5095ccf5e7eba0f30820fbe"
+  },
+  {
+    "repo": "ThorFuchs/Swift-ECharts",
+    "commit": "8f13575ecfa7d4f54c26e6171ce9d1d39e1432cf",
+    "path": "README.md",
+    "blob": "0ce73b21e02cb0b84a4dce7ae6f1975515fd9e9e"
+  },
+  {
+    "repo": "ThorFuchs/Swift-AntV",
+    "commit": "9877a6ab9207d72e904395cc57e2633db07c3ccc",
+    "path": "README.md",
+    "blob": "7da142843350dc0d8aba26b959828aaa2e775668"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Plot",
+    "commit": "030568c0eaae138e831859ada68bf25bf7ebb3c9",
+    "path": "README.md",
+    "blob": "21926826ad45d6dab230bf2042e725fc889048ca"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Penrose",
+    "commit": "0d8a17952cf3352d15532b5a108b4505dcbf173a",
+    "path": "README.md",
+    "blob": "151ac623c343ed590241d9f9c196867745f537b1"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Temporal-Graphics",
+    "commit": "edc2ccc6071d157a34eea07179a3b8511c3f4f0f",
+    "path": "README.md",
+    "blob": "ae895e271b7d72ee8d7e2d3d450dbbd19a356498"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Diagrams",
+    "commit": "b76e7f9e9803ba01e045f86613c3eefa580e2a5d",
+    "path": "README.md",
+    "blob": "5b8dae2f7f4611a3637e577f62e333a5ce4c9b53"
+  },
+  {
+    "repo": "ThorFuchs/RhoeDiagram",
+    "commit": "9785d598e8fd58e7a157dd90e4ed1f2053320e98",
+    "path": "README.md",
+    "blob": "f9cf819350f41dd639a96f364a194071afd30937"
+  },
+  {
+    "repo": "ThorFuchs/Swift-VectorKit",
+    "commit": "c4a69f099668cadad52739f976a98a89240d49c2",
+    "path": "README.md",
+    "blob": "9456737bdaa0515d852f2d8bb11c1fca8878aea4"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Diagrams",
+    "commit": "b76e7f9e9803ba01e045f86613c3eefa580e2a5d",
+    "path": "Package.swift",
+    "blob": "6afa3bd31b823a3efbb6bbb9f16ff4702014df31"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Temporal-Graphics",
+    "commit": "edc2ccc6071d157a34eea07179a3b8511c3f4f0f",
+    "path": "Catalogue/R2/profiles.yaml",
+    "blob": "d22dcee13d34b76a8deb0760c4ce6fbecf57ce9e"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Temporal-Graphics",
+    "commit": "edc2ccc6071d157a34eea07179a3b8511c3f4f0f",
+    "path": "Design/TG04-Native-Foundation.md",
+    "blob": "2d4de9d92712095aabd3ebff93cab01f9e829b89"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Diagram-Gallery",
+    "commit": "492d37fb0cdd5763367a3e7177ce067f3cfba3b5",
+    "path": "Package.swift",
+    "blob": "d8a7b919ecc924d1f98fb14ee4590df818aa1209"
+  },
+  {
+    "repo": "ThorFuchs/Swift-Plot",
+    "commit": "0fadfb3fd4d04d2e80649bdfb5375250f1cd6b19",
+    "path": "README.md",
+    "blob": "2180888150a5d18272828ca4443fbf632b29e856"
+  }
+]

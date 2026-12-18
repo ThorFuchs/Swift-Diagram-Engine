@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "typographyRoles": [
+    "component.axisLabel.typography",
+    "component.legendLabel.typography",
+    "component.nodeLabel.typography",
+    "component.edgeLabel.typography",
+    "component.dayLabel.typography",
+    "component.mapLabel.typography",
+    "component.swatchCaption.typography",
+    "component.chartTitle.typography"
+  ],
+  "palette": {
+    "categorical": [
+      "semantic.color.accent",
+      "semantic.color.secondary",
+      "semantic.color.warm"
+    ],
+    "overflow": "reject-or-explicit-qualified-expansion"
+  },
+  "roleBindings": {
+    "background": "component.canvas.fill",
+    "label": "component.axisLabel.typography",
+    "labelColor": "component.axisLabel.color",
+    "areaFill": "component.area.fill",
+    "stroke": "component.edge.color",
+    "strokeWidth": "component.edge.width"
+  },
+  "dataProtection": [
+    "color-design swatch and gradient values",
+    "all data and quantitative scale domains",
+    "geographic subject and dataset identity",
+    "civil-time and chronological data"
+  ],
+  "dimensionPolicy": {
+    "cssPxPerInch": 96,
+    "pointsPerInch": 72,
+    "note": "reference conversion; per-engine actual physical frame contract separately qualified"
+  }
+}

@@ -1,0 +1,130 @@
+schemaVersion: 0.1.0
+id: overlapping-frequency-histogram
+group: records
+family: histogram
+name: Overlapping Frequency Histograms
+status: draft
+semantics:
+  purpose: Compare distribution shapes across groups on common bin boundaries.
+  relations:
+  - bin interval
+  - frequency
+  - distribution overlap
+  recommendWhen:
+  - Compare distribution shapes across groups on common bin boundaries.
+  avoidWhen:
+  - More than a few overlapping groups become difficult to read.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        lo:
+          description: Bin start
+          type: number
+        hi:
+          description: Bin end
+          type: number
+        group:
+          description: Sample group
+          type: string
+          minLength: 1
+        count:
+          description: Count
+          type: integer
+          minimum: 0
+      required:
+      - lo
+      - hi
+      - group
+      - count
+  constraints:
+  - Common fixed equal-width bins, no stacking.
+  - Counts comparable only for equal sample sizes or explicit normalization.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller supplies aligned bin counts.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      opacity:
+        type: number
+        minimum: 0
+        default: 0.4
+        description: opacity; numeric drawing or estimator setting.
+        maximum: 1
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: histogram.overlapping-frequency-histogram
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-064
+    title: Overlapping histograms
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/rect
+  notebookUrl: https://observablehq.com/@observablehq/plot-overlapping-histogram
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - lo: 0
+    hi: 1
+    group: A
+    count: 4
+  - lo: 0
+    hi: 1
+    group: B
+    count: 2
+  - lo: 1
+    hi: 2
+    group: A
+    count: 2
+  - lo: 1
+    hi: 2
+    group: B
+    count: 5
+  context:
+    unit: declared-common-unit
+  parameters:
+    opacity: 0.4
+  plotCode: 'Plot.plot({marks: [Plot.rectY(data,{x1:"lo",x2:"hi",y:"count",fill:"group",fillOpacity:0.4,stroke:"group"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

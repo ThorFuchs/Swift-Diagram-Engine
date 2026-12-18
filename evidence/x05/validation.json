@@ -1,0 +1,11 @@
+{
+  "status": "PASS_METADATA_ONLY",
+  "models": 12,
+  "profiles": 287,
+  "base_records": 730,
+  "cartography_recipes": 27,
+  "declarations": 15,
+  "color_profiles": 10,
+  "new_rendered_artifacts": 0,
+  "validationScope": "local execution of new validator against retrieved exact X04 classification files and staged X05 metadata; not full X04 replay or render test"
+}

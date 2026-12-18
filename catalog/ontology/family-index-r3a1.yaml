@@ -1,0 +1,302 @@
+schemaVersion: 0.1.0
+status: proposed-not-admitted
+groups:
+- model: keyed-measures
+  families:
+  - family: bar
+    specimens:
+    - diverging-bar
+    - diverging-stacked-bar
+    - grouped-column
+    - horizontal-ranked-bar
+    - horizontal-stacked-composition
+    - horizontal-stacked-proportion
+    - overlapping-category-bars
+    - population-pyramid
+    - stacked-absolute-column
+    - stacked-proportion-column
+    - vertical-category-column
+  - family: bullet
+    specimens:
+    - target-bullet
+  - family: composition
+    specimens:
+    - concentric-ring-composition
+    - radial-part-to-whole
+  - family: dot
+    specimens:
+    - category-change-arrow
+    - category-dot
+    - category-range-comparison
+    - lollipop-comparison
+    - point-interval-estimate
+  - family: marimekko
+    specimens:
+    - marimekko
+  - family: polar-area
+    specimens:
+    - radial-rose-area
+  - family: seat-layout
+    specimens:
+    - prepared-semicircular-seat-map
+  - family: unit
+    specimens:
+    - isotype-unit
+    - waffle-composition
+  - family: unit-subset
+    specimens:
+    - count-proportion-unit-strip
+- model: sample-populations
+  families:
+  - family: box
+    specimens:
+    - grouped-sample-boxplot
+  - family: density
+    specimens:
+    - beeswarm
+    - bivariate-density-contours
+    - image-beeswarm
+    - overlapping-density-curves
+    - raincloud-distribution
+    - ridgeline-density
+    - weighted-density-contours
+  - family: directional
+    specimens:
+    - directional-frequency-rose
+  - family: dot
+    specimens:
+    - grouped-strip-with-summary
+    - ordinal-strip-plot
+  - family: hexbin
+    specimens:
+    - bivariate-hexbin
+    - grouped-hexbin-overlap
+    - hexbin-count
+    - hexbin-size
+  - family: histogram
+    specimens:
+    - barcode-distribution
+    - cumulative-distribution
+    - empirical-cdf
+    - overlapping-frequency-histogram
+    - prebinned-frequency
+    - relative-frequency-histogram
+    - sample-frequency-histogram
+    - stacked-frequency-histogram
+    - variable-width-density-histogram
+  - family: model-diagnostic
+    specimens:
+    - empirical-theoretical-density
+  - family: quantile
+    specimens:
+    - quantile-quantile
+  - family: scatter
+    specimens:
+    - rectangular-binned-bubble
+  - family: stem-and-leaf
+    specimens:
+    - stem-and-leaf
+  - family: uncertainty-frame
+    specimens:
+    - hypothetical-outcome-swarm
+  - family: unit
+    specimens:
+    - stacked-observation-dots
+- model: multivariate-observations
+  families:
+  - family: parallel-coordinates
+    specimens:
+    - parallel-coordinate-profile
+  - family: radar
+    specimens:
+    - radar-profile
+  - family: regression
+    specimens:
+    - regression-interval-scatter
+    - stratified-regression
+  - family: scatter
+    specimens:
+    - diverging-color-scatter
+    - grouped-scatter
+    - image-scatter
+    - proportional-area-bubble
+    - quadrant-reference-scatter
+    - xy-scatter
+  - family: scatter-matrix
+    specimens:
+    - scatterplot-matrix
+  - family: ternary
+    specimens:
+    - ternary-composition
+  - family: vector-arrows
+    specimens:
+    - paired-displacement-arrows
+- model: indexed-series
+  families:
+  - family: area
+    specimens:
+    - centered-streamgraph
+    - gapped-area
+    - overlapping-area-series
+    - rank-ribbon
+    - stacked-absolute-area
+    - stacked-proportion-area
+    - wiggle-streamgraph
+    - zero-baseline-area
+  - family: bar
+    specimens:
+    - ordinal-period-column
+  - family: connected-scatter
+    specimens:
+    - connected-scatter
+  - family: difference
+    specimens:
+    - difference-area
+    - line-with-band
+  - family: directional
+    specimens:
+    - directional-line-profile
+  - family: financial
+    specimens:
+    - ohlc-candlestick
+    - renko-price-chart
+  - family: horizon
+    specimens:
+    - folded-horizon-series
+  - family: index
+    specimens:
+    - relative-index-line
+  - family: line
+    specimens:
+    - cumulative-sum-line
+    - gapped-line
+    - numeric-line
+    - numeric-multiseries-line
+    - residual-over-time
+    - seasonal-cycle-plot
+    - series-with-reference
+  - family: model-diagnostic
+    specimens:
+    - roc-curve
+  - family: rank-change
+    specimens:
+    - rank-bump-series
+    - slope-comparison
+  - family: rank-frames
+    specimens:
+    - ranked-bar-sequence
+  - family: sequence-logo
+    specimens:
+    - frequency-sequence-logo
+  - family: signal-ridge
+    specimens:
+    - ordered-signal-ridgeline
+  - family: tensor-heatmap
+    specimens:
+    - diverging-value-stripes
+  - family: timeline
+    specimens:
+    - interval-timeline
+    - route-time-diagram
+    - temporal-period-column
+  - family: waterfall
+    specimens:
+    - waterfall-contributions
+- model: indexed-grids
+  families:
+  - family: heatmap-records
+    specimens:
+    - categorical-heatmap
+    - temporal-heatmap
+  - family: raster-grid
+    specimens:
+    - continuous-grid-heatmap
+  - family: scatter
+    specimens:
+    - ordinal-bubble-matrix
+  - family: tensor-heatmap
+    specimens:
+    - correlation-matrix
+- model: role-structured
+  families:
+  - family: categorical-flow
+    specimens:
+    - prepared-parallel-sets
+  - family: set-intersections
+    specimens:
+    - upset-intersections
+- model: trees
+  families:
+  - family: hierarchy-layout
+    specimens:
+    - prepared-circle-packing
+    - prepared-icicle
+    - prepared-treemap
+  - family: tree
+    specimens:
+    - cluster-dendrogram
+    - indented-tree
+    - tidy-tree
+- model: graphs
+  families:
+  - family: flow-network
+    specimens:
+    - prepared-sankey
+  - family: network
+    specimens:
+    - arc-network
+    - prepared-directed-network
+    - weighted-adjacency-matrix
+- model: geography
+  families:
+  - family: choropleth
+    specimens:
+    - bivariate-region-choropleth
+    - grid-choropleth
+    - region-choropleth
+  - family: geo-density
+    specimens:
+    - geographic-density-contours
+    - geographic-hexbin
+  - family: geo-extent
+    specimens:
+    - geographic-bounding-boxes
+  - family: geo-field
+    specimens:
+    - geographic-grid-contours
+    - geographic-grid-raster
+  - family: geo-tessellation
+    specimens:
+    - projected-voronoi-map
+  - family: geo-vector
+    specimens:
+    - geographic-valued-route
+    - geographic-vector-arrows
+  - family: map
+    specimens:
+    - geographic-point-map
+    - geographic-route-line
+  - family: symbol-map
+    specimens:
+    - geographic-spike-map
+    - proportional-symbol-map
+- model: fields
+  families:
+  - family: contour
+    specimens:
+    - sampled-contours
+  - family: field-raster
+    specimens:
+    - categorical-field-raster
+    - sampled-field-raster
+  - family: function-curve
+    specimens:
+    - sampled-function-curve
+  - family: tessellation
+    specimens:
+    - delaunay-neighborhood
+    - group-convex-hull
+    - planar-voronoi
+  - family: vector-field
+    specimens:
+    - vector-field

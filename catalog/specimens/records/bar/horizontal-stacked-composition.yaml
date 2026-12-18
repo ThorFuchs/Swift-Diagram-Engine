@@ -1,0 +1,119 @@
+schemaVersion: 0.1.0
+id: horizontal-stacked-composition
+group: records
+family: bar
+name: Horizontal Absolute Stacked Bar
+status: draft
+semantics:
+  purpose: Compare absolute additive components and totals along a horizontal axis.
+  relations:
+  - absolute segment length
+  - additive total
+  - component identity
+  recommendWhen:
+  - Compare additive totals and component magnitude across named categories.
+  avoidWhen:
+  - Components overlap or are not additive.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Whole identity
+          type: string
+          minLength: 1
+        component:
+          description: Part
+          type: string
+          minLength: 1
+        value:
+          description: Nonnegative part magnitude
+          type: number
+          minimum: 0
+      required:
+      - category
+      - component
+      - value
+  constraints:
+  - Components are disjoint and share units.
+  - Each category is an explicitly defined whole; totals equal sum of components.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bar.stack
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-050
+    title: Horizontal stacked bars
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-060
+    title: Single stacked bar 2
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  notebookUrl: https://observablehq.com/@observablehq/plot-horizontal-stacked-bars
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - category: Plan A
+    component: labor
+    value: 6
+  - category: Plan A
+    component: material
+    value: 4
+  - category: Plan B
+    component: labor
+    value: 4
+  - category: Plan B
+    component: material
+    value: 5
+  context:
+    unit: declared-common-unit
+  parameters: {}
+  plotCode: 'Plot.plot({marks: [Plot.barX(data,Plot.stackX({x:"value",y:"category",fill:"component"}))]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

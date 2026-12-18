@@ -1,0 +1,231 @@
+schemaVersion: 0.1.0
+status: qualification-candidates-not-admitted
+baseCommit: 690d40d63f06ff2eef73fff483e796e4dff992c7
+sourceLock: catalog/external/diagram-gallery/source-lock.json
+model: role-structured
+scope: Seven independent bounded contracts; no new model or Plot specimen, no Story/Board projection; profile identity is
+  explicit.
+dimensions:
+  roleIdentityAuthority:
+  - framework-fixed
+  - rule-derived
+  - framework-fixed-axis
+  - profile-typed-open
+  assignmentAuthority: independent of role identity; authored, rule-derived, positioned, ordered or offset; no inference from
+    carrier or renderer marks
+  cardinality: distinguish domain role identities from population and payload cardinality
+  layout: hard semantic constraints separate from soft objectives and physical viewport feasibility
+profiles:
+- id: swot-matrix
+  contractPath: catalog/ontology/profile-candidates/swot-matrix.yaml
+  contractBlob: 7bb2a640933d664221ab5b8e067ab4864a8b8b27
+  sourceRelation: closed-named-perspectives
+  roleIdentityAuthority: framework-fixed
+  assignmentAuthority: author-classified
+  cardinality: 4 slots; 0..n entries per slot
+  layout:
+    hardSemanticConstraints:
+    - Exactly one region per semantic role; top-left strengths, top-right weaknesses, bottom-left opportunities, bottom-right
+      threats per R3A.1 profile.
+    - Every distinct entry remains owned by its supplied slot.
+    softObjectives:
+    - Balance region space, wrap text, retain readable labels.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - No direct Gallery observation; R3A.1 original synthetic fixture and historical Rhoe candidate.
+  - No automatic text classification.
+  galleryEvidence: []
+  galleryMechanismNeighbors: []
+- id: cynefin-context-framework
+  contractPath: catalog/qualification/role-contracts-x02/profiles/cynefin-context-framework.yaml
+  contractBlob: 53d94d4b89e66dc56e6524a5562a82318efb5129
+  sourceRelation: closed-named-context-domains
+  roleIdentityAuthority: framework-fixed
+  assignmentAuthority: author-classified
+  cardinality: 5 explicit slots; 0..n entries and transitions
+  layout:
+    hardSemanticConstraints:
+    - Four distinct surrounding domain regions plus distinct central confusion region; preserve role identity and authored
+      transition direction.
+    - Slot omissions require explicit adapter policy; no inferred emptiness.
+    softObjectives:
+    - Choose region shapes, size and routing; avoid labels and transition collisions.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - No prescriptive framework transition matrix, no inferred classifications.
+  galleryEvidence:
+  - engine: mermaid
+    path: cynefin/simple-kitchen.mmd
+    blob: 0e9cabaa67f295ce6e63501fd3f3f693d8c906d4
+  - engine: mermaid
+    path: cynefin/advanced-product-team.mmd
+    blob: e25401fdee1ab8875144074560443d41ccad6c65
+  - engine: mermaid
+    path: cynefin/showcase-project-in-motion.mmd
+    blob: ee1f9f951cb283b48cbf79cd5a56197fa3013a4a
+  galleryMechanismNeighbors: []
+- id: growth-share-matrix
+  contractPath: catalog/ontology/profile-candidates/growth-share-matrix.yaml
+  contractBlob: c64c6a5f86aa0c9f58932f5afe6f91d8bf2643ca
+  sourceRelation: quantitative-observation-to-semantic-regions
+  roleIdentityAuthority: framework-fixed
+  assignmentAuthority: rule-derived-threshold-classification
+  cardinality: 4 derived slots; 0..n uniquely identified observations
+  layout:
+    hardSemanticConstraints:
+    - Thresholds and equality rule control assignment, not geometry; preserve actual coordinates and both declared axes.
+    - Layout orientation high-share right per R3A.1 profile; changing orientation requires explicit transparent transform.
+    softObjectives:
+    - Optimize labels and collision avoidance without altering quantitative positions.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - No direct BCG Gallery observation; generic quadrant charts are mechanism neighbors only.
+  - No universal cutoffs, business advice or recommendation.
+  galleryEvidence: []
+  galleryMechanismNeighbors:
+  - engine: mermaid
+    path: quadrant/simple-weekend-chores.mmd
+    blob: 140622083b67cedc489d8d25710ee36a83274c9e
+  - engine: mermaid
+    path: quadrant/advanced-feature-triage.mmd
+    blob: ff2d25aa428b2d17a415d18adc7b465b298a0045
+  - engine: mermaid
+    path: quadrant/showcase-coffee-beans.mmd
+    blob: 9ebbda433b49be7b13164d13f1a1ee52eb435425
+  - engine: antv
+    path: scatter/showcase-feature-matrix.json
+    blob: 24ac1815e46112e4a91d9ac2a7ceddfbc77d2135
+  - engine: vegalite
+    path: point/showcase-hiking-trails.json
+    blob: 5453156934656aef1ba44e1d8121234e6b906cc8
+- id: venn-membership-regions
+  contractPath: catalog/ontology/profile-candidates/venn-membership-regions.yaml
+  contractBlob: 7b796217d07566313f1039bfc33e11e9fca4f133
+  sourceRelation: set-membership-algebra
+  roleIdentityAuthority: rule-derived
+  assignmentAuthority: provider-prepared-exact-membership
+  cardinality: 2 or 3 set IDs; exactly 3 or 7 nonempty combinations; nonnegative exact count
+  layout:
+    hardSemanticConstraints:
+    - Each combination has unique unordered set membership; label/count refers to exact region, not inclusive overlap.
+    - Show schematic non-proportional geometry only; no outside-union region.
+    softObjectives:
+    - Optimize label positions/legibility, preserve visible membership distinctions.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - Gallery count semantics not established; no direct exact normalization from Mermaid union syntax.
+  - Area-proportional/Euler/four+ sets held; reference inclusive inversion requires explicit convention.
+  galleryEvidence:
+  - engine: mermaid
+    path: venn/simple-pets.mmd
+    blob: 4349c213333c0db4af4bfc70d577fe975be6a4ba
+  - engine: mermaid
+    path: venn/advanced-language-skills.mmd
+    blob: c416caedf5f247ed458b71ddc3ec1541187c1cf8
+  - engine: mermaid
+    path: venn/showcase-sweet-spot.mmd
+    blob: 69c76495773e65356a079e40edffef4300679527
+  galleryMechanismNeighbors: []
+- id: wardley-map
+  contractPath: catalog/qualification/role-contracts-x02/profiles/wardley-map.yaml
+  contractBlob: 4aa07de559e30a6fc45da5b72492cf8d22fff6af
+  sourceRelation: typed-dependency-network-with-intrinsic-axes
+  roleIdentityAuthority: framework-fixed-axis
+  assignmentAuthority: author-positioned
+  cardinality: 1..n anchors; 0..n components/dependencies; 0..1 forward evolution per component
+  layout:
+    hardSemanticConstraints:
+    - x=evolution; y=visibility; preserve coordinates and stage breaks; no moving data points to declutter.
+    - Directed consumer/provider dependencies and optional forward evolution retain endpoints.
+    softObjectives:
+    - Move labels, route lines, adjust styles without changing coordinates.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - Advanced pipelines, annotations, reverse evolution and exact engine adaptation held.
+  galleryEvidence:
+  - engine: mermaid
+    path: wardley/simple-tea-stall.mmd
+    blob: a7125f63a383a4803c3714a80fc52c8ec1b9c76e
+  - engine: mermaid
+    path: wardley/advanced-bike-share.mmd
+    blob: 91bda3ccad52df780fd608197d8553702f7192a5
+  - engine: mermaid
+    path: wardley/showcase-publishing-studio.mmd
+    blob: 553258ef77cee0f670be8852dcad39920a32352e
+  galleryMechanismNeighbors: []
+- id: sequence-interaction
+  contractPath: catalog/qualification/role-contracts-x02/profiles/sequence-interaction.yaml
+  contractBlob: 2d80e66cb46af1ebb735bdb6010a497f0d041ef7
+  sourceRelation: ordered-typed-interaction-program
+  roleIdentityAuthority: profile-typed-open
+  assignmentAuthority: author-ordered
+  cardinality: 1..n participants, 0..n root events, recursively scoped branch lists
+  layout:
+    hardSemanticConstraints:
+    - Participant list order fixes lifeline order in this profile.
+    - Event/branch order, message endpoints and activation span pairing survive projection; branch order is not total execution
+      order.
+    softObjectives:
+    - Adjust lifeline spacing, message labels, fragment height; no event reorder.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - Parallel/critical/creation/destruction and precise timing held.
+  - Gallery advanced sources include constructs outside bounded profile, no full compatibility claim.
+  galleryEvidence:
+  - engine: mermaid
+    path: sequence/simple-cafe-order.mmd
+    blob: 5f476c1a888390363a8029f686b8abd22996cc4c
+  - engine: mermaid
+    path: sequence/advanced-bike-share-unlock.mmd
+    blob: 0f4fb454082a57c245090019c5c7e0840d586fd4
+  - engine: mermaid
+    path: sequence/showcase-greenhouse-watering.mmd
+    blob: 8c9bafc6904ffafe954cb9cd529eb265c34bb8d0
+  - engine: plantuml
+    path: sequence/simple-coffee-order.puml
+    blob: 943b5d206d6429e2a63328b0cc568e0ba2f8d8e4
+  - engine: plantuml
+    path: sequence/advanced-password-reset.puml
+    blob: f0b6c2d0ef2b6714875e601605fb4e90753054d0
+  - engine: plantuml
+    path: sequence/showcase-telescope-night.puml
+    blob: a257fbd8e7e07feb9b1aaa3c2f058120267121ec
+  galleryMechanismNeighbors: []
+- id: packet-layout
+  contractPath: catalog/qualification/role-contracts-x02/profiles/packet-layout.yaml
+  contractBlob: 81d9b4c69ac9fdccb314d071aa2735d3462cf339
+  sourceRelation: typed-partition-of-index-domain
+  roleIdentityAuthority: profile-typed-open
+  assignmentAuthority: author-offset
+  cardinality: 1..n positive-width fields covering declared frame, variable row width
+  layout:
+    hardSemanticConstraints:
+    - Maintain every bit interval and field identity exactly; splitting across row boundaries preserves identity, offset and
+      coverage.
+    - Render row/column direction from explicit offset convention; no arbitrary permutation.
+    softObjectives:
+    - Choose row width, label wrapping and field color; do not alter bit widths or offsets.
+    viewportPolicy: preserve-semantic-identity; reflow/scroll/overflow or report infeasible/indeterminate; no silent drop
+  explicitHolds:
+  - Overlays, optional/variable field lengths and binary codecs held.
+  - No DSL parsing or renderer execution.
+  galleryEvidence:
+  - engine: mermaid
+    path: packet/simple-sensor-reading.mmd
+    blob: 62b2abc0ca255eb32f46e94645bcfdcc9cfc345e
+  - engine: mermaid
+    path: packet/advanced-game-message.mmd
+    blob: 28c4da9376918cc12462b4c06705082e375bb52a
+  - engine: mermaid
+    path: packet/showcase-friendly-message.mmd
+    blob: 61f8e75ff34977e66301d820c9ae0ce2bfdf4397
+  - engine: plantuml
+    path: packetdiag/simple-sensor-frame.puml
+    blob: 30b075d0ecaa2c470d46c157df43712e220c69e6
+  - engine: plantuml
+    path: packetdiag/advanced-drone-telemetry.puml
+    blob: 88229e27705ee4743a96ca269fcebbf6f5c5f8cf
+  - engine: plantuml
+    path: packetdiag/showcase-midi-message.puml
+    blob: c84e8408cb49b79d9151627d74adaba0eadb69ca
+  galleryMechanismNeighbors: []
