@@ -70,7 +70,10 @@ private let bundled = Result { try Catalog.bundled() }
             let engine = try #require(catalog.engine(for: language), "\(language)")
             #expect(engine.language == language)
         }
-        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count)
+        // Observable Plot's language comes from Swift-Plot, so DiagramLanguage.known doesn't list it.
+        let plot = try #require(DiagramLanguage(id: "observable-plot"))
+        #expect(catalog.engine(for: plot)?.id == "plot")
+        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 1)
         #expect(catalog.engines.first { $0.id == "temporal-graphics" }?.language == nil)
     }
 

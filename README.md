@@ -19,6 +19,7 @@ points and the engine version.
 | AntV G2 | `g2` | `.g2.json` | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | linked on macOS and iOS, 0.1.x (from 0.1.1) |
 | Graphviz | `dot`, `graphviz` | `.dot`, `.gv` | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | linked on macOS and iOS, 0.1.x |
 | PlantUML | `plantuml` | `.puml`, `.plantuml`, … | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | linked on macOS and iOS, 0.1.x |
+| Observable Plot | `observable-plot` | `.plot.json` | [Swift-Plot](https://github.com/ThorFuchs/Swift-Plot) | linked on macOS and iOS, 0.1.x (from 0.1.0) |
 
 Every engine runs locally and offline; see each package for its host,
 security model and limits.
