@@ -5,14 +5,21 @@ import PackageDescription
 // Swift-Diagrams bundles the diagram engine packages behind one protocol.
 //
 // - `Diagrams` is the engine-free core: languages, requests, artwork, errors,
-//   the `DiagramEngine` protocol and the `DiagramRegistry`. Consumers that
-//   only route diagrams (SwiftUI-MD, Swift-MD) depend on it alone.
+//   the `DiagramEngine` protocol and the `DiagramRegistry`. It re-exports
+//   Swift-DiagramKit, where these types live so that the engines can depend
+//   on them without a package cycle. Consumers that only route diagrams
+//   (SwiftUI-MD, Swift-MD) depend on it alone.
 // - `DiagramEngines` links the engines and adapts each one to the protocol.
 //   Apps depend on it and call `DiagramRegistry.standard()`.
 //
 // Every engine is a released version with a minor-compatible range: the
 // engines are pre-1.0, so a new minor may change their API or output.
 // AntV G2, Graphviz and PlantUML link Rust bridges and are macOS and iOS only.
+//
+// The dependency graph of the family runs one way:
+//
+//   Swift-Fonts → Swift-Typography ─┐
+//                 Swift-Color ──────┴→ Swift-DesignTokens → Swift-DiagramKit → engines → Swift-Diagrams
 let package = Package(
     name: "Swift-Diagrams",
     platforms: [.macOS(.v15), .iOS(.v18), .visionOS(.v2)],
@@ -21,6 +28,7 @@ let package = Package(
         .library(name: "DiagramEngines", targets: ["DiagramEngines"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.2.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.1.1")),
@@ -29,7 +37,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
-        .target(name: "Diagrams"),
+        .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .target(
             name: "DiagramEngines",
             dependencies: [

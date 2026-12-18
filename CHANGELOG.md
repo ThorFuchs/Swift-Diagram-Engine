@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The engine-free core (`DiagramEngine`, `DiagramRequest`, `DiagramArtwork`,
+  `DiagramError`, `DiagramLanguage`, `DiagramRegistry`) moved unchanged to
+  Swift-DiagramKit 0.2, below the engines. `Diagrams` re-exports it, so
+  `import Diagrams` keeps working.
+
 ## 0.3.0
 
 - PlantUML: Swift-PlantUML 0.1.x is linked on macOS and iOS (`plantuml`

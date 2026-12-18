@@ -39,6 +39,9 @@ that routes diagrams without linking the engines.
 - **`Diagrams`**: the engine-free core. `DiagramLanguage`, `DiagramRequest`,
   `DiagramArtwork`, `DiagramError`, the `DiagramEngine` protocol and the
   `DiagramRegistry`. Packages that only route diagrams depend on this alone.
+  The types live in [Swift-DiagramKit](https://github.com/ThorFuchs/Swift-DiagramKit),
+  below the engines, and `Diagrams` re-exports them, so `import Diagrams`
+  keeps working.
 - **`DiagramEngines`**: the adapters for the engine packages and
   `DiagramRegistry.standard()`. Apps depend on this.
 
@@ -106,15 +109,21 @@ registrations. Report vulnerabilities privately as described in
 
 ## Documentation
 
-The DocC reference and guides (getting started, errors and caching, adding an
-engine) are published on the
+The DocC getting-started guide is published on the
 [Swift Package Index](https://swiftpackageindex.com/ThorFuchs/Swift-Diagrams).
 In Xcode, choose **Product > Build Documentation** to browse them locally.
+The reference of the core types, errors and caching, and adding an engine are
+documented in [Swift-DiagramKit](https://github.com/ThorFuchs/Swift-DiagramKit).
 
 ## Related projects
 
 Swift-Diagrams is the consolidation layer of the Swift diagram family: it
-depends on the engine packages and gives them one API.
+depends on the engine packages and gives them one API. The graph runs one way:
+
+```
+Swift-Fonts → Swift-Typography ─┐
+              Swift-Color ──────┴→ Swift-DesignTokens → Swift-DiagramKit → engines → Swift-Diagrams
+```
 [Swift-Diagram-Gallery](https://github.com/ThorFuchs/Swift-Diagram-Gallery)
 shows every engine in a macOS demo app.
 
@@ -126,6 +135,8 @@ shows every engine in a macOS demo app.
 | [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | Vega-Lite charts from JSON, drawn in JavaScriptCore. |
 | [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | Apache ECharts charts from JSON, drawn in JavaScriptCore. |
 | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | AntV G2 charts from JSON, drawn in JavaScriptCore. |
+| [Swift-DiagramKit](https://github.com/ThorFuchs/Swift-DiagramKit) | The engine contract and shared infrastructure, below every engine; `Diagrams` re-exports it. |
+| [Swift-DesignTokens](https://github.com/ThorFuchs/Swift-DesignTokens) | W3C design tokens, themes and the resolver, over Swift-Typography, Swift-Fonts and Swift-Color. |
 | [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit) | SVG to vector PDF and PNG without WebKit; the shared rendering core of the engines. |
 | [Swift-Diagram-Gallery](https://github.com/ThorFuchs/Swift-Diagram-Gallery) | A macOS demo app with every engine's examples side by side and a playground. |
 
