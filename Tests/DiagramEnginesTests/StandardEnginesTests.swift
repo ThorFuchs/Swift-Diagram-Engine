@@ -34,6 +34,9 @@ struct StandardEnginesTests {
             Reader -> App : Open
             @enduml
             """,
+        .observablePlot: """
+            {"marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}, {"a": "B", "b": 55}], "options": {"x": "a", "y": "b"}}]}
+            """,
     ]
 
     static let broken: [DiagramLanguage: String] = [
@@ -43,6 +46,7 @@ struct StandardEnginesTests {
         .g2: "{\"type\": ",
         .graphviz: "digraph G { a -> }",
         .plantUML: "@startuml\nthis is not plantuml ->\n@enduml",
+        .observablePlot: "{\"marks\": [{\"mark\": \"nope\"}]}",
     ]
 
     let registry = DiagramRegistry.standard()
@@ -59,6 +63,9 @@ struct StandardEnginesTests {
         #expect(registry.language(forFence: "dot") == .graphviz)
         #expect(registry.language(forFence: "plantuml") == .plantUML)
         #expect(registry.language(forFileName: "flow.puml") == .plantUML)
+        #expect(languages.contains(.observablePlot))
+        #expect(registry.language(forFence: "observable-plot") == .observablePlot)
+        #expect(registry.language(forFileName: "sales.plot.json") == .observablePlot)
         #endif
         #expect(registry.language(forFence: "mermaid") == .mermaid)
         #expect(registry.language(forFence: "vega-lite") == .vegaLite)
