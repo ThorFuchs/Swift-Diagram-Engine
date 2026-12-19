@@ -1,0 +1,124 @@
+schemaVersion: 0.1.0
+id: target-bullet
+group: records
+family: bullet
+name: Bullet / Target Comparison
+status: draft
+semantics:
+  purpose: Compare actual measure with a target and optional reference capacity.
+  relations:
+  - common-baseline length
+  - target attainment
+  recommendWhen:
+  - Compare actual measure with a target and optional reference capacity.
+  avoidWhen:
+  - Metrics with incommensurate units on one axis.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Metric label
+          type: string
+          minLength: 1
+        actual:
+          description: Actual value
+          type: number
+          minimum: 0
+        target:
+          description: Target value
+          type: number
+          minimum: 0
+        capacity:
+          description: Reference range upper limit
+          type: number
+          minimum: 0
+      required:
+      - category
+      - actual
+      - target
+      - capacity
+  constraints:
+  - Actual and target use the same local unit; shared axis requires common unit.
+  - Capacity is positive and bounds actual and target.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showCapacity:
+        type: boolean
+        default: true
+        description: showCapacity; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: bullet.target-bullet
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-054
+    title: Bullet graph
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  - galleryId: PG-136
+    title: Bar and tick
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#rule-tick
+  documentation:
+  - https://observablehq.github.io/plot/marks/bar
+  notebookUrl: https://observablehq.com/@observablehq/plot-bullet-graph
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - category: Intake
+    actual: 61
+    target: 75
+    capacity: 100
+  - category: Review
+    actual: 82
+    target: 80
+    capacity: 100
+  context:
+    unit: declared-common-unit
+  parameters:
+    showCapacity: true
+  plotCode: 'Plot.plot({marks: [Plot.barX(data,{x:"capacity",y:"category",fill:"#e4e6eb"}),Plot.barX(data,{x:"actual",y:"category",insetTop:8,insetBottom:8,fill:"#367e8e"}),Plot.tickX(data,{x:"target",y:"category",strokeWidth:3})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

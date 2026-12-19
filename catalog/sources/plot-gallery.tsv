@@ -1,0 +1,222 @@
+occurrence_id	section	ordinal	title	candidate_family	disposition	reading_status	gallery_section_url	seed_specimen_refs
+PG-001	dot-image-text	1	Scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	xy-scatter
+PG-002	dot-image-text	2	Scatterplot with color	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	xy-scatter
+PG-003	dot-image-text	3	Diverging color scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-004	dot-image-text	4	Symbol scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-005	dot-image-text	5	Scatterplot with interactive tips	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-006	dot-image-text	6	Proportional symbol scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	proportional-area-bubble
+PG-007	dot-image-text	7	Scatterplot with ordinal dimension	dot	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-008	dot-image-text	8	Stacked dots	unit	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-009	dot-image-text	9	Quantile-quantile plot	quantile	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-010	dot-image-text	10	Seattle temperature amplitude	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-011	dot-image-text	11	Simpson’s paradox	regression	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-012	dot-image-text	12	Dot plot	dot	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	category-dot
+PG-013	dot-image-text	13	Background image	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-014	dot-image-text	14	Image dodge	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-015	dot-image-text	15	Image medals	unit	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-016	dot-image-text	16	Image scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-017	dot-image-text	17	Default image scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-018	dot-image-text	18	Ordinal scatterplot	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-019	dot-image-text	19	Dot heatmap	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-020	dot-image-text	20	Hexbin heatmap	hexbin	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	hexbin-count
+PG-021	dot-image-text	21	Sized hexbin heatmap	hexbin	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-022	dot-image-text	22	Hexbin text	hexbin	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-023	dot-image-text	23	Text dodge	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-024	dot-image-text	24	Text spiral	specialized	specialized-review	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-025	dot-image-text	25	This is just to say	specialized	specialized-review	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-026	dot-image-text	26	Voronoi labels	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-027	dot-image-text	27	Stem-and-leaf plot	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-028	dot-image-text	28	Beeswarm (dodge)	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-029	dot-image-text	29	Faceted dodge	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-030	dot-image-text	30	Barley trellis	dot	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-031	dot-image-text	31	2D faceting	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-032	dot-image-text	32	2D faceting with non-faceted marks	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-033	dot-image-text	33	Dot histogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-034	dot-image-text	34	The Wealth & Health of Nations	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-035	dot-image-text	35	Dot sort	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-036	dot-image-text	36	Bubble map	symbol-map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-037	dot-image-text	37	Isotype Chart	unit	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-038	dot-image-text	38	Anscombe’s quartet	regression	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#dot-image-text	
+PG-039	bar-cell-rect	1	Horizontal bar chart	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	horizontal-ranked-bar
+PG-040	bar-cell-rect	2	Vertical bar chart	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	vertical-category-column
+PG-041	bar-cell-rect	3	Grouped bar chart	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	grouped-column
+PG-042	bar-cell-rect	4	Grouped bar chart 2	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	grouped-column
+PG-043	bar-cell-rect	5	Diverging bars	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	diverging-bar
+PG-044	bar-cell-rect	6	Diverging stacked bars	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-045	bar-cell-rect	7	Stacked bars	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	stacked-absolute-column,stacked-proportion-column
+PG-046	bar-cell-rect	8	Stacked bars 2	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	stacked-absolute-column
+PG-047	bar-cell-rect	9	Stacked rects	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-048	bar-cell-rect	10	Vertical bars, rotated labels	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	vertical-category-column
+PG-049	bar-cell-rect	11	Horizontal bars with a label	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	horizontal-ranked-bar
+PG-050	bar-cell-rect	12	Horizontal stacked bars	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-051	bar-cell-rect	13	Ordinal time bar chart	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-052	bar-cell-rect	14	Ordinal scale interval	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-053	bar-cell-rect	15	Temporal bar chart	timeline	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-054	bar-cell-rect	16	Bullet graph	bullet	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-055	bar-cell-rect	17	Binned box plot	box	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	grouped-sample-boxplot
+PG-056	bar-cell-rect	18	Gradient bars	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-057	bar-cell-rect	19	Stacked unit chart	unit	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-058	bar-cell-rect	20	Civilizations timeline	timeline	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-059	bar-cell-rect	21	Single stacked bar	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	stacked-proportion-column
+PG-060	bar-cell-rect	22	Single stacked bar 2	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-061	bar-cell-rect	23	Warming stripes	tensor-heatmap	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-062	bar-cell-rect	24	Normal histogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	sample-frequency-histogram
+PG-063	bar-cell-rect	25	Stacked histogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-064	bar-cell-rect	26	Overlapping histograms	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-065	bar-cell-rect	27	Highlighted bin	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-066	bar-cell-rect	28	Pre-binned histogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	prebinned-frequency
+PG-067	bar-cell-rect	29	Cumulative histogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-068	bar-cell-rect	30	Percentogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-069	bar-cell-rect	31	Distribution of poverty	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-070	bar-cell-rect	32	The Impact of Vaccines	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-071	bar-cell-rect	33	Seattle temperature temporal heatmap	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-072	bar-cell-rect	34	Sorted heatmap	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-073	bar-cell-rect	35	Simpsons IMDB ratings	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-074	bar-cell-rect	36	Stacked waffles	unit	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-075	bar-cell-rect	37	Survey waffle	unit	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-076	bar-cell-rect	38	Calendar	timeline	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-077	bar-cell-rect	39	Simplified calendar	timeline	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-078	bar-cell-rect	40	Correlation heatmap	tensor-heatmap	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-079	bar-cell-rect	41	Auto mark, heatmap	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-080	bar-cell-rect	42	Auto mark, heatmap 2	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-081	bar-cell-rect	43	Heatmap (continuous)	raster-grid	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-082	bar-cell-rect	44	Basketball shot chart	heatmap-records	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-083	bar-cell-rect	45	Marimekko chart	marimekko	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-084	bar-cell-rect	46	Grid choropleth	choropleth	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-085	bar-cell-rect	47	County bounding boxes	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect	
+PG-086	area-line	1	Line chart	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	numeric-line
+PG-087	area-line	2	Multi-line chart	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	numeric-multiseries-line
+PG-088	area-line	3	Labeled multi-line chart	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	numeric-multiseries-line
+PG-089	area-line	4	Index chart	index	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-090	area-line	5	Gradient encoding	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-091	area-line	6	Area chart	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	zero-baseline-area
+PG-092	area-line	7	Area chart with gradient	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	zero-baseline-area
+PG-093	area-line	8	Difference chart	difference	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-094	area-line	9	Burndown chart	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-095	area-line	10	Area-line custom mark	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-096	area-line	11	Faceted area chart	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-097	area-line	12	Random walk	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-098	area-line	13	Bollinger bands	financial	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-099	area-line	14	Moving average	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-100	area-line	15	Line with missing data	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-101	area-line	16	Line with sparse data	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-102	area-line	17	Rolling min and max	difference	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-103	area-line	18	Line chart, percent change	index	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-104	area-line	19	Ridgeline plot	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-105	area-line	20	PSR B1919+21	horizon	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-106	area-line	21	Horizon chart	horizon	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-107	area-line	22	Horizon chart 2	horizon	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-108	area-line	23	Stacked areas	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-109	area-line	24	Stacking order	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-110	area-line	25	Population pyramid	bar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-111	area-line	26	Wiggle streamgraph	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	wiggle-streamgraph
+PG-112	area-line	27	Normalized stack	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-113	area-line	28	Euro parliament seats	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-114	area-line	29	Ribbon chart	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-115	area-line	30	Job vacancies	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-116	area-line	31	Proportion plot	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-117	area-line	32	Overlapping density estimations	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-118	area-line	33	Continuous histogram	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-119	area-line	34	Variable fill area	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-120	area-line	35	Facet wrap	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-121	area-line	36	Line chart with markers	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-122	area-line	37	Non-temporal line chart	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	numeric-line
+PG-123	area-line	38	Connected scatterplot	connected-scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-124	area-line	39	Difference stroke	difference	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-125	area-line	40	Spherical line with a varying stroke	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-126	area-line	41	Area chart, missing data	area	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-127	area-line	42	Radar chart	radar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-128	area-line	43	Radar chart, small multiples	radar	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-129	area-line	44	Slope chart	rank-change	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-130	area-line	45	Slope chart II	rank-change	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-131	area-line	46	Marey’s trains	timeline	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#area-line	
+PG-132	rule-tick	1	Candlestick chart	financial	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-133	rule-tick	2	Band chart with rule	difference	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-134	rule-tick	3	Lollipop chart	dot	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-135	rule-tick	4	Faceted lollipop	dot	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-136	rule-tick	5	Bar and tick	bullet	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-137	rule-tick	6	Barcode chart	histogram	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-138	rule-tick	7	Germany traffic patterns	timeline	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#rule-tick	
+PG-139	geo	1	Floor plan	specialized	specialized-review	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-140	geo	2	Polar projection	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-141	geo	3	Map small multiples	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-142	geo	4	Projection domain	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-143	geo	5	Albers-USA projection	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-144	geo	6	World projections	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-145	geo	7	Earthquake globe	symbol-map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-146	geo	8	Hexbin map	geo-density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-147	geo	9	Centroid hexbin	geo-density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-148	geo	10	Centroid dot	symbol-map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-149	geo	11	State labels	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-150	geo	12	State centroids	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-151	geo	13	V-Counties	choropleth	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-152	geo	14	Shockwave	geo-vector	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-153	geo	15	Choropleth	choropleth	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-154	geo	16	Bivariate choropleth	choropleth	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-155	geo	17	GeoTIFF contours	geo-density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#geo	
+PG-156	arrow-link-tree-vector	1	Finite state machine	network	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-157	arrow-link-tree-vector	2	Arc diagram	network	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-158	arrow-link-tree-vector	3	Arrow variation chart	vector-arrows	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-159	arrow-link-tree-vector	4	Difference arrows	vector-arrows	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-160	arrow-link-tree-vector	5	Barley Trellis plot with arrows	vector-arrows	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-161	arrow-link-tree-vector	6	Phases of the moon	specialized	specialized-review	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-162	arrow-link-tree-vector	7	Spike map	symbol-map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-163	arrow-link-tree-vector	8	Wind map	geo-vector	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-164	arrow-link-tree-vector	9	Election wind map	geo-vector	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-165	arrow-link-tree-vector	10	Tree, tidy	tree	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-166	arrow-link-tree-vector	11	Cluster diagram	tree	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-167	arrow-link-tree-vector	12	Indented tree diagram	tree	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-168	arrow-link-tree-vector	13	Perlin noise	vector-field	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#arrow-link-tree-vector	
+PG-169	contour-raster-density	1	Function contour	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-170	contour-raster-density	2	Faceted function contour	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-171	contour-raster-density	3	Mandelbrot set	field-raster	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-172	contour-raster-density	4	Log heatmap	field-raster	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-173	contour-raster-density	5	Volcano raster	raster-grid	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-174	contour-raster-density	6	Function contour 2	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-175	contour-raster-density	7	Contours & projection	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-176	contour-raster-density	8	Blurred contours	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-177	contour-raster-density	9	IGRF90 contours	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-178	contour-raster-density	10	Small grid contours	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-179	contour-raster-density	11	Filled contours	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-180	contour-raster-density	12	Stroked contours	contour	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-181	contour-raster-density	13	Olympians density	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-182	contour-raster-density	14	Density skew (weight) interactive	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-183	contour-raster-density	15	Density, faceted	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-184	contour-raster-density	16	Walmart density	geo-density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-185	contour-raster-density	17	Density stroke	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-186	contour-raster-density	18	Projected raster: vapor	field-raster	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-187	contour-raster-density	19	One-dimensional density	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-188	contour-raster-density	20	Density options	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-189	contour-raster-density	21	Point cloud density	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-190	contour-raster-density	22	Non-overlapping density regions	density	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#contour-raster-density	
+PG-191	axes-and-legends-	1	Axis with wrapped labels	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-192	axes-and-legends-	2	ggplot2-style axes	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-193	axes-and-legends-	3	Datawrapper-style date axis	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-194	axes-and-legends-	4	New York Times-style axes	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-195	axes-and-legends-	5	Data-based axis	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-196	axes-and-legends-	6	Major and minor axis ticks	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-197	axes-and-legends-	7	Parallel coordinates	parallel-coordinates	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#axes-and-legends-	
+PG-198	delaunay-voronoi	1	Delaunay links	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-199	delaunay-voronoi	2	Voronoi scatterplot	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-200	delaunay-voronoi	3	Delaunay & hull	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-201	delaunay-voronoi	4	Voronoi map	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-202	delaunay-voronoi	5	Walmart Voronoi	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-203	delaunay-voronoi	6	Centroid Voronoi	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-204	delaunay-voronoi	7	Planar vs. spherical Voronoi	tessellation	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#delaunay-voronoi	
+PG-205	tips-and-interactions	1	Scatterplot with interactive tips	scatter	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-206	tips-and-interactions	2	Crosshair	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-207	tips-and-interactions	3	CrosshairX	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-208	tips-and-interactions	4	One-dimensional crosshair	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-209	tips-and-interactions	5	Color crosshair	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-210	tips-and-interactions	6	Pointer transform	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-211	tips-and-interactions	7	Pointer modes (x, y, and xy)	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-212	tips-and-interactions	8	Multi-series line chart, interactive tips	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-213	tips-and-interactions	9	One-dimensional pointing	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-214	tips-and-interactions	10	Pointer target position	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-215	tips-and-interactions	11	Line chart, interactive tip	line	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-216	tips-and-interactions	12	Static annotations	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-217	tips-and-interactions	13	Interactive tips with longer text	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-218	tips-and-interactions	14	Interactive tips with additional channels	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-219	tips-and-interactions	15	Tip format	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-220	tips-and-interactions	16	Tips, paired channels	feature	cross-cutting-feature	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	
+PG-221	tips-and-interactions	17	Map and tips	map	candidate-family	gallery-card-observed	https://observablehq.com/@observablehq/plot-gallery#tips-and-interactions	

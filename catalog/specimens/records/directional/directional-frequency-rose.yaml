@@ -1,0 +1,121 @@
+schemaVersion: 0.2.0
+id: directional-frequency-rose
+group: records
+family: directional
+name: Directional Frequency Rose
+status: draft
+semantics:
+  purpose: Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical
+    direction.
+  relations:
+  - physical bearing
+  - sector area
+  - frequency
+  recommendWhen:
+  - Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction.
+  avoidWhen:
+  - Nominal category shares, unequal angular sectors without correction or signed quantities are primary.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        bearing:
+          description: Sector center in degrees
+          type: number
+          minimum: 0
+          exclusiveMaximum: 360
+        count:
+          description: Sector weight
+          type: number
+          minimum: 0
+      required:
+      - bearing
+      - count
+  constraints:
+  - Zero north, clockwise degrees, equal-width sectors partition a full circle; one row per bin.
+  - Radius proportional to square root of count; missing sectors not zero unless explicit.
+  - At least one positive sector weight; total zero is an unavailable distribution.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller bins bearings; independently authored planar sector geometry; compass labels
+    and area qualification pending.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      bearingConvention:
+        description: Declared bearingConvention
+        type: string
+        minLength: 1
+      sectorWidthDeg:
+        description: Declared sectorWidthDeg
+        type: string
+        minLength: 1
+      weightUnit:
+        description: Declared weightUnit
+        type: string
+        minLength: 1
+    required:
+    - bearingConvention
+    - sectorWidthDeg
+    - weightUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: directional.directional-frequency-rose
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-radial-013
+    sourceId: jo-wood-radial
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-radial
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/geo
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - bearing: 0
+    count: 9
+  - bearing: 90
+    count: 4
+  - bearing: 180
+    count: 1
+  - bearing: 270
+    count: 6
+  context:
+    bearingConvention: north clockwise degrees
+    sectorWidthDeg: '90'
+    weightUnit: count
+  parameters: {}
+  plotCode: const M=Math.max(...data.map(d=>d.count));const w=2*Math.PI/data.length;const shapes=data.map(d=>{const
+    a=d.bearing*Math.PI/180,r=Math.sqrt(d.count/M);const q=Array.from({length:25},(_,i)=>{const t=a-w/2+w*i/24;return
+    [r*Math.sin(t),-r*Math.cos(t)]});return {type:"Polygon",coordinates:[[[0,0],...q,[0,0]]]}});Plot.plot({projection:{type:"identity",domain:{type:"MultiPoint",coordinates:[[-1,-1],[1,1]]}},marks:[Plot.geo(shapes,{fill:"#4b91a0",stroke:"#fff"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

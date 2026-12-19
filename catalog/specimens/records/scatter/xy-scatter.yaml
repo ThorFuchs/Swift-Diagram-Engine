@@ -1,0 +1,130 @@
+schemaVersion: 0.1.0
+id: xy-scatter
+group: records
+family: scatter
+name: XY Scatterplot
+status: draft
+semantics:
+  purpose: Reveal relationship, clusters and outliers between paired quantitative observations.
+  relations:
+  - paired positions
+  - association
+  - dispersion
+  recommendWhen:
+  - Both axes are quantitative and observations have corresponding values.
+  avoidWhen:
+  - A connected path would imply meaningful ordering not present in the data.
+  - Point association is interpreted as causality.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - y
+      properties:
+        x:
+          type: number
+          description: Established quantitative x coordinate.
+        y:
+          type: number
+          description: Established quantitative y coordinate.
+  constraints:
+  - Both coordinates present for each observation; duplicates may represent repeated observations.
+  - Comparable values within each axis; units may differ between axes.
+  - No hidden fitting or aggregation.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - xUnit
+    - yUnit
+    properties:
+      xUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      yUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      pointRadius:
+        type: integer
+        description: Constant point radius in pixels.
+        minimum: 1
+        maximum: 20
+        default: 4
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: scatter.xy
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-001
+    title: Scatterplot
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#dot-image-text
+  - galleryId: PG-002
+    title: Scatterplot with color
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#dot-image-text
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+  notebookUrl: https://observablehq.com/@observablehq/plot-scatterplot/2
+example:
+  data:
+  - x: 3
+    y: 9
+  - x: 7
+    y: 13
+  - x: 9
+    y: 11
+  - x: 12
+    y: 18
+  - x: 16
+    y: 20
+  - x: 20
+    y: 25
+  parameters: {}
+  plotCode: 'Plot.plot({grid: true, marks: [Plot.dot(data, {x: "x", y: "y", r: 4, stroke: "#315e80", fill:
+    "#adccdd"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    xUnit: cm
+    yUnit: kg

@@ -1,0 +1,153 @@
+schemaVersion: 0.1.0
+id: grouped-sample-boxplot
+group: records
+family: box
+name: Grouped Sample Boxplot
+status: draft
+semantics:
+  purpose: Compare location, spread and outliers of quantitative observations across groups.
+  relations:
+  - median
+  - interquartile span
+  - whisker extent
+  - outliers
+  recommendWhen:
+  - Groups contain raw samples with common measurement units.
+  avoidWhen:
+  - Sample sizes too small or quartile/whisker convention is unknown.
+  - Input already provides quantiles; use a distinct prepared-summary specimen.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 5
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - group
+      - value
+      properties:
+        group:
+          type: string
+          minLength: 1
+          description: Stable series or subgroup identity.
+        value:
+          type: number
+          description: Observed measurement in common unit.
+  constraints:
+  - Each group has at least five observations under this draft admission policy; missing rejected.
+  - Observed sample repetitions retained.
+  - Quartile interpolation, whisker fence, and outlier conventions must be explicit and verified against
+    engine version.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: Explicit sample summarization requested; no statistical convention is silently adopted;
+    Rhoe prepared-summary profile remains separate.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    - groupOrder
+    - quartileMethod
+    - whiskerPolicy
+    properties:
+      unit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      groupOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: Declared group order.
+      quartileMethod:
+        const: linear-r7
+        description: Proposed quantile convention; engine equivalence remains unqualified.
+      whiskerPolicy:
+        const: tukey-1.5-iqr
+        description: Proposed whisker fence; whiskers stop at admitted observations. Engine equivalence
+          remains unqualified.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: box.raw-samples
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-055
+    title: Binned box plot
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect
+  documentation:
+  - https://observablehq.github.io/plot/marks/box
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+  notebookUrl: https://observablehq.com/@observablehq/plot-binned-box-plot
+example:
+  data:
+  - group: Batch A
+    value: 3
+  - group: Batch A
+    value: 5
+  - group: Batch A
+    value: 7
+  - group: Batch A
+    value: 9
+  - group: Batch A
+    value: 13
+  - group: Batch A
+    value: 16
+  - group: Batch B
+    value: 6
+  - group: Batch B
+    value: 7
+  - group: Batch B
+    value: 9
+  - group: Batch B
+    value: 11
+  - group: Batch B
+    value: 12
+  - group: Batch B
+    value: 19
+  parameters: {}
+  plotCode: 'Plot.plot({y: {grid: true}, marks: [Plot.boxY(data, {x: "group", y: "value", fill: "#acc6d7",
+    stroke: "#315e80"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  context:
+    unit: mm
+    groupOrder:
+    - Batch A
+    - Batch B
+    quartileMethod: linear-r7
+    whiskerPolicy: tukey-1.5-iqr

@@ -1,0 +1,115 @@
+schemaVersion: 0.2.0
+id: residual-over-time
+group: ordered-series
+family: line
+name: Residual Over Time
+status: draft
+semantics:
+  purpose: Diagnose signed deviations from an explicit fitted or reference value over ordered observations.
+  relations:
+  - time order
+  - signed residual
+  - zero reference
+  recommendWhen:
+  - Diagnose signed deviations from an explicit fitted or reference value over ordered observations.
+  avoidWhen:
+  - No matched reference estimate or residual interpretation exists.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Ordered coordinate
+          type: number
+        observed:
+          description: Observed value
+          type: number
+        fitted:
+          description: Model predicted value
+          type: number
+      required:
+      - x
+      - observed
+      - fitted
+  constraints:
+  - Each observed/fitted pair shares unit and coordinate.
+  - Residual definition observed minus fitted; declare model and training/evaluation relationship.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller provides normalized role data.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      model:
+        description: Declared model
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - model
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: line.residual-over-time
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-scatter-019
+    sourceId: jo-wood-scatter
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-scatter
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - x: 0
+    observed: 5
+    fitted: 4
+  - x: 1
+    observed: 4
+    fitted: 5
+  - x: 2
+    observed: 8
+    fitted: 7
+  - x: 3
+    observed: 6
+    fitted: 6
+  context:
+    unit: score
+    model: declared synthetic reference
+  parameters: {}
+  plotCode: Plot.plot({marks:[Plot.ruleY([0]),Plot.dot(data,{x:"x",y:d=>d.observed-d.fitted,fill:d=>d.observed>=d.fitted?"#397e91":"#ac6057"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

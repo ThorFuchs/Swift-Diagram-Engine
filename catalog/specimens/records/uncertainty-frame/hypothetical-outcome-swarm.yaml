@@ -1,0 +1,125 @@
+schemaVersion: 0.2.0
+id: hypothetical-outcome-swarm
+group: records
+family: uncertainty-frame
+name: Hypothetical Outcome Swarm
+status: draft
+semantics:
+  purpose: Show plausible repeated outcome samples rather than a single deterministic uncertainty band.
+  relations:
+  - outcome sample
+  - frame identity
+  - uncertainty
+  recommendWhen:
+  - Show plausible repeated outcome samples rather than a single deterministic uncertainty band.
+  avoidWhen:
+  - A fixed population distribution or known deterministic outcomes are the only available data.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        frame:
+          description: Sample realization index
+          type: integer
+          minimum: 0
+        value:
+          description: One simulated outcome
+          type: number
+      required:
+      - frame
+      - value
+  constraints:
+  - Each frame has the same declared sample size and population/model.
+  - Only compare frames from equivalent model; reproducibility and static accessible frame alternatives
+    needed.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller prepares plausible outcome samples; host owns animation, reduced motion and
+    accessible static alternatives. Sketch renders one frame only.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      model:
+        description: Declared model
+        type: string
+        minLength: 1
+      framePolicy:
+        description: Declared framePolicy
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - model
+    - framePolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      frameIndex:
+        type: number
+        minimum: 0
+        default: 0
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: uncertainty-frame.hypothetical-outcome-swarm
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-distribution-025
+    sourceId: jo-wood-distribution
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-distribution
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - frame: 0
+    value: 1
+  - frame: 0
+    value: 1.1
+  - frame: 0
+    value: 3
+  - frame: 1
+    value: 2
+  - frame: 1
+    value: 2.1
+  - frame: 1
+    value: 4
+  context:
+    unit: synthetic outcome
+    model: declared independent draws
+    framePolicy: one selected frame
+  parameters:
+    frameIndex: 0
+  plotCode: const selected=data.filter(d=>d.frame===0);Plot.plot({x:{domain:[0,5]},marks:[Plot.dotX(selected,Plot.dodgeY({x:"value",r:5,fill:"#297b89"}))]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

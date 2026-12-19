@@ -1,0 +1,37 @@
+schemaVersion: 1
+status: bounded-reference-only
+registry: catalog/qualification/role-contracts-x02/registry.yaml
+policy: A normalized X02 contract and a Gallery conceptual profile are not interchangeable without a validated adapter. No renderer admission.
+links:
+  - profile: venn-membership-regions
+    model: role-structured
+    family: venn
+    path: catalog/ontology/profile-candidates/venn-membership-regions.yaml
+    boundary: X02 requires exact prepared counts for the complete admitted membership domain; qualitative Gallery region labels do not establish that contract.
+  - profile: cynefin-context-framework
+    model: role-structured
+    family: cynefin
+    path: catalog/qualification/role-contracts-x02/profiles/cynefin-context-framework.yaml
+    boundary: X02 requires five named domain slots even when empty; Gallery examples may omit a domain.
+  - profile: wardley-map
+    model: role-structured
+    family: wardley
+    path: catalog/qualification/role-contracts-x02/profiles/wardley-map.yaml
+    boundary: Normalized axis and dependency semantics require an adapter and independent preservation checks.
+  - profile: sequence-interaction
+    model: role-structured
+    family: sequence
+    path: catalog/qualification/role-contracts-x02/profiles/sequence-interaction.yaml
+    boundary: Scope, activations and message precedence require explicit normalized semantics.
+  - profile: packet-layout
+    model: role-structured
+    family: packet
+    path: catalog/qualification/role-contracts-x02/profiles/packet-layout.yaml
+    boundary: Exact full frame partition, offsets and row wrapping require normalization; notation alone does not establish them.
+unrepresentedReferenceProfiles:
+  - profile: swot-matrix
+    path: catalog/ontology/profile-candidates/swot-matrix.yaml
+    reason: Qualified bounded reference, no direct source specimen in active engine inventory.
+  - profile: growth-share-matrix
+    path: catalog/ontology/profile-candidates/growth-share-matrix.yaml
+    reason: Quadrant scatter examples are mechanism neighbors, not evidence of BCG semantic roles or threshold policies.

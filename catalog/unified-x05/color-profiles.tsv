@@ -1,0 +1,11 @@
+family	profile	intent	semantic_input	Rhoe_prior	properties	evidence_status
+swatch	color-swatch	Single resolved Color or qualified named color reference.	Color + optional Swatch metadata	Chart.Swatch	display shape/card, code, name, optional paint preview	design-profile-not-admitted
+palette	color-palette	Ordered/keyed discrete colors, not scalar-to-color mapping.	List<Color> / ordered/keyed Swatch records	Chart.Palette	layout, explicit ordering, groups, labels, size	design-profile-not-admitted
+color-gradient	color-gradient-bar	Display continuous declared Gradient path.	Gradient stops, interpolation and parameter domain	Chart.GradientBar	orientation, stop ticks, interpolation profile	design-profile-not-admitted
+color-gradient	color-gradient-samples	Display exactly N declared samples of a Gradient.	Gradient + sampling count and position rule	Chart.GradientSamples	count, positions, labels	design-profile-not-admitted
+color-grid	direct-color-grid	Show matrix of actual Color values cell-for-cell.	Matrix<Color> plus optional row/column keys	Chart.ColorGrid	row/column labels, missing cells, cell layout	design-profile-not-admitted
+color-tone-scale	color-tone-scale	Reveal explicit tonal index-to-color mapping.	ToneScale (family ID, ordered index/value records)	Chart.ToneScale	tone labels, order, absolute indices	design-profile-not-admitted
+color-hue-wheel	color-hue-wheel	Position colors by hue in declared cylindrical coordinate model; optionally radius by second coordinate.	HueWheel content, coordinate model, hue policy	Chart.HueWheel	HSL initially; radius policy, neutral locus, angle, optional relations	design-profile-not-admitted
+color-table	color-table	Audit colors and textual/catalog/coordinate metadata.	List<Swatch> / CatalogEntry records	Table.ColorTable	column selection, explicit sort, pagination	design-profile-not-admitted
+color-role-system	color-role-board	Expose named color roles and resolved assignments in a named role schema.	RoleSchema + RoleBindings + theme/mode	X05 extension	groups, labels, swatch pair examples, required roles, missing states	design-profile-not-admitted
+color-role-system	color-theme-matrix	Compare same role across explicit modes/themes.	RoleSchema + keyed mode-to-RoleBindings	X05 extension	mode order, role order, explicit gaps, alias/provenance	design-profile-not-admitted

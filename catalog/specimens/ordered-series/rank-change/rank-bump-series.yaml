@@ -1,0 +1,142 @@
+schemaVersion: 0.2.0
+id: rank-bump-series
+group: ordered-series
+family: rank-change
+name: Multi-Stage Rank / Bump Chart
+status: draft
+semantics:
+  purpose: Reveal rank changes across more than two ordered stages while preserving entity identity.
+  relations:
+  - rank
+  - ordered stage
+  - trajectory
+  recommendWhen:
+  - Reveal rank changes across more than two ordered stages while preserving entity identity.
+  avoidWhen:
+  - Actual distances between quantitative values matter.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        stage:
+          description: Ordered stage index
+          type: integer
+          minimum: 0
+        entity:
+          description: Stable entity
+          type: string
+          minLength: 1
+        rank:
+          description: One-based ordinal rank
+          type: integer
+          minimum: 1
+      required:
+      - stage
+      - entity
+      - rank
+  constraints:
+  - Ranks positive; one rank per entity and stage; tie policy explicit.
+  - Missing entity/stage requires gap semantics; rank distance not magnitude difference.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller computes ranks under declared tie and missing policy.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      rankPolicy:
+        description: Explicit rankPolicy identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      stageOrder:
+        description: Explicit stageOrder identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - rankPolicy
+    - stageOrder
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showMarkers:
+        type: boolean
+        default: true
+        description: showMarkers; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: rank-change.rank-bump-series
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: J-line-excerpt-001
+    sourceId: jo-wood-line
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-line
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - stage: 0
+    entity: A
+    rank: 1
+  - stage: 0
+    entity: B
+    rank: 2
+  - stage: 0
+    entity: C
+    rank: 3
+  - stage: 1
+    entity: A
+    rank: 2
+  - stage: 1
+    entity: B
+    rank: 1
+  - stage: 1
+    entity: C
+    rank: 3
+  - stage: 2
+    entity: A
+    rank: 3
+  - stage: 2
+    entity: B
+    rank: 1
+  - stage: 2
+    entity: C
+    rank: 2
+  context:
+    rankPolicy: unique ranks
+    stageOrder: ascending
+  parameters:
+    showMarkers: true
+  plotCode: Plot.plot({y:{reverse:true,axis:true},marks:[Plot.line(data,{x:"stage",y:"rank",stroke:"entity",z:"entity"}),Plot.dot(data,{x:"stage",y:"rank",fill:"entity"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

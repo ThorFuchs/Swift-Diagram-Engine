@@ -1,0 +1,140 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+model: role-structured
+id: swot-matrix
+familyCandidate: named-perspective-matrix
+name: SWOT Matrix
+purpose: Organize assessed internal and external factors by positive or negative relevance to a stated
+  subject.
+sourceModel: role-structured
+roleContract:
+  roleIds:
+  - strengths
+  - weaknesses
+  - opportunities
+  - threats
+  roleCount: 4
+  payloadCardinality: 0..n entries per role
+  completeness: all-four-roles-required
+  emptyPolicy: explicit-empty-array-is-known-empty; missing-role-invalid
+  roles:
+  - id: strengths
+    meaning: Favorable internal aspects
+    placement: top-left
+  - id: weaknesses
+    meaning: Unfavorable internal aspects
+    placement: top-right
+  - id: opportunities
+    meaning: Favorable external conditions
+    placement: bottom-left
+  - id: threats
+    meaning: Unfavorable external conditions
+    placement: bottom-right
+sourceCarrierCandidates:
+- Record with four required keys containing lists
+- Explicit role-tagged entries with adapter materializing all four slots
+normalizedCarrier: Record<RoleID,List<Entry>>
+dataSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    strengths:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          text:
+            type: string
+            minLength: 1
+        required:
+        - id
+        - text
+    weaknesses:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          text:
+            type: string
+            minLength: 1
+        required:
+        - id
+        - text
+    opportunities:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          text:
+            type: string
+            minLength: 1
+        required:
+        - id
+        - text
+    threats:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          text:
+            type: string
+            minLength: 1
+        required:
+        - id
+        - text
+  required:
+  - strengths
+  - weaknesses
+  - opportunities
+  - threats
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    subject:
+      type: string
+      minLength: 1
+  required:
+  - subject
+semanticConstraints:
+- Entry IDs unique across slots; repeated text permitted with different entry IDs, no inferred deduplication.
+- Classification into perspectives is supplied by the assessment author; no automated inference from prose.
+rendererBoundary: Candidate named-perspective Diagram/structured document layout, not a native Plot chart
+  claim.
+example:
+  data:
+    strengths:
+    - id: s1
+      text: Established domain knowledge
+    weaknesses:
+    - id: w1
+      text: Limited test coverage
+    opportunities: []
+    threats:
+    - id: t1
+      text: Changing requirements
+  context:
+    subject: Synthetic project assessment
+references:
+- kind: user-provided-design-example
+  note: Original independent fixture; conventional SWOT role meanings. No upstream template or chart copied.
+recipeStatus: not-authored
+runtimeStatus: not-run
+roleIdentityAuthority: framework-fixed
+assignmentAuthority: author-classified

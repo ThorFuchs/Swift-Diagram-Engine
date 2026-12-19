@@ -1,0 +1,199 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+model: role-structured
+id: growth-share-matrix
+familyCandidate: threshold-classified-framework
+name: Growth–Share Portfolio Matrix
+purpose: Assign comparable portfolio observations to the four named strategic regions implied by growth
+  and relative share; retain measured coordinates.
+sourceModel: multivariate-observations
+roleContract:
+  roleIds:
+  - star
+  - question-mark
+  - cash-cow
+  - low-share-low-growth
+  roleCount: 4
+  payloadCardinality: 0..n distinct items per region
+  completeness: all-four-regions-required
+  emptyPolicy: explicit-empty-array-is-known-empty; missing-role-invalid
+  roles:
+  - id: star
+    meaning: High share and high growth
+    placement: top-right
+  - id: question-mark
+    meaning: Low share and high growth
+    placement: top-left
+  - id: cash-cow
+    meaning: High share and low growth
+    placement: bottom-right
+  - id: low-share-low-growth
+    meaning: Low share and low growth
+    placement: bottom-left
+  derivation:
+    kind: binary-threshold-product
+    axes:
+    - measure: relativeMarketShare
+      threshold: shareThreshold
+    - measure: marketGrowthRate
+      threshold: growthThreshold
+    equalityContextKey: thresholdEquality
+    regionByBin:
+      high/high: star
+      low/high: question-mark
+      high/low: cash-cow
+      low/low: low-share-low-growth
+sourceCarrierCandidates:
+- List of portfolio measurement tuples with identity
+- List of portfolio records
+- Explicit normalized role-keyed record
+normalizedCarrier: Record<RoleID,List<PortfolioObservation>>
+dataSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    star:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          relativeMarketShare:
+            type: number
+            minimum: 0
+          marketGrowthRate:
+            type: number
+        required:
+        - id
+        - relativeMarketShare
+        - marketGrowthRate
+    question-mark:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          relativeMarketShare:
+            type: number
+            minimum: 0
+          marketGrowthRate:
+            type: number
+        required:
+        - id
+        - relativeMarketShare
+        - marketGrowthRate
+    cash-cow:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          relativeMarketShare:
+            type: number
+            minimum: 0
+          marketGrowthRate:
+            type: number
+        required:
+        - id
+        - relativeMarketShare
+        - marketGrowthRate
+    low-share-low-growth:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id:
+            type: string
+            minLength: 1
+          relativeMarketShare:
+            type: number
+            minimum: 0
+          marketGrowthRate:
+            type: number
+        required:
+        - id
+        - relativeMarketShare
+        - marketGrowthRate
+  required:
+  - star
+  - question-mark
+  - cash-cow
+  - low-share-low-growth
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    shareThreshold:
+      type: number
+      minimum: 0
+    growthThreshold:
+      type: number
+    thresholdEquality:
+      enum:
+      - high
+      - low
+    growthPeriod:
+      type: string
+      minLength: 1
+    shareBasis:
+      type: string
+      minLength: 1
+    growthUnit:
+      const: fraction-per-declared-period
+  required:
+  - shareThreshold
+  - growthThreshold
+  - thresholdEquality
+  - growthPeriod
+  - shareBasis
+  - growthUnit
+semanticConstraints:
+- Relative share is a nonnegative dimensionless ratio; growth is signed fraction per common declared period;
+  thresholds explicit, not inferred.
+- Each item has unique identity and exactly one region; independently compare both attributes against
+  their respective threshold using explicit equality policy.
+- No automatic investment recommendation, and no implication that arbitrary high/low thresholds are universally
+  appropriate.
+rendererBoundary: Candidate role-classification projection from multivariate observations, followed by
+  matrix/annotated scatter realization. No renderer or Plot support admitted.
+example:
+  data:
+    star:
+    - id: p1
+      relativeMarketShare: 1.4
+      marketGrowthRate: 0.2
+    question-mark:
+    - id: p2
+      relativeMarketShare: 0.4
+      marketGrowthRate: 0.15
+    cash-cow:
+    - id: p3
+      relativeMarketShare: 1.2
+      marketGrowthRate: 0.02
+    low-share-low-growth: []
+  context:
+    shareThreshold: 1
+    growthThreshold: 0.1
+    thresholdEquality: high
+    growthPeriod: 1 year
+    shareBasis: ratio to declared reference competitor
+    growthUnit: fraction-per-declared-period
+references:
+- kind: framework-definition
+  url: https://www.bcg.com/about/overview/our-history/growth-share-matrix
+  note: Source for the conceptual axes/region meanings; original neutral layout orientation, synthetic
+    fixture and declared threshold policy, not source chart reproduction.
+recipeStatus: not-authored
+runtimeStatus: not-run
+roleIdentityAuthority: framework-fixed
+assignmentAuthority: rule-derived-threshold-classification

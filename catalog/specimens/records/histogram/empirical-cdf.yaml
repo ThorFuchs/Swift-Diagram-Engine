@@ -1,0 +1,125 @@
+schemaVersion: 0.2.0
+id: empirical-cdf
+group: records
+family: histogram
+name: Empirical Cumulative Distribution Function
+status: draft
+semantics:
+  purpose: Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges.
+  relations:
+  - sample order
+  - cumulative fraction
+  - group comparison
+  recommendWhen:
+  - Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges.
+  avoidWhen:
+  - Local density or binned frequencies are the intended comparison.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        group:
+          description: Sample population
+          type: string
+          minLength: 1
+        value:
+          description: Observed sample
+          type: number
+      required:
+      - group
+      - value
+  constraints:
+  - Each row is one observation; repeated values retained.
+  - Normalize separately by group, merge tied values, right-continuous step convention; show finite support.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Raw samples; illustrative derivation only; efficient tied-rank implementation and
+    endpoint support pending.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      weightPolicy:
+        description: Declared weightPolicy
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - weightPolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: histogram.empirical-cdf
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-distribution-014
+    sourceId: jo-wood-distribution
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-distribution
+    role: direct-inspiration
+  - occurrenceId: B-J-distribution-015
+    sourceId: jo-wood-distribution
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-distribution
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - group: A
+    value: 1
+  - group: A
+    value: 1
+  - group: A
+    value: 3
+  - group: A
+    value: 5
+  - group: B
+    value: 2
+  - group: B
+    value: 4
+  - group: B
+    value: 6
+  context:
+    unit: declared sample unit
+    weightPolicy: one row one observation
+  parameters: {}
+  plotCode: 'const groups=new Map(); for(const d of data){if(!groups.has(d.group))groups.set(d.group,[]);groups.get(d.group).push(d.value)}
+
+    const points=[...groups].flatMap(([group,values])=>{const a=values.slice().sort((x,y)=>x-y),out=[];for(let
+    i=0;i<a.length;i++){if(i===a.length-1||a[i]!==a[i+1])out.push({group,value:a[i],fraction:(i+1)/a.length})}return
+    out});
+
+    Plot.plot({y:{domain:[0,1],percent:true},color:{legend:true},marks:[Plot.line(points,{x:"value",y:"fraction",stroke:"group",curve:"step-after"}),Plot.dot(points,{x:"value",y:"fraction",fill:"group",r:2})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

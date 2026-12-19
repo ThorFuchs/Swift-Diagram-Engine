@@ -1,0 +1,17 @@
+{
+  "status": "PASS_CATALOG_STRUCTURE",
+  "groups": 7,
+  "families": 41,
+  "gallery_occurrences": 221,
+  "gallery_sections": 10,
+  "distinct_gallery_titles": 220,
+  "specimens": 17,
+  "metadata_checks": 17,
+  "fixture_schema_checks": 51,
+  "negative_fixture_checks": 51,
+  "javascript_syntax_checks": 17,
+  "javascript_syntax_status": "checked",
+  "semantic_constraint_execution": "NOT_PERFORMED",
+  "plot_runtime_execution": "NOT_PERFORMED",
+  "liquid_recipe_execution": "NOT_PERFORMED"
+}

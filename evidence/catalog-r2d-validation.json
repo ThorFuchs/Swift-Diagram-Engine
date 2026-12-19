@@ -1,0 +1,72 @@
+{
+  "baseline": "740637f031f87d92893f4f43e3817daecfdbdf55",
+  "status": "DRAFT_PARTIAL_VALIDATION",
+  "newSpecimens": 3,
+  "metadataChecks": 3,
+  "positiveFixtureChecks": 9,
+  "negativeFixtureChecks": 9,
+  "javascriptSyntaxChecks": 3,
+  "checker": "Limited in-session JavaScript structural checker for schema keywords used by new specimens; not a general JSON Schema implementation.",
+  "selectedFixtureInvariants": [
+    "per-position frequency sums",
+    "Sankey internal-node balance and ribbon thickness",
+    "raincloud trapezoidal density integral"
+  ],
+  "fullCatalogValidator": "NOT_RUN",
+  "plotRuntime": "NOT_RUN",
+  "liquidRecipes": "NOT_AUTHORED",
+  "sourceInventoryExhaustive": false,
+  "stats": {
+    "reviewRows": 142,
+    "priorHoldOccurrences": 26,
+    "priorHoldDistinctTargets": 21,
+    "priorHoldDispositions": {
+      "existing": 2,
+      "feature": 1,
+      "hold": 21,
+      "native": 1,
+      "out-of-scope": 1
+    },
+    "collectionMembershipRows": 85,
+    "collectionDistinctTargets": 83,
+    "collectionTargetsNotInR2B": 41,
+    "nestedCompositionRows": 28,
+    "companionEvidenceRows": 3,
+    "collectionBySource": {
+      "r2d-ee2dev-plot": 17,
+      "r2d-fil-experiments": 28,
+      "r2d-official-examples-ascending": 40
+    },
+    "byDecision": {
+      "candidate": 15,
+      "existing": 45,
+      "feature": 23,
+      "hold": 43,
+      "native": 6,
+      "new": 7,
+      "out-of-scope": 3
+    },
+    "byEvidence": {
+      "adjacent-method": 4,
+      "author-mirror": 1,
+      "indexed-code": 5,
+      "indexed-composition": 11,
+      "indexed-composition-excerpt": 28,
+      "named-source-methodology": 2,
+      "opened-heading-only": 56,
+      "prior-classification-reused": 14,
+      "unresolved-source": 21
+    },
+    "newSpecimenIds": [
+      "frequency-sequence-logo",
+      "prepared-sankey",
+      "raincloud-distribution"
+    ],
+    "newFamilyIds": [
+      "flow-network",
+      "sequence-logo"
+    ],
+    "exhaustiveNotebookReview": false,
+    "runtimeQualified": false
+  }
+}

@@ -1,0 +1,21 @@
+{%- comment -%}
+keyed-measures/bar/grouped-column → Observable Plot (Swift-Plot specification).
+Bars per segment side by side within each category facet, zero baseline, declared orders.
+{%- endcomment -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": {% if parameters.showLegend %}36{% else %}20{% endif %},
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "fx": {"domain": {{ context.categoryOrder | to_json }}, "label": null, "padding": 0.1},
+  "x": {"domain": {{ context.segmentOrder | to_json }}, "axis": null, "padding": 0},
+  "y": {"grid": {{ parameters.grid }}, "label": {{ context.unit | to_json }}},
+  "color": {"domain": {{ context.segmentOrder | to_json }}, "range": {{ style.palette | to_json }},
+            "legend": {{ parameters.showLegend }}},
+  "data": {"rows": {{ data | to_json }}},
+  "marks": [
+    {"mark": "barY", "data": "rows", "options": {"fx": "category", "x": "segment", "y": "value", "fill": "segment"}},
+    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}

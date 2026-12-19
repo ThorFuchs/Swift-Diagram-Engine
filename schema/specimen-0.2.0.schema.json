@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swift-plot.invalid/schema/specimen-0.2.0.schema.json",
+  "title": "Swift-Plot catalog specimen 0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "group",
+    "family",
+    "name",
+    "status",
+    "semantics",
+    "input",
+    "parameters",
+    "implementation",
+    "inspiration",
+    "example"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "group": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "draft"
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "relations",
+        "recommendWhen",
+        "avoidWhen"
+      ],
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "recommendWhen": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "avoidWhen": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceShape",
+        "dataSchema",
+        "constraints",
+        "qualification",
+        "derivationBoundary",
+        "contextSchema"
+      ],
+      "properties": {
+        "sourceShape": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataSchema": {
+          "type": "object"
+        },
+        "constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "qualification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derivationBoundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contextSchema": {
+          "type": "object"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "semantics"
+      ],
+      "properties": {
+        "schema": {
+          "type": "object"
+        },
+        "semantics": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "apiVersion",
+        "recipeGroupCandidate",
+        "recipeStatus",
+        "qualification"
+      ],
+      "properties": {
+        "engine": {
+          "const": "observable-plot"
+        },
+        "apiVersion": {
+          "const": "0.6.19"
+        },
+        "recipeGroupCandidate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipeStatus": {
+          "const": "not-authored"
+        },
+        "qualification": {
+          "const": "not-runtime-tested"
+        }
+      }
+    },
+    "inspiration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "documentation",
+        "reusePolicy"
+      ],
+      "properties": {
+        "gallery": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "galleryId",
+              "title",
+              "gallerySectionUrl"
+            ],
+            "properties": {
+              "galleryId": {
+                "type": "string",
+                "pattern": "^PG-[0-9]{3}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gallerySectionUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "documentation": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        },
+        "notebookUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "reusePolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occurrenceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "role": {
+                "enum": [
+                  "direct-inspiration",
+                  "supporting-primitive",
+                  "adjacent-inspiration"
+                ]
+              }
+            },
+            "required": [
+              "occurrenceId",
+              "sourceId",
+              "sourceUrl",
+              "role"
+            ]
+          }
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data",
+        "context",
+        "parameters",
+        "plotCode",
+        "executionStatus",
+        "codeLanguage",
+        "notes"
+      ],
+      "properties": {
+        "data": {
+          "type": "array"
+        },
+        "context": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "plotCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executionStatus": {
+          "const": "not-run"
+        },
+        "codeLanguage": {
+          "const": "javascript"
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

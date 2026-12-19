@@ -1,0 +1,1526 @@
+{
+  "schemaVersion": 1,
+  "plotParent": "53c5a4fcc02829ba124c7e92831de903a9cd1e17",
+  "galleryCommit": "492d37fb0cdd5763367a3e7177ce067f3cfba3b5",
+  "engines": [
+    {
+      "engine": "antv-g2",
+      "repo": "ThorFuchs/Swift-AntV",
+      "commit": "9877a6ab9207d72e904395cc57e2633db07c3ccc",
+      "tree": "786b26e2921e50498147234eb456d722d13fdd44",
+      "prefix": "Examples/Catalog/",
+      "exampleCount": 90,
+      "metadata": [
+        {
+          "path": "Examples/Catalog/README.md",
+          "blob": "f739edaa80fbbde01f70caf7400f000e5e6e9b59"
+        },
+        {
+          "path": "Examples/Catalog/catalog.json",
+          "blob": "3343d45e3d23ba179e8676c2871d8b71e8bb55c2"
+        }
+      ],
+      "galleryLedger": "catalog/external/diagram-gallery/antv.tsv",
+      "verification": "all curated paths and Git blob SHAs equal pinned X01 Gallery"
+    },
+    {
+      "engine": "echarts",
+      "repo": "ThorFuchs/Swift-ECharts",
+      "commit": "8f13575ecfa7d4f54c26e6171ce9d1d39e1432cf",
+      "tree": "d658239b869f7cbc22228a6b4ca6898c4fafd38f",
+      "prefix": "Examples/Catalog/",
+      "exampleCount": 78,
+      "metadata": [
+        {
+          "path": "Examples/Catalog/README.md",
+          "blob": "de360cafcbc33211d560b03c883b0fa5b91b7810"
+        },
+        {
+          "path": "Examples/Catalog/catalog.json",
+          "blob": "cf1ba78e3d07af9f8db96567a4040327290c0ca8"
+        }
+      ],
+      "galleryLedger": "catalog/external/diagram-gallery/echarts.tsv",
+      "verification": "all curated paths and Git blob SHAs equal pinned X01 Gallery"
+    },
+    {
+      "engine": "graphviz",
+      "repo": "ThorFuchs/Swift-GraphViz",
+      "commit": "8aa18c81831f24bfecc8cdfcdeb03624d43e86fc",
+      "tree": "aab3571fab605e16dda02dba28da721d90975007",
+      "prefix": "Examples/Catalog/",
+      "exampleCount": 45,
+      "metadata": [
+        {
+          "path": "Examples/Catalog/README.md",
+          "blob": "dc8e02a45a3dfec0301177ad18342a57bf8c6fd7"
+        },
+        {
+          "path": "Examples/Catalog/catalog.json",
+          "blob": "22da459c78f2d2bf31b8432ec9207fd83c3cdbd6"
+        }
+      ],
+      "galleryLedger": "catalog/external/diagram-gallery/graphviz.tsv",
+      "verification": "all curated paths and Git blob SHAs equal pinned X01 Gallery"
+    },
+    {
+      "engine": "mermaid",
+      "repo": "ThorFuchs/Swift-Mermaid",
+      "commit": "475e5ccf4c6f04a591cf424a55cd531a818be196",
+      "tree": "60a3ad9e6e45355fe1a25a277612ca9b1821fd76",
+      "prefix": "Examples/Catalog/",
+      "exampleCount": 96,
+      "metadata": [
+        {
+          "path": "Examples/Catalog/README.md",
+          "blob": "d3ae5c03309d50a1a4a67017a1d451eb1897a9d4"
+        },
+        {
+          "path": "Examples/Catalog/catalog.json",
+          "blob": "d78dac9a9c9fb17830db1a8cb732e3c0ceda989a"
+        }
+      ],
+      "galleryLedger": "catalog/external/diagram-gallery/mermaid.tsv",
+      "verification": "all curated paths and Git blob SHAs equal pinned X01 Gallery"
+    },
+    {
+      "engine": "plantuml",
+      "repo": "ThorFuchs/Swift-PlantUML",
+      "commit": "cd70f229e52801731af4e22ed33286ccfc91edc3",
+      "tree": "cab07293ffb6e88eeef2b989b8f4de854ee1ff03",
+      "prefix": "Examples/Catalog/",
+      "exampleCount": 72,
+      "metadata": [
+        {
+          "path": "Examples/Catalog/README.md",
+          "blob": "5f5f7982a08e76a8b5764dc3830c588f22958580"
+        },
+        {
+          "path": "Examples/Catalog/catalog.json",
+          "blob": "f6128302e3711c5946a898c87996ebf9ef5fa7d2"
+        }
+      ],
+      "galleryLedger": "catalog/external/diagram-gallery/plantuml.tsv",
+      "verification": "all curated paths and Git blob SHAs equal pinned X01 Gallery"
+    },
+    {
+      "engine": "vega-lite",
+      "repo": "ThorFuchs/Swift-Vega-Lite",
+      "commit": "0a521eb9443f3ddd66146a26c186aae47b2fb123",
+      "tree": "1d94aa2542bb943cd57379da611dc98291ffdae0",
+      "prefix": "Examples/Catalog/",
+      "exampleCount": 63,
+      "metadata": [
+        {
+          "path": "Examples/Catalog/README.md",
+          "blob": "8fc883bc6835c006a7388b63d3766843b78a8eff"
+        },
+        {
+          "path": "Examples/Catalog/catalog.json",
+          "blob": "4629970921176868ac9baabd5727e0311a94084d"
+        }
+      ],
+      "galleryLedger": "catalog/external/diagram-gallery/vegalite.tsv",
+      "verification": "all curated paths and Git blob SHAs equal pinned X01 Gallery"
+    },
+    {
+      "engine": "temporal-graphics",
+      "repo": "ThorFuchs/Swift-Temporal-Graphics",
+      "commit": "edc2ccc6071d157a34eea07179a3b8511c3f4f0f",
+      "tree": "de9d5ba7963275a00d252846dbd500fced724746",
+      "prefix": "Atlas/A0/SVG/",
+      "exampleCount": 40,
+      "profileCount": 31,
+      "metadata": [
+        {
+          "path": "Atlas/A0/manifest.json",
+          "blob": "63d72b5c7f7a32bd94c2207c9d59c51065e6be58"
+        },
+        {
+          "path": "Catalogue/R2/profiles.yaml",
+          "blob": "d22dcee13d34b76a8deb0760c4ce6fbecf57ce9e"
+        },
+        {
+          "path": "Catalogue/R2/specimens.yaml",
+          "blob": "226853f06181e6b9d2b156f1da713ba304f03c41"
+        },
+        {
+          "path": "Atlas/A0/README.md",
+          "blob": "315a0be395255d3035f62f06cda85d5b1c8efcd7"
+        }
+      ],
+      "verification": "all 40 Atlas manifest entries and SVG tree paths reconciled; 31 R2 profile IDs covered; planned R2 acceptance cases not rendered specimens"
+    }
+  ],
+  "temporalAtlas": [
+    {
+      "id": "calendar-day-card",
+      "profile": "calendar.day-card",
+      "path": "Atlas/A0/SVG/calendar-day-card.svg",
+      "blob": "c5b7035650614a9648565fbaf1bf42bc59494b10",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-day-folio",
+      "profile": "calendar.day-folio",
+      "path": "Atlas/A0/SVG/calendar-day-folio.svg",
+      "blob": "dfbf986e2625c32c4ea78f64075a14075acd0384",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-week-strip",
+      "profile": "calendar.week-strip",
+      "path": "Atlas/A0/SVG/calendar-week-strip.svg",
+      "blob": "8927336ffddcaea60d3ed49222b2c2259cc77b6c",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-week-grid",
+      "profile": "calendar.week-grid",
+      "path": "Atlas/A0/SVG/calendar-week-grid.svg",
+      "blob": "88c5fe8af6ed9eb93393c11ddaf8ae97493b19ea",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-month-grid",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid.svg",
+      "blob": "819b602456a25fe20eca4956a8e4b3abe159befc",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-month-folio",
+      "profile": "calendar.month-folio",
+      "path": "Atlas/A0/SVG/calendar-month-folio.svg",
+      "blob": "16e4231a29983b35df73c33c718c82c9768b4bc9",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-month-list",
+      "profile": "calendar.month-list",
+      "path": "Atlas/A0/SVG/calendar-month-list.svg",
+      "blob": "e8b569c759c5c26ed0120ee76d454d636c53d30a",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-multi-month",
+      "profile": "calendar.multi-month",
+      "path": "Atlas/A0/SVG/calendar-multi-month.svg",
+      "blob": "4b12aec278c21d58f971226896e202ebb1fb645e",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-quarter",
+      "profile": "calendar.quarter",
+      "path": "Atlas/A0/SVG/calendar-quarter.svg",
+      "blob": "34e8f1600f3c6414ed0fb7917f15769746618900",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-half-year",
+      "profile": "calendar.half-year",
+      "path": "Atlas/A0/SVG/calendar-half-year.svg",
+      "blob": "82e03883c2c5467610d4bbf21d059e005716dddd",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-year",
+      "profile": "calendar.year",
+      "path": "Atlas/A0/SVG/calendar-year.svg",
+      "blob": "87f10614921dab31afd082ed16af7772ffe05052",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-year-day-matrix",
+      "profile": "calendar.year-day-matrix",
+      "path": "Atlas/A0/SVG/calendar-year-day-matrix.svg",
+      "blob": "2fbf3dd7c894353124fdd69afbc2c7d6740a59df",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-year-week-grid",
+      "profile": "calendar.year-week-grid",
+      "path": "Atlas/A0/SVG/calendar-year-week-grid.svg",
+      "blob": "05ddf4c2903d59db3f9f52fe8de701186b707e47",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-multi-year",
+      "profile": "calendar.multi-year",
+      "path": "Atlas/A0/SVG/calendar-multi-year.svg",
+      "blob": "3e591f97c8d5fc9cc11a1449f3648784372a2325",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-period-strip",
+      "profile": "calendar.period-strip",
+      "path": "Atlas/A0/SVG/calendar-period-strip.svg",
+      "blob": "b53dc7a343d364a16fe0b62b3d078d2817bea1fe",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-period-grid",
+      "profile": "calendar.period-grid",
+      "path": "Atlas/A0/SVG/calendar-period-grid.svg",
+      "blob": "aa8341f84110f8e42a67e84761ea4f23c6fea5e7",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-period-panels",
+      "profile": "calendar.period-panels",
+      "path": "Atlas/A0/SVG/calendar-period-panels.svg",
+      "blob": "ce59d36734d4de62fc82761e51bebb6e582e428c",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-radial-year",
+      "profile": "calendar.radial-year",
+      "path": "Atlas/A0/SVG/calendar-radial-year.svg",
+      "blob": "40d4f6c6bffe208e432556261416b81bff68f721",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-radial-week",
+      "profile": "calendar.radial-week",
+      "path": "Atlas/A0/SVG/calendar-radial-week.svg",
+      "blob": "f38347769392f953fca2a2e153f312478ee84352",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-day-hour-grid",
+      "profile": "calendar.day-hour-grid",
+      "path": "Atlas/A0/SVG/calendar-day-hour-grid.svg",
+      "blob": "830862896baf67c714f5b449a0461009508b321c",
+      "mode": "annotation",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-day-agenda",
+      "profile": "calendar.day-agenda",
+      "path": "Atlas/A0/SVG/calendar-day-agenda.svg",
+      "blob": "c174295ec5ea35394ec33bdea51c4d73f4744fcc",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-week-timetable",
+      "profile": "calendar.week-timetable",
+      "path": "Atlas/A0/SVG/calendar-week-timetable.svg",
+      "blob": "fd37eff4b53f09b2f3b48961bf7a6ad949884f5b",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-multi-day-agenda",
+      "profile": "calendar.multi-day-agenda",
+      "path": "Atlas/A0/SVG/calendar-multi-day-agenda.svg",
+      "blob": "b9398c11804ce764ea9327c24cd3f2da3ceacc6f",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-agenda-list",
+      "profile": "calendar.agenda-list",
+      "path": "Atlas/A0/SVG/calendar-agenda-list.svg",
+      "blob": "ebf46d7e994c9c6f3dc29b050539c2bfff967f67",
+      "mode": "content",
+      "theme": "editorial"
+    },
+    {
+      "id": "clock-day-cycle",
+      "profile": "clock.day-cycle",
+      "path": "Atlas/A0/SVG/clock-day-cycle.svg",
+      "blob": "3c204dbcf1130f73a71adb70b115bf54ee6a5ba8",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "clock-analog",
+      "profile": "clock.analog",
+      "path": "Atlas/A0/SVG/clock-analog.svg",
+      "blob": "d35c6621920e7d84bcb7401bd1d8e01d3b94af44",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "clock-digital",
+      "profile": "clock.digital",
+      "path": "Atlas/A0/SVG/clock-digital.svg",
+      "blob": "a9314e4313f15c405144f74761e6501c3e889670",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "clock-world",
+      "profile": "clock.world",
+      "path": "Atlas/A0/SVG/clock-world.svg",
+      "blob": "56c79535e57b8f76ddc0a29347b229ffc3f2dbec",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-continuous-week-grid",
+      "profile": "calendar.continuous-week-grid",
+      "path": "Atlas/A0/SVG/calendar-continuous-week-grid.svg",
+      "blob": "3c9943daf5150145c824267d3cdcc024f521b022",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-week-hour-matrix",
+      "profile": "calendar.week-hour-matrix",
+      "path": "Atlas/A0/SVG/calendar-week-hour-matrix.svg",
+      "blob": "9e615a5fdbdca6f9f9272214b7a35f94bb354be5",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-layered-year-wheel",
+      "profile": "calendar.layered-year-wheel",
+      "path": "Atlas/A0/SVG/calendar-layered-year-wheel.svg",
+      "blob": "e30cfa37defd50d12110e8a1e65518f9da4bc34c",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-month-grid-highlight-editorial",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid-highlight-editorial.svg",
+      "blob": "ae18fc509c60631d3fc4d38b9ea7cb47037acf09",
+      "mode": "highlight",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-month-grid-highlight-modernist",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid-highlight-modernist.svg",
+      "blob": "7c756acce3ebfe880cd382c3c9c1f4bab09c2e78",
+      "mode": "highlight",
+      "theme": "modernist"
+    },
+    {
+      "id": "calendar-month-grid-highlight-botanical",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid-highlight-botanical.svg",
+      "blob": "3f962774c4a9b369dd9736b55df0ddd2010dc4cb",
+      "mode": "highlight",
+      "theme": "botanical"
+    },
+    {
+      "id": "calendar-month-grid-highlight-midnight",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid-highlight-midnight.svg",
+      "blob": "29de240b094e9b92b1327e6d58b0881c23d32ce4",
+      "mode": "highlight",
+      "theme": "midnight"
+    },
+    {
+      "id": "calendar-month-grid-highlight-monochrome",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid-highlight-monochrome.svg",
+      "blob": "e1e3c7d5b1bbae6c3175c2c5300e2b18f579e471",
+      "mode": "highlight",
+      "theme": "monochrome"
+    },
+    {
+      "id": "calendar-month-grid-annotation",
+      "profile": "calendar.month-grid",
+      "path": "Atlas/A0/SVG/calendar-month-grid-annotation.svg",
+      "blob": "fd03a0584cae2ba97762c8c5536c5cd3ce8e2d06",
+      "mode": "annotation",
+      "theme": "editorial"
+    },
+    {
+      "id": "calendar-year-week-grid-heatmap",
+      "profile": "calendar.year-week-grid",
+      "path": "Atlas/A0/SVG/calendar-year-week-grid-heatmap.svg",
+      "blob": "352aea5081898a8da2fa0896851a219942fea2a2",
+      "mode": "structure",
+      "theme": "monochrome"
+    },
+    {
+      "id": "clock-analog-hour",
+      "profile": "clock.analog",
+      "path": "Atlas/A0/SVG/clock-analog-hour.svg",
+      "blob": "60cbe480529f3fe3591539582096ea94224f52bf",
+      "mode": "structure",
+      "theme": "editorial"
+    },
+    {
+      "id": "clock-analog-minute",
+      "profile": "clock.analog",
+      "path": "Atlas/A0/SVG/clock-analog-minute.svg",
+      "blob": "5dcc47e02a2e51dc3fb558fa7b5f80ece8d27696",
+      "mode": "structure",
+      "theme": "editorial"
+    }
+  ],
+  "temporalNative": {
+    "repo": "ThorFuchs/Swift-Temporal-Graphics",
+    "branch": "work/tg06-month-facets",
+    "commit": "776d93c6c77e572654cbf246319ef46fb83802c5",
+    "tree": "c9f5770e0c9f3e86541febd62ff562fa17ea1328",
+    "atlasAndR2Parity": true,
+    "metadata": [
+      {
+        "path": "Design/TG05-Native-Visual-Qualification.md",
+        "blob": "0fafdd5a306f65c8ad6ab8a7f2b66a140e30668d"
+      },
+      {
+        "path": "Design/TG06-Month-Facets.md",
+        "blob": "139343bed970db7959bdd4870a8da9a889e193fc"
+      },
+      {
+        "path": "Qualification/TG05/reviewed-reference.json",
+        "blob": "bce5ea23b2dcdbeedcea465ce4031d3b55d3ea84"
+      },
+      {
+        "path": "Sources/TemporalSpecimens/SpecimenMain.swift",
+        "blob": "708d769b89fddc6830c36b6278e858c5ba0447b2"
+      },
+      {
+        "path": "Sources/TemporalFacetSpecimens/FacetSpecimenMain.swift",
+        "blob": "551c3e2c3fc753ab96359c7d8e9d7eadaaaec88a"
+      }
+    ],
+    "referenceRun": 49760090964,
+    "referenceCommit": "e1ebaf60b813b95b2ad679a754c7f3fb208fc1eb",
+    "nativeReferences": [
+      {
+        "id": "edge-four-rows",
+        "path": "Qualification/TG05/Reference/edge-four-rows.png",
+        "blob": "bb4da7c5046b8d2c983052b0c058c02082b5cfc8",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "edge-german-print",
+        "path": "Qualification/TG05/Reference/edge-german-print.png",
+        "blob": "69c039a55554028392c510a7f22bea93f050dd7c",
+        "profile": "calendar.month-folio",
+        "mode": "content"
+      },
+      {
+        "id": "edge-leap-year",
+        "path": "Qualification/TG05/Reference/edge-leap-year.png",
+        "blob": "27256517d1b4aaced98f2dc1ecaf3ddbba676439",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "edge-six-rows",
+        "path": "Qualification/TG05/Reference/edge-six-rows.png",
+        "blob": "13e292e579fe064d3200825f7c445685656e3525",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "edge-sunday-first",
+        "path": "Qualification/TG05/Reference/edge-sunday-first.png",
+        "blob": "9024a4dbeecd12e919f29b852f56d6281556922e",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "folio-annotation-botanical",
+        "path": "Qualification/TG05/Reference/folio-annotation-botanical.png",
+        "blob": "12ab5e35c7fb0a044e19d4edb522305db5a53cc3",
+        "profile": "calendar.month-folio",
+        "mode": "annotation"
+      },
+      {
+        "id": "folio-annotation-editorial",
+        "path": "Qualification/TG05/Reference/folio-annotation-editorial.png",
+        "blob": "c7cf12e6a1799e66ddb42d78cc5ad3aa62d937d4",
+        "profile": "calendar.month-folio",
+        "mode": "annotation"
+      },
+      {
+        "id": "folio-annotation-midnight",
+        "path": "Qualification/TG05/Reference/folio-annotation-midnight.png",
+        "blob": "a963ce4a5ef5c7f20d8d103ac593205e49ec9e6c",
+        "profile": "calendar.month-folio",
+        "mode": "annotation"
+      },
+      {
+        "id": "folio-annotation-modernist",
+        "path": "Qualification/TG05/Reference/folio-annotation-modernist.png",
+        "blob": "c45190b971da1c1ea3c69f7262f7af18e2633e9e",
+        "profile": "calendar.month-folio",
+        "mode": "annotation"
+      },
+      {
+        "id": "folio-annotation-monochrome",
+        "path": "Qualification/TG05/Reference/folio-annotation-monochrome.png",
+        "blob": "0c0e5023a5970098212ea940c3eb8ccf00a10830",
+        "profile": "calendar.month-folio",
+        "mode": "annotation"
+      },
+      {
+        "id": "folio-content-botanical",
+        "path": "Qualification/TG05/Reference/folio-content-botanical.png",
+        "blob": "b97132fc734d3a6095ed066fc316bb307166ffa2",
+        "profile": "calendar.month-folio",
+        "mode": "content"
+      },
+      {
+        "id": "folio-content-editorial",
+        "path": "Qualification/TG05/Reference/folio-content-editorial.png",
+        "blob": "afd78d06b4526f04c5dceb026b783a340f1753d2",
+        "profile": "calendar.month-folio",
+        "mode": "content"
+      },
+      {
+        "id": "folio-content-midnight",
+        "path": "Qualification/TG05/Reference/folio-content-midnight.png",
+        "blob": "008b1d7b0752232cfdb5192b8f5c318af798618c",
+        "profile": "calendar.month-folio",
+        "mode": "content"
+      },
+      {
+        "id": "folio-content-modernist",
+        "path": "Qualification/TG05/Reference/folio-content-modernist.png",
+        "blob": "77a50686a6004c7f8aa4c257c07e91d16198feb4",
+        "profile": "calendar.month-folio",
+        "mode": "content"
+      },
+      {
+        "id": "folio-content-monochrome",
+        "path": "Qualification/TG05/Reference/folio-content-monochrome.png",
+        "blob": "3d4347d8f19cf0473acce8a9c1eb763037f67adc",
+        "profile": "calendar.month-folio",
+        "mode": "content"
+      },
+      {
+        "id": "folio-highlight-botanical",
+        "path": "Qualification/TG05/Reference/folio-highlight-botanical.png",
+        "blob": "475498be745e3c39c9adb3c3118d920e6513811c",
+        "profile": "calendar.month-folio",
+        "mode": "highlight"
+      },
+      {
+        "id": "folio-highlight-editorial",
+        "path": "Qualification/TG05/Reference/folio-highlight-editorial.png",
+        "blob": "736e35dbb39e0d0a34bc1007b23fbb7047fcf764",
+        "profile": "calendar.month-folio",
+        "mode": "highlight"
+      },
+      {
+        "id": "folio-highlight-midnight",
+        "path": "Qualification/TG05/Reference/folio-highlight-midnight.png",
+        "blob": "f252a389ec9d4a9425bf936e6055d2986be837d1",
+        "profile": "calendar.month-folio",
+        "mode": "highlight"
+      },
+      {
+        "id": "folio-highlight-modernist",
+        "path": "Qualification/TG05/Reference/folio-highlight-modernist.png",
+        "blob": "5b6790d8da7bed796e404a09f789e855ace2794c",
+        "profile": "calendar.month-folio",
+        "mode": "highlight"
+      },
+      {
+        "id": "folio-highlight-monochrome",
+        "path": "Qualification/TG05/Reference/folio-highlight-monochrome.png",
+        "blob": "84c6e99c033e9bb772ab6c5efecbb2db878dce16",
+        "profile": "calendar.month-folio",
+        "mode": "highlight"
+      },
+      {
+        "id": "folio-structure-botanical",
+        "path": "Qualification/TG05/Reference/folio-structure-botanical.png",
+        "blob": "a113694869a188504024782d8571e02b70155aa4",
+        "profile": "calendar.month-folio",
+        "mode": "structure"
+      },
+      {
+        "id": "folio-structure-editorial",
+        "path": "Qualification/TG05/Reference/folio-structure-editorial.png",
+        "blob": "4ade36acc190b93b6a4266a96ddfd05313e94049",
+        "profile": "calendar.month-folio",
+        "mode": "structure"
+      },
+      {
+        "id": "folio-structure-midnight",
+        "path": "Qualification/TG05/Reference/folio-structure-midnight.png",
+        "blob": "e5bcd335e51fbe0174f634a437750a0cea4c9274",
+        "profile": "calendar.month-folio",
+        "mode": "structure"
+      },
+      {
+        "id": "folio-structure-modernist",
+        "path": "Qualification/TG05/Reference/folio-structure-modernist.png",
+        "blob": "966dd865305e3300e7b567989408b877e106fdcb",
+        "profile": "calendar.month-folio",
+        "mode": "structure"
+      },
+      {
+        "id": "folio-structure-monochrome",
+        "path": "Qualification/TG05/Reference/folio-structure-monochrome.png",
+        "blob": "6a84451f0c3b0382ad6cb2a5b725e39e320905ed",
+        "profile": "calendar.month-folio",
+        "mode": "structure"
+      },
+      {
+        "id": "grid-annotation-botanical",
+        "path": "Qualification/TG05/Reference/grid-annotation-botanical.png",
+        "blob": "7667650af292543e364002e69245dd0c3ce3ce89",
+        "profile": "calendar.month-grid",
+        "mode": "annotation"
+      },
+      {
+        "id": "grid-annotation-editorial",
+        "path": "Qualification/TG05/Reference/grid-annotation-editorial.png",
+        "blob": "a61bb4aeb75adc11c5aabd8c216976482bdb85e8",
+        "profile": "calendar.month-grid",
+        "mode": "annotation"
+      },
+      {
+        "id": "grid-annotation-midnight",
+        "path": "Qualification/TG05/Reference/grid-annotation-midnight.png",
+        "blob": "548656b5ac4664a4621889c8d538e2640ea58d58",
+        "profile": "calendar.month-grid",
+        "mode": "annotation"
+      },
+      {
+        "id": "grid-annotation-modernist",
+        "path": "Qualification/TG05/Reference/grid-annotation-modernist.png",
+        "blob": "f6e6172505cf9a4cf73077d25f8a52e74dba9499",
+        "profile": "calendar.month-grid",
+        "mode": "annotation"
+      },
+      {
+        "id": "grid-annotation-monochrome",
+        "path": "Qualification/TG05/Reference/grid-annotation-monochrome.png",
+        "blob": "2a75e7ff1cc481cf26104a6bd8d4bc18cd159ab2",
+        "profile": "calendar.month-grid",
+        "mode": "annotation"
+      },
+      {
+        "id": "grid-highlight-botanical",
+        "path": "Qualification/TG05/Reference/grid-highlight-botanical.png",
+        "blob": "7548f7725efdec03a267cc01c7eced57ae55d0e0",
+        "profile": "calendar.month-grid",
+        "mode": "highlight"
+      },
+      {
+        "id": "grid-highlight-editorial",
+        "path": "Qualification/TG05/Reference/grid-highlight-editorial.png",
+        "blob": "074c11241af0755a554c0c9d5c3b089bd341a354",
+        "profile": "calendar.month-grid",
+        "mode": "highlight"
+      },
+      {
+        "id": "grid-highlight-midnight",
+        "path": "Qualification/TG05/Reference/grid-highlight-midnight.png",
+        "blob": "acf4987fdd80cce0fe5a1df2da30c2c4f3c47c8d",
+        "profile": "calendar.month-grid",
+        "mode": "highlight"
+      },
+      {
+        "id": "grid-highlight-modernist",
+        "path": "Qualification/TG05/Reference/grid-highlight-modernist.png",
+        "blob": "18290de6f558d65ba1c1d57608b58d3b8cb7e57a",
+        "profile": "calendar.month-grid",
+        "mode": "highlight"
+      },
+      {
+        "id": "grid-highlight-monochrome",
+        "path": "Qualification/TG05/Reference/grid-highlight-monochrome.png",
+        "blob": "57fd6fea814f973bdd19baf70f10bf409d478673",
+        "profile": "calendar.month-grid",
+        "mode": "highlight"
+      },
+      {
+        "id": "grid-structure-botanical",
+        "path": "Qualification/TG05/Reference/grid-structure-botanical.png",
+        "blob": "9e2925071cf8acb0d6360ab87315cf15817a9332",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "grid-structure-editorial",
+        "path": "Qualification/TG05/Reference/grid-structure-editorial.png",
+        "blob": "3eb85ac9e94464e196a8b7ff6f69d965e0621ac2",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "grid-structure-midnight",
+        "path": "Qualification/TG05/Reference/grid-structure-midnight.png",
+        "blob": "7c82c1c60a265d83b6ee1dffbffbd4be5ab4867d",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "grid-structure-modernist",
+        "path": "Qualification/TG05/Reference/grid-structure-modernist.png",
+        "blob": "3751b57959460743583ca4c0c5abbf06afd8f90d",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      },
+      {
+        "id": "grid-structure-monochrome",
+        "path": "Qualification/TG05/Reference/grid-structure-monochrome.png",
+        "blob": "fae1962870428d58d0dd3dadc3ebef113842b77e",
+        "profile": "calendar.month-grid",
+        "mode": "structure"
+      }
+    ],
+    "derivedPdf": {
+      "path": "Qualification/TG05/Reference/edge-german-print.pdf",
+      "blob": "84e6b16f99f4946a6b1c27fc92f81ab721cb70da",
+      "sameSpecimen": "tg05/edge-german-print"
+    },
+    "definedFixtureSource": {
+      "path": "Sources/TemporalFacetSpecimens/FacetSpecimenMain.swift",
+      "blob": "551c3e2c3fc753ab96359c7d8e9d7eadaaaec88a"
+    },
+    "definedFixtures": [
+      {
+        "id": "multi-month-structure-editorial",
+        "profile": "calendar.multi-month",
+        "mode": "structure",
+        "theme": "editorial"
+      },
+      {
+        "id": "multi-month-structure-modernist",
+        "profile": "calendar.multi-month",
+        "mode": "structure",
+        "theme": "modernist"
+      },
+      {
+        "id": "multi-month-structure-botanical",
+        "profile": "calendar.multi-month",
+        "mode": "structure",
+        "theme": "botanical"
+      },
+      {
+        "id": "multi-month-structure-midnight",
+        "profile": "calendar.multi-month",
+        "mode": "structure",
+        "theme": "midnight"
+      },
+      {
+        "id": "multi-month-structure-monochrome",
+        "profile": "calendar.multi-month",
+        "mode": "structure",
+        "theme": "monochrome"
+      },
+      {
+        "id": "multi-month-highlight-editorial",
+        "profile": "calendar.multi-month",
+        "mode": "highlight",
+        "theme": "editorial"
+      },
+      {
+        "id": "multi-month-highlight-modernist",
+        "profile": "calendar.multi-month",
+        "mode": "highlight",
+        "theme": "modernist"
+      },
+      {
+        "id": "multi-month-highlight-botanical",
+        "profile": "calendar.multi-month",
+        "mode": "highlight",
+        "theme": "botanical"
+      },
+      {
+        "id": "multi-month-highlight-midnight",
+        "profile": "calendar.multi-month",
+        "mode": "highlight",
+        "theme": "midnight"
+      },
+      {
+        "id": "multi-month-highlight-monochrome",
+        "profile": "calendar.multi-month",
+        "mode": "highlight",
+        "theme": "monochrome"
+      },
+      {
+        "id": "multi-month-annotation-editorial",
+        "profile": "calendar.multi-month",
+        "mode": "annotation",
+        "theme": "editorial"
+      },
+      {
+        "id": "multi-month-annotation-modernist",
+        "profile": "calendar.multi-month",
+        "mode": "annotation",
+        "theme": "modernist"
+      },
+      {
+        "id": "multi-month-annotation-botanical",
+        "profile": "calendar.multi-month",
+        "mode": "annotation",
+        "theme": "botanical"
+      },
+      {
+        "id": "multi-month-annotation-midnight",
+        "profile": "calendar.multi-month",
+        "mode": "annotation",
+        "theme": "midnight"
+      },
+      {
+        "id": "multi-month-annotation-monochrome",
+        "profile": "calendar.multi-month",
+        "mode": "annotation",
+        "theme": "monochrome"
+      },
+      {
+        "id": "quarter-structure-editorial",
+        "profile": "calendar.quarter",
+        "mode": "structure",
+        "theme": "editorial"
+      },
+      {
+        "id": "quarter-structure-modernist",
+        "profile": "calendar.quarter",
+        "mode": "structure",
+        "theme": "modernist"
+      },
+      {
+        "id": "quarter-structure-botanical",
+        "profile": "calendar.quarter",
+        "mode": "structure",
+        "theme": "botanical"
+      },
+      {
+        "id": "quarter-structure-midnight",
+        "profile": "calendar.quarter",
+        "mode": "structure",
+        "theme": "midnight"
+      },
+      {
+        "id": "quarter-structure-monochrome",
+        "profile": "calendar.quarter",
+        "mode": "structure",
+        "theme": "monochrome"
+      },
+      {
+        "id": "quarter-highlight-editorial",
+        "profile": "calendar.quarter",
+        "mode": "highlight",
+        "theme": "editorial"
+      },
+      {
+        "id": "quarter-highlight-modernist",
+        "profile": "calendar.quarter",
+        "mode": "highlight",
+        "theme": "modernist"
+      },
+      {
+        "id": "quarter-highlight-botanical",
+        "profile": "calendar.quarter",
+        "mode": "highlight",
+        "theme": "botanical"
+      },
+      {
+        "id": "quarter-highlight-midnight",
+        "profile": "calendar.quarter",
+        "mode": "highlight",
+        "theme": "midnight"
+      },
+      {
+        "id": "quarter-highlight-monochrome",
+        "profile": "calendar.quarter",
+        "mode": "highlight",
+        "theme": "monochrome"
+      },
+      {
+        "id": "quarter-annotation-editorial",
+        "profile": "calendar.quarter",
+        "mode": "annotation",
+        "theme": "editorial"
+      },
+      {
+        "id": "quarter-annotation-modernist",
+        "profile": "calendar.quarter",
+        "mode": "annotation",
+        "theme": "modernist"
+      },
+      {
+        "id": "quarter-annotation-botanical",
+        "profile": "calendar.quarter",
+        "mode": "annotation",
+        "theme": "botanical"
+      },
+      {
+        "id": "quarter-annotation-midnight",
+        "profile": "calendar.quarter",
+        "mode": "annotation",
+        "theme": "midnight"
+      },
+      {
+        "id": "quarter-annotation-monochrome",
+        "profile": "calendar.quarter",
+        "mode": "annotation",
+        "theme": "monochrome"
+      },
+      {
+        "id": "half-year-structure-editorial",
+        "profile": "calendar.half-year",
+        "mode": "structure",
+        "theme": "editorial"
+      },
+      {
+        "id": "half-year-structure-modernist",
+        "profile": "calendar.half-year",
+        "mode": "structure",
+        "theme": "modernist"
+      },
+      {
+        "id": "half-year-structure-botanical",
+        "profile": "calendar.half-year",
+        "mode": "structure",
+        "theme": "botanical"
+      },
+      {
+        "id": "half-year-structure-midnight",
+        "profile": "calendar.half-year",
+        "mode": "structure",
+        "theme": "midnight"
+      },
+      {
+        "id": "half-year-structure-monochrome",
+        "profile": "calendar.half-year",
+        "mode": "structure",
+        "theme": "monochrome"
+      },
+      {
+        "id": "half-year-highlight-editorial",
+        "profile": "calendar.half-year",
+        "mode": "highlight",
+        "theme": "editorial"
+      },
+      {
+        "id": "half-year-highlight-modernist",
+        "profile": "calendar.half-year",
+        "mode": "highlight",
+        "theme": "modernist"
+      },
+      {
+        "id": "half-year-highlight-botanical",
+        "profile": "calendar.half-year",
+        "mode": "highlight",
+        "theme": "botanical"
+      },
+      {
+        "id": "half-year-highlight-midnight",
+        "profile": "calendar.half-year",
+        "mode": "highlight",
+        "theme": "midnight"
+      },
+      {
+        "id": "half-year-highlight-monochrome",
+        "profile": "calendar.half-year",
+        "mode": "highlight",
+        "theme": "monochrome"
+      },
+      {
+        "id": "half-year-annotation-editorial",
+        "profile": "calendar.half-year",
+        "mode": "annotation",
+        "theme": "editorial"
+      },
+      {
+        "id": "half-year-annotation-modernist",
+        "profile": "calendar.half-year",
+        "mode": "annotation",
+        "theme": "modernist"
+      },
+      {
+        "id": "half-year-annotation-botanical",
+        "profile": "calendar.half-year",
+        "mode": "annotation",
+        "theme": "botanical"
+      },
+      {
+        "id": "half-year-annotation-midnight",
+        "profile": "calendar.half-year",
+        "mode": "annotation",
+        "theme": "midnight"
+      },
+      {
+        "id": "half-year-annotation-monochrome",
+        "profile": "calendar.half-year",
+        "mode": "annotation",
+        "theme": "monochrome"
+      },
+      {
+        "id": "year-structure-editorial",
+        "profile": "calendar.year",
+        "mode": "structure",
+        "theme": "editorial"
+      },
+      {
+        "id": "year-structure-modernist",
+        "profile": "calendar.year",
+        "mode": "structure",
+        "theme": "modernist"
+      },
+      {
+        "id": "year-structure-botanical",
+        "profile": "calendar.year",
+        "mode": "structure",
+        "theme": "botanical"
+      },
+      {
+        "id": "year-structure-midnight",
+        "profile": "calendar.year",
+        "mode": "structure",
+        "theme": "midnight"
+      },
+      {
+        "id": "year-structure-monochrome",
+        "profile": "calendar.year",
+        "mode": "structure",
+        "theme": "monochrome"
+      },
+      {
+        "id": "year-highlight-editorial",
+        "profile": "calendar.year",
+        "mode": "highlight",
+        "theme": "editorial"
+      },
+      {
+        "id": "year-highlight-modernist",
+        "profile": "calendar.year",
+        "mode": "highlight",
+        "theme": "modernist"
+      },
+      {
+        "id": "year-highlight-botanical",
+        "profile": "calendar.year",
+        "mode": "highlight",
+        "theme": "botanical"
+      },
+      {
+        "id": "year-highlight-midnight",
+        "profile": "calendar.year",
+        "mode": "highlight",
+        "theme": "midnight"
+      },
+      {
+        "id": "year-highlight-monochrome",
+        "profile": "calendar.year",
+        "mode": "highlight",
+        "theme": "monochrome"
+      },
+      {
+        "id": "year-annotation-editorial",
+        "profile": "calendar.year",
+        "mode": "annotation",
+        "theme": "editorial"
+      },
+      {
+        "id": "year-annotation-modernist",
+        "profile": "calendar.year",
+        "mode": "annotation",
+        "theme": "modernist"
+      },
+      {
+        "id": "year-annotation-botanical",
+        "profile": "calendar.year",
+        "mode": "annotation",
+        "theme": "botanical"
+      },
+      {
+        "id": "year-annotation-midnight",
+        "profile": "calendar.year",
+        "mode": "annotation",
+        "theme": "midnight"
+      },
+      {
+        "id": "year-annotation-monochrome",
+        "profile": "calendar.year",
+        "mode": "annotation",
+        "theme": "monochrome"
+      },
+      {
+        "id": "edge-sunday-first",
+        "profile": "calendar.year",
+        "mode": "structure",
+        "theme": "botanical"
+      },
+      {
+        "id": "edge-two-months",
+        "profile": "calendar.multi-month",
+        "mode": "annotation",
+        "theme": "modernist"
+      },
+      {
+        "id": "edge-five-months",
+        "profile": "calendar.multi-month",
+        "mode": "highlight",
+        "theme": "midnight"
+      }
+    ],
+    "ciObservation": {
+      "runIds": [
+        49762428884,
+        49762406790
+      ],
+      "status": "queued at source audit; no outputs inspected"
+    },
+    "note": "Native references and fixture definitions are evidence for six existing R2 profiles. PNG/PDF derivatives are not duplicate specimens. TG06 cases are source-defined, not observed renders."
+  },
+  "temporalProfiles": [
+    {
+      "id": "calendar.day-card",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "day",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.day-folio",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "day",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.week-strip",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "week",
+      "layout": "period-strip"
+    },
+    {
+      "id": "calendar.week-grid",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "week",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.month-grid",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "month",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.month-folio",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "month",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.month-list",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "month",
+      "layout": "agenda-flow"
+    },
+    {
+      "id": "calendar.multi-month",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "range-of-months",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.quarter",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "quarter",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.half-year",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "half-year",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.year",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "year",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.year-day-matrix",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "year",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.year-week-grid",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "year",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.multi-year",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight"
+      ],
+      "context": "range-of-years",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.period-strip",
+      "anchor": "declared-period",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "period-range",
+      "layout": "period-strip"
+    },
+    {
+      "id": "calendar.period-grid",
+      "anchor": "declared-period",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "period-range",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.period-panels",
+      "anchor": "declared-period",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "period-range",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.radial-year",
+      "anchor": "month-or-day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "year",
+      "layout": "cyclic-layout"
+    },
+    {
+      "id": "calendar.radial-week",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "week",
+      "layout": "cyclic-layout"
+    },
+    {
+      "id": "calendar.day-hour-grid",
+      "anchor": "hour",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "day-or-nominal-day",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.day-agenda",
+      "anchor": "timed-entry",
+      "modes": [
+        "content"
+      ],
+      "context": "day-or-nominal-day",
+      "layout": "civil-time-lanes"
+    },
+    {
+      "id": "calendar.week-timetable",
+      "anchor": "timed-entry",
+      "modes": [
+        "content"
+      ],
+      "context": "week",
+      "layout": "civil-time-lanes"
+    },
+    {
+      "id": "calendar.multi-day-agenda",
+      "anchor": "timed-entry",
+      "modes": [
+        "content"
+      ],
+      "context": "range-of-days",
+      "layout": "civil-time-lanes"
+    },
+    {
+      "id": "calendar.agenda-list",
+      "anchor": "dated-or-timed-entry",
+      "modes": [
+        "content"
+      ],
+      "context": "range-of-days",
+      "layout": "agenda-flow"
+    },
+    {
+      "id": "clock.day-cycle",
+      "anchor": "time-or-time-range",
+      "modes": [
+        "highlight",
+        "annotation"
+      ],
+      "context": "nominal-day",
+      "layout": "cyclic-layout"
+    },
+    {
+      "id": "clock.analog",
+      "anchor": "time",
+      "modes": [
+        "structure"
+      ],
+      "context": "time",
+      "layout": "cyclic-layout"
+    },
+    {
+      "id": "clock.digital",
+      "anchor": "time",
+      "modes": [
+        "structure"
+      ],
+      "context": "time",
+      "layout": "agenda-flow"
+    },
+    {
+      "id": "clock.world",
+      "anchor": "local-time",
+      "modes": [
+        "structure"
+      ],
+      "context": "local-time-set",
+      "layout": "period-facets"
+    },
+    {
+      "id": "calendar.continuous-week-grid",
+      "anchor": "day",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "range-of-days",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.week-hour-matrix",
+      "anchor": "day-and-nominal-hour",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation",
+        "content"
+      ],
+      "context": "week-or-reference-week",
+      "layout": "period-grid"
+    },
+    {
+      "id": "calendar.layered-year-wheel",
+      "anchor": "nested-calendar-periods",
+      "modes": [
+        "structure",
+        "highlight",
+        "annotation"
+      ],
+      "context": "year",
+      "layout": "cyclic-layout"
+    }
+  ],
+  "cartography": {
+    "status": "planned-no-source-specimens",
+    "dataset": "Natural Earth",
+    "kernel": "D3 Geo"
+  }
+}

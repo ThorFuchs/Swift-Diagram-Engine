@@ -1,0 +1,132 @@
+schemaVersion: 0.2.0
+id: weighted-density-contours
+group: records
+family: density
+name: Weighted Density Contours
+status: draft
+semantics:
+  purpose: Show concentration of a weighted observation measure rather than raw sample count.
+  relations:
+  - weighted concentration
+  - mode
+  - density gradient
+  recommendWhen:
+  - Show concentration of a weighted observation measure rather than raw sample count.
+  avoidWhen:
+  - Weights lack a meaningful additive interpretation.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Independent coordinate
+          type: number
+        y:
+          description: Dependent coordinate
+          type: number
+        weight:
+          description: Nonnegative event weight
+          type: number
+          minimum: 0
+      required:
+      - x
+      - y
+      - weight
+  constraints:
+  - Weights nonnegative with positive total; comparable weight unit.
+  - Fixed projection/scale and bandwidth across comparisons; no physical density claim.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Screen-space weighted KDE; estimator validity and normalization to be qualified.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: Explicit xUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      yUnit:
+        description: Explicit yUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      weightUnit:
+        description: Explicit weightUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - weightUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      bandwidth:
+        type: number
+        default: 22
+        description: bandwidth; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: density.weighted-density-contours
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: D-marks-density-008
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/density
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/density
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - x: 0
+    y: 0
+    weight: 1
+  - x: 0.1
+    y: 0.2
+    weight: 3
+  - x: 2
+    y: 1.5
+    weight: 4
+  - x: 2.1
+    y: 1.6
+    weight: 2
+  context:
+    xUnit: score
+    yUnit: score
+    weightUnit: count
+  parameters:
+    bandwidth: 22
+  plotCode: 'Plot.plot({marks: [Plot.density(data,{x:"x",y:"y",weight:"weight",bandwidth:22,fill:"density"}),Plot.dot(data,{x:"x",y:"y",r:3})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

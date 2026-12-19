@@ -1,0 +1,171 @@
+schemaVersion: 0.2.0
+id: prepared-parallel-sets
+group: records
+family: categorical-flow
+name: Prepared Parallel Sets
+status: draft
+semantics:
+  purpose: Compare categorical paths through ordered stages with conserved flow width.
+  relations:
+  - ordered stages
+  - category membership
+  - conserved path width
+  recommendWhen:
+  - Compare categorical paths through ordered stages with conserved flow width.
+  avoidWhen:
+  - A graph with arbitrary links, losses or feedback requires a different flow contract.
+input:
+  sourceShape: List<Record> weighted categorical paths plus prepared stage intervals
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        path:
+          description: Stable path ID
+          type: string
+          minLength: 1
+        stage:
+          description: Stage ordinal
+          type: integer
+          minimum: 0
+        category:
+          description: Category at stage
+          type: string
+          minLength: 1
+        weight:
+          description: Path weight
+          type: number
+          exclusiveMinimum: 0
+        lower:
+          description: Lower layout coordinate
+          type: number
+          minimum: 0
+        upper:
+          description: Upper layout coordinate
+          type: number
+          minimum: 0
+      required:
+      - path
+      - stage
+      - category
+      - weight
+      - lower
+      - upper
+  constraints:
+  - Each path has one row for every ordered stage; common weight across stages.
+  - upper-lower equals path weight in all stages; per-stage bands disjoint and category segments contiguous.
+  - No inferred causal transfer or missing-flow normalization. Category labels/ordering supplied.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host builds conserved categorical band geometry; Plot renders ordered interval ribbons.
+    Not a native Sankey or parallel-sets layout.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      weightUnit:
+        description: Declared weightUnit
+        type: string
+        minLength: 1
+      layout:
+        description: Declared layout
+        type: string
+        minLength: 1
+      stagePolicy:
+        description: Declared stagePolicy
+        type: string
+        minLength: 1
+    required:
+    - weightUnit
+    - layout
+    - stagePolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: categorical-flow.prepared-parallel-sets
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-K-053
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-N-030
+    sourceId: observable-notebooks-2
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/notebooks-2-0
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/area
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - path: p1
+    stage: 0
+    category: Origin A
+    weight: 4
+    lower: 0
+    upper: 4
+  - path: p1
+    stage: 1
+    category: Mode X
+    weight: 4
+    lower: 2
+    upper: 6
+  - path: p1
+    stage: 2
+    category: Result L
+    weight: 4
+    lower: 0
+    upper: 4
+  - path: p2
+    stage: 0
+    category: Origin B
+    weight: 2
+    lower: 4
+    upper: 6
+  - path: p2
+    stage: 1
+    category: Mode X
+    weight: 2
+    lower: 0
+    upper: 2
+  - path: p2
+    stage: 2
+    category: Result M
+    weight: 2
+    lower: 4
+    upper: 6
+  context:
+    weightUnit: observations
+    layout: externally prepared conserved categorical bands
+    stagePolicy: ordered complete paths
+  parameters: {}
+  plotCode: 'const ordered=data.slice().sort((a,b)=>a.path.localeCompare(b.path)||a.stage-b.stage);
+
+    Plot.plot({x:{ticks:[0,1,2],label:"Stage"},y:{axis:null},marks:[Plot.areaY(ordered,{x:"stage",y1:"lower",y2:"upper",z:"path",fill:"path",fillOpacity:0.65}),Plot.text(ordered,{x:"stage",y:d=>(d.lower+d.upper)/2,text:"category",fontSize:10})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

@@ -1,0 +1,11 @@
+engine	host/layout evidence	proposal/export path	status and admission blocker
+plot	0.6.19 candidate; no admitted Swift host	Pin browser or equivalent explicit font-measurement path; local font faces before layout, same VectorKit bytes	HOLD: runtime architecture not selected
+vega-lite	README pinned X07B: JavaScriptCore SVG plus CoreText measurement	Trusted theme font family + common measured face service; inject VectorFontSet from exact bytes	HOLD: custom family/weight/coverage and theme precedence replay
+echarts	README pinned X07B: JavaScriptCore SSR SVG plus CoreText	Trusted textStyle/role fonts; measureText uses exact closure; inject VectorFontSet	HOLD: rich text/axis/legend font propagation, fallback and override replay
+antv-g2	README pinned X07B: JavaScriptCore G SVG, bundled font measures text	G2 theme/mark/guide fonts + shared font byte service; replace hardwired bundle via explicit options	HOLD: weight, actual face and text metrics replay
+mermaid	README pinned X07B: local WebKit; custom theme fontFamily	Trusted locally supplied FontFace from bytes before layout; await load and document.fonts.ready; export SVG text + same VectorFontSet	HOLD: WebKit font availability, grammar and HTML-label flattening, no network/CSS author injection
+plantuml	README pinned X07B: JavaScriptCore CoreText Liberation fonts, Graphviz bridge	Trusted FontName/style and shared byte provider; route exact fonts to measurement, Graphviz layout and VectorKit	HOLD: replace hardwired Liberation path and verify bridge metrics
+graphviz	README and SecurityAndLimits pinned X07B: graphviz-pure DOT; fontpath forbidden	Admit fontname only after investigating Rust text-measurer/host font injection; emit VectorKit font set	HOLD: cannot infer layout metrics from SVG fontname; preserve restrictions
+temporal-graphics	A0 native atlas tokens; shared font source not implemented	Alias roles resolve to exact face for native text provider; preserve atlas migration	HOLD: integrate parallel project after admission
+cartography	SC-R3 declaration; native planned	Shared face/metrics before label placement and collision/halo; language-aware fallback	HOLD: native font/label layout evidence
+color-graphics	CG-R1 declaration; native planned	Shared caption/title metrics with immutable swatch data	HOLD: native font and export path evidence

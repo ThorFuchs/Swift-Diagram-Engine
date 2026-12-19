@@ -1,0 +1,10 @@
+{
+  "status": "PASS_X06_DESIGN_CATALOGUE_METADATA_ONLY",
+  "semantic_models": 12,
+  "semantic_family_placements": 130,
+  "semantic_profiles": 294,
+  "historical_records_preserved": 730,
+  "supplemental_source_refs": 200,
+  "runtime_admission": false,
+  "render_replay": false
+}

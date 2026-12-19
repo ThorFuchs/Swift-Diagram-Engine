@@ -1,0 +1,129 @@
+schemaVersion: 0.1.0
+id: slope-comparison
+group: ordered-series
+family: rank-change
+name: Two-Endpoint Slope Chart
+status: draft
+semantics:
+  purpose: Compare change between exactly two ordered states for identifiable entities.
+  relations:
+  - paired position
+  - slope
+  - rank change
+  recommendWhen:
+  - Compare change between exactly two ordered states for identifiable entities.
+  avoidWhen:
+  - More than two stages with meaningful intermediate trajectory.
+input:
+  sourceShape: Ordered List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        entity:
+          description: Stable identity
+          type: string
+          minLength: 1
+        stage:
+          description: One of two ordered stages
+          type: string
+          minLength: 1
+        value:
+          description: Comparable value
+          type: number
+      required:
+      - entity
+      - stage
+      - value
+  constraints:
+  - Exactly two states per entity and a common value unit.
+  - Order of states must be explicit and identical.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      stageOrder:
+        description: Explicit stageOrder identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - stageOrder
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showMarkers:
+        type: boolean
+        default: true
+        description: showMarkers; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: rank-change.slope-comparison
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-129
+    title: Slope chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  - galleryId: PG-130
+    title: Slope chart II
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#area-line
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  notebookUrl: https://observablehq.com/@observablehq/plot-slope-chart
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - entity: A
+    stage: before
+    value: 3
+  - entity: A
+    stage: after
+    value: 5
+  - entity: B
+    stage: before
+    value: 6
+  - entity: B
+    stage: after
+    value: 4
+  context:
+    unit: score
+    stageOrder: before,after
+  parameters:
+    showMarkers: true
+  plotCode: Plot.plot({x:{domain:["before","after"]},marks:[Plot.line(data,{x:"stage",y:"value",z:"entity",stroke:"entity"}),Plot.dot(data,{x:"stage",y:"value",stroke:"entity"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

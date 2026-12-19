@@ -1,0 +1,31 @@
+{
+  "scope": "Pinned upstream source read; API behavior inspection, not execution",
+  "upstream": "observablehq/plot",
+  "ref": "v0.6.19",
+  "retrievedDate": "2026-12-15",
+  "files": [
+    {
+      "path": "src/marks/delaunay.js",
+      "blob": "57a927d22e9ed996ddd1b8dd859d29a615e474a3",
+      "lines": "214-246, 277-280",
+      "observation": "Voronoi initialization applies position scaling/projection before planar Delaunay computation; cell bounds use plotting frame dimensions.",
+      "url": "https://github.com/observablehq/plot/blob/v0.6.19/src/marks/delaunay.js"
+    },
+    {
+      "path": "src/projection.js",
+      "blob": "8dc01a0444d56fb3778469096801b267d15fe505",
+      "lines": "127-164, 252-270, 310-321",
+      "observation": "Named equal-earth projection supported; point-wise projection is applied for paired scale-associated x/y positions. Does not establish spherical Voronoi support.",
+      "url": "https://github.com/observablehq/plot/blob/v0.6.19/src/projection.js"
+    },
+    {
+      "path": "src/mark.js",
+      "blob": "d7af04524e2dd1a85d3f1a48c545e9aff2f4b1ef",
+      "lines": "114-134",
+      "observation": "Paired scale-associated coordinates may be projected before use by renderers.",
+      "url": "https://github.com/observablehq/plot/blob/v0.6.19/src/mark.js"
+    }
+  ],
+  "runtimeExecution": false,
+  "upstreamCodeCopied": false
+}

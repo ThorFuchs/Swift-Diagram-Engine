@@ -1,0 +1,1187 @@
+{
+  "status": "PASS_X02_BOUNDED_ROLE_CONTRACTS",
+  "baseline": "690d40d63f06ff2eef73fff483e796e4dff992c7",
+  "profiles": 7,
+  "galleryEvidence": 21,
+  "galleryMechanismNeighbors": 5,
+  "plotSpecimens": 143,
+  "counts": {
+    "positive": 28,
+    "schema-negative": 17,
+    "semantic-negative": 41,
+    "reference-witness": 13,
+    "reference-negative": 5,
+    "cross-profile-negative": 42
+  },
+  "totalCases": 146,
+  "byProfile": {
+    "swot-matrix": {
+      "positive": 4,
+      "schema-negative": 3,
+      "semantic-negative": 1,
+      "cross-profile-negative": 6
+    },
+    "cynefin-context-framework": {
+      "positive": 4,
+      "schema-negative": 3,
+      "semantic-negative": 3,
+      "cross-profile-negative": 6
+    },
+    "growth-share-matrix": {
+      "positive": 1,
+      "reference-witness": 5,
+      "semantic-negative": 4,
+      "reference-negative": 1,
+      "schema-negative": 2,
+      "cross-profile-negative": 6
+    },
+    "venn-membership-regions": {
+      "positive": 5,
+      "reference-witness": 2,
+      "semantic-negative": 3,
+      "schema-negative": 2,
+      "reference-negative": 3,
+      "cross-profile-negative": 6
+    },
+    "wardley-map": {
+      "positive": 4,
+      "reference-witness": 1,
+      "schema-negative": 3,
+      "semantic-negative": 12,
+      "cross-profile-negative": 6
+    },
+    "sequence-interaction": {
+      "positive": 6,
+      "schema-negative": 2,
+      "semantic-negative": 13,
+      "cross-profile-negative": 6
+    },
+    "packet-layout": {
+      "positive": 4,
+      "reference-witness": 5,
+      "schema-negative": 2,
+      "semantic-negative": 5,
+      "reference-negative": 1,
+      "cross-profile-negative": 6
+    }
+  },
+  "productionAdmitted": 0,
+  "renderingExecuted": false,
+  "sourceAdaptersImplemented": false,
+  "layoutSolverImplemented": false,
+  "storyBoardIncluded": false,
+  "cases": [
+    {
+      "profile": "swot-matrix",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "original-fixture",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "fixed-four-variable-0",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "fixed-four-variable-1",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "fixed-four-variable-2000",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "unknown-is-not-empty",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "fifth-role",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "null-role",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "duplicate-across-role",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_ENTRY_ID",
+      "observed": [
+        "DUPLICATE_ENTRY_ID"
+      ]
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "five-explicit-empty",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "fixed-five-variable-2000",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "missing-confusion",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "sixth-domain",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "unknown-domain-endpoint",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "duplicate-domain-entry",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_ENTRY_ID",
+      "observed": [
+        "DUPLICATE_ENTRY_ID"
+      ]
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "duplicate-transition-id",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_TRANSITION_ID",
+      "observed": [
+        "DUPLICATE_TRANSITION_ID"
+      ]
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "self-transition",
+      "kind": "semantic-negative",
+      "expected": "SELF_TRANSITION",
+      "observed": [
+        "SELF_TRANSITION"
+      ]
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "authored-cycle",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "raw-equality-high",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "wrong-assignment-high",
+      "kind": "semantic-negative",
+      "expected": "REGION_ASSIGNMENT",
+      "observed": [
+        "REGION_ASSIGNMENT"
+      ]
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "raw-equality-low",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "wrong-assignment-low",
+      "kind": "semantic-negative",
+      "expected": "REGION_ASSIGNMENT",
+      "observed": [
+        "REGION_ASSIGNMENT"
+      ]
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "four-near-threshold-quadrants",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "empty-observation-list-explicit-slots",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "duplicate-source-id",
+      "kind": "reference-negative",
+      "expected": "DUPLICATE_ENTRY_ID",
+      "observed": "REJECTED"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "negative-share",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "nonfinite-growth",
+      "kind": "semantic-negative",
+      "expected": "NONFINITE_NUMBER",
+      "observed": [
+        "NONFINITE_NUMBER"
+      ]
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "missing-region",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "signed-growth-zero-share",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "nonfinite-threshold",
+      "kind": "semantic-negative",
+      "expected": "NONFINITE_NUMBER",
+      "observed": [
+        "NONFINITE_NUMBER"
+      ]
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "exact-domain-2",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "inclusive-roundtrip-2",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "unordered-identities-2",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "exact-domain-3",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "inclusive-roundtrip-3",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "unordered-identities-3",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "unknown-set",
+      "kind": "semantic-negative",
+      "expected": "UNKNOWN_SET",
+      "observed": [
+        "INCOMPLETE_MEMBERSHIP_DOMAIN",
+        "UNKNOWN_SET"
+      ]
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "duplicate-region",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_COMBINATION",
+      "observed": [
+        "DUPLICATE_COMBINATION",
+        "INCOMPLETE_MEMBERSHIP_DOMAIN"
+      ]
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "outside-union",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "four-sets-unsupported",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "ambiguous-upstream-counts",
+      "kind": "reference-negative",
+      "expected": "UNKNOWN_COUNT_CONVENTION",
+      "observed": "REJECTED"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "inconsistent-inclusive-counts",
+      "kind": "reference-negative",
+      "expected": "INCONSISTENT_INCLUSIVE_COUNTS",
+      "observed": "REJECTED"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "incomplete-three-set-lattice",
+      "kind": "semantic-negative",
+      "expected": "INCOMPLETE_MEMBERSHIP_DOMAIN",
+      "observed": [
+        "INCOMPLETE_MEMBERSHIP_DOMAIN"
+      ]
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "pairwise-monotone-but-impossible-three-set-lattice",
+      "kind": "reference-negative",
+      "expected": "INCONSISTENT_INCLUSIVE_COUNTS",
+      "observed": "REJECTED"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "anchor-only",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "cycle-not-implicitly-forbidden",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "coordinate-endpoints",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "stage-boundary-next-stage",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "coordinate-outside-domain",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "missing-anchor",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "pipeline-held",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "nonmonotone-stage-breaks",
+      "kind": "semantic-negative",
+      "expected": "STAGE_BREAK_ORDER",
+      "observed": [
+        "STAGE_BREAK_ORDER"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "duplicate-node",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_NODE_ID",
+      "observed": [
+        "DUPLICATE_NODE_ID",
+        "UNKNOWN_EVOLUTION_COMPONENT",
+        "UNKNOWN_NODE"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "unknown-provider",
+      "kind": "semantic-negative",
+      "expected": "UNKNOWN_NODE",
+      "observed": [
+        "UNKNOWN_NODE"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "anchor-provider",
+      "kind": "semantic-negative",
+      "expected": "ANCHOR_AS_PROVIDER",
+      "observed": [
+        "ANCHOR_AS_PROVIDER",
+        "SELF_DEPENDENCY"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "duplicate-pair",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_DEPENDENCY_PAIR",
+      "observed": [
+        "DUPLICATE_DEPENDENCY_PAIR"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "self-dependency",
+      "kind": "semantic-negative",
+      "expected": "SELF_DEPENDENCY",
+      "observed": [
+        "SELF_DEPENDENCY"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "anchor-evolution",
+      "kind": "semantic-negative",
+      "expected": "UNKNOWN_EVOLUTION_COMPONENT",
+      "observed": [
+        "UNKNOWN_EVOLUTION_COMPONENT"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "nonforward-evolution",
+      "kind": "semantic-negative",
+      "expected": "NONFORWARD_EVOLUTION",
+      "observed": [
+        "NONFORWARD_EVOLUTION"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "duplicate-evolution",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_EVOLUTION",
+      "observed": [
+        "DUPLICATE_EVOLUTION"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "duplicate-dependency-id",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_DEPENDENCY_ID",
+      "observed": [
+        "DUPLICATE_DEPENDENCY_ID"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "nonfinite-coordinate",
+      "kind": "semantic-negative",
+      "expected": "NONFINITE_NUMBER",
+      "observed": [
+        "NONFINITE_NUMBER"
+      ]
+    },
+    {
+      "profile": "wardley-map",
+      "case": "equal-stage-breaks",
+      "kind": "semantic-negative",
+      "expected": "STAGE_BREAK_ORDER",
+      "observed": [
+        "STAGE_BREAK_ORDER"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "declared-empty-interaction",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "self-message",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "empty-alt-branch",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "nested-balanced-branch",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "parallel-held",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "missing-participants",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "duplicate-participant",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_PARTICIPANT",
+      "observed": [
+        "DUPLICATE_PARTICIPANT",
+        "UNKNOWN_PARTICIPANT"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "dangling-message",
+      "kind": "semantic-negative",
+      "expected": "UNKNOWN_PARTICIPANT",
+      "observed": [
+        "UNKNOWN_PARTICIPANT"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "duplicate-event-across-branches",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_EVENT_ID",
+      "observed": [
+        "DUPLICATE_EVENT_ID"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "one-alt-branch",
+      "kind": "semantic-negative",
+      "expected": "FRAGMENT_BRANCH_COUNT",
+      "observed": [
+        "FRAGMENT_BRANCH_COUNT"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "two-opt-branches",
+      "kind": "semantic-negative",
+      "expected": "FRAGMENT_BRANCH_COUNT",
+      "observed": [
+        "FRAGMENT_BRANCH_COUNT"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "duplicate-branch-label",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_BRANCH_LABEL",
+      "observed": [
+        "DUPLICATE_BRANCH_LABEL"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "unclosed-root-activation",
+      "kind": "semantic-negative",
+      "expected": "UNCLOSED_ACTIVATION",
+      "observed": [
+        "UNCLOSED_ACTIVATION"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "incorrect-close",
+      "kind": "semantic-negative",
+      "expected": "ACTIVATION_STACK_MISMATCH",
+      "observed": [
+        "ACTIVATION_STACK_MISMATCH",
+        "UNCLOSED_ACTIVATION"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "branch-leaks-activation",
+      "kind": "semantic-negative",
+      "expected": "FRAGMENT_ACTIVATION_IMBALANCE",
+      "observed": [
+        "FRAGMENT_ACTIVATION_IMBALANCE"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "branch-closes-inherited",
+      "kind": "semantic-negative",
+      "expected": "BRANCH_CLOSES_INHERITED_ACTIVATION",
+      "observed": [
+        "BRANCH_CLOSES_INHERITED_ACTIVATION"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "duplicate-activation-across-branches",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_ACTIVATION_ID",
+      "observed": [
+        "DUPLICATE_ACTIVATION_ID"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "note-references-declared-participants",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "dangling-note",
+      "kind": "semantic-negative",
+      "expected": "UNKNOWN_PARTICIPANT",
+      "observed": [
+        "UNKNOWN_PARTICIPANT"
+      ]
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "non-lifo-close",
+      "kind": "semantic-negative",
+      "expected": "ACTIVATION_STACK_MISMATCH",
+      "observed": [
+        "ACTIVATION_STACK_MISMATCH",
+        "UNCLOSED_ACTIVATION"
+      ]
+    },
+    {
+      "profile": "packet-layout",
+      "case": "input-order-not-offset-order",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "single-bit",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "2000-variable-fields",
+      "kind": "positive",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "wrap-1-preserves-exact-domain",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "wrap-7-preserves-exact-domain",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "wrap-16-preserves-exact-domain",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "wrap-32-preserves-exact-domain",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "wrap-64-preserves-exact-domain",
+      "kind": "reference-witness",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "zero-width",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "negative-offset",
+      "kind": "schema-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "overlap",
+      "kind": "semantic-negative",
+      "expected": "FIELD_OVERLAP",
+      "observed": [
+        "FIELD_OVERLAP"
+      ]
+    },
+    {
+      "profile": "packet-layout",
+      "case": "undeclared-gap",
+      "kind": "semantic-negative",
+      "expected": "UNCOVERED_BITS",
+      "observed": [
+        "UNCOVERED_BITS"
+      ]
+    },
+    {
+      "profile": "packet-layout",
+      "case": "past-frame",
+      "kind": "semantic-negative",
+      "expected": "FIELD_OUT_OF_RANGE",
+      "observed": [
+        "FIELD_OUT_OF_RANGE"
+      ]
+    },
+    {
+      "profile": "packet-layout",
+      "case": "trailing-gap",
+      "kind": "semantic-negative",
+      "expected": "UNCOVERED_BITS",
+      "observed": [
+        "UNCOVERED_BITS"
+      ]
+    },
+    {
+      "profile": "packet-layout",
+      "case": "duplicate-field",
+      "kind": "semantic-negative",
+      "expected": "DUPLICATE_FIELD_ID",
+      "observed": [
+        "DUPLICATE_FIELD_ID"
+      ]
+    },
+    {
+      "profile": "packet-layout",
+      "case": "zero-row-width",
+      "kind": "reference-negative",
+      "expected": "minimum",
+      "observed": "REJECTED"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "foreign-cynefin-context-framework",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "foreign-growth-share-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "foreign-venn-membership-regions",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "foreign-wardley-map",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "foreign-sequence-interaction",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "swot-matrix",
+      "case": "foreign-packet-layout",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "foreign-swot-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "foreign-growth-share-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "foreign-venn-membership-regions",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "foreign-wardley-map",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "foreign-sequence-interaction",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "cynefin-context-framework",
+      "case": "foreign-packet-layout",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "foreign-swot-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "foreign-cynefin-context-framework",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "foreign-venn-membership-regions",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "foreign-wardley-map",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "foreign-sequence-interaction",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "growth-share-matrix",
+      "case": "foreign-packet-layout",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "foreign-swot-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "foreign-cynefin-context-framework",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "foreign-growth-share-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "foreign-wardley-map",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "foreign-sequence-interaction",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "venn-membership-regions",
+      "case": "foreign-packet-layout",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "foreign-swot-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "foreign-cynefin-context-framework",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "foreign-growth-share-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "foreign-venn-membership-regions",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "foreign-sequence-interaction",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "wardley-map",
+      "case": "foreign-packet-layout",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "foreign-swot-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "foreign-cynefin-context-framework",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "foreign-growth-share-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "foreign-venn-membership-regions",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "foreign-wardley-map",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "sequence-interaction",
+      "case": "foreign-packet-layout",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "foreign-swot-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "foreign-cynefin-context-framework",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "foreign-growth-share-matrix",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "foreign-venn-membership-regions",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "foreign-wardley-map",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    },
+    {
+      "profile": "packet-layout",
+      "case": "foreign-sequence-interaction",
+      "kind": "cross-profile-negative",
+      "expected": "SCHEMA_REJECT",
+      "observed": "SCHEMA_REJECT"
+    }
+  ]
+}

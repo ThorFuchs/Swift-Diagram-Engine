@@ -1,0 +1,17 @@
+{
+  "status": "PASS_X03A_ENGINE_PORTFOLIO",
+  "engineEntries": 11,
+  "galleryEngines": 7,
+  "galleryExamples": 501,
+  "linkedLanguageEngines": 5,
+  "conditionalNotLinked": 1,
+  "existingGalleryPackages": 7,
+  "plotCatalogues": 1,
+  "temporalImplementationCandidates": 1,
+  "plannedCartography": 1,
+  "deferredPenrose": 1,
+  "plotSpecimens": 143,
+  "sourcePins": 18,
+  "productionAdmitted": 0,
+  "runtimeVerification": false
+}

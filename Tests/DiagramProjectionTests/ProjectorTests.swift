@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramCatalog
+import Diagrams
+import Foundation
+import Testing
+@testable import DiagramProjection
+
+private let shared = Result { try Projector.bundled() }
+private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")!
+
+@Suite struct ProjectorTests {
+    let projector: Projector
+
+    init() throws {
+        projector = try shared.get()
+    }
+
+    func example(theme: String = "midnight", parameters: JSONValue? = nil) throws -> ProjectionInput {
+        let specimen = try #require(projector.catalog.specimens(for: groupedColumn).first)
+        return ProjectionInput(selector: groupedColumn, data: specimen.example.data, context: specimen.example.context,
+                               parameters: parameters ?? specimen.example.parameters, theme: ["theme": theme])
+    }
+
+    @Test func bundledRecipesCoverTwoEngines() {
+        #expect(projector.engines(for: groupedColumn) == ["echarts", "plot", "vega-lite"])
+    }
+
+    @Test func projectsGroupedColumnOntoVegaLite() async throws {
+        let projection = try await projector.project(example(), engine: "vega-lite")
+        #expect(projection.request.language == .vegaLite)
+        #expect(projection.request.appearance == .dark)
+        let spec = try JSONValue(json: projection.request.source)
+        #expect(spec["background"] == .string("#222D36"))
+        #expect(spec["width"] == .number(640), "default filled in")
+        #expect(spec["data"]?["values"] == projector.catalog.specimen("grouped-column")?.example.data)
+        let color = try #require(spec["encoding"]?["color"])
+        #expect(color["scale"]?["domain"] == .array([.string("Direct"), .string("Partner")]))
+        #expect(color["scale"]?["range"] == .array(["#ACD2BD", "#B5D2F0", "#E9C382"].map(JSONValue.string)))
+        #expect(spec["encoding"]?["x"]?["sort"] == .array([.string("North"), .string("South")]))
+        #expect(spec["encoding"]?["y"]?["title"] == .string("count"))
+        #expect(spec["config"]?["font"] == .string("Liberation Sans"))
+    }
+
+    @Test func projectsGroupedColumnOntoECharts() async throws {
+        let projection = try await projector.project(example(), engine: "echarts")
+        #expect(projection.request.language == .echarts)
+        #expect(projection.request.chartSize == DiagramSize(width: 640, height: 360))
+        let option = try JSONValue(json: projection.request.source)
+        let series = try #require(option["series"]?.arrayValue)
+        #expect(series.map { $0["name"] } == [.string("Direct"), .string("Partner")])
+        // Values in declared category order: North, South.
+        #expect(series.map { $0["data"] } == [.array([.number(14), .number(11)]), .array([.number(9), .number(17)])])
+        #expect(option["xAxis"]?["data"] == .array([.string("North"), .string("South")]))
+        #expect(option["backgroundColor"] == .string("#222D36"))
+        #expect(option["color"]?.arrayValue?.count == 3)
+    }
+
+    @Test func projectsGroupedColumnOntoPlot() async throws {
+        let projection = try await projector.project(example(), engine: "plot")
+        #expect(projection.request.language == DiagramLanguage(id: "observable-plot"))
+        let spec = try JSONValue(json: projection.request.source)
+        #expect(spec["fx"]?["domain"] == .array([.string("North"), .string("South")]))
+        #expect(spec["color"]?["range"] == .array(["#ACD2BD", "#B5D2F0", "#E9C382"].map(JSONValue.string)))
+        #expect(spec["style"]?["background"] == .string("#222D36"))
+        #expect(spec["data"]?["rows"] == projector.catalog.specimen("grouped-column")?.example.data)
+        #expect(spec["marks"]?.arrayValue?.first?["mark"] == .string("barY"))
+    }
+
+    @Test func themeAndParametersChangeTheSource() async throws {
+        let light = try await projector.project(example(theme: "editorial", parameters: .object(["showLegend": .bool(false), "grid": .bool(false)])),
+                                                engine: "echarts")
+        #expect(light.request.appearance == .light)
+        let option = try JSONValue(json: light.request.source)
+        #expect(option["backgroundColor"] == .string("#F7F2E8"))
+        #expect(option["legend"]?["show"] == .bool(false))
+        #expect(option["yAxis"]?["splitLine"]?["show"] == .bool(false))
+
+        let spec = try JSONValue(json: try await projector.project(example(theme: "editorial", parameters: .object(["showLegend": .bool(false)])),
+                                                                   engine: "vega-lite").request.source)
+        #expect(spec["encoding"]?["color"]?["legend"] == .null)
+    }
+
+    @Test func labelsAreEscapedByTheJSONFilter() async throws {
+        var input = try example()
+        let label = #"Nord "Ost" \ 1"#
+        input.data = .array([.object(["category": .string(label), "segment": .string("Direct"), "value": .number(1.5)])])
+        input.context = .object(["categoryOrder": .array([.string(label)]), "segmentOrder": .array([.string("Direct")]),
+                                 "unit": .string("€")])
+        for engine in ["vega-lite", "echarts", "plot"] {
+            let source = try await projector.project(input, engine: engine).request.source
+            let parsed = try JSONValue(json: source)
+            #expect(source.contains("1.5"))
+            if engine == "echarts" { #expect(parsed["xAxis"]?["data"] == .array([.string(label)])) }
+        }
+    }
+
+    @Test func rejectsWhatItCannotProject() async throws {
+        var input = try example()
+        input.data = .array([.object(["category": .string("North"), "value": .number(1)])])
+        await #expect(throws: ProjectionError.self) { try await projector.project(input, engine: "vega-lite") }
+        do {
+            _ = try await projector.project(input, engine: "vega-lite")
+        } catch ProjectionError.invalidPayload(let violations) {
+            #expect(violations.contains { $0.path == "data[0]" })
+        }
+
+        await #expect(throws: ProjectionError.noRecipe(specimen: "grouped-column", engine: "graphviz")) {
+            try await projector.project(example(), engine: "graphviz")
+        }
+        var withTemporal = projector
+        withTemporal.recipes.add(try Recipe(specimen: "grouped-column", engine: "temporal-graphics", source: "{}"))
+        await #expect(throws: ProjectionError.engineHasNoLanguage("temporal-graphics")) {
+            try await withTemporal.project(example(), engine: "temporal-graphics")
+        }
+        await #expect(throws: ProjectionError.unknownSelector("a/b/c")) {
+            try await projector.project(ProjectionInput(selector: ProfileSelector("a/b/c")!, data: .array([])), engine: "echarts")
+        }
+    }
+}

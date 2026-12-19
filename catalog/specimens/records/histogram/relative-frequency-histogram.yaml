@@ -1,0 +1,132 @@
+schemaVersion: 0.2.0
+id: relative-frequency-histogram
+group: records
+family: histogram
+name: Relative-Frequency Histogram
+status: draft
+semantics:
+  purpose: Compare shapes of groups of different sample sizes using within-group probability mass per
+    bin.
+  relations:
+  - aligned intervals
+  - normalized probability mass
+  - distribution shape
+  recommendWhen:
+  - Compare shapes of groups of different sample sizes using within-group probability mass per bin.
+  avoidWhen:
+  - Absolute sample count or unequal bin widths carry crucial meaning.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        lo:
+          description: Inclusive bin start
+          type: number
+        hi:
+          description: Exclusive bin end
+          type: number
+        group:
+          description: Population identity
+          type: string
+          minLength: 1
+        fraction:
+          description: Within-group mass
+          type: number
+          minimum: 0
+          maximum: 1
+      required:
+      - lo
+      - hi
+      - group
+      - fraction
+  constraints:
+  - Equal width disjoint common bins; each group's fractions sum to one.
+  - All groups use same interval closure and denominator convention.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller produces normalized masses using common bin definitions.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      opacity:
+        type: number
+        minimum: 0
+        default: 0.42
+        description: opacity; numeric drawing or estimator setting.
+        maximum: 1
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: histogram.relative-frequency-histogram
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: D-features-transforms-005
+    sourceId: api-features
+    sourceUrl: https://observablehq.github.io/plot/features/transforms
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/rect
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - lo: 0
+    hi: 1
+    group: A
+    fraction: 0.4
+  - lo: 1
+    hi: 2
+    group: A
+    fraction: 0.6
+  - lo: 0
+    hi: 1
+    group: B
+    fraction: 0.7
+  - lo: 1
+    hi: 2
+    group: B
+    fraction: 0.3
+  context:
+    unit: declared-common-unit
+  parameters:
+    opacity: 0.42
+  plotCode: Plot.plot({y:{percent:true},color:{legend:true},marks:[Plot.rectY(data,{x1:"lo",x2:"hi",y:"fraction",fill:"group",fillOpacity:.42})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

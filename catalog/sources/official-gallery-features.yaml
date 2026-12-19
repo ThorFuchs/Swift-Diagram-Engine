@@ -1,0 +1,174 @@
+schemaVersion: 0.1.0
+status: draft
+features:
+- id: background-and-images
+  status: candidate
+  purpose: Compose a trusted point glyph or spatial reference layer without changing the primary role
+    contract.
+  galleryIds:
+  - PG-013
+- id: dodge-and-labels
+  status: candidate
+  purpose: Reduce overlap while preserving the original encoded position or documenting displacement.
+  galleryIds:
+  - PG-023
+  - PG-026
+- id: faceting
+  status: candidate
+  purpose: Divide data into comparable panels with explicit shared or independent scale policy.
+  galleryIds:
+  - PG-031
+  - PG-032
+  - PG-120
+- id: ordering
+  status: candidate
+  purpose: Declare stable category, series, drawing and stack order for meaningful comparisons and occlusion.
+  galleryIds:
+  - PG-035
+  - PG-109
+- id: scale-and-interval
+  status: candidate
+  purpose: Select explicit scale domain, scale type and interval semantics without changing the selected
+    recipe.
+  galleryIds:
+  - PG-052
+- id: gradient-and-color
+  status: candidate
+  purpose: Encode a declared variable or emphasize a mark through a legend-governed scale.
+  galleryIds:
+  - PG-090
+- id: projection
+  status: candidate
+  purpose: Map coordinate domains to screen coordinates with explicit clipping and metric limitations.
+  galleryIds:
+  - PG-140
+  - PG-142
+- id: axis-presentation
+  status: candidate
+  purpose: Format readable axis ticks, labels, units and guides; keep axis meaning intact.
+  galleryIds:
+  - PG-191
+  - PG-192
+  - PG-193
+  - PG-194
+  - PG-195
+  - PG-196
+- id: pointer-and-crosshair
+  status: candidate
+  purpose: Locate and highlight selected marks using explicit nearest-target semantics.
+  galleryIds:
+  - PG-206
+  - PG-207
+  - PG-208
+  - PG-209
+  - PG-210
+  - PG-211
+  - PG-213
+  - PG-214
+- id: annotations
+  status: candidate
+  purpose: Attach explanatory references, labels or notes to declared data or coordinates.
+  galleryIds:
+  - PG-216
+- id: tips
+  status: candidate
+  purpose: Present supplementary data roles on selectable marks with explicit precision and formatting.
+  galleryIds:
+  - PG-217
+  - PG-218
+  - PG-219
+  - PG-220
+holds:
+- id: image-dodge
+  status: needs-notebook-review
+  galleryIds:
+  - PG-014
+  questions:
+  - Combined identity images and collision handling need asset and dodge contracts.
+- id: creative-text-layout
+  status: needs-notebook-review
+  galleryIds:
+  - PG-024
+  - PG-025
+  questions:
+  - Spiral typography needs a separate text-layout objective and rules.
+  - Text-only poetic composition is not yet a quantitative chart contract.
+- id: stem-and-leaf
+  status: needs-notebook-review
+  galleryIds:
+  - PG-027
+  questions:
+  - Exact Gallery title differs from target slug; do not assume conventional histogram or stem/leaf decomposition.
+- id: geographic-extent
+  status: needs-notebook-review
+  galleryIds:
+  - PG-085
+  questions:
+  - Boundary bounding boxes need separate geometry approximation and CRS contract.
+- id: horizon-folding
+  status: needs-notebook-review
+  galleryIds:
+  - PG-106
+  - PG-107
+  questions:
+  - Signed folded bands require fold count, baseline and magnitude legend contract.
+  - Alternative horizon fold layout should share a qualified horizon contract.
+- id: geodesic-path
+  status: needs-notebook-review
+  galleryIds:
+  - PG-125
+  questions:
+  - Spherical line segment interpolation and varying stroke require geographic path semantics.
+- id: traffic-pattern
+  status: needs-notebook-review
+  galleryIds:
+  - PG-138
+  questions:
+  - Sorted temporal groups need code-level check for the exact independent and comparison roles.
+- id: bivariate-choropleth
+  status: needs-notebook-review
+  galleryIds:
+  - PG-154
+  questions:
+  - Two independently classified variables and a bivariate legend need their own schema.
+- id: geographic-field-contours
+  status: needs-notebook-review
+  galleryIds:
+  - PG-155
+  - PG-175
+  - PG-177
+  questions:
+  - GeoTIFF CRS, raster sampling and projected contour geometry need explicit joint contract.
+  - Projection and scalar field coordinate system distinguish from planar isolines.
+  - Geophysical scalar field on sphere requires coordinate and interpolation contract.
+- id: astronomical-glyphs
+  status: needs-notebook-review
+  galleryIds:
+  - PG-161
+  questions:
+  - Moon phase glyphs encode cyclic state and geometry; separate specialty candidate.
+- id: spike-map
+  status: needs-notebook-review
+  galleryIds:
+  - PG-162
+  questions:
+  - Spike height versus proportional symbol area requires projected local height and baseline contract.
+- id: spherical-voronoi
+  status: needs-notebook-review
+  galleryIds:
+  - PG-201
+  - PG-202
+  - PG-203
+  - PG-204
+  questions:
+  - Geographic nearest-site regions require explicit planar vs spherical distance.
+  - Store catchments are geometric partitions, not observed service territories.
+  - Centroid derivation and geographic metric must be preserved.
+  - Comparison explicitly distinguishes metric; no silent approximation.
+nativeRouting:
+  calendar-engine:
+    purpose: Native Foundation and Rhoe temporal calendar/interval model; no JavaScript calendar arithmetic
+      in Plot contract.
+  geo-engine:
+    purpose: Native geometry/topology and projection context from the dedicated Geo engine; no replacement
+      by Plot.

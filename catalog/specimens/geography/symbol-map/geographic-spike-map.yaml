@@ -1,0 +1,126 @@
+schemaVersion: 0.2.0
+id: geographic-spike-map
+group: geography
+family: symbol-map
+name: Geographic Spike Map
+status: draft
+semantics:
+  purpose: Compare nonnegative site magnitudes by height above projected geographic anchors.
+  relations:
+  - position
+  - screen-space length
+  - magnitude
+  recommendWhen:
+  - Compare nonnegative site magnitudes by height above projected geographic anchors.
+  avoidWhen:
+  - True altitude, vector direction or geographically normalized rate is primary.
+input:
+  sourceShape: Place-associated List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        lon:
+          description: WGS84 longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        lat:
+          description: WGS84 latitude
+          type: number
+          minimum: -90
+          maximum: 90
+        value:
+          description: Nonnegative measure
+          type: number
+          minimum: 0
+      required:
+      - lon
+      - lat
+      - value
+  constraints:
+  - Geographic coordinate and projection explicit; magnitude uses fixed common unit.
+  - Spike length is screen-space, not physical geographic altitude.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      coordinateSystem:
+        description: Explicit coordinateSystem identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - coordinateSystem
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showLegend:
+        type: boolean
+        default: true
+        description: showLegend; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: symbol-map.geographic-spike-map
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: D-marks-vector-003
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/vector
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/vector
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - lon: -5
+    lat: 48
+    value: 3
+  - lon: 10
+    lat: 50
+    value: 12
+  - lon: 18
+    lat: 44
+    value: 7
+  context:
+    coordinateSystem: WGS84
+    unit: count
+  parameters:
+    showLegend: true
+  plotCode: Plot.plot({projection:{type:"equal-earth"},marks:[Plot.sphere(),Plot.spike(data,{x:"lon",y:"lat",length:"value",fill:"#538ca0",stroke:"#375e6f"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

@@ -1,0 +1,136 @@
+schemaVersion: 0.2.0
+id: sampled-function-curve
+group: fields
+family: function-curve
+name: Sampled Function Curve
+status: draft
+semantics:
+  purpose: Show behavior of an explicitly identified mathematical function over a sampled one-dimensional
+    domain.
+  relations:
+  - function value
+  - slope
+  - domain
+  recommendWhen:
+  - Show behavior of an explicitly identified mathematical function over a sampled one-dimensional domain.
+  avoidWhen:
+  - Samples are unrelated observations or unqualified interpolation would hide discontinuities.
+input:
+  sourceShape: Sampled field; explicitly indexed records
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: Sampled argument
+          type: number
+        value:
+          description: Sampled function output
+          type: number
+      required:
+      - x
+      - value
+  constraints:
+  - Distinct increasing x; all values derive from the same declared function and domain/execution context.
+  - Sampling error and discontinuities must be explicit; no arbitrary expression execution.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller supplies function samples; source examples are model and sampled-function
+    inspiration, not a native function-curve API.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      functionIdentity:
+        description: Explicit functionIdentity identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      xUnit:
+        description: Explicit xUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      valueUnit:
+        description: Explicit valueUnit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      sampling:
+        description: Explicit sampling identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - functionIdentity
+    - xUnit
+    - valueUnit
+    - sampling
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      showSampleSites:
+        type: boolean
+        default: true
+        description: showSampleSites; presentation option.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: function-curve.sampled-function-curve
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-039
+    sourceId: plot-example-collection
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/plot-examples
+    role: direct-inspiration
+  - occurrenceId: D-marks-raster-012
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/raster
+    role: supporting-primitive
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - x: 0
+    value: 0
+  - x: 0.5
+    value: 0.25
+  - x: 1
+    value: 1
+  - x: 1.5
+    value: 2.25
+  - x: 2
+    value: 4
+  context:
+    functionIdentity: square
+    xUnit: dimensionless
+    valueUnit: dimensionless
+    sampling: regular step 0.5
+  parameters:
+    showSampleSites: true
+  plotCode: 'Plot.plot({marks: [Plot.line(data,{x:"x",y:"value",stroke:"#427e93"}),Plot.dot(data,{x:"x",y:"value",r:3})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.

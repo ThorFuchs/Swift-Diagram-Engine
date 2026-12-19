@@ -1,0 +1,112 @@
+schemaVersion: 0.1.0
+id: ordinal-strip-plot
+group: records
+family: dot
+name: Ordinal Strip Plot
+status: draft
+semantics:
+  purpose: Expose individual quantitative values within ordered categories.
+  relations:
+  - position
+  - ordinal membership
+  - dispersion
+  recommendWhen:
+  - Expose individual quantitative values within ordered categories.
+  avoidWhen:
+  - Only one aggregate per category is available.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Ordered group
+          type: string
+          minLength: 1
+        value:
+          description: Individual observation
+          type: number
+      required:
+      - category
+      - value
+  constraints:
+  - One row per observation; retain repeated values.
+  - Category order must be declared by the consumer.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      dotRadius:
+        type: number
+        default: 3
+        description: dotRadius; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: dot.ordinal-strip-plot
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-007
+    title: Scatterplot with ordinal dimension
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#dot-image-text
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  notebookUrl: https://observablehq.com/@observablehq/plot-scatterplot-with-ordinal-dimension
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - category: early
+    value: 2
+  - category: early
+    value: 3
+  - category: later
+    value: 5
+  - category: later
+    value: 7
+  context:
+    unit: declared-common-unit
+  parameters:
+    dotRadius: 3
+  plotCode: 'Plot.plot({marks: [Plot.dot(data,{x:"value",y:"category",stroke:"#377c91"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.
