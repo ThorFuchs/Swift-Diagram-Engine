@@ -216,6 +216,10 @@ run uploads them as `evidence-apple` and `evidence-linux`.
 - Gap 3: the Plot recipe subtracts Swift-Plot's one-row legend (38 pt) from
   the requested height; the projected-path test now requires 640 × 360 pt on
   every backend.
+- Gap 6: the Graphviz adapter reports `+swift-diagram-engine.1`; persisted
+  caches keyed by the old label miss once.
+- The runtime takes an optional `renderTimeout`; a render past it fails as a
+  transient backend failure and is never cached.
 
 ## Shared contract decisions needed
 

@@ -46,6 +46,12 @@ public final class DiagramRuntime {
     public private(set) var statistics = Statistics()
     /// The most renders that run at once; further renders wait.
     public let maximumConcurrentRenders: Int
+    /// How long one render may take once it runs, or nil for no limit. A
+    /// render past it is cancelled and fails as a transient
+    /// ``DiagramFailure/backendFailure(_:)``, so it is never cached. A
+    /// backend that ignores cancellation keeps its render slot until it
+    /// returns.
+    public let renderTimeout: Duration?
 
     private var cache: ArtworkCache
     private var flights: [DiagramRenderKey: Flight] = [:]
@@ -54,7 +60,9 @@ public final class DiagramRuntime {
     private var queue: [CheckedContinuation<Void, Never>] = []
 
     public init(registry: DiagramRegistry, capabilities: [BackendCapability] = [],
-                cacheLimits: ArtworkCache.Limits = .standard, maximumConcurrentRenders: Int = 2) {
+                cacheLimits: ArtworkCache.Limits = .standard, maximumConcurrentRenders: Int = 2,
+                renderTimeout: Duration? = nil) {
+        self.renderTimeout = renderTimeout
         self.registry = registry
         self.capabilities = capabilities
         self.cache = ArtworkCache(limits: cacheLimits)
@@ -146,6 +154,10 @@ public final class DiagramRuntime {
 
     // MARK: - Internals
 
+    @MainActor private final class TimeoutFlag {
+        var fired = false
+    }
+
     @MainActor private final class Flight {
         var task: Task<Void, Never>?
         var waiters: [Int: CheckedContinuation<DiagramArtwork, any Error>] = [:]
@@ -157,7 +169,21 @@ public final class DiagramRuntime {
         defer { release() }
         do {
             try Task.checkCancellation()
-            return .success(try await registry.render(request))
+            guard let timeout = renderTimeout else { return .success(try await registry.render(request)) }
+            let registry = self.registry
+            let work = Task { @MainActor in try await registry.render(request) }
+            let clock = TimeoutFlag()
+            let timer = Task { @MainActor in
+                try await Task.sleep(for: timeout)
+                clock.fired = true
+                work.cancel()
+            }
+            defer { timer.cancel() }
+            do {
+                return .success(try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() })
+            } catch is CancellationError where clock.fired {
+                throw DiagramError.engine("the render took longer than \(timeout)")
+            }
         } catch {
             return .failure(error)
         }

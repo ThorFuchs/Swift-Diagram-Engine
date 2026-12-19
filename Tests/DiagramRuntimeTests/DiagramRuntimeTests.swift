@@ -215,4 +215,23 @@ struct DiagramRuntimeTests {
         for task in tasks { _ = try await task.value }
         #expect(engine.renders == 3)
     }
+
+    @Test func slowRendersTimeOutAndStayUncached() async throws {
+        let runtime = DiagramRuntime(registry: try DiagramRegistry([
+            DiagramRegistry.Registration(descriptor: ScriptedEngine.descriptor) { [engine] in engine },
+        ]), renderTimeout: .milliseconds(30))
+        engine.held = true
+        do {
+            _ = try await runtime.render(request("slow"))
+            Issue.record("no timeout")
+        } catch let error as DiagramRenderError {
+            #expect(error.failure.isTransient)
+            #expect(error.request.source == "slow")
+        }
+        #expect(engine.cancelled == 1, "the backend's render was cancelled")
+        #expect(runtime.cached(request("slow")) == nil)
+        engine.held = false
+        _ = try await runtime.render(request("slow"))
+        #expect(engine.renders == 2)
+    }
 }

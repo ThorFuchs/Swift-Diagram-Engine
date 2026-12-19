@@ -13,7 +13,7 @@ import GraphViz
 public final class GraphvizDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
         language: .graphviz, displayName: "Graphviz",
-        engineVersion: "graphviz-\(GraphvizEngine.graphvizVersion)+swift-diagrams.1",
+        engineVersion: "graphviz-\(GraphvizEngine.graphvizVersion)+swift-diagram-engine.1",
         upstreamVersion: GraphvizEngine.graphvizVersion,
         package: "Swift-GraphViz", fenceNames: ["dot", "graphviz"], fileExtensions: ["dot", "gv"],
         sourceFormat: .text, maximumSourceLength: GraphvizEngine.maximumSourceLength,
