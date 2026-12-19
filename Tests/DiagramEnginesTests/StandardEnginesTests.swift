@@ -170,7 +170,10 @@ struct StandardEnginesTests {
             let request = DiagramRequest(language: language, source: source, style: Self.documentStyle)
             let artwork = try await registry.render(request)
             #expect(artwork.svg != plain.svg, "\(language) ignored the style")
-            let svg = artwork.svg.lowercased()
+            guard let svg = artwork.svg?.lowercased() else {
+                #expect(artwork.pdf != plain.pdf, "\(language) ignored the style")
+                continue
+            }
             let ink = ["#1d2b3a", "rgb(29,43,58)", "rgb(29, 43, 58)"]
             let line = ["#7a8794", "rgb(122,135,148)", "rgb(122, 135, 148)"]
             let accent = ["#0b6e75", "rgb(11,110,117)", "rgb(11, 110, 117)"]
