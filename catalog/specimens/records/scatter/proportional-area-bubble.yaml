@@ -1,0 +1,142 @@
+schemaVersion: 0.1.0
+id: proportional-area-bubble
+group: records
+family: scatter
+name: Proportional Area Bubble
+status: draft
+semantics:
+  purpose: Show an independent nonnegative magnitude in addition to two quantitative coordinates.
+  relations:
+  - paired positions
+  - relative symbol area
+  - third quantitative dimension
+  recommendWhen:
+  - Three measurement fields; area encodes independent size.
+  avoidWhen:
+  - Negative size or comparing radii as direct magnitudes.
+  - Severe occlusion masks observations.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - y
+      - size
+      properties:
+        x:
+          type: number
+          description: Established quantitative x coordinate.
+        y:
+          type: number
+          description: Established quantitative y coordinate.
+        size:
+          type: number
+          description: Nonnegative quantity to encode by circle area.
+          minimum: 0
+  constraints:
+  - Established coordinates and nonnegative size in common size unit; zero size is invisible and must
+    be disclosed if present.
+  - Area, not radius, is proportional to size; explicitly controlled size scale.
+  qualification: Constraints supplement the structural JSON Schema and need semantic validation before
+    implementation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - xUnit
+    - yUnit
+    - sizeUnit
+    properties:
+      xUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      yUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+      sizeUnit:
+        type: string
+        minLength: 1
+        description: Declared unit identity; use an explicit dimensionless identifier when appropriate.
+          No conversion implied.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Plot outer width in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Plot outer height in pixels.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      grid:
+        type: boolean
+        description: Display value-axis grid lines.
+        default: true
+      maximumRadius:
+        type: integer
+        description: Radius in pixels for the maximum observed positive size.
+        minimum: 1
+        maximum: 80
+        default: 18
+  semantics: Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change
+    the declared specimen identity.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: scatter.xy
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-006
+    title: Proportional symbol scatterplot
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#dot-image-text
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: Reference only; example code and fixture are newly authored, not copied from a notebook.
+  notebookUrl: https://observablehq.com/d/0eea39a6333b0514
+example:
+  data:
+  - x: 3
+    y: 8
+    size: 5
+  - x: 7
+    y: 14
+    size: 20
+  - x: 11
+    y: 10
+    size: 45
+  - x: 13
+    y: 17
+    size: 32
+  parameters: {}
+  plotCode: |-
+    Plot.plot({grid: true, r: {type: "sqrt", domain: [0, 45], range: [0, 18]}, marks: [
+      Plot.dot(data, {x: "x", y: "y", r: "size", fill: "#668fb5", fillOpacity: 0.6})
+    ]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed API invocation; assumes Plot and the example data binding are available.
+  - The domain maximum is fixed to the synthetic fixture; generic size-domain selection is deferred.
+  context:
+    xUnit: cm
+    yUnit: kg
+    sizeUnit: count

@@ -1,0 +1,1397 @@
+schemaVersion: 2
+status: x06-scope-design-baseline-not-runtime-admitted
+base: catalog/unified-x05/taxonomy.yaml
+policy: Canonical selector = semantic model / family / conceptual profile. Models describe primary data relation; families
+  describe communication intent under that relation; profiles specify a bounded input and projection. Engine, specimen, recipe,
+  locale, theme, orientation, decoration and technical realization are orthogonal. Auxiliary lanes are not semantic models.
+  Reused bare IDs are not globally unique selectors.
+groups:
+- model: keyed-measures
+  classification: semantic-model
+  definition:
+    id: keyed-measures
+    name: Values & Keyed Measures
+    purpose: Compare one or more measures, estimates or quantities associated with caller-selected identities or components.
+    relations: Identity to measure; relative magnitude; additive composition; explicit comparative roles.
+    qualification: Stable keys, comparable units, explicit reducer/denominator and category order; no inferred continuity.
+    carrierCandidates:
+    - Scalar
+    - Dictionary
+    - List of values
+    - List of tuples
+    - List of records
+    - Tensor with explicit role binding
+    selectionBoundary: Choose when key-associated quantities are the primary relation; not every record is a measure or every
+      keyed series a categorical chart.
+  families:
+  - id: bar
+    name: Bar / Column
+    purpose: Compare quantitative magnitudes across discrete categories.
+    qualification: Comparable unit; baseline zero by default; category identity and order.
+    origin: plot-r3a1
+    profiles:
+    - diverging-bar
+    - diverging-stacked-bar
+    - faceted-category-column
+    - grouped-column
+    - horizontal-ranked-bar
+    - horizontal-stacked-composition
+    - horizontal-stacked-proportion
+    - overlapping-category-bars
+    - pictorial-magnitude-bar
+    - population-pyramid
+    - stacked-absolute-column
+    - stacked-proportion-column
+    - vertical-category-column
+  - id: bullet
+    name: Bullet Graph
+    purpose: Compare an actual measure against a target and contextual range.
+    qualification: Same units; ordered ranges and valid target.
+    origin: plot-r3a1
+    profiles:
+    - target-bullet
+  - id: composition
+    name: Pie / Donut
+    purpose: Show mutually exclusive parts of a single whole.
+    qualification: Nonnegative parts, positive whole, explicit completeness and denominator; engine support pending.
+    origin: plot-r3a1
+    profiles:
+    - concentric-ring-composition
+    - radial-part-to-whole
+  - id: dot
+    name: Dot Plot / Lollipop
+    purpose: Compare category values using aligned locations with optional stems.
+    qualification: Comparable values and explicit category order.
+    origin: plot-r3a1
+    profiles:
+    - category-change-arrow
+    - category-dot
+    - category-range-comparison
+    - lollipop-comparison
+    - point-interval-estimate
+  - id: gauge
+    name: Gauge / progress
+    purpose: Show a magnitude or progress against a bounded reference domain.
+    qualification: Value, lower/upper reference, units and overflow policy; ring or liquid marks do not change the relation.
+    origin: x04-candidate
+    profiles:
+    - bounded-value-gauge
+    - concentric-progress-rings
+    - liquid-fill-gauge
+  - id: marimekko
+    name: Marimekko
+    purpose: Show composition across unequal-sized groups.
+    qualification: Nonnegative jointly additive measures and shared whole.
+    origin: plot-r3a1
+    profiles:
+    - marimekko
+  - id: polar-area
+    name: Polar Area / Rose
+    purpose: Compare measures in ordered, equally angled radial sectors whose area scales with magnitude.
+    qualification: Require fixed angular widths, zero reference, common units and nonnegative values; radius and area interpretations
+      are distinct.
+    origin: plot-r3a1
+    profiles:
+    - directional-frequency-rose
+    - radial-rose-area
+  - id: seat-layout
+    name: Unit Seat Composition
+    purpose: Show membership and equal units in a declared spatial seating arrangement.
+    qualification: Exactly one glyph per seat; layout is explanatory, not inferred ideology or physical location.
+    origin: plot-r3a1
+    profiles:
+    - prepared-semicircular-seat-map
+  - id: tile-composition
+    name: Proportional tiles
+    purpose: Compare parts of a whole by proportional rectangular or polygonal areas without a required hierarchy.
+    qualification: Nonnegative additive weights and denominator; distinguish tiles from a true tree hierarchy.
+    origin: x04-candidate
+    profiles:
+    - proportional-tile-composition
+  - id: unit
+    name: Waffle / Isotype / Unit
+    purpose: Represent a quantity through repeated equal-denomination symbols or cells.
+    qualification: Unit denomination, denominator if proportion and rounding/partial policy explicit.
+    origin: plot-r3a1
+    profiles:
+    - isotype-unit
+    - waffle-composition
+  - id: unit-subset
+    name: Count and Subset Unit Composition
+    purpose: Compare group size with individually represented qualifying subset.
+    qualification: Integer counts, subset bounded by group, bounded glyph rendering.
+    origin: plot-r3a1
+    profiles:
+    - count-proportion-unit-strip
+- model: sample-populations
+  classification: semantic-model
+  definition:
+    id: sample-populations
+    name: Samples & Distributions
+    purpose: Reveal distribution, concentration, uncertainty or population characteristics from raw samples or explicitly
+      prepared summaries.
+    relations: Sample multiplicity, weights, frequency, density, cumulative mass, statistical comparison.
+    qualification: Distinguish raw samples from prepared statistics; declare population, estimator, units, bin/weight and
+      missing rules.
+    carrierCandidates:
+    - List of values
+    - List of tuples
+    - List of records
+    - Tensor with observation axis
+    - Prepared statistical summary
+    selectionBoundary: Select for statistical population meaning even when input is paired tuples or prepared indexed distribution
+      values.
+  families:
+  - id: box
+    name: Box / Whisker
+    purpose: Compare compact summaries of observed distributions.
+    qualification: Declared quartile/whisker and outlier conventions; raw and prepared inputs separate.
+    origin: plot-r3a1
+    profiles:
+    - grouped-sample-boxplot
+    - prepared-boxplot
+  - id: density
+    name: Distribution Shape / Density / Sample Arrangement
+    purpose: Sample concentration and distribution shape via raw-point arrangements, estimated density or composite summary.
+    qualification: Beeswarm collision offsets are not density values; distinguish sample identity, density units and quantile
+      summaries.
+    origin: plot-r3a1
+    profiles:
+    - beeswarm
+    - bivariate-density-contours
+    - image-beeswarm
+    - overlapping-density-curves
+    - raincloud-distribution
+    - ridgeline-density
+    - violin-density
+    - weighted-density-contours
+  - id: directional
+    name: Directional Distributions
+    purpose: Represent magnitudes at physical cyclic bearings.
+    qualification: Explicit angle convention, units and bin width; 0 and 360 are equivalent.
+    origin: plot-r3a1
+    profiles:
+    - directional-frequency-rose
+  - id: distribution-association
+    name: Distribution and association
+    purpose: Relate paired observations to marginal distribution estimates.
+    qualification: Paired population, marginal variables/estimators, shared scale and missing policy; composite view.
+    origin: x04-candidate
+    profiles:
+    - regression-with-marginals
+  - id: dot
+    name: Dot Plot / Lollipop
+    purpose: Compare category values using aligned locations with optional stems.
+    qualification: Comparable values and explicit category order.
+    origin: plot-r3a1
+    profiles:
+    - grouped-strip-with-summary
+    - ordinal-strip-plot
+  - id: estimate-interval
+    name: Statistical estimates and intervals
+    purpose: Compare population estimates and explicitly defined uncertainty ranges against each other or a reference.
+    qualification: Estimator, interval kind and level, population and units; distinguish variability from uncertainty.
+    origin: x04-candidate
+    profiles:
+    - forest-effect-interval
+    - mean-error-band
+    - point-interval-estimate
+  - id: hexbin
+    name: Hexbin
+    purpose: Reveal concentration in dense two-dimensional observations.
+    qualification: Explicit aggregation and grid definition; layout-space bins are not geographic areas.
+    origin: plot-r3a1
+    profiles:
+    - bivariate-hexbin
+    - grouped-hexbin-overlap
+    - hexbin-count
+    - hexbin-size
+  - id: histogram
+    name: Univariate Distribution / Histogram / CDF
+    purpose: 'Univariate distribution representations: disjoint bins, cumulative threshold functions and unbinned sample ticks.'
+    qualification: Expose distinct bin/count/mass/density, prepared CDF/raw ECDF and sample-location subcontracts; no implied
+      bins for CDF or ticks.
+    origin: plot-r3a1
+    profiles:
+    - barcode-distribution
+    - cumulative-distribution
+    - empirical-cdf
+    - overlapping-frequency-histogram
+    - prebinned-frequency
+    - relative-frequency-histogram
+    - repeated-histograms
+    - sample-frequency-histogram
+    - stacked-frequency-histogram
+    - variable-width-density-histogram
+  - id: model-diagnostic
+    name: Model Diagnostics
+    purpose: Compare model estimates or discrimination performance against an explicit reference.
+    qualification: State model, sample population, reference and uncertainty; avoid causal inference.
+    origin: plot-r3a1
+    profiles:
+    - empirical-theoretical-density
+  - id: quantile
+    name: Quantile / QQ
+    purpose: Compare quantiles across distributions or against a reference.
+    qualification: Explicit quantile definition and comparison basis.
+    origin: plot-r3a1
+    profiles:
+    - quantile-quantile
+  - id: scatter
+    name: Scatter / Bubble
+    purpose: Reveal association, clustering, outliers or the distribution of multivariate observations.
+    qualification: Paired coordinates, explicit metric/scale; size is area not radius semantics.
+    origin: plot-r3a1
+    profiles:
+    - rectangular-binned-bubble
+  - id: stem-and-leaf
+    name: Stem and Leaf
+    purpose: Expose exact digital decomposition of numeric samples and distribution.
+    qualification: Declare radix, leaf unit, signed-value policy and repeated digits.
+    origin: plot-r3a1
+    profiles:
+    - stem-and-leaf
+  - id: uncertainty-frame
+    name: Uncertainty Frames
+    purpose: Communicate distribution of plausible outcomes with independently sampled frames.
+    qualification: Specify probabilistic model, frame semantics, sample size, animation/accessibility policy.
+    origin: plot-r3a1
+    profiles:
+    - hypothetical-outcome-swarm
+  - id: unit
+    name: Waffle / Isotype / Unit
+    purpose: Represent a quantity through repeated equal-denomination symbols or cells.
+    qualification: Unit denomination, denominator if proportion and rounding/partial policy explicit.
+    origin: plot-r3a1
+    profiles:
+    - stacked-observation-dots
+- model: multivariate-observations
+  classification: semantic-model
+  definition:
+    id: multivariate-observations
+    name: Paired & Multivariate Observations
+    purpose: Expose relationships, profiles and paired states across quantitative or mixed-role measurements of identifiable
+      observations.
+    relations: Association, joint position, multivariate profiles, paired displacements, constrained compositions.
+    qualification: Preserve observation identity and field roles, units/domains, paired population and required arity; row
+      order is not continuity.
+    carrierCandidates:
+    - List of tuples
+    - List of records
+    - Rank-2 tensor with observation and feature axes
+    selectionBoundary: Primary relation is observation to associated attributes; a derived scatter matrix is not a source
+      matrix of cell values.
+  families:
+  - id: parallel-coordinates
+    name: Parallel Coordinates
+    purpose: Compare multivariate observation profiles across parallel variables.
+    qualification: Ordered dimensions and independent scale/normalization policies.
+    origin: plot-r3a1
+    profiles:
+    - parallel-coordinate-profile
+  - id: radar
+    name: Radar / Radial Profile
+    purpose: Compare profiles across a circular sequence of dimensions.
+    qualification: Explicit dimension order, scales and normalization; avoid area interpretation unless specified.
+    origin: plot-r3a1
+    profiles:
+    - radar-profile
+  - id: regression
+    name: Regression
+    purpose: Compare observations with estimated or supplied model trend.
+    qualification: Declare model, fitting and uncertainty basis; association is not causation.
+    origin: plot-r3a1
+    profiles:
+    - regression-interval-scatter
+    - stratified-regression
+  - id: scatter
+    name: Scatter / Bubble
+    purpose: Reveal association, clustering, outliers or the distribution of multivariate observations.
+    qualification: Paired coordinates, explicit metric/scale; size is area not radius semantics.
+    origin: plot-r3a1
+    profiles:
+    - bounded-observation-zones
+    - diverging-color-scatter
+    - faceted-scatter
+    - grouped-scatter
+    - image-scatter
+    - polar-position-scatter
+    - proportional-area-bubble
+    - quadrant-reference-scatter
+    - text-scatter
+    - xy-scatter
+  - id: scatter-matrix
+    name: Pairwise Scatterplot Matrix
+    purpose: Reveal pairwise association across selected measurement dimensions of the same observations.
+    qualification: Require stable observation identity; explicit variable domains, missing values, numeric fields and diagonal
+      policy.
+    origin: plot-r3a1
+    profiles:
+    - scatterplot-matrix
+  - id: ternary
+    name: Ternary Composition
+    purpose: Compare three constrained shares in a common simplex.
+    qualification: Nonnegative parts sharing a denominator; sum positive or one, fixed vertex identities.
+    origin: plot-r3a1
+    profiles:
+    - ternary-composition
+  - id: vector-arrows
+    name: Paired Change / Directed Links
+    purpose: Show movement or comparison between paired entities or endpoints.
+    qualification: Explicit pair or endpoints; distinguish a paired observation from a graph edge.
+    origin: plot-r3a1
+    profiles:
+    - paired-displacement-arrows
+- model: indexed-series
+  classification: semantic-model
+  definition:
+    id: indexed-series
+    name: Indexed Series & Intervals
+    purpose: Expose evolution, ordering, aligned domain responses, events and interval extents.
+    relations: Meaningful order, domain position, duration, phase, alignment and change.
+    qualification: Declare independent domain, ordering, gaps, duplicate and interpolation policy; time/instant/civil domain
+      distinct.
+    carrierCandidates:
+    - Indexed vector
+    - List of tuples
+    - Ordered list of records
+    - Tensor with explicit domain axis
+    - Interval records
+    selectionBoundary: Meaningful independent order is essential; a line mark alone does not establish order or continuity.
+  families:
+  - id: area
+    name: Area
+    purpose: Show quantitative extent, accumulation or composition along a meaningful domain.
+    qualification: Ordered independent domain, compatible units and baseline/bounds contract.
+    origin: plot-r3a1
+    profiles:
+    - centered-streamgraph
+    - faceted-area-series
+    - gapped-area
+    - overlapping-area-series
+    - rank-ribbon
+    - stacked-absolute-area
+    - stacked-proportion-area
+    - wiggle-streamgraph
+    - zero-baseline-area
+  - id: bar
+    name: Bar / Column
+    purpose: Compare quantitative magnitudes across discrete categories.
+    qualification: Comparable unit; baseline zero by default; category identity and order.
+    origin: plot-r3a1
+    profiles:
+    - consecutive-period-change
+    - ordinal-period-column
+    - radial-seasonal-bars
+  - id: connected-scatter
+    name: Connected Scatter
+    purpose: Show path through two quantitative coordinates with established observation order.
+    qualification: Meaningful sequence; paired coordinates and order distinct from x sort.
+    origin: plot-r3a1
+    profiles:
+    - connected-scatter
+  - id: difference
+    name: Difference / Band
+    purpose: Emphasize signed deviation or intervals around reference or estimate.
+    qualification: Aligned independent coordinates; compatible units and lower/upper order where relevant.
+    origin: plot-r3a1
+    profiles:
+    - difference-area
+    - forecast-interval-bands
+    - interval-range-series
+    - line-with-band
+  - id: directional
+    name: Directional Distributions
+    purpose: Represent magnitudes at physical cyclic bearings.
+    qualification: Explicit angle convention, units and bin width; 0 and 360 are equivalent.
+    origin: plot-r3a1
+    profiles:
+    - directional-line-profile
+  - id: financial
+    name: Financial Price Movement / OHLC / Renko
+    purpose: 'Ordered price movement: clock/session OHLC and event-driven threshold bricks.'
+    qualification: No elapsed-time inference for Renko; distinct chronology, price basis and reversal contracts.
+    origin: plot-r3a1
+    profiles:
+    - ohlc-candlestick
+    - renko-price-chart
+  - id: funnel
+    name: Ordered funnel
+    purpose: Compare progression or attrition across explicitly ordered stages.
+    qualification: Stage order, comparable unit, denominator and nonmonotone policy; not a flow graph without links.
+    origin: x04-candidate
+    profiles:
+    - ordered-stage-funnel
+    - stage-funnel-comparison
+  - id: horizon
+    name: Horizon / Ridgeline Series
+    purpose: Compare compact repeated time series where space is constrained.
+    qualification: Declare threshold/offset, series alignment and sign; no implied standard axis.
+    origin: plot-r3a1
+    profiles:
+    - folded-horizon-series
+  - id: index
+    name: Index / Change
+    purpose: Compare relative trajectories against a declared base.
+    qualification: Nonzero base; period and denominator explicit; no hidden normalization.
+    origin: plot-r3a1
+    profiles:
+    - relative-index-line
+  - id: line
+    name: Line
+    purpose: Show trend and variation along a meaningful independent domain.
+    qualification: Ordered independent variable, per-series identity and missing-value policy.
+    origin: plot-r3a1
+    profiles:
+    - cumulative-sum-line
+    - faceted-series
+    - gapped-line
+    - numeric-line
+    - numeric-multiseries-line
+    - residual-over-time
+    - seasonal-cycle-plot
+    - series-with-reference
+    - weighted-series-path
+  - id: model-diagnostic
+    name: Model Diagnostics
+    purpose: Compare model estimates or discrimination performance against an explicit reference.
+    qualification: State model, sample population, reference and uncertainty; avoid causal inference.
+    origin: plot-r3a1
+    profiles:
+    - roc-curve
+  - id: rank-change
+    name: Rank / Slope / Bump
+    purpose: Show changes in ranking or magnitude across comparable endpoints or stages.
+    qualification: Explicit stage order and ranking/tie policy.
+    origin: plot-r3a1
+    profiles:
+    - rank-bump-series
+    - slope-comparison
+  - id: rank-frames
+    name: Ranked Magnitude Frames
+    purpose: Compare changing magnitudes and rank order across explicit frames.
+    qualification: Common unit/domain, explicit tie policy, missing frames and transition ownership.
+    origin: plot-r3a1
+    profiles:
+    - ranked-bar-sequence
+  - id: sequence-logo
+    name: Sequence Logos
+    purpose: Reveal distributions of symbols at aligned ordered positions; conserved and variable positions.
+    qualification: Common alignment and alphabet; denominator and glyph geometry authority; no implicit entropy model.
+    origin: plot-r3a1
+    profiles:
+    - frequency-sequence-logo
+  - id: signal-ridge
+    name: Ordered Signal Ridgelines
+    purpose: Compare ordered measured profiles with offset baselines to reveal repeated shapes.
+    qualification: Common unit/scale, baseline offset, group order, clipping and gap policies.
+    origin: plot-r3a1
+    profiles:
+    - ordered-signal-ridgeline
+  - id: state-timing
+    name: State timing
+    purpose: Expose state values over an ordered time domain and their alignment.
+    qualification: Trace identity, time units, state domains and transition ordering.
+    origin: x04-candidate
+    profiles:
+    - state-timing-traces
+  - id: tensor-heatmap
+    name: Tensor Heatmap
+    purpose: Reveal structure or correlation in an indexed matrix.
+    qualification: Shape, axis labels and missing policy; distinguish correlation coefficient from arbitrary value.
+    origin: plot-r3a1
+    profiles:
+    - diverging-value-stripes
+  - id: timeline
+    name: Timeline / Interval / Timetable
+    purpose: Show temporal extent, event timing or ordered stages.
+    qualification: Explicit start/end, time unit/calendar and ordering; no scheduling solver.
+    origin: plot-r3a1
+    profiles:
+    - gantt-task-schedule
+    - interval-timeline
+    - ordered-event-timeline
+    - rank-constrained-event-timeline
+    - route-time-diagram
+    - temporal-period-column
+  - id: waterfall
+    name: Waterfall / Bridge
+    purpose: Explain change through signed contributions.
+    qualification: Declare start, contributions, subtotals and additive unit.
+    origin: plot-r3a1
+    profiles:
+    - waterfall-contributions
+- model: indexed-grids
+  classification: semantic-model
+  definition:
+    id: indexed-grids
+    name: Indexed Matrices & Grids
+    purpose: Reveal values at intersections of semantically meaningful indexed axes.
+    relations: Cell identity, adjacency, paired dimensions, grid extent and symmetry where relevant.
+    qualification: Declare axis identities, shape, sparse/completeness and missing policy; distinguish layout lattice and
+      statistic from supplied semantic grid.
+    carrierCandidates:
+    - Tensor
+    - Labeled matrix
+    - Explicit cell records
+    - Sparse keyed grid
+    selectionBoundary: Axis/cell meaning survives flattening; a record table's row and column layout alone is not a semantic
+      grid.
+  families:
+  - id: heatmap-records
+    name: Categorical / Binned Heatmap
+    purpose: Show a response at intersections of two record dimensions.
+    qualification: Explicit group identity, reducer or prepared cell values and missing policy.
+    origin: plot-r3a1
+    profiles:
+    - categorical-heatmap
+    - temporal-heatmap
+  - id: indexed-table
+    name: Indexed tables
+    purpose: Expose values at meaningful row/column intersections, including nested axis headings.
+    qualification: Cell identity, axis roles, hierarchy where relevant, sparse and missing policy; not arbitrary record typesetting.
+    origin: x04-candidate
+    profiles:
+    - hierarchical-index-table
+    - typed-data-table
+  - id: matrix-of-views
+    name: Matrix of views
+    purpose: Compare child views at semantically meaningful row/column intersections.
+    qualification: Axis identities and child visual contracts; explicitly compound cell payloads.
+    origin: x04-candidate
+    profiles:
+    - matrix-of-views
+  - id: raster-grid
+    name: Raster Grid
+    purpose: Show spatially ordered sampled discrete measurements at cell resolution.
+    qualification: Declared regular grid, extent, resolution and missing/no-data policy.
+    origin: plot-r3a1
+    profiles:
+    - continuous-grid-heatmap
+  - id: scatter
+    name: Scatter / Bubble
+    purpose: Reveal association, clustering, outliers or the distribution of multivariate observations.
+    qualification: Paired coordinates, explicit metric/scale; size is area not radius semantics.
+    origin: plot-r3a1
+    profiles:
+    - ordinal-bubble-matrix
+  - id: seat-grid
+    name: Seat grid
+    purpose: Expose occupancy or status at meaningful physical seating coordinates.
+    qualification: Seat identity, row/column or coordinates, aisles/missing positions.
+    origin: x04-candidate
+    profiles:
+    - seat-grid
+  - id: tensor-heatmap
+    name: Tensor Heatmap
+    purpose: Reveal structure or correlation in an indexed matrix.
+    qualification: Shape, axis labels and missing policy; distinguish correlation coefficient from arbitrary value.
+    origin: plot-r3a1
+    profiles:
+    - correlation-matrix
+- model: role-structured
+  classification: semantic-model
+  definition:
+    id: role-structured
+    name: Semantic Records & Role-Structured Relations
+    purpose: Realize a declared framework of domain-specific roles or a rule-derived relational structure whose meaning is
+      not interchangeable with arbitrary data labels.
+    relations: Named perspectives, fixed semantic slots, membership combinations, stage-path membership and rule-derived region
+      assignment.
+    qualification: Declare role identity authority, cardinality/algebra, allowed payload kind and multiplicity, exact/partial
+      completeness, assignment/provenance and placement mapping.
+    carrierCandidates:
+    - Record of role-keyed payloads
+    - Dictionary with closed role schema
+    - List of role-tagged records
+    - Prepared rule-derived region records
+    selectionBoundary: 'Use when roles or relation topology are constitutive of the profile, not merely required measurement
+      fields, arbitrary category labels or fixed array arity. A named four-region framework differs from an ordinary scatterplot
+      with reference lines. Caller-defined frameworks need an explicit role schema. Some profiles (e.g. threshold-classified
+      growth/share) can also accept another semantic model via an explicitly declared projection into the role contract.
+
+      '
+  families:
+  - id: categorical-flow
+    name: Categorical Path Flow
+    purpose: Compare weighted paths through ordered categorical stages.
+    qualification: Conserved totals and stable order; externally prepared geometry; do not imply causal flow.
+    origin: plot-r3a1
+    profiles:
+    - prepared-parallel-sets
+  - id: cynefin
+    name: Cynefin framework
+    purpose: Locate situations in named decision-context domains.
+    qualification: Explicit version and domain roles; no invented classification from arbitrary quadrant position.
+    origin: x04-candidate
+    profiles:
+    - cynefin-context-framework
+  - id: event-model
+    name: Event modeling
+    purpose: Expose commands, events, read models and views in a typed interaction structure.
+    qualification: Role types, identities, order, lanes and dependencies.
+    origin: x04-candidate
+    profiles:
+    - event-model
+  - id: hash-ring
+    name: Consistent hash ring
+    purpose: Expose cyclic hash-space ownership and placement of keys and virtual nodes.
+    qualification: Declared hash domain, ordering and assignment rule; circle geometry is not the semantic authority.
+    origin: x04-candidate
+    profiles:
+    - consistent-hash-ring
+  - id: journey
+    name: User journey
+    purpose: Expose ordered experiences, actors and evaluation at stages.
+    qualification: Stage identity, ordering, actor roles and score scale.
+    origin: x04-candidate
+    profiles:
+    - user-journey
+  - id: kanban
+    name: Kanban
+    purpose: Expose work items assigned to declared workflow lanes.
+    qualification: Lane identities and order, item status and multiplicity; lane count is caller-defined.
+    origin: x04-candidate
+    profiles:
+    - kanban-workflow
+  - id: packet
+    name: Packet layout
+    purpose: Expose ordered bit/byte fields and protocol structure.
+    qualification: Field offsets/widths, bit numbering, total extent and overlap policy.
+    origin: x04-candidate
+    profiles:
+    - packet-layout
+  - id: railroad
+    name: Railroad grammar
+    purpose: Expose grammar alternatives, sequence and repetition.
+    qualification: Typed grammar or regex AST with terminals, rules and repetition; dialect declared.
+    origin: x04-candidate
+    profiles:
+    - railroad-grammar
+    - railroad-regex
+  - id: sequence
+    name: Sequence interaction
+    purpose: Expose ordered exchanges among named participants.
+    qualification: Participant identity, message ordering, direction, fragments and lifelines.
+    origin: x04-candidate
+    profiles:
+    - sequence-interaction
+  - id: set-intersections
+    name: Set Intersections
+    purpose: Compare exact combinations of membership across declared sets.
+    qualification: Require explicit set universe and distinct intersection combinations; do not sum overlapping sets as disjoint
+      parts.
+    origin: plot-r3a1
+    profiles:
+    - upset-intersections
+  - id: venn
+    name: Venn / Euler membership regions
+    purpose: Expose membership in named sets and intersections, optionally with quantitative weights.
+    qualification: Set identity, membership algebra, completeness and weight consistency; area fidelity must be separately
+      qualified.
+    origin: x04-candidate
+    profiles:
+    - venn-membership-regions
+    - venn-weighted-overlap
+  - id: wardley
+    name: Wardley map
+    purpose: Expose component value-chain dependencies and evolutionary position.
+    qualification: Anchor, components, dependency direction and evolution scale; not generic scatter.
+    origin: x04-candidate
+    profiles:
+    - wardley-map
+- model: trees
+  classification: semantic-model
+  definition:
+    id: trees
+    name: Trees & Hierarchy
+    purpose: Reveal rooted ancestry, branching and containment.
+    relations: Parent-child relation, paths, levels and nested weights.
+    qualification: Stable identities, root, acyclicity, parent uniqueness and declared geometry/weight provider.
+    carrierCandidates:
+    - Tree
+    - Explicit rooted node records
+    selectionBoundary: Rooted hierarchy dominates even if rendered as flattened regions.
+  families:
+  - id: cause-effect
+    name: Cause-effect / Ishikawa
+    purpose: Organize possible causes under a declared effect and cause categories.
+    qualification: Root effect, parent/child relation; causal claims not established by drawing.
+    origin: x04-candidate
+    profiles:
+    - ishikawa-cause-effect
+  - id: containment-layout
+    name: Nested containment
+    purpose: Show hierarchical groups and nesting with no quantitative area promise.
+    qualification: Rooted hierarchy and nested boundaries; areas are layout, not weights unless explicitly encoded.
+    origin: x04-candidate
+    profiles:
+    - packed-containment
+  - id: hierarchy-layout
+    name: Weighted Hierarchy Layout
+    purpose: Show nested membership and relative weights across hierarchical nodes.
+    qualification: Validate rooted tree, weights, layout geometry and containment; renderer does not derive layout.
+    origin: plot-r3a1
+    profiles:
+    - prepared-circle-packing
+    - prepared-icicle
+    - prepared-treemap
+    - radial-hierarchy
+    - weighted-packed-containment
+  - id: mindmap
+    name: Mind map
+    purpose: Organize related topics by branch and subtopic.
+    qualification: Root and parent relations, node identity; no inferred causal links.
+    origin: x04-candidate
+    profiles:
+    - mindmap
+  - id: structured-data-tree
+    name: Structured data inspection
+    purpose: Expose nested object/array structure and values.
+    qualification: Data type, property keys or array order, nesting and reference/cycle policy.
+    origin: x04-candidate
+    profiles:
+    - structured-data-inspection
+  - id: tournament
+    name: Tournament bracket
+    purpose: Expose progression through match ancestry and advancement.
+    qualification: Match identity, entrants, advancement relation and outcome status.
+    origin: x04-candidate
+    profiles:
+    - tournament-bracket
+  - id: tree
+    name: Tree / Dendrogram
+    purpose: Show ancestry, depth and branching.
+    qualification: Root, parent identity, acyclicity and ordering policy.
+    origin: plot-r3a1
+    profiles:
+    - cluster-dendrogram
+    - indented-tree
+    - radial-node-tree
+    - tidy-tree
+  - id: work-breakdown
+    name: Work breakdown
+    purpose: Expose scope decomposition and nested deliverables.
+    qualification: Work item identity, parent relation, scope membership.
+    origin: x04-candidate
+    profiles:
+    - work-breakdown
+- model: graphs
+  classification: semantic-model
+  definition:
+    id: graphs
+    name: Graphs & Relational Networks
+    purpose: Reveal entity incidence, adjacency, connectivity, direction and quantitative flow.
+    relations: Edges, endpoints, direction, weights and graph topology.
+    qualification: Stable node and edge identities, referential integrity, direction and layout authority.
+    carrierCandidates:
+    - Graph
+    - Node and edge records
+    - Adjacency matrix with explicit graph contract
+    selectionBoundary: A matched before/after record is not a graph merely because an arrow is drawn.
+  families:
+  - id: architecture
+    name: Architecture / deployment
+    purpose: Expose system boundaries, components, containment and connectivity at a declared abstraction level.
+    qualification: Typed entities, boundaries, endpoints and viewpoint; C4 levels remain distinct profiles.
+    origin: x04-candidate
+    profiles:
+    - architecture-topology
+    - block-layout
+    - c4-container
+    - c4-deployment
+    - c4-system-context
+    - deployment-topology
+    - enterprise-architecture
+  - id: component-diagram
+    name: Component interfaces
+    purpose: Expose connections between components and named ports or interfaces.
+    qualification: Component and port identity, direction and connector type.
+    origin: x04-candidate
+    profiles:
+    - component-interface
+    - record-port-network
+    - typed-component-network
+  - id: entity-relationship
+    name: Entity relationship
+    purpose: Expose entity associations and cardinalities.
+    qualification: Entity keys, relationship endpoints, cardinality and optionality; Chen and crow's-foot differ by profile.
+    origin: x04-candidate
+    profiles:
+    - entity-relationship
+    - entity-relationship-chen
+  - id: flow-network
+    name: Weighted Flow Networks
+    purpose: Show directed quantitative transfers, merging and branching on a weighted graph.
+    qualification: Explicit endpoints, common unit, balance/loss policy and layout authority; DAG-only initial specimen.
+    origin: plot-r3a1
+    profiles:
+    - chord-flow
+    - prepared-sankey
+  - id: linked-structure
+    name: Linked data structure
+    purpose: Expose references and linkage among data structure objects.
+    qualification: Object identity, pointer/edge roles and null/reference policy.
+    origin: x04-candidate
+    profiles:
+    - linked-data-structure
+  - id: network
+    name: Network / Arc
+    purpose: Show arbitrary entity connections and directed relationships.
+    qualification: Explicit endpoints and uniqueness; no implied force layout or graph inference.
+    origin: plot-r3a1
+    profiles:
+    - arc-network
+    - circular-network
+    - clustered-network
+    - force-network
+    - network-topology
+    - positioned-network
+    - prepared-directed-network
+    - radial-network
+    - rank-constrained-network
+    - styled-network
+    - weighted-adjacency-matrix
+  - id: requirement-graph
+    name: Requirement traceability
+    purpose: Expose trace, satisfaction or verification relations among typed requirements and artifacts.
+    qualification: Typed identities and relation semantics.
+    origin: x04-candidate
+    profiles:
+    - requirement-traceability
+  - id: schematic-route
+    name: Schematic routes
+    purpose: Expose named or weighted connections and transfer topology without claiming geographic fidelity.
+    qualification: Endpoint identity and route topology or explicit geometric route preparation; weights and units declared.
+    origin: x04-candidate
+    profiles:
+    - positioned-routes
+    - weighted-schematic-routes
+  - id: state-machine
+    name: State machine
+    purpose: Expose admissible transitions among states.
+    qualification: States, events, transitions, initial/final policy; no execution or simulation implied.
+    origin: x04-candidate
+    profiles:
+    - state-transition
+  - id: uml-class
+    name: UML class diagram
+    purpose: Expose type structure and associations among classifiers.
+    qualification: Class identity, member roles, multiplicities and relationship kinds.
+    origin: x04-candidate
+    profiles:
+    - uml-class
+  - id: uml-object
+    name: UML object diagram
+    purpose: Expose concrete object instances and their links or slot values.
+    qualification: Instance identities, classifiers where supplied, typed links and slots.
+    origin: x04-candidate
+    profiles:
+    - object-instance
+  - id: use-case
+    name: Use cases
+    purpose: Expose actor-goal relationships and system scope.
+    qualification: Actor and use-case identity, boundary and relation types.
+    origin: x04-candidate
+    profiles:
+    - use-case
+  - id: version-history
+    name: Version history
+    purpose: Expose ancestry, branches and merges of revisions.
+    qualification: Commit identity and directed ancestry; branch references do not replace parent edges.
+    origin: x04-candidate
+    profiles:
+    - commit-history
+  - id: workflow
+    name: Workflow / process
+    purpose: Expose control, dependencies, branches and handoffs between linked steps.
+    qualification: Stable step IDs, edge meaning, start/end and branching policy where applicable.
+    origin: x04-candidate
+    profiles:
+    - agent-workflow
+    - control-flow
+    - process-chain
+    - swimlane-process
+- model: geography
+  classification: semantic-model
+  definition:
+    id: geography
+    name: Places & Geography
+    purpose: Expose Earth-referenced geometry, distribution, movement and associated values.
+    relations: Position, region topology, proximity, geographic field and direction.
+    qualification: CRS, geometry validity, join identity, metric, projection and antimeridian policy.
+    carrierCandidates:
+    - Place
+    - GeoPath
+    - Geographic features
+    - Georeferenced records
+    - Georeferenced grid
+    selectionBoundary: Geographic coordinate meaning remains authoritative over planar carrier.
+  families:
+  - id: choropleth
+    name: Choropleth
+    purpose: Compare geography-associated region measures.
+    qualification: Join identity, projection, normalization and missing/boundary policy.
+    origin: plot-r3a1
+    profiles:
+    - bivariate-region-choropleth
+    - grid-choropleth
+    - region-choropleth
+  - id: geo-density
+    name: Geographic Density / Hexbin
+    purpose: Show spatial concentration or aggregated geographic values.
+    qualification: Explicit projection and aggregation space; density units and comparable area.
+    origin: plot-r3a1
+    profiles:
+    - geographic-density-contours
+    - geographic-hexbin
+  - id: geo-extent
+    name: Geographic Extents
+    purpose: Compare coordinate bounds and coverage footprints without claiming exact region boundaries.
+    qualification: Antimeridian policy, coordinate reference, nondegenerate bounds and projection declared.
+    origin: plot-r3a1
+    profiles:
+    - geographic-bounding-boxes
+  - id: geo-field
+    name: Geographic Scalar Fields
+    purpose: Show a scalar field referenced to the surface of the Earth.
+    qualification: Declare geographic CRS, orientation, sampling, missing cells and resampling; field values differ from event
+      density.
+    origin: plot-r3a1
+    profiles:
+    - geographic-grid-contours
+    - geographic-grid-raster
+  - id: geo-tessellation
+    name: Geographic Tessellation
+    purpose: Communicate nearest-site partitions under an explicit geographic or projected metric.
+    qualification: Projected screen distance differs from spherical distance; disclose metric, projection and clipping.
+    origin: plot-r3a1
+    profiles:
+    - projected-voronoi-map
+  - id: geo-vector
+    name: Geographic Vector / Flow
+    purpose: Show movements or directions in geographic context.
+    qualification: Coordinate conventions, direction convention and magnitude scale.
+    origin: plot-r3a1
+    profiles:
+    - geographic-valued-route
+    - geographic-vector-arrows
+  - id: map
+    name: Reference / Geometry Map
+    purpose: Show geographic context and geometry without requiring a measure.
+    qualification: Declared CRS, geometry and projection; separate boundary policy.
+    origin: plot-r3a1
+    profiles:
+    - geographic-centered-distance-map
+    - geographic-graticule-map
+    - geographic-land-outline
+    - geographic-locator-inset
+    - geographic-locator-map
+    - geographic-place-outline
+    - geographic-point-map
+    - geographic-route-line
+    - hydrographic-reference-map
+    - layered-reference-map
+    - physical-reference-map
+    - political-reference-map
+  - id: symbol-map
+    name: Symbol / Spike Map
+    purpose: Show located observations and magnitude.
+    qualification: Coordinates and magnitude scale; no implicit area comparison from projection.
+    origin: plot-r3a1
+    profiles:
+    - geographic-spike-map
+    - proportional-symbol-map
+- model: fields
+  classification: semantic-model
+  definition:
+    id: fields
+    name: Fields, Functions & Geometric Domains
+    purpose: Expose behavior of established functions, fields and constructions in geometric domains.
+    relations: Function values, isolines, vector components, metric adjacency and partitions.
+    qualification: Domain, sampling, metric, interpolation and geometry provider; no implicit expression evaluation.
+    carrierCandidates:
+    - Function with explicit sampling contract
+    - Sampled field
+    - Indexed samples
+    - Geometric sites
+    - Vector components
+    selectionBoundary: Field/function or geometric metric defines semantics rather than merely the storage of samples.
+  families:
+  - id: contour
+    name: Contour
+    purpose: Reveal equal-value loci and shape of a scalar field.
+    qualification: Domain and levels, sampled values and interpolation policy.
+    origin: plot-r3a1
+    profiles:
+    - sampled-contours
+  - id: field-raster
+    name: Continuous Field Raster
+    purpose: Show field variation by sampled image.
+    qualification: Domain, resolution, interpolation and no-data policy.
+    origin: plot-r3a1
+    profiles:
+    - categorical-field-raster
+    - sampled-field-raster
+  - id: function-curve
+    name: Function Curve
+    purpose: Show the behavior of an established mathematical function.
+    qualification: Domain and sampling explicit; never evaluate user-supplied JavaScript implicitly.
+    origin: plot-r3a1
+    profiles:
+    - sampled-function-curve
+  - id: planar-path
+    name: Planar paths
+    purpose: Show route or path extents through supplied geometry in a planar reference frame.
+    qualification: Coordinate frame and ordered vertices; do not infer graph incidence or georeferencing.
+    origin: x04-candidate
+    profiles:
+    - planar-route-paths
+  - id: planar-region
+    name: Planar regions
+    purpose: Show extents, adjacency and categorical or quantitative properties of supplied planar polygons.
+    qualification: Metric/frame, valid polygon boundaries, feature identity; not Earth coordinates by implication.
+    origin: x04-candidate
+    profiles:
+    - planar-region-map
+  - id: tessellation
+    name: Delaunay / Voronoi
+    purpose: Expose geometric adjacency or nearest-site partitioning.
+    qualification: Distinct sites, planar or spherical metric and clipping/domain policy.
+    origin: plot-r3a1
+    profiles:
+    - delaunay-neighborhood
+    - group-convex-hull
+    - planar-voronoi
+  - id: tile-map
+    name: Tile maps
+    purpose: Preserve selected spatial neighborhood approximately while giving regions uniform prominence.
+    qualification: Explicit region-to-tile mapping; geometry is schematic, not geographic accuracy.
+    origin: x04-candidate
+    profiles:
+    - tile-grid-map
+  - id: vector-field
+    name: Vector Field
+    purpose: Show local directions and magnitudes over a domain.
+    qualification: Vector components/units and coordinate basis, sampling explicit.
+    origin: plot-r3a1
+    profiles:
+    - vector-field
+- model: civil-temporal-structure
+  classification: semantic-model
+  definition:
+    id: civil-temporal-structure
+    name: Civil Temporal Structure
+    purpose: Expose the calendar and clock domain itself, civil units and their cycles, with optional supplied dates, values
+      or bounded content.
+    relations: Civil-date identity, succession, period inclusion, calendar and week rules, clock position and zone references.
+    qualification: Explicit calendar, reference/extent, periodization, week rules, civil precision and zone policy as relevant;
+      never silently equate civil time with elapsed time.
+    carrierCandidates:
+    - Civil date or civil time
+    - Civil period or extent
+    - Typed temporal context with optional anchored content
+    selectionBoundary: The domain topology is primary even without observations. Metric evolution over time and supplied task
+      intervals remain indexed series; civil calendar anchoring is not an ordinary rectangular matrix.
+    status: new-x04-candidate
+  families:
+  - id: astronomical-calendar
+    name: Astronomical Calendar
+    purpose: Project source-bound astronomical events onto declared civil dates and calendar tracks.
+    qualification: Explicit event stream, solar reference, civil-date/time-scale policy, locale, calendar context and source
+      range; no astronomical interpretation or equal-sector assumption.
+    origin: astro-r2-branch
+    profiles:
+    - astronomy.annual-track-matrix
+    - astronomy.month-event-agenda
+  - id: calendar-clock-grid
+    name: Civil-time grid
+    purpose: Expose civil hours or weekday-hour cells and assigned contents.
+    qualification: Calendar context, nominal vs zoned time policy, nonexistent/repeated hours, cell membership.
+    origin: x04-candidate
+    profiles:
+    - calendar.day-hour-grid
+    - calendar.week-hour-matrix
+  - id: calendar-date
+    name: Civil date
+    purpose: Identify and contextualize a single civil day.
+    qualification: Calendar identity, reference date, locale and zone as applicable; bounded payload.
+    origin: x04-candidate
+    profiles:
+    - calendar.day-card
+    - calendar.day-folio
+  - id: calendar-period-grid
+    name: Calendar period grid
+    purpose: Expose civil date or coarse-unit membership and adjacency through calendar cells and repeated period panels.
+    qualification: Calendar/week/period rules, extent and filler policy; optional content mapped by valid civil anchor.
+    origin: x04-candidate
+    profiles:
+    - calendar.continuous-week-grid
+    - calendar.half-year
+    - calendar.month-folio
+    - calendar.month-grid
+    - calendar.multi-month
+    - calendar.multi-year
+    - calendar.period-grid
+    - calendar.period-panels
+    - calendar.quarter
+    - calendar.week-grid
+    - calendar.year
+    - calendar.year-day-matrix
+    - calendar.year-week-grid
+  - id: calendar-period-strip
+    name: Calendar period strip
+    purpose: Expose chronological succession of civil units without requiring observations.
+    qualification: Calendar context, anchor, ordered extent and unit.
+    origin: x04-candidate
+    profiles:
+    - calendar.month-list
+    - calendar.period-strip
+    - calendar.week-strip
+  - id: calendar-schedule
+    name: Calendar schedule / agenda
+    purpose: Place supplied appointments against civil days, times or chronological lists.
+    qualification: Civil date/time context, interval semantics, bounds, overlap and cross-day policy; no slot allocation.
+    origin: x04-candidate
+    profiles:
+    - calendar.agenda-list
+    - calendar.day-agenda
+    - calendar.multi-day-agenda
+    - calendar.week-timetable
+  - id: calendar-wheel
+    name: Calendar wheel
+    purpose: Expose civil-unit cycles and nested periods via angular position.
+    qualification: Calendar and periodization, sector weight policy, nesting and boundaries.
+    origin: x04-candidate
+    profiles:
+    - calendar.layered-year-wheel
+    - calendar.radial-week
+    - calendar.radial-year
+  - id: clock-cycle
+    name: Day cycle
+    purpose: Expose the cyclical structure of a civil day and marks/ranges.
+    qualification: 24-hour civil domain, interval wrap and zone policy.
+    origin: x04-candidate
+    profiles:
+    - clock.day-cycle
+  - id: clock-face
+    name: Clock face
+    purpose: Communicate a supplied civil time to its declared precision.
+    qualification: Time and precision, zone if required; no inferred seconds or live conversion.
+    origin: x04-candidate
+    profiles:
+    - clock.analog
+    - clock.digital
+  - id: world-clock
+    name: World clock
+    purpose: Compare explicitly supplied labeled local times.
+    qualification: Time/zone identities and precision; no hidden conversion or live update.
+    origin: x04-candidate
+    profiles:
+    - clock.world
+- model: color-design
+  classification: semantic-model
+  definition:
+    id: color-design
+    name: Colors and Design Systems
+    purpose: Display Color itself, named color identities, ordered and keyed collections, color paths and explicit role-to-color
+      assignments.
+    relations: identity, ordered or keyed membership, explicit color interpolation, selected coordinate projection, role and
+      mode assignments.
+    qualification: Color encoding/profile and output policy, source/catalog identity and version, explicit ordering, interpolation
+      and role constraints, no hidden scalar-to-color encoding.
+    carrierCandidates:
+    - Color
+    - Swatch
+    - List<Color>
+    - Matrix<Color>
+    - Gradient
+    - ColorCatalog
+    - RoleSchema and RoleBindings
+    selectionBoundary: Color is the payload, not a visual encoding of another variable. Role board is selected only when color
+      assignment is the semantic relation.
+  families:
+  - id: color-gradient
+    name: Gradient
+    purpose: Present a continuous or explicitly sampled Color path.
+    qualification: Declare stops, interpolation and sample positions where applicable.
+    origin: x05-color-candidate
+    profiles:
+    - color-gradient-bar
+    - color-gradient-samples
+  - id: color-grid
+    name: Color Grid
+    purpose: Show direct color-valued matrix, not a heatmap.
+    qualification: Preserve matrix indices and supplied color values; missing differs from black or transparency.
+    origin: x05-color-candidate
+    profiles:
+    - direct-color-grid
+  - id: color-hue-wheel
+    name: Hue Wheel
+    purpose: Expose declared hue-coordinate projection, not total color order.
+    qualification: Name coordinate model, hue angle/radius, neutral handling and gamut policy.
+    origin: x05-color-candidate
+    profiles:
+    - color-hue-spectrum
+    - color-hue-wheel
+  - id: color-pair-review
+    name: Color Pair Review
+    purpose: Compare foreground and background pairs under a named metric and compositing context.
+    qualification: opaque encoding and required compositing context; qualified metric and threshold context before pass/fail;
+      pair order and identity preserved; no global accessibility certification
+    origin: cg-r1
+    profiles:
+    - color-contrast-matrix
+  - id: color-role-system
+    name: Semantic Color System
+    purpose: Expose named roles, concrete assignments and mode variations.
+    qualification: Versioned role schema, required/optional roles, aliases, exact mode bindings; no claimed conformance from
+      illustration.
+    origin: x05-color-candidate
+    profiles:
+    - color-role-board
+    - color-theme-matrix
+  - id: color-table
+    name: Color Table
+    purpose: Expose Color plus identity and metadata.
+    qualification: Qualified metadata and explicit sorting; no automatic naming.
+    origin: x05-color-candidate
+    profiles:
+    - color-table
+  - id: color-tone-scale
+    name: Tone Scale
+    purpose: Present explicit color family index-to-color relation.
+    qualification: Explicit ordinal/tone key and mapping, not ordering Color itself.
+    origin: x05-color-candidate
+    profiles:
+    - color-tone-scale
+  - id: color-usage
+    name: Color Usage
+    purpose: Present explicit design color shares or measured image-class population with distinguishable provenance.
+    qualification: finite nonnegative shares within shared denominator; author targets distinguish from observed image populations;
+      omitted remainder reported, not silently renormalized
+    origin: cg-r1
+    profiles:
+    - color-proportion-strip
+  - id: color-vision-preview
+    name: Color Vision Preview
+    purpose: Compare a palette with explicitly modeled simulated appearance modes, not a medical assessment or accessibility
+      certificate.
+    qualification: model/version/severity explicit and qualified; preserve source color, output approximation flagged; no
+      medical diagnosis or claim of accessibility compliance
+    origin: cg-r1
+    profiles:
+    - color-vision-preview
+  - id: image-derived-color
+    name: Image-Derived Color
+    purpose: Show a bound source image alongside a finite extracted and optionally ranked/annotated palette.
+    qualification: bound source image and decode/crop/alpha policy; max count not manufactured when fewer colors exist; exact
+      population coverage and explicit omitted/other if reporting counts; algorithm and ordering pinned; no network fetch
+    origin: cg-r1
+    profiles:
+    - image-palette
+  - id: palette
+    name: Palette
+    purpose: Present an ordered or keyed discrete collection of Colors.
+    qualification: Preserve order/key and identity; no automatic equal-color deduplication.
+    origin: x05-color-candidate
+    profiles:
+    - color-palette
+  - id: swatch
+    name: Swatch
+    purpose: Present a single actual Color.
+    qualification: Qualified color or reference, defined output preview; no guessed name.
+    origin: x05-color-candidate
+    profiles:
+    - color-swatch
+- model: cross-model-composition
+  classification: accounting-lane
+  definition:
+    id: cross-model-composition
+    name: Cross-model compositions
+    purpose: Compose separately contracted views; each child retains its own semantic model.
+    status: auxiliary-not-a-data-model
+  families:
+  - id: aligned-views
+    name: Aligned views
+    purpose: Compare distinct but aligned visual projections of related or comparable data.
+    qualification: Common domain or explicit comparison basis; no implied shared source contract.
+    origin: x04-candidate
+    profiles:
+    - aligned-chart-panels
+    - pie-rose-comparison
+  - id: coordinated-views
+    name: Coordinated views
+    purpose: Relate complementary views using shared data, domains or selection.
+    qualification: Declare each child profile and coordination contract.
+    origin: x04-candidate
+    profiles:
+    - coordinated-chart-panels
+  - id: dual-axis
+    name: Dual-axis views
+    purpose: Display distinct measures against a shared independent domain.
+    qualification: Independent units and scales explicit; visual alignment must not imply comparability.
+    origin: x04-candidate
+    profiles:
+    - dual-axis-chart
+  - id: metric-panels
+    name: Metric panels
+    purpose: Compare a bounded collection of individually meaningful metrics or views.
+    qualification: Explicit child definitions; no generic Story or Board projection.
+    origin: x04-candidate
+    profiles:
+    - metric-dashboard
+    - repeated-metric-panels
+- model: presentation-technique
+  classification: accounting-lane
+  definition:
+    id: presentation-technique
+    name: Presentation techniques
+    purpose: Demonstrate renderer primitives or presentation mechanisms without an independent domain profile.
+    status: auxiliary-not-a-data-model
+  families:
+  - id: graph-label-layout
+    name: Graph label layout
+    purpose: Demonstrate labels, tables and content inside graph nodes.
+    qualification: Auxiliary technique, no independent semantic data contract.
+    origin: x04-candidate
+    profiles:
+    - rich-node-card-layout
+    - table-label
+  - id: graph-styling
+    name: Graph styling
+    purpose: Demonstrate node and edge visual encodings.
+    qualification: Auxiliary technique, no independent semantic data contract.
+    origin: x04-candidate
+    profiles:
+    - edge-style-sampler
+    - node-shape-sampler
+  - id: metric-typography
+    name: Metric typography
+    purpose: Demonstrate typographic display of numeric values.
+    qualification: Auxiliary technique, not a standalone quantitative profile or typesetting engine.
+    origin: x04-candidate
+    profiles:
+    - typographic-metric-card
+- model: outside-scope
+  classification: accounting-lane
+  definition:
+    id: outside-scope
+    name: Outside semantic visualization scope
+    purpose: Account for source artifacts that do not project a visualization relation.
+    status: auxiliary-not-a-data-model
+  families:
+  - id: document-typesetting
+    name: Document typesetting
+    purpose: Demonstrate prose/document formatting.
+    qualification: Outside visualization scope.
+    origin: x04-candidate
+    profiles:
+    - document-typesetting
+  - id: ui-wireframe
+    name: UI wireframe
+    purpose: Demonstrate screen/control mockups.
+    qualification: Outside visualization scope.
+    origin: x04-candidate
+    profiles:
+    - ui-wireframe

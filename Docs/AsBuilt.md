@@ -1,0 +1,240 @@
+# As built · raw and projected paths
+
+Status 2026-12-19 · checkpoint of [ADR 0001](Architecture.md) · evidence from
+CI run [50521831071](https://github.com/ThorFuchs/Swift-Diagram-Engine/actions/runs/50521831071)
+on commit `4193afd1`.
+
+Both reference paths run in clients: a raw Mermaid source and the
+`keyed-measures/bar/grouped-column` specimen go through one `DiagramRuntime`
+and one `DiagramRegistry`. This note records what exists, not what is planned.
+It changes only when a boundary changes.
+
+## Target graph
+
+Arrows are target dependencies as `swift package dump-package` reports them.
+Brackets are the platforms a dependency is linked on.
+
+```mermaid
+flowchart BT
+    DK["DiagramKit 0.3.0<br/>(Swift-DiagramKit)"] --> DT["DesignTokens 0.2.1"]
+    D["Diagrams"] --> DK
+    R["DiagramRuntime"] --> D
+    V["DiagramViews<br/>(SwiftUI only)"] --> R
+    C["DiagramCatalog"] --> D
+    C --> DT
+    P["DiagramProjection"] --> C
+    P --> L["Liquid 3.0.1"]
+    P --> CK["ColorKit 0.1.1"]
+    E["DiagramEngines"] --> R
+    E --> M["Mermaid · ECharts · VegaLite · CompositionDiagrams<br/>[macOS, iOS, visionOS]"]
+    E --> RB["AntV · GraphViz · PlantUML · Plot<br/>[macOS, iOS]"]
+    CLI["diagram-engine"] --> E
+    CLI --> P
+```
+
+| Target | Depends on |
+|---|---|
+| `Diagrams` | DiagramKit |
+| `DiagramRuntime` | Diagrams |
+| `DiagramViews` | DiagramRuntime (compiles to nothing without SwiftUI) |
+| `DiagramCatalog` | Diagrams, DesignTokens |
+| `DiagramProjection` | Diagrams, DiagramCatalog, ColorKit, Liquid |
+| `DiagramEngines` | Diagrams, DiagramRuntime, Mermaid/ECharts/VegaLite/CompositionDiagrams [Apple], AntV/GraphViz/PlantUML/Plot [macOS, iOS] |
+| `DiagramEngineCLI` | DiagramRuntime, DiagramEngines, DiagramProjection, DiagramCatalog |
+| `DiagramEngineTests` | the above and Swift-JSON `JSON` (exact-input probes) |
+
+The resolution graph is wider than the target graph. `Examples/CoreClient`
+links only `Diagrams` and `DiagramRuntime` and compiles DiagramKit,
+DesignTokens, Typography, Fonts and Color, but SwiftPM resolves all 16
+packages of the manifest: 88 MB of checkouts and 79 MB of binary artifacts
+(VectorKit and GraphViz bridges), measured on Linux. A minimal client is
+minimal in what it links, not in what it downloads.
+
+## Resolved revisions
+
+Identical in the engine package and in the baseline client, apart from
+Swift-JSON, which the baseline graph also resolves (through Swift-AntV, Swift-ECharts and Swift-Vega-Lite)
+but does not link.
+
+| Package | Version | Revision |
+|---|---|---|
+| swift-diagrams (baseline only) | — | `8a766534ba3a` |
+| swift-diagramkit | 0.3.0 | `7ea94f9776be` |
+| swift-designtokens | 0.2.1 | `19b8b755a479` |
+| swift-color | 0.1.1 | `ecd39842dc2a` |
+| swift-typography | 0.1.1 | `cfbc18fd9682` |
+| swift-fonts | 0.2.0 | `d7ea8b18820b` |
+| swift-liquid | 3.0.1 | `c06f2bed6aee` |
+| swift-json | 1.14.0 | `6fd0cd1f9fb5` |
+| swift-mermaid | 0.4.1 | `475e5ccf4c6f` |
+| swift-plantuml | 0.1.0 | `d5514474bc9b` |
+| swift-graphviz | 0.1.0 | `60376d9aff14` |
+| swift-vega-lite | 0.1.1 | `0a521eb9443f` |
+| swift-echarts | 0.2.1 | `8f13575ecfa7` |
+| swift-antv | 0.1.1 | `866c2281720f` |
+| swift-plot | 0.1.0 | `5e8097baf025` |
+| swift-composition-graphics | 0.1.0 | `03b768729635` |
+| swift-vectorkit | 0.3.0 | `065deab6431f` |
+
+Toolchains: macOS 27.0.1, Xcode 27.2, Swift 6.4.2 (swiftlang-6.4.2.1.9);
+Linux Ubuntu 24.04, Swift 6.4.2 release tarball.
+
+## Trace: raw source
+
+`DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B")`
+
+1. `DiagramRuntime.render` looks up the descriptor in the injected registry.
+   None: `DiagramRenderError(.unavailable(language, reason))` with the request
+   unchanged. The reason comes from `BackendCapability`: `notLinked` (known,
+   not registered), `unsupportedPlatform` (not built here) or `notRegistered`.
+2. Key = request + engine version `mermaid-12.3.0+swift-mermaid.2` + resource
+   identity. Cache hit returns at once.
+3. Miss: a flight starts, or the caller joins the flight for an equal key.
+   At most two renders run at once.
+4. `DiagramRegistry.render` creates `MermaidDiagramEngine` on first use;
+   Swift-Mermaid draws in offscreen WebKit.
+5. Artwork 360 × 64 pt, PDF 5,311 B, SVG 11,775 B, cached. The baseline
+   client (Swift-Diagrams `8a766534`, `DiagramRegistry.standard()` directly)
+   draws the same request at the same engine version, 360 × 64 pt, PDF 5,311 B.
+
+PlantUML `@startuml / Alice -> Bob: Light / @enduml`: 104 × 118 pt, SVG
+contains all three labels.
+
+## Trace: projected data
+
+`ProjectionInput(selector: "keyed-measures/bar/grouped-column", data, context, parameters, theme: ["theme": t])`
+
+1. `Catalog.specimens(for:)` → specimen `grouped-column`;
+   `RecipeBook` → `grouped-column.<engine>.liquid`.
+2. `Catalog.validate` against data, context and parameter schemas. Missing,
+   null and empty are three violations with paths: `data[0]: missing required
+   property value`, `data[0].value: expected number, got null`,
+   `data[0].category: must have at least 1 characters`. Nothing is projected
+   from an invalid payload.
+3. Parameter defaults (`width` 640, `height` 360, `grid`, `showLegend`).
+4. `DTCGResolver` resolves the theme; `StyleRoles` reads background, label,
+   stroke, area, font and palette roles, or throws for a missing role.
+5. Liquid with `to_json` renders the native source. The request carries
+   `appearance` from background luminance and `chartSize` from the parameters.
+6. Checked before rendering: language, appearance, size, the source parses
+   as one JSON document (Swift-JSON), labels, palette and background present.
+7. The same runtime and registry as the raw path.
+
+| Backend | editorial | midnight |
+|---|---|---|
+| Vega-Lite 6.5.0 | 640 × 360 pt, PDF 10,786 B, SVG 10,425 B | 640 × 360 pt, PDF 10,788 B, SVG 10,446 B |
+| ECharts 6.1.0 | 640 × 360 pt, PDF 7,689 B, SVG 6,427 B | 640 × 360 pt, PDF 7,692 B, SVG 6,430 B |
+| Observable Plot 0.6.19 | 640 × **398** pt, PDF 11,022 B, SVG 4,840 B | 640 × **398** pt, PDF 11,023 B, SVG 4,840 B |
+
+Every SVG contains `North` and `Partner` and the theme's first palette
+colour. A theme change projects a different source, so it misses the cache;
+the repeated request hits it.
+
+## Capability matrix
+
+Declared in `DiagramRegistry.standardCapabilities`, checked against the
+linked descriptors and against a drawn sample per backend on macOS.
+
+| Language | Package | Outputs | Dark | macOS | iOS | visionOS | Linux | Engine version (macOS) |
+|---|---|---|---|---|---|---|---|---|
+| mermaid | Swift-Mermaid | PDF, SVG | yes | tested | built | built | unsupported | mermaid-12.3.0+swift-mermaid.2 |
+| plantuml | Swift-PlantUML | PDF, SVG | yes | tested | built | unsupported | unsupported | plantuml-1.2026.10+graphviz-…+swift-plantuml.1 |
+| graphviz | Swift-GraphViz | PDF, SVG | no | tested | built | unsupported | unsupported | graphviz-graphviz 16.1.0 (graphviz-pure 1.2.0)+swift-diagrams.1 |
+| vega-lite | Swift-Vega-Lite | PDF, SVG | yes | tested | built | built | unsupported | vega-lite-6.5.0+vega-6.4.0+swift-vega-lite.4 |
+| echarts | Swift-ECharts | PDF, SVG | yes | tested | built | built | unsupported | echarts-6.1.0+swift-echarts.3 |
+| g2 | Swift-AntV | PDF, SVG | yes | tested | built | unsupported | unsupported | g2-5.4.8+g-6.3.3+swift-antv.1 |
+| observable-plot | Swift-Plot | PDF, SVG | yes | tested | built | unsupported | unsupported | plot-0.6.19+swift-plot.1 |
+| widget | Swift-Composition-Graphics | PDF, SVG | yes | tested | built | built | unsupported | composition-graphics-0.1.0 |
+| composition | Swift-Composition-Graphics | PDF, SVG | yes | tested | built | built | unsupported | composition-graphics-0.1.0 |
+
+*Tested*: drawn in `swift test` on macOS. *Built*: the package compiles for
+the simulator (`xcodebuild build`), nothing ran. *Unsupported*: the manifest
+does not link the backend on that platform. Linux builds and tests the core,
+catalogue, projection, runtime and CLI; every backend reports itself as
+`unsupportedPlatform` there.
+
+## Runtime contract
+
+`Tests/DiagramRuntimeTests` with a scripted backend, on macOS and Linux:
+cache hit on repeated input; miss on appearance or resource identity; equal
+requests share one render; cancelling one of two subscribers returns
+`CancellationError` to it alone while the other gets the artwork from the same
+render; cancelling all stops the render; a `DiagramSlot` rejects the result of
+an older request; parse errors are cached with their position, engine
+failures are not; the cache stays within count and byte limits; concurrency
+is bounded. `Examples/CoreClient` exercises the runtime from an external
+package without SwiftUI or any backend.
+
+## Evidence
+
+| Check | macOS | Linux |
+|---|---|---|
+| `swift test` | 52 tests, 0 failures | 40 tests, 0 failures (backend tests compiled out) |
+| `diagram-engine capabilities` | 9 linked | 9 unavailable, `unsupportedPlatform` |
+| `diagram-engine render flow.mmd --format svg` | SVG written | — |
+| `diagram-engine project … --engine vega-lite --theme midnight` | PDF written | — |
+| unregistered language | exit 3 | — |
+| `Examples/CoreClient` | own engine draws; Mermaid → `notRegistered`, source kept | built and run locally |
+| `Examples/StandardClient`, run from a copy outside the checkout with `.build` moved away | 7 artworks; resources load from 14 copied bundles | 7 × `unsupportedPlatform` |
+| `Examples/BaselineClient` (Swift-Diagrams `8a766534`) | Mermaid identical to the candidate | — |
+| iOS and visionOS simulator builds | succeeded | — |
+| catalogue resources and validators | — | succeeded |
+
+Commands are in [.github/workflows/ci.yml](../.github/workflows/ci.yml); the
+run uploads them as `evidence-apple` and `evidence-linux`.
+
+## Observed gaps
+
+1. **Exact numbers.** `9007199254740993` becomes `9007199254740992` and
+   `0.10000000000000000001` becomes `0.1` before validation, because the
+   catalogue reads payloads as Swift-DesignTokens' `JSONValue` (Double). The
+   projected source carries the rounded value without a diagnostic. Swift-JSON
+   1.14 keeps both exactly (`originalLexeme`, `doubleValue(policy: .exact)`
+   throws). Identifiers sent as schema-typed strings survive the whole path.
+   Pinned by the `gap…` probes in `ExactInputProbeTests`.
+2. **Distinct UTF-8 keys.** Precomposed and decomposed `é` collapse into one
+   key in `JSONValue` (a Swift dictionary); Swift-JSON keeps two members.
+3. **Requested size.** Observable Plot draws 640 × 398 pt for a requested
+   640 × 360 pt: the legend is added outside the plot height.
+4. **Style on raw sources.** A raw request has no style field; tokens reach a
+   backend only inside a projected source, and the adapters lock the theme to
+   the request's appearance.
+5. **Resolution weight.** See the target graph: a core-only client downloads
+   every backend's binaries.
+6. **Engine version label.** The Graphviz adapter reports
+   `+swift-diagrams.1`, the old package name. Renaming it changes cache keys.
+7. **Runtime on device.** iOS and visionOS are built, not run.
+
+### Since the checkpoint
+
+- Gap 1 and 2 have an exact entry point: `ExactProjectionInput` reads data,
+  context and parameters with Swift-JSON, and `Projector.project(_:engine:)`
+  throws `ExactPayloadError` naming every field that would round or merge
+  (`data[0].value: 9007199254740993 has no exact binary floating-point
+  value`), unless a `PrecisionPolicy` allows rounding at that path. The CLI
+  reads payload files this way. The `JSONValue` entry point is unchanged.
+- Gap 3: the Plot recipe subtracts Swift-Plot's one-row legend (38 pt) from
+  the requested height; the projected-path test now requires 640 × 360 pt on
+  every backend.
+- Gap 6: the Graphviz adapter reports `+swift-diagram-engine.1`; persisted
+  caches keyed by the old label miss once.
+- The runtime takes an optional `renderTimeout`; a render past it fails as a
+  transient backend failure and is never cached.
+
+## Shared contract decisions needed
+
+- **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and
+  Swift-Liquid for numbers past `Int`): whether the catalogue and projection
+  move to Swift-JSON's `JSON` here, and how a recipe writes an exact number
+  (lexeme pass-through in `to_json`, or a Liquid number type). The engine can
+  adopt Swift-JSON locally without a cross-repository change; Liquid's
+  `LiquidValue(json:)` turns integers outside `Int` and all decimals into
+  Double.
+- **Capabilities in the contract** (Swift-DiagramKit): `BackendCapability`
+  and the unavailable/invalid distinction live in `DiagramRuntime` today
+  because `DiagramError.unsupportedLanguage` cannot say why.
+- **Typed style capabilities** ([Swift-Diagrams#8](https://github.com/ThorFuchs/Swift-Diagrams/issues/8))
+  before any raw-source styling.
+
+Not touched here: releases, downstream pins, retirement of Swift-Diagrams and
+writes to other repositories.

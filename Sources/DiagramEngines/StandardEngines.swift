@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: Apache-2.0
+import Diagrams
+#if canImport(ECharts)
+import ECharts
+#endif
+#if canImport(Mermaid)
+import Mermaid
+#endif
+#if canImport(VegaLite)
+import VegaLite
+#endif
+#if canImport(CompositionDiagrams)
+import CompositionDiagrams
+#endif
+#if canImport(AntV)
+import AntV
+#endif
+#if canImport(GraphViz)
+import GraphViz
+#endif
+#if canImport(PlantUML)
+import PlantUML
+#endif
+#if canImport(Plot)
+import Plot
+#endif
+
+extension DiagramRegistry {
+    /// The registrations of every engine this build links, in a stable order:
+    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup and
+    /// composition requests.
+    public nonisolated static var standardRegistrations: [Registration] {
+        var registrations: [Registration] = []
+        #if canImport(Mermaid)
+        registrations.append(MermaidDiagramEngine.registration)
+        #endif
+        #if canImport(PlantUML)
+        registrations.append(PlantUMLDiagramEngine.registration)
+        #endif
+        #if canImport(GraphViz)
+        registrations.append(GraphvizDiagramEngine.registration)
+        #endif
+        #if canImport(VegaLite)
+        registrations.append(VegaLiteDiagramEngine.registration)
+        #endif
+        #if canImport(ECharts)
+        registrations.append(EChartsDiagramEngine.registration)
+        #endif
+        #if canImport(AntV)
+        registrations.append(G2DiagramEngine.registration)
+        #endif
+        #if canImport(Plot)
+        // Swift-Plot is built on DiagramKit and brings its own engine.
+        registrations.append(PlotDiagramEngine.registration)
+        #endif
+        #if canImport(CompositionDiagrams)
+        // Swift-Composition-Graphics is built on DiagramKit and brings its own engines.
+        registrations += CompositionDiagramEngine.registrations
+        #endif
+        return registrations
+    }
+
+    /// A registry with every engine this build links. No engine is created
+    /// until a diagram of its language is drawn.
+    public static func standard() -> DiagramRegistry {
+        // The standard registrations claim distinct languages, fences and extensions.
+        try! DiagramRegistry(standardRegistrations)
+    }
+}
+
+extension DiagramError {
+    /// Any engine's error as a ``DiagramError``.
+    init(any error: any Error) {
+        switch error {
+        case let error as DiagramError: self = error
+        default:
+            #if canImport(Mermaid)
+            if let error = error as? MermaidError { self.init(error); return }
+            #endif
+            #if canImport(ECharts)
+            if let error = error as? EChartsError { self.init(error); return }
+            #endif
+            #if canImport(VegaLite)
+            if let error = error as? VegaLiteError { self.init(error); return }
+            #endif
+            #if canImport(AntV)
+            if let error = error as? AntVError { self.init(error); return }
+            #endif
+            #if canImport(GraphViz)
+            if let error = error as? GraphvizError { self.init(error); return }
+            #endif
+            #if canImport(PlantUML)
+            if let error = error as? PlantUMLError { self.init(error); return }
+            #endif
+            self = .engine(String(describing: error))
+        }
+    }
+}

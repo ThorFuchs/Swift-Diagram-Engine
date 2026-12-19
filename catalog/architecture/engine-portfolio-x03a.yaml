@@ -1,0 +1,187 @@
+schemaVersion: 0.1.0
+status: architecture-inventory-not-admission
+asOf: '2026-12-16'
+baseCommit: 0fadfb3fd4d04d2e80649bdfb5375250f1cd6b19
+sourceLock: catalog/architecture/engine-source-lock-x03a.json
+gallerySourceLock: catalog/external/diagram-gallery/source-lock.json
+qualificationAuthority:
+  semantic: versioned visualization profile and source contract
+  engineSelection: explicit qualified realization capability, not inferred from source shape
+  technicalDispatch: Swift-Diagrams for linked language engines, separate native/specialist paths pending integration
+  realization: engine-specific implementation and output contract
+  evidenceBoundary: repository snapshot and catalogue coverage are not runtime qualification
+engines:
+- id: plot
+  name: Observable Plot
+  package: Swift-Plot
+  repository: ThorFuchs/Swift-Plot
+  lane: quantitative-charts
+  lifecycle: catalogue-candidate
+  gallery: null
+  catalogue:
+    source: catalog/specimens
+    specimens: 143
+    stableFamilies: 60
+    semanticModels: 10
+  technicalDispatch: not-linked
+  scope: statistical and quantitative chart profiles; graph, field and geographic profile candidates only where explicitly contracted
+  upstream: https://observablehq.com/plot/
+  holds: no Swift runtime, Liquid adapter or render admission established by this catalogue
+- id: vega-lite
+  name: Vega-Lite
+  package: Swift-Vega-Lite
+  repository: ThorFuchs/Swift-Vega-Lite
+  lane: quantitative-charts
+  lifecycle: existing-package
+  gallery: {engineId: vegalite, examples: 63}
+  technicalDispatch: linked
+  input: Vega-Lite JSON with inline data
+  realization: Vega-Lite and Vega via JavaScriptCore, SVG and platform-specific artwork paths
+  scope: declarative statistical graphics, multi-view composition
+- id: echarts
+  name: Apache ECharts
+  package: Swift-ECharts
+  repository: ThorFuchs/Swift-ECharts
+  lane: quantitative-charts
+  lifecycle: existing-package
+  gallery: {engineId: echarts, examples: 78}
+  technicalDispatch: linked
+  input: ECharts option JSON
+  realization: JavaScriptCore, SVG and platform-specific artwork paths
+  scope: quantitative charts, complex series and visual encodings, selected relational and spatial views
+- id: antv-g2
+  name: AntV G2
+  package: Swift-AntV
+  repository: ThorFuchs/Swift-AntV
+  lane: quantitative-charts
+  lifecycle: existing-package
+  gallery: {engineId: antv, examples: 90}
+  technicalDispatch: linked-macos-ios
+  input: G2 chart options JSON
+  realization: G2 and G SVG renderer in JavaScriptCore; Swift-VectorKit for artwork
+  scope: grammar of graphics, marks, transforms, coordinates, statistical and selected hierarchy/flow charts
+- id: mermaid
+  name: Mermaid
+  package: Swift-Mermaid
+  repository: ThorFuchs/Swift-Mermaid
+  lane: relational-and-typed-diagrams
+  lifecycle: existing-package
+  gallery: {engineId: mermaid, examples: 96}
+  technicalDispatch: linked
+  input: Mermaid DSL
+  realization: bundled Mermaid, documented WebKit and vector-artwork path
+  scope: diagram DSL for flows, interactions, graph/tree and domain-specific role structures
+- id: plantuml
+  name: PlantUML
+  package: Swift-PlantUML
+  repository: ThorFuchs/Swift-PlantUML
+  lane: relational-and-typed-diagrams
+  lifecycle: existing-package
+  gallery: {engineId: plantuml, examples: 72}
+  technicalDispatch: conditional-adapter-not-linked
+  input: PlantUML DSL
+  realization: official JavaScript build in JavaScriptCore, Swift-GraphViz and Swift-VectorKit
+  scope: engineering and UML diagrams, interactions, grammar, packet and other typed projections
+  holds: pinned Swift-Diagrams manifest comments out dependency and target product; do not infer linkage from repository existence
+- id: graphviz
+  name: Graphviz
+  package: Swift-GraphViz
+  repository: ThorFuchs/Swift-GraphViz
+  lane: relational-and-typed-diagrams
+  lifecycle: existing-package
+  gallery: {engineId: graphviz, examples: 45}
+  technicalDispatch: linked-macos-ios
+  input: DOT
+  realization: graphviz-pure Rust bridge with SVG; Swift-VectorKit for artwork
+  scope: graph topology and multiple layout algorithms; typed semantic constraints remain profile-owned
+- id: temporal-graphics
+  name: Temporal Graphics
+  package: Swift-Temporal-Graphics
+  repository: ThorFuchs/Swift-Temporal-Graphics
+  lane: native-specialist
+  lifecycle: implementation-candidate
+  gallery: null
+  technicalDispatch: separate-native-path
+  catalogue:
+    source: Catalogue/R2/profiles.yaml
+    designProfiles: 31
+    atlasSpecimens: 40
+    nativeFirstSliceProfiles: [calendar.month-grid, calendar.month-folio]
+    clockDesignProfiles: [clock.day-cycle, clock.analog, clock.digital, clock.world]
+  input: typed civil dates, times, instants/durations and explicitly admitted presentation content
+  realization: native Swift core, Foundation.Calendar bridge, scene geometry and passive SVG
+  scope: static calendar and clock views for documents, publications and presentations
+  holds: clocks and remaining kernels are design profiles, not qualified render implementations; no live clock, interactive scheduling, capacity planning or Gantt in native scope
+- id: cartography
+  name: Standalone Cartography
+  package: null
+  repository: null
+  lane: native-specialist
+  lifecycle: planned
+  gallery: null
+  technicalDispatch: not-linked
+  input: sphere-referenced geometry, Place/GeoPath and explicit cartographic/layer contracts; GeoJSON at a future qualified adapter boundary
+  realization: proposed native Swift orchestration with bundled d3-geo projection/path kernel and vendored version-pinned Natural Earth assets
+  scope: offline cartography, outlines, regions, point/route overlays, thematic maps; not a satellite, tile or navigation service
+  upstream:
+  - https://d3js.org/d3-geo
+  - https://d3js.org/d3-geo/path
+  datasets:
+    name: Natural Earth
+    urls: [https://www.naturalearthdata.com/downloads/, https://www.naturalearthdata.com/about/terms-of-use/]
+    scales: ['1:110,000,000', '1:50,000,000', '1:10,000,000']
+    licence: public-domain per publisher terms
+    selectedVersion: null
+    datasetHashes: null
+  holds: standalone repository/package name, projection whitelist, winding/antimeridian, simplification, boundary policy, dataset edition/hashes, and implementation qualification open
+- id: katex
+  name: KaTeX
+  package: Swift-KaTeX
+  repository: ThorFuchs/Swift-KaTeX
+  lane: adjacent-specialist-notation
+  lifecycle: existing-package
+  gallery: {engineId: katex, examples: 57}
+  technicalDispatch: separate-notation-path
+  input: TeX mathematics
+  realization: KaTeX; JavaScriptCore MathML/HTML and documented WebKit artwork path
+  scope: mathematical typesetting, including limited diagram-like notation; not a general semantic chart engine
+- id: penrose
+  name: Penrose
+  package: Swift-Penrose
+  repository: ThorFuchs/Swift-Penrose
+  lane: deferred
+  lifecycle: deliberately-deferred
+  gallery: null
+  technicalDispatch: excluded
+  scope: possible future mathematical/constraint-based diagrams; no schedule or admission
+  holds: repository existence only; user explicitly deferred work
+infrastructure:
+- id: swift-diagrams
+  repository: ThorFuchs/Swift-Diagrams
+  role: language-based technical router, engine-free Diagrams core and linked DiagramEngines product; not semantic profile selection authority
+  currentManifestState:
+    linked: [mermaid, vega-lite, echarts, antv-g2, graphviz]
+    conditionalNotLinked: [plantuml]
+    macosIosOnly: [antv-g2, graphviz]
+- id: vector-kit
+  repository: ThorFuchs/Swift-VectorKit
+  role: downstream SVG to vector PDF and PNG; not profile compiler, diagram engine or mandatory backend for all engines
+- id: diagram-gallery
+  repository: ThorFuchs/Swift-Diagram-Gallery
+  role: reference catalogue and playground; pinned X01 example inventory is not the Swift-Diagrams linked set or runtime test
+adjacentRepositoryFindings:
+- repository: ThorFuchs/RhoeDiagram
+  status: not-selected-in-current-portfolio
+  note: README describes a native Mermaid implementation under RhoeCharts name; not observed as linked in current Swift-Diagrams. No decision to revive, deprecate or delete it.
+- repository: ThorFuchs/Rhoe-Graphics
+  status: semantic-architecture-source
+  note: X01 pinned semantic source evidence, not an engine.
+boundaries:
+- Inventory membership is independent of package existence, target-platform linkage, release status, semantic capability and production admission.
+- Plot remains a catalogue, not the ownership authority for other engines or a currently verified runtime.
+- Chart packages may overlap capabilities; no dispatch decision from engine count or gallery counts.
+- Cartography is a distinct specialist, independent of Plot geo marks and existing chart map types; Natural Earth is data, not a rendering engine.
+- Native temporal views use explicit calendar and time semantics, independent of Gantt and indexed time-series charts.
+- KaTeX included for complete portfolio accounting but notation is adjacent to visualization; Story/Board remains out of scope.
+- Graphviz can be a lower-level dependency of PlantUML without losing its independent engine identity.
+- No new production admission, package runtime verification, release, dataset download or change to source repositories.

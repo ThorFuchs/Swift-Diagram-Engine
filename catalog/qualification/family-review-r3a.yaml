@@ -1,0 +1,656 @@
+schemaVersion: 0.1.0
+baseline: c020dfbbd62d0b84480618759f86e622db6956b5
+groupBoundaryPolicy:
+  records: Observation identity/fields dominate; order is not independent variable unless explicitly declared.
+  ordered-series: Independent order/domain carries meaning, including event order independent of physical
+    time.
+  tensors: Axis identity/rank/shape matters; long role records are only a normalized rendering carrier.
+  trees: One rooted ancestry relation dominates even if represented as rows.
+  graphs: Entity incidence dominates even when rendered as matrix. Paired observations need not be graph
+    edges.
+  geography: Earth-referenced location/metric dominates; Geo owns geometry, projection and joins.
+  fields: Function/domain meaning dominates sampled representation; the provider owns sampling and interpolation.
+families:
+- id: bar
+  group: records
+  decision: retain
+  semanticContract: Discrete magnitudes using comparable aligned lengths; ranked horizontal bars explicitly
+    select ranking, population pyramid mirrored cohorts, stacks additive parts.
+  exclusionAndGate: Do not confuse orientation alone with new semantics; require unique category/segment,
+    domain, common unit, baseline and denominator where relevant.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - diverging-bar
+  - diverging-stacked-bar
+  - grouped-column
+  - horizontal-ranked-bar
+  - horizontal-stacked-composition
+  - horizontal-stacked-proportion
+  - ordinal-period-column
+  - overlapping-category-bars
+  - population-pyramid
+  - stacked-absolute-column
+  - stacked-proportion-column
+  - vertical-category-column
+  status: proposed-not-admitted
+- id: composition
+  group: records
+  decision: retain
+  semanticContract: Parts of one whole via angular proportions; separate concentric wholes by denominator.
+  exclusionAndGate: Reject nonadditive, overlapping or negative parts; do not infer native arc layout.
+  qualificationOwner: geometry
+  specimenIds:
+  - concentric-ring-composition
+  - radial-part-to-whole
+  status: proposed-not-admitted
+- id: dot
+  group: records
+  decision: retain
+  semanticContract: Aligned category positions, intervals, spans and before/after change; strip values
+    preserve observations.
+  exclusionAndGate: An observed min/max is not uncertainty; a paired change is not graph incidence.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - category-change-arrow
+  - category-dot
+  - category-range-comparison
+  - grouped-strip-with-summary
+  - lollipop-comparison
+  - ordinal-strip-plot
+  - point-interval-estimate
+  status: proposed-not-admitted
+- id: scatter
+  group: records
+  decision: retain
+  semanticContract: Paired observations or grouped joint bins, optional independent glyph area.
+  exclusionAndGate: Area not radius; raw pairs distinct from bin reductions, nominal axis cells need explicit
+    categories.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - diverging-color-scatter
+  - grouped-scatter
+  - image-scatter
+  - ordinal-bubble-matrix
+  - proportional-area-bubble
+  - quadrant-reference-scatter
+  - rectangular-binned-bubble
+  - xy-scatter
+  status: proposed-not-admitted
+- id: histogram
+  group: records
+  decision: refine
+  semanticContract: 'Univariate distribution representations: disjoint bins, cumulative threshold functions
+    and unbinned sample ticks.'
+  exclusionAndGate: Expose distinct bin/count/mass/density, prepared CDF/raw ECDF and sample-location
+    subcontracts; no implied bins for CDF or ticks.
+  qualificationOwner: statistics
+  specimenIds:
+  - barcode-distribution
+  - cumulative-distribution
+  - empirical-cdf
+  - overlapping-frequency-histogram
+  - prebinned-frequency
+  - relative-frequency-histogram
+  - sample-frequency-histogram
+  - stacked-frequency-histogram
+  - variable-width-density-histogram
+  status: proposed-not-admitted
+- id: box
+  group: records
+  decision: retain
+  semanticContract: Quantile summary of sample populations.
+  exclusionAndGate: Whisker/outlier/quantile conventions must be explicit, not styling.
+  qualificationOwner: statistics
+  specimenIds:
+  - grouped-sample-boxplot
+  status: proposed-not-admitted
+- id: density
+  group: records
+  decision: refine
+  semanticContract: Sample concentration and distribution shape via raw-point arrangements, estimated
+    density or composite summary.
+  exclusionAndGate: Beeswarm collision offsets are not density values; distinguish sample identity, density
+    units and quantile summaries.
+  qualificationOwner: statistics+layout
+  specimenIds:
+  - beeswarm
+  - bivariate-density-contours
+  - image-beeswarm
+  - overlapping-density-curves
+  - raincloud-distribution
+  - ridgeline-density
+  - weighted-density-contours
+  status: proposed-not-admitted
+- id: quantile
+  group: records
+  decision: retain
+  semanticContract: Comparison at corresponding probabilities.
+  exclusionAndGate: Quantile algorithm, comparable units and probability alignment, not a histogram.
+  qualificationOwner: statistics
+  specimenIds:
+  - quantile-quantile
+  status: proposed-not-admitted
+- id: unit
+  group: records
+  decision: retain
+  semanticContract: Repeated glyphs encode equal-denomination units.
+  exclusionAndGate: Require integer counts or declared partial policy, no decorative repeated glyph inference.
+  qualificationOwner: data-preparation+layout
+  specimenIds:
+  - isotype-unit
+  - stacked-observation-dots
+  - waffle-composition
+  status: proposed-not-admitted
+- id: bullet
+  group: records
+  decision: retain
+  semanticContract: Actual versus target and ordered contextual ranges.
+  exclusionAndGate: Bounds and target comparable units; do not imply probability.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - target-bullet
+  status: proposed-not-admitted
+- id: heatmap-records
+  group: records
+  decision: boundary-review
+  semanticContract: Intersections of explicit categorical or normalized temporal keys and comparable value.
+  exclusionAndGate: Temporal slot semantics need calendar owner; record representation does not establish
+    tensor axes or rectangular completeness.
+  qualificationOwner: data-preparation+calendar
+  specimenIds:
+  - categorical-heatmap
+  - temporal-heatmap
+  status: proposed-not-admitted
+- id: hexbin
+  group: records
+  decision: retain
+  semanticContract: Joint observation aggregation in an explicit hexagonal lattice.
+  exclusionAndGate: Projected/display-space occupancy is not physical density; reducer and bin grid fixed.
+  qualificationOwner: statistics+layout
+  specimenIds:
+  - bivariate-hexbin
+  - grouped-hexbin-overlap
+  - hexbin-count
+  - hexbin-size
+  status: proposed-not-admitted
+- id: parallel-coordinates
+  group: records
+  decision: retain
+  semanticContract: Multivariate profile by ordered independent axes.
+  exclusionAndGate: Normalize using declared domains, do not imply slopes compare units.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - parallel-coordinate-profile
+  status: proposed-not-admitted
+- id: radar
+  group: records
+  decision: retain
+  semanticContract: Cyclic display of nominal normalized dimensions.
+  exclusionAndGate: Not actual bearing or area; distinguish directional profile.
+  qualificationOwner: geometry
+  specimenIds:
+  - radar-profile
+  status: proposed-not-admitted
+- id: marimekko
+  group: records
+  decision: retain
+  semanticContract: Joint composition with group total width and conditional shares.
+  exclusionAndGate: Both axes must be jointly additive; preserve denominator.
+  qualificationOwner: data-preparation+layout
+  specimenIds:
+  - marimekko
+  status: proposed-not-admitted
+- id: regression
+  group: records
+  decision: retain
+  semanticContract: Modelled association and fitted trend/interval.
+  exclusionAndGate: Estimate/model basis, subgroup sample sufficiency; no causality.
+  qualificationOwner: statistics
+  specimenIds:
+  - regression-interval-scatter
+  - stratified-regression
+  status: proposed-not-admitted
+- id: rank-change
+  group: ordered-series
+  decision: retain
+  semanticContract: Identity across ordered stages with magnitude or rank change.
+  exclusionAndGate: Exactly two endpoint states versus multi-stage ranks; tie and missing identity policy.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - rank-bump-series
+  - slope-comparison
+  status: proposed-not-admitted
+- id: line
+  group: ordered-series
+  decision: retain
+  semanticContract: Trajectory over meaningful ordered domain.
+  exclusionAndGate: Time versus numeric coordinate, duplicate/gap behavior; residual provenance explicit.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - cumulative-sum-line
+  - gapped-line
+  - numeric-line
+  - numeric-multiseries-line
+  - residual-over-time
+  - seasonal-cycle-plot
+  - series-with-reference
+  status: proposed-not-admitted
+- id: area
+  group: ordered-series
+  decision: retain
+  semanticContract: Extent against baseline or bands along a domain.
+  exclusionAndGate: Stack alignment, additivity, sign/baseline vs stream offset and rank thickness differ.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - centered-streamgraph
+  - gapped-area
+  - overlapping-area-series
+  - rank-ribbon
+  - stacked-absolute-area
+  - stacked-proportion-area
+  - wiggle-streamgraph
+  - zero-baseline-area
+  status: proposed-not-admitted
+- id: difference
+  group: ordered-series
+  decision: retain
+  semanticContract: Aligned comparison or bounded estimate.
+  exclusionAndGate: Lower/upper order and common domain; observed range not confidence.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - difference-area
+  - line-with-band
+  status: proposed-not-admitted
+- id: financial
+  group: ordered-series
+  decision: refine
+  semanticContract: 'Ordered price movement: clock/session OHLC and event-driven threshold bricks.'
+  exclusionAndGate: No elapsed-time inference for Renko; distinct chronology, price basis and reversal
+    contracts.
+  qualificationOwner: market-data-preparation
+  specimenIds:
+  - ohlc-candlestick
+  - renko-price-chart
+  status: proposed-not-admitted
+- id: timeline
+  group: ordered-series
+  decision: retain
+  semanticContract: Event, duration or trajectory over declared time/ordered domain.
+  exclusionAndGate: Civil date versus instant, duration/calendar authority; no scheduling or spatial route
+    inference.
+  qualificationOwner: calendar
+  specimenIds:
+  - interval-timeline
+  - route-time-diagram
+  - temporal-period-column
+  status: proposed-not-admitted
+- id: index
+  group: ordered-series
+  decision: retain
+  semanticContract: Relative trajectories using common base.
+  exclusionAndGate: Nonzero base; explicitly comparable starting domain and unitless ratio.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - relative-index-line
+  status: proposed-not-admitted
+- id: waterfall
+  group: ordered-series
+  decision: retain
+  semanticContract: Signed additive reconciliation across steps.
+  exclusionAndGate: Anchored totals versus contributions and continuity, not an ordinary independent bar.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - waterfall-contributions
+  status: proposed-not-admitted
+- id: horizon
+  group: ordered-series
+  decision: retain
+  semanticContract: Folded signed series bands, compact repetition.
+  exclusionAndGate: Explicit band thresholds and sign encoding; avoid interpreting offset as observed
+    level.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - folded-horizon-series
+  status: proposed-not-admitted
+- id: connected-scatter
+  group: ordered-series
+  decision: retain
+  semanticContract: Ordered trajectory of paired quantitative states.
+  exclusionAndGate: Order independent of x; path not evidence of physical continuous movement.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - connected-scatter
+  status: proposed-not-admitted
+- id: tensor-heatmap
+  group: tensors
+  decision: boundary-review
+  semanticContract: Discrete indexed value shape, including correlation and ordered scalar stripes.
+  exclusionAndGate: Declare rank, axes and completeness; correlation requires mathematical covariance
+    constraints beyond rectangular schema.
+  qualificationOwner: tensor-adapter
+  specimenIds:
+  - correlation-matrix
+  - diverging-value-stripes
+  status: proposed-not-admitted
+- id: raster-grid
+  group: tensors
+  decision: boundary-review
+  semanticContract: Discrete spatial grid with numeric extent and per-cell measurements.
+  exclusionAndGate: Physical cell extent, shape, axes and missing policy distinct from interpolation of
+    a continuous field.
+  qualificationOwner: tensor-adapter
+  specimenIds:
+  - continuous-grid-heatmap
+  status: proposed-not-admitted
+- id: tree
+  group: trees
+  decision: retain
+  semanticContract: Rooted ancestry and levels; prepared diagram geometry.
+  exclusionAndGate: Root, unique parent and acyclicity; dendrogram distance only when linkage declared.
+  qualificationOwner: hierarchy-layout
+  specimenIds:
+  - cluster-dendrogram
+  - indented-tree
+  - tidy-tree
+  status: proposed-not-admitted
+- id: network
+  group: graphs
+  decision: retain
+  semanticContract: Explicit entity incidence, directed links or adjacency.
+  exclusionAndGate: Stable nodes, endpoints, direction and missing-edge policy; matrix encoding does not
+    turn graph into tensor semantic group.
+  qualificationOwner: graph-layout
+  specimenIds:
+  - arc-network
+  - prepared-directed-network
+  - weighted-adjacency-matrix
+  status: proposed-not-admitted
+- id: vector-arrows
+  group: graphs
+  decision: boundary-review
+  semanticContract: Directed displacement between matched states or explicitly linked endpoints.
+  exclusionAndGate: Paired-displacement fixture is record-derived, not arbitrary graph; candidate move
+    to records/paired-change only after alias decision; retain current ID.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - paired-displacement-arrows
+  status: proposed-not-admitted
+- id: choropleth
+  group: geography
+  decision: retain
+  semanticContract: Region-associated comparable measures using boundary or schematic tile.
+  exclusionAndGate: Rate denominator, stable join, geographic topology versus equal tile proxy.
+  qualificationOwner: geo+data-preparation
+  specimenIds:
+  - bivariate-region-choropleth
+  - grid-choropleth
+  - region-choropleth
+  status: proposed-not-admitted
+- id: symbol-map
+  group: geography
+  decision: retain
+  semanticContract: Geographic position with comparable magnitude glyphs.
+  exclusionAndGate: Projected glyph area/height not geographic area or altitude.
+  qualificationOwner: geo+layout
+  specimenIds:
+  - geographic-spike-map
+  - proportional-symbol-map
+  status: proposed-not-admitted
+- id: geo-density
+  group: geography
+  decision: retain
+  semanticContract: Spatial event aggregation or concentration.
+  exclusionAndGate: Screen-space bandwidth/occupancy versus physical area-normalized density.
+  qualificationOwner: geo+statistics
+  specimenIds:
+  - geographic-density-contours
+  - geographic-hexbin
+  status: proposed-not-admitted
+- id: geo-vector
+  group: geography
+  decision: retain
+  semanticContract: Geographic vector or valued route with directional/spatial convention.
+  exclusionAndGate: Geographic bearing and projection-local orientation are not arbitrary screen angles.
+  qualificationOwner: geo
+  specimenIds:
+  - geographic-valued-route
+  - geographic-vector-arrows
+  status: proposed-not-admitted
+- id: map
+  group: geography
+  decision: retain
+  semanticContract: Reference geometry and route/point context.
+  exclusionAndGate: CRS, geodesic interpretation, valid geometry; no route computation.
+  qualificationOwner: geo
+  specimenIds:
+  - geographic-point-map
+  - geographic-route-line
+  status: proposed-not-admitted
+- id: contour
+  group: fields
+  decision: retain
+  semanticContract: Equal-value loci of a continuous scalar field.
+  exclusionAndGate: Levels, grid/domain, interpolation and topology.
+  qualificationOwner: field-sampling
+  specimenIds:
+  - sampled-contours
+  status: proposed-not-admitted
+- id: field-raster
+  group: fields
+  decision: retain
+  semanticContract: Sampled continuous or nominal field over a domain.
+  exclusionAndGate: Categorical interpolation distinct from numeric; grid orientation and missing policy.
+  qualificationOwner: field-sampling
+  specimenIds:
+  - categorical-field-raster
+  - sampled-field-raster
+  status: proposed-not-admitted
+- id: vector-field
+  group: fields
+  decision: retain
+  semanticContract: Local vector direction and magnitude across sampled domain.
+  exclusionAndGate: Components, units, coordinate metric and zero convention.
+  qualificationOwner: field-sampling
+  specimenIds:
+  - vector-field
+  status: proposed-not-admitted
+- id: tessellation
+  group: fields
+  decision: retain
+  semanticContract: Computed planar adjacency, hull or nearest-site partition.
+  exclusionAndGate: Planar metric, unique sites, degeneracy and clipping; do not infer social/graph relation.
+  qualificationOwner: geometry
+  specimenIds:
+  - delaunay-neighborhood
+  - group-convex-hull
+  - planar-voronoi
+  status: proposed-not-admitted
+- id: function-curve
+  group: fields
+  decision: retain
+  semanticContract: Explicit sampled function over domain.
+  exclusionAndGate: No arbitrary expression evaluation; provenance, range and sampling error.
+  qualificationOwner: field-sampling
+  specimenIds:
+  - sampled-function-curve
+  status: proposed-not-admitted
+- id: set-intersections
+  group: records
+  decision: retain
+  semanticContract: Exact set combinations and overlap cardinalities.
+  exclusionAndGate: Universe, unique membership combinations, not summing overlapping sets.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - upset-intersections
+  status: proposed-not-admitted
+- id: polar-area
+  group: records
+  decision: retain
+  semanticContract: Equal angular nominal category areas encode magnitude.
+  exclusionAndGate: Square-root radius and angular widths; not pie share or actual bearing.
+  qualificationOwner: geometry
+  specimenIds:
+  - radial-rose-area
+  status: proposed-not-admitted
+- id: stem-and-leaf
+  group: records
+  decision: retain
+  semanticContract: Digit decomposition of individual numeric observations.
+  exclusionAndGate: Unit, radix, sign convention and duplicates.
+  qualificationOwner: statistics
+  specimenIds:
+  - stem-and-leaf
+  status: proposed-not-admitted
+- id: model-diagnostic
+  group: records
+  decision: retain
+  semanticContract: Reference model comparison or classifier discrimination.
+  exclusionAndGate: Empirical vs theoretical density and ROC need distinct mathematical inputs, no universal
+    uncertainty claim.
+  qualificationOwner: statistics
+  specimenIds:
+  - empirical-theoretical-density
+  - roc-curve
+  status: proposed-not-admitted
+- id: uncertainty-frame
+  group: records
+  decision: retain
+  semanticContract: Repeated samples from probabilistic model.
+  exclusionAndGate: Frame size/model identity, deterministic replay and accessible static equivalent.
+  qualificationOwner: statistics+host
+  specimenIds:
+  - hypothetical-outcome-swarm
+  status: proposed-not-admitted
+- id: ternary
+  group: records
+  decision: retain
+  semanticContract: Three shares in one simplex.
+  exclusionAndGate: Common total, sum-to-one tolerance, vertex identity.
+  qualificationOwner: geometry
+  specimenIds:
+  - ternary-composition
+  status: proposed-not-admitted
+- id: directional
+  group: records
+  decision: retain
+  semanticContract: Actual physical cyclic bearing and associated magnitude.
+  exclusionAndGate: Angle convention, wrapping; no nominal radar normalization.
+  qualificationOwner: geometry
+  specimenIds:
+  - directional-frequency-rose
+  - directional-line-profile
+  status: proposed-not-admitted
+- id: geo-field
+  group: geography
+  decision: retain
+  semanticContract: Earth-referenced sampled scalar fields.
+  exclusionAndGate: CRS, geographic extent, row orientation, interpolation; not event density or generic
+    tensor display.
+  qualificationOwner: geo+field-sampling
+  specimenIds:
+  - geographic-grid-contours
+  - geographic-grid-raster
+  status: proposed-not-admitted
+- id: geo-extent
+  group: geography
+  decision: retain
+  semanticContract: Bounds and approximate extent.
+  exclusionAndGate: Antimeridian, coordinate policy and no exact territory/area inference.
+  qualificationOwner: geo
+  specimenIds:
+  - geographic-bounding-boxes
+  status: proposed-not-admitted
+- id: geo-tessellation
+  group: geography
+  decision: retain
+  semanticContract: Geographic sites partitioned by declared metric.
+  exclusionAndGate: Projected Euclidean metric not spherical; native spherical geometry provider separate.
+  qualificationOwner: geo+geometry
+  specimenIds:
+  - projected-voronoi-map
+  status: proposed-not-admitted
+- id: scatter-matrix
+  group: records
+  decision: retain
+  semanticContract: Pairwise association of same multivariate rows.
+  exclusionAndGate: Shared dimension domains and complete same observation population; facet alone not
+    an independent chart.
+  qualificationOwner: data-preparation
+  specimenIds:
+  - scatterplot-matrix
+  status: proposed-not-admitted
+- id: signal-ridge
+  group: ordered-series
+  decision: retain
+  semanticContract: Repeated measured profiles offset along common domain.
+  exclusionAndGate: Amplitude not probability density; lane order and occlusion.
+  qualificationOwner: data-preparation+layout
+  specimenIds:
+  - ordered-signal-ridgeline
+  status: proposed-not-admitted
+- id: hierarchy-layout
+  group: trees
+  decision: retain
+  semanticContract: Weighted nested containment.
+  exclusionAndGate: Hierarchy, leaf weight, containment and geometry; prepared not native layout claim.
+  qualificationOwner: hierarchy-layout
+  specimenIds:
+  - prepared-circle-packing
+  - prepared-icicle
+  - prepared-treemap
+  status: proposed-not-admitted
+- id: categorical-flow
+  group: records
+  decision: retain
+  semanticContract: Full categorical paths through ordered stages; weighted ribbons.
+  exclusionAndGate: Complete paths and conserved stage totals, unlike arbitrary DAG flows.
+  qualificationOwner: data-preparation+layout
+  specimenIds:
+  - prepared-parallel-sets
+  status: proposed-not-admitted
+- id: rank-frames
+  group: ordered-series
+  decision: retain
+  semanticContract: Persistent identities and quantitative rank across frames.
+  exclusionAndGate: Common scale, frame completeness, deterministic ties and static accessible form.
+  qualificationOwner: data-preparation+host
+  specimenIds:
+  - ranked-bar-sequence
+  status: proposed-not-admitted
+- id: seat-layout
+  group: records
+  decision: retain
+  semanticContract: Equal unit counts arranged in schematic seat geometry.
+  exclusionAndGate: One glyph per seat, no inferred physical location or ideology.
+  qualificationOwner: layout
+  specimenIds:
+  - prepared-semicircular-seat-map
+  status: proposed-not-admitted
+- id: unit-subset
+  group: records
+  decision: retain
+  semanticContract: Total group size and individual subset count.
+  exclusionAndGate: Subset integer bounded by total; positions decorative and glyph budget explicit.
+  qualificationOwner: layout+data-preparation
+  specimenIds:
+  - count-proportion-unit-strip
+  status: proposed-not-admitted
+- id: sequence-logo
+  group: ordered-series
+  decision: retain
+  semanticContract: Ordered aligned symbol distribution through glyph height.
+  exclusionAndGate: Per-position normalization, alphabet, outline geometry, no inferred entropy.
+  qualificationOwner: geometry+data-preparation
+  specimenIds:
+  - frequency-sequence-logo
+  status: proposed-not-admitted
+- id: flow-network
+  group: graphs
+  decision: retain
+  semanticContract: Directed weighted incidence with flow thickness and internal balance.
+  exclusionAndGate: DAG and conservation, geometry alignment; not interchangeable with categorical full
+    paths.
+  qualificationOwner: graph-layout
+  specimenIds:
+  - prepared-sankey
+  status: proposed-not-admitted

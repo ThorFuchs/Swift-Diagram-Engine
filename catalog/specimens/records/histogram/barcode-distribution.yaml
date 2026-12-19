@@ -1,0 +1,115 @@
+schemaVersion: 0.1.0
+id: barcode-distribution
+group: records
+family: histogram
+name: Barcode / Rug Distribution
+status: draft
+semantics:
+  purpose: Reveal exact sample locations and local concentrations without choosing bins.
+  relations:
+  - position
+  - multiplicity
+  - density impression
+  recommendWhen:
+  - Reveal exact sample locations and local concentrations without choosing bins.
+  avoidWhen:
+  - Exact multiplicity or a density estimate is essential.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        value:
+          description: Sample position
+          type: number
+        group:
+          description: Optional cohort identity
+          type: string
+          minLength: 1
+      required:
+      - value
+      - group
+  constraints:
+  - Retain observations; coincident ticks overplot and must not imply unique values.
+  - Do not treat tick height as magnitude.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      tickOpacity:
+        type: number
+        minimum: 0
+        default: 0.8
+        description: tickOpacity; numeric drawing or estimator setting.
+        maximum: 1
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: histogram.barcode-distribution
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-137
+    title: Barcode chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#rule-tick
+  documentation:
+  - https://observablehq.github.io/plot/marks/tick
+  notebookUrl: https://observablehq.com/@observablehq/plot-barcode
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - value: 1
+    group: A
+  - value: 1.2
+    group: A
+  - value: 2
+    group: A
+  - value: 1.5
+    group: B
+  - value: 3
+    group: B
+  context:
+    unit: declared-common-unit
+  parameters:
+    tickOpacity: 0.8
+  plotCode: 'Plot.plot({marks: [Plot.tickX(data,{x:"value",y:"group",stroke:"#2a8093"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

@@ -1,0 +1,117 @@
+schemaVersion: 0.2.0
+id: directional-line-profile
+group: records
+family: directional
+name: Directional Radial Profile
+status: draft
+semantics:
+  purpose: Show quantitative radial magnitude across true cyclic bearings.
+  relations:
+  - physical bearing
+  - radial distance
+  - cyclic profile
+  recommendWhen:
+  - Show quantitative radial magnitude across true cyclic bearings.
+  avoidWhen:
+  - Area proportional encoding or unordered heterogeneous radar axes are needed.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        bearing:
+          description: Physical angle in degrees
+          type: number
+          minimum: 0
+          exclusiveMaximum: 360
+        magnitude:
+          description: Comparable magnitude
+          type: number
+          minimum: 0
+      required:
+      - bearing
+      - magnitude
+  constraints:
+  - Unique ordered bearings; explicit circular wrap closure; no nominal axis normalization.
+  - Nonnegative magnitude, common meaningful zero; missing sectors break path rather than imply continuity.
+  qualification: Structural role validation only; analytical and cross-record predicates pending.
+  derivationBoundary: Caller supplies comparable directional magnitudes; explicit polar projection and
+    compass guides pending.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      bearingConvention:
+        description: Declared bearingConvention
+        type: string
+        minLength: 1
+      missingPolicy:
+        description: Declared missingPolicy
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - bearingConvention
+    - missingPolicy
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: directional.directional-line-profile
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: B-J-radial-015
+    sourceId: jo-wood-radial
+    sourceUrl: https://observablehq.com/@jwolondon/plot-gallery-radial
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/line
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - bearing: 0
+    magnitude: 3
+  - bearing: 90
+    magnitude: 7
+  - bearing: 180
+    magnitude: 4
+  - bearing: 270
+    magnitude: 6
+  context:
+    unit: speed
+    bearingConvention: north clockwise degrees
+    missingPolicy: no missing values in fixture
+  parameters: {}
+  plotCode: const ordered=data.slice().sort((a,b)=>a.bearing-b.bearing);const p=ordered.map(d=>({x:d.magnitude*Math.sin(d.bearing*Math.PI/180),y:d.magnitude*Math.cos(d.bearing*Math.PI/180)}));Plot.plot({aspectRatio:1,x:{axis:null},y:{axis:null},marks:[Plot.line([...p,p[0]],{x:"x",y:"y",stroke:"#317c96"}),Plot.dot(p,{x:"x",y:"y",r:4}),Plot.dot([[0,0]],{r:2})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-review-r2b.tsv for source evidence.

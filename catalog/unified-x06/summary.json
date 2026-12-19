@@ -1,0 +1,59 @@
+{
+  "status": "scope-design-baseline-not-runtime-admission",
+  "active_engines": 10,
+  "semantic_models": 12,
+  "semantic_family_ids": 122,
+  "semantic_family_placements": 130,
+  "semantic_profile_placements": 294,
+  "unique_bare_semantic_profile_ids": 292,
+  "auxiliary_profile_placements": 13,
+  "all_profile_placements": 307,
+  "historical_source_fixture_records": 730,
+  "historical_concrete_source_artifacts": 667,
+  "historical_source_defined_native_cases": 63,
+  "cartography_recipe_definitions": 27,
+  "cartography_illustrative_declarations": 15,
+  "color_illustrative_declarations": 45,
+  "color_synthetic_raster_input_fixtures": 3,
+  "supplemental_temporal_source_defined_cases": 155,
+  "supplemental_case_census_by_wave": {
+    "CG-R1": 45,
+    "TG07": 91,
+    "TG08": 50,
+    "Astro-R2": 14
+  },
+  "new_rendered_artifacts_verified_by_X06": 0,
+  "profile_counts_by_model": {
+    "keyed-measures": 32,
+    "sample-populations": 37,
+    "multivariate-observations": 17,
+    "indexed-series": 48,
+    "indexed-grids": 9,
+    "role-structured": 14,
+    "trees": 15,
+    "graphs": 38,
+    "geography": 25,
+    "fields": 11,
+    "civil-temporal-structure": 33,
+    "color-design": 15
+  },
+  "profile_placements_by_historical_engine": {
+    "temporal-graphics": 31,
+    "plot": 143,
+    "antv-g2": 49,
+    "echarts": 43,
+    "vega-lite": 45,
+    "mermaid": 37,
+    "plantuml": 23,
+    "graphviz": 23
+  },
+  "profile_placements_by_candidate_engine": {
+    "temporal-graphics": 2,
+    "color-graphics": 15,
+    "cartography": 12
+  },
+  "semantic_contract_maturity": {
+    "documented-reference-not-admitted": 201,
+    "unqualified-source-candidate": 93
+  }
+}

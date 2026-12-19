@@ -1,0 +1,526 @@
+{
+  "status": "PASS_BOUNDED_TOKEN_RESOLUTION_AND_CANDIDATE_FRAGMENT_EMISSION_ONLY",
+  "engines": 10,
+  "categories": 14,
+  "themeContexts": 2,
+  "candidateFragments": 20,
+  "negativeCasesRejected": 6,
+  "runtimeAdmission": false,
+  "note": "No full DTCG conformance claim; unsupported fields/units/composites and per-engine style losses require future capability qualification. Stock Graphviz test separate.",
+  "results": {
+    "editorial": {
+      "resolvedRoleValues": {
+        "background": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686274509803922,
+            0.9490196078431372,
+            0.9098039215686274
+          ],
+          "alpha": 1
+        },
+        "label": {
+          "fontFamily": "Liberation Sans",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.25
+        },
+        "labelColor": {
+          "colorSpace": "srgb",
+          "components": [
+            0.17647058823529413,
+            0.18823529411764706,
+            0.17647058823529413
+          ],
+          "alpha": 1
+        },
+        "areaFill": {
+          "colorSpace": "srgb",
+          "components": [
+            0.23529411764705882,
+            0.40784313725490196,
+            0.35294117647058826
+          ],
+          "alpha": 1
+        },
+        "stroke": {
+          "colorSpace": "srgb",
+          "components": [
+            0.788235294117647,
+            0.7686274509803922,
+            0.7176470588235294
+          ],
+          "alpha": 1
+        },
+        "strokeWidth": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "candidateFragments": {
+        "plot": {
+          "plotStyle": {
+            "background": "#F7F2E8",
+            "fontFamily": "Liberation Sans",
+            "fontSize": "16px",
+            "color": "#2D302D"
+          },
+          "textMark": {
+            "fontFamily": "Liberation Sans",
+            "fontSize": 16,
+            "fill": "#2D302D"
+          },
+          "areaMark": {
+            "fill": "#3C685A",
+            "stroke": "#C9C4B7",
+            "strokeWidth": 2
+          },
+          "colorScale": {
+            "range": [
+              "#3C685A",
+              "#456B87",
+              "#95672C"
+            ]
+          }
+        },
+        "vega-lite": {
+          "background": "#F7F2E8",
+          "config": {
+            "font": "Liberation Sans",
+            "axis": {
+              "labelFont": "Liberation Sans",
+              "labelFontSize": 16,
+              "labelColor": "#2D302D"
+            },
+            "legend": {
+              "labelFont": "Liberation Sans",
+              "labelFontSize": 16,
+              "labelColor": "#2D302D"
+            },
+            "mark": {
+              "fill": "#3C685A",
+              "stroke": "#C9C4B7",
+              "strokeWidth": 2
+            },
+            "range": {
+              "category": [
+                "#3C685A",
+                "#456B87",
+                "#95672C"
+              ]
+            }
+          }
+        },
+        "echarts": {
+          "backgroundColor": "#F7F2E8",
+          "textStyle": {
+            "fontFamily": "Liberation Sans",
+            "fontSize": 16,
+            "color": "#2D302D"
+          },
+          "xAxis": {
+            "axisLabel": {
+              "fontFamily": "Liberation Sans",
+              "fontSize": 16,
+              "color": "#2D302D"
+            }
+          },
+          "legend": {
+            "textStyle": {
+              "fontFamily": "Liberation Sans",
+              "fontSize": 16,
+              "color": "#2D302D"
+            }
+          },
+          "color": [
+            "#3C685A",
+            "#456B87",
+            "#95672C"
+          ],
+          "seriesItemStyle": {
+            "color": "#3C685A",
+            "borderColor": "#C9C4B7",
+            "borderWidth": 2
+          },
+          "seriesLineStyle": {
+            "color": "#C9C4B7",
+            "width": 2
+          }
+        },
+        "antv-g2": {
+          "viewStyle": {
+            "viewFill": "#F7F2E8"
+          },
+          "axis": {
+            "x": {
+              "labelFontFamily": "Liberation Sans",
+              "labelFontSize": 16,
+              "labelFill": "#2D302D"
+            }
+          },
+          "markStyle": {
+            "fill": "#3C685A",
+            "stroke": "#C9C4B7",
+            "lineWidth": 2
+          },
+          "scale": {
+            "color": {
+              "range": [
+                "#3C685A",
+                "#456B87",
+                "#95672C"
+              ]
+            }
+          }
+        },
+        "mermaid": {
+          "theme": "base",
+          "themeVariables": {
+            "background": "#F7F2E8",
+            "fontFamily": "Liberation Sans",
+            "fontSize": "16px",
+            "primaryColor": "#3C685A",
+            "primaryTextColor": "#2D302D",
+            "primaryBorderColor": "#C9C4B7",
+            "lineColor": "#C9C4B7"
+          },
+          "classDefCandidate": "fill:#3C685A,stroke:#C9C4B7,stroke-width:2px,color:#2D302D,font-size:16px"
+        },
+        "plantuml": {
+          "styleBlockCandidate": "<style>\nroot {\n  BackGroundColor #F7F2E8\n  FontName Liberation Sans\n  FontSize 16\n  FontColor #2D302D\n  LineColor #C9C4B7\n  LineThickness 2\n}\n</style>",
+          "elementFillCandidate": "#3C685A",
+          "fontSizePolicy": "candidate engine logical units; physical units not admitted"
+        },
+        "graphviz": {
+          "dot": "digraph G { graph [bgcolor=\"#F7F2E8\",fontname=\"Liberation Sans\",fontsize=12.0]; node [style=filled,fillcolor=\"#3C685A\",color=\"#C9C4B7\",penwidth=1.5,fontname=\"Liberation Sans\",fontsize=12.0,fontcolor=\"#2D302D\"]; edge [color=\"#C9C4B7\",penwidth=1.5,fontname=\"Liberation Sans\",fontsize=12.0,fontcolor=\"#2D302D\"]; A [label=\"Design\"]; B [label=\"Render\"]; A -> B [label=\"next\"]; }"
+        },
+        "temporal-graphics": {
+          "paper": "#F7F2E8",
+          "ink": "#2D302D",
+          "accent": "#3C685A",
+          "rule": "#C9C4B7",
+          "candidateTokenMap": {
+            "dayLabel": {
+              "font": "Liberation Sans",
+              "logicalPx": 16
+            },
+            "strokeLogicalPx": 2
+          }
+        },
+        "cartography": {
+          "candidateRoleMap": {
+            "background": "#F7F2E8",
+            "landFill": "#3C685A",
+            "boundaryStroke": "#C9C4B7",
+            "boundaryWidthLogicalPx": 2,
+            "labelFont": {
+              "family": "Liberation Sans",
+              "logicalPx": 16,
+              "color": "#2D302D"
+            }
+          }
+        },
+        "color-graphics": {
+          "candidateRoleMap": {
+            "background": "#F7F2E8",
+            "swatchBorder": "#C9C4B7",
+            "caption": {
+              "family": "Liberation Sans",
+              "logicalPx": 16,
+              "color": "#2D302D"
+            },
+            "decorativeAccent": "#3C685A"
+          },
+          "sourceColorMutation": false
+        }
+      }
+    },
+    "midnight": {
+      "resolvedRoleValues": {
+        "background": {
+          "colorSpace": "srgb",
+          "components": [
+            0.13333333333333333,
+            0.17647058823529413,
+            0.21176470588235294
+          ],
+          "alpha": 1
+        },
+        "label": {
+          "fontFamily": "Liberation Sans",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.25
+        },
+        "labelColor": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764705882353,
+            0.9490196078431372,
+            0.9372549019607843
+          ],
+          "alpha": 1
+        },
+        "areaFill": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6745098039215687,
+            0.8235294117647058,
+            0.7411764705882353
+          ],
+          "alpha": 1
+        },
+        "stroke": {
+          "colorSpace": "srgb",
+          "components": [
+            0.32941176470588235,
+            0.39215686274509803,
+            0.4235294117647059
+          ],
+          "alpha": 1
+        },
+        "strokeWidth": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "candidateFragments": {
+        "plot": {
+          "plotStyle": {
+            "background": "#222D36",
+            "fontFamily": "Liberation Sans",
+            "fontSize": "16px",
+            "color": "#F0F2EF"
+          },
+          "textMark": {
+            "fontFamily": "Liberation Sans",
+            "fontSize": 16,
+            "fill": "#F0F2EF"
+          },
+          "areaMark": {
+            "fill": "#ACD2BD",
+            "stroke": "#54646C",
+            "strokeWidth": 2
+          },
+          "colorScale": {
+            "range": [
+              "#ACD2BD",
+              "#B5D2F0",
+              "#E9C382"
+            ]
+          }
+        },
+        "vega-lite": {
+          "background": "#222D36",
+          "config": {
+            "font": "Liberation Sans",
+            "axis": {
+              "labelFont": "Liberation Sans",
+              "labelFontSize": 16,
+              "labelColor": "#F0F2EF"
+            },
+            "legend": {
+              "labelFont": "Liberation Sans",
+              "labelFontSize": 16,
+              "labelColor": "#F0F2EF"
+            },
+            "mark": {
+              "fill": "#ACD2BD",
+              "stroke": "#54646C",
+              "strokeWidth": 2
+            },
+            "range": {
+              "category": [
+                "#ACD2BD",
+                "#B5D2F0",
+                "#E9C382"
+              ]
+            }
+          }
+        },
+        "echarts": {
+          "backgroundColor": "#222D36",
+          "textStyle": {
+            "fontFamily": "Liberation Sans",
+            "fontSize": 16,
+            "color": "#F0F2EF"
+          },
+          "xAxis": {
+            "axisLabel": {
+              "fontFamily": "Liberation Sans",
+              "fontSize": 16,
+              "color": "#F0F2EF"
+            }
+          },
+          "legend": {
+            "textStyle": {
+              "fontFamily": "Liberation Sans",
+              "fontSize": 16,
+              "color": "#F0F2EF"
+            }
+          },
+          "color": [
+            "#ACD2BD",
+            "#B5D2F0",
+            "#E9C382"
+          ],
+          "seriesItemStyle": {
+            "color": "#ACD2BD",
+            "borderColor": "#54646C",
+            "borderWidth": 2
+          },
+          "seriesLineStyle": {
+            "color": "#54646C",
+            "width": 2
+          }
+        },
+        "antv-g2": {
+          "viewStyle": {
+            "viewFill": "#222D36"
+          },
+          "axis": {
+            "x": {
+              "labelFontFamily": "Liberation Sans",
+              "labelFontSize": 16,
+              "labelFill": "#F0F2EF"
+            }
+          },
+          "markStyle": {
+            "fill": "#ACD2BD",
+            "stroke": "#54646C",
+            "lineWidth": 2
+          },
+          "scale": {
+            "color": {
+              "range": [
+                "#ACD2BD",
+                "#B5D2F0",
+                "#E9C382"
+              ]
+            }
+          }
+        },
+        "mermaid": {
+          "theme": "base",
+          "themeVariables": {
+            "background": "#222D36",
+            "fontFamily": "Liberation Sans",
+            "fontSize": "16px",
+            "primaryColor": "#ACD2BD",
+            "primaryTextColor": "#F0F2EF",
+            "primaryBorderColor": "#54646C",
+            "lineColor": "#54646C"
+          },
+          "classDefCandidate": "fill:#ACD2BD,stroke:#54646C,stroke-width:2px,color:#F0F2EF,font-size:16px"
+        },
+        "plantuml": {
+          "styleBlockCandidate": "<style>\nroot {\n  BackGroundColor #222D36\n  FontName Liberation Sans\n  FontSize 16\n  FontColor #F0F2EF\n  LineColor #54646C\n  LineThickness 2\n}\n</style>",
+          "elementFillCandidate": "#ACD2BD",
+          "fontSizePolicy": "candidate engine logical units; physical units not admitted"
+        },
+        "graphviz": {
+          "dot": "digraph G { graph [bgcolor=\"#222D36\",fontname=\"Liberation Sans\",fontsize=12.0]; node [style=filled,fillcolor=\"#ACD2BD\",color=\"#54646C\",penwidth=1.5,fontname=\"Liberation Sans\",fontsize=12.0,fontcolor=\"#F0F2EF\"]; edge [color=\"#54646C\",penwidth=1.5,fontname=\"Liberation Sans\",fontsize=12.0,fontcolor=\"#F0F2EF\"]; A [label=\"Design\"]; B [label=\"Render\"]; A -> B [label=\"next\"]; }"
+        },
+        "temporal-graphics": {
+          "paper": "#222D36",
+          "ink": "#F0F2EF",
+          "accent": "#ACD2BD",
+          "rule": "#54646C",
+          "candidateTokenMap": {
+            "dayLabel": {
+              "font": "Liberation Sans",
+              "logicalPx": 16
+            },
+            "strokeLogicalPx": 2
+          }
+        },
+        "cartography": {
+          "candidateRoleMap": {
+            "background": "#222D36",
+            "landFill": "#ACD2BD",
+            "boundaryStroke": "#54646C",
+            "boundaryWidthLogicalPx": 2,
+            "labelFont": {
+              "family": "Liberation Sans",
+              "logicalPx": 16,
+              "color": "#F0F2EF"
+            }
+          }
+        },
+        "color-graphics": {
+          "candidateRoleMap": {
+            "background": "#222D36",
+            "swatchBorder": "#54646C",
+            "caption": {
+              "family": "Liberation Sans",
+              "logicalPx": 16,
+              "color": "#F0F2EF"
+            },
+            "decorativeAccent": "#ACD2BD"
+          },
+          "sourceColorMutation": false
+        }
+      }
+    }
+  },
+  "coverageBoundary": {
+    "mapped": "Subset of font family/size/color, area fill, stroke and background; engine-specific fragment paths only",
+    "notEmitted": [
+      "typography.lineHeight",
+      "typography.letterSpacing",
+      "typography.fontWeight (normal fixture default is not an explicit native binding)",
+      "component role-specific distinct typography beyond sample label",
+      "full opacity, dash, shadow, gradient, spacing, radius coverage"
+    ],
+    "paletteCandidates": [
+      "plot",
+      "vega-lite",
+      "echarts",
+      "antv-g2"
+    ],
+    "unqualified": [
+      "native option grammar validation",
+      "actual fonts and renderer metrics",
+      "wrapper theme lock precedence",
+      "per-profile unsupported style diagnostic",
+      "render-level color equivalence"
+    ],
+    "policy": "All unapplied requested properties remain unqualified; no silent runtime acceptance. Color swatch ID/value changes prohibited."
+  },
+  "stockGraphvizCheck": {
+    "version": "dot - graphviz version 2.42.4 (0)",
+    "checks": [
+      {
+        "theme": "editorial",
+        "labels": 3,
+        "nodes": 2,
+        "fontSizePt": "12.00",
+        "fontFamily": "Liberation Sans",
+        "status": "PASS_STOCK_DOT_SVG_ATTRIBUTES_ONLY"
+      },
+      {
+        "theme": "midnight",
+        "labels": 3,
+        "nodes": 2,
+        "fontSizePt": "12.00",
+        "fontFamily": "Liberation Sans",
+        "status": "PASS_STOCK_DOT_SVG_ATTRIBUTES_ONLY"
+      }
+    ],
+    "notSwiftGraphViz": true
+  }
+}

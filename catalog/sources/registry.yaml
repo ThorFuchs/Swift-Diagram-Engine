@@ -1,0 +1,276 @@
+schemaVersion: 0.1.0
+snapshotDate: '2026-12-15'
+engineVersion: 0.6.19
+scope: Known discovery sources, not an exhaustive internet inventory.
+sources:
+- id: official-gallery
+  url: https://observablehq.com/@observablehq/plot-gallery
+  scope: Official first-party snapshot
+  status: exact-targets-inventoried
+  observedCount: 221
+  notes: 221 original card occurrences, 220 distinct URLs; 32 distinct targets have visible code-symbol
+    evidence. R1 notebook-level gate open.
+- id: plot-example-collection
+  url: https://observablehq.com/@observablehq/-/collection/plot-examples
+  scope: Examples and real-world techniques
+  status: collection-targets-inventoried
+  observedCount: 40
+  notes: All visible indexed collection links captured; nested notebook views/code and revision identity
+    not exhaustively reviewed.
+- id: api-marks
+  url: https://observablehq.github.io/plot/features/marks
+  scope: All documented mark families and nested examples
+  status: pinned-doc-blocks-inventoried
+  observedCount: 232
+  notes: Every :::plot directive found in declared pinned pages; not every textual snippet. See plot-docs-v0.6.19.yaml.
+- id: api-transforms
+  url: https://observablehq.github.io/plot/features/transforms
+  scope: Transforms and derived representations
+  status: pinned-doc-blocks-inventoried
+  observedCount: 92
+  notes: Every :::plot directive found in declared pinned pages; not every textual snippet. See plot-docs-v0.6.19.yaml.
+- id: api-index
+  url: https://observablehq.github.io/plot/api
+  scope: Complete documented API index
+  status: reference-inspected
+  observedCount: null
+  notes: Pinned docs/api.md plus rendered index; API methods are capabilities, not chart counts.
+- id: jo-wood-scatter
+  url: https://observablehq.com/@jwolondon/plot-gallery-scatter
+  scope: Thematic community gallery
+  status: partial-excerpts
+  observedCount: 6
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+  r2bVisibleCodeCells: 19
+  r2bStatus: live-visible-editor-cells-inventoried
+- id: jo-wood-bar
+  url: https://observablehq.com/@jwolondon/plot-gallery-bar
+  scope: Thematic community gallery
+  status: notebook-page-observed-child-enumeration-pending
+  observedCount: null
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+  r2bVisibleCodeCells: 20
+  r2bStatus: live-visible-editor-cells-inventoried
+- id: jo-wood-line
+  url: https://observablehq.com/@jwolondon/plot-gallery-line
+  scope: Thematic community gallery
+  status: partial-excerpts
+  observedCount: 2
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+  r2bVisibleCodeCells: 16
+  r2bStatus: live-visible-editor-cells-inventoried
+- id: jo-wood-area
+  url: https://observablehq.com/@jwolondon/plot-gallery-area
+  scope: Thematic community gallery
+  status: notebook-page-observed-child-enumeration-pending
+  observedCount: null
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+  r2bVisibleCodeCells: 14
+  r2bStatus: live-visible-editor-cells-inventoried
+- id: jo-wood-distribution
+  url: https://observablehq.com/@jwolondon/plot-gallery-distribution
+  scope: Thematic community gallery
+  status: notebook-page-observed-child-enumeration-pending
+  observedCount: null
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+  r2bVisibleCodeCells: 26
+  r2bStatus: live-visible-editor-cells-inventoried
+- id: jo-wood-radial
+  url: https://observablehq.com/@jwolondon/plot-gallery-radial
+  scope: Thematic community gallery
+  status: notebook-page-observed-child-enumeration-pending
+  observedCount: null
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+  r2bVisibleCodeCells: 17
+  r2bStatus: live-visible-editor-cells-inventoried
+- id: community-gallery-announcement
+  url: https://talk.observablehq.com/t/gallery-of-plot-examples-with-observable-2-0/10791
+  scope: Provenance for community gallery links
+  status: reference
+  observedCount: null
+  notes: Not itself a chart inventory.
+- id: notebook-kit-gallery
+  url: https://observablehq.github.io/notebook-kit/gallery
+  scope: Mixed Plot/D3 gallery
+  status: collection-targets-inventoried
+  observedCount: 71
+  notes: All visible indexed collection links captured; nested notebook views/code and revision identity
+    not exhaustively reviewed.
+- id: notebook-license-policy
+  url: https://observablehq.github.io/documentation/collaboration/licenses
+  scope: Notebook reuse guidance
+  status: reference
+  observedCount: null
+  notes: Notebook licensing is separate from the Plot engine license.
+- id: api-features
+  url: https://observablehq.github.io/plot/features/marks
+  scope: Feature guides and embedded examples
+  status: pinned-doc-blocks-inventoried
+  observedCount: 117
+  notes: Every :::plot directive found in declared pinned pages; not every textual snippet. See plot-docs-v0.6.19.yaml.
+- id: api-interactions
+  url: https://observablehq.github.io/plot/interactions/pointer
+  scope: Crosshair and pointer examples
+  status: pinned-doc-blocks-inventoried
+  observedCount: 9
+  notes: Every :::plot directive found in declared pinned pages; not every textual snippet. See plot-docs-v0.6.19.yaml.
+- id: observable-notebooks-2
+  url: https://observablehq.com/@observablehq/-/collection/notebooks-2-0
+  scope: Mixed Plot/D3 migrated collection from forum link
+  status: collection-targets-inventoried
+  observedCount: 28
+  notes: All visible indexed collection links captured; nested notebook views/code and revision identity
+    not exhaustively reviewed.
+- id: jo-wood-legacy-radial
+  url: https://observablehq.com/@jwolondon/gallery-radial
+  scope: Legacy radial notebook observed indexed helper examples
+  status: partial-excerpts
+  observedCount: 4
+  notes: Web-indexed notebook page observed; individual charts not exhaustively accessible/enumerated.
+    Observed count is excerpt occurrences only, never notebook total.
+- id: waterfall-adjacent
+  url: https://observablehq.com/d/3611d92e841428db
+  scope: Adjacent D3 waterfall example, not native Plot proof
+  status: adjacent-inspiration
+  observedCount: 1
+  notes: D3 excerpt observed; independent Plot composition candidate only.
+- id: fil-legacy-matrix
+  url: https://old.observablehq.com/@fil/matrix-diagram?collection=%40fil%2Fplot-examples
+  scope: Related legacy matrix diagram source
+  status: partial-excerpts
+  observedCount: 1
+  notes: Indexed source excerpt only; not claimed identical to collection target.
+- id: fil-plot-collection
+  url: https://observablehq.com/@fil/-/collection/plot
+  scope: Additional community Plot collection
+  status: live-collection-members-reviewed
+  observedCount: 40
+  notes: Exact collection links and individual live notebook attempts; code visibility varies, no runtime
+    qualification.
+- id: fil-plot-examples-collection
+  url: https://observablehq.com/@fil/-/collection/plot-examples
+  scope: Additional community Plot examples collection
+  status: live-collection-members-reviewed
+  observedCount: 32
+  notes: Exact collection links and individual live notebook attempts; code visibility varies, no runtime
+    qualification.
+- id: jo-wood-gallery-2026-collection
+  url: https://observablehq.com/@jwolondon/-/collection/plot-gallery-2026
+  scope: Six thematic notebooks in live collection
+  status: live-collection-inventoried
+  observedCount: 6
+  notes: All six linked notebook headings and visible editor cells enumerated. Hidden cells, revisions
+    and chart runtime are not certified.
+- id: r2c-splom
+  url: https://observablehq.com/@fil/plot-splom
+  scope: Fil scatterplot matrix; legacy indexed code excerpts show pairwise facets, normalized coordinates
+    and optional diagonal distributions.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-line-doc
+  url: https://github.com/observablehq/plot/blob/main/docs/marks/line.md
+  scope: Related current line documentation maps varying stroke to exact notebook link; prior pinned v0.6.19
+    block is stronger revision evidence.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-ridge-kit
+  url: https://observablehq.github.io/notebook-kit/ex/d3/ridgeline
+  scope: D3 adjacent time-series ridge example; no native Plot proof.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-treemap-doc
+  url: https://d3js.org/d3-hierarchy/treemap
+  scope: D3 hierarchy geometry authority; no native Plot layout proof.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-pack-doc
+  url: https://d3js.org/d3-hierarchy/pack
+  scope: D3 circle-pack geometry authority; no native Plot layout proof.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-stat-summary
+  url: https://observablehq.com/@ee2dev/distributions-and-summary-statistics-a-collection-of-plot
+  scope: 'Two individually identifiable indexed compositions: sample ticks with range and mean; grouped
+    maximum bars. Full notebook not enumerated.'
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 2
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-traffic-fork
+  url: https://observablehq.com/d/69f7b7e2197cd519
+  scope: Related fork shows location-grouped observations plus median; pinned features/transforms block
+    corroborates intended original.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2c-delaunay-doc
+  url: https://observablehq.com/plot/marks/delaunay
+  scope: Delaunay/Voronoi primitive. Geographic map projection does not establish spherical-distance computation.
+  status: indexed-excerpts-or-adjacent-documentation
+  observedCount: 1
+  notes: References only; indexed code symbols and original semantic interpretation. No upstream code
+    or data copied.
+- id: r2d-fil-experiments
+  url: "https://observablehq.com/@fil/-/collection/plot-experiments"
+  scope: "Fil Plot Experiments; 28 observed membership targets individually opened."
+  status: "observed-memberships-opened-partial-code"
+  observedCount: 28
+  notes: "Every observed membership opened individually; heading or indexed excerpt is not full notebook/revision evidence. Repeated URLs remain separate occurrences."
+- id: r2d-ee2dev-plot
+  url: "https://observablehq.com/@ee2dev/-/collection/plot"
+  scope: "ee2dev Plot; 17 observed membership targets individually opened."
+  status: "observed-memberships-opened-partial-code"
+  observedCount: 17
+  notes: "Every observed membership opened individually; heading or indexed excerpt is not full notebook/revision evidence. Repeated URLs remain separate occurrences."
+- id: r2d-official-examples-ascending
+  url: "https://observablehq.com/@observablehq/-/collection/plot-examples?dir=asc"
+  scope: "Official examples ascending listing; 40 observed membership targets individually opened."
+  status: "observed-memberships-opened-partial-code"
+  observedCount: 40
+  notes: "Every observed membership opened individually; heading or indexed excerpt is not full notebook/revision evidence. Repeated URLs remain separate occurrences."
+- id: r2d-logo-author-mirror
+  url: "https://fil.github.io/pangea/varia/sequence-logos"
+  scope: "Author mirror, frequency glyph stacks."
+  status: "adjacent-method-or-author-evidence"
+  observedCount: 1
+  notes: "Reference only; no source or dataset copied."
+- id: r2d-sankey-layout-doc
+  url: "https://github.com/d3/d3-sankey"
+  scope: "External DAG flow layout authority."
+  status: "adjacent-method-or-author-evidence"
+  observedCount: 1
+  notes: "Reference only; no source or dataset copied."
+- id: r2d-raincloud-method
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486177/"
+  scope: "Raincloud methodology reference."
+  status: "adjacent-method-or-author-evidence"
+  observedCount: 1
+  notes: "Reference only; no source or dataset copied."
+gallerySectionCounts:
+  dot-image-text: 38
+  bar-cell-rect: 47
+  area-line: 46
+  rule-tick: 7
+  geo: 17
+  arrow-link-tree-vector: 13
+  contour-raster-density: 22
+  axes-and-legends-: 7
+  delaunay-voronoi: 7
+  tips-and-interactions: 17

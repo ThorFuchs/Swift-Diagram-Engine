@@ -1,0 +1,125 @@
+schemaVersion: 0.1.0
+status: candidate-not-admitted
+id: cynefin-context-framework
+model: role-structured
+name: Cynefin Context Framework
+purpose: Classify assessed situations by five named domains and depict explicitly proposed transitions
+  between domains.
+sourceModel: role-structured
+roleIdentityAuthority: framework-fixed
+assignmentAuthority: author-classified
+dataSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    domains:
+      type: object
+      additionalProperties: false
+      properties:
+        clear:
+          type: array
+          items: &id001
+            type: object
+            additionalProperties: false
+            properties:
+              id: &id002
+                type: string
+                minLength: 1
+              text: &id003
+                type: string
+                minLength: 1
+            required:
+            - id
+            - text
+        complicated:
+          type: array
+          items: *id001
+        complex:
+          type: array
+          items: *id001
+        chaotic:
+          type: array
+          items: *id001
+        confusion:
+          type: array
+          items: *id001
+      required:
+      - clear
+      - complicated
+      - complex
+      - chaotic
+      - confusion
+    transitions:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          id: *id002
+          from:
+            enum:
+            - clear
+            - complicated
+            - complex
+            - chaotic
+            - confusion
+          to:
+            enum:
+            - clear
+            - complicated
+            - complex
+            - chaotic
+            - confusion
+          label: *id003
+        required:
+        - id
+        - from
+        - to
+        - label
+  required:
+  - domains
+  - transitions
+contextSchema:
+  type: object
+  additionalProperties: false
+  properties:
+    subject: *id003
+    assessmentAuthority: *id003
+  required:
+  - subject
+  - assessmentAuthority
+semanticConstraints:
+- All domain entries have globally unique identity and exactly one supplied domain.
+- Transition identities unique; both endpoints must be canonical domain IDs; no self-transition in this
+  bounded profile.
+boundedScope:
+- Exactly five explicit domain slots in the normalized contract; labels are the canonical identifiers
+  for this candidate.
+- Four-domain Gallery syntax is evidence of an omission convention, not permission to infer empty confusion.
+- No automatic situation classification or prescription of allowed real-world transitions.
+- A transition represents an authored relation between distinct domains, not a measured flow; loops of
+  several transitions are allowed.
+example:
+  data:
+    domains:
+      clear:
+      - id: routine
+        text: Routine stock check
+      complicated: []
+      complex:
+      - id: pilot
+        text: Pilot a new service
+      chaotic: []
+      confusion:
+      - id: unknown
+        text: Unclear responsibility
+    transitions:
+    - id: t1
+      from: confusion
+      to: complex
+      label: Test a hypothesis
+  context:
+    subject: Synthetic service assessment
+    assessmentAuthority: Workshop author
+recipeStatus: not-authored
+runtimeStatus: not-run

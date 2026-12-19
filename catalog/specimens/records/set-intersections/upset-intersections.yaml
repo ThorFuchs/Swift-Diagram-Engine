@@ -1,0 +1,159 @@
+schemaVersion: 0.2.0
+id: upset-intersections
+group: records
+family: set-intersections
+name: UpSet Intersection Matrix
+status: draft
+semantics:
+  purpose: Compare cardinalities of exact set-membership combinations and identify each combination.
+  relations:
+  - intersection cardinality
+  - binary membership
+  - aligned category
+  recommendWhen:
+  - Compare cardinalities of exact set-membership combinations and identify each combination.
+  avoidWhen:
+  - Only total size per set is available or combinations are not exclusive.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        intersection:
+          description: Stable exact combination identifier
+          type: string
+          minLength: 1
+        set:
+          description: Set identity
+          type: string
+          minLength: 1
+        included:
+          description: Binary membership
+          type: integer
+          minimum: 0
+          maximum: 1
+        count:
+          description: Cardinality of combination
+          type: integer
+          minimum: 0
+      required:
+      - intersection
+      - set
+      - included
+      - count
+  constraints:
+  - One row for every intersection/set pair; included is 0 or 1; count identical within each intersection.
+  - Exact combinations are mutually exclusive and counts share a universe; distinct membership vectors.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: Caller derives exact intersection counts; aligned composite Plot instances require
+    host layout/ARIA; no monolithic UpSet mark.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+      universe:
+        description: Explicit universe identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - universe
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      dotRadius:
+        type: number
+        default: 5
+        description: dotRadius; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+      showMarginalTotals:
+        type: boolean
+        default: false
+        description: Include a separate aligned set size view.
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: set-intersections.upset-intersections
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-051
+    sourceId: plot-example-collection
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/plot-examples
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  reusePolicy: Inspiration references only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code, assets or dataset copied.
+example:
+  data:
+  - intersection: A only
+    set: A
+    included: 1
+    count: 7
+  - intersection: A only
+    set: B
+    included: 0
+    count: 7
+  - intersection: A+B
+    set: A
+    included: 1
+    count: 4
+  - intersection: A+B
+    set: B
+    included: 1
+    count: 4
+  - intersection: B only
+    set: A
+    included: 0
+    count: 5
+  - intersection: B only
+    set: B
+    included: 1
+    count: 5
+  context:
+    unit: element count
+    universe: declared unique elements
+  parameters:
+    dotRadius: 5
+    showMarginalTotals: false
+  plotCode: 'const order=[...new Set(data.map(d=>d.intersection))], counts=Array.from(new Map(data.map(d=>[d.intersection,d])).values());
+
+    const upper=Plot.plot({width:480,height:180,marginLeft:80,marginRight:20,x:{domain:order,axis:null},marks:[Plot.barY(counts,{x:"intersection",y:"count",fill:"#54879d"})]});
+
+    const lower=Plot.plot({width:480,height:180,marginLeft:80,marginRight:20,x:{domain:order},marks:[Plot.dot(data,{x:"intersection",y:"set",fill:d=>d.included?"#214f64":"#d8dee1",r:5})]});
+
+    const composite=document.createElement("div");composite.append(upper,lower);'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in extended-discovery-r2.tsv.
+  - Marginal totals are a separate optional view not drawn by this fixed sketch.

@@ -1,0 +1,184 @@
+schemaVersion: 0.2.0
+id: prepared-circle-packing
+group: trees
+family: hierarchy-layout
+name: Prepared Circle Packing
+status: draft
+semantics:
+  purpose: Show nested membership and relative leaf weights as packed circles.
+  relations:
+  - containment
+  - circle area
+  - hierarchy membership
+  recommendWhen:
+  - Show nested membership and relative leaf weights as packed circles.
+  avoidWhen:
+  - Accurate comparison of similar weights; use bars or treemap.
+input:
+  sourceShape: Tree with positive weights plus prepared circle geometry
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        node:
+          description: Node ID
+          type: string
+          minLength: 1
+        parent:
+          description: Parent ID or root sentinel
+          type: string
+          minLength: 1
+        depth:
+          description: Hierarchy depth
+          type: integer
+          minimum: 0
+        weight:
+          description: Positive aggregate weight
+          type: number
+          exclusiveMinimum: 0
+        x:
+          description: Canvas x in pixels
+          type: number
+          minimum: 0
+        y:
+          description: Canvas y in pixels
+          type: number
+          minimum: 0
+        r:
+          description: Canvas radius in pixels
+          type: number
+          exclusiveMinimum: 0
+      required:
+      - node
+      - parent
+      - depth
+      - weight
+      - x
+      - y
+      - r
+  constraints:
+  - Exactly one rooted acyclic hierarchy, unique nodes; internal weights are child sums.
+  - Circles contained by parent, disjoint siblings; leaf area proportional to weight, parent circle area
+    not additive.
+  - Geometry in pixels tied to plot inner extent; prohibit independent responsive x/y/r scaling.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: External tree circle layout owns radii and positions. On resize regenerate prepared
+    geometry; Plot renders identity radius.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      layout:
+        description: Declared layout
+        type: string
+        minLength: 1
+      rootSentinel:
+        description: Declared rootSentinel
+        type: string
+        minLength: 1
+      coordinateSpace:
+        description: Declared coordinateSpace
+        type: string
+        minLength: 1
+      weightUnit:
+        description: Declared weightUnit
+        type: string
+        minLength: 1
+    required:
+    - layout
+    - rootSentinel
+    - coordinateSpace
+    - weightUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: hierarchy-layout.prepared-circle-packing
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-K-022
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-K-049
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-K-080
+    sourceId: notebook-kit-gallery
+    sourceUrl: https://observablehq.github.io/notebook-kit/gallery
+    role: adjacent-inspiration
+  - occurrenceId: C-B-N-020
+    sourceId: observable-notebooks-2
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/notebooks-2-0
+    role: adjacent-inspiration
+  - occurrenceId: C-B-N-025
+    sourceId: observable-notebooks-2
+    sourceUrl: https://observablehq.com/@observablehq/-/collection/notebooks-2-0
+    role: adjacent-inspiration
+  - occurrenceId: C-S-PACK
+    sourceId: r2c-pack-doc
+    sourceUrl: https://d3js.org/d3-hierarchy/pack
+    role: adjacent-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/dot
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - node: root
+    parent: ROOT
+    depth: 0
+    weight: 5
+    x: 160
+    y: 160
+    r: 130
+  - node: A
+    parent: root
+    depth: 1
+    weight: 4
+    x: 120
+    y: 160
+    r: 64
+  - node: B
+    parent: root
+    depth: 1
+    weight: 1
+    x: 226
+    y: 160
+    r: 32
+  context:
+    layout: external circle pack
+    rootSentinel: ROOT
+    coordinateSpace: 320 by 320 inner pixels
+    weightUnit: items
+  parameters: {}
+  plotCode: 'const sorted=data.slice().sort((a,b)=>a.depth-b.depth);
+
+    Plot.plot({width:320,height:320,margin:0,x:{axis:null,domain:[0,320]},y:{axis:null,domain:[320,0]},r:{type:"identity"},marks:[Plot.dot(sorted,{x:"x",y:"y",r:"r",fill:"depth",stroke:"white",tip:true}),Plot.text(sorted.filter(d=>d.depth>0),{x:"x",y:"y",text:"node"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

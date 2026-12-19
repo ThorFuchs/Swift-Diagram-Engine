@@ -1,0 +1,128 @@
+// swift-tools-version: 6.4
+// SPDX-License-Identifier: Apache-2.0
+import PackageDescription
+
+// Swift-Diagram-Engine brings raw diagram sources and catalogue data to one
+// rendering contract (ADR 0001, Docs/Architecture.md). The four products of
+// Swift-Diagrams 0.3 (migrated from 8a766534) keep their names and stay
+// importable on their own; the runtime, the CLI and the native views are new.
+//
+// - `Diagrams` is the engine-free core: languages, requests, artwork, errors,
+//   the `DiagramEngine` protocol and the `DiagramRegistry`. It re-exports
+//   Swift-DiagramKit, where these types live so that the engines can depend
+//   on them without a package cycle. Consumers that only route diagrams
+//   (SwiftUI-MD, Swift-MD) depend on it alone.
+// - `DiagramEngines` links the engines and adapts each one to the protocol.
+//   Apps depend on it and call `DiagramRegistry.standard()`.
+// - `DiagramCatalog` is the engine-independent semantic catalogue above that
+//   layer: taxonomy (model/family/profile), specimens with their JSON
+//   Schemas, and payload validation. Its YAML sources live in `catalog/`;
+//   `tools/build_swift_resources.py` projects them into JSON resources. It
+//   links no engine; style tokens come from Swift-DesignTokens.
+// - `DiagramProjection` projects a catalogue specimen onto an engine's native
+//   source with a Liquid recipe (Swift-Liquid) and returns the
+//   `DiagramRequest` that `DiagramEngines` renders. It links no engine.
+// - `DiagramRuntime` puts a registry behind one render path: shared work for
+//   equal requests, a bounded artwork cache, cancellation per subscriber,
+//   rejection of obsolete results and typed diagnostics that keep the
+//   request. It links no engine: the registry is injected.
+// - `DiagramViews` shows artwork from a runtime in SwiftUI, where SwiftUI exists.
+// - `diagram-engine` is a thin CLI over the same runtime path.
+//
+// The engines run on Apple platforms only (WebKit, JavaScriptCore, Rust
+// bridges). On Linux `DiagramEngines` builds without them, so the core,
+// catalogue, projection and runtime build and test there too.
+//
+// Every engine is a released version with a minor-compatible range: the
+// engines are pre-1.0, so a new minor may change their API or output.
+// AntV G2, Graphviz and PlantUML link Rust bridges and are macOS and iOS only.
+//
+// The dependency graph of the family runs one way:
+//
+//   Swift-Fonts → Swift-Typography ─┐
+//                 Swift-Color ──────┴→ Swift-DesignTokens → Swift-DiagramKit → engines → Swift-Diagram-Engine
+let apple: [Platform] = [.macOS, .iOS, .visionOS]
+
+let package = Package(
+    name: "Swift-Diagram-Engine",
+    platforms: [.macOS(.v15), .iOS(.v18), .visionOS(.v2)],
+    products: [
+        .library(name: "Diagrams", targets: ["Diagrams"]),
+        .library(name: "DiagramEngines", targets: ["DiagramEngines"]),
+        .library(name: "DiagramCatalog", targets: ["DiagramCatalog"]),
+        .library(name: "DiagramProjection", targets: ["DiagramProjection"]),
+        .library(name: "DiagramRuntime", targets: ["DiagramRuntime"]),
+        .library(name: "DiagramViews", targets: ["DiagramViews"]),
+        .executable(name: "diagram-engine", targets: ["DiagramEngineCLI"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", .upToNextMinor(from: "1.14.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.2.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.1.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", .upToNextMinor(from: "0.1.1")),
+        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
+    ],
+    targets: [
+        .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
+        .target(
+            name: "DiagramEngines",
+            dependencies: [
+                "Diagrams", "DiagramRuntime",
+                // WebKit and JavaScriptCore: Apple platforms only.
+                .product(name: "Mermaid", package: "Swift-Mermaid", condition: .when(platforms: apple)),
+                .product(name: "ECharts", package: "Swift-ECharts", condition: .when(platforms: apple)),
+                .product(name: "VegaLite", package: "Swift-Vega-Lite", condition: .when(platforms: apple)),
+                // Swift-AntV links Swift-VectorKit's Rust bridge, which has no visionOS build.
+                .product(name: "AntV", package: "Swift-AntV", condition: .when(platforms: [.macOS, .iOS])),
+                .product(name: "GraphViz", package: "Swift-GraphViz", condition: .when(platforms: [.macOS, .iOS])),
+                .product(name: "PlantUML", package: "Swift-PlantUML", condition: .when(platforms: [.macOS, .iOS])),
+                .product(name: "Plot", package: "Swift-Plot", condition: .when(platforms: [.macOS, .iOS])),
+                // Native Swift on CoreGraphics: widget markup and R0 composition requests.
+                .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics",
+                         condition: .when(platforms: apple)),
+            ]
+        ),
+        .target(
+            name: "DiagramCatalog",
+            dependencies: ["Diagrams", .product(name: "DesignTokens", package: "Swift-DesignTokens")],
+            resources: [.copy("Resources")]
+        ),
+        .target(
+            name: "DiagramProjection",
+            dependencies: [
+                "Diagrams", "DiagramCatalog",
+                .product(name: "ColorKit", package: "Swift-Color"),
+                .product(name: "Liquid", package: "Swift-Liquid"),
+                .product(name: "JSON", package: "Swift-JSON"),
+            ],
+            resources: [.copy("Resources")]
+        ),
+        .target(name: "DiagramRuntime", dependencies: ["Diagrams"]),
+        .target(name: "DiagramViews", dependencies: ["DiagramRuntime"]),
+        .executableTarget(
+            name: "DiagramEngineCLI",
+            dependencies: ["DiagramRuntime", "DiagramEngines", "DiagramProjection", "DiagramCatalog"]
+        ),
+        .testTarget(name: "DiagramsTests", dependencies: ["Diagrams"]),
+        .testTarget(name: "DiagramRuntimeTests", dependencies: ["DiagramRuntime"]),
+        .testTarget(
+            name: "DiagramEngineTests",
+            dependencies: [
+                "DiagramRuntime", "DiagramEngines", "DiagramProjection", "DiagramCatalog",
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
+        .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),
+        .testTarget(name: "DiagramCatalogTests", dependencies: ["DiagramCatalog"]),
+        .testTarget(name: "DiagramProjectionTests", dependencies: ["DiagramProjection"]),
+    ],
+    swiftLanguageModes: [.v6]
+)

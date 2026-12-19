@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: Apache-2.0
+// The engine is linked on Apple platforms only (see Package.swift).
+#if canImport(ECharts)
+import CoreGraphics
+import Diagrams
+import ECharts
+
+/// Apache ECharts option objects through Swift-ECharts' JavaScriptCore engine.
+@MainActor
+public final class EChartsDiagramEngine: DiagramEngine {
+    public nonisolated static let descriptor = DiagramEngineDescriptor(
+        language: .echarts, displayName: "ECharts",
+        engineVersion: EChartsRenderer.engineVersion, upstreamVersion: EChartsRenderer.echartsVersion,
+        package: "Swift-ECharts", fenceNames: ["echarts"], fileExtensions: ["echarts.json"],
+        sourceFormat: .json, maximumSourceLength: EChartsRenderer.maximumSourceLength)
+
+    /// A registration that creates an engine with the shared renderer.
+    public nonisolated static var registration: DiagramRegistry.Registration {
+        DiagramRegistry.Registration(descriptor: descriptor) { EChartsDiagramEngine() }
+    }
+
+    /// The size a chart is drawn at when neither the request nor the option
+    /// object sets one.
+    public nonisolated static let defaultChartSize = DiagramSize(width: 640, height: 400)
+
+    /// The renderer that draws.
+    public let renderer: EChartsRenderer
+
+    public init(renderer: EChartsRenderer = .shared) {
+        self.renderer = renderer
+    }
+
+    func options(for request: DiagramRequest) -> EChartsOptions {
+        let size = request.chartSize ?? Self.defaultChartSize
+        return EChartsOptions(width: size.width, height: size.height,
+                              theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)
+    }
+
+    public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        do {
+            let artwork = try await renderer.render(request.source, options: options(for: request))
+            return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,
+                                  width: artwork.size.width, height: artwork.size.height,
+                                  baseline: artwork.baseline, engineVersion: artwork.engineVersion)
+        } catch let error as EChartsError {
+            throw DiagramError(error)
+        }
+    }
+
+    public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
+        renderer.cached(request.source, options: options(for: request)).map { result in
+            result.map { artwork in
+                DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,
+                               width: artwork.size.width, height: artwork.size.height,
+                               baseline: artwork.baseline, engineVersion: artwork.engineVersion)
+            }.mapError(DiagramError.init(any:))
+        }
+    }
+
+    public func prewarm() async { await renderer.prewarm() }
+    public func reset() { renderer.reset() }
+}
+
+extension DiagramError {
+    init(_ error: EChartsError) {
+        switch error {
+        case .parse(let diagnostic):
+            self = .parse(DiagramDiagnostic(message: diagnostic.message, line: diagnostic.line,
+                                            column: diagnostic.column, utf16Offset: diagnostic.utf16Offset))
+        case .tooLong: self = .tooLong(limit: EChartsRenderer.maximumSourceLength)
+        case .invalidOptions(let message): self = .invalidOptions(message)
+        case .engine(let message): self = .engine(message)
+        }
+    }
+}
+#endif

@@ -1,0 +1,26 @@
+{
+  "titleFont": {
+    "alias": "serif.classical"
+  },
+  "titleSize": {
+    "token": "dimension.font.xl"
+  },
+  "labelColor": {
+    "name": "steelblue"
+  },
+  "fill": {
+    "derive": {
+      "base": {
+        "token": "color.ramp.blue.500"
+      },
+      "operation": "tint",
+      "amount": 0.5
+    }
+  },
+  "strokeWidth": {
+    "token": "dimension.stroke.s"
+  },
+  "seriesPalette": {
+    "palette": "categorical.editorial"
+  }
+}

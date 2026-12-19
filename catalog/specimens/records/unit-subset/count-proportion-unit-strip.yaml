@@ -1,0 +1,131 @@
+schemaVersion: 0.2.0
+id: count-proportion-unit-strip
+group: records
+family: unit-subset
+name: Count and Subset Unit Strip
+status: draft
+semantics:
+  purpose: Compare total sizes of groups and individually display the qualifying subset within each group.
+  relations:
+  - group width proportional to total
+  - one dot per qualifying unit
+  - subset of group
+  recommendWhen:
+  - Compare total sizes of groups and individually display the qualifying subset within each group.
+  avoidWhen:
+  - Very large counts or exact proportion ranking; use bars or normalized composition.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        group:
+          description: Category identity
+          type: string
+          minLength: 1
+        total:
+          description: Total count
+          type: integer
+          minimum: 1
+          maximum: 5000
+        positive:
+          description: Qualifying count
+          type: integer
+          minimum: 0
+          maximum: 5000
+      required:
+      - group
+      - total
+      - positive
+  constraints:
+  - Integer total and positive; 0 <= positive <= total; total positive for visible group width.
+  - Group widths proportional to total; one dot per positive; no dots for nonqualifying units.
+  - Dot placement purely layout (not a measured coordinate); bounded glyph budget and collision disclosure.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host supplies validated count/subset and bounded accessible dot placement; no random
+    quantitative encoding.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      subsetDefinition:
+        description: Declared subsetDefinition
+        type: string
+        minLength: 1
+      placement:
+        description: Declared placement
+        type: string
+        minLength: 1
+    required:
+    - unit
+    - subsetDefinition
+    - placement
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: unit-subset.count-proportion-unit-strip
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-F-2-037
+    sourceId: fil-plot-collection
+    sourceUrl: https://observablehq.com/@fil/-/collection/plot
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/rect
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - group: Batch A
+    total: 12
+    positive: 3
+  - group: Batch B
+    total: 8
+    positive: 5
+  - group: Batch C
+    total: 16
+    positive: 9
+  context:
+    unit: items
+    subsetDefinition: qualifying units
+    placement: deterministic illustrative layout
+  parameters: {}
+  plotCode: 'let left=0;const bands=data.map(d=>{const b={...d,left,right:left+d.total};left=b.right;return
+    b;});
+
+    const dots=bands.flatMap(b=>Array.from({length:b.positive},(_,i)=>({x:b.left+(i+0.5)*b.total/b.positive,y:0.25+0.25*(i%3),group:b.group})));
+
+    Plot.plot({x:{axis:null},y:{axis:null,domain:[0,1]},marks:[Plot.rect(bands,{x1:"left",x2:"right",y1:0,y2:1,fill:"group",fillOpacity:0.24,stroke:"white"}),Plot.dot(dots,{x:"x",y:"y",r:3,fill:"group"}),Plot.text(bands,{x:d=>(d.left+d.right)/2,y:0.93,text:d=>d.group+"
+    "+d.positive+"/"+d.total})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

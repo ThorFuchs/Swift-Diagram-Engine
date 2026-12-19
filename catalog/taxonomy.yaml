@@ -1,0 +1,657 @@
+schemaVersion: 0.1.0
+status: draft
+classificationPolicy: Primary semantic data shape -> independently meaningful chart family -> selectable
+  specimen; secondary carriers require explicit qualification.
+groups:
+- id: records
+  name: Scalar, associative & record observations
+  carriers:
+  - Scalar
+  - Dictionary
+  - List<Scalar>
+  - List<Record>
+  - rank-1 Tensor
+  - rank-2 Tensor with explicit column roles
+  semantics:
+    purpose: Compare magnitudes, composition, frequencies or relationships among observations whose identities
+      or fields matter; order is not intrinsically the independent variable.
+    relations: Magnitude, category, membership, association, dispersion, part-to-whole.
+    qualification: A sequence used solely as input order does not imply continuity; conversions and reductions
+      must be explicit.
+  status: candidate
+- id: ordered-series
+  name: Ordered sequences & intervals
+  carriers:
+  - ordered List<Scalar>
+  - ordered List<Record>
+  - indexed Tensor
+  - interval-bearing Record collection
+  semantics:
+    purpose: Show evolution, ordering, continuity, interval extent and change along an explicitly meaningful
+      ordinal, numeric or temporal domain.
+    relations: Order, slope, duration, cumulative change, uncertainty, time and rank.
+    qualification: Require a declared independent domain and order, duplicate and gap policy; civil date
+      and instant are distinct.
+  status: candidate
+- id: tensors
+  name: Tensors & discrete grids
+  carriers:
+  - Tensor
+  - rectangular rank-2 array with explicit shape
+  - indexed multidimensional grid
+  semantics:
+    purpose: Expose the structure of multidimensional discrete values and compare corresponding cells,
+      coordinates and dimensions.
+    relations: Position in indexed axes, color/intensity, symmetry, structure and local variation.
+    qualification: Preserve rank, axis labels/units and shape; no implicit flattening, ragged-array coercion
+      or reduction.
+  status: candidate
+- id: trees
+  name: Trees & hierarchy
+  carriers:
+  - Tree
+  - explicit rooted acyclic parent-child records
+  semantics:
+    purpose: Reveal hierarchical ancestry, depth, branching, nesting, and optional weight relationships.
+    relations: Containment, path, level, parent-child relation and aggregate weight.
+    qualification: Preserve identity and parent relation; require a root, no cycle, no silent graph-to-tree
+      conversion.
+  status: candidate
+- id: graphs
+  name: Graphs & relational networks
+  carriers:
+  - Graph
+  - explicit nodes and links with references
+  semantics:
+    purpose: Reveal incidence, adjacency, flow, direction, connectivity and relationships between entities.
+    relations: Edges, endpoints, direction, weights, adjacency and network structure.
+    qualification: Validate referential integrity; do not infer graph identity from labels or silently
+      convert occurrences to IDs.
+  status: candidate
+- id: geography
+  name: Places & geographic geometry
+  carriers:
+  - Place
+  - GeoPath
+  - geographic features
+  - explicit geometry-associated records
+  semantics:
+    purpose: Show spatial distribution, region attributes and movement in geographically meaningful coordinates.
+    relations: Position, area, topology, directional movement and spatial density.
+    qualification: Coordinate system, projection, geometry validity, join identity and boundary policy
+      must be explicit; separate GeoMap from general Chart.
+  status: candidate
+- id: fields
+  name: Functions & continuous fields
+  carriers:
+  - established sampled function values
+  - scalar or vector field
+  - function domain plus explicitly authorized sampling contract
+  semantics:
+    purpose: Show function behavior, local variation, contours, gradients, direction and geometry of continuous
+      domains.
+    relations: Function value, isolines, field magnitude, direction and topology.
+    qualification: No implicit evaluation or sampling of arbitrary expressions; require domain, sampling/field
+      interpretation and units; sampled grids retain Tensor identity.
+  status: candidate
+families:
+- id: bar
+  group: records
+  name: Bar / Column
+  semantics:
+    purpose: Compare quantitative magnitudes across discrete categories.
+    relations: Aligned lengths from a common baseline; rank and differences.
+    qualification: Comparable unit; baseline zero by default; category identity and order.
+  status: candidate
+  plotSupport: to-qualify
+- id: composition
+  group: records
+  name: Pie / Donut
+  semantics:
+    purpose: Show mutually exclusive parts of a single whole.
+    relations: Sector angle or area, part-to-whole.
+    qualification: Nonnegative parts, positive whole, explicit completeness and denominator; engine support
+      pending.
+  status: candidate
+  plotSupport: unqualified
+- id: dot
+  group: records
+  name: Dot Plot / Lollipop
+  semantics:
+    purpose: Compare category values using aligned locations with optional stems.
+    relations: Position relative to a common scale.
+    qualification: Comparable values and explicit category order.
+  status: candidate
+  plotSupport: to-qualify
+- id: scatter
+  group: records
+  name: Scatter / Bubble
+  semantics:
+    purpose: Reveal association, clustering, outliers or the distribution of multivariate observations.
+    relations: Point positions; optional independent area, color or symbol.
+    qualification: Paired coordinates, explicit metric/scale; size is area not radius semantics.
+  status: candidate
+  plotSupport: to-qualify
+- id: histogram
+  group: records
+  name: Univariate Distribution / Histogram / CDF
+  semantics:
+    purpose: 'Univariate distribution representations: disjoint bins, cumulative threshold functions and
+      unbinned sample ticks.'
+    relations: Bin extent and frequency, cumulative mass at thresholds, or individual sample location.
+    qualification: Expose distinct bin/count/mass/density, prepared CDF/raw ECDF and sample-location subcontracts;
+      no implied bins for CDF or ticks.
+  status: candidate
+  plotSupport: to-qualify
+- id: box
+  group: records
+  name: Box / Whisker
+  semantics:
+    purpose: Compare compact summaries of observed distributions.
+    relations: Quantile positions, median, whiskers, optional outliers.
+    qualification: Declared quartile/whisker and outlier conventions; raw and prepared inputs separate.
+  status: candidate
+  plotSupport: to-qualify
+- id: density
+  group: records
+  name: Distribution Shape / Density / Sample Arrangement
+  semantics:
+    purpose: Sample concentration and distribution shape via raw-point arrangements, estimated density
+      or composite summary.
+    relations: Sample position and collision separation; estimated density height or contour; aligned
+      sample/summary layers.
+    qualification: Beeswarm collision offsets are not density values; distinguish sample identity, density
+      units and quantile summaries.
+  status: candidate
+  plotSupport: to-qualify
+- id: quantile
+  group: records
+  name: Quantile / QQ
+  semantics:
+    purpose: Compare quantiles across distributions or against a reference.
+    relations: Quantile alignment and deviation from reference.
+    qualification: Explicit quantile definition and comparison basis.
+  status: candidate
+  plotSupport: to-qualify
+- id: unit
+  group: records
+  name: Waffle / Isotype / Unit
+  semantics:
+    purpose: Represent a quantity through repeated equal-denomination symbols or cells.
+    relations: Count, proportion and complete lattice.
+    qualification: Unit denomination, denominator if proportion and rounding/partial policy explicit.
+  status: candidate
+  plotSupport: to-qualify
+- id: bullet
+  group: records
+  name: Bullet Graph
+  semantics:
+    purpose: Compare an actual measure against a target and contextual range.
+    relations: Length, reference marker, qualitative target bands.
+    qualification: Same units; ordered ranges and valid target.
+  status: candidate
+  plotSupport: to-qualify
+- id: heatmap-records
+  group: records
+  name: Categorical / Binned Heatmap
+  semantics:
+    purpose: Show a response at intersections of two record dimensions.
+    relations: Position in two categories or bins and color.
+    qualification: Explicit group identity, reducer or prepared cell values and missing policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: hexbin
+  group: records
+  name: Hexbin
+  semantics:
+    purpose: Reveal concentration in dense two-dimensional observations.
+    relations: Hexagonal occupancy and optional size/color statistic.
+    qualification: Explicit aggregation and grid definition; layout-space bins are not geographic areas.
+  status: candidate
+  plotSupport: to-qualify
+- id: parallel-coordinates
+  group: records
+  name: Parallel Coordinates
+  semantics:
+    purpose: Compare multivariate observation profiles across parallel variables.
+    relations: Linked positions on independent axes.
+    qualification: Ordered dimensions and independent scale/normalization policies.
+  status: candidate
+  plotSupport: to-qualify
+- id: radar
+  group: records
+  name: Radar / Radial Profile
+  semantics:
+    purpose: Compare profiles across a circular sequence of dimensions.
+    relations: Radial extent and profile shape.
+    qualification: Explicit dimension order, scales and normalization; avoid area interpretation unless
+      specified.
+  status: candidate
+  plotSupport: to-qualify
+- id: marimekko
+  group: records
+  name: Marimekko
+  semantics:
+    purpose: Show composition across unequal-sized groups.
+    relations: Area encodes joint proportion; width encodes group total.
+    qualification: Nonnegative jointly additive measures and shared whole.
+  status: candidate
+  plotSupport: to-qualify
+- id: regression
+  group: records
+  name: Regression
+  semantics:
+    purpose: Compare observations with estimated or supplied model trend.
+    relations: Point positions and fitted line/band.
+    qualification: Declare model, fitting and uncertainty basis; association is not causation.
+  status: candidate
+  plotSupport: to-qualify
+- id: rank-change
+  group: ordered-series
+  name: Rank / Slope / Bump
+  semantics:
+    purpose: Show changes in ranking or magnitude across comparable endpoints or stages.
+    relations: Endpoint alignment, slopes, ranked trajectories.
+    qualification: Explicit stage order and ranking/tie policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: line
+  group: ordered-series
+  name: Line
+  semantics:
+    purpose: Show trend and variation along a meaningful independent domain.
+    relations: Connected points, slope, level and gaps.
+    qualification: Ordered independent variable, per-series identity and missing-value policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: area
+  group: ordered-series
+  name: Area
+  semantics:
+    purpose: Show quantitative extent, accumulation or composition along a meaningful domain.
+    relations: Filled region against baseline or between bounds.
+    qualification: Ordered independent domain, compatible units and baseline/bounds contract.
+  status: candidate
+  plotSupport: to-qualify
+- id: difference
+  group: ordered-series
+  name: Difference / Band
+  semantics:
+    purpose: Emphasize signed deviation or intervals around reference or estimate.
+    relations: Band extent and sign relative to comparison or bounds.
+    qualification: Aligned independent coordinates; compatible units and lower/upper order where relevant.
+  status: candidate
+  plotSupport: to-qualify
+- id: financial
+  group: ordered-series
+  name: Financial Price Movement / OHLC / Renko
+  semantics:
+    purpose: 'Ordered price movement: clock/session OHLC and event-driven threshold bricks.'
+    relations: Session high-low and open-close, or ordered fixed-size event-driven price changes.
+    qualification: No elapsed-time inference for Renko; distinct chronology, price basis and reversal
+      contracts.
+  status: candidate
+  plotSupport: to-qualify
+- id: timeline
+  group: ordered-series
+  name: Timeline / Interval / Timetable
+  semantics:
+    purpose: Show temporal extent, event timing or ordered stages.
+    relations: Positions and durations relative to a temporal/domain axis.
+    qualification: Explicit start/end, time unit/calendar and ordering; no scheduling solver.
+  status: candidate
+  plotSupport: to-qualify
+- id: index
+  group: ordered-series
+  name: Index / Change
+  semantics:
+    purpose: Compare relative trajectories against a declared base.
+    relations: Normalized level and relative change.
+    qualification: Nonzero base; period and denominator explicit; no hidden normalization.
+  status: candidate
+  plotSupport: to-qualify
+- id: waterfall
+  group: ordered-series
+  name: Waterfall / Bridge
+  semantics:
+    purpose: Explain change through signed contributions.
+    relations: Cumulative increments and starting/ending totals.
+    qualification: Declare start, contributions, subtotals and additive unit.
+  status: candidate
+  plotSupport: unqualified
+- id: horizon
+  group: ordered-series
+  name: Horizon / Ridgeline Series
+  semantics:
+    purpose: Compare compact repeated time series where space is constrained.
+    relations: Band encoding or overlapping aligned series.
+    qualification: Declare threshold/offset, series alignment and sign; no implied standard axis.
+  status: candidate
+  plotSupport: to-qualify
+- id: connected-scatter
+  group: ordered-series
+  name: Connected Scatter
+  semantics:
+    purpose: Show path through two quantitative coordinates with established observation order.
+    relations: Polyline trajectory and direction markers.
+    qualification: Meaningful sequence; paired coordinates and order distinct from x sort.
+  status: candidate
+  plotSupport: to-qualify
+- id: tensor-heatmap
+  group: tensors
+  name: Tensor Heatmap
+  semantics:
+    purpose: Reveal structure or correlation in an indexed matrix.
+    relations: Row/column index and color-coded cell values.
+    qualification: Shape, axis labels and missing policy; distinguish correlation coefficient from arbitrary
+      value.
+  status: candidate
+  plotSupport: to-qualify
+- id: raster-grid
+  group: tensors
+  name: Raster Grid
+  semantics:
+    purpose: Show spatially ordered sampled discrete measurements at cell resolution.
+    relations: Grid cell position and intensity.
+    qualification: Declared regular grid, extent, resolution and missing/no-data policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: tree
+  group: trees
+  name: Tree / Dendrogram
+  semantics:
+    purpose: Show ancestry, depth and branching.
+    relations: Parent-child edges and node order/level.
+    qualification: Root, parent identity, acyclicity and ordering policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: network
+  group: graphs
+  name: Network / Arc
+  semantics:
+    purpose: Show arbitrary entity connections and directed relationships.
+    relations: Node identity, incidence and links.
+    qualification: Explicit endpoints and uniqueness; no implied force layout or graph inference.
+  status: candidate
+  plotSupport: to-qualify
+- id: vector-arrows
+  group: graphs
+  name: Paired Change / Directed Links
+  semantics:
+    purpose: Show movement or comparison between paired entities or endpoints.
+    relations: Arrow direction and geometric displacement.
+    qualification: Explicit pair or endpoints; distinguish a paired observation from a graph edge.
+  status: candidate
+  plotSupport: to-qualify
+- id: choropleth
+  group: geography
+  name: Choropleth
+  semantics:
+    purpose: Compare geography-associated region measures.
+    relations: Region geometry plus color.
+    qualification: Join identity, projection, normalization and missing/boundary policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: symbol-map
+  group: geography
+  name: Symbol / Spike Map
+  semantics:
+    purpose: Show located observations and magnitude.
+    relations: Geographic position, symbol area or height.
+    qualification: Coordinates and magnitude scale; no implicit area comparison from projection.
+  status: candidate
+  plotSupport: to-qualify
+- id: geo-density
+  group: geography
+  name: Geographic Density / Hexbin
+  semantics:
+    purpose: Show spatial concentration or aggregated geographic values.
+    relations: Mapped bins or estimated contour density.
+    qualification: Explicit projection and aggregation space; density units and comparable area.
+  status: candidate
+  plotSupport: to-qualify
+- id: geo-vector
+  group: geography
+  name: Geographic Vector / Flow
+  semantics:
+    purpose: Show movements or directions in geographic context.
+    relations: Arrow/vector direction and magnitude.
+    qualification: Coordinate conventions, direction convention and magnitude scale.
+  status: candidate
+  plotSupport: to-qualify
+- id: map
+  group: geography
+  name: Reference / Geometry Map
+  semantics:
+    purpose: Show geographic context and geometry without requiring a measure.
+    relations: Shape, topology and position.
+    qualification: Declared CRS, geometry and projection; separate boundary policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: contour
+  group: fields
+  name: Contour
+  semantics:
+    purpose: Reveal equal-value loci and shape of a scalar field.
+    relations: Isolines or filled level regions.
+    qualification: Domain and levels, sampled values and interpolation policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: field-raster
+  group: fields
+  name: Continuous Field Raster
+  semantics:
+    purpose: Show field variation by sampled image.
+    relations: Position-dependent value encoded by color/intensity.
+    qualification: Domain, resolution, interpolation and no-data policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: vector-field
+  group: fields
+  name: Vector Field
+  semantics:
+    purpose: Show local directions and magnitudes over a domain.
+    relations: Position, vector orientation and length.
+    qualification: Vector components/units and coordinate basis, sampling explicit.
+  status: candidate
+  plotSupport: to-qualify
+- id: tessellation
+  group: fields
+  name: Delaunay / Voronoi
+  semantics:
+    purpose: Expose geometric adjacency or nearest-site partitioning.
+    relations: Edges, hulls, cells and nearest-site domains.
+    qualification: Distinct sites, planar or spherical metric and clipping/domain policy.
+  status: candidate
+  plotSupport: to-qualify
+- id: function-curve
+  group: fields
+  name: Function Curve
+  semantics:
+    purpose: Show the behavior of an established mathematical function.
+    relations: Position and functional dependence.
+    qualification: Domain and sampling explicit; never evaluate user-supplied JavaScript implicitly.
+  status: candidate
+  plotSupport: to-qualify
+- id: set-intersections
+  group: records
+  name: Set Intersections
+  semantics:
+    purpose: Compare exact combinations of membership across declared sets.
+    relations: Set membership, intersection cardinality and overlap structure.
+    qualification: Require explicit set universe and distinct intersection combinations; do not sum overlapping
+      sets as disjoint parts.
+  status: candidate
+  plotSupport: unqualified
+- id: polar-area
+  group: records
+  name: Polar Area / Rose
+  semantics:
+    purpose: Compare measures in ordered, equally angled radial sectors whose area scales with magnitude.
+    relations: Cyclic category, area, magnitude.
+    qualification: Require fixed angular widths, zero reference, common units and nonnegative values;
+      radius and area interpretations are distinct.
+  status: candidate
+  plotSupport: unqualified
+- id: stem-and-leaf
+  group: records
+  name: Stem and Leaf
+  semantics:
+    purpose: Expose exact digital decomposition of numeric samples and distribution.
+    relations: Ordered stems and individual leaves.
+    qualification: Declare radix, leaf unit, signed-value policy and repeated digits.
+  status: candidate
+  plotSupport: unqualified
+- id: model-diagnostic
+  group: records
+  name: Model Diagnostics
+  semantics:
+    purpose: Compare model estimates or discrimination performance against an explicit reference.
+    relations: Reference, measured performance and deviation.
+    qualification: State model, sample population, reference and uncertainty; avoid causal inference.
+  status: candidate
+  plotSupport: unqualified
+- id: uncertainty-frame
+  group: records
+  name: Uncertainty Frames
+  semantics:
+    purpose: Communicate distribution of plausible outcomes with independently sampled frames.
+    relations: Sample outcomes, repeated frame and membership.
+    qualification: Specify probabilistic model, frame semantics, sample size, animation/accessibility
+      policy.
+  status: candidate
+  plotSupport: unqualified
+- id: ternary
+  group: records
+  name: Ternary Composition
+  semantics:
+    purpose: Compare three constrained shares in a common simplex.
+    relations: Three-part composition, barycentric position.
+    qualification: Nonnegative parts sharing a denominator; sum positive or one, fixed vertex identities.
+  status: candidate
+  plotSupport: unqualified
+- id: directional
+  group: records
+  name: Directional Distributions
+  semantics:
+    purpose: Represent magnitudes at physical cyclic bearings.
+    relations: Bearing, periodicity and area or radial position.
+    qualification: Explicit angle convention, units and bin width; 0 and 360 are equivalent.
+  status: candidate
+  plotSupport: unqualified
+- id: geo-field
+  group: geography
+  name: Geographic Scalar Fields
+  semantics:
+    purpose: Show a scalar field referenced to the surface of the Earth.
+    relations: Mapped scalar level, continuous color, isoline topology.
+    qualification: Declare geographic CRS, orientation, sampling, missing cells and resampling; field
+      values differ from event density.
+  status: candidate
+  plotSupport: unqualified
+- id: geo-extent
+  group: geography
+  name: Geographic Extents
+  semantics:
+    purpose: Compare coordinate bounds and coverage footprints without claiming exact region boundaries.
+    relations: Minimum/maximum longitude and latitude; approximate extent.
+    qualification: Antimeridian policy, coordinate reference, nondegenerate bounds and projection declared.
+  status: candidate
+  plotSupport: unqualified
+- id: geo-tessellation
+  group: geography
+  name: Geographic Tessellation
+  semantics:
+    purpose: Communicate nearest-site partitions under an explicit geographic or projected metric.
+    relations: Site membership and nearest-neighbor cells.
+    qualification: Projected screen distance differs from spherical distance; disclose metric, projection
+      and clipping.
+  status: candidate
+  plotSupport: unqualified
+- id: scatter-matrix
+  group: records
+  name: Pairwise Scatterplot Matrix
+  semantics:
+    purpose: Reveal pairwise association across selected measurement dimensions of the same observations.
+    relations: Pairwise point position and shared dimension domain.
+    qualification: Require stable observation identity; explicit variable domains, missing values, numeric
+      fields and diagonal policy.
+  status: candidate
+  plotSupport: unqualified
+- id: signal-ridge
+  group: ordered-series
+  name: Ordered Signal Ridgelines
+  semantics:
+    purpose: Compare ordered measured profiles with offset baselines to reveal repeated shapes.
+    relations: Profile amplitude, common independent coordinate, offset and occlusion.
+    qualification: Common unit/scale, baseline offset, group order, clipping and gap policies.
+  status: candidate
+  plotSupport: unqualified
+- id: hierarchy-layout
+  group: trees
+  name: Weighted Hierarchy Layout
+  semantics:
+    purpose: Show nested membership and relative weights across hierarchical nodes.
+    relations: Containment, depth and area/width.
+    qualification: Validate rooted tree, weights, layout geometry and containment; renderer does not derive
+      layout.
+  status: candidate
+  plotSupport: unqualified
+- id: categorical-flow
+  group: records
+  name: Categorical Path Flow
+  semantics:
+    purpose: Compare weighted paths through ordered categorical stages.
+    relations: Path membership, conserved width, category/stage positions.
+    qualification: Conserved totals and stable order; externally prepared geometry; do not imply causal
+      flow.
+  status: candidate
+  plotSupport: unqualified
+- id: rank-frames
+  group: ordered-series
+  name: Ranked Magnitude Frames
+  semantics:
+    purpose: Compare changing magnitudes and rank order across explicit frames.
+    relations: Frame position, rank, bar length, persistent identity.
+    qualification: Common unit/domain, explicit tie policy, missing frames and transition ownership.
+  status: candidate
+  plotSupport: unqualified
+- id: seat-layout
+  group: records
+  name: Unit Seat Composition
+  semantics:
+    purpose: Show membership and equal units in a declared spatial seating arrangement.
+    relations: Unit counts, group membership and seating order.
+    qualification: Exactly one glyph per seat; layout is explanatory, not inferred ideology or physical
+      location.
+  status: candidate
+  plotSupport: unqualified
+- id: unit-subset
+  group: records
+  name: Count and Subset Unit Composition
+  semantics:
+    purpose: Compare group size with individually represented qualifying subset.
+    relations: Group width, subset count, part-to-whole; placement not coordinate measurement.
+    qualification: Integer counts, subset bounded by group, bounded glyph rendering.
+  status: candidate
+  plotSupport: unqualified
+-
+  id: "sequence-logo"
+  group: "ordered-series"
+  name: "Sequence Logos"
+  semantics:
+    purpose: "Reveal distributions of symbols at aligned ordered positions; conserved and variable positions."
+    relations: "Position, symbol identity, normalized frequency or explicitly defined information content through glyph height."
+    qualification: "Common alignment and alphabet; denominator and glyph geometry authority; no implicit entropy model."
+  status: "candidate"
+  plotSupport: "unqualified"
+-
+  id: "flow-network"
+  group: "graphs"
+  name: "Weighted Flow Networks"
+  semantics:
+    purpose: "Show directed quantitative transfers, merging and branching on a weighted graph."
+    relations: "Graph incidence, direction, edge width proportional to flow, internal balance."
+    qualification: "Explicit endpoints, common unit, balance/loss policy and layout authority; DAG-only initial specimen."
+  status: "candidate"
+  plotSupport: "unqualified"

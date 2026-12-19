@@ -1,0 +1,153 @@
+schemaVersion: "0.2.0"
+id: "frequency-sequence-logo"
+group: "ordered-series"
+family: "sequence-logo"
+name: "Frequency Sequence Logo"
+status: "draft"
+semantics:
+  purpose: "Compare symbol distributions and identify conserved or variable positions along an ordered sequence."
+  relations:
+    - "Explicit ordered position"
+    - "Symbol identity carried by glyph outline"
+    - "Glyph height proportional to per-position relative frequency"
+    - "Per-position total normalized to one"
+  recommendWhen:
+    - "A common aligned alphabet and positional distribution are meaningful."
+    - "The identity of symbols must remain legible as the quantitative carrier."
+  avoidWhen:
+    - "Positions are not comparable or alignment is unknown."
+    - "Entropy or information-content heights are required; this is a frequency contract, not an information logo."
+input:
+  sourceShape: "Ordered sequence of discrete symbol distributions; normalized records (position, symbol, fraction) from aligned sequences or prepared frequency matrix."
+  dataSchema:
+    type: "array"
+    items:
+      type: "object"
+      properties:
+        position:
+          type: "integer"
+          minimum: 1
+        symbol:
+          type: "string"
+          minLength: 1
+        fraction:
+          type: "number"
+          minimum: 0
+          maximum: 1
+      required:
+        - "position"
+        - "symbol"
+        - "fraction"
+      additionalProperties: false
+    minItems: 1
+  constraints:
+    - "Every (position, symbol) pair unique; all symbols belong to the declared alphabet."
+    - "Every position total is one within a declared numeric tolerance; missing symbol means zero, not unknown."
+    - "Positions are contiguous from indexOrigin; alignment and gap policy must be decided before normalization."
+    - "Rendered glyph heights, not areas or arbitrary font sizes, correspond to fractions; zero-height glyphs omitted."
+    - "Information content, alphabet-size correction and background models are not inferred."
+  qualification: "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification."
+  derivationBoundary: "Caller supplies aligned frequencies; a trusted glyph geometry provider must deliver normalized outlines. The fixed illustrative code defines three original block-letter outlines only, not a general font adapter."
+  contextSchema:
+    type: "object"
+    properties:
+      alphabet:
+        type: "array"
+        items:
+          type: "string"
+          minLength: 1
+        minItems: 2
+        uniqueItems: true
+      denominator:
+        type: "string"
+        const: "observed-symbols-per-position"
+      indexOrigin:
+        type: "integer"
+        minimum: 1
+      gapPolicy:
+        type: "string"
+        const: "absent-symbol-is-zero"
+    required:
+      - "alphabet"
+      - "denominator"
+      - "indexOrigin"
+      - "gapPolicy"
+    additionalProperties: false
+parameters:
+  schema:
+    type: "object"
+    properties:
+      width:
+        type: "integer"
+        minimum: 240
+        maximum: 1600
+      height:
+        type: "integer"
+        minimum: 120
+        maximum: 1200
+    required: []
+    additionalProperties: false
+  semantics: "Optional dimensions. No visual style changes the semantic relationship."
+implementation:
+  engine: "observable-plot"
+  apiVersion: "0.6.19"
+  recipeGroupCandidate: "sequence-logo"
+  recipeStatus: "not-authored"
+  qualification: "not-runtime-tested"
+inspiration:
+  sources:
+    -
+      occurrenceId: "D-F-003"
+      sourceId: "r2d-fil-experiments"
+      sourceUrl: "https://observablehq.com/@fil/-/collection/plot-experiments"
+      role: "direct-inspiration"
+    -
+      occurrenceId: "D-S-1"
+      sourceId: "r2d-logo-author-mirror"
+      sourceUrl: "https://fil.github.io/pangea/varia/sequence-logos"
+      role: "adjacent-inspiration"
+  documentation:
+    - "https://fil.github.io/pangea/varia/sequence-logos"
+    - "https://observablehq.com/plot/marks/geo"
+  reusePolicy: "References and idiom-level inspiration only; independently authored synthetic fixture and Plot sketch. No upstream source, data or notebook copied."
+example:
+  data:
+    -
+      position: 1
+      symbol: "I"
+      fraction: 0.6
+    -
+      position: 1
+      symbol: "T"
+      fraction: 0.4
+    -
+      position: 2
+      symbol: "I"
+      fraction: 0.2
+    -
+      position: 2
+      symbol: "L"
+      fraction: 0.8
+    -
+      position: 3
+      symbol: "L"
+      fraction: 0.4
+    -
+      position: 3
+      symbol: "T"
+      fraction: 0.6
+  context:
+    alphabet:
+      - "I"
+      - "L"
+      - "T"
+    denominator: "observed-symbols-per-position"
+    indexOrigin: 1
+    gapPolicy: "absent-symbol-is-zero"
+  parameters: {}
+  plotCode: "// Original fixed-fixture sketch: glyph outlines in a unit square.\nconst outlines = {\n  I: [[0,0],[1,0],[1,.18],[.65,.18],[.65,.82],[1,.82],[1,1],[0,1],[0,.82],[.35,.82],[.35,.18],[0,.18],[0,0]],\n  L: [[0,0],[1,0],[1,.23],[.30,.23],[.30,1],[0,1],[0,0]],\n  T: [[.35,0],[.65,0],[.65,.77],[1,.77],[1,1],[0,1],[0,.77],[.35,.77],[.35,0]]\n};\nconst features = [];\nfor (const position of [...new Set(data.map(d=>d.position))].sort((a,b)=>a-b)) {\n  let base = 0;\n  for (const d of data.filter(d=>d.position===position&&d.fraction>0).sort((a,b)=>a.fraction-b.fraction||a.symbol.localeCompare(b.symbol))) {\n    const ring = outlines[d.symbol].map(([u,v])=>[position-.4+.8*u,base+d.fraction*v]);\n    features.push({type:\"Feature\",properties:{symbol:d.symbol},geometry:{type:\"Polygon\",coordinates:[ring]}});\n    base += d.fraction;\n  }\n}\nconst labels = [{x:1,y:-.09,label:\"1\"},{x:2,y:-.09,label:\"2\"},{x:3,y:-.09,label:\"3\"},{x:.46,y:0,label:\"0%\"},{x:.46,y:1,label:\"100%\"}];\nPlot.plot({width:540,height:270,projection:{type:\"reflect-y\",domain:{type:\"MultiPoint\",coordinates:[[.2,-.18],[3.6,1.1]]}},color:{legend:true},marks:[Plot.geo(features,{fill:d=>d.properties.symbol}),Plot.text(labels,{x:\"x\",y:\"y\",text:\"label\"})]});"
+  executionStatus: "not-run"
+  codeLanguage: "javascript"
+  notes:
+    - "Synthetic alphabet and original geometric glyphs. No external fonts or upstream notebook code."
+    - "Projection fit and exact glyph-height semantics require rendering tests; this sketch is not a Liquid recipe."

@@ -1,0 +1,164 @@
+schemaVersion: 0.2.0
+id: geographic-grid-raster
+group: geography
+family: geo-field
+name: Geographic Grid Raster
+status: draft
+semantics:
+  purpose: Show continuous sampled scalar variation over a regular geographic grid.
+  relations:
+  - longitude/latitude grid
+  - scalar field
+  - continuous color
+  recommendWhen:
+  - Show continuous sampled scalar variation over a regular geographic grid.
+  avoidWhen:
+  - Raw point event density or a raster with unknown coordinate system.
+input:
+  sourceShape: Rank-2 scalar grid with geographic extent; normalized indexed records
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        column:
+          description: Grid column
+          type: integer
+          minimum: 0
+        row:
+          description: Grid row
+          type: integer
+          minimum: 0
+        value:
+          description: Scalar observation
+          type: number
+      required:
+      - column
+      - row
+      - value
+  constraints:
+  - Rectangular complete row-major grid; unique row/column and declared width 4 height 3 in fixture.
+  - Cell-center sampling with extent interpreted as outer edges; row zero north. No implicit GeoTIFF reprojection
+    or missing-value fill.
+  - One field unit, fixed color scale; numerical interpolation and contour topology not yet qualified.
+  qualification: Structural validation only; cross-record, semantic and geometry predicates not executed.
+  derivationBoundary: Host decodes geospatial raster/irregular samples, validates grid geometry and declares
+    resampling. Plot uses grid and projection.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      crs:
+        description: Declared crs
+        type: string
+        minLength: 1
+      unit:
+        description: Declared unit
+        type: string
+        minLength: 1
+      gridConvention:
+        description: Declared gridConvention
+        type: string
+        minLength: 1
+      missingPolicy:
+        description: Declared missingPolicy
+        type: string
+        minLength: 1
+      projection:
+        description: Declared projection
+        type: string
+        minLength: 1
+    required:
+    - crs
+    - unit
+    - gridConvention
+    - missingPolicy
+    - projection
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: Draft controls; fixed example illustrates one configuration, not a generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: geo-field.geographic-grid-raster
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  sources:
+  - occurrenceId: C-B-D-marks-raster-013
+    sourceId: api-marks
+    sourceUrl: https://observablehq.github.io/plot/marks/raster
+    role: direct-inspiration
+  documentation:
+  - https://observablehq.com/plot/marks/raster
+  reusePolicy: References only; independently authored synthetic fixture and Plot illustration; no source
+    code/data copied.
+example:
+  data:
+  - column: 0
+    row: 0
+    value: 1
+  - column: 1
+    row: 0
+    value: 2
+  - column: 2
+    row: 0
+    value: 4
+  - column: 3
+    row: 0
+    value: 3
+  - column: 0
+    row: 1
+    value: 2
+  - column: 1
+    row: 1
+    value: 5
+  - column: 2
+    row: 1
+    value: 7
+  - column: 3
+    row: 1
+    value: 5
+  - column: 0
+    row: 2
+    value: 1
+  - column: 1
+    row: 2
+    value: 3
+  - column: 2
+    row: 2
+    value: 6
+  - column: 3
+    row: 2
+    value: 2
+  context:
+    crs: WGS84 longitude/latitude
+    unit: synthetic scalar
+    gridConvention: cell centers, north-to-south
+    missingPolicy: reject missing grid cells
+    projection: equal-earth
+  parameters: {}
+  plotCode: 'const values=data.slice().sort((a,b)=>a.row-b.row||a.column-b.column).map(d=>d.value);
+
+    Plot.plot({projection:"equal-earth",color:{legend:true},marks:[Plot.raster(values,{width:4,height:3,x1:-180,x2:180,y1:90,y2:-90,fill:Plot.identity,clip:"sphere"}),Plot.sphere()]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification
+    pending.
+  - See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence.

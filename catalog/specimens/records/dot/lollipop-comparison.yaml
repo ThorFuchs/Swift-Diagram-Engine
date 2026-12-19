@@ -1,0 +1,112 @@
+schemaVersion: 0.1.0
+id: lollipop-comparison
+group: records
+family: dot
+name: Lollipop Comparison
+status: draft
+semantics:
+  purpose: Compare independent category values by endpoint position anchored to zero.
+  relations:
+  - common baseline
+  - endpoint position
+  - magnitude
+  recommendWhen:
+  - Compare independent category values by endpoint position anchored to zero.
+  avoidWhen:
+  - No meaningful reference baseline or many observations per category.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        category:
+          description: Stable category identity
+          type: string
+          minLength: 1
+        value:
+          description: Comparable value
+          type: number
+      required:
+      - category
+      - value
+  constraints:
+  - One value per category; common unit and meaningful zero reference.
+  qualification: Structural role validation only; listed cross-record and analytical constraints require
+    later executable validation.
+  derivationBoundary: none
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: Explicit unit identity; not inferred from labels or values.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Plot outer width in pixels.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+        description: Plot outer height in pixels.
+      dotRadius:
+        type: number
+        default: 5
+        description: dotRadius; numeric drawing or estimator setting.
+        exclusiveMinimum: 0
+  semantics: Draft presentation and transform controls. Defaults are not implicitly materialized; fixed
+    example illustrates one configuration, not the generic recipe.
+implementation:
+  engine: observable-plot
+  apiVersion: 0.6.19
+  recipeGroupCandidate: dot.lollipop-comparison
+  recipeStatus: not-authored
+  qualification: not-runtime-tested
+inspiration:
+  gallery:
+  - galleryId: PG-134
+    title: Lollipop chart
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#rule-tick
+  - galleryId: PG-135
+    title: Faceted lollipop
+    gallerySectionUrl: https://observablehq.com/@observablehq/plot-gallery#rule-tick
+  documentation:
+  - https://observablehq.github.io/plot/marks/dot
+  notebookUrl: https://observablehq.com/@observablehq/plot-lollipop
+  reusePolicy: Gallery target reference only. Original synthetic fixture and independently authored illustrative
+    code; no upstream notebook code or dataset copied.
+example:
+  data:
+  - category: Alpha
+    value: 3
+  - category: Beta
+    value: 8
+  - category: Gamma
+    value: 5
+  context:
+    unit: declared-common-unit
+  parameters:
+    dotRadius: 5
+  plotCode: 'Plot.plot({marks: [Plot.ruleY(data,{y:"category",x1:0,x2:"value",stroke:"#8da5b3"}),Plot.dot(data,{x:"value",y:"category",fill:"#277e93",r:5})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics
+    are not qualified.
+  - Source evidence level for each inspiration appears in official-gallery-r1.tsv.

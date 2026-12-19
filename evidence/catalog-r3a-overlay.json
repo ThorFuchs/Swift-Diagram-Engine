@@ -1,0 +1,29 @@
+{
+  "status": "PASS_R3A_OVERLAY",
+  "groups": 7,
+  "families": 60,
+  "specimens": 143,
+  "originalRegistrySources": 14,
+  "registrySources": 37,
+  "deferredR2DOccurrences": 43,
+  "deferredR2DDistinctURLStrings": 31,
+  "additionalListingRows": 128,
+  "listingDispositions": {
+    "prior-title-or-slug-match": 85,
+    "feature-candidate": 2,
+    "hold-domain": 1,
+    "pinned-topic-covered": 40
+  },
+  "familyDecisions": {
+    "retain": 53,
+    "refine": 3,
+    "boundary-review": 4
+  },
+  "specimenDecisions": {
+    "contract-retained": 120,
+    "refined-parent-contract": 18,
+    "boundary-review": 5
+  },
+  "selectedPredicateSpecimens": 15,
+  "admitted": 0
+}
