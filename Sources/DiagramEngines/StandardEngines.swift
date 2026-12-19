@@ -3,6 +3,7 @@ import Diagrams
 import ECharts
 import Mermaid
 import VegaLite
+import CompositionDiagrams
 #if canImport(AntV)
 import AntV
 #endif
@@ -18,7 +19,8 @@ import Plot
 
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
-    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot.
+    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup and
+    /// composition requests.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations = [MermaidDiagramEngine.registration]
         #if canImport(PlantUML)
@@ -36,6 +38,8 @@ extension DiagramRegistry {
         // Swift-Plot is built on DiagramKit and brings its own engine.
         registrations.append(PlotDiagramEngine.registration)
         #endif
+        // Swift-Composition-Graphics is built on DiagramKit and brings its own engines.
+        registrations += CompositionDiagramEngine.registrations
         return registrations
     }
 

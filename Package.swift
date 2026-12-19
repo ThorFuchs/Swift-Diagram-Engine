@@ -49,6 +49,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -64,6 +65,8 @@ let package = Package(
                 .product(name: "GraphViz", package: "Swift-GraphViz", condition: .when(platforms: [.macOS, .iOS])),
                 .product(name: "PlantUML", package: "Swift-PlantUML", condition: .when(platforms: [.macOS, .iOS])),
                 .product(name: "Plot", package: "Swift-Plot", condition: .when(platforms: [.macOS, .iOS])),
+                // Native Swift: widget markup and R0 composition requests on every platform.
+                .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics"),
             ]
         ),
         .target(

@@ -20,6 +20,8 @@ points and the engine version.
 | Graphviz | `dot`, `graphviz` | `.dot`, `.gv` | [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | linked on macOS and iOS, 0.1.x |
 | PlantUML | `plantuml` | `.puml`, `.plantuml`, … | [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | linked on macOS and iOS, 0.1.x |
 | Observable Plot | `observable-plot` | `.plot.json` | [Swift-Plot](https://github.com/ThorFuchs/Swift-Plot) | linked on macOS and iOS, 0.1.x (from 0.1.0) |
+| Widget markup (ChatKit, chat exports) | `widget` | `.widget` | [Swift-Composition-Graphics](https://github.com/ThorFuchs/Swift-Composition-Graphics) | linked, native Swift, 0.1.x (from 0.1.0) |
+| Composition requests (R0 profiles) | `composition` | `.composition.json` | [Swift-Composition-Graphics](https://github.com/ThorFuchs/Swift-Composition-Graphics) | linked, native Swift, 0.1.x (from 0.1.0) |
 
 Every engine runs locally and offline; see each package for its host,
 security model and limits.
