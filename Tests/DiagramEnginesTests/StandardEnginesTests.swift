@@ -174,9 +174,9 @@ struct StandardEnginesTests {
                 #expect(artwork.pdf != plain.pdf, "\(language) ignored the style")
                 continue
             }
-            let ink = ["#1d2b3a", "rgb(29,43,58)", "rgb(29, 43, 58)"]
-            let line = ["#7a8794", "rgb(122,135,148)", "rgb(122, 135, 148)"]
-            let accent = ["#0b6e75", "rgb(11,110,117)", "rgb(11, 110, 117)"]
+            let ink = ["#1d2b3a", "rgb(29,43,58)", "rgb(29, 43, 58)", "rgba(29,43,58,"]
+            let line = ["#7a8794", "rgb(122,135,148)", "rgb(122, 135, 148)", "rgba(122,135,148,"]
+            let accent = ["#0b6e75", "rgb(11,110,117)", "rgb(11, 110, 117)", "rgba(11,110,117,"]
             #expect((ink + line + accent).contains { svg.contains($0) }, "\(language) shows none of the style colors")
         }
     }
