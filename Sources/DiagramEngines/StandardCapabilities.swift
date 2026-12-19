@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: Apache-2.0
+import Diagrams
+import DiagramRuntime
+
+extension DiagramRegistry {
+    /// Every backend this composition knows, on every platform, in the order
+    /// of ``standardRegistrations``. A backend that this platform leaves out
+    /// is still listed, so a runtime reports it as unavailable here instead
+    /// of unknown.
+    ///
+    /// Outputs and dark appearance are declared; `DiagramEngineTests` checks
+    /// them against the linked backends.
+    public nonisolated static var standardCapabilities: [BackendCapability] {
+        let apple: [DiagramPlatform] = [.macOS, .iOS, .visionOS]
+        let rust: [DiagramPlatform] = [.macOS, .iOS]
+        func language(_ id: String) -> DiagramLanguage { DiagramLanguage(id: id)! }
+        return [
+            BackendCapability(
+                language: .mermaid, displayName: "Mermaid", package: "Swift-Mermaid", platforms: apple,
+                outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
+                limitations: ["Runs in an offscreen WebKit host.",
+                              "The request's appearance overrides a theme set in the source."]),
+            BackendCapability(
+                language: .plantUML, displayName: "PlantUML", package: "Swift-PlantUML", platforms: rust,
+                outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
+                limitations: ["No visionOS build of the VectorKit Rust bridge used for PDF."]),
+            BackendCapability(
+                language: .graphviz, displayName: "Graphviz", package: "Swift-GraphViz", platforms: rust,
+                outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .text,
+                limitations: ["Draws for a light background only."]),
+            BackendCapability(
+                language: .vegaLite, displayName: "Vega-Lite", package: "Swift-Vega-Lite", platforms: apple,
+                outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["Design tokens reach the chart only through a projected specification."]),
+            BackendCapability(
+                language: .echarts, displayName: "ECharts", package: "Swift-ECharts", platforms: apple,
+                outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["Chart size comes from the request or a 640 × 400 default."]),
+            BackendCapability(
+                language: .g2, displayName: "AntV G2", package: "Swift-AntV", platforms: rust,
+                outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["Chart size comes from the request or the adapter's default."]),
+            BackendCapability(
+                language: language("observable-plot"), displayName: "Observable Plot", package: "Swift-Plot",
+                platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json),
+            BackendCapability(
+                language: language("widget"), displayName: "Widget markup", package: "Swift-Composition-Graphics",
+                platforms: apple, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
+                limitations: ["Text is measured with bundled font metrics."]),
+            BackendCapability(
+                language: language("composition"), displayName: "Composition request",
+                package: "Swift-Composition-Graphics", platforms: apple, outputs: [.pdf, .svg],
+                supportsDarkAppearance: true, sourceFormat: .json),
+        ]
+    }
+}
+
+extension DiagramRuntime {
+    /// A runtime with every backend this build links and the capabilities of
+    /// the ones it leaves out.
+    public static func standard(cacheLimits: ArtworkCache.Limits = .standard) -> DiagramRuntime {
+        DiagramRuntime(registry: .standard(), capabilities: DiagramRegistry.standardCapabilities,
+                       cacheLimits: cacheLimits)
+    }
+}

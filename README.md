@@ -1,8 +1,86 @@
 # Swift Diagram Engine
 
-A Swift package for rendering diagram source and structured data. It will bring the catalog, projection, renderer selection, runtime, CLI and native views together while keeping individual renderers reusable.
+A Swift package for rendering diagram source and structured data through one
+contract. A Mermaid block and a chart of measured values take the same route:
+a `DiagramRequest`, an injected registry, the selected language renderer, and
+artwork (one PDF page, SVG where the renderer makes one, size in points) or a
+typed diagnostic that keeps the request.
 
-This repository contains the architecture decision and migration brief. It does not yet ship a Swift package. The current package is [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams).
+- [ADR 0001: two diagram inputs, one rendering contract](Docs/Architecture.md)
+- [Contributor brief](AGENTS.md)
+- [As-built architecture](Docs/AsBuilt.md)
 
-- [Architecture and migration criteria](Docs/Architecture.md)
-- [Contributor brief and first runnable example](AGENTS.md)
+The four products of [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams)
+0.3 moved here with their history (from `8a766534`). The renderers stay
+independent packages; Swift-DiagramKit stays the contract below them.
+
+## Products
+
+| Product | What it does | Links |
+| --- | --- | --- |
+| `Diagrams` | Re-exports Swift-DiagramKit: languages, requests, artwork, errors, `DiagramEngine`, `DiagramRegistry`. | DiagramKit |
+| `DiagramCatalog` | Taxonomy `model/family/profile`, 143 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens |
+| `DiagramProjection` | Validated payload + parameters + DTCG theme → a renderer's native source via a Liquid recipe. | Catalog, Color, Liquid |
+| `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms |
+| `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |
+| `DiagramViews` | `DiagramView`, a SwiftUI view on the runtime path. | Runtime, SwiftUI |
+| `diagram-engine` | CLI on the same runtime path. | everything |
+
+## Usage
+
+```swift
+import DiagramEngines      // DiagramRuntime.standard()
+import DiagramProjection
+
+let runtime = DiagramRuntime.standard()
+
+// 1. Raw source and language.
+let flow = DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B")
+let artwork = try await runtime.render(flow)
+
+// 2. Typed data through catalogue, schema, recipe and theme.
+let projector = try Projector.bundled()
+let input = ProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
+                            data: data, context: context, theme: ["theme": "midnight"])
+let projection = try await projector.project(input, engine: "vega-lite")
+let chart = try await runtime.render(projection.request)   // same runtime, same registry
+```
+
+A failure is a `DiagramRenderError` that keeps the request: `.unavailable`
+(no backend here: not registered, not linked, or not built for this platform),
+`.invalidInput` (parse error with position, too long, invalid options; cached)
+or `.backendFailure` (transient; not cached). A host that shows one diagram per
+place holds a `DiagramSlot`, which drops results that a newer request made
+obsolete.
+
+```
+diagram-engine capabilities
+diagram-engine render flow.mmd --format svg --output flow.svg
+diagram-engine project keyed-measures/bar/grouped-column --engine echarts --theme editorial --output chart.pdf
+```
+
+## Platforms
+
+macOS 15, iOS 18 and visionOS 2 with Swift 6.4. The renderers need WebKit,
+JavaScriptCore or Rust bridges: AntV G2, Graphviz, PlantUML and Observable Plot
+are linked on macOS and iOS only. On Linux the core, catalogue, projection,
+runtime and CLI build and test without renderers, and every backend reports
+itself as unavailable on this platform.
+
+## Examples
+
+`Examples/` holds three client packages that CI builds on their own:
+`CoreClient` (only `Diagrams` and `DiagramRuntime`, with its own engine),
+`StandardClient` (both reference paths, run from outside the checkout) and
+`BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
+
+## Catalogue
+
+The catalogue sources are in `catalog/`, `schema/`, `contracts/`, `docs/` and
+`evidence/`; `tools/build_swift_resources.py` projects them into the
+resources of `DiagramCatalog`. See [docs/architecture.md](docs/architecture.md).
+
+## Licence
+
+Apache License 2.0. The renderer packages bundle third-party engines under
+their own licences; each package's `Licenses/` folder lists them.

@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    name: Apple platforms / Xcode 27.2
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain and manifest
+        run: |
+          mkdir -p evidence-out
+          { sw_vers; xcodebuild -version; swift --version; } 2>&1 | tee evidence-out/toolchain.txt
+          swift package dump-package > evidence-out/dump-package.json
+          swift package show-dependencies --format json > evidence-out/dependencies.json
+          cp Package.resolved evidence-out/Package.resolved
+      - name: Test macOS
+        run: swift test 2>&1 | tee evidence-out/test-macos.log
+      - name: CLI
+        run: |
+          swift build -c release --product diagram-engine
+          CLI=$(swift build -c release --show-bin-path)/diagram-engine
+          $CLI capabilities | tee evidence-out/capabilities-macos.txt
+          printf 'flowchart LR\n  A --> B\n' > /tmp/flow.mmd
+          $CLI render /tmp/flow.mmd --format svg --output evidence-out/cli-flow.svg
+          $CLI project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight --output evidence-out/cli-grouped-column.pdf
+          set +e; $CLI render - --language g9 < /tmp/flow.mmd; echo "exit $? for an unregistered language" | tee -a evidence-out/capabilities-macos.txt
+      - name: External clients
+        run: |
+          (cd Examples/CoreClient && swift run -c release CoreClient) | tee evidence-out/core-client.txt
+          (cd Examples/StandardClient && swift build -c release)
+          # Run the standard client from a copy outside the source checkout,
+          # with the build folder moved away, so resources load from bundles.
+          BIN=$(cd Examples/StandardClient && swift build -c release --show-bin-path)
+          DIST=$RUNNER_TEMP/standard-client
+          mkdir -p $DIST/out
+          cp -R $BIN/StandardClient $BIN/*.bundle $DIST/
+          mv Examples/StandardClient/.build $RUNNER_TEMP/moved-build
+          (cd $DIST && ./StandardClient out) | tee evidence-out/standard-client.txt
+          cp -R $DIST/out evidence-out/standard-client-artwork
+          ls $DIST | tee evidence-out/standard-client-files.txt
+      - name: Baseline client (Swift-Diagrams 8a766534)
+        run: |
+          (cd Examples/BaselineClient && swift run -c release BaselineClient) | tee evidence-out/baseline-client.txt
+          cp Examples/BaselineClient/Package.resolved evidence-out/baseline-Package.resolved
+      - name: Build iOS simulator
+        run: >-
+          xcodebuild build -scheme Swift-Diagram-Engine-Package
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Build visionOS simulator
+        run: >-
+          xcodebuild build -scheme Swift-Diagram-Engine-Package
+          -destination 'generic/platform=visionOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-apple
+          path: evidence-out
+
+  linux:
+    name: Linux / Swift 6.4.2 (core, catalogue, projection, runtime)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Swift 6.4.2
+        run: |
+          curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
+          echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
+      - name: Test
+        run: |
+          mkdir -p evidence-out
+          swift --version | tee evidence-out/toolchain.txt
+          swift test 2>&1 | tee evidence-out/test-linux.log
+          swift run diagram-engine capabilities | tee evidence-out/capabilities-linux.txt
+          (cd Examples/StandardClient && swift run StandardClient /tmp) | tee evidence-out/standard-client-linux.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-linux
+          path: evidence-out
+
+  catalog:
+    name: Catalogue sources and resources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-catalog.txt
+      - name: Swift resources match the catalogue sources
+        run: python3 tools/build_swift_resources.py --check
+      - name: Validators
+        run: |
+          set -e
+          for tool in tools/validate_*.py tools/x07b_style_spike.py tools/design_resources_r0.py; do
+            echo "::group::$tool"; python3 "$tool" > /dev/null; echo "::endgroup::"
+          done
