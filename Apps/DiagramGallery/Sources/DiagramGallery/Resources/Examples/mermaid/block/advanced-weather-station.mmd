@@ -1,0 +1,17 @@
+block-beta
+    columns 4
+    block:sensors:1
+        columns 1
+        temp["Temperature"]
+        hum["Humidity"]
+        wind["Wind speed"]
+    end
+    space
+    mcu["Microcontroller"]:2
+    space:4
+    battery[("Battery")] solar(["Solar panel"]) radio{{"LoRa radio"}} display[/"E-ink display"/]
+    sensors --> mcu
+    solar --> battery
+    battery --> mcu
+    mcu --> radio
+    mcu --> display

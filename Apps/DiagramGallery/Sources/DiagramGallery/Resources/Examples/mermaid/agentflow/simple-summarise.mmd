@@ -1,0 +1,6 @@
+agentflow-beta LR
+    flow summarise["Summarise a note"]
+        note["Read the note"]@{ shape: input }
+        sum["Write three bullet points"]@{ shape: task }
+        note --> sum
+    end

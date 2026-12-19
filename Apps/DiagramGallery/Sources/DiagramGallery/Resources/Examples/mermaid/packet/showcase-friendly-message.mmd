@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "themeCSS": ".packetBlock { fill: #EEF2FF; stroke: #4F46E5; stroke-width: 1.5px; } .packetBlock:nth-of-type(4n+2) { fill: #F0FDFA; stroke: #0D9488; } .packetLabel { fill: #1E1B4B; font-size: 14px; } .packetByte { fill: #64748B; font-size: 11px; } .packetTitle { fill: #334155; font-size: 19px; font-weight: 600; }", "packet": {"bitsPerRow": 16, "rowHeight": 40, "bitWidth": 38, "paddingY": 8}}}%%
+packet-beta
+    title A friendly message, 16 bits per row
+    +4: "Version"
+    +4: "Kind"
+    +8: "Flags"
+    +8: "Length"
+    +8: "Channel"
+    +16: "Message ID"
+    +8: "Sequence"
+    +8: "Checksum"
+    +16: "Payload"
+    +16: "Signature"

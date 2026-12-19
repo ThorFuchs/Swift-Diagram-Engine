@@ -1,0 +1,20 @@
+architecture-beta
+    group edge(cloud)[Edge]
+    group core(cloud)[Photo service]
+    group store(disk)[Storage] in core
+
+    service cdn(internet)[CDN] in edge
+    service gateway(server)[Gateway] in edge
+    service api(server)[Upload API] in core
+    service worker(server)[Thumbnailer] in core
+    junction fanout in core
+    service meta(database)[Metadata] in store
+    service blobs(disk)[Originals] in store
+
+    cdn:R --> L:gateway
+    gateway:R --> L:api
+    api:B -- T:fanout
+    fanout:L --> R:meta
+    fanout:R --> L:blobs
+    blobs:T --> B:worker
+    worker:L -- R:api

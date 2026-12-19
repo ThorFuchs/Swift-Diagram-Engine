@@ -1,0 +1,11 @@
+requirementDiagram
+    requirement auto_off {
+      id: 1
+      text: "The kettle switches off when the water boils"
+      risk: high
+      verifymethod: test
+    }
+    element thermostat {
+      type: "component"
+    }
+    thermostat - satisfies -> auto_off

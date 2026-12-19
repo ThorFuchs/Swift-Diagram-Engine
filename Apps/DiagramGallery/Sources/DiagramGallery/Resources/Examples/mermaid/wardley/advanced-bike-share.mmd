@@ -1,0 +1,21 @@
+wardley-beta
+    title City bike share
+    size [720, 480]
+    evolution Genesis -> Custom built -> Product -> Commodity
+    anchor Rider [0.95, 0.62]
+    component Ride app [0.82, 0.55] label [10, -8]
+    component Docking stations [0.68, 0.48]
+    component Smart locks [0.55, 0.3] (build)
+    component Bikes [0.6, 0.72] (buy)
+    component Payments [0.45, 0.82] (outsource)
+    component Rebalancing vans [0.38, 0.4] inertia
+    component Cloud hosting [0.2, 0.92]
+    Rider -> Ride app
+    Rider -> Bikes
+    Ride app -> Docking stations
+    Ride app -> Payments
+    Docking stations -> Smart locks
+    Docking stations -> Rebalancing vans
+    Ride app -> Cloud hosting
+    evolve Smart locks 0.6
+    note "Locks are our edge" [0.6, 0.12]

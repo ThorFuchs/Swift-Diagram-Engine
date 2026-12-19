@@ -1,0 +1,29 @@
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#EEF2FF", "actorBorder": "#4F46E5", "actorTextColor": "#312E81", "actorLineColor": "#A5B4FC", "signalColor": "#475569", "signalTextColor": "#334155", "labelBoxBkgColor": "#F0FDFA", "labelBoxBorderColor": "#0D9488", "labelTextColor": "#134E4A", "loopTextColor": "#0F766E", "noteBkgColor": "#FFFBEB", "noteBorderColor": "#F59E0B", "noteTextColor": "#78350F", "activationBkgColor": "#F0FDFA", "activationBorderColor": "#0D9488", "sequenceNumberColor": "#FFFFFF", "fontSize": "15px"}, "sequence": {"mirrorActors": false, "messageMargin": 42, "boxMargin": 12, "noteMargin": 14}}}%%
+sequenceDiagram
+    autonumber
+    participant S as Soil sensor
+    participant H as Greenhouse hub
+    participant V as Water valve
+    actor G as Gardener
+
+    rect rgb(240, 253, 250)
+        S->>H: Moisture 18 %
+        activate H
+        Note right of H: Threshold for tomatoes is 25 %
+        critical water the beds
+            H->>V: Open for 90 s
+            V-->>H: Flow 4.2 l/min
+        option valve stuck
+            H-)G: Push alert: check valve 3
+        end
+    end
+    rect rgb(255, 251, 235)
+        par report
+            H-)G: Morning summary
+        and log
+            H->>H: Store reading
+        end
+        deactivate H
+    end
+    G->>H: Pause watering for rain
+    H-->>G: Paused until 18:00

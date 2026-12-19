@@ -1,0 +1,16 @@
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "primaryTextColor": "#334155", "titleColor": "#334155"}}}%%
+venn-beta
+    title A creative sweet spot
+    set People["People"]
+        text listening["Listening"]
+    set Craft["Craft"]
+        text practice["Practice"]
+    set Play["Play"]
+        text curiosity["Curiosity"]
+    union People,Craft["Useful"]
+    union Craft,Play["Expressive"]
+    union People,Play["Joyful"]
+    union People,Craft,Play["Magic"]
+    style People fill:#4F46E5,stroke:#4F46E5,color:#1E1B4B
+    style Craft fill:#0D9488,stroke:#0D9488,color:#134E4A
+    style Play fill:#F97362,stroke:#F97362,color:#7C2D12

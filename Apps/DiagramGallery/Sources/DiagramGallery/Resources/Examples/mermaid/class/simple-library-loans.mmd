@@ -1,0 +1,15 @@
+classDiagram
+    class Book {
+        +String title
+        +String isbn
+    }
+    class Member {
+        +String name
+        +borrow(Book)
+    }
+    class Loan {
+        +Date due
+        +renew()
+    }
+    Member "1" --> "*" Loan : has
+    Loan --> "1" Book : for

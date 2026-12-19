@@ -1,0 +1,20 @@
+usecase-beta
+    direction LR
+    actor Member("Member")
+    actor Volunteer("Volunteer")
+    actor Payments("Payment service")
+    systemBoundary "Neighbourhood tool library"
+      Browse("Browse tools")
+      Reserve("Reserve a tool")
+      Pay("Pay membership")
+      Lend("Lend out a tool")
+      Return("Check a return")
+      Damage("Report damage")
+    end
+    Member --> Browse
+    Member --> Reserve
+    Member --> Pay
+    Volunteer --> Lend
+    Volunteer --> Return
+    Pay --> Payments
+    Damage ..> : extend Return
