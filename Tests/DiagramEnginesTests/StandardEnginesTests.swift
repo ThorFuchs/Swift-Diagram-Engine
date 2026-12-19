@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
+import CompositionDiagrams
 import Diagrams
 import DiagramEngines
 import Foundation
@@ -37,6 +38,11 @@ struct StandardEnginesTests {
         .observablePlot: """
             {"marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}, {"a": "B", "b": 55}], "options": {"x": "a", "y": "b"}}]}
             """,
+        .widget: #"<Card size="sm"><Title value="Quarterly review" size="sm"/><Badge label="Confirmed" color="success"/></Card>"#,
+        .composition: """
+            {"schemaVersion": 1, "profile": "composition.scalar-card", "input": {"title": "Employees", "value": 1280},
+             "parameters": {}, "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12}}
+            """,
     ]
 
     static let broken: [DiagramLanguage: String] = [
@@ -47,6 +53,8 @@ struct StandardEnginesTests {
         .graphviz: "digraph G { a -> }",
         .plantUML: "@startuml\nthis is not plantuml ->\n@enduml",
         .observablePlot: "{\"marks\": [{\"mark\": \"nope\"}]}",
+        .widget: "<Card><Text value=\"open\"></Card>",
+        .composition: "{\"schemaVersion\": 1, \"profile\": \"composition.nope\"}",
     ]
 
     let registry = DiagramRegistry.standard()
@@ -68,6 +76,9 @@ struct StandardEnginesTests {
         #expect(registry.language(forFileName: "sales.plot.json") == .observablePlot)
         #endif
         #expect(registry.language(forFence: "mermaid") == .mermaid)
+        #expect(registry.language(forFence: "widget") == .widget)
+        #expect(registry.language(forFileName: "card.widget") == .widget)
+        #expect(registry.language(forFileName: "kpi.composition.json") == .composition)
         #expect(registry.language(forFence: "vega-lite") == .vegaLite)
         #expect(registry.language(forFence: "echarts") == .echarts)
         #expect(registry.language(forFileName: "chart.vl.json") == .vegaLite)

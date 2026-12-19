@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `DiagramEngines` links Swift-Composition-Graphics 0.1 and registers its two
+  native engines: `widget` (ChatKit and chat-export widget markup, fence
+  `widget`, `.widget`) and `composition` (R0 composition requests, fence
+  `composition`, `.composition.json`).
 - `DiagramProjection`: a recipe projects `keyed-measures/bar/grouped-column`
   onto Observable Plot (Swift-Plot specifications) as well.
 - `DiagramProjection`: the first end-to-end slice from the catalogue to the
