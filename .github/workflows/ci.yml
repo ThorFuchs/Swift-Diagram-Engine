@@ -67,10 +67,13 @@ jobs:
         run: >-
           xcodebuild build -scheme Swift-Diagram-Engine-Package
           -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet
+      # Swift-VectorKit's bridge has no x86_64 visionOS simulator slice, and since
+      # ECharts 0.3 and Vega-Lite 0.2 draw through VectorKit on visionOS, linking
+      # the CLI for that slice fails. visionOS simulators run on Apple silicon.
       - name: Build visionOS simulator
         run: >-
           xcodebuild build -scheme Swift-Diagram-Engine-Package
-          -destination 'generic/platform=visionOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet
+          -destination 'generic/platform=visionOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet
       - uses: actions/upload-artifact@v4
         if: always()
         with:
