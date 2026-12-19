@@ -205,6 +205,18 @@ run uploads them as `evidence-apple` and `evidence-linux`.
    `+swift-diagrams.1`, the old package name. Renaming it changes cache keys.
 7. **Runtime on device.** iOS and visionOS are built, not run.
 
+### Since the checkpoint
+
+- Gap 1 and 2 have an exact entry point: `ExactProjectionInput` reads data,
+  context and parameters with Swift-JSON, and `Projector.project(_:engine:)`
+  throws `ExactPayloadError` naming every field that would round or merge
+  (`data[0].value: 9007199254740993 has no exact binary floating-point
+  value`), unless a `PrecisionPolicy` allows rounding at that path. The CLI
+  reads payload files this way. The `JSONValue` entry point is unchanged.
+- Gap 3: the Plot recipe subtracts Swift-Plot's one-row legend (38 pt) from
+  the requested height; the projected-path test now requires 640 × 360 pt on
+  every backend.
+
 ## Shared contract decisions needed
 
 - **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and

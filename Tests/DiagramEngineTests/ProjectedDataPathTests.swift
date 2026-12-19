@@ -60,7 +60,7 @@ struct ProjectedDataPathTests {
             return
         }
         let artwork = try await runtime.render(projection.request)
-        #expect(artwork.width > 100 && artwork.height > 100, "\(engine) \(theme)")
+        #expect(artwork.width == 640 && artwork.height == 360, "\(engine) \(theme): requested outer size")
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
         let svg = try #require(artwork.svg)
         #expect(svg.contains("North") && svg.contains("Partner"), "\(engine) \(theme): labels drawn")

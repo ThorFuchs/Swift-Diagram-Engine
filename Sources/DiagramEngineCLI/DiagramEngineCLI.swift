@@ -47,6 +47,8 @@ struct DiagramEngineCLI {
             case .backendFailure: 4
             }
             fail(error.description, status: status)
+        } catch let error as ExactPayloadError {
+            fail(error.description, status: 1)
         } catch let error as UsageError {
             fail("\(error.message)\n\(usage)", status: 2)
         } catch {
@@ -98,13 +100,15 @@ struct DiagramEngineCLI {
         guard let specimen = projector.catalog.specimens(for: selector).first else {
             throw UsageError("no specimen for \(selector)")
         }
-        let data = try options["data"].map { try JSONValue(data: Data(readText($0).utf8)) } ?? specimen.example.data
-        let context = try options["context"].map { try JSONValue(data: Data(readText($0).utf8)) }
-            ?? specimen.example.context
-        let parameters = try options["parameters"].map { try JSONValue(data: Data(readText($0).utf8)) }
-            ?? specimen.example.parameters
-        let input = ProjectionInput(selector: selector, data: data, context: context, parameters: parameters,
-                                    theme: options["theme"].map { ["theme": $0] } ?? [:])
+        // Files are read exactly (Swift-JSON); a number that would round is reported by field.
+        func payload(_ name: String, _ example: JSONValue?) throws -> String? {
+            if let path = options[name] { return try readText(path) }
+            return try example.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) }
+        }
+        let input = try ExactProjectionInput(
+            selector: selector, data: payload("data", specimen.example.data) ?? "null",
+            context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
+            theme: options["theme"].map { ["theme": $0] } ?? [:])
         let projection = try await projector.project(input, engine: engine)
         if options.flags.contains("source-only") {
             try emit(Data(projection.request.source.utf8), to: options["output"])

@@ -101,6 +101,7 @@ let package = Package(
                 "Diagrams", "DiagramCatalog",
                 .product(name: "ColorKit", package: "Swift-Color"),
                 .product(name: "Liquid", package: "Swift-Liquid"),
+                .product(name: "JSON", package: "Swift-JSON"),
             ],
             resources: [.copy("Resources")]
         ),

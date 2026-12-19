@@ -1,11 +1,13 @@
 {%- comment -%}
 keyed-measures/bar/grouped-column → Observable Plot (Swift-Plot specification).
 Bars per segment side by side within each category facet, zero baseline, declared orders.
+Swift-Plot lays the swatch legend out above the plot, 38 pt per row, so the plot gets the
+requested outer height minus one legend row; a legend that wraps to more rows makes it taller.
 {%- endcomment -%}
 {
   "width": {{ parameters.width }},
-  "height": {{ parameters.height }},
-  "marginTop": {% if parameters.showLegend %}36{% else %}20{% endif %},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 38 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 20,
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
   "fx": {"domain": {{ context.categoryOrder | to_json }}, "label": null, "padding": 0.1},
