@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.trend-card",
+  "input": {
+    "title": "Stable",
+    "observations": [
+      {
+        "label": "0",
+        "value": 5
+      },
+      {
+        "label": "1",
+        "value": 5
+      },
+      {
+        "label": "2",
+        "value": 5
+      },
+      {
+        "label": "3",
+        "value": 5
+      },
+      {
+        "label": "4",
+        "value": 5
+      },
+      {
+        "label": "5",
+        "value": 5
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "showLast": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

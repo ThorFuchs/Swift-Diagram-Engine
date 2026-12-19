@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.checklist-card",
+  "input": {
+    "title": "Tasks",
+    "items": [
+      {
+        "id": "a",
+        "label": "Optional",
+        "state": "notApplicable"
+      },
+      {
+        "id": "b",
+        "label": "Build",
+        "state": "incomplete"
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "indicator": "text"
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

@@ -1,14 +1,19 @@
 // swift-tools-version: 6.4
+// SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Swift Diagram Gallery: every diagram engine of the Swift diagram family in
-// one macOS 27 app, with a gallery of examples and a playground. The library
-// holds the whole app; `swift run diagram-gallery` opens it, and
-// App/DiagramGallery.xcodeproj builds a sandboxed Mac app around it.
+// Swift Diagram Gallery: the demo and showcase app of Swift-Diagram-Engine,
+// for macOS 27. It lives in the engine repository and builds against the
+// engine in the same checkout (`path: "../.."`), so every change to the
+// engine shows up here at once and the app shows exactly what the engine
+// draws: every diagram goes through `DiagramRuntime` over the engine's
+// standard registry, and the Projections page through its catalogue and
+// Liquid projection.
 //
-// Until the engines release their example catalogues and the fixes these
-// examples rely on, the gallery follows their `claude/example-catalog`
-// branches; each switches to `from:` with its next release.
+// The library holds the whole app; `swift run diagram-gallery` opens it, and
+// App/DiagramGallery.xcodeproj builds a sandboxed Mac app around it. The app
+// is a separate package so that the engine's own manifest keeps its platform
+// floor (macOS 15, iOS 18, visionOS 2) and never depends on the editor.
 let package = Package(
     name: "DiagramGallery",
     platforms: [.macOS(.v27)],
@@ -17,31 +22,21 @@ let package = Package(
         .executable(name: "diagram-gallery", targets: ["DiagramGalleryMac"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", branch: "claude/example-catalog"),
-        .package(url: "https://github.com/ThorFuchs/Swift-KaTeX.git", branch: "claude/example-catalog"),
-        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", branch: "claude/example-catalog"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", branch: "claude/example-catalog"),
-        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", branch: "claude/example-catalog"),
-        // The diagram grammars shipped in 1.6.0.
+        .package(name: "Swift-Diagram-Engine", path: "../.."),
+        // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
-        // Swift-GraphViz and Swift-PlantUML join with the first Swift-GraphViz
-        // release, whose bridge download they need:
-        // .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.1.0"),
-        // .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.1.0"),
     ],
     targets: [
         .target(
             name: "DiagramGallery",
             dependencies: [
-                .product(name: "Mermaid", package: "Swift-Mermaid"),
-                .product(name: "KaTeX", package: "Swift-KaTeX"),
-                .product(name: "ECharts", package: "Swift-ECharts"),
-                .product(name: "VegaLite", package: "Swift-Vega-Lite"),
-                .product(name: "AntV", package: "Swift-AntV"),
+                .product(name: "Diagrams", package: "Swift-Diagram-Engine"),
+                .product(name: "DiagramEngines", package: "Swift-Diagram-Engine"),
+                .product(name: "DiagramRuntime", package: "Swift-Diagram-Engine"),
+                .product(name: "DiagramCatalog", package: "Swift-Diagram-Engine"),
+                .product(name: "DiagramProjection", package: "Swift-Diagram-Engine"),
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
-                // .product(name: "GraphViz", package: "Swift-GraphViz"),
-                // .product(name: "PlantUML", package: "Swift-PlantUML"),
             ],
             resources: [.copy("Resources/Examples")]
         ),

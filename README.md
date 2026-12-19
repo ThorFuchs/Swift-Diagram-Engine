@@ -74,6 +74,20 @@ itself as unavailable on this platform.
 `StandardClient` (both reference paths, run from outside the checkout) and
 `BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
 
+## Gallery
+
+`Apps/DiagramGallery` is the engine's demo and showcase app for macOS 27: every
+engine's examples drawn live with editable sources, a playground, and the
+catalogue's specimens projected onto every engine with a recipe, side by side.
+It is its own package on the engine in the same checkout, so the engine's
+manifest keeps its platform floor and the app never pins a released engine. See
+[its README](Apps/DiagramGallery/README.md) and
+[ADR 0002](Docs/ADR-0002-Gallery.md).
+
+```bash
+cd Apps/DiagramGallery && swift run diagram-gallery
+```
+
 ## Catalogue
 
 The catalogue sources are in `catalog/`, `schema/`, `contracts/`, `docs/` and

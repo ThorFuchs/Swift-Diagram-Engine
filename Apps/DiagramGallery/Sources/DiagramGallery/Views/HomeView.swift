@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The front page: a diagram from each engine on Liquid Glass over a slowly
-/// moving gradient, the numbers of the gallery, and a tile per engine.
+/// The front page of Swift-Diagram-Engine's showcase: a diagram from each
+/// engine on Liquid Glass over a slowly moving gradient, the numbers of the
+/// gallery, and a tile per engine.
 struct HomeView: View {
     @Bindable var model: GalleryModel
     @State private var index = 0
@@ -31,7 +32,7 @@ struct HomeView: View {
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
         .background { AuroraBackground(tint: featured.isEmpty ? .blue : featured[index % featured.count].engine.tint).ignoresSafeArea() }
-        .navigationTitle("Swift Diagram Gallery")
+        .navigationTitle("Swift Diagram Engine")
         .task(id: reduceMotion) {
             guard !reduceMotion else { return }
             while !Task.isCancelled {
@@ -47,7 +48,7 @@ struct HomeView: View {
             Text("Diagrams, drawn natively.")
                 .font(.system(size: 46, weight: .bold, design: .rounded))
                 .multilineTextAlignment(.center)
-            Text("\(model.engines.count) engines, one Swift API, vector PDF on the device. No network, no web view in sight.")
+            Text("\(model.engines.count) engines behind one Swift runtime: diagram languages, JSON charts and catalogue specimens, drawn as vector PDF on the device. No network.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -123,6 +124,10 @@ struct HomeView: View {
                 Tile(title: "Playground", symbol: "pencil.and.scribble", tint: .orange,
                      text: "Write in any engine's language and watch it drawn as you type, with errors marked in the source.") {
                     model.selection = .playground
+                }
+                Tile(title: "Projections", symbol: "square.stack.3d.forward.dottedline", tint: .cyan,
+                     text: "One catalogue specimen and one payload, projected onto every engine with a recipe and drawn side by side. \(model.projections.entries.count) specimens.") {
+                    model.selection = .projections
                 }
                 ForEach(model.engines) { engine in
                     Tile(title: engine.title, symbol: engine.symbol, tint: engine.tint,

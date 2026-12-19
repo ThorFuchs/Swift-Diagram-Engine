@@ -9,7 +9,7 @@ repository, ref and commit in `SOURCE.json` beside it, so the app never
 fetches anything at run time and every copy is traceable.
 
     python3 Scripts/sync-examples.py                 # every engine, refs from example-sources.json
-    python3 Scripts/sync-examples.py mermaid katex   # only these engines
+    python3 Scripts/sync-examples.py mermaid plantuml   # only these engines
     python3 Scripts/sync-examples.py --local mermaid=../Swift-Mermaid   # from a local checkout
     python3 Scripts/sync-examples.py --check         # fail if a copy differs from the ref's current catalogue
 

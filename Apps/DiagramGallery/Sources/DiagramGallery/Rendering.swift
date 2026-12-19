@@ -1,16 +1,8 @@
 import Foundation
 import CoreGraphics
-import Mermaid
-import KaTeX
-import ECharts
-import VegaLite
-import AntV
-#if canImport(GraphViz)
-import GraphViz
-#endif
-#if canImport(PlantUML)
-import PlantUML
-#endif
+import Diagrams
+import DiagramRuntime
+import DiagramEngines
 
 /// A drawn diagram: vector PDF, the SVG where the engine makes one, and
 /// its size in points.
@@ -20,17 +12,26 @@ public struct Drawing: Sendable {
     public let size: CGSize
     /// How long the engine took, in milliseconds.
     public let milliseconds: Double
+
+    public init(pdf: Data, svg: String?, size: CGSize, milliseconds: Double) {
+        self.pdf = pdf
+        self.svg = svg
+        self.size = size
+        self.milliseconds = milliseconds
+    }
+
+    init(_ artwork: DiagramArtwork, milliseconds: Double) {
+        self.init(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size, milliseconds: milliseconds)
+    }
 }
 
 /// What an example tells the engine besides its source: the size a chart
-/// is designed for and the Graphviz layout engine.
+/// is designed for, for engines without an intrinsic size.
 public struct RenderHints: Hashable, Sendable {
     public var size: CGSize?
-    public var layout: String?
 
-    public init(size: CGSize? = nil, layout: String? = nil) {
+    public init(size: CGSize? = nil) {
         self.size = size
-        self.layout = layout
     }
 
     public static let none = RenderHints()
@@ -49,6 +50,16 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
         self.column = column
     }
 
+    /// A failure of Swift-Diagram-Engine's runtime, with the source position
+    /// of a parse error.
+    public init(_ error: DiagramRenderError) {
+        if let diagnostic = error.diagnostic {
+            self.init(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
+        } else {
+            self.init(error.description)
+        }
+    }
+
     public var description: String {
         switch (line, column) {
         case let (line?, column?): "Line \(line), column \(column): \(message)"
@@ -58,170 +69,71 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
     }
 }
 
-/// Draws a source with its engine. Every engine renders on the device,
-/// offline; the JavaScript-based ones keep one warm instance each.
-@MainActor public enum DiagramRenderer {
-    /// The size the chart engines draw at, when the source doesn't set one.
-    static let chartSize = CGSize(width: 760, height: 480)
+/// Draws a source through Swift-Diagram-Engine: one ``DiagramRuntime`` over
+/// the engine's standard registry, so the gallery shows exactly what every
+/// other host of the engine gets. Every engine renders on the device,
+/// offline; the runtime shares work for equal requests and keeps a bounded
+/// cache.
+@MainActor public enum GalleryRenderer {
+    /// The size the chart engines draw at, when neither the source nor the
+    /// example sets one.
+    static let chartSize = DiagramSize(width: 760, height: 480)
 
-    public static func draw(_ engine: DiagramEngine, source: String, dark: Bool,
+    /// The runtime the gallery draws with.
+    ///
+    /// It is the standard composition with one change: the gallery's advanced
+    /// and showcase Mermaid examples set their own theme with `%%{init}%%` or
+    /// front matter, so Mermaid lets the source choose its theme here.
+    public static let runtime: DiagramRuntime = {
+        let registrations = DiagramRegistry.standardRegistrations.map { registration in
+            #if canImport(Mermaid)
+            if registration.descriptor.language == .mermaid {
+                return DiagramRegistry.Registration(descriptor: MermaidDiagramEngine.descriptor) {
+                    MermaidDiagramEngine(lockTheme: false)
+                }
+            }
+            #endif
+            return registration
+        }
+        // The standard registrations claim distinct languages, fences and extensions.
+        let registry = (try? DiagramRegistry(registrations)) ?? .standard()
+        return DiagramRuntime(registry: registry, capabilities: DiagramRegistry.standardCapabilities,
+                              renderTimeout: .seconds(60))
+    }()
+
+    /// The request the gallery sends for a source.
+    public static func request(_ engine: GalleryEngine, source: String, dark: Bool,
+                               hints: RenderHints = .none) -> DiagramRequest {
+        let size = hints.size.map { DiagramSize(width: $0.width, height: $0.height) } ?? chartSize
+        return DiagramRequest(language: engine.diagramLanguage, source: source,
+                              appearance: dark ? .dark : .light, chartSize: size)
+    }
+
+    public static func draw(_ engine: GalleryEngine, source: String, dark: Bool,
                             hints: RenderHints = .none) async throws(DrawingFailure) -> Drawing {
-        let chart = hints.size ?? chartSize
+        try await draw(request(engine, source: source, dark: dark, hints: hints))
+    }
+
+    /// Draws any request, such as one the catalogue projected.
+    public static func draw(_ request: DiagramRequest) async throws(DrawingFailure) -> Drawing {
         let start = ContinuousClock.now
-        func finish(pdf: Data, svg: String?, size: CGSize) -> Drawing {
-            let elapsed = ContinuousClock.now - start
-            let milliseconds = Double(elapsed.components.seconds) * 1000 + Double(elapsed.components.attoseconds) / 1e15
-            return Drawing(pdf: pdf, svg: svg, size: size, milliseconds: milliseconds)
-        }
         do {
-            switch engine {
-            case .mermaid:
-                // The catalogue's advanced and showcase diagrams set their own theme
-                // with %%{init}%% or front matter, so the source may change it.
-                let options = MermaidRenderOptions(theme: dark ? .dark : .default, lockTheme: false)
-                let artwork = try await MermaidRenderer.shared.render(source, options: options)
-                return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
-            case .katex:
-                let artwork = try await KaTeXRenderer.shared.render(source, displayMode: true, fontSize: 30,
-                                                                     color: dark ? "#FFFFFF" : "#000000")
-                return finish(pdf: artwork.pdf, svg: nil, size: artwork.size)
-            case .echarts:
-                let options = EChartsOptions(width: chart.width, height: chart.height, theme: dark ? .dark : .default)
-                let artwork = try await EChartsRenderer.shared.render(source, options: options)
-                return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
-            case .vegalite:
-                let artwork = try await VegaLiteRenderer.shared.render(source, options: VegaLiteOptions(theme: dark ? .dark : .default))
-                return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
-            case .antv:
-                let options = G2Options(width: chart.width, height: chart.height, theme: dark ? .classicDark : .classic)
-                let artwork = try await G2Renderer.shared.render(source, options: options)
-                return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
-            case .graphviz:
-                #if canImport(GraphViz)
-                let layout = graphvizLayout(hints.layout ?? graphvizLayoutName(source))
-                let (pdf, svg, size) = try await Task.detached(priority: .userInitiated) {
-                    let drawing = try GraphvizEngine().svg(source, options: GraphvizOptions(layout: layout))
-                    let pdf = try drawing.pdf()
-                    return (pdf.data, drawing.svg, pdf.size)
-                }.value
-                return finish(pdf: pdf, svg: svg, size: size)
-                #else
-                throw DrawingFailure("This build doesn't include Swift-GraphViz.")
-                #endif
-            case .plantuml:
-                #if canImport(PlantUML)
-                let artwork = try await PlantUMLRenderer.shared.render(source, options: PlantUMLOptions(dark: dark))
-                return finish(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size)
-                #else
-                throw DrawingFailure("This build doesn't include Swift-PlantUML.")
-                #endif
-            }
-        } catch let failure as DrawingFailure {
-            throw failure
+            let artwork = try await runtime.render(request)
+            let elapsed = ContinuousClock.now - start
+            let milliseconds = Double(elapsed.components.seconds) * 1000
+                + Double(elapsed.components.attoseconds) / 1e15
+            return Drawing(artwork, milliseconds: milliseconds)
+        } catch let error as DiagramRenderError {
+            throw DrawingFailure(error)
+        } catch is CancellationError {
+            throw DrawingFailure("Cancelled.")
         } catch {
-            throw Self.failure(error, source: source)
+            throw DrawingFailure(String(describing: error))
         }
     }
 
-    /// Starts the JavaScript engines so the first diagram draws quickly.
+    /// Starts the engines so the first diagram draws quickly.
     public static func prewarm() async {
-        await MermaidRenderer.shared.prewarm()
-        await VegaLiteRenderer.shared.prewarm()
-        await EChartsRenderer.shared.prewarm()
-        await G2Renderer.shared.prewarm()
-        await KaTeXRenderer.shared.prewarm()
-        #if canImport(PlantUML)
-        await PlantUMLRenderer.shared.prewarm()
-        #endif
-    }
-
-    /// The `layout=` a DOT source asks for, as Graphviz's `-K` would.
-    nonisolated static func graphvizLayoutName(_ source: String) -> String? {
-        let pattern = #"(?m)^\s*(?:graph\s*\[[^\]]*?)?\blayout\s*=\s*"?([a-z]+)"?"#
-        guard let regex = try? NSRegularExpression(pattern: pattern),
-              let match = regex.firstMatch(in: source, range: NSRange(source.startIndex..., in: source)),
-              let range = Range(match.range(at: 1), in: source) else { return nil }
-        return String(source[range])
-    }
-
-    #if canImport(GraphViz)
-    nonisolated static func graphvizLayout(_ name: String?) -> GraphvizLayout {
-        name.flatMap(GraphvizLayout.init(rawValue:)) ?? .dot
-    }
-    #endif
-
-    nonisolated static func firstPageSize(_ pdf: Data) -> CGSize {
-        guard let provider = CGDataProvider(data: pdf as CFData),
-              let document = CGPDFDocument(provider),
-              let page = document.page(at: 1) else { return .zero }
-        return page.getBoxRect(.mediaBox).size
-    }
-
-    /// One failure type for every engine's errors.
-    static func failure(_ error: any Error, source: String) -> DrawingFailure {
-        switch error {
-        case let error as MermaidError:
-            switch error {
-            case .parse(let diagnostic): DrawingFailure(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
-            case .tooLong: DrawingFailure("The diagram is too long.")
-            case .invalidOptions(let message), .engine(let message): DrawingFailure(message)
-            }
-        case let error as KaTeXError:
-            switch error {
-            case .parse(let diagnostic): DrawingFailure(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
-            case .tooLong: DrawingFailure("The formula is too long.")
-            case .invalidOptions(let message), .engine(let message): DrawingFailure(message)
-            }
-        case let error as EChartsError:
-            switch error {
-            case .parse(let diagnostic): DrawingFailure(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
-            case .tooLong: DrawingFailure("The option object is too long.")
-            case .invalidOptions(let message), .engine(let message): DrawingFailure(message)
-            }
-        case let error as VegaLiteError:
-            switch error {
-            case .parse(let diagnostic): DrawingFailure(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
-            case .tooLong: DrawingFailure("The specification is too long.")
-            case .invalidOptions(let message), .engine(let message): DrawingFailure(message)
-            }
-        case let error as AntVError:
-            switch error {
-            case .parse(let diagnostic): DrawingFailure(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
-            case .tooLong: DrawingFailure("The specification is too long.")
-            case .invalidOptions(let message), .engine(let message): DrawingFailure(message)
-            }
-        default:
-            otherFailure(error)
-        }
-    }
-
-    private static func otherFailure(_ error: any Error) -> DrawingFailure {
-        #if canImport(PlantUML)
-        if let error = error as? PlantUMLError {
-            switch error {
-            case .parse(let diagnostic): return DrawingFailure(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
-            case .tooLong: return DrawingFailure("The diagram is too long.")
-            case .invalidOptions(let message), .engine(let message): return DrawingFailure(message)
-            }
-        }
-        #endif
-        #if canImport(GraphViz)
-        if let error = error as? GraphvizError {
-            return DrawingFailure(String(describing: error))
-        }
-        #endif
-        return DrawingFailure(String(describing: error))
-    }
-
-    /// The 1-based line and UTF-16 column of a UTF-8 offset.
-    nonisolated static func lineAndColumn(utf8Offset: Int, in source: String) -> (Int, Int) {
-        let utf8 = source.utf8
-        let clamped = min(max(utf8Offset, 0), utf8.count)
-        let index = utf8.index(utf8.startIndex, offsetBy: clamped)
-        let before = source[..<index]
-        let line = before.reduce(1) { $1 == "\n" ? $0 + 1 : $0 }
-        let lineStart = before.lastIndex(of: "\n").map { source.index(after: $0) } ?? source.startIndex
-        let column = source[lineStart..<index].utf16.count + 1
-        return (line, column)
+        await runtime.registry.prewarm()
     }
 }

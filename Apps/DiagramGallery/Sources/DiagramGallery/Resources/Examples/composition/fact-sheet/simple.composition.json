@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.fact-sheet",
+  "input": {
+    "title": "Project",
+    "groups": [
+      {
+        "id": "overview",
+        "heading": "Overview",
+        "fields": [
+          {
+            "key": "owner",
+            "label": "Owner",
+            "value": "Team A"
+          }
+        ]
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

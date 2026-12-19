@@ -2,7 +2,6 @@
   "mermaid":  {"repository": "https://github.com/ThorFuchs/Swift-Mermaid",   "ref": "claude/example-catalog"},
   "plantuml": {"repository": "https://github.com/ThorFuchs/Swift-PlantUML",  "ref": "claude/example-catalog"},
   "graphviz": {"repository": "https://github.com/ThorFuchs/Swift-GraphViz",  "ref": "claude/example-catalog"},
-  "katex":    {"repository": "https://github.com/ThorFuchs/Swift-KaTeX",     "ref": "claude/example-catalog"},
   "vegalite": {"repository": "https://github.com/ThorFuchs/Swift-Vega-Lite", "ref": "claude/example-catalog"},
   "echarts":  {"repository": "https://github.com/ThorFuchs/Swift-ECharts",   "ref": "claude/example-catalog"},
   "antv":     {"repository": "https://github.com/ThorFuchs/Swift-AntV",      "ref": "claude/example-catalog"}

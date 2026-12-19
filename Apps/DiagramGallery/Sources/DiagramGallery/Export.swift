@@ -25,7 +25,7 @@ enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    func type(for engine: DiagramEngine) -> UTType {
+    func type(for engine: GalleryEngine) -> UTType {
         switch self {
         case .pdf: .pdf
         case .svg: .svg
@@ -83,7 +83,7 @@ enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// Asks where to save and writes the file.
-    static func save(_ format: ExportFormat, drawing: Drawing?, source: String, engine: DiagramEngine, name: String) {
+    static func save(_ format: ExportFormat, drawing: Drawing?, source: String, engine: GalleryEngine, name: String) {
         let panel = NSSavePanel()
         let type = format.type(for: engine)
         panel.allowedContentTypes = [type]
@@ -103,7 +103,7 @@ enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
     /// Asks for a source file.
     static func chooseFile() -> URL? {
         let panel = NSOpenPanel()
-        panel.allowedContentTypes = DiagramEngine.openableTypes
+        panel.allowedContentTypes = GalleryEngine.openableTypes
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.title = "Open a Diagram"

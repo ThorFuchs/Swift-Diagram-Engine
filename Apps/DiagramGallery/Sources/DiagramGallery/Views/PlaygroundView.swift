@@ -61,10 +61,10 @@ struct PlaygroundSidebar: View {
 struct PlaygroundView: View {
     @Bindable var model: GalleryModel
     /// The source a moment after the last keystroke, and its engine.
-    @State private var settled: (engine: DiagramEngine, source: String)?
+    @State private var settled: (engine: GalleryEngine, source: String)?
     @Environment(\.colorScheme) private var colorScheme
 
-    private var engine: DiagramEngine { model.playgroundEngine }
+    private var engine: GalleryEngine { model.playgroundEngine }
     private var key: DrawingKey {
         let source = settled.flatMap { $0.engine == engine ? $0.source : nil } ?? model.playgroundSource
         return DrawingKey(engine: engine, source: source, darkAppearance: colorScheme == .dark)

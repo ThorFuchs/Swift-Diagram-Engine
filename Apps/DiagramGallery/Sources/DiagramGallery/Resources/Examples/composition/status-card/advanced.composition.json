@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.status-card",
+  "input": {
+    "title": "Task",
+    "status": "pending",
+    "statusLabel": "Pending",
+    "detail": "Waiting for review"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "indicator": "dot"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

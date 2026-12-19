@@ -20,8 +20,10 @@ public struct GalleryCommands: Commands {
                     .keyboardShortcut("h", modifiers: [.command, .shift])
                 Button("Playground") { model?.search = ""; model?.selection = .playground }
                     .keyboardShortcut("p", modifiers: [.command, .shift])
+                Button("Projections") { model?.search = ""; model?.selection = .projections }
+                    .keyboardShortcut("k", modifiers: [.command, .shift])
                 Divider()
-                ForEach(Array(DiagramEngine.available.enumerated()), id: \.element) { index, engine in
+                ForEach(Array(GalleryEngine.available.enumerated()), id: \.element) { index, engine in
                     Button(engine.title) { model?.search = ""; model?.selection = .engine(engine) }
                         .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
                 }

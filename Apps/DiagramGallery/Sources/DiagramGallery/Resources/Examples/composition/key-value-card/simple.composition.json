@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.key-value-card",
+  "input": {
+    "fields": [
+      {
+        "key": "region",
+        "label": "Region",
+        "value": "EMEA"
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

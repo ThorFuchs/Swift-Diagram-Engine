@@ -62,3 +62,4 @@ fastlane/screenshots/**/*.png
 fastlane/test_output
 Examples/*/Package.resolved
 /Package.resolved
+Apps/*/Package.resolved

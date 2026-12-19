@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.range-card",
+  "input": {
+    "title": "Range",
+    "domainMin": 0,
+    "domainMax": 100,
+    "lower": 42,
+    "upper": 58
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

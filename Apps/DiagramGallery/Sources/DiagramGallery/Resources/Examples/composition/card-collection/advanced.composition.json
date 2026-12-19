@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.card-collection",
+  "input": {
+    "cards": [
+      {
+        "id": "a",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "b",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.scalar-card",
+            "input": {
+              "title": "Teams",
+              "value": 42
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "c",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.scalar-card",
+            "input": {
+              "title": "Projects",
+              "value": 18
+            },
+            "parameters": {}
+          }
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "columns": 3
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

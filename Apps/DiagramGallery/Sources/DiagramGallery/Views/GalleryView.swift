@@ -20,7 +20,7 @@ public struct GalleryView: View {
         }
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search examples")
         .focusedSceneValue(\.galleryModel, model)
-        .task { await DiagramRenderer.prewarm() }
+        .task { await GalleryRenderer.prewarm() }
     }
 }
 
@@ -34,6 +34,9 @@ private struct Sidebar: View {
                     .tag(SidebarItem.home)
                 Label("Playground", systemImage: "pencil.and.scribble")
                     .tag(SidebarItem.playground)
+                Label("Projections", systemImage: "square.stack.3d.forward.dottedline")
+                    .badge(model.projections.entries.count)
+                    .tag(SidebarItem.projections)
             }
             Section("Engines") {
                 ForEach(model.engines) { engine in
@@ -47,19 +50,27 @@ private struct Sidebar: View {
                     .tag(SidebarItem.engine(engine))
                 }
             }
-            let missing = DiagramEngine.allCases.filter { !$0.isAvailable }
+            let missing = GalleryEngine.allCases.filter { !$0.isAvailable }
             if !missing.isEmpty {
-                Section("Coming soon") {
+                Section("Not on this platform") {
                     ForEach(missing) { engine in
                         Label(engine.title, systemImage: engine.symbol)
                             .foregroundStyle(.tertiary)
-                            .help("\(engine.package) joins the gallery with its first release.")
+                            .help(unavailability(engine))
                             .selectionDisabled()
                     }
                 }
             }
         }
         .navigationTitle("Diagrams")
+    }
+
+    /// Why the engine's runtime doesn't draw an engine here.
+    private func unavailability(_ engine: GalleryEngine) -> String {
+        switch GalleryRenderer.runtime.availability(of: engine.diagramLanguage) {
+        case .available: "\(engine.package) draws it."
+        case .unavailable(let reason): "\(engine.package): \(reason)."
+        }
     }
 }
 
@@ -88,6 +99,8 @@ private struct ContentColumn: View {
                 ExampleList(model: model, engine: engine)
             case .playground:
                 PlaygroundSidebar(model: model)
+            case .projections:
+                ProjectionList(showcase: model.projections)
             case .home, nil:
                 EngineOverview(model: model)
             }
@@ -110,6 +123,14 @@ private struct DetailColumn: View {
             }
         case .playground:
             PlaygroundView(model: model)
+        case .projections:
+            if let entry = model.projections.entry(model.projections.selection) {
+                ProjectionDetail(model: model, entry: entry)
+                    .id(entry.id)
+            } else {
+                ContentUnavailableView("Choose a specimen", systemImage: "square.stack.3d.forward.dottedline",
+                                       description: Text("One payload, drawn by every engine with a recipe."))
+            }
         case .home, nil:
             HomeView(model: model)
         }
@@ -120,7 +141,7 @@ private struct DetailColumn: View {
 /// advanced and showcase example; the toolbar narrows them to one tier.
 struct ExampleList: View {
     @Bindable var model: GalleryModel
-    let engine: DiagramEngine
+    let engine: GalleryEngine
 
     private var sections: [GallerySection] {
         model.catalogue.sections(of: engine).compactMap { section in

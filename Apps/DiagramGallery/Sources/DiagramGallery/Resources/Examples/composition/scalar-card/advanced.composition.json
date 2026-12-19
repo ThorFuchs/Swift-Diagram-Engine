@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.scalar-card",
+  "input": {
+    "title": "Revenue",
+    "value": 2840000,
+    "currency": "EUR"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "numberFormat": "currency",
+    "locale": "de-DE"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

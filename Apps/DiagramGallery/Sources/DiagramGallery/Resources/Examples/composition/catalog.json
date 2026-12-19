@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "engine": "composition",
+  "tiers": [
+    "simple",
+    "advanced",
+    "showcase"
+  ],
+  "types": [
+    {
+      "id": "scalar-card",
+      "title": "Scalar Card",
+      "summary": "One labeled numeric scalar.",
+      "symbol": "number.square",
+      "examples": [
+        {
+          "file": "scalar-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Employees",
+          "summary": "Scalar Card: One labeled numeric scalar.",
+          "darkSafe": true
+        },
+        {
+          "file": "scalar-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Revenue",
+          "summary": "Scalar Card: One labeled numeric scalar.",
+          "darkSafe": true
+        },
+        {
+          "file": "scalar-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Retention",
+          "summary": "Scalar Card: One labeled numeric scalar.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "delta-card",
+      "title": "Delta Card",
+      "summary": "A current scalar and an explicit comparable baseline.",
+      "symbol": "number.square",
+      "examples": [
+        {
+          "file": "delta-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Delta Card",
+          "summary": "Delta Card: A current scalar and an explicit comparable baseline.",
+          "darkSafe": true
+        },
+        {
+          "file": "delta-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Delta Card",
+          "summary": "Delta Card: A current scalar and an explicit comparable baseline.",
+          "darkSafe": true
+        },
+        {
+          "file": "delta-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Delta Card",
+          "summary": "Delta Card: A current scalar and an explicit comparable baseline.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "progress-card",
+      "title": "Progress Card",
+      "summary": "Value in an explicit increasing progress domain.",
+      "symbol": "number.square",
+      "examples": [
+        {
+          "file": "progress-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Tasks",
+          "summary": "Progress Card: Value in an explicit increasing progress domain.",
+          "darkSafe": true
+        },
+        {
+          "file": "progress-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Temperature range",
+          "summary": "Progress Card: Value in an explicit increasing progress domain.",
+          "darkSafe": true
+        },
+        {
+          "file": "progress-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Completed",
+          "summary": "Progress Card: Value in an explicit increasing progress domain.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "range-card",
+      "title": "Range Card",
+      "summary": "A closed interval in an explicit domain, with optional reference marker.",
+      "symbol": "number.square",
+      "examples": [
+        {
+          "file": "range-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Range",
+          "summary": "Range Card: A closed interval in an explicit domain, with optional reference marker.",
+          "darkSafe": true
+        },
+        {
+          "file": "range-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Temperature",
+          "summary": "Range Card: A closed interval in an explicit domain, with optional reference marker.",
+          "darkSafe": true
+        },
+        {
+          "file": "range-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Exact point",
+          "summary": "Range Card: A closed interval in an explicit domain, with optional reference marker.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "trend-card",
+      "title": "Trend Card",
+      "summary": "Ordered observations, no implicit interpolation or gap imputation.",
+      "symbol": "chart.xyaxis.line",
+      "examples": [
+        {
+          "file": "trend-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Visits",
+          "summary": "Trend Card: Ordered observations, no implicit interpolation or gap imputation.",
+          "darkSafe": true
+        },
+        {
+          "file": "trend-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Volume",
+          "summary": "Trend Card: Ordered observations, no implicit interpolation or gap imputation.",
+          "darkSafe": true
+        },
+        {
+          "file": "trend-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Stable",
+          "summary": "Trend Card: Ordered observations, no implicit interpolation or gap imputation.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "comparison-card",
+      "title": "Comparison Card",
+      "summary": "Exactly two explicitly labeled comparable scalars.",
+      "symbol": "arrow.left.arrow.right.square",
+      "examples": [
+        {
+          "file": "comparison-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Comparison Card",
+          "summary": "Comparison Card: Exactly two explicitly labeled comparable scalars.",
+          "darkSafe": true
+        },
+        {
+          "file": "comparison-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Comparison Card",
+          "summary": "Comparison Card: Exactly two explicitly labeled comparable scalars.",
+          "darkSafe": true
+        },
+        {
+          "file": "comparison-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Comparison Card",
+          "summary": "Comparison Card: Exactly two explicitly labeled comparable scalars.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "key-value-card",
+      "title": "Key–Value Card",
+      "summary": "Ordered labeled fields with explicit null values.",
+      "symbol": "list.bullet.rectangle",
+      "examples": [
+        {
+          "file": "key-value-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Key–Value Card",
+          "summary": "Key–Value Card: Ordered labeled fields with explicit null values.",
+          "darkSafe": true
+        },
+        {
+          "file": "key-value-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Record",
+          "summary": "Key–Value Card: Ordered labeled fields with explicit null values.",
+          "darkSafe": true
+        },
+        {
+          "file": "key-value-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Missingness",
+          "summary": "Key–Value Card: Ordered labeled fields with explicit null values.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "fact-sheet",
+      "title": "Fact Sheet",
+      "summary": "A record partitioned into named sections; no arbitrary child graphics.",
+      "symbol": "list.bullet.rectangle",
+      "examples": [
+        {
+          "file": "fact-sheet/simple.composition.json",
+          "tier": "simple",
+          "title": "Project",
+          "summary": "Fact Sheet: A record partitioned into named sections; no arbitrary child graphics.",
+          "darkSafe": true
+        },
+        {
+          "file": "fact-sheet/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Product",
+          "summary": "Fact Sheet: A record partitioned into named sections; no arbitrary child graphics.",
+          "darkSafe": true
+        },
+        {
+          "file": "fact-sheet/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Profile",
+          "summary": "Fact Sheet: A record partitioned into named sections; no arbitrary child graphics.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "status-card",
+      "title": "Status Card",
+      "summary": "One explicitly supplied status, never inferred.",
+      "symbol": "checkmark.seal",
+      "examples": [
+        {
+          "file": "status-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Release",
+          "summary": "Status Card: One explicitly supplied status, never inferred.",
+          "darkSafe": true
+        },
+        {
+          "file": "status-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Task",
+          "summary": "Status Card: One explicitly supplied status, never inferred.",
+          "darkSafe": true
+        },
+        {
+          "file": "status-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Data",
+          "summary": "Status Card: One explicitly supplied status, never inferred.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "checklist-card",
+      "title": "Checklist Card",
+      "summary": "Ordered distinct items with explicit states; no editable controls.",
+      "symbol": "checkmark.seal",
+      "examples": [
+        {
+          "file": "checklist-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Setup",
+          "summary": "Checklist Card: Ordered distinct items with explicit states; no editable controls.",
+          "darkSafe": true
+        },
+        {
+          "file": "checklist-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Review",
+          "summary": "Checklist Card: Ordered distinct items with explicit states; no editable controls.",
+          "darkSafe": true
+        },
+        {
+          "file": "checklist-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Tasks",
+          "summary": "Checklist Card: Ordered distinct items with explicit states; no editable controls.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "quotation-card",
+      "title": "Quotation Card",
+      "summary": "Text quoted by the caller and optional attribution.",
+      "symbol": "text.quote",
+      "examples": [
+        {
+          "file": "quotation-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Quotation Card",
+          "summary": "Quotation Card: Text quoted by the caller and optional attribution.",
+          "darkSafe": true
+        },
+        {
+          "file": "quotation-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Quotation Card",
+          "summary": "Quotation Card: Text quoted by the caller and optional attribution.",
+          "darkSafe": true
+        },
+        {
+          "file": "quotation-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Quotation Card",
+          "summary": "Quotation Card: Text quoted by the caller and optional attribution.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "definition-card",
+      "title": "Definition Card",
+      "summary": "Term and definition; optionally context.",
+      "symbol": "text.quote",
+      "examples": [
+        {
+          "file": "definition-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Definition Card",
+          "summary": "Definition Card: Term and definition; optionally context.",
+          "darkSafe": true
+        },
+        {
+          "file": "definition-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Definition Card",
+          "summary": "Definition Card: Term and definition; optionally context.",
+          "darkSafe": true
+        },
+        {
+          "file": "definition-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Definition Card",
+          "summary": "Definition Card: Term and definition; optionally context.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "callout-card",
+      "title": "Callout Card",
+      "summary": "A message with explicit semantic emphasis.",
+      "symbol": "text.quote",
+      "examples": [
+        {
+          "file": "callout-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Callout Card",
+          "summary": "Callout Card: A message with explicit semantic emphasis.",
+          "darkSafe": true
+        },
+        {
+          "file": "callout-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Tip",
+          "summary": "Callout Card: A message with explicit semantic emphasis.",
+          "darkSafe": true
+        },
+        {
+          "file": "callout-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Missing input",
+          "summary": "Callout Card: A message with explicit semantic emphasis.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "metric-strip",
+      "title": "Metric Strip",
+      "summary": "Ordered same-kind labeled scalars in one unwrapped row or column.",
+      "symbol": "square.grid.2x2",
+      "examples": [
+        {
+          "file": "metric-strip/simple.composition.json",
+          "tier": "simple",
+          "title": "Metric Strip",
+          "summary": "Metric Strip: Ordered same-kind labeled scalars in one unwrapped row or column.",
+          "darkSafe": true
+        },
+        {
+          "file": "metric-strip/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Metric Strip",
+          "summary": "Metric Strip: Ordered same-kind labeled scalars in one unwrapped row or column.",
+          "darkSafe": true
+        },
+        {
+          "file": "metric-strip/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Metric Strip",
+          "summary": "Metric Strip: Ordered same-kind labeled scalars in one unwrapped row or column.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "metric-grid",
+      "title": "Metric Grid",
+      "summary": "Ordered same-kind labeled scalars in a rectangular grid.",
+      "symbol": "square.grid.2x2",
+      "examples": [
+        {
+          "file": "metric-grid/simple.composition.json",
+          "tier": "simple",
+          "title": "Metric Grid",
+          "summary": "Metric Grid: Ordered same-kind labeled scalars in a rectangular grid.",
+          "darkSafe": true
+        },
+        {
+          "file": "metric-grid/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Metric Grid",
+          "summary": "Metric Grid: Ordered same-kind labeled scalars in a rectangular grid.",
+          "darkSafe": true
+        },
+        {
+          "file": "metric-grid/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Metric Grid",
+          "summary": "Metric Grid: Ordered same-kind labeled scalars in a rectangular grid.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "card-collection",
+      "title": "Card Collection",
+      "summary": "Ordered heterogeneous local component instances (no externally rendered graphics).",
+      "symbol": "square.grid.2x2",
+      "examples": [
+        {
+          "file": "card-collection/simple.composition.json",
+          "tier": "simple",
+          "title": "Card Collection",
+          "summary": "Card Collection: Ordered heterogeneous local component instances (no externally rendered graphics).",
+          "darkSafe": true
+        },
+        {
+          "file": "card-collection/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Card Collection",
+          "summary": "Card Collection: Ordered heterogeneous local component instances (no externally rendered graphics).",
+          "darkSafe": true
+        },
+        {
+          "file": "card-collection/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Card Collection",
+          "summary": "Card Collection: Ordered heterogeneous local component instances (no externally rendered graphics).",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "scorecard",
+      "title": "Scorecard",
+      "summary": "Ordered actual/target pairs with declared direction; no aggregate invented.",
+      "symbol": "arrow.left.arrow.right.square",
+      "examples": [
+        {
+          "file": "scorecard/simple.composition.json",
+          "tier": "simple",
+          "title": "Delivery",
+          "summary": "Scorecard: Ordered actual/target pairs with declared direction; no aggregate invented.",
+          "darkSafe": true
+        },
+        {
+          "file": "scorecard/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Quality",
+          "summary": "Scorecard: Ordered actual/target pairs with declared direction; no aggregate invented.",
+          "darkSafe": true
+        },
+        {
+          "file": "scorecard/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Neutral",
+          "summary": "Scorecard: Ordered actual/target pairs with declared direction; no aggregate invented.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "small-multiples",
+      "title": "Small Multiples",
+      "summary": "Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
+      "symbol": "rectangle.split.3x1",
+      "examples": [
+        {
+          "file": "small-multiples/simple.composition.json",
+          "tier": "simple",
+          "title": "Small Multiples",
+          "summary": "Small Multiples: Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
+          "darkSafe": true
+        },
+        {
+          "file": "small-multiples/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Regions",
+          "summary": "Small Multiples: Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
+          "darkSafe": true
+        },
+        {
+          "file": "small-multiples/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Stable",
+          "summary": "Small Multiples: Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
+          "darkSafe": true
+        }
+      ]
+    }
+  ]
+}

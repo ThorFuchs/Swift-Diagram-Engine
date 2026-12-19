@@ -1,39 +1,47 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import Diagrams
+import DiagramEngines
 
-/// A diagram engine of the Swift diagram family.
+/// A diagram engine as the gallery presents it.
 ///
-/// Every engine turns text (a diagram language, TeX math, or a JSON chart
-/// specification) into vector artwork. ``available`` lists the
-/// engines this build links.
-public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
-    case mermaid, plantuml, graphviz, katex, vegalite, echarts, antv
+/// Every engine turns text (a diagram language or a JSON specification)
+/// into vector artwork through Swift-Diagram-Engine: the gallery draws with
+/// the engine's standard registry, the same path every other host takes.
+/// ``available`` lists the engines this build links.
+public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
+    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition
 
     public var id: Self { self }
 
     /// The engines this build links, in sidebar order.
-    public static var available: [DiagramEngine] {
+    public static var available: [GalleryEngine] {
         allCases.filter(\.isAvailable)
     }
 
-    /// Whether this build links the engine's package.
-    public var isAvailable: Bool {
+    /// The language Swift-Diagram-Engine draws it as.
+    public var diagramLanguage: DiagramLanguage {
         switch self {
-        case .graphviz:
-            #if canImport(GraphViz)
-            true
-            #else
-            false
-            #endif
-        case .plantuml:
-            #if canImport(PlantUML)
-            true
-            #else
-            false
-            #endif
-        default:
-            true
+        case .mermaid: .mermaid
+        case .plantuml: .plantUML
+        case .graphviz: .graphviz
+        case .vegalite: .vegaLite
+        case .echarts: .echarts
+        case .antv: .g2
+        case .plot: DiagramLanguage(id: "observable-plot")!
+        case .composition: DiagramLanguage(id: "composition")!
         }
+    }
+
+    /// The engine for a language of Swift-Diagram-Engine, if the gallery shows it.
+    public init?(language: DiagramLanguage) {
+        guard let engine = Self.allCases.first(where: { $0.diagramLanguage == language }) else { return nil }
+        self = engine
+    }
+
+    /// Whether the engine's standard registry draws it on this platform.
+    public var isAvailable: Bool {
+        DiagramRegistry.standardRegistrations.contains { $0.descriptor.language == diagramLanguage }
     }
 
     /// The engine's name.
@@ -42,10 +50,11 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "Mermaid"
         case .plantuml: "PlantUML"
         case .graphviz: "Graphviz"
-        case .katex: "KaTeX"
         case .vegalite: "Vega-Lite"
         case .echarts: "ECharts"
         case .antv: "AntV G2"
+        case .plot: "Observable Plot"
+        case .composition: "Composition"
         }
     }
 
@@ -55,10 +64,11 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "Flowcharts, sequences, timelines and 30 more diagram types from text."
         case .plantuml: "UML and beyond: sequence, class, activity, mind maps and Gantt charts."
         case .graphviz: "Graphs laid out automatically, from DOT."
-        case .katex: "Mathematical formulas, from TeX."
         case .vegalite: "Statistical charts, from a JSON grammar of graphics."
         case .echarts: "Rich business charts, from a JSON option object."
         case .antv: "Expressive charts, from a JSON G2 specification."
+        case .plot: "Marks, scales and transforms in the style of Observable Plot, from JSON."
+        case .composition: "Cards, boards and figures composed natively, from a JSON request."
         }
     }
 
@@ -68,10 +78,11 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "Swift-Mermaid"
         case .plantuml: "Swift-PlantUML"
         case .graphviz: "Swift-GraphViz"
-        case .katex: "Swift-KaTeX"
         case .vegalite: "Swift-Vega-Lite"
         case .echarts: "Swift-ECharts"
         case .antv: "Swift-AntV"
+        case .plot: "Swift-Plot"
+        case .composition: "Swift-Composition-Graphics"
         }
     }
 
@@ -81,10 +92,11 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "point.3.connected.trianglepath.dotted"
         case .plantuml: "rectangle.connected.to.line.below"
         case .graphviz: "circle.grid.cross"
-        case .katex: "function"
         case .vegalite: "chart.bar.xaxis"
         case .echarts: "chart.pie"
         case .antv: "chart.line.uptrend.xyaxis"
+        case .plot: "chart.dots.scatter"
+        case .composition: "rectangle.3.group"
         }
     }
 
@@ -94,10 +106,11 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: .pink
         case .plantuml: .orange
         case .graphviz: .green
-        case .katex: .indigo
         case .vegalite: .blue
         case .echarts: .red
         case .antv: .purple
+        case .plot: .teal
+        case .composition: .indigo
         }
     }
 
@@ -107,8 +120,7 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mermaid"
         case .plantuml: "plantuml"
         case .graphviz: "dot"
-        case .katex: "latex"
-        case .vegalite, .echarts, .antv: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition: "json"
         }
     }
 
@@ -118,8 +130,7 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mmd"
         case .plantuml: "puml"
         case .graphviz: "dot"
-        case .katex: "tex"
-        case .vegalite, .echarts, .antv: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition: "json"
         }
     }
 
@@ -163,8 +174,6 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
                 layout -> source [style=dashed, label="edit"]
             }
             """
-        case .katex:
-            #"\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}"#
         case .vegalite:
             """
             {
@@ -193,21 +202,46 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
               "encode": {"x": "genre", "y": "sold", "color": "genre"}
             }
             """
+        case .plot:
+            """
+            {
+              "y": {"grid": true},
+              "data": {"sales": [{"month": "Jan", "units": 28}, {"month": "Feb", "units": 55}, {"month": "Mar", "units": 43}]},
+              "marks": [
+                {"mark": "barY", "data": "sales", "options": {"x": "month", "y": "units", "fill": "month"}},
+                {"mark": "ruleY", "data": [0]}
+              ]
+            }
+            """
+        case .composition:
+            """
+            {
+              "schemaVersion": 1,
+              "profile": "composition.scalar-card",
+              "input": {"title": "Employees", "value": 1280},
+              "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12},
+              "parameters": {"numberFormat": "integer"},
+              "style": {"variant": "plain"}
+            }
+            """
         }
     }
 
     /// The engine for a file, from its name and, for JSON, its content.
-    public static func detect(fileName: String, source: String) -> DiagramEngine? {
+    public static func detect(fileName: String, source: String) -> GalleryEngine? {
         let lower = fileName.lowercased()
-        let candidates: [DiagramEngine]
+        let candidates: [GalleryEngine]
         if lower.hasSuffix(".vl.json") || lower.hasSuffix(".vg.json") {
             candidates = [.vegalite]
+        } else if lower.hasSuffix(".plot.json") {
+            candidates = [.plot]
+        } else if lower.hasSuffix(".composition.json") {
+            candidates = [.composition]
         } else {
             switch (lower as NSString).pathExtension {
             case "mmd", "mermaid": candidates = [.mermaid]
             case "puml", "plantuml", "pu", "iuml", "wsd": candidates = [.plantuml]
             case "dot", "gv": candidates = [.graphviz]
-            case "tex", "latex", "katex": candidates = [.katex]
             case "json": candidates = [jsonEngine(source)]
             default: return nil
             }
@@ -215,8 +249,14 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         return candidates.first(where: \.isAvailable)
     }
 
-    /// Tells Vega-Lite, ECharts and G2 specifications apart.
-    static func jsonEngine(_ source: String) -> DiagramEngine {
+    /// Tells Vega-Lite, ECharts, G2, Plot and composition specifications apart.
+    static func jsonEngine(_ source: String) -> GalleryEngine {
+        if source.contains("\"profile\"") && source.contains("\"schemaVersion\"") {
+            return .composition
+        }
+        if source.contains("\"marks\"") {
+            return .plot
+        }
         if source.contains("vega.github.io/schema/vega-lite") || source.contains("\"mark\"") {
             return .vegalite
         }
@@ -231,7 +271,7 @@ public enum DiagramEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
 
     /// The file types Open accepts.
     public static var openableTypes: [UTType] {
-        let extensions = ["mmd", "mermaid", "puml", "plantuml", "pu", "iuml", "wsd", "dot", "gv", "tex", "latex"]
+        let extensions = ["mmd", "mermaid", "puml", "plantuml", "pu", "iuml", "wsd", "dot", "gv"]
         return extensions.compactMap { UTType(filenameExtension: $0, conformingTo: .plainText) } + [.json, .plainText]
     }
 }

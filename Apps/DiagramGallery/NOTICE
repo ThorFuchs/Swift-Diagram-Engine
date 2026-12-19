@@ -1,14 +1,15 @@
 Swift Diagram Gallery
 Copyright 2026 The Swift Diagram Gallery authors
 
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+Licensed under the Apache License, Version 2.0 (see LICENSE at the root of
+the Swift-Diagram-Engine repository).
 
 The example sources under Sources/DiagramGallery/Resources/Examples were
 written for the Swift diagram family (Swift-Mermaid, Swift-PlantUML,
-Swift-GraphViz, Swift-KaTeX, Swift-Vega-Lite, Swift-ECharts and
-Swift-AntV) and are licensed under the Apache License, Version 2.0, like those
-repositories. They are not taken from the upstream projects' documentation.
+Swift-GraphViz, Swift-Vega-Lite, Swift-ECharts, Swift-AntV, Swift-Plot and
+Swift-Composition-Graphics) and are licensed under the Apache License,
+Version 2.0, like those repositories. They are not taken from the upstream projects' documentation.
 
-The rendering engines (Mermaid, PlantUML, Graphviz, KaTeX, Vega-Lite,
-ECharts, AntV G2), their fonts and their licences come with the Swift packages
-this app depends on; each package's NOTICE and THIRD_PARTY_NOTICES list them.
+The rendering engines (Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts,
+AntV G2, Observable Plot and the composition engine), their fonts and their licences come with the Swift packages
+Swift-Diagram-Engine depends on; each package's NOTICE and THIRD_PARTY_NOTICES list them.

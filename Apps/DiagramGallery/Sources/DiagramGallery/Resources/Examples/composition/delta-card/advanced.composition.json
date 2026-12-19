@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.delta-card",
+  "input": {
+    "current": {
+      "title": "Cost",
+      "value": 80,
+      "currency": "EUR"
+    },
+    "baseline": {
+      "title": "Prior",
+      "value": 100,
+      "currency": "EUR"
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "numberFormat": "currency",
+    "deltaMode": "relative",
+    "desirability": "lower"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

@@ -52,7 +52,7 @@ struct LiveCanvas: View {
 /// the line an error names underlined.
 struct SourceEditor: View {
     @Binding var text: String
-    let engine: DiagramEngine
+    let engine: GalleryEngine
     let failure: DrawingFailure?
 
     var body: some View {
@@ -85,7 +85,7 @@ struct SourceEditor: View {
 struct DrawingActions: View {
     let drawing: Drawing?
     let source: String
-    let engine: DiagramEngine
+    let engine: GalleryEngine
     let name: String
 
     var body: some View {
