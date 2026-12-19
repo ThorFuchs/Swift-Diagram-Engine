@@ -1,0 +1,35 @@
+{%- comment -%}
+indexed-series/line/numeric-multiseries-line → Vega-Lite 5.
+One line per series in declared order, points joined in x order; both axes quantitative with their units.
+{%- endcomment -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | sort: "x" | to_json }}},
+  "mark": {"type": "line", "strokeWidth": 2, "point": false},
+  "encoding": {
+    "x": {"field": "x", "type": "quantitative", "title": {{ context.xUnit | to_json }}, "scale": {"zero": false},
+          "axis": {"grid": false}},
+    "y": {"field": "y", "type": "quantitative", "title": {{ context.yUnit | to_json }}, "scale": {"zero": false},
+          "axis": {"grid": {{ parameters.grid }}}},
+    "color": {"field": "series", "type": "nominal",
+              "scale": {"domain": {{ context.seriesOrder | to_json }}, "range": {{ style.palette | to_json }}},
+              "legend": {% if parameters.showLegend %}{"title": null, "orient": "top"}{% else %}null{% endif %}}
+  },
+  "config": {
+    "font": {{ style.fontFamily | to_json }},
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }},
+               "titleColor": {{ style.labelColor | to_json }}, "titleFontSize": {{ style.fontSize }}}
+  }
+}

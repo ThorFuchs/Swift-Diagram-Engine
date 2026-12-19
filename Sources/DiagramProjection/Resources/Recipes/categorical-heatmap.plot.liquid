@@ -1,0 +1,24 @@
+{%- comment -%}
+indexed-grids/heatmap-records/categorical-heatmap → Observable Plot (Swift-Plot specification).
+One cell per row × column; rows and columns in first-appearance order; a linear colour ramp from the
+stroke colour (the rule role, distinct from the background) to the first palette colour. Plot's ramp legend sits above the plot: Swift-Plot gives it
+its SVG height (50) plus 5 pt, so the plot gets the requested outer height minus 55.
+{%- endcomment -%}
+{%- assign rows = data | map: "row" | uniq -%}
+{%- assign columns = data | map: "column" | uniq -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 55 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 24,
+  "marginLeft": 60,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": {{ columns | to_json }}, "label": null, "axis": "top"},
+  "y": {"domain": {{ rows | to_json }}, "label": null},
+  "color": {"type": "linear", "range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}],
+            "label": {{ context.unit | to_json }}, "legend": {{ parameters.showLegend }}},
+  "data": {"cells": {{ data | to_json }}},
+  "marks": [
+    {"mark": "cell", "data": "cells", "options": {"x": "column", "y": "row", "fill": "value", "inset": 0.5}}
+  ]
+}

@@ -1,0 +1,23 @@
+{%- comment -%}
+indexed-series/area/zero-baseline-area → Observable Plot (Swift-Plot specification).
+areaY from zero in the first palette colour with a line on top, rows in x order; linear or step curve.
+No legend, so the plot gets the full height.
+{%- endcomment -%}
+{%- if parameters.curve == "step" -%}{%- assign curve = "step" -%}{%- else -%}{%- assign curve = "linear" -%}{%- endif -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 20,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"label": {{ context.xUnit | to_json }}},
+  "y": {"grid": {{ parameters.grid }}, "label": {{ context.yUnit | to_json }}},
+  "data": {"rows": {{ data | sort: "x" | to_json }}},
+  "marks": [
+    {"mark": "areaY", "data": "rows", "options": {"x": "x", "y": "y", "curve": {{ curve | to_json }},
+                                                  "fill": {{ style.palette | first | to_json }}, "fillOpacity": 0.6}},
+    {"mark": "lineY", "data": "rows", "options": {"x": "x", "y": "y", "curve": {{ curve | to_json }},
+                                                  "stroke": {{ style.palette | first | to_json }}, "strokeWidth": 2}},
+    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}

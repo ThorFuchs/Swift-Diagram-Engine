@@ -1,0 +1,23 @@
+{%- comment -%}
+keyed-measures/bar/stacked-absolute-column → Observable Plot (Swift-Plot specification).
+Segments stacked from zero in declared segment order (stackY's order option), categories in declared order.
+Swift-Plot lays the swatch legend out above the plot, 38 pt per row, so the plot gets the
+requested outer height minus one legend row.
+{%- endcomment -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 38 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 20,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": {{ context.categoryOrder | to_json }}, "label": null, "padding": 0.2},
+  "y": {"grid": {{ parameters.grid }}, "label": {{ context.unit | to_json }}},
+  "color": {"domain": {{ context.segmentOrder | to_json }}, "range": {{ style.palette | to_json }},
+            "legend": {{ parameters.showLegend }}},
+  "data": {"rows": {{ data | to_json }}},
+  "marks": [
+    {"mark": "barY", "data": "rows", "options": {"x": "category", "y": "value", "fill": "segment",
+                                                 "order": {{ context.segmentOrder | to_json }}}},
+    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}

@@ -1,0 +1,33 @@
+{%- comment -%}
+keyed-measures/bar/horizontal-ranked-bar → Observable Plot (Swift-Plot specification).
+One bar per category in the first palette colour; the band domain lists categories in declared order or
+ranked by value (parameters.order), ties in declared order. No legend, so the plot gets the full height.
+{%- endcomment -%}
+{%- comment -%} Rows in declared category order, then ranked by value; equal values keep the declared order. {%- endcomment -%}
+{%- assign ordered = data | where: "__none__" -%}
+{%- for category in context.categoryOrder -%}
+  {%- assign hit = data | where: "category", category -%}
+  {%- assign ordered = ordered | concat: hit -%}
+{%- endfor -%}
+{%- if parameters.order == "ascending" -%}
+  {%- assign ranked = ordered | sort: "value" -%}
+{%- elsif parameters.order == "descending" -%}
+  {%- assign ranked = ordered | reverse | sort: "value" | reverse -%}
+{%- else -%}
+  {%- assign ranked = ordered -%}
+{%- endif -%}
+{%- assign domain = ranked | map: "category" -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginLeft": 80,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "y": {"domain": {{ domain | to_json }}, "label": null, "padding": 0.2},
+  "x": {"grid": {{ parameters.grid }}, "label": {{ context.unit | to_json }}},
+  "data": {"rows": {{ ranked | to_json }}},
+  "marks": [
+    {"mark": "barX", "data": "rows", "options": {"y": "category", "x": "value", "fill": {{ style.palette | first | to_json }}}}{% if parameters.showZeroRule %},
+    {"mark": "ruleX", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}{% endif %}
+  ]
+}

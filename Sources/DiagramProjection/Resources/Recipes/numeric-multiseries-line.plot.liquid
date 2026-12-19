@@ -1,0 +1,21 @@
+{%- comment -%}
+indexed-series/line/numeric-multiseries-line → Observable Plot (Swift-Plot specification).
+One line per series (stroke), rows sorted by x so each line runs in x order; series colours in declared order.
+Swift-Plot lays the swatch legend out above the plot, 38 pt per row, so the plot gets the
+requested outer height minus one legend row.
+{%- endcomment -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 38 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 20,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"label": {{ context.xUnit | to_json }}},
+  "y": {"grid": {{ parameters.grid }}, "label": {{ context.yUnit | to_json }}},
+  "color": {"domain": {{ context.seriesOrder | to_json }}, "range": {{ style.palette | to_json }},
+            "legend": {{ parameters.showLegend }}},
+  "data": {"rows": {{ data | sort: "x" | to_json }}},
+  "marks": [
+    {"mark": "lineY", "data": "rows", "options": {"x": "x", "y": "y", "stroke": "series", "strokeWidth": 2}}
+  ]
+}

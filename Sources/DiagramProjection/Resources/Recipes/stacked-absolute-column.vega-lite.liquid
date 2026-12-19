@@ -1,0 +1,37 @@
+{%- comment -%}
+keyed-measures/bar/stacked-absolute-column → Vega-Lite 5.
+Segments stacked from the zero baseline in declared segment order, categories in declared order.
+{%- endcomment -%}
+{%- capture stackOrder -%}indexof({{ context.segmentOrder | to_json }}, datum.segment){%- endcapture -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | to_json }}},
+  "transform": [{"calculate": {{ stackOrder | to_json }}, "as": "segmentRank"}],
+  "mark": {"type": "bar"},
+  "encoding": {
+    "x": {"field": "category", "type": "nominal", "sort": {{ context.categoryOrder | to_json }}, "title": null,
+          "axis": {"labelAngle": 0}},
+    "y": {"field": "value", "type": "quantitative", "aggregate": "sum", "stack": "zero",
+          "title": {{ context.unit | to_json }}, "axis": {"grid": {{ parameters.grid }}}},
+    "color": {"field": "segment", "type": "nominal",
+              "scale": {"domain": {{ context.segmentOrder | to_json }}, "range": {{ style.palette | to_json }}},
+              "legend": {% if parameters.showLegend %}{"title": null, "orient": "top"}{% else %}null{% endif %}},
+    "order": {"field": "segmentRank", "type": "quantitative"}
+  },
+  "config": {
+    "font": {{ style.fontFamily | to_json }},
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }}}
+  }
+}

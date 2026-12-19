@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `DiagramProjection`: recipes for seven more catalogue specimens on
+  Vega-Lite, ECharts and Observable Plot: `stacked-absolute-column`,
+  `vertical-category-column` and `horizontal-ranked-bar` (ranked by value,
+  ties in declared order), `numeric-multiseries-line`, `zero-baseline-area`
+  (linear or step), `categorical-heatmap`, and `radial-part-to-whole`
+  (Vega-Lite and ECharts). `RecipeBook.bundled()` reads every recipe file in
+  the bundle instead of a fixed list. The CLI's `project` takes
+  `--allow-rounding <path,...>`.
 - The catalogue theme is a document style too: `DiagramStyle(roles:)` maps the
   resolved DTCG roles (label font and size, label color, background, stroke,
   palette, first palette color as accent), `Projector.documentStyle(theme:)`

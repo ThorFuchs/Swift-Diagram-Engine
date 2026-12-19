@@ -24,7 +24,7 @@ struct DiagramEngineCLI {
                                      [--format pdf|svg|png] [--output <file>]
                diagram-engine project <model/family/profile> --engine <id> [--data <file>]
                                      [--context <file>] [--parameters <file>] [--theme <name>]
-                                     [--source-only] [--format pdf|svg|png] [--output <file>]
+                                     [--allow-rounding <path,...>] [--source-only] [--format pdf|svg|png] [--output <file>]
         """
 
     @MainActor
@@ -108,7 +108,8 @@ struct DiagramEngineCLI {
         let input = try ExactProjectionInput(
             selector: selector, data: payload("data", specimen.example.data) ?? "null",
             context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
-            theme: options["theme"].map { ["theme": $0] } ?? [:])
+            theme: options["theme"].map { ["theme": $0] } ?? [:],
+            precision: PrecisionPolicy(roundingAllowed: Set(options["allow-rounding"]?.split(separator: ",").map(String.init) ?? [])))
         let projection = try await projector.project(input, engine: engine)
         if options.flags.contains("source-only") {
             try emit(Data(projection.request.source.utf8), to: options["output"])

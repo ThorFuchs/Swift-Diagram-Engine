@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: Apache-2.0
+// The engines are linked on Apple platforms only (see Package.swift).
+#if canImport(Darwin)
+import DiagramCatalog
+import DiagramEngines
+import DiagramProjection
+import DiagramRuntime
+import Diagrams
+import Foundation
+import Testing
+
+private let projectorResult = Result { try Projector.bundled() }
+
+/// Every bundled recipe beyond grouped-column (see ``ProjectedDataPathTests``),
+/// projected from its specimen's catalogue example and drawn through the
+/// standard runtime: requested outer size, PDF, a label and the first palette
+/// colour.
+@MainActor
+@Suite(.serialized)
+struct RecipeRenderingTests {
+    /// A label each engine draws as text for the catalogue example, or nil
+    /// where every label is a single letter.
+    static let labels: [String: String?] = [
+        "stacked-absolute-column": "North",
+        "vertical-category-column": "Delivery",
+        "horizontal-ranked-bar": "Delivery",
+        "numeric-multiseries-line": "Amber",
+        "zero-baseline-area": "day-index",
+        "radial-part-to-whole": "Support",
+        "categorical-heatmap": nil,
+    ]
+
+    static var cases: [(String, String)] {
+        let book = (try? RecipeBook.bundled())?.recipes ?? []
+        return book.filter { labels.keys.contains($0.specimen) }.map { ($0.specimen, $0.engine) }
+    }
+
+    @Test(arguments: cases, ["editorial", "midnight"])
+    func rendersTheCatalogueExample(recipe: (String, String), theme: String) async throws {
+        let (id, engine) = recipe
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                    parameters: specimen.example.parameters, theme: ["theme": theme])
+        let projection = try await projector.project(input, engine: engine)
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS && engine == "plot", "only Plot is left out, on visionOS")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.width == 640 && artwork.height == 360, "\(id) \(engine) \(theme): requested outer size")
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
+        let svg = try #require(artwork.svg)
+        if let label = Self.labels[id] ?? nil {
+            #expect(svg.contains(label), "\(id) \(engine) \(theme): \(label) drawn")
+        }
+        if id != "categorical-heatmap" {
+            #expect(svg.uppercased().contains(projection.style.palette[0]), "\(id) \(engine) \(theme): token colour drawn")
+        }
+        Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
+    }
+}
+#endif
