@@ -2,8 +2,13 @@
 
 ## Unreleased
 
+- The catalogue theme is a document style too: `DiagramStyle(roles:)` maps the
+  resolved DTCG roles (label font and size, label color, background, stroke,
+  palette, first palette color as accent), `Projector.documentStyle(theme:)`
+  gives it for raw sources next to projected specimens, and projected
+  requests carry it in `DiagramRequest.style`.
 - Diagrams take on the document style: the adapters map `DiagramRequest.style`
-  (Swift-DiagramKit 0.4: font, ink, background, line and accent color, data
+  (Swift-DiagramKit 0.3.1: font, ink, background, line and accent color, data
   palette) onto each engine. Mermaid gets a `base` theme (accent-tinted nodes,
   pie and git colors from the palette), ECharts and Vega-Lite a custom theme
   with the palette, text, axis and grid colors and the font, AntV G2 theme
@@ -11,7 +16,7 @@
   the opening brace, and PlantUML `skinparam` lines after `@start…`.
   Settings of the source win; parse positions refer to the source as written.
   An invalid style is `DiagramError.invalidOptions`. Requires
-  Swift-DiagramKit 0.4.
+  Swift-DiagramKit 0.3.1.
 - `DiagramEngines` links Swift-Composition-Graphics 0.1 and registers its two
   native engines: `widget` (ChatKit and chat-export widget markup, fence
   `widget`, `.widget`) and `composition` (R0 composition requests, fence

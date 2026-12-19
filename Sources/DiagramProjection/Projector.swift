@@ -115,7 +115,8 @@ public struct Projector: Sendable {
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }
         let request = DiagramRequest(language: language, source: source,
-                                     appearance: style.isDark ? .dark : .light, chartSize: size)
+                                     appearance: style.isDark ? .dark : .light, chartSize: size,
+                                     style: DiagramStyle(roles: style))
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters)
     }
 
