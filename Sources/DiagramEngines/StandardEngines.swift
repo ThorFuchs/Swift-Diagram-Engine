@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 import Diagrams
+#if canImport(ECharts)
 import ECharts
+#endif
+#if canImport(Mermaid)
 import Mermaid
+#endif
+#if canImport(VegaLite)
 import VegaLite
+#endif
+#if canImport(CompositionDiagrams)
 import CompositionDiagrams
+#endif
 #if canImport(AntV)
 import AntV
 #endif
@@ -22,15 +30,22 @@ extension DiagramRegistry {
     /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup and
     /// composition requests.
     public nonisolated static var standardRegistrations: [Registration] {
-        var registrations = [MermaidDiagramEngine.registration]
+        var registrations: [Registration] = []
+        #if canImport(Mermaid)
+        registrations.append(MermaidDiagramEngine.registration)
+        #endif
         #if canImport(PlantUML)
         registrations.append(PlantUMLDiagramEngine.registration)
         #endif
         #if canImport(GraphViz)
         registrations.append(GraphvizDiagramEngine.registration)
         #endif
+        #if canImport(VegaLite)
         registrations.append(VegaLiteDiagramEngine.registration)
+        #endif
+        #if canImport(ECharts)
         registrations.append(EChartsDiagramEngine.registration)
+        #endif
         #if canImport(AntV)
         registrations.append(G2DiagramEngine.registration)
         #endif
@@ -38,8 +53,10 @@ extension DiagramRegistry {
         // Swift-Plot is built on DiagramKit and brings its own engine.
         registrations.append(PlotDiagramEngine.registration)
         #endif
+        #if canImport(CompositionDiagrams)
         // Swift-Composition-Graphics is built on DiagramKit and brings its own engines.
         registrations += CompositionDiagramEngine.registrations
+        #endif
         return registrations
     }
 
@@ -56,10 +73,16 @@ extension DiagramError {
     init(any error: any Error) {
         switch error {
         case let error as DiagramError: self = error
-        case let error as MermaidError: self.init(error)
-        case let error as EChartsError: self.init(error)
-        case let error as VegaLiteError: self.init(error)
         default:
+            #if canImport(Mermaid)
+            if let error = error as? MermaidError { self.init(error); return }
+            #endif
+            #if canImport(ECharts)
+            if let error = error as? EChartsError { self.init(error); return }
+            #endif
+            #if canImport(VegaLite)
+            if let error = error as? VegaLiteError { self.init(error); return }
+            #endif
             #if canImport(AntV)
             if let error = error as? AntVError { self.init(error); return }
             #endif

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+// The engines are linked on Apple platforms only (see Package.swift).
+#if canImport(Darwin)
 import CoreGraphics
 import CompositionDiagrams
 import Diagrams
@@ -154,3 +156,4 @@ struct StandardEnginesTests {
         #expect(decoded == artwork)
     }
 }
+#endif

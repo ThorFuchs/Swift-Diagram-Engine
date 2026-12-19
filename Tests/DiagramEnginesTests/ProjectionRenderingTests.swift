@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+// The engines are linked on Apple platforms only (see Package.swift).
+#if canImport(Darwin)
 import DiagramCatalog
 import DiagramEngines
 import DiagramProjection
@@ -28,3 +30,4 @@ struct ProjectionRenderingTests {
         #expect(svg.uppercased().contains(projection.style.palette[0]), "\(engine) \(theme): token colours drawn")
     }
 }
+#endif

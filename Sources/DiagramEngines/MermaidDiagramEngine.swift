@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+// The engine is linked on Apple platforms only (see Package.swift).
+#if canImport(Mermaid)
 import CoreGraphics
 import Diagrams
 import Mermaid
@@ -70,3 +72,4 @@ extension DiagramError {
         }
     }
 }
+#endif
