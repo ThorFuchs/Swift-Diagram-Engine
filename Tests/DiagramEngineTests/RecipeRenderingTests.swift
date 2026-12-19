@@ -20,7 +20,7 @@ private let projectorResult = Result { try Projector.bundled() }
 struct RecipeRenderingTests {
     /// A label each engine draws as text for the catalogue example, or nil
     /// where every label is a single letter.
-    static let labels: [String: String?] = [
+    nonisolated static let labels: [String: String?] = [
         "stacked-absolute-column": "North",
         "vertical-category-column": "Delivery",
         "horizontal-ranked-bar": "Delivery",
@@ -30,7 +30,7 @@ struct RecipeRenderingTests {
         "categorical-heatmap": nil,
     ]
 
-    static var cases: [(String, String)] {
+    nonisolated static var cases: [(String, String)] {
         let book = (try? RecipeBook.bundled())?.recipes ?? []
         return book.filter { labels.keys.contains($0.specimen) }.map { ($0.specimen, $0.engine) }
     }
