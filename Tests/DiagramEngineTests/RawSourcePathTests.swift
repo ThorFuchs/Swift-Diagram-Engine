@@ -23,7 +23,7 @@ struct RawSourcePathTests {
         #expect(artwork.width > 20 && artwork.height > 10)
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
         let svg = try #require(artwork.svg)
-        #expect(svg.contains("flowchart-A") && svg.contains("flowchart-B"), "both nodes drawn")
+        #expect(svg.contains(">A<") && svg.contains(">B<"), "both node labels drawn")
         #expect(artwork.engineVersion == runtime.registry.descriptor(for: .mermaid)?.engineVersion)
         Evidence.record("raw mermaid", artwork)
 
