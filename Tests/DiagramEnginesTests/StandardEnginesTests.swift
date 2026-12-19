@@ -155,5 +155,33 @@ struct StandardEnginesTests {
         let decoded = try JSONDecoder().decode(DiagramArtwork.self, from: JSONEncoder().encode(artwork))
         #expect(decoded == artwork)
     }
+    static let documentStyle = DiagramStyle(
+        fontFamily: "Georgia", fontSize: 13, ink: DiagramColor(hex: "#1D2B3A"),
+        lineColor: DiagramColor(hex: "#7A8794"), accent: DiagramColor(hex: "#0B6E75"),
+        palette: ["#0B6E75", "#D55E00", "#009E73", "#CC79A7"].compactMap(DiagramColor.init(hex:)))
+
+    /// The engines of Swift-Diagrams' own adapters take on the document
+    /// style: the drawing changes, and the ink shows up in the SVG.
+    @Test func diagramsTakeOnTheDocumentStyle() async throws {
+        let styled: [DiagramLanguage] = [.mermaid, .vegaLite, .echarts, .g2, .graphviz, .plantUML]
+        for language in styled where registry.languages.contains(language) {
+            let source = try #require(Self.samples[language])
+            let plain = try await registry.render(DiagramRequest(language: language, source: source))
+            let request = DiagramRequest(language: language, source: source, style: Self.documentStyle)
+            let artwork = try await registry.render(request)
+            #expect(artwork.svg != plain.svg, "\(language) ignored the style")
+            let svg = artwork.svg.lowercased()
+            let ink = ["#1d2b3a", "rgb(29,43,58)", "rgb(29, 43, 58)"]
+            let line = ["#7a8794", "rgb(122,135,148)", "rgb(122, 135, 148)"]
+            let accent = ["#0b6e75", "rgb(11,110,117)", "rgb(11, 110, 117)"]
+            #expect((ink + line + accent).contains { svg.contains($0) }, "\(language) shows none of the style colors")
+        }
+    }
+
+    @Test func invalidStylesAreRejected() async throws {
+        let request = DiagramRequest(language: .mermaid, source: Self.samples[.mermaid]!,
+                                     style: DiagramStyle(fontFamily: "Evil\"; font"))
+        await #expect(throws: DiagramError.self) { _ = try await registry.render(request) }
+    }
 }
 #endif

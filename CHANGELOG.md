@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Diagrams take on the document style: the adapters map `DiagramRequest.style`
+  (Swift-DiagramKit 0.4: font, ink, background, line and accent color, data
+  palette) onto each engine. Mermaid gets a `base` theme (accent-tinted nodes,
+  pie and git colors from the palette), ECharts and Vega-Lite a custom theme
+  with the palette, text, axis and grid colors and the font, AntV G2 theme
+  defaults in the specification, Graphviz graph, node and edge defaults after
+  the opening brace, and PlantUML `skinparam` lines after `@start…`.
+  Settings of the source win; parse positions refer to the source as written.
+  An invalid style is `DiagramError.invalidOptions`. Requires
+  Swift-DiagramKit 0.4.
 - `DiagramEngines` links Swift-Composition-Graphics 0.1 and registers its two
   native engines: `widget` (ChatKit and chat-export widget markup, fence
   `widget`, `.widget`) and `composition` (R0 composition requests, fence

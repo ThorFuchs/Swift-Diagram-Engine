@@ -36,24 +36,34 @@ public final class G2DiagramEngine: DiagramEngine {
                          theme: request.appearance == .dark ? G2Theme.dark : G2Theme.light, idPrefix: request.idPrefix)
     }
 
+    /// The specification with the document style as theme defaults, or the
+    /// source itself.
+    func styledSource(for request: DiagramRequest) -> (text: String, styled: Bool) {
+        if let styled = request.style?.g2Source(for: request.source) { return (styled, true) }
+        return (request.source, false)
+    }
+
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        try request.style?.validate()
+        let source = styledSource(for: request)
         do {
-            let artwork = try await renderer.render(request.source, options: options(for: request))
+            let artwork = try await renderer.render(source.text, options: options(for: request))
             return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,
                                   width: artwork.size.width, height: artwork.size.height,
                                   baseline: artwork.baseline, engineVersion: artwork.engineVersion)
         } catch let error as AntVError {
-            throw DiagramError(error)
+            throw DiagramError(error).unpositioned(source.styled)
         }
     }
 
     public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
-        renderer.cached(request.source, options: options(for: request)).map { result in
+        let source = styledSource(for: request)
+        return renderer.cached(source.text, options: options(for: request)).map { result in
             result.map { artwork in
                 DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,
                                width: artwork.size.width, height: artwork.size.height,
                                baseline: artwork.baseline, engineVersion: artwork.engineVersion)
-            }.mapError(DiagramError.init(any:))
+            }.mapError { DiagramError(any: $0).unpositioned(source.styled) }
         }
     }
 
