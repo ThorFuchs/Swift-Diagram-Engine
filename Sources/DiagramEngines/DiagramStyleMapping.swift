@@ -9,6 +9,11 @@ extension DiagramStyle {
         fontFamily.map { "\"\($0)\", system-ui, sans-serif" }
     }
 
+    /// Only adapters that accept CSS pixels need to convert the point size back.
+    var cssFontSize: Double? {
+        fontSize.map { $0 / Self.pointsPerCSSPixel }
+    }
+
     /// The background the diagram is drawn on, for mixing tints: the style's,
     /// or white or black for the appearance.
     func paper(for appearance: DiagramAppearance) -> DiagramColor {

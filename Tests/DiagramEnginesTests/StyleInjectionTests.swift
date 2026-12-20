@@ -30,12 +30,34 @@ private let style = DiagramStyle(fontFamily: "Source Serif 4", fontSize: 12, ink
     let lines = out.split(separator: "\n", omittingEmptySubsequences: false)
     #expect(lines[0] == "@startuml")
     #expect(lines[1] == "skinparam defaultFontName Source Serif 4")
+    #expect(lines[2] == "skinparam defaultFontSize 16")
     let n = inj.text.filter { $0 == "\n" }.count
     #expect(lines[1 + n] == "A -> B")
     let r = inj.restore(DiagramDiagnostic(message: "x", line: 3 + n, column: 1))
     #expect(r.line == 3 && r.column == 1)
     #expect(style.plantUMLInjection(for: "A -> B") == nil)
 }
+
+@Test func adaptersUseTheirOwnFontUnits() throws {
+    #expect(DiagramStyle().cssFontSize == nil)
+    #expect(DiagramStyle(fontSize: 150).cssFontSize == 200)
+    let fractional = DiagramStyle(fontSize: 7.875)
+    #expect(fractional.cssFontSize == 10.5)
+    let dot = try #require(fractional.graphvizInjection(for: "digraph { a -> b }"))
+    #expect(dot.text.contains("fontsize=7.875"))
+    let source = "@startuml\nA -> B\n@enduml"
+    let uml = try #require(fractional.plantUMLInjection(for: source))
+    #expect(uml.text == "\nskinparam defaultFontSize 11")
+    #expect(DiagramStyle(fontSize: 0.1).plantUMLInjection(for: source)?.text == "\nskinparam defaultFontSize 1")
+}
+
+#if canImport(Mermaid)
+import Mermaid
+
+@MainActor @Test func mermaidReceivesCSSPixels() {
+    #expect(MermaidDiagramEngine.variables(style, appearance: .light).fontSize == 16)
+}
+#endif
 
 @Test func styleG2ThemeDefaultsYieldToTheSpecification() throws {
     let src = #"{"type":"interval","theme":{"axis":{"labelFill":"red"}},"data":[1]}"#

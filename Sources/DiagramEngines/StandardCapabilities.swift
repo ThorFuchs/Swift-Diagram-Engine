@@ -19,11 +19,13 @@ extension DiagramRegistry {
                 language: .mermaid, displayName: "Mermaid", package: "Swift-Mermaid", platforms: apple,
                 outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
                 limitations: ["Runs in an offscreen WebKit host.",
+                              "Mermaid accepts document font sizes up to 150 pt (200 CSS px).",
                               "The request's appearance overrides a theme set in the source."]),
             BackendCapability(
                 language: .plantUML, displayName: "PlantUML", package: "Swift-PlantUML", platforms: rust,
                 outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
-                limitations: ["No visionOS build of the VectorKit Rust bridge used for PDF."]),
+                limitations: ["No visionOS build of the VectorKit Rust bridge used for PDF.",
+                              "PlantUML rounds the document font size to whole SVG units (minimum 1)."]),
             BackendCapability(
                 language: .graphviz, displayName: "Graphviz", package: "Swift-GraphViz", platforms: rust,
                 outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .text,
