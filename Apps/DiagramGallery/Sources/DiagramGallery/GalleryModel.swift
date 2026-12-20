@@ -6,6 +6,8 @@ import Diagrams
 public enum SidebarItem: Hashable, Sendable {
     case home
     case playground
+    /// Your own data: the catalogue picks the views it fits.
+    case dataset
     /// The catalogue's specimens, projected onto every engine with a recipe.
     case projections
     /// The design-token themes, drawn by every engine.
@@ -111,6 +113,8 @@ enum DrawingState: Sendable {
     let catalogue: Catalogue
     let store = DrawingStore()
     let projections = ProjectionShowcase()
+    /// One dataset with its context, drawn in two views.
+    let workbench = DatasetWorkbench()
 
     var selection: SidebarItem? = .home
     /// The example shown in the detail column, per engine.
