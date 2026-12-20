@@ -30,6 +30,7 @@ private let shared = Result { try Projector.bundled() }
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "temporal")!) == .source)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "composition")!) == .appearance)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "color")!) == .none)
+        #expect(ThemedSource.reach(of: DiagramLanguage(id: "map")!) == .none)
     }
 
     @Test func plotGetsStyleAndPaletteOnTheFirstLine() throws {

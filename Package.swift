@@ -71,6 +71,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.2.0")),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -95,6 +96,9 @@ let package = Package(
                          condition: .when(platforms: [.macOS, .iOS])),
                 // Colour specimens on Swift-Color; PDF with CoreGraphics (the package declares macOS and iOS).
                 .product(name: "ColorGraphicsDiagrams", package: "Swift-Color-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS])),
+                // Maps from the bundled Natural Earth 1:50m pack; PDF with CoreGraphics and CoreText.
+                .product(name: "MapDiagrams", package: "Swift-Cartography",
                          condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),
