@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.quotation-card",
+  "input": {
+    "quote": "Make the state visible.",
+    "attribution": "Design team"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "alignment": "center"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

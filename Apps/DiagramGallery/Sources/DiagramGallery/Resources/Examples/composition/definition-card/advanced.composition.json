@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.definition-card",
+  "input": {
+    "term": "Profile",
+    "definition": "A named projection contract.",
+    "context": "Graphics"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "showContext": true
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

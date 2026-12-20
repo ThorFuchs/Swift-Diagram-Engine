@@ -1,0 +1,8 @@
+usecase-beta
+    actor Customer
+    systemBoundary "Vending machine"
+      Buy("Buy a drink")
+      Refund("Get a refund")
+    end
+    Customer --> Buy
+    Customer --> Refund

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.callout-card",
+  "input": {
+    "title": "Missing input",
+    "message": "The source has not been supplied.",
+    "meaning": "warning"
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "showTitle": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

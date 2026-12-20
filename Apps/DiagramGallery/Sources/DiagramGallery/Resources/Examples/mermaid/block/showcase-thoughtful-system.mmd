@@ -1,0 +1,26 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#312E81", "lineColor": "#64748B", "fontSize": "15px"}}}%%
+block-beta
+    columns 3
+    reader(["Reader"]) space editor(["Editor"])
+    space:3
+    block:studio:3
+        columns 3
+        stories["Stories"] collections["Collections"] search["Search"]
+    end
+    space:3
+    block:storage:3
+        columns 2
+        library[("Library")] media[("Media files")]
+    end
+    reader --> stories
+    editor --> collections
+    studio --> storage
+
+    classDef people fill:#FFF1EE,stroke:#F97362,color:#7C2D12,stroke-width:2px
+    classDef app fill:#F0FDFA,stroke:#0D9488,color:#134E4A,stroke-width:2px
+    classDef data fill:#F5F3FF,stroke:#8B5CF6,color:#4C1D95,stroke-width:2px
+    class reader,editor people
+    class stories,collections,search app
+    class library,media data
+    style studio fill:#FAFAFF,stroke:#C7D2FE,stroke-dasharray:5 4
+    style storage fill:#FAFAFF,stroke:#C7D2FE,stroke-dasharray:5 4

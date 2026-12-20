@@ -1,0 +1,277 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import Diagrams
+import DiagramEngines
+
+/// A diagram engine as the gallery presents it.
+///
+/// Every engine turns text (a diagram language or a JSON specification)
+/// into vector artwork through Swift-Diagram-Engine: the gallery draws with
+/// the engine's standard registry, the same path every other host takes.
+/// ``available`` lists the engines this build links.
+public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
+    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition
+
+    public var id: Self { self }
+
+    /// The engines this build links, in sidebar order.
+    public static var available: [GalleryEngine] {
+        allCases.filter(\.isAvailable)
+    }
+
+    /// The language Swift-Diagram-Engine draws it as.
+    public var diagramLanguage: DiagramLanguage {
+        switch self {
+        case .mermaid: .mermaid
+        case .plantuml: .plantUML
+        case .graphviz: .graphviz
+        case .vegalite: .vegaLite
+        case .echarts: .echarts
+        case .antv: .g2
+        case .plot: DiagramLanguage(id: "observable-plot")!
+        case .composition: DiagramLanguage(id: "composition")!
+        }
+    }
+
+    /// The engine for a language of Swift-Diagram-Engine, if the gallery shows it.
+    public init?(language: DiagramLanguage) {
+        guard let engine = Self.allCases.first(where: { $0.diagramLanguage == language }) else { return nil }
+        self = engine
+    }
+
+    /// Whether the engine's standard registry draws it on this platform.
+    public var isAvailable: Bool {
+        DiagramRegistry.standardRegistrations.contains { $0.descriptor.language == diagramLanguage }
+    }
+
+    /// The engine's name.
+    public var title: String {
+        switch self {
+        case .mermaid: "Mermaid"
+        case .plantuml: "PlantUML"
+        case .graphviz: "Graphviz"
+        case .vegalite: "Vega-Lite"
+        case .echarts: "ECharts"
+        case .antv: "AntV G2"
+        case .plot: "Observable Plot"
+        case .composition: "Composition"
+        }
+    }
+
+    /// What the engine draws, in a few words.
+    public var tagline: String {
+        switch self {
+        case .mermaid: "Flowcharts, sequences, timelines and 30 more diagram types from text."
+        case .plantuml: "UML and beyond: sequence, class, activity, mind maps and Gantt charts."
+        case .graphviz: "Graphs laid out automatically, from DOT."
+        case .vegalite: "Statistical charts, from a JSON grammar of graphics."
+        case .echarts: "Rich business charts, from a JSON option object."
+        case .antv: "Expressive charts, from a JSON G2 specification."
+        case .plot: "Marks, scales and transforms in the style of Observable Plot, from JSON."
+        case .composition: "Cards, boards and figures composed natively, from a JSON request."
+        }
+    }
+
+    /// The Swift package that renders it.
+    public var package: String {
+        switch self {
+        case .mermaid: "Swift-Mermaid"
+        case .plantuml: "Swift-PlantUML"
+        case .graphviz: "Swift-GraphViz"
+        case .vegalite: "Swift-Vega-Lite"
+        case .echarts: "Swift-ECharts"
+        case .antv: "Swift-AntV"
+        case .plot: "Swift-Plot"
+        case .composition: "Swift-Composition-Graphics"
+        }
+    }
+
+    /// An SF Symbol for the sidebar.
+    public var symbol: String {
+        switch self {
+        case .mermaid: "point.3.connected.trianglepath.dotted"
+        case .plantuml: "rectangle.connected.to.line.below"
+        case .graphviz: "circle.grid.cross"
+        case .vegalite: "chart.bar.xaxis"
+        case .echarts: "chart.pie"
+        case .antv: "chart.line.uptrend.xyaxis"
+        case .plot: "chart.dots.scatter"
+        case .composition: "rectangle.3.group"
+        }
+    }
+
+    /// The engine's accent colour.
+    public var tint: Color {
+        switch self {
+        case .mermaid: .pink
+        case .plantuml: .orange
+        case .graphviz: .green
+        case .vegalite: .blue
+        case .echarts: .red
+        case .antv: .purple
+        case .plot: .teal
+        case .composition: .indigo
+        }
+    }
+
+    /// The Swift-Highlight grammar for the editor.
+    public var language: String {
+        switch self {
+        case .mermaid: "mermaid"
+        case .plantuml: "plantuml"
+        case .graphviz: "dot"
+        case .vegalite, .echarts, .antv, .plot, .composition: "json"
+        }
+    }
+
+    /// The file name extension of a source file.
+    public var fileExtension: String {
+        switch self {
+        case .mermaid: "mmd"
+        case .plantuml: "puml"
+        case .graphviz: "dot"
+        case .vegalite, .echarts, .antv, .plot, .composition: "json"
+        }
+    }
+
+    /// Whether the engine reads JSON rather than its own language.
+    public var readsJSON: Bool { language == "json" }
+
+    /// Whether the engine can draw for dark mode itself. The others are
+    /// drawn on a light page.
+    public var drawsDark: Bool {
+        switch self {
+        case .graphviz: false
+        default: true
+        }
+    }
+
+    /// A source to start from in the playground.
+    public var starter: String {
+        switch self {
+        case .mermaid:
+            """
+            flowchart LR
+                idea([Idea]) --> draft[Draft] --> review{Review}
+                review -->|Ship it| done([Published])
+                review -->|Again| draft
+            """
+        case .plantuml:
+            """
+            @startuml
+            actor Reader
+            participant App
+            Reader -> App : Open a diagram
+            App --> Reader : Drawn on the device
+            @enduml
+            """
+        case .graphviz:
+            """
+            digraph G {
+                rankdir=LR
+                node [shape=box, style="rounded,filled", fillcolor="#e8f0fe"]
+                source -> parse -> layout -> render
+                layout -> source [style=dashed, label="edit"]
+            }
+            """
+        case .vegalite:
+            """
+            {
+              "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+              "data": {"values": [{"a": "A", "b": 28}, {"a": "B", "b": 55}, {"a": "C", "b": 43}]},
+              "mark": "bar",
+              "encoding": {
+                "x": {"field": "a", "type": "nominal"},
+                "y": {"field": "b", "type": "quantitative"}
+              }
+            }
+            """
+        case .echarts:
+            """
+            {
+              "xAxis": {"data": ["Mon", "Tue", "Wed", "Thu", "Fri"]},
+              "yAxis": {},
+              "series": [{"type": "bar", "data": [5, 20, 36, 10, 10]}]
+            }
+            """
+        case .antv:
+            """
+            {
+              "type": "interval",
+              "data": [{"genre": "Sports", "sold": 275}, {"genre": "Strategy", "sold": 115}, {"genre": "Action", "sold": 120}],
+              "encode": {"x": "genre", "y": "sold", "color": "genre"}
+            }
+            """
+        case .plot:
+            """
+            {
+              "y": {"grid": true},
+              "data": {"sales": [{"month": "Jan", "units": 28}, {"month": "Feb", "units": 55}, {"month": "Mar", "units": 43}]},
+              "marks": [
+                {"mark": "barY", "data": "sales", "options": {"x": "month", "y": "units", "fill": "month"}},
+                {"mark": "ruleY", "data": [0]}
+              ]
+            }
+            """
+        case .composition:
+            """
+            {
+              "schemaVersion": 1,
+              "profile": "composition.scalar-card",
+              "input": {"title": "Employees", "value": 1280},
+              "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12},
+              "parameters": {"numberFormat": "integer"},
+              "style": {"variant": "plain"}
+            }
+            """
+        }
+    }
+
+    /// The engine for a file, from its name and, for JSON, its content.
+    public static func detect(fileName: String, source: String) -> GalleryEngine? {
+        let lower = fileName.lowercased()
+        let candidates: [GalleryEngine]
+        if lower.hasSuffix(".vl.json") || lower.hasSuffix(".vg.json") {
+            candidates = [.vegalite]
+        } else if lower.hasSuffix(".plot.json") {
+            candidates = [.plot]
+        } else if lower.hasSuffix(".composition.json") {
+            candidates = [.composition]
+        } else {
+            switch (lower as NSString).pathExtension {
+            case "mmd", "mermaid": candidates = [.mermaid]
+            case "puml", "plantuml", "pu", "iuml", "wsd": candidates = [.plantuml]
+            case "dot", "gv": candidates = [.graphviz]
+            case "json": candidates = [jsonEngine(source)]
+            default: return nil
+            }
+        }
+        return candidates.first(where: \.isAvailable)
+    }
+
+    /// Tells Vega-Lite, ECharts, G2, Plot and composition specifications apart.
+    static func jsonEngine(_ source: String) -> GalleryEngine {
+        if source.contains("\"profile\"") && source.contains("\"schemaVersion\"") {
+            return .composition
+        }
+        if source.contains("\"marks\"") {
+            return .plot
+        }
+        if source.contains("vega.github.io/schema/vega-lite") || source.contains("\"mark\"") {
+            return .vegalite
+        }
+        if source.contains("\"series\"") || source.contains("\"xAxis\"") || source.contains("\"radar\"") {
+            return .echarts
+        }
+        if source.contains("\"encode\"") || source.contains("\"children\"") || source.contains("\"type\"") {
+            return .antv
+        }
+        return .vegalite
+    }
+
+    /// The file types Open accepts.
+    public static var openableTypes: [UTType] {
+        let extensions = ["mmd", "mermaid", "puml", "plantuml", "pu", "iuml", "wsd", "dot", "gv"]
+        return extensions.compactMap { UTType(filenameExtension: $0, conformingTo: .plainText) } + [.json, .plainText]
+    }
+}

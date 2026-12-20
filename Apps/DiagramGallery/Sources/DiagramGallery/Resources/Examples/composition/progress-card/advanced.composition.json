@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.progress-card",
+  "input": {
+    "title": "Temperature range",
+    "value": -5,
+    "minimum": -10,
+    "maximum": 10,
+    "unit": "°C"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "orientation": "vertical",
+    "showFraction": false
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

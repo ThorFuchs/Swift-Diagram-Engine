@@ -1,0 +1,32 @@
+C4Deployment
+    title Island ferry tickets: deployment
+    Deployment_Node(phone, "Passenger phone", "iOS or Android") {
+        Container(mobile, "Ferry app", "Swift / Kotlin", "Tickets and live departures")
+    }
+    Deployment_Node(cloud, "Harbour cloud", "Two regions") {
+        Deployment_Node(k8s, "Cluster", "Containers") {
+            Container(api, "Ticket API", "Rust", "Sells and validates tickets")
+            Container(live, "Live departures", "Elixir", "Pushes delays")
+        }
+        Deployment_Node(dbnode, "Managed database", "Replicated") {
+            ContainerDb(db, "Tickets", "PostgreSQL", "Bookings and seats")
+        }
+    }
+    Deployment_Node(ship, "Ferry", "On board") {
+        Container(gate, "Gate scanner", "Embedded", "Checks QR codes offline")
+    }
+    Rel(mobile, api, "Buys ticket", "HTTPS")
+    Rel(mobile, live, "Subscribes", "WebSocket")
+    Rel(api, db, "Reads and writes")
+    Rel(gate, api, "Syncs when in port")
+
+    UpdateElementStyle(mobile, $bgColor="#4F46E5", $borderColor="#3730A3")
+    UpdateElementStyle(api, $bgColor="#0D9488", $borderColor="#0F766E")
+    UpdateElementStyle(live, $bgColor="#0D9488", $borderColor="#0F766E")
+    UpdateElementStyle(db, $bgColor="#8B5CF6", $borderColor="#6D28D9")
+    UpdateElementStyle(gate, $bgColor="#F97362", $borderColor="#C2410C")
+    UpdateRelStyle(mobile, api, $textColor="#64748B", $lineColor="#94A3B8")
+    UpdateRelStyle(mobile, live, $textColor="#64748B", $lineColor="#94A3B8", $offsetY="-10")
+    UpdateRelStyle(api, db, $textColor="#64748B", $lineColor="#94A3B8")
+    UpdateRelStyle(gate, api, $textColor="#64748B", $lineColor="#94A3B8")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="2")

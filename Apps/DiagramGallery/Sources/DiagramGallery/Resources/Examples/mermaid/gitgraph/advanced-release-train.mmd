@@ -1,0 +1,23 @@
+gitGraph
+    commit id: "v1.0" tag: "v1.0"
+    branch develop
+    commit id: "new theme"
+    branch feature/export
+    commit id: "export PDF"
+    commit id: "export PNG"
+    checkout develop
+    merge feature/export
+    branch release/1.1
+    commit id: "bump version" type: HIGHLIGHT
+    checkout main
+    branch hotfix
+    commit id: "fix crash" type: REVERSE
+    checkout main
+    merge hotfix tag: "v1.0.1"
+    checkout release/1.1
+    merge main
+    checkout main
+    merge release/1.1 tag: "v1.1"
+    checkout develop
+    merge main
+    commit id: "next idea" type: NORMAL

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.definition-card",
+  "input": {
+    "term": "Token",
+    "definition": "A named design value."
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "alignment": "center"
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

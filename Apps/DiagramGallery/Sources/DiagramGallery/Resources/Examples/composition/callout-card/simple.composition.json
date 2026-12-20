@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.callout-card",
+  "input": {
+    "message": "Use the supplied values.",
+    "meaning": "note"
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

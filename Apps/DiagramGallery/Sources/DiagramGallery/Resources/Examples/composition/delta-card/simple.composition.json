@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.delta-card",
+  "input": {
+    "current": {
+      "title": "Revenue",
+      "value": 120
+    },
+    "baseline": {
+      "title": "Prior",
+      "value": 100
+    }
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {
+    "deltaMode": "relative"
+  },
+  "style": {
+    "variant": "plain"
+  }
+}

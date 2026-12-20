@@ -1,0 +1,6 @@
+architecture-beta
+    service web(internet)[Browser]
+    service app(server)[Blog server]
+    service db(database)[Posts]
+    web:R --> L:app
+    app:R --> L:db

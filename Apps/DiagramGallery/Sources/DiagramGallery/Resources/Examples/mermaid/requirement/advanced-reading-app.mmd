@@ -1,0 +1,43 @@
+requirementDiagram
+    direction LR
+    requirement readable {
+      id: R1
+      text: "Text stays readable from 320 to 1600 points wide"
+      risk: medium
+      verifymethod: test
+    }
+    functionalRequirement dynamic_type {
+      id: R1.1
+      text: "Supports every dynamic type size"
+      risk: low
+      verifymethod: demonstration
+    }
+    performanceRequirement fast_open {
+      id: R2
+      text: "A book opens in under 300 ms"
+      risk: high
+      verifymethod: analysis
+    }
+    designConstraint offline {
+      id: R3
+      text: "Works without a network"
+      risk: medium
+      verifymethod: inspection
+    }
+    element reader_view {
+      type: "SwiftUI view"
+      docref: "Sources/Reader"
+    }
+    element ui_tests {
+      type: "test suite"
+    }
+    element page_cache {
+      type: "module"
+    }
+
+    readable - contains -> dynamic_type
+    reader_view - satisfies -> dynamic_type
+    ui_tests - verifies -> readable
+    page_cache - satisfies -> fast_open
+    page_cache - satisfies -> offline
+    fast_open - traces -> readable

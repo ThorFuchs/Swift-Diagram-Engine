@@ -1,0 +1,22 @@
+swimlane-beta TB
+    subgraph Visitor
+      Arrive([Bring a broken lamp])
+      Wait[Have tea and cake]
+      Home([Take it home])
+    end
+    subgraph Host
+      Register[Register the item]
+      Match{Volunteer free?}
+    end
+    subgraph Fixer
+      Diagnose[Diagnose the fault]
+      Parts{Parts needed?}
+      Repair[Repair together]
+    end
+    Arrive --> Register --> Match
+    Match -- yes --> Diagnose
+    Match -- no --> Wait --> Diagnose
+    Diagnose --> Parts
+    Parts -- no --> Repair
+    Parts -- yes --> Register
+    Repair --> Home

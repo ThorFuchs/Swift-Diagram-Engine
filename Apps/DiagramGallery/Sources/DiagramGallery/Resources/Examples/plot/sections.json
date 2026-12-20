@@ -1,0 +1,70 @@
+{
+  "sections": [
+    {
+      "title": "Marks",
+      "symbol": "chart.dots.scatter",
+      "examples": [
+        {
+          "file": "bars.plot.json",
+          "title": "Penguins by species",
+          "summary": "Counts grouped on x with a zero rule."
+        },
+        {
+          "file": "boxplot.plot.json",
+          "title": "Body mass box plot",
+          "summary": "Quartiles, whiskers and outliers per species."
+        },
+        {
+          "file": "density.plot.json",
+          "title": "Bill density",
+          "summary": "Contours of a two-dimensional density estimate."
+        },
+        {
+          "file": "facets.plot.json",
+          "title": "Faceted scatter",
+          "summary": "One panel per island, shared scales."
+        },
+        {
+          "file": "globe.plot.json",
+          "title": "Globe",
+          "summary": "An equal-earth projection with sphere, graticule and a polygon."
+        },
+        {
+          "file": "heatmap.plot.json",
+          "title": "Heat map",
+          "summary": "Binned cells coloured by count."
+        },
+        {
+          "file": "histogram.plot.json",
+          "title": "Histogram",
+          "summary": "Body mass binned on x and counted."
+        },
+        {
+          "file": "lines.plot.json",
+          "title": "Two series",
+          "summary": "Lines and dots over time with a colour legend."
+        },
+        {
+          "file": "raster.plot.json",
+          "title": "Raster",
+          "summary": "A continuous field drawn as a raster."
+        },
+        {
+          "file": "scatter.plot.json",
+          "title": "Scatter plot",
+          "summary": "Bill length against depth, coloured by species."
+        },
+        {
+          "file": "stacked-area.plot.json",
+          "title": "Stacked areas",
+          "summary": "Monthly series stacked over a fixed time domain."
+        },
+        {
+          "file": "tree.plot.json",
+          "title": "Tree",
+          "summary": "A path hierarchy laid out as a tidy tree."
+        }
+      ]
+    }
+  ]
+}

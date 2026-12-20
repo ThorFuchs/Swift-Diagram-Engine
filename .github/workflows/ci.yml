@@ -125,3 +125,36 @@ jobs:
           for tool in tools/validate_*.py tools/x07b_style_spike.py tools/design_resources_r0.py; do
             echo "::group::$tool"; python3 "$tool" > /dev/null; echo "::endgroup::"
           done
+
+  gallery:
+    name: Gallery app / macOS 27
+    runs-on: xcode-27
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: Apps/DiagramGallery
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift build
+      - name: Draw every example and every projection through the engine
+        run: swift test
+        timeout-minutes: 40
+      - run: swift build -c release --product diagram-gallery
+      - name: Build the sandboxed Mac app
+        run: >-
+          xcodebuild -project App/DiagramGallery.xcodeproj -scheme "Diagram Gallery"
+          -destination 'generic/platform=macOS' build CODE_SIGNING_ALLOWED=NO -quiet
+
+  gallery-examples:
+    name: Gallery example manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 Apps/DiagramGallery/Scripts/check-examples.py

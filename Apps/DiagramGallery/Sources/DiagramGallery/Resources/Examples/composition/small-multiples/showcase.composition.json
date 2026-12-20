@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.small-multiples",
+  "input": {
+    "title": "Stable",
+    "panelProfile": "composition.trend-card",
+    "domain": {
+      "minimum": 0,
+      "maximum": 10
+    },
+    "panels": [
+      {
+        "id": "a",
+        "data": {
+          "title": "Stable",
+          "observations": [
+            {
+              "label": "0",
+              "value": 5
+            },
+            {
+              "label": "1",
+              "value": 5
+            },
+            {
+              "label": "2",
+              "value": 5
+            },
+            {
+              "label": "3",
+              "value": 5
+            },
+            {
+              "label": "4",
+              "value": 5
+            },
+            {
+              "label": "5",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "id": "b",
+        "data": {
+          "title": "Stable",
+          "observations": [
+            {
+              "label": "0",
+              "value": 5
+            },
+            {
+              "label": "1",
+              "value": 5
+            },
+            {
+              "label": "2",
+              "value": 5
+            },
+            {
+              "label": "3",
+              "value": 5
+            },
+            {
+              "label": "4",
+              "value": 5
+            },
+            {
+              "label": "5",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "id": "c",
+        "data": {
+          "title": "Stable",
+          "observations": [
+            {
+              "label": "0",
+              "value": 5
+            },
+            {
+              "label": "1",
+              "value": 5
+            },
+            {
+              "label": "2",
+              "value": 5
+            },
+            {
+              "label": "3",
+              "value": 5
+            },
+            {
+              "label": "4",
+              "value": 5
+            },
+            {
+              "label": "5",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "id": "d",
+        "data": {
+          "title": "Stable",
+          "observations": [
+            {
+              "label": "0",
+              "value": 5
+            },
+            {
+              "label": "1",
+              "value": 5
+            },
+            {
+              "label": "2",
+              "value": 5
+            },
+            {
+              "label": "3",
+              "value": 5
+            },
+            {
+              "label": "4",
+              "value": 5
+            },
+            {
+              "label": "5",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "lineMode": "step-after"
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

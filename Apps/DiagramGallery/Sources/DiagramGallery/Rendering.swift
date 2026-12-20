@@ -1,0 +1,139 @@
+import Foundation
+import CoreGraphics
+import Diagrams
+import DiagramRuntime
+import DiagramEngines
+
+/// A drawn diagram: vector PDF, the SVG where the engine makes one, and
+/// its size in points.
+public struct Drawing: Sendable {
+    public let pdf: Data
+    public let svg: String?
+    public let size: CGSize
+    /// How long the engine took, in milliseconds.
+    public let milliseconds: Double
+
+    public init(pdf: Data, svg: String?, size: CGSize, milliseconds: Double) {
+        self.pdf = pdf
+        self.svg = svg
+        self.size = size
+        self.milliseconds = milliseconds
+    }
+
+    init(_ artwork: DiagramArtwork, milliseconds: Double) {
+        self.init(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size, milliseconds: milliseconds)
+    }
+}
+
+/// What an example tells the engine besides its source: the size a chart
+/// is designed for, for engines without an intrinsic size.
+public struct RenderHints: Hashable, Sendable {
+    public var size: CGSize?
+
+    public init(size: CGSize? = nil) {
+        self.size = size
+    }
+
+    public static let none = RenderHints()
+}
+
+/// Why a diagram did not draw, with the place in the source where the
+/// engine names one (1-based line and column).
+public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible {
+    public let message: String
+    public let line: Int?
+    public let column: Int?
+
+    public init(_ message: String, line: Int? = nil, column: Int? = nil) {
+        self.message = message
+        self.line = line
+        self.column = column
+    }
+
+    /// A failure of Swift-Diagram-Engine's runtime, with the source position
+    /// of a parse error.
+    public init(_ error: DiagramRenderError) {
+        if let diagnostic = error.diagnostic {
+            self.init(diagnostic.message, line: diagnostic.line, column: diagnostic.column)
+        } else {
+            self.init(error.description)
+        }
+    }
+
+    public var description: String {
+        switch (line, column) {
+        case let (line?, column?): "Line \(line), column \(column): \(message)"
+        case let (line?, nil): "Line \(line): \(message)"
+        default: message
+        }
+    }
+}
+
+/// Draws a source through Swift-Diagram-Engine: one ``DiagramRuntime`` over
+/// the engine's standard registry, so the gallery shows exactly what every
+/// other host of the engine gets. Every engine renders on the device,
+/// offline; the runtime shares work for equal requests and keeps a bounded
+/// cache.
+@MainActor public enum GalleryRenderer {
+    /// The size the chart engines draw at, when neither the source nor the
+    /// example sets one.
+    static let chartSize = DiagramSize(width: 760, height: 480)
+
+    /// The runtime the gallery draws with.
+    ///
+    /// It is the standard composition with one change: the gallery's advanced
+    /// and showcase Mermaid examples set their own theme with `%%{init}%%` or
+    /// front matter, so Mermaid lets the source choose its theme here.
+    public static let runtime: DiagramRuntime = {
+        let registrations = DiagramRegistry.standardRegistrations.map { registration in
+            #if canImport(Mermaid)
+            if registration.descriptor.language == .mermaid {
+                return DiagramRegistry.Registration(descriptor: MermaidDiagramEngine.descriptor) {
+                    MermaidDiagramEngine(lockTheme: false)
+                }
+            }
+            #endif
+            return registration
+        }
+        // The standard registrations claim distinct languages, fences and extensions.
+        let registry = (try? DiagramRegistry(registrations)) ?? .standard()
+        return DiagramRuntime(registry: registry, capabilities: DiagramRegistry.standardCapabilities,
+                              renderTimeout: .seconds(60))
+    }()
+
+    /// The request the gallery sends for a source.
+    public static func request(_ engine: GalleryEngine, source: String, dark: Bool,
+                               hints: RenderHints = .none) -> DiagramRequest {
+        let size = hints.size.map { DiagramSize(width: $0.width, height: $0.height) } ?? chartSize
+        return DiagramRequest(language: engine.diagramLanguage, source: source,
+                              appearance: dark ? .dark : .light, chartSize: size)
+    }
+
+    public static func draw(_ engine: GalleryEngine, source: String, dark: Bool,
+                            hints: RenderHints = .none) async throws(DrawingFailure) -> Drawing {
+        try await draw(request(engine, source: source, dark: dark, hints: hints))
+    }
+
+    /// Draws any request, such as one the catalogue projected.
+    public static func draw(_ request: DiagramRequest) async throws(DrawingFailure) -> Drawing {
+        let start = ContinuousClock.now
+        do {
+            let artwork = try await runtime.render(request)
+            let elapsed = ContinuousClock.now - start
+            let milliseconds = Double(elapsed.components.seconds) * 1000
+                + Double(elapsed.components.attoseconds) / 1e15
+            return Drawing(artwork, milliseconds: milliseconds)
+        } catch let error as DiagramRenderError {
+            throw DrawingFailure(error)
+        } catch is CancellationError {
+            throw DrawingFailure("Cancelled.")
+        } catch {
+            throw DrawingFailure(String(describing: error))
+        }
+    }
+
+    /// Starts the engines so the first diagram draws quickly.
+    public static func prewarm() async {
+        await runtime.registry.prewarm()
+    }
+}

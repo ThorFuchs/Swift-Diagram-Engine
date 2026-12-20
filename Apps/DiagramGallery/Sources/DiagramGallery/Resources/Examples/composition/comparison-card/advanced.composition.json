@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.comparison-card",
+  "input": {
+    "left": {
+      "title": "A",
+      "value": 0.4
+    },
+    "right": {
+      "title": "B",
+      "value": 0.6
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "numberFormat": "percent",
+    "orientation": "vertical"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

@@ -1,0 +1,45 @@
+%%{init: {"theme": "neutral", "themeVariables": {"fontSize": "15px"}, "class": {"hideEmptyMembersBox": true}}}%%
+classDiagram
+    direction LR
+    class Studio:::indigo {
+        +String name
+        +publish(Collection)
+    }
+    class Collection:::indigo {
+        +String name
+        +add(Story)
+        +stories() List~Story~
+    }
+    class Story:::coral {
+        +String title
+        +Date created
+        +publish()
+    }
+    class Chapter:::coral {
+        +int number
+        +String text
+    }
+    class Illustration:::amber {
+        +String palette
+        +draw()
+    }
+    class Reader:::teal {
+        +String name
+        +explore()
+    }
+    class Bookmark:::teal {
+        +int chapter
+        +String note
+    }
+    Studio "1" o-- "*" Collection : curates
+    Collection "1" o-- "*" Story : holds
+    Story "1" *-- "1..*" Chapter : made of
+    Story "1" *-- "*" Illustration : brings to life
+    Reader --> Collection : discovers
+    Reader "1" --> "*" Bookmark : keeps
+    Bookmark --> Chapter : points to
+
+    classDef indigo fill:#EEF2FF,stroke:#4F46E5,color:#312E81,stroke-width:2px
+    classDef teal fill:#F0FDFA,stroke:#0D9488,color:#134E4A,stroke-width:2px
+    classDef coral fill:#FFF1EE,stroke:#F97362,color:#7C2D12,stroke-width:2px
+    classDef amber fill:#FFFBEB,stroke:#F59E0B,color:#78350F,stroke-width:2px
