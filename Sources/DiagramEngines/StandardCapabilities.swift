@@ -66,6 +66,13 @@ extension DiagramRegistry {
                 limitations: ["Swatch colours are never restyled: the light sheet is drawn in both appearances and the request's style is not applied.",
                               "The request's chart size replaces the source's frame size.",
                               "Sources up to 4 MiB."]),
+            BackendCapability(
+                language: language("map"), displayName: "Map", package: "Swift-Cartography",
+                platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,
+                limitations: ["Natural Earth 1:50m is bundled (about 7.5 MiB); 1:10m needs registrations(pack:) with CartographyDetail.",
+                              "Themes come from the document (reference, politicalAtlas); the request's style is not applied and there is no dark drawing.",
+                              "The document's frame wins over the request's chart size; without either the map is 800 x 500 pt.",
+                              "Sources up to 256 KiB, author inputs included."]),
         ]
     }
 }

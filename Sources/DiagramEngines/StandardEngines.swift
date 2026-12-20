@@ -30,11 +30,14 @@ import TemporalDiagrams
 #if canImport(ColorGraphicsDiagrams)
 import ColorGraphicsDiagrams
 #endif
+#if canImport(MapDiagrams)
+import MapDiagrams
+#endif
 
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
     /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup,
-    /// composition requests, temporal graphics and colour specimens.
+    /// composition requests, temporal graphics, colour specimens and maps.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations: [Registration] = []
         #if canImport(Mermaid)
@@ -70,6 +73,11 @@ extension DiagramRegistry {
         #if canImport(ColorGraphicsDiagrams)
         // Swift-Color-Graphics is built on DiagramKit and brings its own engine.
         registrations += ColorDiagramEngine.registrations
+        #endif
+        #if canImport(MapDiagrams)
+        // Swift-Cartography is built on DiagramKit and brings its own engine with the
+        // Natural Earth 1:50m pack; hosts that need 1:10m register `registrations(pack:)`.
+        registrations += MapDiagramEngine.registrations
         #endif
         return registrations
     }

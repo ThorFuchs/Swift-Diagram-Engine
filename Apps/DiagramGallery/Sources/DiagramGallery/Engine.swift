@@ -11,7 +11,7 @@ import DiagramProjection
 /// the engine's standard registry, the same path every other host takes.
 /// ``available`` lists the engines this build links.
 public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
-    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal, color
+    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal, color, map
 
     public var id: Self { self }
 
@@ -33,6 +33,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: DiagramLanguage(id: "composition")!
         case .temporal: DiagramLanguage(id: "temporal")!
         case .color: DiagramLanguage(id: "color")!
+        case .map: DiagramLanguage(id: "map")!
         }
     }
 
@@ -60,6 +61,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Composition"
         case .temporal: "Temporal"
         case .color: "Colour"
+        case .map: "Maps"
         }
     }
 
@@ -76,6 +78,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Cards, boards and figures composed natively, from a JSON request."
         case .temporal: "Calendars for a day, a week, a month, a quarter or a year, from a JSON document."
         case .color: "Swatches, palettes, contrast and theme matrices, from a JSON colour request."
+        case .map: "World, country and regional maps on Natural Earth, from a JSON map request."
         }
     }
 
@@ -92,6 +95,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Swift-Composition-Graphics"
         case .temporal: "Swift-Temporal-Graphics"
         case .color: "Swift-Color-Graphics"
+        case .map: "Swift-Cartography"
         }
     }
 
@@ -108,6 +112,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "rectangle.3.group"
         case .temporal: "calendar"
         case .color: "paintpalette"
+        case .map: "map"
         }
     }
 
@@ -124,6 +129,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: .indigo
         case .temporal: .brown
         case .color: .mint
+        case .map: .cyan
         }
     }
 
@@ -133,7 +139,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mermaid"
         case .plantuml: "plantuml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .map: "json"
         }
     }
 
@@ -143,7 +149,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mmd"
         case .plantuml: "puml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .map: "json"
         }
     }
 
@@ -154,7 +160,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// drawn on a light page.
     public var drawsDark: Bool {
         switch self {
-        case .graphviz, .color: false
+        case .graphviz, .color, .map: false
         default: true
         }
     }
@@ -269,6 +275,15 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
               }
             }
             """
+        case .map:
+            """
+            {
+              "schemaVersion": 1,
+              "preset": {"id": "S09", "version": 1},
+              "subject": {"kind": "features", "refs": [{"kind": "admin0", "namespace": "iso3166-1:alpha3", "value": "KEN"}]},
+              "frame": {"width": 480, "height": 480}
+            }
+            """
         }
     }
 
@@ -286,6 +301,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
             candidates = [.temporal]
         } else if lower.hasSuffix(".color.json") {
             candidates = [.color]
+        } else if lower.hasSuffix(".map.json") {
+            candidates = [.map]
         } else {
             switch (lower as NSString).pathExtension {
             case "mmd", "mermaid": candidates = [.mermaid]
@@ -298,8 +315,11 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         return candidates.first(where: \.isAvailable)
     }
 
-    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal and colour specifications apart.
+    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal, colour and map specifications apart.
     static func jsonEngine(_ source: String) -> GalleryEngine {
+        if source.contains("\"preset\"") && source.contains("\"schemaVersion\"") && !source.contains("\"profile\"") {
+            return .map
+        }
         if source.contains("\"profile\"") && source.contains("\"color-") && source.contains("\"context\"") {
             return .color
         }

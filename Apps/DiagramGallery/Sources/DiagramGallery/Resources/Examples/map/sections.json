@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "title": "World and locators",
+      "symbol": "globe.europe.africa",
+      "examples": [
+        {
+          "file": "world-political.map.json",
+          "title": "World",
+          "summary": "The political world map preset, labelled in English.",
+          "size": [
+            800,
+            500
+          ]
+        },
+        {
+          "file": "country-locator.map.json",
+          "title": "Kenya locator",
+          "summary": "A country locator for Kenya from preset S09.",
+          "size": [
+            480,
+            480
+          ]
+        },
+        {
+          "file": "japan-locator.map.json",
+          "title": "Japan",
+          "summary": "Japan highlighted on an equal-area projection, labelled in Japanese, with a locator inset.",
+          "size": [
+            600,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Regions",
+      "symbol": "map",
+      "examples": [
+        {
+          "file": "europe-albers.map.json",
+          "title": "Europe",
+          "summary": "Europe on an automatic equal-area projection in the political atlas theme, with graticule and inset.",
+          "size": [
+            800,
+            600
+          ]
+        },
+        {
+          "file": "physical-alps.map.json",
+          "title": "Alps",
+          "summary": "A physical map of the Alps with dense German labels.",
+          "size": [
+            800,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Your data",
+      "symbol": "point.topleft.down.to.point.bottomright.curvepath",
+      "examples": [
+        {
+          "file": "route-with-stops.map.json",
+          "title": "Route with stops",
+          "summary": "A great-circle route from Lisbon to Warsaw with labelled stops, from inputs in the document.",
+          "size": [
+            800,
+            500
+          ]
+        }
+      ]
+    }
+  ]
+}

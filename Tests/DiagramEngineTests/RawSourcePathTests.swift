@@ -88,6 +88,30 @@ struct RawSourcePathTests {
             guard case .invalidInput(.parse) = error.failure else { Issue.record("\(error.failure)"); return }
         }
     }
+
+    @Test func rendersAMapAtItsFrameOrTheChartSize() async throws {
+        let runtime = DiagramRuntime.standard()
+        let map = DiagramLanguage(id: "map")!
+        #expect(runtime.registry.language(forFileName: "kenya.map.json") == map)
+        #expect(runtime.registry.language(forFence: "map") == map)
+        #expect(runtime.registry.descriptor(for: map)?.supportsDarkAppearance == false)
+        let artwork = try await runtime.render(DiagramRequest(language: map, source: Samples.raw["map"]!))
+        #expect(artwork.width == 480 && artwork.height == 480, "frame of the document")
+        #expect(!artwork.pdf.isEmpty && artwork.svg != nil)
+        #expect(artwork.engineVersion.hasPrefix("swift-cartography-0.2.0+natural-earth"))
+        Evidence.record("raw map", artwork)
+        let world = #"{"schemaVersion": 1, "preset": {"id": "S02", "version": 1}}"#
+        let sized = try await runtime.render(DiagramRequest(language: map, source: world,
+                                                            chartSize: DiagramSize(width: 900, height: 450)))
+        #expect(sized.width == 900 && sized.height == 450, "chart size without a frame")
+        let broken = DiagramRequest(language: map, source: #"{"schemaVersion": 1, "preset": {"id": "S99", "version": 1}}"#)
+        do {
+            _ = try await runtime.render(broken)
+            Issue.record("unknown preset accepted")
+        } catch let error as DiagramRenderError {
+            guard case .invalidInput(.parse) = error.failure else { Issue.record("\(error.failure)"); return }
+        }
+    }
     #endif
 
     /// Without the Mermaid registration the runtime still knows the backend
@@ -163,6 +187,7 @@ enum Samples {
         "observable-plot": #"{"marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#,
         "widget": #"<Card size="sm"><Title value="Quarterly review" size="sm"/></Card>"#,
         "color": ##"{"context":{"swatches":[{"id":"ocean","name":"Ocean Blue","color":{"space":"srgb","components":[0.12156862745098039,0.3215686274509804,0.5294117647058824]},"source":{"kind":"author","encoding":"hex-srgb","text":"#1F5287"}},{"id":"sage","name":"Sage","color":{"space":"srgb","components":[0.6392156862745098,0.6980392156862745,0.6039215686274509]},"source":{"kind":"author","encoding":"hex-srgb","text":"#A3B29A"}},{"id":"terra","name":"Terracotta","color":{"space":"srgb","components":[0.7568627450980392,0.4823529411764706,0.3764705882352941]},"source":{"kind":"author","encoding":"hex-srgb","text":"#C17B60"}},{"id":"gold","name":"Golden","color":{"space":"srgb","components":[0.8509803921568627,0.6745098039215687,0.32941176470588235]},"source":{"kind":"author","encoding":"hex-srgb","text":"#D9AC54"}}]},"request":{"schemaVersion":1,"profile":"color-vision-preview","input":{"kind":"visionPreview","swatches":["ocean","terra","sage","gold"],"model":{"id":"machado-oliveira-fernandes-2009","revision":"reference-paper-2009","workingSpace":"srgb","outputPolicy":"qualified-preview-only"},"modes":[{"kind":"original"},{"kind":"protan","severity":1},{"kind":"deutan","severity":1},{"kind":"tritan","severity":1}]},"frame":{"width":780,"height":560,"unit":"pt","padding":24},"parameters":{"layout":"rows","labelFields":["name","mode"],"showMode":true}}}"##,
+        "map": #"{"schemaVersion": 1, "preset": {"id": "S09", "version": 1}, "subject": {"kind": "features", "refs": [{"kind": "admin0", "namespace": "iso3166-1:alpha3", "value": "KEN"}]}, "frame": {"width": 480, "height": 480}}"#,
         "temporal": #"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "de_DE", "highlight": {"days": ["2026-12-16"]}}"#,
         "composition": #"{"schemaVersion": 1, "profile": "composition.scalar-card", "input": {"title": "Employees", "value": 1280}, "parameters": {}, "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12}}"#,
     ]
