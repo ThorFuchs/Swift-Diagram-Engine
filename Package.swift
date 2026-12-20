@@ -77,7 +77,7 @@ let package = Package(
         // of Swift-Typography overrides the 0.1 range that Swift-DesignTokens declares. Return to
         // released versions after the Fonts → Typography → DesignTokens → adapter release train.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "c12443159e6b4c0c9ab9245833a8816daa023a82"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "7fe48085dbe58ac7c3d7dd234bb8845872b357ac"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "159959fc514b870ffee1eab517b9e9625774c033"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
