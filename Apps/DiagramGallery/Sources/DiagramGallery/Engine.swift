@@ -10,7 +10,7 @@ import DiagramEngines
 /// the engine's standard registry, the same path every other host takes.
 /// ``available`` lists the engines this build links.
 public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
-    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal, color
+    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal, color, typography
 
     public var id: Self { self }
 
@@ -32,6 +32,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: DiagramLanguage(id: "composition")!
         case .temporal: DiagramLanguage(id: "temporal")!
         case .color: DiagramLanguage(id: "color")!
+        case .typography: DiagramLanguage(id: "typography")!
         }
     }
 
@@ -59,6 +60,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Composition"
         case .temporal: "Temporal"
         case .color: "Colour"
+        case .typography: "Typography"
         }
     }
 
@@ -75,6 +77,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Cards, boards and figures composed natively, from a JSON request."
         case .temporal: "Calendars for a day, a week, a month, a quarter or a year, from a JSON document."
         case .color: "Swatches, palettes, contrast and theme matrices, from a JSON colour request."
+        case .typography: "Glyph anatomy and glyph grids of exact Swift-Fonts faces, from a JSON specimen request."
         }
     }
 
@@ -91,6 +94,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Swift-Composition-Graphics"
         case .temporal: "Swift-Temporal-Graphics"
         case .color: "Swift-Color-Graphics"
+        case .typography: "Swift-Typography-Graphics"
         }
     }
 
@@ -107,6 +111,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "rectangle.3.group"
         case .temporal: "calendar"
         case .color: "paintpalette"
+        case .typography: "textformat"
         }
     }
 
@@ -123,6 +128,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: .indigo
         case .temporal: .brown
         case .color: .mint
+        case .typography: .cyan
         }
     }
 
@@ -132,7 +138,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mermaid"
         case .plantuml: "plantuml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .typography: "json"
         }
     }
 
@@ -142,7 +148,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mmd"
         case .plantuml: "puml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .typography: "json"
         }
     }
 
@@ -153,7 +159,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// drawn on a light page.
     public var drawsDark: Bool {
         switch self {
-        case .graphviz, .color: false
+        case .graphviz, .color, .typography: false
         default: true
         }
     }
@@ -165,7 +171,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
     public var appliesDocumentStyle: Bool {
         switch self {
         case .mermaid, .plantuml, .graphviz, .vegalite, .echarts, .antv: true
-        case .plot, .composition, .temporal, .color: false
+        case .plot, .composition, .temporal, .color, .typography: false
         }
     }
 
@@ -272,6 +278,21 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
               }
             }
             """
+        case .typography:
+            """
+            {
+              "profile": "typography.geometry.glyph-anatomy",
+              "data": {
+                "font": {
+                  "ref": "sans.source",
+                  "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6",
+                  "faceIndex": 0
+                },
+                "glyph": "U+0067"
+              },
+              "properties": {"emSize": 320, "showCodepoints": true}
+            }
+            """
         }
     }
 
@@ -289,6 +310,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
             candidates = [.temporal]
         } else if lower.hasSuffix(".color.json") {
             candidates = [.color]
+        } else if lower.hasSuffix(".typography.json") {
+            candidates = [.typography]
         } else {
             switch (lower as NSString).pathExtension {
             case "mmd", "mermaid": candidates = [.mermaid]
@@ -301,8 +324,11 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         return candidates.first(where: \.isAvailable)
     }
 
-    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal and colour specifications apart.
+    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal, colour and typography specifications apart.
     static func jsonEngine(_ source: String) -> GalleryEngine {
+        if source.contains("\"profile\"") && source.contains("\"typography.") && source.contains("\"sha256\"") {
+            return .typography
+        }
         if source.contains("\"profile\"") && source.contains("\"color-") && source.contains("\"context\"") {
             return .color
         }

@@ -92,6 +92,8 @@ jobs:
         run: |
           curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
           echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
+      - name: Native font backends (Swift-Typography on Linux)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
       - name: Test
         run: |
           mkdir -p evidence-out

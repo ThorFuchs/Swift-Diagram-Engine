@@ -30,11 +30,15 @@ import TemporalDiagrams
 #if canImport(ColorGraphicsDiagrams)
 import ColorGraphicsDiagrams
 #endif
+#if canImport(TypographyDiagrams)
+import TypographyDiagrams
+import TypographyGraphics
+#endif
 
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
     /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup,
-    /// composition requests, temporal graphics and colour specimens.
+    /// composition requests, temporal graphics, colour specimens and typography specimens.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations: [Registration] = []
         #if canImport(Mermaid)
@@ -71,8 +75,21 @@ extension DiagramRegistry {
         // Swift-Color-Graphics is built on DiagramKit and brings its own engine.
         registrations += ColorDiagramEngine.registrations
         #endif
+        #if canImport(TypographyDiagrams)
+        // Swift-Typography-Graphics brings the engine; fonts come from the native provider over the
+        // Swift-Fonts runtime projection that Swift-Typography pins. If that projection cannot be read
+        // the engine is left out and the runtime reports it through its capability.
+        if let provider = try? NativeFontProvider.bundled() {
+            registrations.append(TypographyDiagramEngine.registration(
+                options: TypographyDiagramOptions(provider: provider, providerVersion: typographyProviderVersion)))
+        }
+        #endif
         return registrations
     }
+
+    /// The font evidence behind typography specimens: the native provider of Swift-Typography at the
+    /// pinned revision. Part of the artwork's engine version, so caches change with it.
+    public nonisolated static let typographyProviderVersion = "swift-typography.31292f7.native"
 
     /// A registry with every engine this build links. No engine is created
     /// until a diagram of its language is drawn.

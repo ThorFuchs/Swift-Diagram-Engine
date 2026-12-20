@@ -71,6 +71,13 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        // Typography Integration Wave 1 candidate (#10): the TypographyDiagrams adapter with the native
+        // provider (Swift-Typography-Graphics PR 9) over Swift-Typography's public glyph geometry
+        // (Swift-Typography PR 21). Revision pins for an isolated integration build only; the root pin
+        // of Swift-Typography overrides the 0.1 range that Swift-DesignTokens declares. Return to
+        // released versions after the Fonts → Typography → DesignTokens → adapter release train.
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "31292f79531943a3ae3f13eb6d407a7428b5addd"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "4bcd8b6f3139499da3eb5e06e46006ae19cfd9ce"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -96,6 +103,10 @@ let package = Package(
                 // Colour specimens on Swift-Color; PDF with CoreGraphics (the package declares macOS and iOS).
                 .product(name: "ColorGraphicsDiagrams", package: "Swift-Color-Graphics",
                          condition: .when(platforms: [.macOS, .iOS])),
+                // Typography specimens from exact Swift-Fonts faces: CoreText on Apple, HarfBuzz/FreeType on
+                // Linux (SVG only there). The adapter package declares macOS and iOS.
+                .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS, .linux])),
             ]
         ),
         .target(
@@ -126,6 +137,8 @@ let package = Package(
             dependencies: [
                 "DiagramRuntime", "DiagramEngines", "DiagramProjection", "DiagramCatalog",
                 .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS, .linux])),
             ]
         ),
         .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),
