@@ -21,6 +21,7 @@ takes, so a change to the engine shows up here at once.
 | Observable Plot | [Swift-Plot](https://github.com/ThorFuchs/Swift-Plot) | Plot JSON |
 | Composition | [Swift-Composition-Graphics](https://github.com/ThorFuchs/Swift-Composition-Graphics) | Composition request JSON |
 | Temporal | [Swift-Temporal-Graphics](https://github.com/ThorFuchs/Swift-Temporal-Graphics) | Temporal calendar JSON |
+| Colour | [Swift-Color-Graphics](https://github.com/ThorFuchs/Swift-Color-Graphics) | Colour request JSON |
 
 ## What it does
 
@@ -44,14 +45,14 @@ takes, so a change to the engine shows up here at once.
 - **Playground.** Choose an engine, start from a blank starter, an example or a
   file, and write. ⌘O opens `.mmd`, `.puml`, `.dot`/`.gv` and `.json` files;
   for JSON the engine is chosen from the name (`.vl.json`, `.plot.json`,
-  `.composition.json`, `.temporal.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
+  `.composition.json`, `.temporal.json`, `.color.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
   `marks`, a composition's `profile`, ECharts' `series`, G2's `type` and
   `encode`) and can be changed in the toolbar.
 - **Copy and Save As.** Copy (⇧⌘C) puts the drawing on the pasteboard as PDF and
   PNG, with its SVG and source, so it pastes as vectors into Keynote, Pages or
   Preview. Save As writes PDF, SVG, PNG at three pixels per point, or the source.
 - **Appearance.** Engines that have a dark theme draw for dark mode; Graphviz
-  draws on a white page, and so does any example that isn't dark-safe.
+  and Colour draw on a white page, and so does any example that isn't dark-safe.
 - **Home.** One diagram of each engine on glass over a drifting gradient in the
   engine's colour, the gallery's numbers, and a tile per engine.
 - **Menus.** ⌘1 to ⌘8 choose an engine, ⇧⌘H, ⇧⌘P and ⇧⌘K open Home, the

@@ -65,6 +65,29 @@ struct RawSourcePathTests {
             #expect(error.request == broken)
         }
     }
+
+    @Test func rendersAColourVisionPreviewAtItsFrameAndTheChartSize() async throws {
+        let runtime = DiagramRuntime.standard()
+        let color = DiagramLanguage(id: "color")!
+        #expect(runtime.registry.language(forFileName: "vision.color.json") == color)
+        #expect(runtime.registry.descriptor(for: color)?.supportsDarkAppearance == false)
+        let source = Samples.raw["color"]!
+        let artwork = try await runtime.render(DiagramRequest(language: color, source: source))
+        #expect(artwork.width == 780 && artwork.height == 560, "frame size of the source")
+        #expect(!artwork.pdf.isEmpty)
+        #expect(artwork.svg?.contains("Ocean Blue") == true, "swatch name is a label")
+        Evidence.record("raw color", artwork)
+        let resized = try await runtime.render(DiagramRequest(language: color, source: source,
+                                                              chartSize: DiagramSize(width: 900, height: 600)))
+        #expect(resized.width == 900 && resized.height == 600, "chart size replaces the frame")
+        let broken = DiagramRequest(language: color, source: #"{"context": {"swatches": []}, "request": {"schemaVersion": 1}}"#)
+        do {
+            _ = try await runtime.render(broken)
+            Issue.record("incomplete request accepted")
+        } catch let error as DiagramRenderError {
+            guard case .invalidInput(.parse) = error.failure else { Issue.record("\(error.failure)"); return }
+        }
+    }
     #endif
 
     /// Without the Mermaid registration the runtime still knows the backend
@@ -139,6 +162,7 @@ enum Samples {
         "g2": #"{"type": "interval", "data": [{"genre": "Sports", "sold": 275}], "encode": {"x": "genre", "y": "sold"}}"#,
         "observable-plot": #"{"marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#,
         "widget": #"<Card size="sm"><Title value="Quarterly review" size="sm"/></Card>"#,
+        "color": ##"{"context":{"swatches":[{"id":"ocean","name":"Ocean Blue","color":{"space":"srgb","components":[0.12156862745098039,0.3215686274509804,0.5294117647058824]},"source":{"kind":"author","encoding":"hex-srgb","text":"#1F5287"}},{"id":"sage","name":"Sage","color":{"space":"srgb","components":[0.6392156862745098,0.6980392156862745,0.6039215686274509]},"source":{"kind":"author","encoding":"hex-srgb","text":"#A3B29A"}},{"id":"terra","name":"Terracotta","color":{"space":"srgb","components":[0.7568627450980392,0.4823529411764706,0.3764705882352941]},"source":{"kind":"author","encoding":"hex-srgb","text":"#C17B60"}},{"id":"gold","name":"Golden","color":{"space":"srgb","components":[0.8509803921568627,0.6745098039215687,0.32941176470588235]},"source":{"kind":"author","encoding":"hex-srgb","text":"#D9AC54"}}]},"request":{"schemaVersion":1,"profile":"color-vision-preview","input":{"kind":"visionPreview","swatches":["ocean","terra","sage","gold"],"model":{"id":"machado-oliveira-fernandes-2009","revision":"reference-paper-2009","workingSpace":"srgb","outputPolicy":"qualified-preview-only"},"modes":[{"kind":"original"},{"kind":"protan","severity":1},{"kind":"deutan","severity":1},{"kind":"tritan","severity":1}]},"frame":{"width":780,"height":560,"unit":"pt","padding":24},"parameters":{"layout":"rows","labelFields":["name","mode"],"showMode":true}}}"##,
         "temporal": #"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "de_DE", "highlight": {"days": ["2026-12-16"]}}"#,
         "composition": #"{"schemaVersion": 1, "profile": "composition.scalar-card", "input": {"title": "Employees", "value": 1280}, "parameters": {}, "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12}}"#,
     ]

@@ -70,6 +70,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -91,6 +92,9 @@ let package = Package(
                          condition: .when(platforms: apple)),
                 // CoreText and CryptoKit: calendars and clocks on macOS and iOS (the package declares no visionOS).
                 .product(name: "TemporalDiagrams", package: "Swift-Temporal-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS])),
+                // Colour specimens on Swift-Color; PDF with CoreGraphics (the package declares macOS and iOS).
+                .product(name: "ColorGraphicsDiagrams", package: "Swift-Color-Graphics",
                          condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),

@@ -60,6 +60,12 @@ extension DiagramRegistry {
                               "Locales en_US, en_GB, de_DE and fr_FR.",
                               "A size set in the document wins over the request's chart size; too small is a parse error.",
                               "The SVG has no IDs; the request's ID prefix is only validated."]),
+            BackendCapability(
+                language: language("color"), displayName: "Colour specimens", package: "Swift-Color-Graphics",
+                platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,
+                limitations: ["Swatch colours are never restyled: the light sheet is drawn in both appearances and the request's style is not applied.",
+                              "The request's chart size replaces the source's frame size.",
+                              "Sources up to 4 MiB."]),
         ]
     }
 }

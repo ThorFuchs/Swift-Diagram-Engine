@@ -1,0 +1,67 @@
+{
+  "sections": [
+    {
+      "title": "Swatches and palettes",
+      "symbol": "swatchpalette",
+      "examples": [
+        {
+          "file": "css-named-colors.color.json",
+          "title": "CSS named colours",
+          "summary": "Swatches bound to the CSS named-colour catalogue, across CSS Color 3 and 4.",
+          "size": [
+            760,
+            380
+          ]
+        },
+        {
+          "file": "hue-wheel.color.json",
+          "title": "Hue wheel",
+          "summary": "Authored swatches placed on a hue wheel.",
+          "size": [
+            760,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Contrast and vision",
+      "symbol": "circle.lefthalf.filled",
+      "examples": [
+        {
+          "file": "contrast-matrix.color.json",
+          "title": "Contrast matrix",
+          "summary": "Contrast of every foreground against every background.",
+          "size": [
+            820,
+            620
+          ]
+        },
+        {
+          "file": "vision-preview.color.json",
+          "title": "Colour-vision preview",
+          "summary": "Four swatches as seen with protan, deutan and tritan colour vision.",
+          "size": [
+            780,
+            560
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Themes",
+      "symbol": "square.grid.3x3.fill",
+      "examples": [
+        {
+          "file": "theme-matrix.color.json",
+          "title": "Theme matrix",
+          "summary": "Roles of several themes side by side.",
+          "size": [
+            960,
+            750
+          ]
+        }
+      ]
+    }
+  ]
+}
