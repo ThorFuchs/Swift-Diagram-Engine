@@ -94,3 +94,9 @@ This does not admit any engine or external profile data contract.
 [Scope and semantic qualification](unified-catalog-x06.md) · [taxonomy](../catalog/unified-x06/taxonomy.yaml) · [models](../catalog/unified-x06/models.tsv) · [families](../catalog/unified-x06/families.tsv) · [profiles](../catalog/unified-x06/profiles.tsv) · [engine scope](../catalog/unified-x06/active-engine-scope.yaml) · [supplemental specimens](../catalog/unified-x06/supplemental-specimens.tsv).
 
 10 engine scopes, 12 semantic models, 122 distinct family IDs (130 scoped placements), 294 semantic profiles and 13 auxiliary placements. All 730 historical source/fixture records are preserved; 200 supplemental source-defined references track Color R1 and the Temporal parallel branch without claiming rendered admission. Stable qualified selector: model/family/profile. Icons, flags, fonts and other non-visualization asset libraries are out of scope. Run `python3 tools/validate_unified_x06.py` for metadata checks; no new runtime, build or render qualification.
+
+### Typography W1 overlay (additive to X06)
+
+[Overlay](../catalog/typography-w1) · [source lock](../catalog/typography-w1/source-lock.json).
+
+One semantic model (`type-design`), two families and two profiles, `typography.geometry.glyph-anatomy` and `typography.repertoire.glyph-grid`, realized by the `typography-graphics` engine (Swift-Typography-Graphics, language `typography`). The specimens carry the adapter's own data and properties schemas; the exact face (ref, sha256, faceIndex) and scalars are data, document style is not part of the request. The `icons-flags-fonts` exclusion is narrowed to font inventories in the generated engine scope. `tools/build_swift_resources.py` appends the overlay; run `python3 tools/validate_typography_w1.py`. Rendering is tested in Swift, not by the validator.

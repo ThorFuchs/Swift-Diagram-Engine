@@ -25,6 +25,11 @@ OUT = ROOT / "Sources/DiagramCatalog/Resources"
 X06 = ROOT / "catalog/unified-x06"
 SPECIMENS = ROOT / "catalog/specimens"
 BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
+# Additive overlays on the frozen X06 baseline, in order. Each may hold
+# taxonomy.yaml (new model groups), profiles.tsv and families.tsv (X06
+# columns), engines.yaml (engine entries and exclusion amendments) and
+# specimens/*.yaml (specimens that carry their own `binding`).
+OVERLAYS = [ROOT / "catalog/typography-w1"]
 
 # The DTCG style inputs under contracts/design/ are not bundled here: the
 # resolver and its candidate themes ship in Swift-DesignTokens, which this
@@ -59,6 +64,18 @@ def build_taxonomy() -> dict:
     taxonomy = yaml.safe_load((X06 / "taxonomy.yaml").read_text(encoding="utf-8"))
     families_tsv = {row["qualified_family_id"]: row for row in tsv(X06 / "families.tsv")}
     profiles_tsv = {row["qualified_profile_id"]: row for row in tsv(X06 / "profiles.tsv")}
+    for overlay in OVERLAYS:
+        groups = yaml.safe_load((overlay / "taxonomy.yaml").read_text(encoding="utf-8"))["groups"]
+        known = {group["model"] for group in taxonomy["groups"]}
+        if any(group["model"] in known for group in groups):
+            raise SystemExit(f"{overlay}: overlays add models, they do not change X06 ones")
+        taxonomy["groups"] += groups
+        for name, table in (("families.tsv", families_tsv), ("profiles.tsv", profiles_tsv)):
+            key = "qualified_family_id" if name == "families.tsv" else "qualified_profile_id"
+            for row in tsv(overlay / name):
+                if row[key] in table:
+                    raise SystemExit(f"{overlay / name}: {row[key]} is already in X06")
+                table[row[key]] = row
     seen: set[str] = set()
 
     models = []
@@ -127,6 +144,18 @@ def build_taxonomy() -> dict:
 
 def build_engines() -> dict:
     scope = yaml.safe_load((X06 / "active-engine-scope.yaml").read_text(encoding="utf-8"))
+    amendments: dict[str, str] = {}
+    for overlay in OVERLAYS:
+        extra = yaml.safe_load((overlay / "engines.yaml").read_text(encoding="utf-8"))
+        if {e["id"] for e in extra["engines"]} & {e["id"] for e in scope["engines"]}:
+            raise SystemExit(f"{overlay}: overlays add engines, they do not change X06 ones")
+        scope["engines"] = scope["engines"] + extra["engines"]
+        amendments.update(extra.get("exclusionAmendments", {}))
+    excluded = plain(scope.get("excluded", []))
+    for exclusion in excluded:
+        exclusion["reason"] = amendments.pop(exclusion["id"], exclusion["reason"])
+    if amendments:
+        raise SystemExit(f"amendments for unknown exclusions: {sorted(amendments)}")
     engines = []
     for engine in scope["engines"]:
         engines.append({
@@ -147,7 +176,7 @@ def build_engines() -> dict:
         "status": scope["status"],
         "asOf": plain(scope["asOf"]),
         "engines": engines,
-        "excluded": plain(scope.get("excluded", [])),
+        "excluded": excluded,
     }
 
 
@@ -181,6 +210,17 @@ def build_specimens(taxonomy: dict) -> dict:
         }
         record["sourcePath"] = path.relative_to(ROOT).as_posix()
         specimens.append(record)
+    for overlay in OVERLAYS:
+        for path in sorted((overlay / "specimens").glob("*.yaml")):
+            record = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
+            candidates = bare.get(record["id"], [])
+            if len(candidates) != 1 or "binding" not in record:
+                raise SystemExit(f"{path}: needs one profile placement and its own binding, got {candidates}")
+            if any(s["id"] == record["id"] for s in specimens):
+                raise SystemExit(f"{path}: duplicate specimen {record['id']}")
+            record["selector"] = candidates[0]
+            record["sourcePath"] = path.relative_to(ROOT).as_posix()
+            specimens.append(record)
     return {"source": "catalog/specimens", "specimens": specimens}
 
 

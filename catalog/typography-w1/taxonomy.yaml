@@ -1,0 +1,39 @@
+schemaVersion: 1
+status: typography-w1-projection-candidate
+base: catalog/unified-x06/taxonomy.yaml
+policy: Additive overlay on X06 for Typography Integration Wave 1 (Swift-Diagram-Engine#10). X06 stays frozen; tools/build_swift_resources.py
+  appends these groups. The font face and Unicode scalars are data, specimen properties are parameters, and document style
+  stays out of the strict typography request.
+groups:
+- model: type-design
+  classification: semantic-model
+  definition:
+    id: type-design
+    name: Type Design
+    purpose: Display the geometry and Unicode repertoire of one exact font face.
+    relations: Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars.
+    qualification: Exact face bytes by SHA-256 and face index, scalars as data, metrics from the face; no font substitution,
+      shaping, fallback or unit conversion in the projection.
+    carrierCandidates:
+    - Font reference (ref, sha256, faceIndex)
+    - Unicode scalar
+    - List<Unicode scalar>
+    selectionBoundary: The face is the payload, not a label font of another diagram. Font inventories, typesetting and host
+      document style stay outside.
+  families:
+  - id: glyph-geometry
+    name: Glyph Geometry
+    purpose: Show the outline and vertical metrics of one glyph of an exact face.
+    qualification: One scalar mapped by the exact face; metrics from the face, not estimated; a missing glyph is an error,
+      never a fallback.
+    origin: typography-w1
+    profiles:
+    - typography.geometry.glyph-anatomy
+  - id: glyph-repertoire
+    name: Glyph Repertoire
+    purpose: Show which declared Unicode scalars an exact face maps, and their outlines, in a grid.
+    qualification: Declared scalars in order; every requested scalar is listed, an unmapped one is labelled, never substituted
+      from another face.
+    origin: typography-w1
+    profiles:
+    - typography.repertoire.glyph-grid

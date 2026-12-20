@@ -1,0 +1,96 @@
+schemaVersion: 0.1.0
+id: typography.geometry.glyph-anatomy
+group: typography
+family: glyph-geometry
+name: Glyph Anatomy
+status: draft
+semantics:
+  purpose: One glyph of an exact face with ascender, cap height, x-height, baseline and descender guides.
+  relations:
+  - Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars.
+  recommendWhen:
+  - The exact face itself is the subject of the graphic.
+  avoidWhen:
+  - The font only labels another diagram (that is document style).
+  - The face cannot be identified by hash and index.
+input:
+  sourceShape: Record<font, glyph>
+  dataSchema:
+    $schema: https://json-schema.org/draft/2020-12/schema
+    title: typography.geometry.glyph-anatomy data
+    type: object
+    properties:
+      font:
+        type: object
+        properties:
+          ref:
+            type: string
+            minLength: 1
+            maxLength: 120
+          sha256:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+          faceIndex:
+            type: integer
+            minimum: 0
+            maximum: 65535
+        required:
+        - ref
+        - sha256
+        - faceIndex
+        additionalProperties: false
+      glyph:
+        type: string
+        pattern: ^U\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$
+    required:
+    - font
+    - glyph
+    additionalProperties: false
+  constraints:
+  - The face is identified by ref, SHA-256 and face index; the provider must hold exactly those bytes.
+  - Scalars are data in request order; no substitution from another face.
+  qualification: Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).
+  derivationBoundary: none
+parameters:
+  schema:
+    $schema: https://json-schema.org/draft/2020-12/schema
+    title: typography.geometry.glyph-anatomy properties
+    type: object
+    properties:
+      emSize:
+        type: number
+        minimum: 16
+        maximum: 512
+      showCodepoints:
+        type: boolean
+    required: []
+    additionalProperties: false
+  semantics: Specimen properties as the adapter defines them, passed through unchanged as the request's properties. No defaults
+    are filled in and no unit conversion happens here; rounding stays in the backend. Document style is not a parameter.
+binding:
+  primaryModel: type-design
+  domainPolicy: declared-domain
+  normalizedWire: Record<font, glyph>
+  requiredRoles:
+  - font
+  - glyph
+  reason: Exact face identity and declared scalars; the profile defines the projection.
+  status: proposed-not-admitted
+implementation:
+  engine: typography-graphics
+  apiVersion: 9e182a5
+  recipeGroupCandidate: typography.geometry.glyph-anatomy
+  recipeStatus: authored
+  qualification: raw-vs-projected-tested
+example:
+  data:
+    font:
+      ref: sans.source
+      sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
+      faceIndex: 0
+    glyph: U+0067
+  parameters:
+    emSize: 320
+    showCodepoints: true
+  notes:
+  - Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-anatomy.typography.json

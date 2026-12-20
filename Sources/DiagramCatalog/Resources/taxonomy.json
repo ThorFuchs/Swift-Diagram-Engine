@@ -7604,6 +7604,80 @@
    "qualification": null,
    "relations": null,
    "selectionBoundary": null
+  },
+  {
+   "carrierCandidates": [
+    "Font reference (ref, sha256, faceIndex)",
+    "Unicode scalar",
+    "List<Unicode scalar>"
+   ],
+   "classification": "semantic-model",
+   "families": [
+    {
+     "contextualIntent": "Show the outline and vertical metrics of one glyph of an exact face.",
+     "id": "glyph-geometry",
+     "name": "Glyph Geometry",
+     "origin": "typography-w1",
+     "profiles": [
+      {
+       "candidateEngines": [
+        "typography-graphics"
+       ],
+       "contract": "Swift-Typography-Graphics@9e182a5:Catalog/profiles.json#typography.geometry.glyph-anatomy",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "typography.geometry.glyph-anatomy",
+       "parameters": "emSize, showCodepoints",
+       "purpose": "One glyph of an exact face with ascender, cap height, x-height, baseline and descender guides.",
+       "realizationEvidence": "native-adapter-specimen-requests",
+       "requiredChecks": "Face hash and index match the provider; the scalar maps to a glyph with an outline; no substitution.",
+       "runtimeAdmission": "projection-candidate-typography-w1",
+       "semanticInput": "Exact face (ref, sha256, faceIndex) + one Unicode scalar",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 2
+      }
+     ],
+     "purpose": "Show the outline and vertical metrics of one glyph of an exact face.",
+     "qualification": "One scalar mapped by the exact face; metrics from the face, not estimated; a missing glyph is an error, never a fallback."
+    },
+    {
+     "contextualIntent": "Show which declared Unicode scalars an exact face maps, and their outlines, in a grid.",
+     "id": "glyph-repertoire",
+     "name": "Glyph Repertoire",
+     "origin": "typography-w1",
+     "profiles": [
+      {
+       "candidateEngines": [
+        "typography-graphics"
+       ],
+       "contract": "Swift-Typography-Graphics@9e182a5:Catalog/profiles.json#typography.repertoire.glyph-grid",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "typography.repertoire.glyph-grid",
+       "parameters": "emSize, showCodepoints, columns",
+       "purpose": "Declared scalars of an exact face as independent glyph outlines in a grid, optionally with code points.",
+       "realizationEvidence": "native-adapter-specimen-requests",
+       "requiredChecks": "Face hash and index match the provider; each scalar listed once in order; unmapped scalars labelled, not substituted.",
+       "runtimeAdmission": "projection-candidate-typography-w1",
+       "semanticInput": "Exact face (ref, sha256, faceIndex) + ordered Unicode scalar list (or a named probe set)",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 2
+      }
+     ],
+     "purpose": "Show which declared Unicode scalars an exact face maps, and their outlines, in a grid.",
+     "qualification": "Declared scalars in order; every requested scalar is listed, an unmapped one is labelled, never substituted from another face."
+    }
+   ],
+   "id": "type-design",
+   "name": "Type Design",
+   "purpose": "Display the geometry and Unicode repertoire of one exact font face.",
+   "qualification": "Exact face bytes by SHA-256 and face index, scalars as data, metrics from the face; no font substitution, shaping, fallback or unit conversion in the projection.",
+   "relations": "Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars.",
+   "selectionBoundary": "The face is the payload, not a label font of another diagram. Font inventories, typesetting and host document style stay outside."
   }
  ],
  "policy": "Canonical selector = semantic model / family / conceptual profile. Models describe primary data relation; families describe communication intent under that relation; profiles specify a bounded input and projection. Engine, specimen, recipe, locale, theme, orientation, decoration and technical realization are orthogonal. Auxiliary lanes are not semantic models. Reused bare IDs are not globally unique selectors.",

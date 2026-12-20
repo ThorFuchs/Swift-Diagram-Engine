@@ -130,6 +130,19 @@
    "repository": "ThorFuchs/Swift-Color-Graphics",
    "scope": "CG-R1 static color identity, palette, gradient, grids/tones/hues, role systems, image-derived palettes, shares, pair contrast and optional simulated vision previews. No interactive editor, general color management or physical spectrum.",
    "technicalDispatch": "not-linked"
+  },
+  {
+   "holds": "Two profiles projected (Swift-Diagram-Engine#10); the other adapter profiles stay raw-only. Theme reach none: an explicit document style is rejected by the adapter, not ignored.",
+   "id": "typography-graphics",
+   "input": "Strict typography specimen request: profile, data (exact face ref, sha256, faceIndex; Unicode scalars) and properties; no document style",
+   "lane": "native-specialist",
+   "lifecycle": "implementation-candidate",
+   "name": "Typography Graphics",
+   "package": "Swift-Typography-Graphics",
+   "realization": "TypographyDiagrams adapter with the native Swift-Typography provider: SVG everywhere, PDF with CoreGraphics",
+   "repository": "ThorFuchs/Swift-Typography-Graphics",
+   "scope": "Specimen graphics of one exact, hash-identified font face: glyph anatomy and glyph grid. Not a font inventory, typesetting engine or font fallback.",
+   "technicalDispatch": "linked"
   }
  ],
  "excluded": [
@@ -147,7 +160,7 @@
   },
   {
    "id": "icons-flags-fonts",
-   "reason": "Standalone graphic assets, flag/index catalogues, icon libraries and font/type specimens are excluded as engines. Glyphs, flag markers and fonts may be rendering dependencies or decoration; never autonomous semantic profiles here."
+   "reason": "Standalone graphic assets, flag/index catalogues, icon libraries and font inventories are excluded as engines. Glyphs, flag markers and fonts may be rendering dependencies or decoration. Exception (Typography W1): specimen graphics of one exact, hash-identified face through the typography-graphics engine, profiles under type-design."
   }
  ],
  "schemaVersion": 1,

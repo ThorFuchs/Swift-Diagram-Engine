@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/ThorFuchs/Swift-Typography-Graphics",
+  "commit": "9e182a50348f233681c84e623150de8c5fbaa98d",
+  "provider": "swift-typography.d163a6e.native",
+  "schemas": {
+    "Schemas/geometry.glyph-anatomy.data.schema.json": "2d0af011ec10801714385a3d8474ee6ef63fd34bb684a18ccbf1bd81c8cbe258",
+    "Schemas/geometry.glyph-anatomy.properties.schema.json": "fb53afaa05592256be8beda5862786328a211407cc5956906e55b6a50e60efce",
+    "Schemas/repertoire.glyph-grid.data.schema.json": "ae071b993ab7288645fb1a190b964784a26fc186ab7b07ff809ff10edce56c19",
+    "Schemas/repertoire.glyph-grid.properties.schema.json": "96e5829c0c32e8bab175dd2e83c6d50c6e07b19ef230f0a529554b0fce641925"
+  },
+  "galleryExamples": {
+    "repository": "https://github.com/ThorFuchs/Swift-Typography-Graphics",
+    "ref": "main",
+    "commit": "74193542f3c7cdd9761c43c899c77677c3907c3f"
+  }
+}

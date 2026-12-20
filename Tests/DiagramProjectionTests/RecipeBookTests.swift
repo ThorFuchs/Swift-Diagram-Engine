@@ -28,6 +28,12 @@ private let shared = Result { try Projector.bundled() }
         "categorical-heatmap": ["echarts", "plot", "vega-lite"],
     ]
 
+    /// Typography specimen requests, tested raw vs projected in TypographyGalleryTests.
+    static let typographyRecipes: [String: [String]] = [
+        "typography.geometry.glyph-anatomy": ["typography-graphics"],
+        "typography.repertoire.glyph-grid": ["typography-graphics"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -51,7 +57,8 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        #expect(Dictionary(grouping: book.recipes, by: \.specimen).mapValues { $0.map(\.engine).sorted() } == Self.recipes)
+        #expect(Dictionary(grouping: book.recipes, by: \.specimen).mapValues { $0.map(\.engine).sorted() }
+                == Self.recipes.merging(Self.typographyRecipes) { $1 })
         for recipe in book.recipes {
             #expect(projector.catalog.specimen(recipe.specimen) != nil, "\(recipe.specimen) is a catalogue specimen")
             #expect(projector.catalog.engines.contains { $0.id == recipe.engine && $0.language != nil }, "\(recipe.engine)")
@@ -76,6 +83,30 @@ private let shared = Result { try Projector.bundled() }
                 #expect(source.contains(JSONFilter.quote(label)), "\(specimen) \(engine): \(label)")
             }
         }
+    }
+
+    // MARK: - Typography
+
+    /// The typography recipes write the strict specimen request: the profile,
+    /// the data and the properties exactly as given. The theme never reaches
+    /// it: the same source, no document style, the default appearance.
+    @Test(arguments: typographyRecipes.keys.sorted())
+    func typographyProjectionIsTheSameInEveryTheme(specimen: String) async throws {
+        let entry = try #require(projector.catalog.specimen(specimen))
+        let themes = projector.resolver.modifiers["theme"] ?? []
+        #expect(themes.count >= 2)
+        var sources: Set<String> = []
+        for theme in themes {
+            let (projection, document) = try await project(specimen, "typography-graphics", theme: theme)
+            #expect(projection.request.language == DiagramLanguage(id: "typography"))
+            #expect(projection.request.style == nil, "\(theme): no document style")
+            #expect(projection.request.appearance == .light && projection.request.chartSize == nil)
+            #expect(document == .object(["profile": .string(specimen), "data": entry.example.data,
+                                         "properties": entry.example.parameters ?? .object([:])]))
+            #expect(projection.parameters == entry.example.parameters, "no defaults filled in")
+            sources.insert(projection.request.source)
+        }
+        #expect(sources.count == 1, "one source in every theme")
     }
 
     // MARK: - Ordering
