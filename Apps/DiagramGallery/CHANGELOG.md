@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Themes reach nine of the ten engines: Observable Plot and Temporal get the
+  theme written into their source by the engine's `ThemedSource`, Composition
+  takes the theme's light or dark look. Badges on the Styles page, the theme
+  menus and the Engine Room say how far a theme reaches each engine.
+- A request inspector in the playground and the example detail shows the
+  request as the engine gets it, themed source included.
+
 - Styles: the engine's design-token themes as one switch for the whole
   gallery. Each theme is resolved into the document style that every request
   carries, so Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 take on

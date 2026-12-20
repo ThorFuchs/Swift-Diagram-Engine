@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- `DiagramProjection`: a theme for raw sources of every backend.
+  `Projector.themedRequest(_:theme:)` gives a request the theme's document
+  style and appearance, and `ThemedSource` says how far a theme reaches each
+  language (`ThemeReach`): the six adapters apply the document style; Observable
+  Plot gets `style` (background, ink, font family and size) and the palette as
+  the colour range written into its specification, and temporal graphics their
+  `theme` by name, because neither applies `DiagramRequest.style`; composition
+  and widget markup take only the light or dark appearance; colour specimens
+  stay as they are. Settings of the source win, the theme goes on the first
+  line so line numbers hold, and a source that isn't a JSON object is sent
+  unchanged.
+
 - `DiagramProjection`: recipes for seven more catalogue specimens on
   Vega-Lite, ECharts and Observable Plot: `stacked-absolute-column`,
   `vertical-category-column` and `horizontal-ranked-bar` (ranked by value,

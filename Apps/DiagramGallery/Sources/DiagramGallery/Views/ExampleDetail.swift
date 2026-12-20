@@ -63,6 +63,8 @@ struct ExampleDetail: View {
                 }
                 .help("Continue with this example in the playground")
                 ThemeMenu(model: model, engine: example.engine)
+                RequestButton(request: GalleryRenderer.request(example.engine, source: key.source, dark: key.dark,
+                                                               hints: key.hints, look: key.look))
             }
             ToolbarSpacer(.fixed, placement: .primaryAction)
             ToolbarItemGroup(placement: .primaryAction) {

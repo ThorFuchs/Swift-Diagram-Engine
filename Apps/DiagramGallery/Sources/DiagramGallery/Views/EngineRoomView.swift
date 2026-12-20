@@ -165,9 +165,7 @@ struct CapabilityCard: View {
         chips.append(Chip(text: capability.supportsDarkAppearance ? "Dark mode" : "Light only",
                           symbol: capability.supportsDarkAppearance ? "moon.fill" : "sun.max", highlighted: false))
         if let engine {
-            chips.append(Chip(text: engine.appliesDocumentStyle ? "Follows themes" : "Own look",
-                              symbol: engine.appliesDocumentStyle ? "paintbrush.pointed.fill" : "paintbrush.pointed",
-                              highlighted: false))
+            chips.append(Chip(text: engine.themeReach.title, symbol: engine.themeReach.symbol, highlighted: false))
         }
         return chips
     }
