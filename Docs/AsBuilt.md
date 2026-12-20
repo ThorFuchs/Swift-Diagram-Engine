@@ -232,6 +232,22 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   requests carry the same style. Values `DiagramStyle.validate()` would reject
   are dropped, not thrown. Plot and the composition engines ignore
   `style`; the Plot recipe already writes the theme into its source.
+- Recipes (round 2): `RecipeBook.bundled()` reads every
+  `<specimen>.<engine>.liquid` in `Resources/Recipes`. Seven more specimens
+  project onto Vega-Lite, ECharts and Plot: stacked-absolute-column,
+  vertical-category-column, horizontal-ranked-bar, numeric-multiseries-line,
+  zero-baseline-area, categorical-heatmap, and radial-part-to-whole (Vega-Lite
+  and ECharts only; Plot has no arc mark). Ranking is done in the recipe, so
+  every engine gets the same explicit category list; equal values keep the
+  declared order. Rows whose category is missing from `categoryOrder` are left
+  out. Heatmaps ramp from the stroke role to the first palette color (the
+  candidate themes set `areaFill` to the first palette color). Plot's ramp
+  legend takes 55 pt, which the heatmap recipe subtracts. The CLI takes
+  `--allow-rounding <path,...>`; without it the catalogue example of
+  radial-part-to-whole (`innerRadius` 0.35) is refused as inexact.
+  Checked on Linux by projection tests and by rendering every projected
+  source with the pinned upstream versions (vega 6.4.0, vega-lite 6.5.0,
+  echarts 6.1.0, Swift-Plot's engine script): all 640 × 360 pt.
 
 ## Shared contract decisions needed
 

@@ -1,0 +1,34 @@
+{%- comment -%}
+indexed-series/area/zero-baseline-area → Vega-Lite 5.
+One area from the zero baseline in the first palette colour, points in x order; linear or step interpolation.
+{%- endcomment -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | sort: "x" | to_json }}},
+  "mark": {"type": "area", "color": {{ style.palette | first | to_json }},
+           "interpolate": {% if parameters.curve == "step" %}"step"{% else %}"linear"{% endif %},
+           "line": {"color": {{ style.palette | first | to_json }}, "strokeWidth": 2}, "fillOpacity": 0.6},
+  "encoding": {
+    "x": {"field": "x", "type": "quantitative", "title": {{ context.xUnit | to_json }}, "scale": {"zero": false, "nice": false},
+          "axis": {"grid": false}},
+    "y": {"field": "y", "type": "quantitative", "title": {{ context.yUnit | to_json }}, "scale": {"zero": true},
+          "axis": {"grid": {{ parameters.grid }}}}
+  },
+  "config": {
+    "font": {{ style.fontFamily | to_json }},
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }},
+               "titleColor": {{ style.labelColor | to_json }}, "titleFontSize": {{ style.fontSize }}}
+  }
+}

@@ -1,0 +1,208 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramCatalog
+import Diagrams
+import Foundation
+import Testing
+@testable import DiagramProjection
+
+private let shared = Result { try Projector.bundled() }
+
+/// Every bundled recipe, projected from its specimen's catalogue example,
+/// and the decisions each recipe makes beyond copying the payload.
+@Suite struct RecipeBookTests {
+    let projector: Projector
+
+    init() throws {
+        projector = try shared.get()
+    }
+
+    static let recipes: [String: [String]] = [
+        "grouped-column": ["echarts", "plot", "vega-lite"],
+        "stacked-absolute-column": ["echarts", "plot", "vega-lite"],
+        "vertical-category-column": ["echarts", "plot", "vega-lite"],
+        "horizontal-ranked-bar": ["echarts", "plot", "vega-lite"],
+        "numeric-multiseries-line": ["echarts", "plot", "vega-lite"],
+        "zero-baseline-area": ["echarts", "plot", "vega-lite"],
+        // Observable Plot has no arc mark.
+        "radial-part-to-whole": ["echarts", "vega-lite"],
+        "categorical-heatmap": ["echarts", "plot", "vega-lite"],
+    ]
+
+    static var cases: [(String, String)] {
+        recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
+    }
+
+    func input(_ specimen: String, theme: String = "editorial", parameters: [String: JSONValue] = [:],
+               data: JSONValue? = nil, context: JSONValue? = nil) throws -> ProjectionInput {
+        let entry = try #require(projector.catalog.specimen(specimen))
+        var merged = entry.example.parameters?.objectValue ?? [:]
+        merged.merge(parameters) { $1 }
+        return ProjectionInput(selector: entry.selector, data: data ?? entry.example.data,
+                               context: context ?? entry.example.context, parameters: .object(merged),
+                               theme: ["theme": theme])
+    }
+
+    func project(_ specimen: String, _ engine: String, theme: String = "editorial", parameters: [String: JSONValue] = [:],
+                 data: JSONValue? = nil, context: JSONValue? = nil) async throws -> (Projection, JSONValue) {
+        let projection = try await projector.project(
+            input(specimen, theme: theme, parameters: parameters, data: data, context: context), engine: engine)
+        return (projection, try JSONValue(json: projection.request.source))
+    }
+
+    @Test func theBookIsReadFromTheRecipesFolder() throws {
+        let book = try RecipeBook.bundled()
+        #expect(Dictionary(grouping: book.recipes, by: \.specimen).mapValues { $0.map(\.engine).sorted() } == Self.recipes)
+        for recipe in book.recipes {
+            #expect(projector.catalog.specimen(recipe.specimen) != nil, "\(recipe.specimen) is a catalogue specimen")
+            #expect(projector.catalog.engines.contains { $0.id == recipe.engine && $0.language != nil }, "\(recipe.engine)")
+        }
+    }
+
+    /// The catalogue example of each recipe's specimen projects onto one JSON
+    /// document at the requested size, with its labels, palette and background.
+    @Test(arguments: cases, ["editorial", "midnight"])
+    func projectsTheCatalogueExample(recipe: (String, String), theme: String) async throws {
+        let (specimen, engine) = recipe
+        let (projection, document) = try await project(specimen, engine, theme: theme)
+        let source = projection.request.source
+        #expect(document.objectValue != nil, "\(specimen) \(engine)")
+        #expect(projection.request.chartSize == DiagramSize(width: 640, height: 360))
+        #expect(projection.request.appearance == (theme == "midnight" ? .dark : .light))
+        #expect(source.contains(projection.style.palette[0]), "\(specimen) \(engine) \(theme): palette")
+        #expect(source.contains(projection.style.background), "\(specimen) \(engine) \(theme): background")
+        let example = try #require(projector.catalog.specimen(specimen)).example
+        for row in example.data.arrayValue ?? [] {
+            for case .string(let label) in row.objectValue?.values.map({ $0 }) ?? [] {
+                #expect(source.contains(JSONFilter.quote(label)), "\(specimen) \(engine): \(label)")
+            }
+        }
+    }
+
+    // MARK: - Ordering
+
+    static let tied: JSONValue = .array([
+        .object(["category": .string("Research"), "value": .number(18)]),
+        .object(["category": .string("Design"), "value": .number(34)]),
+        .object(["category": .string("Delivery"), "value": .number(18)]),
+        .object(["category": .string("Ops"), "value": .number(-2)]),
+    ])
+    static let tiedContext: JSONValue = .object([
+        "unit": .string("count"),
+        "categoryOrder": .array(["Delivery", "Ops", "Research", "Design"].map(JSONValue.string)),
+    ])
+
+    func order(_ specimen: String, _ engine: String, _ order: String) async throws -> [JSONValue]? {
+        let (_, document) = try await project(specimen, engine, parameters: ["order": .string(order)],
+                                              data: Self.tied, context: Self.tiedContext)
+        let vertical = specimen == "vertical-category-column"
+        switch engine {
+        case "vega-lite": return document["layer"]?.arrayValue?.first?["encoding"]?[vertical ? "x" : "y"]?["sort"]?.arrayValue
+        case "echarts": return document[vertical ? "xAxis" : "yAxis"]?["data"]?.arrayValue
+        default: return document[vertical ? "x" : "y"]?["domain"]?.arrayValue
+        }
+    }
+
+    /// Ranked bars follow the value; equal values keep the declared order.
+    @Test(arguments: ["vertical-category-column", "horizontal-ranked-bar"], ["vega-lite", "echarts", "plot"])
+    func barsRankWithDeclaredTies(specimen: String, engine: String) async throws {
+        let names = { (list: [String]) in list.map(JSONValue.string) }
+        #expect(try await order(specimen, engine, "descending") == names(["Design", "Delivery", "Research", "Ops"]))
+        #expect(try await order(specimen, engine, "ascending") == names(["Ops", "Delivery", "Research", "Design"]))
+        if specimen == "vertical-category-column" {
+            #expect(try await order(specimen, engine, "input") == names(["Delivery", "Ops", "Research", "Design"]))
+        }
+    }
+
+    @Test func echartsValuesFollowTheRankedAxis() async throws {
+        let (_, option) = try await project("horizontal-ranked-bar", "echarts", data: Self.tied, context: Self.tiedContext)
+        #expect(option["series"]?.arrayValue?.first?["data"] == .array([34, 18, 18, -2].map(JSONValue.number)))
+        #expect(option["yAxis"]?["inverse"] == .bool(true), "first rank on top")
+    }
+
+    @Test func zeroRuleIsOptional() async throws {
+        let (_, off) = try await project("vertical-category-column", "plot", parameters: ["showZeroRule": .bool(false)])
+        #expect(off["marks"]?.arrayValue?.count == 1)
+        let (_, on) = try await project("vertical-category-column", "vega-lite")
+        #expect(on["layer"]?.arrayValue?.count == 2)
+    }
+
+    /// Stacks run in declared segment order, whatever the row order.
+    @Test func stacksFollowTheSegmentOrder() async throws {
+        let (_, vega) = try await project("stacked-absolute-column", "vega-lite")
+        #expect(vega["transform"]?.arrayValue?.first?["calculate"] == .string(#"indexof(["Direct","Partner"], datum.segment)"#))
+        #expect(vega["encoding"]?["order"]?["field"] == .string("segmentRank"))
+        let (_, option) = try await project("stacked-absolute-column", "echarts")
+        let series = try #require(option["series"]?.arrayValue)
+        #expect(series.map { $0["stack"] } == [.string("total"), .string("total")])
+        #expect(series.map { $0["data"] } == [.array([.number(14), .number(11)]), .array([.number(9), .number(17)])])
+        let (_, plot) = try await project("stacked-absolute-column", "plot")
+        #expect(plot["marks"]?.arrayValue?.first?["options"]?["order"] == .array([.string("Direct"), .string("Partner")]))
+        #expect(plot["height"] == .number(322), "one legend row taken off")
+    }
+
+    // MARK: - Series
+
+    @Test func linesRunInXOrder() async throws {
+        let shuffled: JSONValue = .array([
+            .object(["series": .string("B"), "x": .number(3), "y": .number(1)]),
+            .object(["series": .string("A"), "x": .number(2), "y": .number(5)]),
+            .object(["series": .string("B"), "x": .number(1), "y": .number(2)]),
+            .object(["series": .string("A"), "x": .number(1), "y": .number(4)]),
+        ])
+        let context: JSONValue = .object(["seriesOrder": .array([.string("B"), .string("A")]),
+                                          "xUnit": .string("day"), "yUnit": .string("count")])
+        let (_, option) = try await project("numeric-multiseries-line", "echarts", data: shuffled, context: context)
+        let series = try #require(option["series"]?.arrayValue)
+        #expect(series.map { $0["name"] } == [.string("B"), .string("A")])
+        #expect(series[0]["data"] == .array([.array([1, 2].map(JSONValue.number)), .array([3, 1].map(JSONValue.number))]))
+        let (_, plot) = try await project("numeric-multiseries-line", "plot", data: shuffled, context: context)
+        #expect(plot["data"]?["rows"]?.arrayValue?.map { $0["x"] } == [1, 1, 2, 3].map(JSONValue.number))
+        #expect(plot["color"]?["domain"] == .array([.string("B"), .string("A")]))
+    }
+
+    @Test(arguments: ["linear", "step"])
+    func areaCurve(curve: String) async throws {
+        let parameters: [String: JSONValue] = ["curve": .string(curve)]
+        let (_, vega) = try await project("zero-baseline-area", "vega-lite", parameters: parameters)
+        #expect(vega["mark"]?["interpolate"] == .string(curve))
+        let (_, option) = try await project("zero-baseline-area", "echarts", parameters: parameters)
+        #expect(option["series"]?.arrayValue?.first?["step"] == (curve == "step" ? .string("middle") : .bool(false)))
+        let (_, plot) = try await project("zero-baseline-area", "plot", parameters: parameters)
+        #expect(plot["marks"]?.arrayValue?.first?["options"]?["curve"] == .string(curve))
+        #expect(plot["height"] == .number(360), "no legend")
+    }
+
+    // MARK: - Composition and grids
+
+    @Test func ringKeepsInputOrderAndInnerRadius() async throws {
+        let (_, option) = try await project("radial-part-to-whole", "echarts", parameters: ["innerRadius": .number(0.5)])
+        let pie = try #require(option["series"]?.arrayValue?.first)
+        let radius = try #require(pie["radius"]?.arrayValue?.compactMap { $0.stringValue })
+        #expect(radius.map { Double($0.dropLast()) } == [35, 70] && radius.allSatisfy { $0.hasSuffix("%") }, "\(radius)")
+        #expect(pie["data"]?.arrayValue?.map { $0["name"] } == ["Support", "Build", "Research"].map(JSONValue.string))
+        let (_, vega) = try await project("radial-part-to-whole", "vega-lite", parameters: ["innerRadius": .number(0)])
+        #expect(vega["mark"]?["innerRadius"]?["expr"] == .string("0 * min(width, height) / 2"))
+        #expect(vega["encoding"]?["color"]?["scale"]?["domain"] == .array(["Support", "Build", "Research"].map(JSONValue.string)))
+    }
+
+    @Test func heatmapKeepsFirstAppearanceOrder() async throws {
+        let cells: JSONValue = .array([
+            .object(["row": .string("Z"), "column": .string("Q"), "value": .number(4)]),
+            .object(["row": .string("A"), "column": .string("Q"), "value": .number(-1)]),
+            .object(["row": .string("Z"), "column": .string("P"), "value": .number(9)]),
+        ])
+        let (projection, vega) = try await project("categorical-heatmap", "vega-lite", data: cells)
+        #expect(vega["encoding"]?["y"]?["sort"] == .array([.string("Z"), .string("A")]))
+        #expect(vega["encoding"]?["x"]?["sort"] == .array([.string("Q"), .string("P")]))
+        #expect(vega["encoding"]?["color"]?["scale"]?["range"]
+            == .array([.string(projection.style.stroke), .string(projection.style.palette[0])]))
+        let (_, option) = try await project("categorical-heatmap", "echarts", data: cells)
+        #expect(option["visualMap"]?["min"] == .number(-1))
+        #expect(option["visualMap"]?["max"] == .number(9))
+        #expect(option["yAxis"]?["data"] == .array([.string("Z"), .string("A")]))
+        let (_, plot) = try await project("categorical-heatmap", "plot", data: cells)
+        #expect(plot["height"] == .number(305), "ramp legend (50 + 5 pt) taken off")
+        let (_, bare) = try await project("categorical-heatmap", "plot", parameters: ["showLegend": .bool(false)], data: cells)
+        #expect(bare["height"] == .number(360))
+    }
+}
