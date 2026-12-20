@@ -1,0 +1,45 @@
+{%- comment -%}
+keyed-measures/bar/stacked-absolute-column → ECharts 5 option.
+One stacked bar series per segment in declared order; categories on the x axis in declared order.
+{%- endcomment -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "color": {{ style.palette | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "legend": {"show": {{ parameters.showLegend }}, "top": 0, "data": {{ context.segmentOrder | to_json }},
+             "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}},
+  "grid": {"left": 8, "right": 8, "bottom": 8, "top": {% if parameters.showLegend %}40{% else %}16{% endif %}, "containLabel": true},
+  "xAxis": {
+    "type": "category",
+    "data": {{ context.categoryOrder | to_json }},
+    "axisLine": {"lineStyle": {"color": {{ style.stroke | to_json }}, "width": {{ style.strokeWidth }}}},
+    "axisTick": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
+    "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}
+  },
+  "yAxis": {
+    "type": "value",
+    "min": 0,
+    "name": {{ context.unit | to_json }},
+    "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "splitLine": {"show": {{ parameters.grid }}, "lineStyle": {"color": {{ style.stroke | to_json }}}}
+  },
+  "series": [
+  {%- for segment in context.segmentOrder %}
+    {
+      "type": "bar",
+      "stack": "total",
+      "name": {{ segment | to_json }},
+      "data": [
+      {%- for category in context.categoryOrder -%}
+        {%- assign row = data | where: "segment", segment | where: "category", category | first -%}
+        {%- if row -%}{{ row.value | to_json }}{%- else -%}null{%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ]
+}

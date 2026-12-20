@@ -1,0 +1,49 @@
+{%- comment -%}
+keyed-measures/bar/horizontal-ranked-bar → ECharts 5 option.
+One bar series in the first palette colour; the category axis lists categories in declared order or
+ranked by value (parameters.order), ties in declared order. The zero rule is the category axis line.
+{%- endcomment -%}
+{%- comment -%} Rows in declared category order, then ranked by value; equal values keep the declared order. {%- endcomment -%}
+{%- assign ordered = data | where: "__none__" -%}
+{%- for category in context.categoryOrder -%}
+  {%- assign hit = data | where: "category", category -%}
+  {%- assign ordered = ordered | concat: hit -%}
+{%- endfor -%}
+{%- if parameters.order == "ascending" -%}
+  {%- assign ranked = ordered | sort: "value" -%}
+{%- elsif parameters.order == "descending" -%}
+  {%- assign ranked = ordered | reverse | sort: "value" | reverse -%}
+{%- else -%}
+  {%- assign ranked = ordered -%}
+{%- endif -%}
+{%- assign domain = ranked | map: "category" -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "color": {{ style.palette | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "grid": {"left": 8, "right": 16, "bottom": 32, "top": 24, "containLabel": true},
+  "yAxis": {
+    "type": "category",
+    "inverse": true,
+    "data": {{ domain | to_json }},
+    "axisLine": {"show": {{ parameters.showZeroRule }}, "onZero": true, "lineStyle": {"color": {{ style.stroke | to_json }}, "width": {{ style.strokeWidth }}}},
+    "axisTick": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
+    "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}
+  },
+  "xAxis": {
+    "type": "value",
+    "scale": false,
+    "name": {{ context.unit | to_json }},
+    "nameLocation": "middle",
+    "nameGap": 28,
+    "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "splitLine": {"show": {{ parameters.grid }}, "lineStyle": {"color": {{ style.stroke | to_json }}}}
+  },
+  "series": [
+    {"type": "bar", "name": {{ context.unit | to_json }}, "itemStyle": {"color": {{ style.palette | first | to_json }}},
+     "data": {{ ranked | map: "value" | to_json }}}
+  ]
+}

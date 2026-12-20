@@ -1,0 +1,37 @@
+{%- comment -%}
+indexed-grids/heatmap-records/categorical-heatmap → Vega-Lite 5.
+One rect per row × column; rows and columns in first-appearance order; a sequential ramp from the
+stroke colour (the rule role, distinct from the background) to the first palette colour.
+{%- endcomment -%}
+{%- assign rows = data | map: "row" | uniq -%}
+{%- assign columns = data | map: "column" | uniq -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | to_json }}},
+  "mark": {"type": "rect", "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.strokeWidth }}},
+  "encoding": {
+    "x": {"field": "column", "type": "nominal", "sort": {{ columns | to_json }}, "title": null,
+          "axis": {"labelAngle": 0, "orient": "top"}},
+    "y": {"field": "row", "type": "nominal", "sort": {{ rows | to_json }}, "title": null},
+    "color": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
+              "scale": {"range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}]},
+              "legend": {% if parameters.showLegend %}{"orient": "right"}{% else %}null{% endif %}}
+  },
+  "config": {
+    "font": {{ style.fontFamily | to_json }},
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }},
+               "titleColor": {{ style.labelColor | to_json }}, "titleFontSize": {{ style.fontSize }}}
+  }
+}

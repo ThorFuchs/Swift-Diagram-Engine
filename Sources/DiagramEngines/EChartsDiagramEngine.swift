@@ -32,11 +32,23 @@ public final class EChartsDiagramEngine: DiagramEngine {
 
     func options(for request: DiagramRequest) -> EChartsOptions {
         let size = request.chartSize ?? Self.defaultChartSize
-        return EChartsOptions(width: size.width, height: size.height,
-                              theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)
+        guard let style = request.style, !style.isEmpty else {
+            return EChartsOptions(width: size.width, height: size.height,
+                                  theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)
+        }
+        // The document style on ECharts' default theme: palette, text, axes
+        // and a faint grid in the line color.
+        let paper = style.paper(for: request.appearance)
+        let colors = EChartsThemeColors(
+            palette: style.palette.map(\.hex), background: style.background?.hex, text: style.ink?.hex,
+            axis: style.lineColor?.hex,
+            grid: style.lineColor.map { DiagramStyle.mix($0, into: paper, amount: 0.35).hex })
+        return EChartsOptions(width: size.width, height: size.height, theme: .custom(colors),
+                              fontFamily: style.cssFontFamily, idPrefix: request.idPrefix)
     }
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        try request.style?.validate()
         do {
             let artwork = try await renderer.render(request.source, options: options(for: request))
             return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,

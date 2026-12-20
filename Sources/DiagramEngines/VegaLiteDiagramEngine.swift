@@ -28,10 +28,20 @@ public final class VegaLiteDiagramEngine: DiagramEngine {
 
     /// Vega-Lite specifications size themselves, so ``DiagramRequest/chartSize`` is ignored.
     func options(for request: DiagramRequest) -> VegaLiteOptions {
-        VegaLiteOptions(theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)
+        guard let style = request.style, !style.isEmpty else {
+            return VegaLiteOptions(theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)
+        }
+        // The document style: category palette, text, axes and a faint grid.
+        let paper = style.paper(for: request.appearance)
+        let colors = VegaLiteThemeColors(
+            palette: style.palette.map(\.hex), background: style.background?.hex, text: style.ink?.hex,
+            axis: style.lineColor?.hex,
+            grid: style.lineColor.map { DiagramStyle.mix($0, into: paper, amount: 0.35).hex })
+        return VegaLiteOptions(theme: .custom(colors), fontFamily: style.cssFontFamily, idPrefix: request.idPrefix)
     }
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        try request.style?.validate()
         do {
             let artwork = try await renderer.render(request.source, options: options(for: request))
             return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,

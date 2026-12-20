@@ -31,11 +31,52 @@ public final class MermaidDiagramEngine: DiagramEngine {
     }
 
     func options(for request: DiagramRequest) -> MermaidRenderOptions {
-        MermaidRenderOptions(theme: request.appearance == .dark ? .dark : .default,
-                             idPrefix: request.idPrefix, lockTheme: lockTheme)
+        let theme: MermaidTheme
+        if let style = request.style, !style.isEmpty {
+            theme = .custom(Self.variables(style, appearance: request.appearance))
+        } else {
+            theme = request.appearance == .dark ? .dark : .default
+        }
+        return MermaidRenderOptions(theme: theme, idPrefix: request.idPrefix, lockTheme: lockTheme)
+    }
+
+    /// Mermaid's `base` theme from the document style: nodes are a light tint
+    /// of the accent with an accent border, text in the ink, lines in the line
+    /// color, and the palette colors pie slices and git branches.
+    static func variables(_ style: DiagramStyle, appearance: DiagramAppearance) -> MermaidThemeVariables {
+        let paper = style.paper(for: appearance)
+        var variables = MermaidThemeVariables(darkMode: appearance == .dark,
+                                              background: style.background?.hex ?? "transparent",
+                                              fontFamily: style.cssFontFamily, fontSize: style.fontSize)
+        if let accent = style.accent {
+            variables.primaryColor = DiagramStyle.mix(accent, into: paper, amount: 0.14).hex
+            variables.primaryBorderColor = accent.opaqueHex
+            variables.secondaryColor = DiagramStyle.mix(accent, into: paper, amount: 0.07).hex
+            variables.tertiaryColor = DiagramStyle.mix(accent, into: paper, amount: 0.04).hex
+        }
+        if let ink = style.ink?.opaqueHex {
+            variables.primaryTextColor = ink
+            variables.secondaryTextColor = ink
+            variables.tertiaryTextColor = ink
+            variables.textColor = ink
+            variables.noteTextColor = ink
+        }
+        if let line = style.lineColor?.opaqueHex {
+            variables.lineColor = line
+            variables.secondaryBorderColor = line
+            variables.tertiaryBorderColor = line
+        }
+        for (index, color) in style.palette.prefix(12).enumerated() {
+            variables.additional["pie\(index + 1)"] = color.opaqueHex
+        }
+        for (index, color) in style.palette.prefix(8).enumerated() {
+            variables.additional["git\(index)"] = color.opaqueHex
+        }
+        return variables
     }
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        try request.style?.validate()
         do {
             let artwork = try await renderer.render(request.source, options: options(for: request))
             return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,

@@ -220,6 +220,34 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   caches keyed by the old label miss once.
 - The runtime takes an optional `renderTimeout`; a render past it fails as a
   transient backend failure and is never cached.
+- Document style (Atlas check-in, 2026-12-19): the six style mappings of
+  Swift-Diagrams PR 17 live in `DiagramEngines` (`StyleInjection`,
+  `DiagramStyleMapping`). `DiagramRequest.style` is a field of
+  Swift-DiagramKit (0.3.1, a compatible addition; 0.4.0 would not resolve
+  next to the `0.3.0..<0.4.0` pins of Swift-Plot and
+  Swift-Composition-Graphics). The style is part of the request, so it is
+  part of `DiagramRenderKey` without a `resources` entry.
+- `DiagramStyle(roles:)` maps the projection's DTCG roles onto the document
+  style; `Projector.documentStyle(theme:)` serves raw sources, and projected
+  requests carry the same style. Values `DiagramStyle.validate()` would reject
+  are dropped, not thrown. Plot and the composition engines ignore
+  `style`; the Plot recipe already writes the theme into its source.
+- Recipes (round 2): `RecipeBook.bundled()` reads every
+  `<specimen>.<engine>.liquid` in `Resources/Recipes`. Seven more specimens
+  project onto Vega-Lite, ECharts and Plot: stacked-absolute-column,
+  vertical-category-column, horizontal-ranked-bar, numeric-multiseries-line,
+  zero-baseline-area, categorical-heatmap, and radial-part-to-whole (Vega-Lite
+  and ECharts only; Plot has no arc mark). Ranking is done in the recipe, so
+  every engine gets the same explicit category list; equal values keep the
+  declared order. Rows whose category is missing from `categoryOrder` are left
+  out. Heatmaps ramp from the stroke role to the first palette color (the
+  candidate themes set `areaFill` to the first palette color). Plot's ramp
+  legend takes 55 pt, which the heatmap recipe subtracts. The CLI takes
+  `--allow-rounding <path,...>`; without it the catalogue example of
+  radial-part-to-whole (`innerRadius` 0.35) is refused as inexact.
+  Checked on Linux by projection tests and by rendering every projected
+  source with the pinned upstream versions (vega 6.4.0, vega-lite 6.5.0,
+  echarts 6.1.0, Swift-Plot's engine script): all 640 × 360 pt.
 
 - Renderer releases: Mermaid 0.4.2, ECharts 0.3.0, Vega-Lite 0.2.0, AntV
   0.2.0 and PlantUML 0.2.0. ECharts and Vega-Lite draw without WebKit (PDF
@@ -243,8 +271,10 @@ run uploads them as `evidence-apple` and `evidence-linux`.
 - **Capabilities in the contract** (Swift-DiagramKit): `BackendCapability`
   and the unavailable/invalid distinction live in `DiagramRuntime` today
   because `DiagramError.unsupportedLanguage` cannot say why.
-- **Typed style capabilities** ([Swift-Diagrams#8](https://github.com/ThorFuchs/Swift-Diagrams/issues/8))
-  before any raw-source styling.
+- **Typed style capabilities** ([Swift-Diagrams#8](https://github.com/ThorFuchs/Swift-Diagrams/issues/8)):
+  drawing styles and Paint overrides. The resolved document style
+  (`DiagramStyle`) is settled; named diagram roles (axis, legend, palette,
+  background) are requested in Swift-DesignTokens CT-D01.
 
 Not touched here: releases, downstream pins, retirement of Swift-Diagrams and
 writes to other repositories.

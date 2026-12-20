@@ -1,0 +1,47 @@
+{%- comment -%}
+keyed-measures/bar/vertical-category-column → Vega-Lite 5.
+One bar per category in the first palette colour; categories in declared order or ranked by value
+(parameters.order), ties in declared order. Optional zero rule.
+{%- endcomment -%}
+{%- comment -%} Rows in declared category order, then ranked by value; equal values keep the declared order. {%- endcomment -%}
+{%- assign ordered = data | where: "__none__" -%}
+{%- for category in context.categoryOrder -%}
+  {%- assign hit = data | where: "category", category -%}
+  {%- assign ordered = ordered | concat: hit -%}
+{%- endfor -%}
+{%- if parameters.order == "ascending" -%}
+  {%- assign ranked = ordered | sort: "value" -%}
+{%- elsif parameters.order == "descending" -%}
+  {%- assign ranked = ordered | reverse | sort: "value" | reverse -%}
+{%- else -%}
+  {%- assign ranked = ordered -%}
+{%- endif -%}
+{%- assign domain = ranked | map: "category" -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ ranked | to_json }}},
+  "layer": [
+    {"mark": {"type": "bar", "color": {{ style.palette | first | to_json }}},
+     "encoding": {
+       "x": {"field": "category", "type": "nominal", "sort": {{ domain | to_json }}, "title": null, "axis": {"labelAngle": 0}},
+       "y": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }}, "scale": {"zero": true}, "axis": {"grid": {{ parameters.grid }}}}
+     }}{% if parameters.showZeroRule %},
+    {"mark": {"type": "rule", "color": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}, "encoding": {"y": {"datum": 0}}}{% endif %}
+  ],
+  "config": {
+    "font": {{ style.fontFamily | to_json }},
+    "view": {"stroke": null},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }}}
+  }
+}

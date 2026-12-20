@@ -1,0 +1,39 @@
+{%- comment -%}
+indexed-grids/heatmap-records/categorical-heatmap → ECharts 5 option.
+A heatmap on two category axes, rows and columns in first-appearance order (rows top to bottom);
+a continuous visual map from the stroke colour to the first palette colour over the data's range.
+{%- endcomment -%}
+{%- assign rows = data | map: "row" | uniq -%}
+{%- assign columns = data | map: "column" | uniq -%}
+{%- assign byValue = data | sort: "value" -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "color": {{ style.palette | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "grid": {"left": 8, "right": 16, "top": 32, "bottom": {% if parameters.showLegend %}56{% else %}8{% endif %}, "containLabel": true},
+  "xAxis": {"type": "category", "position": "top", "data": {{ columns | to_json }}, "splitArea": {"show": false},
+            "axisLine": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
+            "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}},
+  "yAxis": {"type": "category", "inverse": true, "data": {{ rows | to_json }}, "splitArea": {"show": false},
+            "axisLine": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
+            "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}},
+  "visualMap": {"show": {{ parameters.showLegend }}, "type": "continuous", "calculable": false,
+                "min": {{ byValue.first.value | to_json }}, "max": {{ byValue.last.value | to_json }},
+                "orient": "horizontal", "left": "center", "bottom": 0, "text": [{{ context.unit | to_json }}, ""],
+                "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+                "inRange": {"color": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}]}},
+  "series": [
+    {
+      "type": "heatmap",
+      "name": {{ context.unit | to_json }},
+      "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": {{ style.strokeWidth }}},
+      "data": [
+      {%- for cell in data -%}
+        [{{ cell.column | to_json }}, {{ cell.row | to_json }}, {{ cell.value | to_json }}]{%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+      ]
+    }
+  ]
+}

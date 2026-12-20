@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+import Diagrams
+
+/// How the adapters turn a request's ``DiagramStyle`` into engine options.
+extension DiagramStyle {
+    /// The font family as a CSS list with a generic fallback, such as
+    /// `"Source Serif 4", system-ui, sans-serif`.
+    var cssFontFamily: String? {
+        fontFamily.map { "\"\($0)\", system-ui, sans-serif" }
+    }
+
+    /// The background the diagram is drawn on, for mixing tints: the style's,
+    /// or white or black for the appearance.
+    func paper(for appearance: DiagramAppearance) -> DiagramColor {
+        background ?? (appearance == .dark ? DiagramColor(red: 0, green: 0, blue: 0)
+                                           : DiagramColor(red: 255, green: 255, blue: 255))
+    }
+
+    /// `color` mixed into `base` by `amount` (0 = base, 1 = color), opaque.
+    static func mix(_ color: DiagramColor, into base: DiagramColor, amount: Double) -> DiagramColor {
+        func channel(_ a: UInt8, _ b: UInt8) -> UInt8 {
+            UInt8((Double(b) + (Double(a) - Double(b)) * amount).rounded())
+        }
+        return DiagramColor(red: channel(color.red, base.red), green: channel(color.green, base.green),
+                            blue: channel(color.blue, base.blue))
+    }
+}

@@ -31,24 +31,34 @@ public final class PlantUMLDiagramEngine: DiagramEngine {
         PlantUMLOptions(dark: request.appearance == .dark, idPrefix: request.idPrefix)
     }
 
+    /// The style as `skinparam` lines after the `@start` line, if any.
+    func styleInjection(for request: DiagramRequest) -> StyleInjection? {
+        request.style?.plantUMLInjection(for: request.source)
+    }
+
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
+        try request.style?.validate()
+        let injection = styleInjection(for: request)
         do {
-            let artwork = try await renderer.render(request.source, options: options(for: request))
+            let source = injection?.apply(to: request.source) ?? request.source
+            let artwork = try await renderer.render(source, options: options(for: request))
             return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,
                                   width: artwork.size.width, height: artwork.size.height,
                                   baseline: artwork.baseline, engineVersion: artwork.engineVersion)
         } catch let error as PlantUMLError {
-            throw DiagramError(error)
+            throw DiagramError(error).restored(by: injection)
         }
     }
 
     public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
-        renderer.cached(request.source, options: options(for: request)).map { result in
+        let injection = styleInjection(for: request)
+        let source = injection?.apply(to: request.source) ?? request.source
+        return renderer.cached(source, options: options(for: request)).map { result in
             result.map { artwork in
                 DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,
                                width: artwork.size.width, height: artwork.size.height,
                                baseline: artwork.baseline, engineVersion: artwork.engineVersion)
-            }.mapError(DiagramError.init(any:))
+            }.mapError { DiagramError(any: $0).restored(by: injection) }
         }
     }
 

@@ -27,8 +27,12 @@ public final class GraphvizDiagramEngine: DiagramEngine {
     public init() {}
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
-        let source = request.source, language = request.language
-        let layout = Self.layout(in: source)
+        try request.style?.validate()
+        let language = request.language
+        let layout = Self.layout(in: request.source)
+        // The style as graph, node and edge defaults after the opening brace.
+        let injection = request.style?.graphvizInjection(for: request.source)
+        let source = injection?.apply(to: request.source) ?? request.source
         return try await Task.detached(priority: .userInitiated) {
             do {
                 let drawing = try GraphvizEngine().svg(source, options: GraphvizOptions(layout: layout))
@@ -38,7 +42,7 @@ public final class GraphvizDiagramEngine: DiagramEngine {
                                       width: pdf.size.width, height: pdf.size.height,
                                       engineVersion: Self.descriptor.engineVersion)
             } catch let error as GraphvizError {
-                throw DiagramError(error)
+                throw DiagramError(error).restored(by: injection)
             }
         }.value
     }

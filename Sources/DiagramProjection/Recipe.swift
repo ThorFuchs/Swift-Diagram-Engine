@@ -42,20 +42,19 @@ public struct RecipeBook: Sendable {
         self.recipes = recipes
     }
 
-    /// The recipes bundled with this module. A recipe file is named
-    /// `<specimen>.<engine>.liquid`.
+    /// The recipes bundled with this module: every `<specimen>.<engine>.liquid`
+    /// file in its `Recipes` folder.
     public static func bundled() throws -> RecipeBook {
-        let names = [
-            "grouped-column.vega-lite",
-            "grouped-column.echarts",
-            "grouped-column.plot",
-        ]
-        return try RecipeBook(names.map { name in
-            guard let url = Bundle.module.url(forResource: name, withExtension: "liquid", subdirectory: "Resources/Recipes")
-                ?? Bundle.module.url(forResource: name, withExtension: "liquid") else {
-                throw ProjectionError.missingResource("\(name).liquid")
-            }
-            let parts = name.split(separator: ".", maxSplits: 1).map(String.init)
+        guard let folder = Bundle.module.url(forResource: "Recipes", withExtension: nil, subdirectory: "Resources")
+            ?? Bundle.module.url(forResource: "Recipes", withExtension: nil) else {
+            throw ProjectionError.missingResource("Recipes")
+        }
+        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "liquid" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        return try RecipeBook(files.map { url in
+            let parts = url.deletingPathExtension().lastPathComponent.split(separator: ".", maxSplits: 1).map(String.init)
+            guard parts.count == 2 else { throw ProjectionError.missingResource(url.lastPathComponent) }
             return try Recipe(specimen: parts[0], engine: parts[1], source: String(decoding: Data(contentsOf: url), as: UTF8.self))
         })
     }
