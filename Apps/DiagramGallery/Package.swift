@@ -23,6 +23,9 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
+        // Not imported here; pins the engine's DesignTokens to the CT-D01 candidate of the shared
+        // Wave 2 graph (Swift-Typography#22) instead of release 0.2.x.
+        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", revision: "4954e2b57a21360fd45c06bb8536d7062b1539aa"),
         // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
     ],
