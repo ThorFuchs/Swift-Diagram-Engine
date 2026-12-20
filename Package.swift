@@ -69,6 +69,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -88,6 +89,9 @@ let package = Package(
                 // Native Swift on CoreGraphics: widget markup and R0 composition requests.
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
+                // CoreText and CryptoKit: calendars and clocks on macOS and iOS (the package declares no visionOS).
+                .product(name: "TemporalDiagrams", package: "Swift-Temporal-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),
         .target(

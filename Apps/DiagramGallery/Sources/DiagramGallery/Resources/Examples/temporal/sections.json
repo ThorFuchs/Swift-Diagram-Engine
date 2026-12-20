@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "title": "Days and weeks",
+      "symbol": "calendar.day.timeline.left",
+      "examples": [
+        {
+          "file": "day-card.temporal.json",
+          "title": "Leap day",
+          "summary": "A day card for 29 February 2024, in French, in the monochrome theme.",
+          "size": [
+            480,
+            440
+          ]
+        },
+        {
+          "file": "week-grid.temporal.json",
+          "title": "Week 51",
+          "summary": "ISO week 2026-W51 as a grid, with entries on three days.",
+          "size": [
+            1240,
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Months",
+      "symbol": "calendar",
+      "examples": [
+        {
+          "file": "month-grid.temporal.json",
+          "title": "December",
+          "summary": "December 2026 as a month grid, with a highlighted day and two ranges.",
+          "size": [
+            800,
+            480
+          ]
+        },
+        {
+          "file": "month-folio.temporal.json",
+          "title": "Dezember",
+          "summary": "December 2026 as a folio with entries, in German, in the editorial theme.",
+          "size": [
+            800,
+            590
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quarters and years",
+      "symbol": "calendar.badge.clock",
+      "examples": [
+        {
+          "file": "quarter.temporal.json",
+          "title": "Fourth quarter",
+          "summary": "2026-Q4 with annotated days, in the botanical theme.",
+          "size": [
+            900,
+            410
+          ]
+        },
+        {
+          "file": "fiscal-year.temporal.json",
+          "title": "Fiscal year 2027",
+          "summary": "A fiscal year starting in April, named by its end year, in the modernist theme.",
+          "size": [
+            900,
+            1200
+          ]
+        }
+      ]
+    }
+  ]
+}

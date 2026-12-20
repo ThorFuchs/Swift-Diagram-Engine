@@ -10,7 +10,7 @@ import DiagramEngines
 /// the engine's standard registry, the same path every other host takes.
 /// ``available`` lists the engines this build links.
 public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
-    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition
+    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal
 
     public var id: Self { self }
 
@@ -30,6 +30,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .antv: .g2
         case .plot: DiagramLanguage(id: "observable-plot")!
         case .composition: DiagramLanguage(id: "composition")!
+        case .temporal: DiagramLanguage(id: "temporal")!
         }
     }
 
@@ -55,6 +56,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .antv: "AntV G2"
         case .plot: "Observable Plot"
         case .composition: "Composition"
+        case .temporal: "Temporal"
         }
     }
 
@@ -69,6 +71,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .antv: "Expressive charts, from a JSON G2 specification."
         case .plot: "Marks, scales and transforms in the style of Observable Plot, from JSON."
         case .composition: "Cards, boards and figures composed natively, from a JSON request."
+        case .temporal: "Calendars for a day, a week, a month, a quarter or a year, from a JSON document."
         }
     }
 
@@ -83,6 +86,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .antv: "Swift-AntV"
         case .plot: "Swift-Plot"
         case .composition: "Swift-Composition-Graphics"
+        case .temporal: "Swift-Temporal-Graphics"
         }
     }
 
@@ -97,6 +101,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .antv: "chart.line.uptrend.xyaxis"
         case .plot: "chart.dots.scatter"
         case .composition: "rectangle.3.group"
+        case .temporal: "calendar"
         }
     }
 
@@ -111,6 +116,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .antv: .purple
         case .plot: .teal
         case .composition: .indigo
+        case .temporal: .brown
         }
     }
 
@@ -120,7 +126,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mermaid"
         case .plantuml: "plantuml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal: "json"
         }
     }
 
@@ -130,7 +136,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mmd"
         case .plantuml: "puml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal: "json"
         }
     }
 
@@ -224,6 +230,15 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
               "style": {"variant": "plain"}
             }
             """
+        case .temporal:
+            """
+            {
+              "profile": "calendar.month-grid",
+              "period": "2026-12",
+              "locale": "en_GB",
+              "highlight": {"days": ["2026-12-24"]}
+            }
+            """
         }
     }
 
@@ -237,6 +252,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
             candidates = [.plot]
         } else if lower.hasSuffix(".composition.json") {
             candidates = [.composition]
+        } else if lower.hasSuffix(".temporal.json") {
+            candidates = [.temporal]
         } else {
             switch (lower as NSString).pathExtension {
             case "mmd", "mermaid": candidates = [.mermaid]
@@ -249,8 +266,11 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         return candidates.first(where: \.isAvailable)
     }
 
-    /// Tells Vega-Lite, ECharts, G2, Plot and composition specifications apart.
+    /// Tells Vega-Lite, ECharts, G2, Plot, composition and temporal specifications apart.
     static func jsonEngine(_ source: String) -> GalleryEngine {
+        if source.contains("\"profile\"") && source.contains("\"calendar.") {
+            return .temporal
+        }
         if source.contains("\"profile\"") && source.contains("\"schemaVersion\"") {
             return .composition
         }
