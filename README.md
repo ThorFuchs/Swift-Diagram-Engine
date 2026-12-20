@@ -44,7 +44,24 @@ let input = ProjectionInput(selector: ProfileSelector("keyed-measures/bar/groupe
                             data: data, context: context, theme: ["theme": "midnight"])
 let projection = try await projector.project(input, engine: "vega-lite")
 let chart = try await runtime.render(projection.request)   // same runtime, same registry
+
+// 3. Data first: which profiles fit one dataset, then any of them.
+let dataset = try Dataset(data: rowsJSON, context: contextJSON,
+                          qualifications: DataQualifications(additive: true))
+let selection = projector.select(dataset, support: RenderSupport(runtime: runtime))
+for candidate in selection.candidates {
+    print(candidate.selector, candidate.suitability, candidate.violations, candidate.missing)
+}
+let stacked = try await projector.project(dataset, as: ProfileSelector("keyed-measures/bar/stacked-absolute-column")!,
+                                          engine: "echarts", theme: ["theme": "editorial"])
 ```
+
+Selection and projection share one rule set (`Catalog.checkSemantics`):
+duplicate or missing category/segment pairs, values outside the domain and
+unconfirmed additivity are reported with a path and a possible correction.
+Suitability, missing facts, recipe availability and local rendering are
+separate fields. Projection refuses what selection called unsuitable and
+lists open questions and defaulted parameters on the `Projection`.
 
 A failure is a `DiagramRenderError` that keeps the request: `.unavailable`
 (no backend here: not registered, not linked, or not built for this platform),
@@ -57,6 +74,7 @@ obsolete.
 diagram-engine capabilities
 diagram-engine render flow.mmd --format svg --output flow.svg
 diagram-engine project keyed-measures/bar/grouped-column --engine echarts --theme editorial --output chart.pdf
+diagram-engine select --data rows.json --context context.json --additive yes
 ```
 
 ## Platforms
@@ -73,6 +91,9 @@ itself as unavailable on this platform.
 `CoreClient` (only `Diagrams` and `DiagramRuntime`, with its own engine),
 `StandardClient` (both reference paths, run from outside the checkout) and
 `BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
+`DatasetClient` runs the data-first path without UI: it selects views for a
+data and context file, projects every usable view onto every recipe in both
+themes, checks each source and draws what this platform renders.
 
 ## Gallery
 
