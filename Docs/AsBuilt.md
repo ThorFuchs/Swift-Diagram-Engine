@@ -249,6 +249,12 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   source with the pinned upstream versions (vega 6.4.0, vega-lite 6.5.0,
   echarts 6.1.0, Swift-Plot's engine script): all 640 × 360 pt.
 
+- Renderer releases: Mermaid 0.4.2, ECharts 0.3.0, Vega-Lite 0.2.0, AntV
+  0.2.0 and PlantUML 0.2.0. ECharts and Vega-Lite draw without WebKit (PDF
+  through VectorKit on every platform); AntV and PlantUML run on
+  DiagramKitWeb; PlantUML and AntV SVG attribute order changed, drawings did
+  not.
+
 ## Shared contract decisions needed
 
 - **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and

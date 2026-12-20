@@ -1,0 +1,9 @@
+swimlane-beta LR
+    subgraph Guest
+      Lost[Report lost item]
+      Collect[Collect item]
+    end
+    subgraph Desk
+      Search[Search the box]
+    end
+    Lost --> Search --> Collect

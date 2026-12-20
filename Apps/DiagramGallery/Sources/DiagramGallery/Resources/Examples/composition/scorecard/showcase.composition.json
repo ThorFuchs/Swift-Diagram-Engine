@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.scorecard",
+  "input": {
+    "title": "Neutral",
+    "scores": [
+      {
+        "id": "a",
+        "title": "Temperature",
+        "actual": -2,
+        "target": 0,
+        "direction": "neutral",
+        "unit": "°C"
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "showDelta": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

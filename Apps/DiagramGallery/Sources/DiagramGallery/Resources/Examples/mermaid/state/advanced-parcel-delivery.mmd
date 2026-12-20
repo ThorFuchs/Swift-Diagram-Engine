@@ -1,0 +1,31 @@
+stateDiagram-v2
+    [*] --> Registered
+    Registered --> InTransit : picked up
+
+    state InTransit {
+        direction LR
+        [*] --> Sorting
+        Sorting --> OnTruck : loaded
+        OnTruck --> Sorting : next hub
+        OnTruck --> [*] : out for delivery
+    }
+
+    InTransit --> attempt
+    state attempt <<choice>>
+    attempt --> Delivered : recipient home
+    attempt --> Locker : nobody home
+    Locker --> Delivered : collected
+    Locker --> Returned : 7 days pass
+
+    state Delivered {
+        [*] --> Signed
+        --
+        [*] --> PhotoTaken
+    }
+
+    Delivered --> [*]
+    Returned --> [*]
+    note right of Locker
+        Recipient gets a code
+        by text message
+    end note

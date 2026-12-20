@@ -1,0 +1,20 @@
+{
+ "axis": null,
+ "height": 160,
+ "marginRight": 60,
+ "marks": [
+  {
+   "mark": "tree",
+   "data": [
+    "chart/mark/dot",
+    "chart/mark/bar",
+    "chart/scale/x",
+    "chart/scale/color"
+   ],
+   "options": {}
+  }
+ ],
+ "marginLeft": 40,
+ "marginTop": 10,
+ "marginBottom": 10
+}

@@ -1,0 +1,22 @@
+gantt
+    title Open-source library 2.0
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    excludes weekends
+    todayMarker off
+
+    section Plan
+    Collect feedback        :done, fb, 2025-03-03, 5d
+    Write the roadmap       :done, rm, after fb, 3d
+    Roadmap approved        :milestone, m1, after rm, 0d
+
+    section Build
+    New parser              :crit, active, parser, after m1, 10d
+    Plugin API              :api, after m1, 8d
+    Migration guide         :guide, after api, 4d
+
+    section Release
+    Beta                    :milestone, beta, after parser, 0d
+    Community testing       :crit, test, after beta, 5d
+    Fix reported bugs       :fix, after beta, 6d
+    2.0 release             :milestone, after test fix, 0d

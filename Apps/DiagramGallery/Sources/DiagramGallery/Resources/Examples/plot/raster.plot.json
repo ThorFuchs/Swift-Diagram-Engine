@@ -1,0 +1,442 @@
+{
+ "color": {
+  "scheme": "viridis",
+  "legend": true
+ },
+ "data": {
+  "penguins": [
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 35.0,
+    "bill_depth": 14.1,
+    "body_mass": 5266
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 44.2,
+    "bill_depth": 17.3,
+    "body_mass": 3656
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 35.9,
+    "bill_depth": 18.4,
+    "body_mass": 5037
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 53.7,
+    "bill_depth": 16.1,
+    "body_mass": 4558
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 51.6,
+    "bill_depth": 13.3,
+    "body_mass": 3160
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 45.6,
+    "bill_depth": 18.4,
+    "body_mass": 3023
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length": 42.7,
+    "bill_depth": 13.5,
+    "body_mass": 4252
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Torgersen",
+    "bill_length": 48.7,
+    "bill_depth": 17.7,
+    "body_mass": 5791
+   },
+   {
+    "species": "Gentoo",
+    "island": "Torgersen",
+    "bill_length": 51.9,
+    "bill_depth": 17.2,
+    "body_mass": 3275
+   },
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 48.1,
+    "bill_depth": 16.3,
+    "body_mass": 5103
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 53.2,
+    "bill_depth": 19.1,
+    "body_mass": 3787
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 35.9,
+    "bill_depth": 18.9,
+    "body_mass": 3984
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 47.7,
+    "bill_depth": 19.1,
+    "body_mass": 5973
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 42.3,
+    "bill_depth": 15.0,
+    "body_mass": 5947
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 49.5,
+    "bill_depth": 19.0,
+    "body_mass": 4954
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length": 36.5,
+    "bill_depth": 18.1,
+    "body_mass": 5654
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Torgersen",
+    "bill_length": 40.5,
+    "bill_depth": 16.5,
+    "body_mass": 5299
+   },
+   {
+    "species": "Gentoo",
+    "island": "Torgersen",
+    "bill_length": 44.6,
+    "bill_depth": 14.9,
+    "body_mass": 3824
+   },
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 42.2,
+    "bill_depth": 14.3,
+    "body_mass": 4459
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 53.0,
+    "bill_depth": 20.3,
+    "body_mass": 3181
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 53.1,
+    "bill_depth": 17.0,
+    "body_mass": 4548
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 41.4,
+    "bill_depth": 20.9,
+    "body_mass": 4481
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 40.3,
+    "bill_depth": 13.7,
+    "body_mass": 5843
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 36.5,
+    "bill_depth": 17.0,
+    "body_mass": 4152
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length": 40.5,
+    "bill_depth": 20.3,
+    "body_mass": 4589
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Torgersen",
+    "bill_length": 44.3,
+    "bill_depth": 20.5,
+    "body_mass": 3150
+   },
+   {
+    "species": "Gentoo",
+    "island": "Torgersen",
+    "bill_length": 50.2,
+    "bill_depth": 19.2,
+    "body_mass": 5483
+   },
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 37.5,
+    "bill_depth": 13.1,
+    "body_mass": 5065
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 52.4,
+    "bill_depth": 18.0,
+    "body_mass": 5208
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 49.5,
+    "bill_depth": 21.0,
+    "body_mass": 5665
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 39.7,
+    "bill_depth": 15.5,
+    "body_mass": 4053
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 45.3,
+    "bill_depth": 17.7,
+    "body_mass": 5537
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 43.2,
+    "bill_depth": 19.7,
+    "body_mass": 3807
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length": 43.3,
+    "bill_depth": 17.3,
+    "body_mass": 4403
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Torgersen",
+    "bill_length": 40.7,
+    "bill_depth": 14.4,
+    "body_mass": 3461
+   },
+   {
+    "species": "Gentoo",
+    "island": "Torgersen",
+    "bill_length": 46.4,
+    "bill_depth": 19.4,
+    "body_mass": 3099
+   },
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 45.7,
+    "bill_depth": 17.0,
+    "body_mass": 5866
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 50.0,
+    "bill_depth": 17.4,
+    "body_mass": 5672
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 47.5,
+    "bill_depth": 19.7,
+    "body_mass": 3479
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 39.3,
+    "bill_depth": 18.7,
+    "body_mass": 3391
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 36.8,
+    "bill_depth": 15.2,
+    "body_mass": 3008
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 43.3,
+    "bill_depth": 13.2,
+    "body_mass": 5129
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length": 53.8,
+    "bill_depth": 14.9,
+    "body_mass": 3542
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Torgersen",
+    "bill_length": 41.4,
+    "bill_depth": 20.1,
+    "body_mass": 4956
+   },
+   {
+    "species": "Gentoo",
+    "island": "Torgersen",
+    "bill_length": 38.0,
+    "bill_depth": 18.5,
+    "body_mass": 4157
+   },
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 42.8,
+    "bill_depth": 17.0,
+    "body_mass": 3442
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 46.7,
+    "bill_depth": 19.8,
+    "body_mass": 4770
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 54.1,
+    "bill_depth": 17.4,
+    "body_mass": 3444
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 54.7,
+    "bill_depth": 16.3,
+    "body_mass": 3425
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 46.3,
+    "bill_depth": 15.0,
+    "body_mass": 4465
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 44.3,
+    "bill_depth": 20.7,
+    "body_mass": 3378
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length": 39.0,
+    "bill_depth": 15.6,
+    "body_mass": 4887
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Torgersen",
+    "bill_length": 37.5,
+    "bill_depth": 18.2,
+    "body_mass": 4864
+   },
+   {
+    "species": "Gentoo",
+    "island": "Torgersen",
+    "bill_length": 51.1,
+    "bill_depth": 15.0,
+    "body_mass": 4429
+   },
+   {
+    "species": "Adelie",
+    "island": "Biscoe",
+    "bill_length": 42.8,
+    "bill_depth": 14.6,
+    "body_mass": 3085
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Biscoe",
+    "bill_length": 53.0,
+    "bill_depth": 16.4,
+    "body_mass": 3426
+   },
+   {
+    "species": "Gentoo",
+    "island": "Biscoe",
+    "bill_length": 53.9,
+    "bill_depth": 16.3,
+    "body_mass": 3393
+   },
+   {
+    "species": "Adelie",
+    "island": "Dream",
+    "bill_length": 52.7,
+    "bill_depth": 13.7,
+    "body_mass": 3486
+   },
+   {
+    "species": "Chinstrap",
+    "island": "Dream",
+    "bill_length": 36.4,
+    "bill_depth": 15.9,
+    "body_mass": 3759
+   },
+   {
+    "species": "Gentoo",
+    "island": "Dream",
+    "bill_length": 37.7,
+    "bill_depth": 19.3,
+    "body_mass": 4365
+   }
+  ]
+ },
+ "marks": [
+  {
+   "mark": "raster",
+   "data": "penguins",
+   "options": {
+    "x": "bill_length",
+    "y": "bill_depth",
+    "fill": "body_mass",
+    "interpolate": "nearest"
+   }
+  }
+ ]
+}

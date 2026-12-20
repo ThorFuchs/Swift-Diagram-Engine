@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.scorecard",
+  "input": {
+    "title": "Quality",
+    "scores": [
+      {
+        "id": "a",
+        "title": "Latency",
+        "actual": 8,
+        "target": 10,
+        "direction": "lower",
+        "unit": "ms"
+      },
+      {
+        "id": "b",
+        "title": "Pass",
+        "actual": 5,
+        "target": 5,
+        "direction": "higher"
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "showDelta": true
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor Rider
+    box Phone
+        participant App
+    end
+    box Cloud
+        participant API as Ride service
+        participant Pay as Payments
+    end
+    participant Dock as Bike dock
+
+    Rider->>App: Scan the dock code
+    App->>+API: Start ride (dock 42)
+    API->>+Pay: Hold deposit
+    alt card accepted
+        Pay-->>API: Hold confirmed
+    else card declined
+        Pay-->>API: Declined
+        API-->>App: Ask for another card
+    end
+    deactivate Pay
+    API->>Dock: Release bike
+    Dock-->>API: Bike released
+    API-->>-App: Ride started
+    Note over Rider,Dock: The ride timer starts when the lock opens
+    loop every minute
+        App->>API: Location update
+    end
+    opt rider ends early
+        Rider->>App: End ride
+    end

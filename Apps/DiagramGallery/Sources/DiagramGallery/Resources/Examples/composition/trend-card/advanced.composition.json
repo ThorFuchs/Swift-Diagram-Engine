@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.trend-card",
+  "input": {
+    "title": "Volume",
+    "observations": [
+      {
+        "label": "0",
+        "value": 8
+      },
+      {
+        "label": "1",
+        "value": 1
+      },
+      {
+        "label": "2",
+        "value": 7
+      },
+      {
+        "label": "3",
+        "value": 3
+      },
+      {
+        "label": "4",
+        "value": 12
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "lineMode": "step-after",
+    "showEndpoints": true
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

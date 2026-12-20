@@ -1,0 +1,49 @@
+classDiagram
+    direction LR
+    namespace Kitchen {
+        class Recipe {
+            +String title
+            +int servings
+            +List~Step~ steps
+            +scale(int servings) Recipe
+            +totalTime() Duration
+        }
+        class Step {
+            +int order
+            +String instruction
+            +Duration? timer
+        }
+        class Ingredient {
+            <<abstract>>
+            +String name
+            +Quantity amount
+            +isVegan()* bool
+        }
+    }
+    class Produce {
+        +Season season
+        +isVegan() bool
+    }
+    class Dairy {
+        +bool lactoseFree
+        +isVegan() bool
+    }
+    class Season {
+        <<enumeration>>
+        SPRING
+        SUMMER
+        AUTUMN
+        WINTER
+    }
+    class Shareable {
+        <<interface>>
+        +shareLink() String
+    }
+
+    Recipe "1" *-- "1..*" Step : contains
+    Recipe "1" o-- "*" Ingredient : uses
+    Ingredient <|-- Produce
+    Ingredient <|-- Dairy
+    Produce ..> Season
+    Shareable <|.. Recipe
+    note for Recipe "Scaling keeps the step order\nand rounds quantities sensibly"

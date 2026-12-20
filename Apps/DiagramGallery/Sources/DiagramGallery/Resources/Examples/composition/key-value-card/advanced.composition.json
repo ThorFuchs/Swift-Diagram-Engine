@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.key-value-card",
+  "input": {
+    "title": "Record",
+    "fields": [
+      {
+        "key": "market",
+        "label": "Market",
+        "value": "Enterprise"
+      },
+      {
+        "key": "active",
+        "label": "Active",
+        "value": true
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "labelPosition": "above"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

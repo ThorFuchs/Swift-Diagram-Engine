@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.range-card",
+  "input": {
+    "title": "Temperature",
+    "domainMin": -20,
+    "domainMax": 20,
+    "lower": -10,
+    "upper": 4,
+    "reference": -2,
+    "unit": "°C"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "orientation": "vertical"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

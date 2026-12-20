@@ -1,0 +1,18 @@
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "15px", "primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#312E81", "lineColor": "#64748B"}}}%%
+usecase-beta
+    direction LR
+    actor Reader("Reader")
+    actor Editor("Editor")
+    systemBoundary "Story Studio"
+      Browse("Browse stories")
+      Save("Save a favourite")
+      Listen("Listen to the audio version")
+      Curate("Curate a collection")
+      Publish("Publish a collection")
+    end
+    Reader --> Browse
+    Reader --> Save
+    Reader --> Listen
+    Editor --> Curate
+    Editor --> Publish
+    Curate ..> : include Browse

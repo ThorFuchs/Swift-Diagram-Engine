@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.trend-card",
+  "input": {
+    "title": "Visits",
+    "observations": [
+      {
+        "label": "Mon",
+        "value": 10
+      },
+      {
+        "label": "Tue",
+        "value": 16
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

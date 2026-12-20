@@ -1,0 +1,17 @@
+agentflow-beta TB
+    flow guide["Story review assistant"]
+        draft["Read the draft"]@{ shape: input }
+        style_guide["House style guide"]@{ shape: refdoc }
+        review["Look for clarity"]@{ shape: task }
+        names["Check character names"]@{ shape: tool }
+        tone["Check reading level"]@{ shape: tool }
+        ready["Ready to share?"]@{ shape: decision }
+        notes["Write gentle notes"]@{ shape: task }
+        share["Send to the editor"]@{ shape: action }
+        draft --> review
+        style_guide -- informs --> review
+        review --> names & tone
+        names & tone --> ready
+        ready -- not yet --> notes --> review
+        ready -- yes --> share
+    end

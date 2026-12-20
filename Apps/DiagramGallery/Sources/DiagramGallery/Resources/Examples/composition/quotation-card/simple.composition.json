@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.quotation-card",
+  "input": {
+    "quote": "Clarity is a form of elegance."
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

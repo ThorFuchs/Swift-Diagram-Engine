@@ -1,0 +1,47 @@
+erDiagram
+    direction LR
+    GARDEN ||--|{ PLOT : "is divided into"
+    PLOT |o--o| MEMBER : "is tended by"
+    MEMBER ||--o{ HARVEST : logs
+    PLOT ||--o{ PLANTING : hosts
+    CROP ||--o{ PLANTING : "is planted as"
+    PLANTING ||--o{ HARVEST : yields
+    MEMBER }o..o{ WORK_DAY : "signs up for"
+
+    GARDEN {
+        int id PK
+        string name
+        string neighbourhood
+    }
+    PLOT {
+        int id PK
+        int garden_id FK
+        string code UK "e.g. B-12"
+        float area_m2
+    }
+    MEMBER {
+        int id PK
+        string name
+        date joined
+    }
+    CROP {
+        int id PK
+        string name UK
+        string family "brassica, legume..."
+    }
+    PLANTING {
+        int id PK
+        int plot_id FK
+        int crop_id FK
+        date sown
+    }
+    HARVEST {
+        int id PK
+        int planting_id FK
+        int member_id FK
+        float kg
+    }
+    WORK_DAY {
+        date day PK
+        string task
+    }

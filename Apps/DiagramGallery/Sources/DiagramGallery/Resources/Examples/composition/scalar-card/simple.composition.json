@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.scalar-card",
+  "input": {
+    "title": "Employees",
+    "value": 1280
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {
+    "numberFormat": "integer"
+  },
+  "style": {
+    "variant": "plain"
+  }
+}

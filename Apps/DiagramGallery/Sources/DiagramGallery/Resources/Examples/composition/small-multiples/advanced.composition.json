@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.small-multiples",
+  "input": {
+    "title": "Regions",
+    "panelProfile": "composition.trend-card",
+    "domain": {
+      "minimum": 0,
+      "maximum": 20
+    },
+    "panels": [
+      {
+        "id": "a",
+        "data": {
+          "title": "a",
+          "observations": [
+            {
+              "label": "Jan",
+              "value": 2
+            },
+            {
+              "label": "Feb",
+              "value": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": "b",
+        "data": {
+          "title": "b",
+          "observations": [
+            {
+              "label": "Jan",
+              "value": 4
+            },
+            {
+              "label": "Feb",
+              "value": 6
+            }
+          ]
+        }
+      },
+      {
+        "id": "c",
+        "data": {
+          "title": "c",
+          "observations": [
+            {
+              "label": "Jan",
+              "value": 6
+            },
+            {
+              "label": "Feb",
+              "value": 8
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "columns": 3
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

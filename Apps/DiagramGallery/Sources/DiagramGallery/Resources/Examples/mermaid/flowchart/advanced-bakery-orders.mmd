@@ -1,0 +1,19 @@
+flowchart TB
+    order([Online order received]) --> paid{Payment ok?}
+    paid -- no --> retry[Ask for another card] -.-> paid
+    paid == yes ==> queue[(Order queue)]
+
+    subgraph kitchen [Kitchen]
+        direction LR
+        queue --> dough[Prepare dough] --> proof[Proof 45 min] --> bake[[Bake in oven]]
+    end
+
+    subgraph counter [Front counter]
+        direction LR
+        pack[Box and label] --> pickup{Pickup or delivery?}
+    end
+
+    bake --> pack
+    pickup -->|pickup| shelf[/Pickup shelf/]
+    pickup -->|delivery| courier{{Courier route}}
+    shelf & courier --> done([Order complete])
