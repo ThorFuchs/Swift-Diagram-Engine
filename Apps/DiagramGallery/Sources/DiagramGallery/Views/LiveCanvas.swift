@@ -8,8 +8,10 @@ import SwiftHighlightEditor
 struct LiveCanvas: View {
     let key: DrawingKey
     let store: DrawingStore
-    /// A white page under the drawing.
+    /// A page under the drawing.
     let paper: Bool
+    /// Its colour: white, or the background of the chosen theme.
+    var paperColor: Color = .white
     @State private var shown: Drawing?
 
     private var failure: DrawingFailure? {
@@ -19,7 +21,7 @@ struct LiveCanvas: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             if let shown {
-                Page(paper: paper) {
+                Page(paper: paper, color: paperColor) {
                     PDFCanvas(pdf: shown.pdf, paper: paper)
                 }
                 .padding(20)

@@ -12,7 +12,7 @@ struct ExampleDetail: View {
     private var source: String { model.source(of: example) }
     private var edited: Bool { source != example.source }
     private var key: DrawingKey {
-        DrawingKey(example: example, source: settled ?? source, darkAppearance: colorScheme == .dark)
+        model.key(for: example, source: settled ?? source, darkAppearance: colorScheme == .dark)
     }
     private var drawing: Drawing? {
         if case .drawn(let drawing) = model.store.state(key) { drawing } else { nil }
@@ -23,7 +23,7 @@ struct ExampleDetail: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark))
+            LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark), paperColor: key.paperColor)
                 .frame(minHeight: 260)
             if example.tier != nil || !example.features.isEmpty {
                 features
@@ -62,6 +62,7 @@ struct ExampleDetail: View {
                     model.openInPlayground(source, engine: example.engine)
                 }
                 .help("Continue with this example in the playground")
+                ThemeMenu(model: model, engine: example.engine)
             }
             ToolbarSpacer(.fixed, placement: .primaryAction)
             ToolbarItemGroup(placement: .primaryAction) {

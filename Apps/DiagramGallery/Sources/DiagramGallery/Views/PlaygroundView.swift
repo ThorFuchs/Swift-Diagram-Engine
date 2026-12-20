@@ -67,7 +67,7 @@ struct PlaygroundView: View {
     private var engine: GalleryEngine { model.playgroundEngine }
     private var key: DrawingKey {
         let source = settled.flatMap { $0.engine == engine ? $0.source : nil } ?? model.playgroundSource
-        return DrawingKey(engine: engine, source: source, darkAppearance: colorScheme == .dark)
+        return DrawingKey(engine: engine, source: source, darkAppearance: colorScheme == .dark, look: model.look)
     }
     private var drawing: Drawing? {
         if case .drawn(let drawing) = model.store.state(key) { drawing } else { nil }
@@ -84,7 +84,7 @@ struct PlaygroundView: View {
                 .padding(16)
                 .frame(minWidth: 280, idealWidth: 460)
                 .id(engine)
-            LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark))
+            LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark), paperColor: key.paperColor)
                 .frame(minWidth: 320)
         }
         .background { AuroraBackground(tint: engine.tint).ignoresSafeArea() }
@@ -106,6 +106,9 @@ struct PlaygroundView: View {
                 }
                 .pickerStyle(.menu)
                 .help("The engine that draws the source")
+            }
+            ToolbarItem(placement: .primaryAction) {
+                ThemeMenu(model: model, engine: engine)
             }
             ToolbarSpacer(.fixed, placement: .primaryAction)
             ToolbarItemGroup(placement: .primaryAction) {

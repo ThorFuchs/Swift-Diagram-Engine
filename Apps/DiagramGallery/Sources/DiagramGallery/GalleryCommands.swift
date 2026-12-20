@@ -22,6 +22,26 @@ public struct GalleryCommands: Commands {
                     .keyboardShortcut("p", modifiers: [.command, .shift])
                 Button("Projections") { model?.search = ""; model?.selection = .projections }
                     .keyboardShortcut("k", modifiers: [.command, .shift])
+                Button("Styles") { model?.search = ""; model?.selection = .styles }
+                    .keyboardShortcut("y", modifiers: [.command, .shift])
+                Button("Engine Room") { model?.search = ""; model?.selection = .engineRoom }
+                    .keyboardShortcut("e", modifiers: [.command, .shift])
+                Menu("Theme") {
+                    Button {
+                        model?.theme = nil
+                    } label: {
+                        if model?.theme == nil { Label("Engine Defaults", systemImage: "checkmark") } else { Text("Engine Defaults") }
+                    }
+                    .keyboardShortcut("0", modifiers: [.command, .option])
+                    ForEach(Array((model?.projections.looks ?? []).enumerated()), id: \.element.theme) { index, look in
+                        Button {
+                            model?.theme = look.theme
+                        } label: {
+                            if model?.theme == look.theme { Label(look.title, systemImage: "checkmark") } else { Text(look.title) }
+                        }
+                        .keyboardShortcut(KeyEquivalent(Character(String(min(index + 1, 9)))), modifiers: [.command, .option])
+                    }
+                }
                 Divider()
                 // ⌘1 to ⌘9 go to the first nine engines; the rest have no shortcut.
                 ForEach(Array(GalleryEngine.available.enumerated()), id: \.element) { index, engine in

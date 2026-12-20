@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- Styles: the engine's design-token themes as one switch for the whole
+  gallery. Each theme is resolved into the document style that every request
+  carries, so Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 take on
+  its font, ink, lines, background and palette, and a dark theme draws them
+  dark. The Styles page shows the resolved tokens and every engine's starter
+  under the theme; the example detail and the playground have a Theme menu,
+  and the Theme menu in the menu bar has ⌥⌘0 to ⌥⌘9.
+- Engine Room: every backend's capabilities (linked or why not, engine and
+  upstream versions, platforms, outputs, source format, dark mode, document
+  styles, limitations) beside the runtime's live counters and cache. Each
+  engine's example list shows the same card behind an ⓘ button.
+- Projections show the source each recipe projected, and name every
+  catalogue engine by the gallery's engine.
+- Home: tiles for Styles and the Engine Room, the number of specimens and
+  themes, and Surprise Me, which opens a showcase example at random.
+
 - The gallery moved into the Swift-Diagram-Engine repository as its demo and
   showcase app (`Apps/DiagramGallery`, history kept). It builds against the
   engine in the same checkout and draws every diagram through the engine's

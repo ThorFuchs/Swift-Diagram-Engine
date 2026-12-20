@@ -57,10 +57,10 @@ struct HomeView: View {
 
     private var hero: some View {
         let example = featured[index % featured.count]
-        let key = DrawingKey(example: example, source: model.source(of: example), darkAppearance: colorScheme == .dark)
+        let key = model.key(for: example, darkAppearance: colorScheme == .dark)
         return VStack(spacing: 16) {
             DrawingView(key: key, store: model.store) { drawing in
-                Page(paper: key.paper(darkAppearance: colorScheme == .dark)) {
+                Page(paper: key.paper(darkAppearance: colorScheme == .dark), color: key.paperColor) {
                     PDFThumbnail(pdf: drawing.pdf)
                 }
             }
@@ -87,6 +87,12 @@ struct HomeView: View {
                             .buttonStyle(.glass)
                         Button("Show", systemImage: "arrow.up.right") { model.show(example) }
                             .buttonStyle(.glassProminent)
+                        Button("Surprise Me", systemImage: "dice") {
+                            if let example = model.surprise() { model.show(example) }
+                        }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.glass)
+                        .help("Open a showcase example of any engine at random")
                         Button("Next", systemImage: "chevron.forward") { advance(1) }
                             .labelStyle(.iconOnly)
                             .buttonStyle(.glass)
@@ -112,7 +118,8 @@ struct HomeView: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
                 Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
                 Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
-                Stat(value: "4", label: "ways to export: PDF, SVG, PNG, source", symbol: "square.and.arrow.up.on.square")
+                Stat(value: "\(model.projections.entries.count)", label: "catalogue specimens on several engines", symbol: "square.stack.3d.forward.dottedline")
+                Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for six engines", symbol: "paintpalette")
                 Stat(value: "0", label: "network requests", symbol: "wifi.slash")
             }
         }
@@ -128,6 +135,14 @@ struct HomeView: View {
                 Tile(title: "Projections", symbol: "square.stack.3d.forward.dottedline", tint: .cyan,
                      text: "One catalogue specimen and one payload, projected onto every engine with a recipe and drawn side by side. \(model.projections.entries.count) specimens.") {
                     model.selection = .projections
+                }
+                Tile(title: "Styles", symbol: "paintpalette", tint: .purple,
+                     text: "Pick a design-token theme and watch Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 take it on, all over the gallery.") {
+                    model.selection = .styles
+                }
+                Tile(title: "Engine Room", symbol: "gauge.with.dots.needle.67percent", tint: .gray,
+                     text: "Every backend with its versions, platforms, outputs and limits, and the runtime's renders, joins and cache hits, live.") {
+                    model.selection = .engineRoom
                 }
                 ForEach(model.engines) { engine in
                     Tile(title: engine.title, symbol: engine.symbol, tint: engine.tint,

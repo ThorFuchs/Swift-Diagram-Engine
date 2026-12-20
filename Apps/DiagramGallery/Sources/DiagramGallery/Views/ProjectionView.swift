@@ -26,6 +26,10 @@ import SwiftHighlightEditor
     let entries: [Entry]
     /// The theme contexts the design tokens offer, such as `editorial` and `midnight`.
     let themes: [String]
+    /// Every theme resolved into a document style, in the order of ``themes``.
+    let looks: [DocumentLook]
+    /// The catalogue's engine IDs and the gallery engines that draw them.
+    let catalogueEngines: [String: GalleryEngine]
     var selection: Entry.ID?
     var theme: String
     /// Edited payloads, by specimen.
@@ -44,16 +48,31 @@ import SwiftHighlightEditor
                              data: Self.pretty(specimen.example.data))
             }
             themes = projector.resolver.modifiers["theme"] ?? []
+            looks = themes.compactMap { DocumentLook(theme: $0, projector: projector) }
+            catalogueEngines = Dictionary(projector.catalog.engines.compactMap { engine in
+                engine.language.flatMap(GalleryEngine.init(language:)).map { (engine.id, $0) }
+            }, uniquingKeysWith: { first, _ in first })
         } catch {
             projector = .failure(ProjectionFailure(String(describing: error)))
             entries = []
             themes = []
+            looks = []
+            catalogueEngines = [:]
         }
         selection = entries.first?.id
         theme = themes.first ?? "editorial"
     }
 
     func entry(_ id: Entry.ID?) -> Entry? { entries.first { $0.id == id } }
+
+    /// A theme, resolved into a document style.
+    func look(_ theme: String) -> DocumentLook? { looks.first { $0.theme == theme } }
+
+    /// The gallery engine for a catalogue engine ID, such as `antv-g2`.
+    func galleryEngine(_ catalogueID: String) -> GalleryEngine? { catalogueEngines[catalogueID] }
+
+    /// A catalogue engine ID as the gallery names it.
+    func title(_ catalogueID: String) -> String { galleryEngine(catalogueID)?.title ?? catalogueID }
 
     func data(of entry: Entry) -> String { edits[entry.id] ?? entry.data }
 
@@ -130,7 +149,7 @@ struct ProjectionList: View {
                         Text(entry.selector.description)
                             .font(.caption.monospaced())
                             .foregroundStyle(.secondary)
-                        Text(entry.engines.map(Self.title).joined(separator: " · "))
+                        Text(entry.engines.map(showcase.title).joined(separator: " · "))
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
@@ -155,20 +174,6 @@ struct ProjectionList: View {
         }
         .navigationTitle("Projections")
         .navigationSubtitle("\(showcase.entries.count) specimens")
-    }
-
-    /// A catalogue engine ID as the gallery names it.
-    static func title(_ engineID: String) -> String {
-        switch engineID {
-        case "vega-lite": GalleryEngine.vegalite.title
-        case "echarts": GalleryEngine.echarts.title
-        case "plot": GalleryEngine.plot.title
-        case "g2", "antv": GalleryEngine.antv.title
-        case "mermaid": GalleryEngine.mermaid.title
-        case "graphviz": GalleryEngine.graphviz.title
-        case "plantuml": GalleryEngine.plantuml.title
-        default: engineID
-        }
     }
 }
 
@@ -240,6 +245,7 @@ private struct ProjectionTile: View {
     let data: String
     let theme: String
     @State private var state: TileState?
+    @State private var showsSource = false
 
     private enum TileState {
         case drawn(Projection, Drawing)
@@ -254,7 +260,7 @@ private struct ProjectionTile: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 let galleryEngine = projectedEngine
-                Label(ProjectionList.title(engine), systemImage: galleryEngine?.symbol ?? "square.dashed")
+                Label(model.projections.title(engine), systemImage: galleryEngine?.symbol ?? "square.dashed")
                     .font(.headline)
                     .foregroundStyle(galleryEngine?.tint ?? .secondary)
                 Spacer()
@@ -262,6 +268,17 @@ private struct ProjectionTile: View {
                     Text("\(drawing.milliseconds, format: .number.precision(.fractionLength(0))) ms")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
+                }
+                if let projection {
+                    Button("Projected Source", systemImage: "chevron.left.forwardslash.chevron.right") {
+                        showsSource.toggle()
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .help("Show the source the recipe projected for this engine")
+                    .popover(isPresented: $showsSource, arrowEdge: .bottom) {
+                        ProjectedSource(projection: projection, title: model.projections.title(engine))
+                    }
                 }
                 if let projection, let galleryEngine {
                     Button("Open in Playground", systemImage: "pencil.and.scribble") {
@@ -303,7 +320,7 @@ private struct ProjectionTile: View {
 
     private var projectedEngine: GalleryEngine? {
         projection.flatMap { GalleryEngine(language: $0.request.language) }
-            ?? GalleryEngine.allCases.first { ProjectionList.title(engine) == $0.title }
+            ?? model.projections.galleryEngine(engine)
     }
 
     private func draw() async {
@@ -323,5 +340,31 @@ private struct ProjectionTile: View {
         }
         guard !Task.isCancelled else { return }
         withAnimation(.smooth(duration: 0.2)) { state = result }
+    }
+}
+
+/// The source a recipe projected, read-only, with what the projection chose.
+private struct ProjectedSource: View {
+    let projection: Projection
+    let title: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("\(title) source").font(.headline)
+            Text("\(projection.specimen) · \(projection.request.language.id) · \(projection.request.source.count) characters")
+                .font(.caption.monospaced())
+                .foregroundStyle(.secondary)
+            ScrollView([.vertical, .horizontal]) {
+                Text(projection.request.source)
+                    .font(.system(.callout, design: .monospaced))
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+            }
+            .background(.quaternary.opacity(0.35), in: .rect(cornerRadius: 10))
+            Button("Copy Source", systemImage: "doc.on.doc") { Export.copySource(projection.request.source) }
+        }
+        .padding(16)
+        .frame(width: 520, height: 420)
     }
 }
