@@ -76,8 +76,8 @@ let package = Package(
         // (Swift-Typography PR 21). Revision pins for an isolated integration build only; the root pin
         // of Swift-Typography overrides the 0.1 range that Swift-DesignTokens declares. Return to
         // released versions after the Fonts → Typography → DesignTokens → adapter release train.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "31292f79531943a3ae3f13eb6d407a7428b5addd"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "4bcd8b6f3139499da3eb5e06e46006ae19cfd9ce"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "c12443159e6b4c0c9ab9245833a8816daa023a82"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "7fe48085dbe58ac7c3d7dd234bb8845872b357ac"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
