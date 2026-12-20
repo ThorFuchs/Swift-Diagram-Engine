@@ -53,6 +53,8 @@ struct CatalogueTests {
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"profile": "calendar.month-grid", "period": "2026-12"}"#) == .temporal)
         #expect(GalleryEngine.detect(fileName: "swatches.color.json", source: "{}") == .color)
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"context": {}, "request": {"profile": "color-palette"}}"#) == .color)
+        #expect(GalleryEngine.detect(fileName: "kenya.map.json", source: "{}") == .map)
+        #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"schemaVersion": 1, "preset": {"id": "S02", "version": 1}}"#) == .map)
         #expect(GalleryEngine.detect(fileName: "a.txt", source: "") == nil)
     }
 
