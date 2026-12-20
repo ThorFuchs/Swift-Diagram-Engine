@@ -104,8 +104,8 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
 
     /// The request the gallery sends for a source, in the design-token
     /// theme where one is chosen.
-    public static func request(_ engine: GalleryEngine, source: String, dark: Bool,
-                               hints: RenderHints = .none, look: DocumentLook? = nil) -> DiagramRequest {
+    static func request(_ engine: GalleryEngine, source: String, dark: Bool,
+                        hints: RenderHints = .none, look: DocumentLook? = nil) -> DiagramRequest {
         let size = hints.size.map { DiagramSize(width: $0.width, height: $0.height) } ?? chartSize
         let request = DiagramRequest(language: engine.diagramLanguage, source: source,
                                      appearance: dark ? .dark : .light, chartSize: size)
@@ -114,8 +114,8 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
         return ThemedSource.request(request, roles: look.roles, themeName: look.theme)
     }
 
-    public static func draw(_ engine: GalleryEngine, source: String, dark: Bool,
-                            hints: RenderHints = .none, look: DocumentLook? = nil) async throws(DrawingFailure) -> Drawing {
+    static func draw(_ engine: GalleryEngine, source: String, dark: Bool,
+                     hints: RenderHints = .none, look: DocumentLook? = nil) async throws(DrawingFailure) -> Drawing {
         try await draw(request(engine, source: source, dark: dark, hints: hints, look: look))
     }
 
