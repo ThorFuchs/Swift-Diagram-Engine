@@ -1,0 +1,12 @@
+{
+  "unit": "Stück",
+  "categoryOrder": [
+    "München",
+    "Berlin",
+    "Hamburg"
+  ],
+  "segmentOrder": [
+    "Partner",
+    "Direkt"
+  ]
+}
