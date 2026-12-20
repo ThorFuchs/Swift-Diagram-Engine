@@ -47,7 +47,7 @@ public final class MermaidDiagramEngine: DiagramEngine {
         let paper = style.paper(for: appearance)
         var variables = MermaidThemeVariables(darkMode: appearance == .dark,
                                               background: style.background?.hex ?? "transparent",
-                                              fontFamily: style.cssFontFamily, fontSize: style.fontSize)
+                                              fontFamily: style.cssFontFamily, fontSize: style.cssFontSize)
         if let accent = style.accent {
             variables.primaryColor = DiagramStyle.mix(accent, into: paper, amount: 0.14).hex
             variables.primaryBorderColor = accent.opaqueHex

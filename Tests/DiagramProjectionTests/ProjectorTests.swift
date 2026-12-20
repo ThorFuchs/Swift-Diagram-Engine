@@ -39,6 +39,8 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         #expect(spec["encoding"]?["x"]?["sort"] == .array([.string("North"), .string("South")]))
         #expect(spec["encoding"]?["y"]?["title"] == .string("count"))
         #expect(spec["config"]?["font"] == .string("Liberation Sans"))
+        #expect(spec["config"]?["axis"]?["labelFontSize"] == .number(projection.style.fontSize))
+        #expect(projection.request.style?.fontSize == projection.style.fontSize * 0.75)
     }
 
     @Test func projectsGroupedColumnOntoECharts() async throws {
@@ -52,6 +54,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         #expect(series.map { $0["data"] } == [.array([.number(14), .number(11)]), .array([.number(9), .number(17)])])
         #expect(option["xAxis"]?["data"] == .array([.string("North"), .string("South")]))
         #expect(option["backgroundColor"] == .string("#222D36"))
+        #expect(option["textStyle"]?["fontSize"] == .number(projection.style.fontSize))
         #expect(option["color"]?.arrayValue?.count == 3)
     }
 
@@ -62,6 +65,9 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         #expect(spec["fx"]?["domain"] == .array([.string("North"), .string("South")]))
         #expect(spec["color"]?["range"] == .array(["#ACD2BD", "#B5D2F0", "#E9C382"].map(JSONValue.string)))
         #expect(spec["style"]?["background"] == .string("#222D36"))
+        let size = try #require(spec["style"]?["fontSize"]?.stringValue)
+        #expect(size.hasSuffix("px"))
+        #expect(Double(size.dropLast(2)) == projection.style.fontSize)
         #expect(spec["data"]?["rows"] == projector.catalog.specimen("grouped-column")?.example.data)
         #expect(spec["marks"]?.arrayValue?.first?["mark"] == .string("barY"))
     }

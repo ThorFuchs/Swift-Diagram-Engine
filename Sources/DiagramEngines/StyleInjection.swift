@@ -137,7 +137,10 @@ extension DiagramStyle {
     func plantUMLInjection(for source: String) -> StyleInjection? {
         var lines: [String] = []
         if let fontFamily { lines.append("skinparam defaultFontName \(fontFamily)") }
-        if let fontSize { lines.append("skinparam defaultFontSize \(Self.number(fontSize))") }
+        // PlantUML's integer skinparam drops the decimal separator (10.5 becomes 105).
+        if let pixels = cssFontSize {
+            lines.append("skinparam defaultFontSize \(Self.number(max(1, pixels.rounded())))")
+        }
         if let ink { lines.append("skinparam defaultFontColor \(ink.opaqueHex)") }
         if let background { lines.append("skinparam BackgroundColor \(background.opaqueHex)") }
         if let lineColor {

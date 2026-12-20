@@ -27,13 +27,29 @@ private let shared = Result { try Projector.bundled() }
     @Test func mapsEveryRole() throws {
         let style = DiagramStyle(roles: try roles())
         #expect(style.fontFamily == "Literata")
-        #expect(style.fontSize == 12, "CSS pixels are points")
+        #expect(style.fontSize == 9, "12 CSS pixels at 96 px per inch are 9 points")
         #expect(style.ink?.hex == "#E6EDF3")
         #expect(style.background?.hex == "#222D36")
         #expect(style.lineColor?.hex == "#8B98A5")
         #expect(style.accent?.hex == "#ACD2BD", "the first series")
         #expect(style.palette.map(\.hex) == ["#ACD2BD", "#B5D2F0", "#E9C382"])
         try style.validate()
+    }
+
+    @Test func convertsCSSPixelsBeforeValidatingThePointSize() throws {
+        var label = try roles()
+        for (pixels, points) in [(16.0, 12.0), (14, 10.5), (12.5, 9.375), (96, 72), (240, 180), (800.0 / 3, 200)] {
+            label.fontSize = pixels
+            let style = DiagramStyle(roles: label)
+            #expect(style.fontSize == points)
+            try style.validate()
+        }
+        for pixels in [-1.0, 0, 267, .infinity, -.infinity, .nan] {
+            label.fontSize = pixels
+            let style = DiagramStyle(roles: label)
+            #expect(style.fontSize == nil)
+            try style.validate()
+        }
     }
 
     @Test func leavesOutWhatEnginesCannotQuote() throws {
@@ -64,6 +80,7 @@ private let shared = Result { try Projector.bundled() }
             #expect(style.background?.hex == roles.background)
             #expect(style.palette.map(\.hex) == roles.palette)
             #expect(style.fontFamily == roles.fontFamily)
+            #expect(style.fontSize == roles.fontSize * 0.75)
             try style.validate()
         }
     }

@@ -232,6 +232,14 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   requests carry the same style. Values `DiagramStyle.validate()` would reject
   are dropped, not thrown. Plot and the composition engines ignore
   `style`; the Plot recipe already writes the theme into its source.
+- Font sizes follow the [X07B reference units](../contracts/design/x07b/bindings.json).
+  `StyleRoles.fontSize` and the Vega-Lite, ECharts and Plot recipes use CSS px.
+  `DiagramStyle(roles:)` converts 16 px to 12 pt before validating against
+  DiagramKit's 200 pt limit. Passing 12 pt directly gives the same result.
+  Graphviz uses points. Mermaid takes CSS px (200 px maximum). PlantUML
+  takes whole SVG units for `defaultFontSize`, rounded to the nearest pixel
+  with a minimum of one. Its parser reads 10.5 as 105. Device scale and
+  output frame dimensions are independent of this conversion.
 - Recipes (round 2): `RecipeBook.bundled()` reads every
   `<specimen>.<engine>.liquid` in `Resources/Recipes`. Seven more specimens
   project onto Vega-Lite, ECharts and Plot: stacked-absolute-column,

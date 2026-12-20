@@ -13,26 +13,25 @@ import Foundation
 /// | ``DiagramStyle``    | ``StyleRoles`` (role binding)          |
 /// |---------------------|----------------------------------------|
 /// | `fontFamily`        | `fontFamily` (`label` typography)      |
-/// | `fontSize`          | `fontSize`, CSS pixels taken as points |
+/// | `fontSize`          | `fontSize`, CSS pixels × 72/96         |
 /// | `ink`               | `labelColor`                           |
 /// | `background`        | `background`                           |
 /// | `lineColor`         | `stroke`                               |
 /// | `accent`            | the palette's first color              |
 /// | `palette`           | `palette`, at most 16 colors           |
 ///
-/// A CSS pixel and a point are the same length on Apple platforms and in the
-/// engines' web views, so the size is not scaled. Values that
-/// ``DiagramStyle/validate()`` would reject are left out instead of failing
-/// the render: a family name with quotes or syntax characters, a size outside
-/// 0–200 and a palette of one color.
+/// Recipes keep the original CSS pixels. Convert only the document style,
+/// then validate in points. Omit unsupported values without losing other roles.
 extension DiagramStyle {
     public init(roles: StyleRoles) {
         let family = roles.fontFamily.trimmingCharacters(in: .whitespaces)
+        let points = roles.fontSize * Self.pointsPerCSSPixel
+        let validSize = (try? DiagramStyle(fontSize: points).validate()) != nil
         let colors = roles.palette.compactMap(DiagramColor.init(hex:))
         let palette = Array(colors.prefix(Self.paletteSizes.upperBound))
         self.init(
             fontFamily: Self.isValid(family: family) ? family : nil,
-            fontSize: roles.fontSize.isFinite && roles.fontSize > 0 && roles.fontSize <= 200 ? roles.fontSize : nil,
+            fontSize: validSize ? points : nil,
             ink: DiagramColor(hex: roles.labelColor),
             background: DiagramColor(hex: roles.background),
             lineColor: DiagramColor(hex: roles.stroke),
