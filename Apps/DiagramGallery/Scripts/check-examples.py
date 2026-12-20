@@ -13,7 +13,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "Sources/DiagramGallery/Resources/Examples"
-ENGINES = {"mermaid", "plantuml", "graphviz", "vegalite", "echarts", "antv", "plot", "composition"}
+ENGINES = {"mermaid", "plantuml", "graphviz", "vegalite", "echarts", "antv", "plot", "composition", "temporal"}
 problems = []
 count = 0
 for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):

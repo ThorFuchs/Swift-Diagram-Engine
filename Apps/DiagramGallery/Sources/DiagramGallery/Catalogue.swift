@@ -120,6 +120,7 @@ public struct Catalogue: Sendable {
             let file: String
             let title: String
             let summary: String
+            let size: [Double]?
         }
         let sections: [Section]
     }
@@ -171,9 +172,10 @@ public struct Catalogue: Sendable {
         return manifest.sections.map { section in
             let examples = section.examples.compactMap { entry -> GalleryExample? in
                 guard let source = read(folder, entry.file) else { return nil }
+                let size = entry.size.flatMap { $0.count == 2 ? CGSize(width: $0[0], height: $0[1]) : nil }
                 return GalleryExample(id: engine.rawValue + "/" + entry.file, engine: engine, file: entry.file,
                                       title: entry.title, summary: entry.summary, section: section.title,
-                                      tier: nil, features: [], darkSafe: true, hints: .none, source: source)
+                                      tier: nil, features: [], darkSafe: true, hints: RenderHints(size: size), source: source)
             }
             return GallerySection(engine: engine, title: section.title, symbol: section.symbol, summary: nil, examples: examples)
         }

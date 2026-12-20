@@ -23,9 +23,14 @@ public struct GalleryCommands: Commands {
                 Button("Projections") { model?.search = ""; model?.selection = .projections }
                     .keyboardShortcut("k", modifiers: [.command, .shift])
                 Divider()
+                // ⌘1 to ⌘9 go to the first nine engines; the rest have no shortcut.
                 ForEach(Array(GalleryEngine.available.enumerated()), id: \.element) { index, engine in
-                    Button(engine.title) { model?.search = ""; model?.selection = .engine(engine) }
-                        .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
+                    if index < 9 {
+                        Button(engine.title) { model?.search = ""; model?.selection = .engine(engine) }
+                            .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
+                    } else {
+                        Button(engine.title) { model?.search = ""; model?.selection = .engine(engine) }
+                    }
                 }
             }
             .disabled(model == nil)

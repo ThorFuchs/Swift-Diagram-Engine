@@ -20,6 +20,7 @@ takes, so a change to the engine shows up here at once.
 | AntV G2 | [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | G2 JSON |
 | Observable Plot | [Swift-Plot](https://github.com/ThorFuchs/Swift-Plot) | Plot JSON |
 | Composition | [Swift-Composition-Graphics](https://github.com/ThorFuchs/Swift-Composition-Graphics) | Composition request JSON |
+| Temporal | [Swift-Temporal-Graphics](https://github.com/ThorFuchs/Swift-Temporal-Graphics) | Temporal calendar JSON |
 
 ## What it does
 
@@ -43,7 +44,7 @@ takes, so a change to the engine shows up here at once.
 - **Playground.** Choose an engine, start from a blank starter, an example or a
   file, and write. ⌘O opens `.mmd`, `.puml`, `.dot`/`.gv` and `.json` files;
   for JSON the engine is chosen from the name (`.vl.json`, `.plot.json`,
-  `.composition.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
+  `.composition.json`, `.temporal.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
   `marks`, a composition's `profile`, ECharts' `series`, G2's `type` and
   `encode`) and can be changed in the toolbar.
 - **Copy and Save As.** Copy (⇧⌘C) puts the drawing on the pasteboard as PDF and

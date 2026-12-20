@@ -49,6 +49,8 @@ struct CatalogueTests {
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"marks": [{"mark": "dot"}]}"#) == .plot)
         #expect(GalleryEngine.detect(fileName: "bars.plot.json", source: "{}") == .plot)
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"schemaVersion": 1, "profile": "composition.scalar-card"}"#) == .composition)
+        #expect(GalleryEngine.detect(fileName: "december.temporal.json", source: "{}") == .temporal)
+        #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"profile": "calendar.month-grid", "period": "2026-12"}"#) == .temporal)
         #expect(GalleryEngine.detect(fileName: "a.txt", source: "") == nil)
     }
 
