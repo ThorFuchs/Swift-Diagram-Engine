@@ -71,13 +71,13 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
-        // Typography Integration Wave 1 candidate (#10): the TypographyDiagrams adapter with the native
+        // Typography Integration Wave 2 candidate (#10): the TypographyDiagrams adapter with the native
         // provider (Swift-Typography-Graphics PR 9) over Swift-Typography's public glyph geometry
         // (Swift-Typography PR 21). Revision pins for an isolated integration build only; the root pin
         // of Swift-Typography overrides the 0.1 range that Swift-DesignTokens declares. Return to
         // released versions after the Fonts → Typography → DesignTokens → adapter release train.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "c12443159e6b4c0c9ab9245833a8816daa023a82"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "159959fc514b870ffee1eab517b9e9625774c033"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "d163a6e1fe806a431aaa76297139e87ee5729997"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "9e182a50348f233681c84e623150de8c5fbaa98d"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
