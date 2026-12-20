@@ -21,22 +21,23 @@ struct DrawingKey: Hashable, Sendable {
     let source: String
     let dark: Bool
     var hints: RenderHints = .none
-    /// The document style of the chosen theme, for engines that apply one.
-    var style: DiagramStyle?
+    /// The chosen theme, for engines it reaches.
+    var look: DocumentLook?
     /// The page colour under a styled drawing: the theme's background.
     var styledPage: DiagramColor?
 
     /// The key for an example: drawn for dark mode only where the engine
-    /// and the example both read well on dark. Under a theme, engines that
-    /// apply document styles take on the theme and its appearance.
+    /// and the example both read well on dark. Under a theme, every engine
+    /// the theme reaches takes on the theme and its appearance.
     init(example: GalleryExample, source: String, darkAppearance: Bool, look: DocumentLook? = nil) {
         engine = example.engine
         self.source = source
         hints = example.hints
-        if let look, example.engine.appliesDocumentStyle {
+        if let look, example.engine.takesThemes {
             dark = look.isDark && example.engine.drawsDark
-            style = look.style
-            styledPage = look.style.background ?? DiagramColor(red: 255, green: 255, blue: 255)
+            self.look = look
+            styledPage = example.engine.themeReach == .appearance ? nil
+                : look.style.background ?? DiagramColor(red: 255, green: 255, blue: 255)
         } else {
             dark = darkAppearance && example.engine.drawsDark && example.darkSafe
         }
@@ -45,10 +46,11 @@ struct DrawingKey: Hashable, Sendable {
     init(engine: GalleryEngine, source: String, darkAppearance: Bool, look: DocumentLook? = nil) {
         self.engine = engine
         self.source = source
-        if let look, engine.appliesDocumentStyle {
+        if let look, engine.takesThemes {
             dark = look.isDark && engine.drawsDark
-            style = look.style
-            styledPage = look.style.background ?? DiagramColor(red: 255, green: 255, blue: 255)
+            self.look = look
+            styledPage = engine.themeReach == .appearance ? nil
+                : look.style.background ?? DiagramColor(red: 255, green: 255, blue: 255)
         } else {
             dark = darkAppearance && engine.drawsDark
         }
@@ -89,7 +91,7 @@ enum DrawingState: Sendable {
         defer { inFlight.remove(key) }
         let state: DrawingState
         do {
-            state = .drawn(try await GalleryRenderer.draw(key.engine, source: key.source, dark: key.dark, hints: key.hints, style: key.style))
+            state = .drawn(try await GalleryRenderer.draw(key.engine, source: key.source, dark: key.dark, hints: key.hints, look: key.look))
         } catch {
             state = .failed(error)
         }

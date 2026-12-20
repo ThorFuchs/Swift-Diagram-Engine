@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 import Diagrams
 import DiagramEngines
+import DiagramProjection
 
 /// A diagram engine as the gallery presents it.
 ///
@@ -164,16 +165,12 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         }
     }
 
-    /// Whether the engine takes on the request's document style, so that a
-    /// design-token theme restyles its drawings. Plot, composition and
-    /// temporal graphics draw with their own tokens, colour specimens
-    /// never restyle their swatches, and maps take their theme from the document.
-    public var appliesDocumentStyle: Bool {
-        switch self {
-        case .mermaid, .plantuml, .graphviz, .vegalite, .echarts, .antv: true
-        case .plot, .composition, .temporal, .color, .map: false
-        }
-    }
+    /// How far a design-token theme reaches into the engine's drawings, as
+    /// Swift-Diagram-Engine applies it (``ThemedSource``).
+    public var themeReach: ThemeReach { ThemedSource.reach(of: diagramLanguage) }
+
+    /// Whether a theme changes the engine's drawings at all.
+    public var takesThemes: Bool { themeReach != .none }
 
     /// A source to start from in the playground.
     public var starter: String {

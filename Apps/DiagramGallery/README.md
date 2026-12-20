@@ -49,11 +49,16 @@ takes, so a change to the engine shows up here at once.
   and `midnight`), resolved by the engine into one document style: the font,
   ink, background, lines and palette, shown as tokens, and every engine's
   starter drawn with them side by side. The theme applies to the whole gallery
-  (examples, thumbnails, playground, home page): Mermaid, PlantUML, Graphviz,
-  Vega-Lite, ECharts and G2 take it on, and a theme with a dark background
-  draws them dark. Observable Plot, Composition, Temporal and Colour draw with
-  their own tokens and say so. Switch with the toolbar, the Theme menu or
-  ⌥⌘0 to ⌥⌘9.
+  (examples, thumbnails, playground, home page) through the engine's
+  `ThemedSource`: Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 apply
+  it as a document style, Observable Plot and Temporal get it written into
+  their source (what the source sets itself wins), Composition takes its light
+  or dark look, and Colour specimens stay as they are. Each engine says how
+  far the theme reaches it. A theme with a dark background draws dark.
+  Switch with the toolbar, the Theme menu or ⌥⌘0 to ⌥⌘9.
+- **Request inspector.** The playground and every example show the request
+  the engine draws (language, appearance, chart size, style and the source as
+  sent, with the theme written in where it is).
 - **Engine Room.** Every backend the engine knows, from its capabilities:
   linked or not and why, engine and upstream versions, platforms, PDF and SVG,
   text or JSON sources, dark mode, document styles and the limitations each
