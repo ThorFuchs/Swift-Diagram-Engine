@@ -227,6 +227,10 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   DiagramKitWeb; PlantUML and AntV SVG attribute order changed, drawings did
   not.
 
+- Swift-Temporal-Graphics 0.1.0 registers `temporal` (`*.temporal.json`)
+  on macOS and iOS: calendars and clocks drawn with CoreText, text as glyph
+  outlines, PDF and SVG, light and dark.
+
 ## Shared contract decisions needed
 
 - **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and

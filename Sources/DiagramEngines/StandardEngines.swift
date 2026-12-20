@@ -24,11 +24,14 @@ import PlantUML
 #if canImport(Plot)
 import Plot
 #endif
+#if canImport(TemporalDiagrams)
+import TemporalDiagrams
+#endif
 
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
-    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup and
-    /// composition requests.
+    /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup,
+    /// composition requests and temporal graphics.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations: [Registration] = []
         #if canImport(Mermaid)
@@ -56,6 +59,10 @@ extension DiagramRegistry {
         #if canImport(CompositionDiagrams)
         // Swift-Composition-Graphics is built on DiagramKit and brings its own engines.
         registrations += CompositionDiagramEngine.registrations
+        #endif
+        #if canImport(TemporalDiagrams)
+        // Swift-Temporal-Graphics is built on DiagramKit and brings its own engine.
+        registrations += TemporalDiagramEngine.registrations
         #endif
         return registrations
     }

@@ -46,6 +46,27 @@ struct RawSourcePathTests {
     }
     #endif
 
+    #if os(macOS) || os(iOS)
+    @Test func rendersATemporalMonthGridAndRejectsUnknownKeys() async throws {
+        let runtime = DiagramRuntime.standard()
+        let temporal = DiagramLanguage(id: "temporal")!
+        #expect(runtime.registry.language(forFileName: "december.temporal.json") == temporal)
+        let artwork = try await runtime.render(DiagramRequest(language: temporal, source: Samples.raw["temporal"]!))
+        #expect(artwork.width == 800 && artwork.height == 480)
+        #expect(artwork.svg?.contains("2026-12-16") == true, "highlighted day carries its date")
+        Evidence.record("raw temporal", artwork)
+        let broken = DiagramRequest(language: temporal,
+                                    source: #"{"profile": "calendar.month-grid", "period": "2026-12", "colour": "red"}"#)
+        do {
+            _ = try await runtime.render(broken)
+            Issue.record("unknown key accepted")
+        } catch let error as DiagramRenderError {
+            guard case .invalidInput(.parse) = error.failure else { Issue.record("\(error.failure)"); return }
+            #expect(error.request == broken)
+        }
+    }
+    #endif
+
     /// Without the Mermaid registration the runtime still knows the backend
     /// from its capability, so it reports a missing backend, keeps the
     /// source and never calls the input invalid.
@@ -118,6 +139,7 @@ enum Samples {
         "g2": #"{"type": "interval", "data": [{"genre": "Sports", "sold": 275}], "encode": {"x": "genre", "y": "sold"}}"#,
         "observable-plot": #"{"marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#,
         "widget": #"<Card size="sm"><Title value="Quarterly review" size="sm"/></Card>"#,
+        "temporal": #"{"profile": "calendar.month-grid", "period": "2026-12", "locale": "de_DE", "highlight": {"days": ["2026-12-16"]}}"#,
         "composition": #"{"schemaVersion": 1, "profile": "composition.scalar-card", "input": {"title": "Employees", "value": 1280}, "parameters": {}, "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12}}"#,
     ]
 }
