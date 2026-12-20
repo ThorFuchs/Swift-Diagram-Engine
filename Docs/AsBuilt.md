@@ -231,6 +231,12 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   on macOS and iOS: calendars and clocks drawn with CoreText, text as glyph
   outlines, PDF and SVG, light and dark.
 
+- Swift-Color-Graphics 0.1.0 registers `color` (`*.color.json`) on macOS
+  and iOS: swatches, palettes, contrast and theme matrices, hue wheels and
+  colour-vision previews on Swift-Color, PDF and SVG. It does not draw dark
+  (swatch colours are never restyled) and ignores the request's style; the
+  chart size replaces the source's frame.
+
 ## Shared contract decisions needed
 
 - **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and
