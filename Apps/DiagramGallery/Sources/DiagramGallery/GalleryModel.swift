@@ -1,5 +1,6 @@
-import Foundation
+import SwiftUI
 import Observation
+import Diagrams
 
 /// What the sidebar selects.
 public enum SidebarItem: Hashable, Sendable {
@@ -7,6 +8,10 @@ public enum SidebarItem: Hashable, Sendable {
     case playground
     /// The catalogue's specimens, projected onto every engine with a recipe.
     case projections
+    /// The design-token themes, drawn by every engine.
+    case styles
+    /// What every engine can do, and what the runtime is doing.
+    case engineRoom
     case engine(GalleryEngine)
 }
 
@@ -16,27 +21,48 @@ struct DrawingKey: Hashable, Sendable {
     let source: String
     let dark: Bool
     var hints: RenderHints = .none
+    /// The document style of the chosen theme, for engines that apply one.
+    var style: DiagramStyle?
+    /// The page colour under a styled drawing: the theme's background.
+    var styledPage: DiagramColor?
 
     /// The key for an example: drawn for dark mode only where the engine
-    /// and the example both read well on dark.
-    init(example: GalleryExample, source: String, darkAppearance: Bool) {
+    /// and the example both read well on dark. Under a theme, engines that
+    /// apply document styles take on the theme and its appearance.
+    init(example: GalleryExample, source: String, darkAppearance: Bool, look: DocumentLook? = nil) {
         engine = example.engine
         self.source = source
-        dark = darkAppearance && example.engine.drawsDark && example.darkSafe
         hints = example.hints
+        if let look, example.engine.appliesDocumentStyle {
+            dark = look.isDark && example.engine.drawsDark
+            style = look.style
+            styledPage = look.style.background ?? DiagramColor(red: 255, green: 255, blue: 255)
+        } else {
+            dark = darkAppearance && example.engine.drawsDark && example.darkSafe
+        }
     }
 
-    init(engine: GalleryEngine, source: String, darkAppearance: Bool) {
+    init(engine: GalleryEngine, source: String, darkAppearance: Bool, look: DocumentLook? = nil) {
         self.engine = engine
         self.source = source
-        dark = darkAppearance && engine.drawsDark
+        if let look, engine.appliesDocumentStyle {
+            dark = look.isDark && engine.drawsDark
+            style = look.style
+            styledPage = look.style.background ?? DiagramColor(red: 255, green: 255, blue: 255)
+        } else {
+            dark = darkAppearance && engine.drawsDark
+        }
     }
 
-    /// Whether the drawing needs a white page under it: always for engines
-    /// that only draw on white, and in dark mode for a light drawing.
+    /// Whether the drawing needs a page under it: always under a theme and
+    /// for engines that only draw on white, and in dark mode for a light
+    /// drawing.
     func paper(darkAppearance: Bool) -> Bool {
-        !engine.drawsDark || (darkAppearance && !dark)
+        styledPage != nil || !engine.drawsDark || (darkAppearance && !dark)
     }
+
+    /// The colour of that page: the theme's background, or white.
+    var paperColor: Color { styledPage.map(Color.init(diagram:)) ?? .white }
 }
 
 enum DrawingState: Sendable {
@@ -63,7 +89,7 @@ enum DrawingState: Sendable {
         defer { inFlight.remove(key) }
         let state: DrawingState
         do {
-            state = .drawn(try await GalleryRenderer.draw(key.engine, source: key.source, dark: key.dark, hints: key.hints))
+            state = .drawn(try await GalleryRenderer.draw(key.engine, source: key.source, dark: key.dark, hints: key.hints, style: key.style))
         } catch {
             state = .failed(error)
         }
@@ -93,6 +119,10 @@ enum DrawingState: Sendable {
     /// Edited sources, by example id. Edits live only in the running app.
     var edits: [String: String] = [:]
 
+    /// The design-token theme every engine that applies document styles
+    /// draws with, or nil for each engine's own look.
+    var theme: String?
+
     var playgroundEngine: GalleryEngine = .mermaid
     var playgroundSources: [GalleryEngine: String] = [:]
     /// The file the playground source came from, for Save.
@@ -106,6 +136,20 @@ enum DrawingState: Sendable {
     }
 
     var engines: [GalleryEngine] { GalleryEngine.available }
+
+    /// The chosen theme, resolved, or nil for each engine's own look.
+    var look: DocumentLook? { theme.flatMap { projections.look($0) } }
+
+    /// The key for an example as the gallery shows it now.
+    func key(for example: GalleryExample, source: String? = nil, darkAppearance: Bool) -> DrawingKey {
+        DrawingKey(example: example, source: source ?? self.source(of: example), darkAppearance: darkAppearance, look: look)
+    }
+
+    /// An example picked at random from the showcase tier.
+    func surprise() -> GalleryExample? {
+        let showcases = catalogue.allExamples.filter { $0.tier == .showcase }
+        return (showcases.isEmpty ? catalogue.allExamples : showcases).randomElement()
+    }
 
     func source(of example: GalleryExample) -> String { edits[example.id] ?? example.source }
 

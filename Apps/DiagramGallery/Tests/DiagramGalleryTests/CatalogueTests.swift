@@ -113,6 +113,71 @@ struct CatalogueTests {
         }
     }
 
+    @Test func everyThemeResolvesIntoADocumentStyle() {
+        let showcase = ProjectionShowcase()
+        #expect(!showcase.themes.isEmpty)
+        #expect(showcase.looks.map(\.theme) == showcase.themes)
+        for look in showcase.looks {
+            #expect(!look.style.isEmpty, "\(look.theme) resolves to an empty style")
+            #expect((try? look.style.validate()) != nil, "\(look.theme) is not a valid document style")
+        }
+    }
+
+    /// Every engine draws its starter under every theme; the engines that
+    /// apply document styles get the style, the others draw as before.
+    @Test(arguments: GalleryEngine.available)
+    func starterDrawsInEveryTheme(_ engine: GalleryEngine) async throws {
+        let showcase = ProjectionShowcase()
+        for look in showcase.looks {
+            let key = DrawingKey(engine: engine, source: engine.starter, darkAppearance: false, look: look)
+            #expect((key.style != nil) == engine.appliesDocumentStyle)
+            let drawing = try await GalleryRenderer.draw(key.engine, source: key.source, dark: key.dark, style: key.style)
+            #expect(!drawing.pdf.isEmpty, "\(engine.title), \(look.theme)")
+        }
+    }
+
+    @Test func themesDecideTheAppearanceOfStyledDrawings() throws {
+        let showcase = ProjectionShowcase()
+        let example = try #require(Catalogue.load().examples(of: .mermaid).first)
+        for look in showcase.looks {
+            let key = DrawingKey(example: example, source: example.source, darkAppearance: !look.isDark, look: look)
+            #expect(key.dark == look.isDark)
+            #expect(key.paper(darkAppearance: !look.isDark))
+        }
+        let plain = DrawingKey(example: example, source: example.source, darkAppearance: false)
+        #expect(plain.style == nil && !plain.dark)
+    }
+
+    @Test func catalogueEnginesNameGalleryEngines() {
+        let showcase = ProjectionShowcase()
+        for entry in showcase.entries {
+            for engine in entry.engines {
+                #expect(showcase.galleryEngine(engine) != nil, "The catalogue engine \(engine) has no gallery engine")
+            }
+        }
+    }
+
+    @Test(arguments: GalleryEngine.allCases)
+    func everyEngineHasACapability(_ engine: GalleryEngine) {
+        #expect(GalleryRenderer.runtime.capabilities.contains { $0.language == engine.diagramLanguage },
+                "\(engine.package) declares no capability")
+    }
+
+    @Test func runtimeCountsTheGallerysRequests() async throws {
+        let before = GalleryRenderer.runtime.statistics
+        let source = GalleryEngine.mermaid.starter + "\n%% statistics"
+        _ = try await GalleryRenderer.draw(.mermaid, source: source, dark: false)
+        _ = try await GalleryRenderer.draw(.mermaid, source: source, dark: false)
+        let after = GalleryRenderer.runtime.statistics
+        #expect(after.renders > before.renders)
+        #expect(after.cacheHits > before.cacheHits)
+    }
+
+    @Test func surpriseOpensAnExample() {
+        let model = GalleryModel()
+        #expect(model.surprise() != nil)
+    }
+
     @Test func invalidPayloadsDoNotProject() async {
         let showcase = ProjectionShowcase()
         guard let entry = showcase.entries.first, let engine = entry.engines.first else { return }

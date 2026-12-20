@@ -37,6 +37,15 @@ private struct Sidebar: View {
                 Label("Projections", systemImage: "square.stack.3d.forward.dottedline")
                     .badge(model.projections.entries.count)
                     .tag(SidebarItem.projections)
+                Label {
+                    Text("Styles")
+                } icon: {
+                    Image(systemName: model.look == nil ? "paintpalette" : "paintpalette.fill")
+                }
+                .badge(model.look.map { Text($0.title) })
+                .tag(SidebarItem.styles)
+                Label("Engine Room", systemImage: "gauge.with.dots.needle.67percent")
+                    .tag(SidebarItem.engineRoom)
             }
             Section("Engines") {
                 ForEach(model.engines) { engine in
@@ -101,6 +110,10 @@ private struct ContentColumn: View {
                 PlaygroundSidebar(model: model)
             case .projections:
                 ProjectionList(showcase: model.projections)
+            case .styles:
+                StyleList(model: model)
+            case .engineRoom:
+                RuntimePanel(model: model)
             case .home, nil:
                 EngineOverview(model: model)
             }
@@ -131,6 +144,10 @@ private struct DetailColumn: View {
                 ContentUnavailableView("Choose a specimen", systemImage: "square.stack.3d.forward.dottedline",
                                        description: Text("One payload, drawn by every engine with a recipe."))
             }
+        case .styles:
+            StyleDetail(model: model)
+        case .engineRoom:
+            EngineRoomDetail(model: model)
         case .home, nil:
             HomeView(model: model)
         }
@@ -172,6 +189,9 @@ struct ExampleList: View {
         .navigationSubtitle("\(count) examples in \(sections.count) types")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                EngineInfoButton(engine: engine)
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Picker("Tier", selection: $model.tierFilter.animation(.smooth)) {
                     Text("All tiers").tag(ExampleTier?.none)
                     ForEach(ExampleTier.allCases) { tier in
@@ -187,6 +207,26 @@ struct ExampleList: View {
                 ContentUnavailableView("No examples", systemImage: engine.symbol, description: Text(engine.tagline))
             }
         }
+    }
+}
+
+/// The engine's capabilities in a popover: versions, platforms, outputs and limitations.
+private struct EngineInfoButton: View {
+    let engine: GalleryEngine
+    @State private var shown = false
+
+    var body: some View {
+        Button("About \(engine.title)", systemImage: "info.circle") { shown.toggle() }
+            .help("What \(engine.package) can do")
+            .popover(isPresented: $shown, arrowEdge: .bottom) {
+                if let capability = GalleryRenderer.runtime.capabilities.first(where: { $0.language == engine.diagramLanguage }) {
+                    CapabilityCard(capability: capability)
+                        .frame(width: 400)
+                        .padding(8)
+                } else {
+                    Text(engine.tagline).padding()
+                }
+            }
     }
 }
 
@@ -222,12 +262,12 @@ struct ExampleRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            let key = DrawingKey(example: example, source: model.source(of: example), darkAppearance: colorScheme == .dark)
+            let key = model.key(for: example, darkAppearance: colorScheme == .dark)
             let paper = key.paper(darkAppearance: colorScheme == .dark)
             DrawingView(key: key, store: model.store) { drawing in
                 PDFThumbnail(pdf: drawing.pdf)
                     .padding(paper ? 3 : 0)
-                    .background(paper ? Color.white : .clear, in: .rect(cornerRadius: 6))
+                    .background(paper ? key.paperColor : .clear, in: .rect(cornerRadius: 6))
             }
             .frame(width: 72, height: 54)
             .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 8))

@@ -101,17 +101,18 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
                               renderTimeout: .seconds(60))
     }()
 
-    /// The request the gallery sends for a source.
+    /// The request the gallery sends for a source, with the document style
+    /// of a design-token theme where one is chosen.
     public static func request(_ engine: GalleryEngine, source: String, dark: Bool,
-                               hints: RenderHints = .none) -> DiagramRequest {
+                               hints: RenderHints = .none, style: DiagramStyle? = nil) -> DiagramRequest {
         let size = hints.size.map { DiagramSize(width: $0.width, height: $0.height) } ?? chartSize
         return DiagramRequest(language: engine.diagramLanguage, source: source,
-                              appearance: dark ? .dark : .light, chartSize: size)
+                              appearance: dark ? .dark : .light, chartSize: size, style: style)
     }
 
     public static func draw(_ engine: GalleryEngine, source: String, dark: Bool,
-                            hints: RenderHints = .none) async throws(DrawingFailure) -> Drawing {
-        try await draw(request(engine, source: source, dark: dark, hints: hints))
+                            hints: RenderHints = .none, style: DiagramStyle? = nil) async throws(DrawingFailure) -> Drawing {
+        try await draw(request(engine, source: source, dark: dark, hints: hints, style: style))
     }
 
     /// Draws any request, such as one the catalogue projected.

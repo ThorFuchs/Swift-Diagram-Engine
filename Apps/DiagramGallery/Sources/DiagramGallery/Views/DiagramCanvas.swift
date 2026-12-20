@@ -103,9 +103,11 @@ struct FailureView: View {
 }
 
 /// The drawn page: on white paper for engines that draw only on light
-/// backgrounds, straight on the glass for the others.
+/// backgrounds, on the theme's background under a design-token theme, and
+/// straight on the glass for the others.
 struct Page<Content: View>: View {
     let paper: Bool
+    var color: Color = .white
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -113,7 +115,7 @@ struct Page<Content: View>: View {
             .padding(paper ? 16 : 0)
             .background {
                 if paper {
-                    RoundedRectangle(cornerRadius: 14).fill(.white)
+                    RoundedRectangle(cornerRadius: 14).fill(color)
                         .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
                 }
             }

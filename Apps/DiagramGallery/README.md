@@ -2,8 +2,10 @@
 
 The demo and showcase app of [Swift-Diagram-Engine](../../README.md): a macOS 27
 app that shows what the engine draws, live on the Mac, in Liquid Glass. A gallery
-of examples for every engine, a playground to write your own, and the engine's
-catalogue projected onto every engine side by side.
+of examples for every engine, a playground to write your own, the engine's
+catalogue projected onto every engine side by side, design-token themes that
+restyle six engines at once, and an engine room with every backend's
+capabilities and the runtime at work.
 
 The app lives in the engine repository and builds against the engine in the same
 checkout (`path: "../.."`). It draws every diagram through the engine's
@@ -25,8 +27,8 @@ takes, so a change to the engine shows up here at once.
 
 ## What it does
 
-- **Three columns.** The sidebar lists Home, the Playground, Projections and the
-  engines, each with its number of examples. The middle column shows an engine's
+- **Three columns.** The sidebar lists Home, the Playground, Projections,
+  Styles, the Engine Room and the engines, each with its number of examples. The middle column shows an engine's
   examples under section headings, each with a live thumbnail. The detail column
   draws the selected example large, zoomable and scrollable like Preview.
 - **Live sources.** Under every drawing sits its source in the
@@ -40,8 +42,24 @@ takes, so a change to the engine shows up here at once.
   One payload, validated against the specimen's JSON Schema, is projected onto
   every engine with a recipe and drawn side by side. Edit the payload or switch
   the design-token theme (`editorial`, `midnight`) and every engine follows;
-  open any projected source in the playground. New recipes appear here without
-  a change to the app.
+  show the source a recipe projected, or open it in the playground. New recipes
+  appear here without a change to the app.
+- **Styles.** The design-token themes of Swift-DesignTokens (today `editorial`
+  and `midnight`), resolved by the engine into one document style: the font,
+  ink, background, lines and palette, shown as tokens, and every engine's
+  starter drawn with them side by side. The theme applies to the whole gallery
+  (examples, thumbnails, playground, home page): Mermaid, PlantUML, Graphviz,
+  Vega-Lite, ECharts and G2 take it on, and a theme with a dark background
+  draws them dark. Observable Plot, Composition, Temporal and Colour draw with
+  their own tokens and say so. Switch with the toolbar, the Theme menu or
+  ⌥⌘0 to ⌥⌘9.
+- **Engine Room.** Every backend the engine knows, from its capabilities:
+  linked or not and why, engine and upstream versions, platforms, PDF and SVG,
+  text or JSON sources, dark mode, document styles and the limitations each
+  backend declares. Beside it the runtime's counters since launch, live:
+  requests, renders, cache hits, joined renders, cancellations, cache size and
+  hit rate, with a button that clears the cache. Every engine's example list
+  has the same card behind its ⓘ button.
 - **Playground.** Choose an engine, start from a blank starter, an example or a
   file, and write. ⌘O opens `.mmd`, `.puml`, `.dot`/`.gv` and `.json` files;
   for JSON the engine is chosen from the name (`.vl.json`, `.plot.json`,
@@ -54,9 +72,11 @@ takes, so a change to the engine shows up here at once.
 - **Appearance.** Engines that have a dark theme draw for dark mode; Graphviz
   and Colour draw on a white page, and so does any example that isn't dark-safe.
 - **Home.** One diagram of each engine on glass over a drifting gradient in the
-  engine's colour, the gallery's numbers, and a tile per engine.
-- **Menus.** ⌘1 to ⌘8 choose an engine, ⇧⌘H, ⇧⌘P and ⇧⌘K open Home, the
-  Playground and Projections, ⌘O opens a file.
+  engine's colour, a button that opens a showcase example at random, the
+  gallery's numbers, and a tile per page and engine.
+- **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘P, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
+  Home, the Playground, Projections, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
+  choose the theme, ⌘O opens a file.
 
 Everything is drawn on the device. The engines bundle their JavaScript or Rust
 code and fonts and make no network requests; the Xcode app is sandboxed with
@@ -82,12 +102,13 @@ under Signing & Capabilities, and run the *Diagram Gallery* scheme.
 | `Package.swift` | The `DiagramGallery` library (the whole app), the `diagram-gallery` executable and the tests, on the engine at `../..`. |
 | `Sources/DiagramGallery/Engine.swift` | The engines as the gallery shows them: names, colours, grammars, file types, starters, and their engine language. |
 | `Sources/DiagramGallery/Rendering.swift` | The gallery's `DiagramRuntime` and one failure type with line and column. |
+| `Sources/DiagramGallery/DocumentLook.swift` | A design-token theme resolved into the document style every request carries. |
 | `Sources/DiagramGallery/Catalogue.swift` | Reads the examples. |
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
-| `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, projections, home page and live canvas. |
+| `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, projections, styles, engine room, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
 | `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`. |
-| `Tests/DiagramGalleryTests` | Draws every example, every starter and every projection, in light and dark, on macOS CI. |
+| `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every projection on macOS CI. |
 | `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the engines that keep `Examples/Catalog`. |
 | `Scripts/import-native-examples.py` | Builds the Plot and Composition examples from those engines' released tags. |
 | `Scripts/check-examples.py` | Checks the manifests and JSON examples without building. |

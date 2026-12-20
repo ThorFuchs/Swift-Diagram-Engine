@@ -158,6 +158,17 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         }
     }
 
+    /// Whether the engine takes on the request's document style, so that a
+    /// design-token theme restyles its drawings. Plot, composition and
+    /// temporal graphics draw with their own tokens, and colour specimens
+    /// never restyle their swatches.
+    public var appliesDocumentStyle: Bool {
+        switch self {
+        case .mermaid, .plantuml, .graphviz, .vegalite, .echarts, .antv: true
+        case .plot, .composition, .temporal, .color: false
+        }
+    }
+
     /// A source to start from in the playground.
     public var starter: String {
         switch self {
