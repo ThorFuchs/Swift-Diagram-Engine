@@ -125,16 +125,51 @@ struct CatalogueTests {
         }
     }
 
-    /// Every engine draws its starter under every theme; the engines that
-    /// apply document styles get the style, the others draw as before.
+    /// Every engine draws its starter under every theme, as far as the
+    /// theme reaches it.
     @Test(arguments: GalleryEngine.available)
     func starterDrawsInEveryTheme(_ engine: GalleryEngine) async throws {
         let showcase = ProjectionShowcase()
         for look in showcase.looks {
             let key = DrawingKey(engine: engine, source: engine.starter, darkAppearance: false, look: look)
-            #expect((key.style != nil) == engine.appliesDocumentStyle)
-            let drawing = try await GalleryRenderer.draw(key.engine, source: key.source, dark: key.dark, style: key.style)
+            #expect((key.look != nil) == engine.takesThemes)
+            let request = GalleryRenderer.request(engine, source: key.source, dark: key.dark, look: key.look)
+            #expect((request.source != engine.starter) == (engine.themeReach == .source), "\(engine.title)")
+            let drawing = try await GalleryRenderer.draw(request)
             #expect(!drawing.pdf.isEmpty, "\(engine.title), \(look.theme)")
+        }
+    }
+
+    /// Typography specimens are data: a theme switch keeps the request, so
+    /// face, scalars, `emSize` and appearance stay as the example says.
+    @Test func typographyExamplesIgnoreTheTheme() throws {
+        #expect(GalleryEngine.typography.themeReach == .none)
+        let showcase = ProjectionShowcase()
+        let examples = Catalogue.load().examples(of: .typography)
+        #expect(examples.count >= 4)
+        for example in examples {
+            let plain = DrawingKey(example: example, source: example.source, darkAppearance: false)
+            let unthemed = GalleryRenderer.request(.typography, source: plain.source, dark: plain.dark, look: nil)
+            for look in showcase.looks {
+                let key = DrawingKey(example: example, source: example.source, darkAppearance: false, look: look)
+                #expect(key.look == nil && key.styledPage == nil, "\(example.id), \(look.theme)")
+                let request = GalleryRenderer.request(.typography, source: key.source, dark: key.dark, look: key.look)
+                #expect(request == unthemed, "\(example.id), \(look.theme)")
+                #expect(GalleryRenderer.request(.typography, source: example.source, dark: false, look: look) == unthemed,
+                        "\(example.id): even a direct theme leaves the specimen alone")
+            }
+        }
+    }
+
+    /// Plot and temporal examples draw with the theme written into their source.
+    @Test(arguments: Catalogue.load().allExamples.filter { $0.engine.themeReach == .source })
+    func sourceThemedExamplesDraw(_ example: GalleryExample) async throws {
+        let showcase = ProjectionShowcase()
+        for look in showcase.looks {
+            let key = DrawingKey(example: example, source: example.source, darkAppearance: false, look: look)
+            let drawing = try await GalleryRenderer.draw(example.engine, source: key.source, dark: key.dark,
+                                                         hints: key.hints, look: key.look)
+            #expect(!drawing.pdf.isEmpty, "\(example.id), \(look.theme)")
         }
     }
 
@@ -147,7 +182,7 @@ struct CatalogueTests {
             #expect(key.paper(darkAppearance: !look.isDark))
         }
         let plain = DrawingKey(example: example, source: example.source, darkAppearance: false)
-        #expect(plain.style == nil && !plain.dark)
+        #expect(plain.look == nil && !plain.dark)
     }
 
     @Test func catalogueEnginesNameGalleryEngines() {

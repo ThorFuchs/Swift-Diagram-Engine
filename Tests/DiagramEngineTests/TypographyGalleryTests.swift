@@ -3,6 +3,7 @@
 // registry and runtime, drawn by TypographyDiagrams with the native Swift-Typography provider.
 // Runs wherever the adapter is linked (macOS, iOS, Linux); PDF only on Apple platforms.
 import DiagramEngines
+import DiagramProjection
 import DiagramRuntime
 import Diagrams
 import Foundation
@@ -101,6 +102,34 @@ struct TypographyGalleryTests {
                                                providerVersion: DiagramRegistry.typographyProviderVersion)
         #expect(throws: DiagramError.self) { try TypographyDiagramEngine.drawing(for: request, options: options) }
         #endif
+    }
+
+    /// `ThemeReach.none`: switching the design-token theme leaves the four
+    /// specimens unchanged, from the request (face, scalars, `emSize`,
+    /// appearance) to the drawing.
+    @Test func aThemeSwitchDoesNotChangeTheSpecimen() async throws {
+        #expect(ThemedSource.reach(of: Self.language) == .none)
+        let projector = try Projector.bundled()
+        let themes = projector.resolver.modifiers["theme"] ?? []
+        #expect(themes.count >= 2, "at least two themes to switch between")
+        for cell in Self.cells {
+            let source = try String(contentsOf: Self.examples.appendingPathComponent(cell.file), encoding: .utf8)
+            let plain = DiagramRequest(language: Self.language, source: source)
+            var drawings: Set<String> = []
+            for theme in themes {
+                let themed = try projector.themedRequest(plain, theme: ["theme": theme])
+                #expect(themed == plain, "\(cell.file) in \(theme)")
+                guard linked else { continue }
+                #if canImport(Darwin)
+                let artwork = try await DiagramRegistry.standard().render(themed)
+                #expect(artwork.width == cell.width && artwork.height == cell.height, "\(cell.file) in \(theme)")
+                drawings.insert(try #require(artwork.svg))
+                #elseif canImport(TypographyDiagrams)
+                drawings.insert(try Self.linuxSVG(themed.source))
+                #endif
+            }
+            if linked { #expect(drawings.count == 1, "\(cell.file): one drawing in every theme") }
+        }
     }
 
     #if !canImport(Darwin) && canImport(TypographyDiagrams)

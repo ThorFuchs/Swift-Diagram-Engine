@@ -103,7 +103,7 @@ struct StyleDetail: View {
         }
         .background { AuroraBackground(tint: model.look?.palette.first ?? .purple).ignoresSafeArea() }
         .navigationTitle(model.look.map { "\($0.title) Theme" } ?? "Engine Defaults")
-        .navigationSubtitle("\(model.engines.filter(\.appliesDocumentStyle).count) of \(model.engines.count) engines follow a document style")
+        .navigationSubtitle("\(model.engines.filter(\.takesThemes).count) of \(model.engines.count) engines take on a theme")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 ThemePicker(model: model)
@@ -115,7 +115,7 @@ struct StyleDetail: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("One theme for every engine", systemImage: "paintbrush.pointed")
                 .font(.title2.weight(.semibold))
-            Text("Choose a theme and the engine turns its design tokens into fonts, ink, lines, background and a palette that Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 all take on, in this page and everywhere else in the gallery.")
+            Text("Choose a theme and the engine turns its design tokens into fonts, ink, lines, background and a palette. Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 apply it as a document style, the engine writes it into Plot and temporal sources, and composition takes its light or dark look, in this page and everywhere else in the gallery.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -155,14 +155,10 @@ struct ThemeMenu: View {
                 }
             }
             .pickerStyle(.inline)
-            if !engine.appliesDocumentStyle {
-                Divider()
-                Text("\(engine.title) keeps its own look.")
-            }
+            Divider()
+            Text("\(engine.title): \(engine.themeReach.title)")
         }
-        .help(engine.appliesDocumentStyle
-              ? "The design-token theme the gallery draws with"
-              : "\(engine.title) draws with its own tokens; the theme restyles the other engines")
+        .help("The design-token theme the gallery draws with. \(engine.title): \(engine.themeReach.explanation)")
     }
 }
 
@@ -250,15 +246,7 @@ private struct StyledTile: View {
                     .foregroundStyle(engine.tint)
                 Spacer()
                 if model.look != nil {
-                    Text(engine.appliesDocumentStyle ? "Follows the theme" : "Own look")
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 2)
-                        .foregroundStyle(engine.appliesDocumentStyle ? Color.green : .secondary)
-                        .background((engine.appliesDocumentStyle ? Color.green : .secondary).opacity(0.14), in: .capsule)
-                        .help(engine.appliesDocumentStyle
-                              ? "\(engine.package) applies the request's document style"
-                              : "\(engine.package) draws with its own tokens and ignores the document style")
+                    ReachBadge(reach: engine.themeReach)
                 }
             }
             DrawingView(key: key, store: model.store) { drawing in
