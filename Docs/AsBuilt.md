@@ -273,10 +273,15 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   (swatch colours are never restyled) and ignores the request's style; the
   chart size replaces the source's frame.
 
-- Swift-Cartography 0.2.0 registers `map` (`*.map.json`) on macOS and iOS:
+- Swift-Cartography 0.4.0 (registered first with 0.2.0) draws `map` (`*.map.json`) on macOS and iOS:
   maps from presets and MapRequest JSON over the bundled Natural Earth 1:50m
   pack, PDF and SVG. No dark drawing and no request style (themes come from
-  the document); the document's frame wins over the chart size.
+  the document); the document's frame wins over the chart size. Since 0.3.0
+  areas from GeoJSON or author input must be topologically simple:
+  self-intersecting or wrongly nested areas fail as invalid input. 0.4.0
+  renames the packs to `natural-earth-v5.1.2-{standard-50m,detail-10m}-r2`
+  (part of `engineVersion`, so cached maps miss once) and draws highlighted
+  features in front within their own layer instead of on top of all layers.
 
 ## Shared contract decisions needed
 

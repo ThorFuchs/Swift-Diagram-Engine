@@ -58,6 +58,39 @@
       ]
     },
     {
+      "title": "Atlas plates",
+      "symbol": "map",
+      "examples": [
+        {
+          "file": "twin-hemispheres.map.json",
+          "title": "Twin hemispheres",
+          "summary": "The world as two equal-area hemispheres split at 20° W, with political colouring and capitals.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
+          "file": "africa-boundaries.map.json",
+          "title": "Africa boundaries",
+          "summary": "Countries of Africa filtered by continent, with international and dashed disputed boundaries.",
+          "size": [
+            600,
+            640
+          ]
+        },
+        {
+          "file": "world-capitals.map.json",
+          "title": "World capitals",
+          "summary": "Preset S03: capitals on a world map with graticule, sphere outline and a legend.",
+          "size": [
+            900,
+            480
+          ]
+        }
+      ]
+    },
+    {
       "title": "Your data",
       "symbol": "point.topleft.down.to.point.bottomright.curvepath",
       "examples": [
