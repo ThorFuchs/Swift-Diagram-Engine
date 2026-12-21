@@ -1,0 +1,77 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "deep",
+        "name": "Deep Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.2,
+            0.3411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#143357"
+        }
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9176470588235294,
+            0.9450980392156862,
+            0.9725490196078431
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#EAF1F8"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-gradient-bar",
+    "input": {
+      "kind": "gradient",
+      "domain": [
+        0,
+        1
+      ],
+      "interpolation": "srgb-encoded",
+      "stops": [
+        {
+          "position": 0,
+          "swatch": "deep"
+        },
+        {
+          "position": 1,
+          "swatch": "ice"
+        }
+      ]
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "orientation": "horizontal",
+      "showStops": true,
+      "parameterTicks": [
+        0,
+        0.5,
+        1
+      ]
+    }
+  }
+}

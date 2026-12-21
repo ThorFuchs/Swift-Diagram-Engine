@@ -1,0 +1,110 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "deep",
+        "name": "Deep Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.2,
+            0.3411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#143357"
+        }
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.403921568627451,
+            0.615686274509804,
+            0.8
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#679DCC"
+        }
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9176470588235294,
+            0.9450980392156862,
+            0.9725490196078431
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#EAF1F8"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-tone-scale",
+    "input": {
+      "kind": "toneScale",
+      "family": "ocean",
+      "indexMeaning": "Author-defined ordinal levels",
+      "steps": [
+        {
+          "index": 1,
+          "swatch": "ice"
+        },
+        {
+          "index": 2,
+          "swatch": "sky"
+        },
+        {
+          "index": 3,
+          "swatch": "deep"
+        }
+      ]
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "orientation": "horizontal",
+      "labelFields": [
+        "index",
+        "hex"
+      ]
+    }
+  }
+}

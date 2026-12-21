@@ -1,0 +1,7 @@
+{
+  "profile": "calendar.week-strip",
+  "period": "2026-W53",
+  "locale": "en_US",
+  "theme": "modernist",
+  "highlight": { "days": ["2026-12-31"] }
+}

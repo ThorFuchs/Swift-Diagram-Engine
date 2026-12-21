@@ -6,10 +6,12 @@ the Swift-Diagram-Engine repository).
 
 The example sources under Sources/DiagramGallery/Resources/Examples were
 written for the Swift diagram family (Swift-Mermaid, Swift-PlantUML,
-Swift-GraphViz, Swift-Vega-Lite, Swift-ECharts, Swift-AntV, Swift-Plot and
-Swift-Composition-Graphics) and are licensed under the Apache License,
+Swift-GraphViz, Swift-Vega-Lite, Swift-ECharts, Swift-AntV, Swift-Plot,
+Swift-Composition-Graphics, Swift-Temporal-Graphics, Swift-Color-Graphics
+and Swift-Cartography) and are licensed under the Apache License,
 Version 2.0, like those repositories. They are not taken from the upstream projects' documentation.
 
 The rendering engines (Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts,
-AntV G2, Observable Plot and the composition engine), their fonts and their licences come with the Swift packages
+AntV G2, Observable Plot and the native composition, calendar, colour and
+map engines, including the Natural Earth data the map engine bundles), their fonts and their licences come with the Swift packages
 Swift-Diagram-Engine depends on; each package's NOTICE and THIRD_PARTY_NOTICES list them.

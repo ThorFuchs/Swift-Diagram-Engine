@@ -1,0 +1,315 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "deep",
+        "name": "Deep Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.2,
+            0.3411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#143357"
+        }
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.403921568627451,
+            0.615686274509804,
+            0.8
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#679DCC"
+        }
+      },
+      {
+        "id": "mist",
+        "name": "Mist",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.796078431372549,
+            0.8666666666666667,
+            0.9411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#CBDDF0"
+        }
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9176470588235294,
+            0.9450980392156862,
+            0.9725490196078431
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#EAF1F8"
+        }
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.12156862745098039,
+            0.14901960784313725
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#171F26"
+        }
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.6980392156862745,
+            0.6039215686274509
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A3B29A"
+        }
+      },
+      {
+        "id": "forest",
+        "name": "Forest",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.18823529411764706,
+            0.27450980392156865,
+            0.16862745098039217
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#30462B"
+        }
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8470588235294118,
+            0.7764705882352941,
+            0.6666666666666666
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D8C6AA"
+        }
+      },
+      {
+        "id": "terra",
+        "name": "Terracotta",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.7568627450980392,
+            0.4823529411764706,
+            0.3764705882352941
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#C17B60"
+        }
+      },
+      {
+        "id": "clay",
+        "name": "Clay",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6588235294117647,
+            0.27058823529411763,
+            0.25098039215686274
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A84540"
+        }
+      },
+      {
+        "id": "gold",
+        "name": "Golden",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8509803921568627,
+            0.6745098039215687,
+            0.32941176470588235
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D9AC54"
+        }
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.21568627450980393,
+            0.615686274509804,
+            0.6
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#379D99"
+        }
+      },
+      {
+        "id": "white",
+        "name": "White",
+        "color": {
+          "space": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FFFFFF"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "direct-color-grid",
+    "input": {
+      "kind": "grid",
+      "cells": [
+        [
+          "ice",
+          "mist",
+          "sky",
+          "ocean",
+          "deep"
+        ],
+        [
+          "paper",
+          "sand",
+          "gold",
+          "terra",
+          "clay"
+        ],
+        [
+          "white",
+          "sage",
+          "teal",
+          "forest",
+          "ink"
+        ]
+      ],
+      "rowKeys": [
+        "Ocean family",
+        "Warm family",
+        "Accent family"
+      ],
+      "columnKeys": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "frame": {
+      "width": 900,
+      "height": 650,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "labelFields": [
+        "name",
+        "hex"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-swatch",
+    "input": {
+      "kind": "swatch",
+      "swatch": "ocean"
+    },
+    "frame": {
+      "width": 320,
+      "height": 240,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "labelFields": [
+        "name",
+        "hex"
+      ]
+    }
+  }
+}

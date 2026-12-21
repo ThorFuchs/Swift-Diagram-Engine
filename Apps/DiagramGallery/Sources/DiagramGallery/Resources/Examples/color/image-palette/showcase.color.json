@@ -1,0 +1,121 @@
+{
+  "context": {
+    "swatches": [],
+    "images": [
+      {
+        "id": "detail-scene",
+        "kind": "syntheticRGBA8",
+        "width": 8,
+        "height": 6,
+        "encoding": "srgb-rgba8-hex",
+        "pixels": [
+          [
+            "#143357FF",
+            "#143357FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF"
+          ],
+          [
+            "#143357FF",
+            "#143357FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF"
+          ],
+          [
+            "#143357FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#C17B60FF",
+            "#C17B60FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF",
+            "#D9AC54FF"
+          ],
+          [
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#1F5287FF",
+            "#C17B60FF",
+            "#C17B60FF",
+            "#FAFAF5FF",
+            "#D9AC54FF",
+            "#D9AC54FF"
+          ],
+          [
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#C17B60FF",
+            "#C17B60FF",
+            "#D9AC54FF",
+            "#D9AC54FF",
+            "#D9AC54FF"
+          ],
+          [
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#C17B60FF",
+            "#C17B60FF",
+            "#D9AC54FF",
+            "#D9AC54FF"
+          ]
+        ],
+        "source": "Original synthetic pixel fixture; no external image"
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "image-palette",
+    "input": {
+      "kind": "imagePalette",
+      "imageID": "detail-scene",
+      "extraction": {
+        "algorithm": "medianCutRGB8",
+        "algorithmVersion": "candidate-1",
+        "maxColors": 5,
+        "workingSpace": "srgb",
+        "region": {
+          "kind": "pixelRect",
+          "x": 1,
+          "y": 0,
+          "width": 6,
+          "height": 6
+        },
+        "alphaPolicy": {
+          "kind": "excludeTransparent",
+          "minimumAlpha": 255
+        },
+        "sampling": {
+          "kind": "allPixels"
+        },
+        "ranking": "population"
+      }
+    },
+    "frame": {
+      "width": 880,
+      "height": 620,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "imageAbove",
+      "aspectPolicy": "analyzedCrop",
+      "labelFields": [
+        "hex",
+        "population"
+      ],
+      "showPopulation": true
+    }
+  }
+}

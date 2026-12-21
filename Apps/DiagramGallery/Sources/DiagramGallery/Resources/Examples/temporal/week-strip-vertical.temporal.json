@@ -1,0 +1,7 @@
+{
+  "profile": "calendar.week-strip",
+  "period": { "weekContaining": "2026-12-16" },
+  "locale": "fr_FR",
+  "orientation": "vertical",
+  "mutedWeekdays": ["sunday"]
+}

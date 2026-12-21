@@ -1,0 +1,98 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.403921568627451,
+            0.615686274509804,
+            0.8
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#679DCC"
+        }
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-gradient-bar",
+    "input": {
+      "kind": "gradient",
+      "domain": [
+        0,
+        1
+      ],
+      "interpolation": "srgb-linear",
+      "stops": [
+        {
+          "position": 0,
+          "swatch": "ocean"
+        },
+        {
+          "position": 0.35,
+          "swatch": "sky"
+        },
+        {
+          "position": 1,
+          "swatch": "paper"
+        }
+      ]
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "orientation": "horizontal",
+      "showStops": true,
+      "parameterTicks": [
+        0,
+        0.35,
+        1
+      ]
+    }
+  }
+}

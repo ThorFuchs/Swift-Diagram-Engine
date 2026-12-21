@@ -1,0 +1,79 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.12156862745098039,
+            0.14901960784313725
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#171F26"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-contrast-matrix",
+    "input": {
+      "kind": "contrastMatrix",
+      "foregrounds": [
+        "ink"
+      ],
+      "backgrounds": [
+        "paper"
+      ],
+      "metric": {
+        "id": "wcag22-relative-luminance-contrast",
+        "version": "candidate-1",
+        "workingSpace": "srgb",
+        "compositing": {
+          "kind": "opaqueOnly"
+        }
+      },
+      "criterion": {
+        "kind": "none"
+      }
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "pairCards",
+      "labelFields": [
+        "foreground",
+        "background",
+        "ratio"
+      ],
+      "showCriterion": false
+    }
+  }
+}

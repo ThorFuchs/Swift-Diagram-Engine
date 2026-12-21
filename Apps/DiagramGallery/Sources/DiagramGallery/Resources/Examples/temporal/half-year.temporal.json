@@ -1,0 +1,7 @@
+{
+  "profile": "calendar.half-year",
+  "period": "2027-H1",
+  "locale": "de_DE",
+  "theme": "botanical",
+  "annotations": { "2027-03-20": ["accent"], "2027-04-01": ["warm"], "2027-06-21": ["accent", "secondary"] }
+}

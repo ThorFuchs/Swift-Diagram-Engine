@@ -1,0 +1,132 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.12156862745098039,
+            0.14901960784313725
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#171F26"
+        }
+      }
+    ],
+    "roleSchemas": [
+      {
+        "id": "basic",
+        "version": 1,
+        "authority": "fictional author-defined schema",
+        "roles": [
+          {
+            "id": "primary",
+            "label": "Primary",
+            "group": "Brand",
+            "required": true
+          },
+          {
+            "id": "surface",
+            "label": "Surface",
+            "group": "Surface",
+            "required": true
+          },
+          {
+            "id": "onSurface",
+            "label": "On Surface",
+            "group": "Surface",
+            "required": true
+          }
+        ],
+        "pairs": [
+          {
+            "foreground": "onSurface",
+            "background": "surface"
+          }
+        ]
+      }
+    ],
+    "roleModes": [
+      {
+        "id": "basic-light",
+        "schemaID": "basic",
+        "schemaVersion": 1,
+        "bindings": {
+          "primary": {
+            "swatch": "ocean"
+          },
+          "surface": {
+            "swatch": "paper"
+          },
+          "onSurface": {
+            "swatch": "ink"
+          }
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-role-board",
+    "input": {
+      "kind": "roleBoard",
+      "schemaID": "basic",
+      "modeID": "basic-light"
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "missingPolicy": "strict",
+      "showPairs": true,
+      "labelFields": [
+        "role",
+        "name",
+        "hex"
+      ]
+    }
+  }
+}

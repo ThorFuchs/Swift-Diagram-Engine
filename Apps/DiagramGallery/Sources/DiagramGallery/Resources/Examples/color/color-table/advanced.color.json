@@ -1,0 +1,84 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "ocean-alt",
+        "name": "Editorial Accent",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "studio-ink",
+        "name": "Studio Special Ink",
+        "catalogRef": {
+          "namespace": "example.studio-ink",
+          "edition": "1",
+          "entryID": "SP-01",
+          "conditions": "author-defined sample identifier"
+        },
+        "resolution": "unavailable",
+        "source": {
+          "kind": "author",
+          "note": "Fictional catalog designation; no approved preview value."
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-table",
+    "input": {
+      "kind": "colorTable",
+      "swatches": [
+        "ocean",
+        "ocean-alt",
+        "studio-ink"
+      ]
+    },
+    "frame": {
+      "width": 800,
+      "height": 420,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "columns": [
+        "id",
+        "name",
+        "swatch",
+        "hex",
+        "catalog",
+        "entryID",
+        "resolution"
+      ]
+    }
+  }
+}

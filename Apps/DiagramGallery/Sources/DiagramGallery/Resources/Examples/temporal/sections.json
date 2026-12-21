@@ -14,6 +14,33 @@
           ]
         },
         {
+          "file": "day-folio.temporal.json",
+          "title": "Heiligabend",
+          "summary": "A day folio for 24 December 2026 with two lines of content, in German.",
+          "size": [
+            960,
+            420
+          ]
+        },
+        {
+          "file": "week-strip.temporal.json",
+          "title": "Week 53",
+          "summary": "The rare ISO week 2026-W53 as a strip, New Year's Eve highlighted, in the modernist theme.",
+          "size": [
+            1100,
+            420
+          ]
+        },
+        {
+          "file": "week-strip-vertical.temporal.json",
+          "title": "Semaine verticale",
+          "summary": "The week containing 16 December as a vertical strip, in French, with only Sunday muted.",
+          "size": [
+            650,
+            1350
+          ]
+        },
+        {
           "file": "week-grid.temporal.json",
           "title": "Week 51",
           "summary": "ISO week 2026-W51 as a grid, with entries on three days.",
@@ -45,6 +72,15 @@
             800,
             590
           ]
+        },
+        {
+          "file": "winter-months.temporal.json",
+          "title": "Winter months",
+          "summary": "November 2026 to February 2027 side by side, the holidays highlighted, in the midnight theme.",
+          "size": [
+            900,
+            680
+          ]
         }
       ]
     },
@@ -62,9 +98,27 @@
           ]
         },
         {
+          "file": "half-year.temporal.json",
+          "title": "Erstes Halbjahr",
+          "summary": "2027-H1 with annotated equinox, April and solstice, in German, in the botanical theme.",
+          "size": [
+            900,
+            680
+          ]
+        },
+        {
           "file": "fiscal-year.temporal.json",
           "title": "Fiscal year 2027",
           "summary": "A fiscal year starting in April, named by its end year, in the modernist theme.",
+          "size": [
+            900,
+            1200
+          ]
+        },
+        {
+          "file": "leap-year.temporal.json",
+          "title": "Leap year 2028",
+          "summary": "The whole of 2028 with 29 February highlighted, in the monochrome theme.",
           "size": [
             900,
             1200

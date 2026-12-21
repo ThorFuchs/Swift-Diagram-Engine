@@ -4,7 +4,7 @@ The demo and showcase app of [Swift-Diagram-Engine](../../README.md): a macOS 27
 app that shows what the engine draws, live on the Mac, in Liquid Glass. A gallery
 of examples for every engine, a playground to write your own, the engine's
 catalogue projected onto every engine side by side, design-token themes that
-restyle six engines at once, and an engine room with every backend's
+restyle every engine they reach at once, and an engine room with every backend's
 capabilities and the runtime at work.
 
 The app lives in the engine repository and builds against the engine in the same
@@ -123,10 +123,10 @@ under Signing & Capabilities, and run the *Diagram Gallery* scheme.
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, projections, styles, engine room, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
-| `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`. |
+| `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`, and its Liquid Glass app icon (`AppIcon.icon`, two glass layers from Icon Composer's format). |
 | `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every projection on macOS CI. |
 | `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the engines that keep `Examples/Catalog`. |
-| `Scripts/import-native-examples.py` | Builds the Plot and Composition examples from those engines' released tags. |
+| `Scripts/import-native-examples.py` | Builds the Plot, Composition, Colour and Maps examples from those engines' released tags. |
 | `Scripts/check-examples.py` | Checks the manifests and JSON examples without building. |
 
 ## Where the examples come from
@@ -143,18 +143,33 @@ examples:
 `Scripts/sync-examples.py` copies those folders into
 `Sources/DiagramGallery/Resources/Examples/<engine>/` and records the repository,
 ref and commit in `SOURCE.json`; the refs are in `Scripts/example-sources.json`.
-Swift-Plot keeps plain `Examples/*.plot.json` files and
-Swift-Composition-Graphics its R0 specimens; `Scripts/import-native-examples.py`
-reads them at the tag the engine pins (0.1.0) and writes the gallery's manifests.
-Composition profiles whose requests name an image or graphic asset are left out,
-because the engine's standard registration binds no assets. The app reads only
-the copies and never fetches at run time.
+The native engines keep their examples in their own formats, and
+`Scripts/import-native-examples.py` reads them at the tag the engine pins and
+writes the gallery's manifests:
+
+- Swift-Plot 0.1.0: the plain `Examples/*.plot.json` files.
+- Swift-Composition-Graphics 0.1.0: the R0 specimens, three tiers per profile.
+  Profiles whose requests name an image or graphic asset are left out, because
+  the engine's standard registration binds no assets.
+- Swift-Color-Graphics 0.1.0: the R1 specimens, all 15 profiles in three tiers,
+  each written as a `*.color.json` document with the swatches, role schemas,
+  role modes and images its request names, plus the CSS named-colour examples
+  (CG04) bound to the built-in catalogue.
+- Swift-Cartography 0.4.0: the map declarations of SC05 to SC09 and the
+  engine's own `*.map.json` examples, with route inputs merged into the
+  document, in five sections.
+
+Swift-Temporal-Graphics 0.1.0 ships one example per profile for six of its ten
+profiles; the gallery adds documents for the other four (multi-month,
+half-year, day folio and week strip, horizontal and vertical) and a leap year,
+so every profile of the `temporal` language is shown. The app reads only the
+copies and never fetches at run time.
 
 ```bash
 python3 Scripts/sync-examples.py                     # the catalogue engines
 python3 Scripts/sync-examples.py --local mermaid=../../../Swift-Mermaid   # from a checkout
 python3 Scripts/sync-examples.py --check             # is the gallery up to date?
-python3 Scripts/import-native-examples.py            # Plot and Composition
+python3 Scripts/import-native-examples.py            # Plot, Composition, Colour and Maps
 ```
 
 `python3 Scripts/check-examples.py` checks the copies without building;

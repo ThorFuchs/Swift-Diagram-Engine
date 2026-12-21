@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Every engine is shown in full: Colour has all 15 profiles of
+  Swift-Color-Graphics 0.1.0 in three tiers (45 specimens) plus the CSS
+  named-colour examples (49, from 5); Maps has the declarations of
+  Swift-Cartography 0.4.0 in five sections (34, from 9); Temporal shows all
+  ten calendar profiles (12, from 6). `import-native-examples.py` builds
+  Colour and Maps from the engines' tags.
+- A Liquid Glass app icon (`App/DiagramGallery/AppIcon.icon`) for the Xcode
+  app: a bar chart over a small graph, as two glass layers.
+- Home: a tile for Your Data, and the theme stat and Styles tile name the
+  engines a theme reaches instead of a fixed six.
+
 - Themes reach nine of the ten engines: Observable Plot and Temporal get the
   theme written into their source by the engine's `ThemedSource`, Composition
   takes the theme's light or dark look. Badges on the Styles page, the theme

@@ -1,0 +1,136 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8470588235294118,
+            0.7764705882352941,
+            0.6666666666666666
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D8C6AA"
+        }
+      },
+      {
+        "id": "terra",
+        "name": "Terracotta",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.7568627450980392,
+            0.4823529411764706,
+            0.3764705882352941
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#C17B60"
+        }
+      },
+      {
+        "id": "clay",
+        "name": "Clay",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6588235294117647,
+            0.27058823529411763,
+            0.25098039215686274
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A84540"
+        }
+      },
+      {
+        "id": "gold",
+        "name": "Golden",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8509803921568627,
+            0.6745098039215687,
+            0.32941176470588235
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D9AC54"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-tone-scale",
+    "input": {
+      "kind": "toneScale",
+      "family": "warm",
+      "indexMeaning": "Author-defined levels",
+      "steps": [
+        {
+          "index": 10,
+          "swatch": "paper"
+        },
+        {
+          "index": 30,
+          "swatch": "sand"
+        },
+        {
+          "index": 50,
+          "swatch": "gold"
+        },
+        {
+          "index": 70,
+          "swatch": "terra"
+        },
+        {
+          "index": 90,
+          "swatch": "clay"
+        }
+      ]
+    },
+    "frame": {
+      "width": 480,
+      "height": 720,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "orientation": "vertical",
+      "labelFields": [
+        "index",
+        "name",
+        "hex"
+      ]
+    }
+  }
+}

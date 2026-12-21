@@ -1,0 +1,139 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.403921568627451,
+            0.615686274509804,
+            0.8
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#679DCC"
+        }
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9176470588235294,
+            0.9450980392156862,
+            0.9725490196078431
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#EAF1F8"
+        }
+      },
+      {
+        "id": "gray",
+        "name": "Gray",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.5215686274509804,
+            0.5490196078431373,
+            0.5686274509803921
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#858C91"
+        }
+      },
+      {
+        "id": "white",
+        "name": "White",
+        "color": {
+          "space": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FFFFFF"
+        }
+      },
+      {
+        "id": "black",
+        "name": "Black",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#000000"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-hue-wheel",
+    "input": {
+      "kind": "hueWheel",
+      "swatches": [
+        "ocean",
+        "sky",
+        "ice",
+        "gray",
+        "black",
+        "white"
+      ]
+    },
+    "frame": {
+      "width": 640,
+      "height": 520,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "model": "hsl-srgb",
+      "radialPolicy": "saturation",
+      "neutralPolicy": "separateList",
+      "hueGuide": true,
+      "labelFields": [
+        "name",
+        "hex"
+      ]
+    }
+  }
+}

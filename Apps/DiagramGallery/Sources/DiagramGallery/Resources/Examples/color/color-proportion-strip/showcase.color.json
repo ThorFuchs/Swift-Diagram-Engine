@@ -1,0 +1,119 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "deep",
+        "name": "Deep Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.2,
+            0.3411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#143357"
+        }
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.6980392156862745,
+            0.6039215686274509
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A3B29A"
+        }
+      },
+      {
+        "id": "gold",
+        "name": "Golden",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8509803921568627,
+            0.6745098039215687,
+            0.32941176470588235
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D9AC54"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-proportion-strip",
+    "input": {
+      "kind": "colorProportion",
+      "basis": {
+        "kind": "authorTarget",
+        "label": "Editorial guide target"
+      },
+      "denominator": 100,
+      "entries": [
+        {
+          "swatch": "deep",
+          "weight": 40
+        },
+        {
+          "swatch": "paper",
+          "weight": 35
+        },
+        {
+          "swatch": "sage",
+          "weight": 15
+        },
+        {
+          "swatch": "gold",
+          "weight": 5
+        }
+      ],
+      "residual": 5
+    },
+    "frame": {
+      "width": 480,
+      "height": 720,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "orientation": "vertical",
+      "labelFields": [
+        "name",
+        "share"
+      ],
+      "showResidual": true
+    }
+  }
+}
