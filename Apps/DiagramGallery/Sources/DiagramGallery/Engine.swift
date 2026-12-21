@@ -294,6 +294,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
                 "glyph": "U+0067"
               },
               "properties": {"emSize": 320, "showCodepoints": true}
+            }
+            """
         case .map:
             """
             {
@@ -340,8 +342,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
     static func jsonEngine(_ source: String) -> GalleryEngine {
         if source.contains("\"profile\"") && source.contains("\"typography.") && source.contains("\"sha256\"") {
             return .typography
-    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal, colour and map specifications apart.
-    static func jsonEngine(_ source: String) -> GalleryEngine {
+        }
         if source.contains("\"preset\"") && source.contains("\"schemaVersion\"") && !source.contains("\"profile\"") {
             return .map
         }
