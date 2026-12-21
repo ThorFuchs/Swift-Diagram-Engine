@@ -73,9 +73,9 @@ public enum ProjectionError: Error, Equatable, Sendable {
 /// and semantic rules, fill in parameter defaults, resolve the theme, render
 /// the recipe. Nothing is projected from an invalid payload. A missing fact,
 /// such as unconfirmed additivity, doesn't stop the projection; it is
-/// returned in ``Projection/openQuestions``. A backend the theme does not
-/// reach (``ThemeReach/none``) gets a request without style or themed
-/// appearance.
+/// returned in ``Projection/openQuestions``.
+/// A backend the theme does not reach (``ThemeReach/none``) gets a request
+/// without style or themed appearance.
 public struct Projector: Sendable {
     public var catalog: Catalog
     public var recipes: RecipeBook
