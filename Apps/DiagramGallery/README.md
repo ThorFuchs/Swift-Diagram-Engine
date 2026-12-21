@@ -24,6 +24,7 @@ takes, so a change to the engine shows up here at once.
 | Composition | [Swift-Composition-Graphics](https://github.com/ThorFuchs/Swift-Composition-Graphics) | Composition request JSON |
 | Temporal | [Swift-Temporal-Graphics](https://github.com/ThorFuchs/Swift-Temporal-Graphics) | Temporal calendar JSON |
 | Colour | [Swift-Color-Graphics](https://github.com/ThorFuchs/Swift-Color-Graphics) | Colour request JSON |
+| Maps | [Swift-Cartography](https://github.com/ThorFuchs/Swift-Cartography) | Map request JSON |
 
 ## What it does
 
@@ -48,11 +49,16 @@ takes, so a change to the engine shows up here at once.
   and `midnight`), resolved by the engine into one document style: the font,
   ink, background, lines and palette, shown as tokens, and every engine's
   starter drawn with them side by side. The theme applies to the whole gallery
-  (examples, thumbnails, playground, home page): Mermaid, PlantUML, Graphviz,
-  Vega-Lite, ECharts and G2 take it on, and a theme with a dark background
-  draws them dark. Observable Plot, Composition, Temporal and Colour draw with
-  their own tokens and say so. Switch with the toolbar, the Theme menu or
-  ⌥⌘0 to ⌥⌘9.
+  (examples, thumbnails, playground, home page) through the engine's
+  `ThemedSource`: Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 apply
+  it as a document style, Observable Plot and Temporal get it written into
+  their source (what the source sets itself wins), Composition takes its light
+  or dark look, and Colour specimens stay as they are. Each engine says how
+  far the theme reaches it. A theme with a dark background draws dark.
+  Switch with the toolbar, the Theme menu or ⌥⌘0 to ⌥⌘9.
+- **Request inspector.** The playground and every example show the request
+  the engine draws (language, appearance, chart size, style and the source as
+  sent, with the theme written in where it is).
 - **Engine Room.** Every backend the engine knows, from its capabilities:
   linked or not and why, engine and upstream versions, platforms, PDF and SVG,
   text or JSON sources, dark mode, document styles and the limitations each
@@ -63,14 +69,14 @@ takes, so a change to the engine shows up here at once.
 - **Playground.** Choose an engine, start from a blank starter, an example or a
   file, and write. ⌘O opens `.mmd`, `.puml`, `.dot`/`.gv` and `.json` files;
   for JSON the engine is chosen from the name (`.vl.json`, `.plot.json`,
-  `.composition.json`, `.temporal.json`, `.color.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
+  `.composition.json`, `.temporal.json`, `.color.json`, `.map.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
   `marks`, a composition's `profile`, ECharts' `series`, G2's `type` and
   `encode`) and can be changed in the toolbar.
 - **Copy and Save As.** Copy (⇧⌘C) puts the drawing on the pasteboard as PDF and
   PNG, with its SVG and source, so it pastes as vectors into Keynote, Pages or
   Preview. Save As writes PDF, SVG, PNG at three pixels per point, or the source.
-- **Appearance.** Engines that have a dark theme draw for dark mode; Graphviz
-  and Colour draw on a white page, and so does any example that isn't dark-safe.
+- **Appearance.** Engines that have a dark theme draw for dark mode; Graphviz,
+  Colour and Maps draw on a white page, and so does any example that isn't dark-safe.
 - **Home.** One diagram of each engine on glass over a drifting gradient in the
   engine's colour, a button that opens a showcase example at random, the
   gallery's numbers, and a tile per page and engine.

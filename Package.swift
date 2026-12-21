@@ -71,13 +71,14 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
-        // Typography Integration Wave 1 candidate (#10): the TypographyDiagrams adapter with the native
-        // provider (Swift-Typography-Graphics PR 9) over Swift-Typography's public glyph geometry
-        // (Swift-Typography PR 21). Revision pins for an isolated integration build only; the root pin
+        // Typography Integration Wave 1 (#10): the TypographyDiagrams adapter with the native provider
+        // over Swift-Typography's public glyph geometry, both on their main branches (Graphics main pins
+        // Typography 119a54f). Revision pins until there are releases; the root pin
         // of Swift-Typography overrides the 0.1 range that Swift-DesignTokens declares. Return to
         // released versions after the Fonts → Typography → DesignTokens → adapter release train.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "119a54f6582539db2d00733ba2d2c924aabbff6d"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "775b06f098801e080b9a30eb05799f9ac12ae360"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.2.0")),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -107,6 +108,9 @@ let package = Package(
                 // Linux (SVG only there). The adapter package declares macOS and iOS.
                 .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
                          condition: .when(platforms: [.macOS, .iOS, .linux])),
+                // Maps from the bundled Natural Earth 1:50m pack; PDF with CoreGraphics and CoreText.
+                .product(name: "MapDiagrams", package: "Swift-Cartography",
+                         condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),
         .target(

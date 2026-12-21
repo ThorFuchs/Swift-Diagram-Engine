@@ -73,6 +73,13 @@ extension DiagramRegistry {
                               "The native provider draws scalar profiles (glyph anatomy, glyph grid, family grid, font card, alphabet, numerals).",
                               "Drawn for a light background; the request's document style and chart size are not used.",
                               "PDF on Apple platforms only; Linux delivers SVG."]),
+            BackendCapability(
+                language: language("map"), displayName: "Map", package: "Swift-Cartography",
+                platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,
+                limitations: ["Natural Earth 1:50m is bundled (about 7.5 MiB); 1:10m needs registrations(pack:) with CartographyDetail.",
+                              "Themes come from the document (reference, politicalAtlas); the request's style is not applied and there is no dark drawing.",
+                              "The document's frame wins over the request's chart size; without either the map is 800 x 500 pt.",
+                              "Sources up to 256 KiB, author inputs included."]),
         ]
     }
 }
