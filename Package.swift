@@ -56,7 +56,7 @@ let package = Package(
         .executable(name: "diagram-engine", targets: ["DiagramEngineCLI"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", .upToNextMinor(from: "1.14.0")),
@@ -72,8 +72,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.3.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.4.0")),
     ],
     targets: [
