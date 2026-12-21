@@ -125,6 +125,30 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Sheets",
+      "symbol": "printer",
+      "examples": [
+        {
+          "file": "sheet-month.temporal.json",
+          "title": "Month sheet",
+          "summary": "March 2027 as a compact month sheet with a 3:1 image band and one highlighted day.",
+          "size": [
+            420,
+            600
+          ]
+        },
+        {
+          "file": "sheet-year.temporal.json",
+          "title": "Year sheet",
+          "summary": "2027 on one A3 print sheet with a 4:1 band, structure only.",
+          "size": [
+            841.89,
+            1190.55
+          ]
+        }
+      ]
     }
   ]
 }

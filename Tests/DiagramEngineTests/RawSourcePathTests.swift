@@ -66,6 +66,24 @@ struct RawSourcePathTests {
         }
     }
 
+    @Test func rendersAMonthSheetAndRejectsAnUnknownBandRatio() async throws {
+        let runtime = DiagramRuntime.standard()
+        let temporal = DiagramLanguage(id: "temporal")!
+        let sheet = #"{"profile": "calendar.sheet-month", "period": "2027-03", "locale": "de_DE", "theme": "editorial", "size": {"width": 420, "height": 600}, "sheet": {"preset": "month-compact", "decoration": {"band": {"ratio": "3:1"}}}, "highlight": {"days": ["2027-03-20"]}}"#
+        let artwork = try await runtime.render(DiagramRequest(language: temporal, source: sheet))
+        #expect(artwork.width == 420 && artwork.height == 600)
+        #expect(artwork.engineVersion.hasPrefix("temporal-graphics-0.2"))
+        Evidence.record("raw temporal sheet", artwork)
+        let broken = DiagramRequest(language: temporal, source: #"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"decoration": {"band": {"ratio": "2:1"}}}}"#)
+        do {
+            _ = try await runtime.render(broken)
+            Issue.record("band ratio 2:1 accepted")
+        } catch let error as DiagramRenderError {
+            let diagnostic = try #require(error.diagnostic, "\(error.failure)")
+            #expect(diagnostic.message.contains("/sheet/decoration/band/ratio"))
+        }
+    }
+
     @Test func rendersAColourVisionPreviewAtItsFrameAndTheChartSize() async throws {
         let runtime = DiagramRuntime.standard()
         let color = DiagramLanguage(id: "color")!
