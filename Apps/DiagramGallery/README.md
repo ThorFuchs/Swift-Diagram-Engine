@@ -162,7 +162,9 @@ writes the gallery's manifests:
 Swift-Temporal-Graphics 0.1.0 ships one example per profile for six of its ten
 profiles; the gallery adds documents for the other four (multi-month,
 half-year, day folio and week strip, horizontal and vertical) and a leap year,
-so every profile of the `temporal` language is shown. The app reads only the
+so every profile of the `temporal` language is shown. Release 0.2.0 adds the
+month and year sheets (`calendar.sheet-month`, `calendar.sheet-year`), copied
+from its own examples into a Sheets section. The app reads only the
 copies and never fetches at run time.
 
 ```bash
