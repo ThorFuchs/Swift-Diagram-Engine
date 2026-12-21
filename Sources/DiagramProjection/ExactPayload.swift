@@ -67,22 +67,27 @@ public struct ExactProjectionInput: Sendable {
     public var parameters: JSON?
     public var theme: [String: String]
     public var precision: PrecisionPolicy
+    public var qualifications: DataQualifications
 
     public init(selector: ProfileSelector, data: JSON, context: JSON? = nil, parameters: JSON? = nil,
-                theme: [String: String] = [:], precision: PrecisionPolicy = .exact) {
+                theme: [String: String] = [:], precision: PrecisionPolicy = .exact,
+                qualifications: DataQualifications = DataQualifications()) {
         self.selector = selector
         self.data = data
         self.context = context
         self.parameters = parameters
         self.theme = theme
         self.precision = precision
+        self.qualifications = qualifications
     }
 
     /// Reads data, context and parameters from JSON text.
     public init(selector: ProfileSelector, data: String, context: String? = nil, parameters: String? = nil,
-                theme: [String: String] = [:], precision: PrecisionPolicy = .exact) throws {
+                theme: [String: String] = [:], precision: PrecisionPolicy = .exact,
+                qualifications: DataQualifications = DataQualifications()) throws {
         try self.init(selector: selector, data: JSON.parse(data), context: context.map { try JSON.parse($0) },
-                      parameters: parameters.map { try JSON.parse($0) }, theme: theme, precision: precision)
+                      parameters: parameters.map { try JSON.parse($0) }, theme: theme, precision: precision,
+                      qualifications: qualifications)
     }
 }
 
@@ -157,6 +162,7 @@ extension Projector {
         }
         guard blocking.isEmpty else { throw ExactPayloadError(issues: blocking) }
         return try await project(ProjectionInput(selector: input.selector, data: data, context: context,
-                                                 parameters: parameters, theme: input.theme), engine: engine)
+                                                 parameters: parameters, theme: input.theme,
+                                                 qualifications: input.qualifications), engine: engine)
     }
 }

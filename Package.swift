@@ -71,13 +71,9 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
-        // Typography Integration Wave 2 candidate (#10): the TypographyDiagrams adapter with the native
-        // provider (Swift-Typography-Graphics PR 9) over Swift-Typography's public glyph geometry
-        // (Swift-Typography PR 21). Revision pins for an isolated integration build only; the root pin
-        // of Swift-Typography overrides the 0.1 range that Swift-DesignTokens declares. Return to
-        // released versions after the Fonts → Typography → DesignTokens → adapter release train.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "119a54f6582539db2d00733ba2d2c924aabbff6d"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "2eee05517b16dde9ac4d4880b05633c89b6ec886"),
+        // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.4.0")),
     ],
     targets: [
@@ -121,7 +117,7 @@ let package = Package(
         .target(
             name: "DiagramProjection",
             dependencies: [
-                "Diagrams", "DiagramCatalog",
+                "Diagrams", "DiagramCatalog", "DiagramRuntime",
                 .product(name: "ColorKit", package: "Swift-Color"),
                 .product(name: "Liquid", package: "Swift-Liquid"),
                 .product(name: "JSON", package: "Swift-JSON"),
@@ -147,7 +143,9 @@ let package = Package(
         ),
         .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),
         .testTarget(name: "DiagramCatalogTests", dependencies: ["DiagramCatalog"]),
-        .testTarget(name: "DiagramProjectionTests", dependencies: ["DiagramProjection"]),
+        .testTarget(name: "DiagramProjectionTests",
+                    dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON")],
+                    resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )

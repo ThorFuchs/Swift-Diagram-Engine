@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Berlin",
+    "segment": "Direkt",
+    "value": null
+  },
+  {
+    "category": "Berlin",
+    "segment": "Partner",
+    "value": 75
+  },
+  {
+    "category": "Hamburg",
+    "segment": "Direkt",
+    "value": 80
+  },
+  {
+    "category": "Hamburg",
+    "segment": "Partner",
+    "value": 40
+  },
+  {
+    "category": "München",
+    "segment": "Direkt",
+    "value": 90
+  },
+  {
+    "category": "München",
+    "segment": "Partner",
+    "value": 0
+  }
+]

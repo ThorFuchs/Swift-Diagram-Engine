@@ -23,9 +23,6 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
-        // Not imported here; pins the engine's DesignTokens to the CT-D01 candidate of the shared
-        // Wave 2 graph (Swift-Typography#22) instead of release 0.2.x.
-        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", revision: "219b5643d31b863bd5968ae2c147f9481a11013c"),
         // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
     ],
@@ -41,7 +38,7 @@ let package = Package(
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
             ],
-            resources: [.copy("Resources/Examples")]
+            resources: [.copy("Resources/Examples"), .copy("Resources/Datasets")]
         ),
         .executableTarget(name: "DiagramGalleryMac", dependencies: ["DiagramGallery"]),
         .testTarget(name: "DiagramGalleryTests", dependencies: ["DiagramGallery"]),

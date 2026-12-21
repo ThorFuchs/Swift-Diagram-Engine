@@ -95,9 +95,9 @@ extension DiagramRegistry {
         return registrations
     }
 
-    /// The font evidence behind typography specimens: the native provider of Swift-Typography at the
-    /// pinned revision. Part of the artwork's engine version, so caches change with it.
-    public nonisolated static let typographyProviderVersion = "swift-typography.119a54f.native"
+    /// The font evidence behind typography specimens: the native provider of Swift-Typography 0.2.
+    /// Part of the artwork's engine version, so caches change with it.
+    public nonisolated static let typographyProviderVersion = "swift-typography.0.2.native"
 
     /// A registry with every engine this build links. No engine is created
     /// until a diagram of its language is drawn.
