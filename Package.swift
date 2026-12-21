@@ -65,7 +65,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
