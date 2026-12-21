@@ -1,0 +1,36 @@
+{
+  "context": {
+    "swatches": []
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-hue-spectrum",
+    "input": {
+      "kind": "hueSpectrum",
+      "model": "hsl-srgb",
+      "startHue": 0,
+      "spanDegrees": 360,
+      "saturation": 0.72,
+      "lightness": 0.5,
+      "sampling": {
+        "kind": "discrete",
+        "count": 12,
+        "endPolicy": "excludeFinal"
+      }
+    },
+    "frame": {
+      "width": 620,
+      "height": 620,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "ring",
+      "labelFields": [
+        "hue",
+        "hex"
+      ],
+      "showGuide": true
+    }
+  }
+}

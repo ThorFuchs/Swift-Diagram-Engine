@@ -34,8 +34,10 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
             if not group.get(key):
                 problems.append(f"{folder.name}: section without {key}")
         if manifest == catalog:
+            # A diagram type has one example per tier, or (for collections an
+            # engine keeps outside its tiered catalogue) no tiers at all.
             tiers = [entry.get("tier") for entry in group.get("examples", [])]
-            if tiers != ["simple", "advanced", "showcase"]:
+            if any(tiers) and tiers != ["simple", "advanced", "showcase"]:
                 problems.append(f"{folder.name}/{group.get('id')}: tiers are {tiers}")
         for entry in group.get("examples", []):
             name = entry.get("file", "")

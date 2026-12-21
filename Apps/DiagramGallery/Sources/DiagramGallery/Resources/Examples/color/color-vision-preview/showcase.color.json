@@ -1,0 +1,161 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "ocean",
+        "name": "Ocean Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.12156862745098039,
+            0.3215686274509804,
+            0.5294117647058824
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#1F5287"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.12156862745098039,
+            0.14901960784313725
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#171F26"
+        }
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.6980392156862745,
+            0.6039215686274509
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A3B29A"
+        }
+      },
+      {
+        "id": "terra",
+        "name": "Terracotta",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.7568627450980392,
+            0.4823529411764706,
+            0.3764705882352941
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#C17B60"
+        }
+      },
+      {
+        "id": "gold",
+        "name": "Golden",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8509803921568627,
+            0.6745098039215687,
+            0.32941176470588235
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D9AC54"
+        }
+      },
+      {
+        "id": "violet",
+        "name": "Violet",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.5058823529411764,
+            0.44313725490196076,
+            0.6784313725490196
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#8171AD"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-vision-preview",
+    "input": {
+      "kind": "visionPreview",
+      "swatches": [
+        "ocean",
+        "terra",
+        "sage",
+        "gold",
+        "violet",
+        "ink"
+      ],
+      "model": {
+        "id": "machado-oliveira-fernandes-2009",
+        "revision": "reference-paper-2009",
+        "workingSpace": "srgb",
+        "outputPolicy": "qualified-preview-only"
+      },
+      "modes": [
+        {
+          "kind": "original"
+        },
+        {
+          "kind": "deutan",
+          "severity": 0.5
+        },
+        {
+          "kind": "deutan",
+          "severity": 1
+        },
+        {
+          "kind": "tritan",
+          "severity": 0.5
+        }
+      ]
+    },
+    "frame": {
+      "width": 980,
+      "height": 620,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "rows",
+      "labelFields": [
+        "name",
+        "mode",
+        "severity"
+      ],
+      "showMode": true
+    }
+  }
+}

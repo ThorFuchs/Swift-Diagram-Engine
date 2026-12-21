@@ -1,0 +1,102 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "terra",
+        "name": "Terracotta",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.7568627450980392,
+            0.4823529411764706,
+            0.3764705882352941
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#C17B60"
+        }
+      },
+      {
+        "id": "gold",
+        "name": "Golden",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8509803921568627,
+            0.6745098039215687,
+            0.32941176470588235
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D9AC54"
+        }
+      },
+      {
+        "id": "violet",
+        "name": "Violet",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.5058823529411764,
+            0.44313725490196076,
+            0.6784313725490196
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#8171AD"
+        }
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.21568627450980393,
+            0.615686274509804,
+            0.6
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#379D99"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-hue-wheel",
+    "input": {
+      "kind": "hueWheel",
+      "swatches": [
+        "terra",
+        "gold",
+        "teal",
+        "violet"
+      ]
+    },
+    "frame": {
+      "width": 480,
+      "height": 480,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "model": "hsl-srgb",
+      "radialPolicy": "constantRing",
+      "neutralPolicy": "center",
+      "hueGuide": true,
+      "labelFields": [
+        "name"
+      ]
+    }
+  }
+}

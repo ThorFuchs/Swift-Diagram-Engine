@@ -1,0 +1,89 @@
+{
+  "context": {
+    "swatches": [],
+    "images": [
+      {
+        "id": "four-blocks",
+        "kind": "syntheticRGBA8",
+        "width": 6,
+        "height": 4,
+        "encoding": "srgb-rgba8-hex",
+        "pixels": [
+          [
+            "#1F5287FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF"
+          ],
+          [
+            "#1F5287FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#1F5287FF",
+            "#FAFAF5FF",
+            "#FAFAF5FF"
+          ],
+          [
+            "#C17B60FF",
+            "#C17B60FF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#FAFAF5FF"
+          ],
+          [
+            "#C17B60FF",
+            "#C17B60FF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#A3B29AFF",
+            "#FAFAF5FF"
+          ]
+        ],
+        "source": "Original synthetic pixel fixture; no external image"
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "image-palette",
+    "input": {
+      "kind": "imagePalette",
+      "imageID": "four-blocks",
+      "extraction": {
+        "algorithm": "histogramRGB8",
+        "algorithmVersion": "candidate-1",
+        "maxColors": 4,
+        "workingSpace": "srgb",
+        "region": {
+          "kind": "fullImage"
+        },
+        "alphaPolicy": {
+          "kind": "excludeTransparent",
+          "minimumAlpha": 255
+        },
+        "sampling": {
+          "kind": "allPixels"
+        },
+        "ranking": "population"
+      }
+    },
+    "frame": {
+      "width": 640,
+      "height": 500,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "imageAbove",
+      "aspectPolicy": "fit",
+      "labelFields": [
+        "hex",
+        "population"
+      ],
+      "showPopulation": true
+    }
+  }
+}

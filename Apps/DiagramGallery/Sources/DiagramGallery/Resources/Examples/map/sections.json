@@ -14,6 +14,60 @@
           ]
         },
         {
+          "file": "world-pacific.map.json",
+          "title": "Pacific-centred world",
+          "summary": "The world centred on the Pacific, split at the antimeridian.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
+          "file": "world-natural-earth.map.json",
+          "title": "Natural Earth world",
+          "summary": "The world on the Natural Earth projection.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
+          "file": "world-political-de.map.json",
+          "title": "World, in German",
+          "summary": "The political world labelled in German.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
+          "file": "world-capitals.map.json",
+          "title": "World capitals",
+          "summary": "Capitals on a world map with graticule, sphere outline and a legend.",
+          "size": [
+            900,
+            480
+          ]
+        },
+        {
+          "file": "world-cities-region.map.json",
+          "title": "Cities of a region",
+          "summary": "Populated places filtered to one region of the world.",
+          "size": [
+            600,
+            600
+          ]
+        },
+        {
+          "file": "country-locator-zaf.map.json",
+          "title": "South Africa locator",
+          "summary": "A country locator for South Africa.",
+          "size": [
+            520,
+            520
+          ]
+        },
+        {
           "file": "country-locator.map.json",
           "title": "Kenya locator",
           "summary": "A country locator for Kenya from preset S09.",
@@ -23,12 +77,30 @@
           ]
         },
         {
+          "file": "country-outline-zaf.map.json",
+          "title": "South Africa outline",
+          "summary": "The outline of one country, preset S07.",
+          "size": [
+            600,
+            520
+          ]
+        },
+        {
           "file": "japan-locator.map.json",
           "title": "Japan",
           "summary": "Japan highlighted on an equal-area projection, labelled in Japanese, with a locator inset.",
           "size": [
             600,
             700
+          ]
+        },
+        {
+          "file": "southern-africa-locator.map.json",
+          "title": "Southern Africa locator",
+          "summary": "A focus country in its region on an automatic projection, labelled in German.",
+          "size": [
+            640,
+            520
           ]
         }
       ]
@@ -47,27 +119,48 @@
           ]
         },
         {
-          "file": "physical-alps.map.json",
-          "title": "Alps",
-          "summary": "A physical map of the Alps with dense German labels.",
+          "file": "regional-europe.map.json",
+          "title": "Europe with rivers and lakes",
+          "summary": "Countries, lakes, rivers and populated places of Europe.",
           "size": [
             800,
-            500
+            640
           ]
-        }
-      ]
-    },
-    {
-      "title": "Atlas plates",
-      "symbol": "map",
-      "examples": [
+        },
         {
-          "file": "twin-hemispheres.map.json",
-          "title": "Twin hemispheres",
-          "summary": "The world as two equal-area hemispheres split at 20° W, with political colouring and capitals.",
+          "file": "pacific-fiji.map.json",
+          "title": "Fiji",
+          "summary": "A Pacific country across the antimeridian.",
           "size": [
-            960,
-            500
+            640,
+            480
+          ]
+        },
+        {
+          "file": "southern-africa-de.map.json",
+          "title": "Southern Africa",
+          "summary": "Southern Africa with places labelled in German.",
+          "size": [
+            640,
+            520
+          ]
+        },
+        {
+          "file": "russia-ar.map.json",
+          "title": "Russia, in Arabic",
+          "summary": "Russia across eleven time zones, labelled right to left in Arabic.",
+          "size": [
+            900,
+            330
+          ]
+        },
+        {
+          "file": "airports-europe.map.json",
+          "title": "Airports and ports of Europe",
+          "summary": "Airports and ports from the catalogue over the countries of Europe.",
+          "size": [
+            800,
+            600
           ]
         },
         {
@@ -80,12 +173,132 @@
           ]
         },
         {
-          "file": "world-capitals.map.json",
-          "title": "World capitals",
-          "summary": "Preset S03: capitals on a world map with graticule, sphere outline and a legend.",
+          "file": "south-africa-gazetteer.map.json",
+          "title": "South Africa gazetteer",
+          "summary": "A country with its named places, preset S08.",
           "size": [
-            900,
-            480
+            600,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Physical and coastlines",
+      "symbol": "mountain.2",
+      "examples": [
+        {
+          "file": "physical-alps.map.json",
+          "title": "Alps",
+          "summary": "A physical map of the Alps with dense German labels.",
+          "size": [
+            800,
+            500
+          ]
+        },
+        {
+          "file": "physical-world.map.json",
+          "title": "Physical world",
+          "summary": "The physical world: land, water, rivers and lakes.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
+          "file": "compare-norway-fjords.map.json",
+          "title": "Norwegian fjords",
+          "summary": "A ragged coastline at the Standard scale.",
+          "size": [
+            800,
+            500
+          ]
+        },
+        {
+          "file": "compare-chile-fjords.map.json",
+          "title": "Chilean fjords",
+          "summary": "The fjords and islands of southern Chile.",
+          "size": [
+            800,
+            500
+          ]
+        },
+        {
+          "file": "compare-aegean.map.json",
+          "title": "Aegean islands",
+          "summary": "The islands of the Aegean Sea.",
+          "size": [
+            800,
+            500
+          ]
+        },
+        {
+          "file": "compare-caribbean.map.json",
+          "title": "Caribbean",
+          "summary": "The islands of the Caribbean.",
+          "size": [
+            800,
+            500
+          ]
+        },
+        {
+          "file": "compare-indonesia.map.json",
+          "title": "Indonesia",
+          "summary": "The archipelago of Indonesia.",
+          "size": [
+            800,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projections",
+      "symbol": "globe",
+      "examples": [
+        {
+          "file": "arctic-polar.map.json",
+          "title": "Arctic",
+          "summary": "The Arctic on an automatic polar projection.",
+          "size": [
+            700,
+            700
+          ]
+        },
+        {
+          "file": "antarctica-polar.map.json",
+          "title": "Antarctica",
+          "summary": "Antarctica on an automatic polar projection.",
+          "size": [
+            700,
+            600
+          ]
+        },
+        {
+          "file": "south-america-hemisphere.map.json",
+          "title": "South America hemisphere",
+          "summary": "A hemisphere centred on South America.",
+          "size": [
+            600,
+            600
+          ]
+        },
+        {
+          "file": "africa-hemisphere.map.json",
+          "title": "Africa hemisphere",
+          "summary": "A hemisphere centred on Africa.",
+          "size": [
+            560,
+            560
+          ]
+        },
+        {
+          "file": "twin-hemispheres.map.json",
+          "title": "Twin hemispheres",
+          "summary": "The world as two equal-area hemispheres, with political colouring and capitals.",
+          "size": [
+            960,
+            500
           ]
         }
       ]
@@ -100,6 +313,24 @@
           "summary": "A great-circle route from Lisbon to Warsaw with labelled stops, from inputs in the document.",
           "size": [
             800,
+            500
+          ]
+        },
+        {
+          "file": "point-path-route.map.json",
+          "title": "Around the world",
+          "summary": "Great-circle legs from Frankfurt to Santiago over a Pacific-centred world.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
+          "file": "labelled-route.map.json",
+          "title": "Labelled route",
+          "summary": "A route whose stops carry labels, placed without collisions.",
+          "size": [
+            960,
             500
           ]
         }

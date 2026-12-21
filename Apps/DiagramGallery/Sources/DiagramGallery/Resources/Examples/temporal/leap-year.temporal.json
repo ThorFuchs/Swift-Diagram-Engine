@@ -1,0 +1,7 @@
+{
+  "profile": "calendar.year",
+  "period": "2028",
+  "locale": "en_US",
+  "theme": "monochrome",
+  "highlight": { "days": ["2028-02-29"] }
+}

@@ -1,0 +1,7 @@
+{
+  "profile": "calendar.multi-month",
+  "period": { "first": "2026-11", "last": "2027-02" },
+  "locale": "en_GB",
+  "theme": "midnight",
+  "highlight": { "ranges": [["2026-12-24", "2027-01-01"]] }
+}

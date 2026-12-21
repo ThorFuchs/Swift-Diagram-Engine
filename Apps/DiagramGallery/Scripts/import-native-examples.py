@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Builds the gallery's examples for the native engines, Plot and Composition.
+"""Builds the gallery's examples for the native engines: Plot, Composition,
+Colour and Maps.
 
-Swift-Plot and Swift-Composition-Graphics keep their examples in their own
-formats, not in an `Examples/Catalog/catalog.json` like the JavaScript and
-Rust engines. This script reads them at the released tag the engine pins and
-writes the gallery's manifests:
+The native engines keep their examples in their own formats, not in an
+`Examples/Catalog/catalog.json` like the JavaScript and Rust engines. This
+script reads them at the released tag the engine pins and writes the
+gallery's manifests:
 
 - `plot/sections.json` from Swift-Plot's `Examples/*.plot.json`, one section
   of marks without tiers;
@@ -13,10 +14,19 @@ writes the gallery's manifests:
   type per design profile with its simple, advanced and showcase request.
   Profiles whose requests name a bound asset (an image or graphic) are left
   out: the engine's standard registration binds no assets.
+- `color/catalog.json` from Swift-Color-Graphics'
+  `Examples/Catalog/R1/specimens.json` and `Catalogue/R1/profiles.json`: one
+  type per profile with its three tiers. Each example is a `*.color.json`
+  document with the swatches, role schemas, role modes and images its request
+  names, and the request's frame as its size.
+- `map/sections.json` from Swift-Cartography's `Examples/MapDeclarations`
+  (the qualified waves listed in MAP) and `Examples/MapDiagrams`: one
+  `*.map.json` per declaration, a sibling `*.inputs.json` merged in as
+  `inputs`, the frame as its size.
 
 `SOURCE.json` records repository, ref and commit, as `sync-examples.py` does.
 
-    python3 Scripts/import-native-examples.py                       # both, refs below
+    python3 Scripts/import-native-examples.py                       # all, refs below
     python3 Scripts/import-native-examples.py --local plot=../Swift-Plot
 """
 import argparse
@@ -32,6 +42,8 @@ DESTINATION = ROOT / "Sources/DiagramGallery/Resources/Examples"
 SOURCES = {
     "plot": {"repository": "https://github.com/ThorFuchs/Swift-Plot", "ref": "0.1.0"},
     "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.1.0"},
+    "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.1.0"},
+    "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.4.0"},
 }
 
 # What each Plot example shows; the files carry no titles of their own.
@@ -129,15 +141,189 @@ def composition(repo):
     return count
 
 
+COLOR_SYMBOLS = {
+    "swatch": "square.fill", "palette": "swatchpalette", "color-gradient": "rectangle.lefthalf.inset.filled",
+    "color-grid": "square.grid.3x3.fill", "color-tone-scale": "square.stack.3d.down.forward",
+    "color-hue-wheel": "circle.hexagongrid", "color-table": "tablecells", "color-role-system": "square.on.square",
+    "image-derived-color": "photo", "color-usage": "chart.bar.doc.horizontal",
+    "color-pair-review": "circle.lefthalf.filled", "color-vision-preview": "eye",
+}
+
+
+def strings(value):
+    """Every string in a JSON value: the identifiers a request names."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+
+
+def color_context(catalog, request):
+    """The part of the catalogue's context that a request names."""
+    named = set(strings(request))
+    modes = [m for m in catalog["roleModes"] if m["id"] in named]
+    schema_ids = named | {m["schemaID"] for m in modes}
+    schemas = [s for s in catalog["roleSchemas"] if s["id"] in schema_ids]
+    swatch_ids = named | set(strings([m["bindings"] for m in modes]))
+    context = {"swatches": [s for s in catalog["swatches"] if s["id"] in swatch_ids]}
+    if schemas:
+        context["roleSchemas"] = schemas
+    if modes:
+        context["roleModes"] = modes
+    images = [i for i in catalog.get("images", []) if i["id"] in named]
+    if images:
+        context["images"] = images
+    return context
+
+CSS_REQUESTS = [
+    ("css-palette", "CSS palette", "Eight CSS named colours in a grid, with name, hex and catalogue entry."),
+    ("css-table", "CSS colour table", "CSS named colours with their catalogue metadata in a table."),
+    ("css-contrast", "CSS contrast pairs", "Contrast of CSS named colours as foreground and background."),
+]
+
+
+def color(repo):
+    target = fresh("color")
+    catalog = json.loads((repo / "Examples/Catalog/R1/specimens.json").read_text(encoding="utf-8"))
+    profiles = json.loads((repo / "Catalogue/R1/profiles.json").read_text(encoding="utf-8"))["profiles"]
+    by_profile = {}
+    for specimen in catalog["specimens"]:
+        by_profile.setdefault(specimen["request"]["profile"], []).append(specimen)
+    types, count = [], 0
+    for profile in profiles:
+        examples = sorted(by_profile.get(profile["id"], []),
+                          key=lambda s: ["simple", "advanced", "showcase"].index(s["tier"]))
+        if [s["tier"] for s in examples] != ["simple", "advanced", "showcase"]:
+            continue
+        (target / profile["id"]).mkdir()
+        entries = []
+        for specimen in examples:
+            request = specimen["request"]
+            document = {"context": color_context(catalog, request), "request": request}
+            file = f"{profile['id']}/{specimen['tier']}.color.json"
+            (target / file).write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            frame = request["frame"]
+            entries.append({
+                "file": file, "tier": specimen["tier"], "title": profile["name"],
+                "summary": specimen["description"], "darkSafe": True, "size": [frame["width"], frame["height"]],
+            })
+            count += 1
+        types.append({"id": profile["id"], "title": profile["name"], "summary": profile["intent"],
+                      "symbol": COLOR_SYMBOLS.get(profile["familyID"], "paintpalette"), "examples": entries})
+    # Swatches bound to the built-in CSS named-colour catalogue (CG04): one
+    # type without tiers, from the engine's own diagram and the CG04 requests.
+    (target / "css").mkdir()
+    css_context = json.loads((repo / "Examples/CG04/context.json").read_text(encoding="utf-8"))
+    css_context.pop("note", None)
+    css = [("named-colors", json.loads((repo / "Examples/Diagrams/css-named-colors.color.json").read_text(encoding="utf-8")),
+            "CSS named colours", "Swatches bound to the CSS named-colour catalogue, across CSS Color 3 and 4.")]
+    for name, title, summary in CSS_REQUESTS:
+        request = json.loads((repo / f"Examples/CG04/requests/{name}.json").read_text(encoding="utf-8"))
+        css.append((name.removeprefix("css-"), {"context": css_context, "bind": ["css-named-color"], "request": request},
+                    title, summary))
+    entries = []
+    for name, document, title, summary in css:
+        file = f"css/{name}.color.json"
+        (target / file).write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        frame = document["request"]["frame"]
+        entries.append({"file": file, "title": title, "summary": summary, "darkSafe": True,
+                        "size": [frame["width"], frame["height"]]})
+        count += 1
+    types.append({"id": "css", "title": "CSS Named Colours", "symbol": "curlybraces.square",
+                  "summary": "Swatches that name a CSS colour and take its value from the bound catalogue.",
+                  "examples": entries})
+    manifest = {"schemaVersion": 1, "engine": "color", "tiers": ["simple", "advanced", "showcase"], "types": types}
+    (target / "catalog.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return count
+
+
+# The map declarations the gallery shows, by section: (path under Examples, title, summary).
+MAP = [
+    ("World and locators", "globe.europe.africa", [
+        ("MapDiagrams/world-political.map.json", "World", "The political world map preset, labelled in English."),
+        ("MapDeclarations/SC05/world-pacific.json", "Pacific-centred world", "The world centred on the Pacific, split at the antimeridian."),
+        ("MapDeclarations/SC06b/world-natural-earth.json", "Natural Earth world", "The world on the Natural Earth projection."),
+        ("MapDeclarations/SC05b/world-political-de.json", "World, in German", "The political world labelled in German."),
+        ("MapDeclarations/SC09/world-capitals.json", "World capitals", "Capitals on a world map with graticule, sphere outline and a legend."),
+        ("MapDeclarations/SC09/world-cities-region.json", "Cities of a region", "Populated places filtered to one region of the world."),
+        ("MapDeclarations/SC05/country-locator-zaf.json", "South Africa locator", "A country locator for South Africa."),
+        ("MapDiagrams/country-locator.map.json", "Kenya locator", "A country locator for Kenya from preset S09."),
+        ("MapDeclarations/SC05/country-outline-zaf.json", "South Africa outline", "The outline of one country, preset S07."),
+        ("MapDiagrams/japan-locator.map.json", "Japan", "Japan highlighted on an equal-area projection, labelled in Japanese, with a locator inset."),
+        ("MapDeclarations/SC06b/southern-africa-locator.json", "Southern Africa locator", "A focus country in its region on an automatic projection, labelled in German."),
+    ]),
+    ("Regions", "map", [
+        ("MapDiagrams/europe-albers.map.json", "Europe", "Europe on an automatic equal-area projection in the political atlas theme, with graticule and inset."),
+        ("MapDeclarations/SC05/regional-europe.json", "Europe with rivers and lakes", "Countries, lakes, rivers and populated places of Europe."),
+        ("MapDeclarations/SC05/pacific-fiji.json", "Fiji", "A Pacific country across the antimeridian."),
+        ("MapDeclarations/SC05b/southern-africa-de.json", "Southern Africa", "Southern Africa with places labelled in German."),
+        ("MapDeclarations/SC05b/russia-ar.json", "Russia, in Arabic", "Russia across eleven time zones, labelled right to left in Arabic."),
+        ("MapDeclarations/SC06/airports-europe.json", "Airports and ports of Europe", "Airports and ports from the catalogue over the countries of Europe."),
+        ("MapDeclarations/SC09/africa-boundaries.json", "Africa boundaries", "Countries of Africa filtered by continent, with international and dashed disputed boundaries."),
+        ("MapDeclarations/SC09/south-africa-gazetteer.json", "South Africa gazetteer", "A country with its named places, preset S08."),
+    ]),
+    ("Physical and coastlines", "mountain.2", [
+        ("MapDiagrams/physical-alps.map.json", "Alps", "A physical map of the Alps with dense German labels."),
+        ("MapDeclarations/SC06/physical-world.json", "Physical world", "The physical world: land, water, rivers and lakes."),
+        ("MapDeclarations/SC06/compare-norway-fjords.json", "Norwegian fjords", "A ragged coastline at the Standard scale."),
+        ("MapDeclarations/SC06/compare-chile-fjords.json", "Chilean fjords", "The fjords and islands of southern Chile."),
+        ("MapDeclarations/SC06/compare-aegean.json", "Aegean islands", "The islands of the Aegean Sea."),
+        ("MapDeclarations/SC06/compare-caribbean.json", "Caribbean", "The islands of the Caribbean."),
+        ("MapDeclarations/SC06/compare-indonesia.json", "Indonesia", "The archipelago of Indonesia."),
+    ]),
+    ("Projections", "globe", [
+        ("MapDeclarations/SC06b/arctic-polar.json", "Arctic", "The Arctic on an automatic polar projection."),
+        ("MapDeclarations/SC06b/antarctica-polar.json", "Antarctica", "Antarctica on an automatic polar projection."),
+        ("MapDeclarations/SC06b/south-america-hemisphere.json", "South America hemisphere", "A hemisphere centred on South America."),
+        ("MapDeclarations/SC09/africa-hemisphere.json", "Africa hemisphere", "A hemisphere centred on Africa."),
+        ("MapDeclarations/SC09/twin-hemispheres.json", "Twin hemispheres", "The world as two equal-area hemispheres, with political colouring and capitals."),
+    ]),
+    ("Your data", "point.topleft.down.to.point.bottomright.curvepath", [
+        ("MapDiagrams/route-with-stops.map.json", "Route with stops", "A great-circle route from Lisbon to Warsaw with labelled stops, from inputs in the document."),
+        ("MapDeclarations/SC05/point-path-route.json", "Around the world", "Great-circle legs from Frankfurt to Santiago over a Pacific-centred world."),
+        ("MapDeclarations/SC05b/labelled-route.json", "Labelled route", "A route whose stops carry labels, placed without collisions."),
+    ]),
+]
+
+
+def maps(repo):
+    target = fresh("map")
+    sections, count = [], 0
+    for title, symbol, examples in MAP:
+        entries = []
+        for path, name, summary in examples:
+            source = repo / "Examples" / path
+            document = json.loads(source.read_text(encoding="utf-8"))
+            inputs = source.with_name(source.name.removesuffix(".json") + ".inputs.json")
+            if inputs.exists():
+                document["inputs"] = json.loads(inputs.read_text(encoding="utf-8"))
+            file = source.name.removesuffix(".map.json").removesuffix(".json") + ".map.json"
+            (target / file).write_text(json.dumps(document, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            frame = document.get("frame", {})
+            # The frame's size, or the gallery's map default for a preset that sets none.
+            entry = {"file": file, "title": name, "summary": summary,
+                     "size": [frame.get("width", 800), frame.get("height", 500)]}
+            entries.append(entry)
+            count += 1
+        sections.append({"title": title, "symbol": symbol, "examples": entries})
+    (target / "sections.json").write_text(json.dumps({"sections": sections}, indent=2, ensure_ascii=False) + "\n",
+                                          encoding="utf-8")
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("engines", nargs="*", help="plot, composition (default: both)")
+    parser.add_argument("engines", nargs="*", help="plot, composition, color, map (default: all)")
     parser.add_argument("--local", action="append", default=[], metavar="ENGINE=PATH",
                         help="read from a local checkout instead of cloning the ref")
     args = parser.parse_args()
     local = dict(item.split("=", 1) for item in args.local)
     engines = args.engines or list(SOURCES)
-    builders = {"plot": plot, "composition": composition}
+    builders = {"plot": plot, "composition": composition, "color": color, "map": maps}
     with tempfile.TemporaryDirectory() as temporary:
         for engine in engines:
             if engine not in SOURCES:

@@ -1,0 +1,105 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8470588235294118,
+            0.7764705882352941,
+            0.6666666666666666
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D8C6AA"
+        }
+      },
+      {
+        "id": "terra",
+        "name": "Terracotta",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.7568627450980392,
+            0.4823529411764706,
+            0.3764705882352941
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#C17B60"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-gradient-samples",
+    "input": {
+      "kind": "gradient",
+      "domain": [
+        0,
+        1
+      ],
+      "interpolation": "srgb-linear",
+      "stops": [
+        {
+          "position": 0,
+          "swatch": "terra"
+        },
+        {
+          "position": 0.5,
+          "swatch": "sand"
+        },
+        {
+          "position": 1,
+          "swatch": "paper"
+        }
+      ]
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "sampleCount": 4,
+      "sampleRule": {
+        "kind": "explicit",
+        "positions": [
+          0,
+          0.12,
+          0.6,
+          1
+        ]
+      },
+      "labelFields": [
+        "position",
+        "hex"
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "context": {
+    "swatches": []
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-hue-spectrum",
+    "input": {
+      "kind": "hueSpectrum",
+      "model": "hsl-srgb",
+      "startHue": 0,
+      "spanDegrees": 270,
+      "saturation": 0.8,
+      "lightness": 0.5,
+      "sampling": {
+        "kind": "discrete",
+        "count": 7,
+        "endPolicy": "includeBoth"
+      }
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "swatchStrip",
+      "labelFields": [
+        "hue",
+        "hex"
+      ]
+    }
+  }
+}

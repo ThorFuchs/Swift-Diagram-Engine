@@ -1,0 +1,44 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "studio-ink",
+        "name": "Studio Special Ink",
+        "catalogRef": {
+          "namespace": "example.studio-ink",
+          "edition": "1",
+          "entryID": "SP-01",
+          "conditions": "author-defined sample identifier"
+        },
+        "resolution": "unavailable",
+        "source": {
+          "kind": "author",
+          "note": "Fictional catalog designation; no approved preview value."
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-swatch",
+    "input": {
+      "kind": "swatch",
+      "swatch": "studio-ink"
+    },
+    "frame": {
+      "width": 520,
+      "height": 360,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "labelFields": [
+        "name",
+        "catalog",
+        "entryID",
+        "resolution"
+      ],
+      "chipShape": "square"
+    }
+  }
+}

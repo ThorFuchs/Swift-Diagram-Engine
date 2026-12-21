@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "engine": "color",
+  "tiers": [
+    "simple",
+    "advanced",
+    "showcase"
+  ],
+  "types": [
+    {
+      "id": "color-swatch",
+      "title": "Color Swatch",
+      "summary": "Single resolved Color or qualified named color reference.",
+      "symbol": "square.fill",
+      "examples": [
+        {
+          "file": "color-swatch/simple.color.json",
+          "tier": "simple",
+          "title": "Color Swatch",
+          "summary": "Single named digital color.",
+          "darkSafe": true,
+          "size": [
+            320,
+            240
+          ]
+        },
+        {
+          "file": "color-swatch/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color Swatch",
+          "summary": "Same appearance as Ocean but distinct identity/name.",
+          "darkSafe": true,
+          "size": [
+            400,
+            280
+          ]
+        },
+        {
+          "file": "color-swatch/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color Swatch",
+          "summary": "Unresolved fictional catalog designation displayed without invented color.",
+          "darkSafe": true,
+          "size": [
+            520,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-palette",
+      "title": "Color Palette",
+      "summary": "Ordered/keyed discrete colors, not scalar-to-color mapping.",
+      "symbol": "swatchpalette",
+      "examples": [
+        {
+          "file": "color-palette/simple.color.json",
+          "tier": "simple",
+          "title": "Color Palette",
+          "summary": "Four ordered brand colors.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-palette/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color Palette",
+          "summary": "Two different names with the same color kept as separate entries.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-palette/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color Palette",
+          "summary": "Grouped fictional brand guide.",
+          "darkSafe": true,
+          "size": [
+            900,
+            550
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-gradient-bar",
+      "title": "Gradient Bar",
+      "summary": "Display continuous declared Gradient path.",
+      "symbol": "rectangle.lefthalf.inset.filled",
+      "examples": [
+        {
+          "file": "color-gradient-bar/simple.color.json",
+          "tier": "simple",
+          "title": "Gradient Bar",
+          "summary": "Continuous two-stop encoded sRGB path.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-gradient-bar/advanced.color.json",
+          "tier": "advanced",
+          "title": "Gradient Bar",
+          "summary": "Three stops with explicit linear-light interpolation.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-gradient-bar/showcase.color.json",
+          "tier": "showcase",
+          "title": "Gradient Bar",
+          "summary": "Vertical multistop authored gradient, not a statistical color scale.",
+          "darkSafe": true,
+          "size": [
+            480,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-gradient-samples",
+      "title": "Gradient Samples",
+      "summary": "Display exactly N declared samples of a Gradient.",
+      "symbol": "rectangle.lefthalf.inset.filled",
+      "examples": [
+        {
+          "file": "color-gradient-samples/simple.color.json",
+          "tier": "simple",
+          "title": "Gradient Samples",
+          "summary": "Five uniform samples including both endpoints.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-gradient-samples/advanced.color.json",
+          "tier": "advanced",
+          "title": "Gradient Samples",
+          "summary": "Explicit non-uniform sample coordinates.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-gradient-samples/showcase.color.json",
+          "tier": "showcase",
+          "title": "Gradient Samples",
+          "summary": "Nine samples of a documented multistop path.",
+          "darkSafe": true,
+          "size": [
+            1000,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-color-grid",
+      "title": "Direct Color Grid",
+      "summary": "Show matrix of actual Color values cell-for-cell.",
+      "symbol": "square.grid.3x3.fill",
+      "examples": [
+        {
+          "file": "direct-color-grid/simple.color.json",
+          "tier": "simple",
+          "title": "Direct Color Grid",
+          "summary": "Two-by-two already assigned colors.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "direct-color-grid/advanced.color.json",
+          "tier": "advanced",
+          "title": "Direct Color Grid",
+          "summary": "Explicit missing cell differs from black or white.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "direct-color-grid/showcase.color.json",
+          "tier": "showcase",
+          "title": "Direct Color Grid",
+          "summary": "Brand family grid with row/column semantics, not an intensity heatmap.",
+          "darkSafe": true,
+          "size": [
+            900,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-tone-scale",
+      "title": "Tone Scale",
+      "summary": "Reveal explicit tonal index-to-color mapping.",
+      "symbol": "square.stack.3d.down.forward",
+      "examples": [
+        {
+          "file": "color-tone-scale/simple.color.json",
+          "tier": "simple",
+          "title": "Tone Scale",
+          "summary": "Explicitly named three-step family.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-tone-scale/advanced.color.json",
+          "tier": "advanced",
+          "title": "Tone Scale",
+          "summary": "Uneven index keys and supplied colors; do not infer equally spaced luminance.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-tone-scale/showcase.color.json",
+          "tier": "showcase",
+          "title": "Tone Scale",
+          "summary": "Vertical editorial tone strip.",
+          "darkSafe": true,
+          "size": [
+            480,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-hue-wheel",
+      "title": "Hue Wheel",
+      "summary": "Position colors by hue in declared cylindrical coordinate model; optionally radius by second coordinate.",
+      "symbol": "circle.hexagongrid",
+      "examples": [
+        {
+          "file": "color-hue-wheel/simple.color.json",
+          "tier": "simple",
+          "title": "Hue Wheel",
+          "summary": "Hue-only ring with supplied colors.",
+          "darkSafe": true,
+          "size": [
+            480,
+            480
+          ]
+        },
+        {
+          "file": "color-hue-wheel/advanced.color.json",
+          "tier": "advanced",
+          "title": "Hue Wheel",
+          "summary": "Achromatic colors explicitly occupy neutral center/list.",
+          "darkSafe": true,
+          "size": [
+            640,
+            520
+          ]
+        },
+        {
+          "file": "color-hue-wheel/showcase.color.json",
+          "tier": "showcase",
+          "title": "Hue Wheel",
+          "summary": "Author-supplied relationship annotation, not an automatic harmony assertion.",
+          "darkSafe": true,
+          "size": [
+            760,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-table",
+      "title": "Color Table",
+      "summary": "Audit colors and textual/catalog/coordinate metadata.",
+      "symbol": "tablecells",
+      "examples": [
+        {
+          "file": "color-table/simple.color.json",
+          "tier": "simple",
+          "title": "Color Table",
+          "summary": "Named color metadata.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-table/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color Table",
+          "summary": "Identity preserved despite equal digital colors; unresolved catalog reference has no preview.",
+          "darkSafe": true,
+          "size": [
+            800,
+            420
+          ]
+        },
+        {
+          "file": "color-table/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color Table",
+          "summary": "Longer fictional brand inventory and explicit row order.",
+          "darkSafe": true,
+          "size": [
+            800,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-role-board",
+      "title": "Color Role Board",
+      "summary": "Expose named color roles and resolved assignments in a named role schema.",
+      "symbol": "square.on.square",
+      "examples": [
+        {
+          "file": "color-role-board/simple.color.json",
+          "tier": "simple",
+          "title": "Color Role Board",
+          "summary": "Small role schema with explicit binding and pair relation.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-role-board/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color Role Board",
+          "summary": "Incomplete role binding: absent roles explicitly shown, not silently defaulted.",
+          "darkSafe": true,
+          "size": [
+            760,
+            620
+          ]
+        },
+        {
+          "file": "color-role-board/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color Role Board",
+          "summary": "Original brand-system sheet with groups, alias and foreground/background previews.",
+          "darkSafe": true,
+          "size": [
+            960,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-theme-matrix",
+      "title": "Color Theme Matrix",
+      "summary": "Compare same role across explicit modes/themes.",
+      "symbol": "square.on.square",
+      "examples": [
+        {
+          "file": "color-theme-matrix/simple.color.json",
+          "tier": "simple",
+          "title": "Color Theme Matrix",
+          "summary": "Two modes aligned by stable role ID.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-theme-matrix/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color Theme Matrix",
+          "summary": "Three themes on shared author-defined schema. Optional accent may be absent.",
+          "darkSafe": true,
+          "size": [
+            960,
+            750
+          ]
+        },
+        {
+          "file": "color-theme-matrix/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color Theme Matrix",
+          "summary": "Compare known complete and explicitly incomplete assignments; no fabricated roles.",
+          "darkSafe": true,
+          "size": [
+            1000,
+            750
+          ]
+        }
+      ]
+    },
+    {
+      "id": "image-palette",
+      "title": "Image Palette Board",
+      "summary": "Display a source image and extracted palette with explicit derivation and optional population annotations.",
+      "symbol": "photo",
+      "examples": [
+        {
+          "file": "image-palette/simple.color.json",
+          "tier": "simple",
+          "title": "Image Palette Board",
+          "summary": "Four-color synthetic image; exact histogram, all pixels represented, palette below source.",
+          "darkSafe": true,
+          "size": [
+            640,
+            500
+          ]
+        },
+        {
+          "file": "image-palette/advanced.color.json",
+          "tier": "advanced",
+          "title": "Image Palette Board",
+          "summary": "Transparent pixels excluded; cap palette to two most frequent exact colors and report remainder.",
+          "darkSafe": true,
+          "size": [
+            800,
+            460
+          ]
+        },
+        {
+          "file": "image-palette/showcase.color.json",
+          "tier": "showcase",
+          "title": "Image Palette Board",
+          "summary": "Source crop, candidate median-cut quantizer, representative palette; cover display crop explicitly matches analyzed area.",
+          "darkSafe": true,
+          "size": [
+            880,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-proportion-strip",
+      "title": "Color Proportion Strip",
+      "summary": "Display measured or prescribed color shares as length/area; color identity and share provenance explicit.",
+      "symbol": "chart.bar.doc.horizontal",
+      "examples": [
+        {
+          "file": "color-proportion-strip/simple.color.json",
+          "tier": "simple",
+          "title": "Color Proportion Strip",
+          "summary": "Illustrative brand design target 60/30/10, not universal guidance or a measurement.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-proportion-strip/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color Proportion Strip",
+          "summary": "Explicit measured image population; omitted residual remains visible.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-proportion-strip/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color Proportion Strip",
+          "summary": "Explicit target allocation with unassigned capacity, not silently normalized to 100%.",
+          "darkSafe": true,
+          "size": [
+            480,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-hue-spectrum",
+      "title": "Hue Spectrum / Rainbow",
+      "summary": "Expose explicit cyclic hue sweep as a strip, discrete swatches or rainbow arc; not a wavelength spectrum.",
+      "symbol": "circle.hexagongrid",
+      "examples": [
+        {
+          "file": "color-hue-spectrum/simple.color.json",
+          "tier": "simple",
+          "title": "Hue Spectrum / Rainbow",
+          "summary": "Seven swatches over an explicit partial hue interval; digital hue order, not a physical spectrum.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-hue-spectrum/advanced.color.json",
+          "tier": "advanced",
+          "title": "Hue Spectrum / Rainbow",
+          "summary": "Full turn hue ring sampled at twelve positions; no duplicated seam endpoint.",
+          "darkSafe": true,
+          "size": [
+            620,
+            620
+          ]
+        },
+        {
+          "file": "color-hue-spectrum/showcase.color.json",
+          "tier": "showcase",
+          "title": "Hue Spectrum / Rainbow",
+          "summary": "Continuous digital rainbow arc across a declared partial hue interval, not a wavelength diagram.",
+          "darkSafe": true,
+          "size": [
+            860,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-contrast-matrix",
+      "title": "Contrast Pair Matrix",
+      "summary": "Present foreground/background pair previews and optionally qualified contrast values under an explicit criterion.",
+      "symbol": "circle.lefthalf.filled",
+      "examples": [
+        {
+          "file": "color-contrast-matrix/simple.color.json",
+          "tier": "simple",
+          "title": "Contrast Pair Matrix",
+          "summary": "One opaque foreground/background pair preview; numeric ratio only after metric qualification.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-contrast-matrix/advanced.color.json",
+          "tier": "advanced",
+          "title": "Contrast Pair Matrix",
+          "summary": "Explicit normal-text criterion for qualified ratios; not full WCAG compliance.",
+          "darkSafe": true,
+          "size": [
+            820,
+            620
+          ]
+        },
+        {
+          "file": "color-contrast-matrix/showcase.color.json",
+          "tier": "showcase",
+          "title": "Contrast Pair Matrix",
+          "summary": "Cross-check light/dark palette pairs with explicitly selected large-text criterion.",
+          "darkSafe": true,
+          "size": [
+            1000,
+            760
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-vision-preview",
+      "title": "Color-Vision Preview",
+      "summary": "Show source swatches and explicitly modeled simulation modes side-by-side.",
+      "symbol": "eye",
+      "examples": [
+        {
+          "file": "color-vision-preview/simple.color.json",
+          "tier": "simple",
+          "title": "Color-Vision Preview",
+          "summary": "Original against one modeled simulated mode; optional deferred algorithm.",
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "color-vision-preview/advanced.color.json",
+          "tier": "advanced",
+          "title": "Color-Vision Preview",
+          "summary": "Original with three distinct candidate simulated modes; no safety claim.",
+          "darkSafe": true,
+          "size": [
+            780,
+            560
+          ]
+        },
+        {
+          "file": "color-vision-preview/showcase.color.json",
+          "tier": "showcase",
+          "title": "Color-Vision Preview",
+          "summary": "Severity levels explicitly identified rather than categorical labels implying all observers are identical.",
+          "darkSafe": true,
+          "size": [
+            980,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "title": "CSS Named Colours",
+      "symbol": "curlybraces.square",
+      "summary": "Swatches that name a CSS colour and take its value from the bound catalogue.",
+      "examples": [
+        {
+          "file": "css/named-colors.color.json",
+          "title": "CSS named colours",
+          "summary": "Swatches bound to the CSS named-colour catalogue, across CSS Color 3 and 4.",
+          "darkSafe": true,
+          "size": [
+            760,
+            380
+          ]
+        },
+        {
+          "file": "css/palette.color.json",
+          "title": "CSS palette",
+          "summary": "Eight CSS named colours in a grid, with name, hex and catalogue entry.",
+          "darkSafe": true,
+          "size": [
+            760,
+            380
+          ]
+        },
+        {
+          "file": "css/table.color.json",
+          "title": "CSS colour table",
+          "summary": "CSS named colours with their catalogue metadata in a table.",
+          "darkSafe": true,
+          "size": [
+            820,
+            360
+          ]
+        },
+        {
+          "file": "css/contrast.color.json",
+          "title": "CSS contrast pairs",
+          "summary": "Contrast of CSS named colours as foreground and background.",
+          "darkSafe": true,
+          "size": [
+            820,
+            460
+          ]
+        }
+      ]
+    }
+  ]
+}

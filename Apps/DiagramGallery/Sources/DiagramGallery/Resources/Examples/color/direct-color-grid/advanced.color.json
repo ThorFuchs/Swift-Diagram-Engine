@@ -1,0 +1,132 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.12156862745098039,
+            0.14901960784313725
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#171F26"
+        }
+      },
+      {
+        "id": "gray",
+        "name": "Gray",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.5215686274509804,
+            0.5490196078431373,
+            0.5686274509803921
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#858C91"
+        }
+      },
+      {
+        "id": "white",
+        "name": "White",
+        "color": {
+          "space": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FFFFFF"
+        }
+      },
+      {
+        "id": "black",
+        "name": "Black",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#000000"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "direct-color-grid",
+    "input": {
+      "kind": "grid",
+      "cells": [
+        [
+          "paper",
+          null,
+          "black"
+        ],
+        [
+          "ink",
+          "gray",
+          "white"
+        ]
+      ],
+      "rowKeys": [
+        "A",
+        "B"
+      ],
+      "columnKeys": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "frame": {
+      "width": 640,
+      "height": 400,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "missingCellStyle": "explicitHatch",
+      "labelFields": [
+        "name",
+        "hex"
+      ]
+    }
+  }
+}

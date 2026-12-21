@@ -1,0 +1,156 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "deep",
+        "name": "Deep Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.2,
+            0.3411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#143357"
+        }
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.403921568627451,
+            0.615686274509804,
+            0.8
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#679DCC"
+        }
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.9803921568627451,
+            0.9803921568627451,
+            0.9607843137254902
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#FAFAF5"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.12156862745098039,
+            0.14901960784313725
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#171F26"
+        }
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.6980392156862745,
+            0.6039215686274509
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A3B29A"
+        }
+      },
+      {
+        "id": "gold",
+        "name": "Golden",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8509803921568627,
+            0.6745098039215687,
+            0.32941176470588235
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D9AC54"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-contrast-matrix",
+    "input": {
+      "kind": "contrastMatrix",
+      "foregrounds": [
+        "paper",
+        "ink",
+        "sky",
+        "gold"
+      ],
+      "backgrounds": [
+        "deep",
+        "paper",
+        "sage",
+        "ink"
+      ],
+      "metric": {
+        "id": "wcag22-relative-luminance-contrast",
+        "version": "candidate-1",
+        "workingSpace": "srgb",
+        "compositing": {
+          "kind": "opaqueOnly"
+        }
+      },
+      "criterion": {
+        "kind": "wcag22-text",
+        "level": "AA",
+        "textSizeClass": "large"
+      }
+    },
+    "frame": {
+      "width": 1000,
+      "height": 760,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "layout": "matrix",
+      "labelFields": [
+        "foreground",
+        "background",
+        "ratio",
+        "criterion"
+      ],
+      "showCriterion": true
+    }
+  }
+}

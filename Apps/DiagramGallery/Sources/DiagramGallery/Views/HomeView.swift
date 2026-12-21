@@ -113,13 +113,16 @@ struct HomeView: View {
         }
     }
 
+    /// The engines a theme changes, as far as it reaches each.
+    private var themed: [GalleryEngine] { model.engines.filter(\.takesThemes) }
+
     private var stats: some View {
         GlassEffectContainer(spacing: 14) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
                 Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
                 Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
                 Stat(value: "\(model.projections.entries.count)", label: "catalogue specimens on several engines", symbol: "square.stack.3d.forward.dottedline")
-                Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for six engines", symbol: "paintpalette")
+                Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
                 Stat(value: "0", label: "network requests", symbol: "wifi.slash")
             }
         }
@@ -136,8 +139,12 @@ struct HomeView: View {
                      text: "One catalogue specimen and one payload, projected onto every engine with a recipe and drawn side by side. \(model.projections.entries.count) specimens.") {
                     model.selection = .projections
                 }
+                Tile(title: "Your Data", symbol: "tablecells", tint: .green,
+                     text: "Start from your own rows instead of an example: the catalogue says which specimens fit, and two views draw the data side by side.") {
+                    model.selection = .dataset
+                }
                 Tile(title: "Styles", symbol: "paintpalette", tint: .purple,
-                     text: "Pick a design-token theme and watch Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 take it on, all over the gallery.") {
+                     text: "Pick a design-token theme and watch \(themed.count) engines take it on, all over the gallery: \(themed.map(\.title).formatted(.list(type: .and))).") {
                     model.selection = .styles
                 }
                 Tile(title: "Engine Room", symbol: "gauge.with.dots.needle.67percent", tint: .gray,

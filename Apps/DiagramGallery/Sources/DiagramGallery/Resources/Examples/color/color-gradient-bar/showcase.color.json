@@ -1,0 +1,120 @@
+{
+  "context": {
+    "swatches": [
+      {
+        "id": "deep",
+        "name": "Deep Blue",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.0784313725490196,
+            0.2,
+            0.3411764705882353
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#143357"
+        }
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.6980392156862745,
+            0.6039215686274509
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#A3B29A"
+        }
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.8470588235294118,
+            0.7764705882352941,
+            0.6666666666666666
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#D8C6AA"
+        }
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "color": {
+          "space": "srgb",
+          "components": [
+            0.21568627450980393,
+            0.615686274509804,
+            0.6
+          ]
+        },
+        "source": {
+          "kind": "author",
+          "encoding": "hex-srgb",
+          "text": "#379D99"
+        }
+      }
+    ]
+  },
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-gradient-bar",
+    "input": {
+      "kind": "gradient",
+      "domain": [
+        0,
+        1
+      ],
+      "interpolation": "srgb-encoded",
+      "stops": [
+        {
+          "position": 0,
+          "swatch": "deep"
+        },
+        {
+          "position": 0.25,
+          "swatch": "teal"
+        },
+        {
+          "position": 0.6,
+          "swatch": "sage"
+        },
+        {
+          "position": 1,
+          "swatch": "sand"
+        }
+      ]
+    },
+    "frame": {
+      "width": 480,
+      "height": 720,
+      "unit": "pt",
+      "padding": 24
+    },
+    "parameters": {
+      "orientation": "vertical",
+      "showStops": true,
+      "parameterTicks": [
+        0,
+        0.25,
+        0.6,
+        1
+      ]
+    }
+  }
+}
