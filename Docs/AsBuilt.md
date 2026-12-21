@@ -283,6 +283,27 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   (part of `engineVersion`, so cached maps miss once) and draws highlighted
   features in front within their own layer instead of on top of all layers.
 
+- Data-first selection (pilot: grouped-column and stacked-absolute-column).
+  `Projector.select(_:among:support:)` takes one `Dataset` (exact Swift-JSON
+  data and context, role bindings, `DataQualifications`, `PrecisionPolicy`
+  exact by default) and returns every specimen with separate fields for
+  suitability (`suitable`, `needsInformation`, `unsuitable`), violations,
+  missing facts, recipe availability and local rendering per route
+  (`renderable` with engine version and outputs, or `sourceOnly` with the
+  reason). `Catalog.checkSemantics` holds the rules both selection and
+  `Projector.project` apply: one value per category and segment pair
+  (`data[6]` duplicates `data[0]`), no gaps (a gap is not a measured zero),
+  categories and segments from the declared order, and for the stack
+  non-negative components and confirmed additivity. Additivity is a fact the
+  caller states; the context schema stays closed. Nothing is summed and no
+  zero is inserted. Specimens without rules report `schemaOnly`.
+  `Projection.defaultedParameters` names the parameters taken from the
+  schema defaults. The ECharts grouped recipe sets `min: 0` only when no
+  value is negative. The CLI gains `select`, and `project --data` no longer
+  fills missing parts from the example.
+  Observed on Linux: 24 selection tests, 12 sources (2 profiles × 3 recipes ×
+  2 themes) from one dataset; macOS draws them in CI (Dataset client step).
+
 ## Shared contract decisions needed
 
 - **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and

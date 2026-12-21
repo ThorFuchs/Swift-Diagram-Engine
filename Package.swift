@@ -121,7 +121,7 @@ let package = Package(
         .target(
             name: "DiagramProjection",
             dependencies: [
-                "Diagrams", "DiagramCatalog",
+                "Diagrams", "DiagramCatalog", "DiagramRuntime",
                 .product(name: "ColorKit", package: "Swift-Color"),
                 .product(name: "Liquid", package: "Swift-Liquid"),
                 .product(name: "JSON", package: "Swift-JSON"),
@@ -147,7 +147,9 @@ let package = Package(
         ),
         .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),
         .testTarget(name: "DiagramCatalogTests", dependencies: ["DiagramCatalog"]),
-        .testTarget(name: "DiagramProjectionTests", dependencies: ["DiagramProjection"]),
+        .testTarget(name: "DiagramProjectionTests",
+                    dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON")],
+                    resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )

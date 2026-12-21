@@ -34,6 +34,8 @@ private struct Sidebar: View {
                     .tag(SidebarItem.home)
                 Label("Playground", systemImage: "pencil.and.scribble")
                     .tag(SidebarItem.playground)
+                Label("Your Data", systemImage: "tablecells")
+                    .tag(SidebarItem.dataset)
                 Label("Projections", systemImage: "square.stack.3d.forward.dottedline")
                     .badge(model.projections.entries.count)
                     .tag(SidebarItem.projections)
@@ -108,6 +110,8 @@ private struct ContentColumn: View {
                 ExampleList(model: model, engine: engine)
             case .playground:
                 PlaygroundSidebar(model: model)
+            case .dataset:
+                DatasetCandidateList(model: model)
             case .projections:
                 ProjectionList(showcase: model.projections)
             case .styles:
@@ -136,6 +140,8 @@ private struct DetailColumn: View {
             }
         case .playground:
             PlaygroundView(model: model)
+        case .dataset:
+            DatasetDetail(model: model)
         case .projections:
             if let entry = model.projections.entry(model.projections.selection) {
                 ProjectionDetail(model: model, entry: entry)
