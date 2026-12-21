@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+
+- First tagged release. Typography specimens run on the released font stack:
+  Swift-Typography 0.3.x, Swift-Typography-Graphics 0.2.x and
+  Swift-DesignTokens 0.3.x (Swift-Fonts 0.3.x through Swift-Typography).
+  `StandardEngines.typographyProviderVersion` is
+  `swift-typography.0.3.native`, so renders keyed by it do not mix with 0.2
+  output.
 
 - Catalogue and projection for typography specimens (#10): the additive
   overlay `catalog/typography-w1` (X06 stays frozen) adds the `type-design`
