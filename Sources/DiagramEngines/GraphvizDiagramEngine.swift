@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compiled once Package.swift links Swift-GraphViz (with its first release).
+// Compiled where Package.swift links Swift-GraphViz (macOS and iOS).
 #if canImport(GraphViz)
 import CoreGraphics
 import Diagrams
