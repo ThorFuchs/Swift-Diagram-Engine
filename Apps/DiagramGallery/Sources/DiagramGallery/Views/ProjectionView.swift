@@ -126,6 +126,9 @@ struct ProjectionFailure: Error, Hashable, Sendable {
         case .invalidPayload(let violations):
             message = "The payload doesn't fit the specimen's schema:\n"
                 + violations.map { "• " + String(describing: $0) }.joined(separator: "\n")
+        case .semanticViolations(let found):
+            message = "The data contradicts the profile:\n"
+                + found.map { "• \($0.path): \($0.message) \($0.suggestion)" }.joined(separator: "\n")
         case .noRecipe(let specimen, let engine): message = "No \(engine) recipe for \(specimen)."
         case .unknownSelector(let selector): message = "No specimen for \(selector)."
         case .engineHasNoLanguage(let engine): message = "The catalogue engine \(engine) has no diagram language."

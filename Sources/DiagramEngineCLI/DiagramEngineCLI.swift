@@ -13,9 +13,10 @@ import Foundation
 ///     diagram-engine render flow.mmd --format svg --output flow.svg
 ///     diagram-engine render - --language mermaid < flow.mmd > flow.pdf
 ///     diagram-engine project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight
+///     diagram-engine select --data sales.json --context context.json --additive yes
 ///
-/// Exit status: 0 drawn, 1 invalid input, 2 usage, 3 backend unavailable,
-/// 4 backend failure.
+/// Exit status: 0 drawn (or selected), 1 invalid input, 2 usage, 3 backend
+/// unavailable, 4 backend failure.
 @main
 struct DiagramEngineCLI {
     static let usage = """
@@ -24,7 +25,10 @@ struct DiagramEngineCLI {
                                      [--format pdf|svg|png] [--output <file>]
                diagram-engine project <model/family/profile> --engine <id> [--data <file>]
                                      [--context <file>] [--parameters <file>] [--theme <name>]
-                                     [--allow-rounding <path,...>] [--source-only] [--format pdf|svg|png] [--output <file>]
+                                     [--additive yes|no] [--allow-rounding <path,...>]
+                                     [--source-only] [--format pdf|svg|png] [--output <file>]
+               diagram-engine select --data <file> [--context <file>] [--additive yes|no]
+                                     [--profile <model/family/profile>,...] [--allow-rounding <path,...>]
         """
 
     @MainActor
@@ -37,6 +41,7 @@ struct DiagramEngineCLI {
             case "capabilities": capabilities()
             case "render": try await render(Options(arguments))
             case "project": try await project(Options(arguments))
+            case "select": try select(Options(arguments))
             case "-h", "--help", "help": print(usage)
             default: fail(usage, status: 2)
             }
@@ -49,6 +54,10 @@ struct DiagramEngineCLI {
             fail(error.description, status: status)
         } catch let error as ExactPayloadError {
             fail(error.description, status: 1)
+        } catch ProjectionError.semanticViolations(let found) {
+            fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
+        } catch ProjectionError.invalidPayload(let violations) {
+            fail(violations.map(\.description).joined(separator: "\n"), status: 1)
         } catch let error as UsageError {
             fail("\(error.message)\n\(usage)", status: 2)
         } catch {
@@ -101,21 +110,67 @@ struct DiagramEngineCLI {
             throw UsageError("no specimen for \(selector)")
         }
         // Files are read exactly (Swift-JSON); a number that would round is reported by field.
+        // Without --data the specimen's whole example is used, and said so; with --data nothing
+        // comes from the example, so a missing context is reported instead of filled in.
+        let useExample = options["data"] == nil
+        if useExample {
+            FileHandle.standardError.write(Data("note: no --data; projecting the example of \(specimen.id)\n".utf8))
+        }
         func payload(_ name: String, _ example: JSONValue?) throws -> String? {
             if let path = options[name] { return try readText(path) }
+            guard useExample else { return nil }
             return try example.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) }
         }
         let input = try ExactProjectionInput(
             selector: selector, data: payload("data", specimen.example.data) ?? "null",
             context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
-            theme: options["theme"].map { ["theme": $0] } ?? [:],
-            precision: PrecisionPolicy(roundingAllowed: Set(options["allow-rounding"]?.split(separator: ",").map(String.init) ?? [])))
+            theme: options["theme"].map { ["theme": $0] } ?? [:], precision: try options.precision(),
+            qualifications: DataQualifications(additive: try options.additive()))
         let projection = try await projector.project(input, engine: engine)
+        for question in projection.openQuestions {
+            FileHandle.standardError.write(Data("open: \(question.path): \(question.message)\n  \(question.suggestion)\n".utf8))
+        }
         if options.flags.contains("source-only") {
             try emit(Data(projection.request.source.utf8), to: options["output"])
             return
         }
         try write(try await DiagramRuntime.standard().render(projection.request), options: options)
+    }
+
+    /// Which catalogue profiles fit a dataset, what is missing and what this
+    /// device draws. Starts no renderer.
+    @MainActor
+    static func select(_ options: Options) throws {
+        guard let dataPath = options["data"] else { throw UsageError("select needs --data") }
+        let selectors = try options["profile"].map { list in
+            try list.split(separator: ",").map { text in
+                guard let selector = ProfileSelector(String(text)) else { throw UsageError("invalid profile \(text)") }
+                return selector
+            }
+        }
+        let dataset = try Dataset(data: readText(dataPath), context: options["context"].map(readText),
+                                  qualifications: DataQualifications(additive: try options.additive()),
+                                  precision: try options.precision())
+        let projector = try Projector.bundled()
+        let selection = projector.select(dataset, among: selectors, support: RenderSupport(runtime: .standard()))
+        for finding in selection.inputFindings {
+            print("input\t\(finding.path): \(finding.message)")
+        }
+        for candidate in selection.candidates {
+            let coverage = candidate.coverage == .checked ? "checked" : "schema only"
+            print("\(candidate.selector)\t\(candidate.suitability.rawValue)\t\(coverage)")
+            print("  \(candidate.purpose)")
+            for finding in candidate.violations { print("  violation \(finding.path): \(finding.message)\n    fix: \(finding.suggestion)") }
+            for finding in candidate.missing { print("  missing \(finding.path): \(finding.message)\n    ask: \(finding.suggestion)") }
+            if candidate.routes.isEmpty { print("  no recipe") }
+            for route in candidate.routes {
+                let state: String = switch route.rendering {
+                case .renderable(let version, let outputs): "draws \(outputs.map(\.rawValue).joined(separator: "+")) (\(version))"
+                case .sourceOnly(let reason): "source only: \(reason)"
+                }
+                print("  route \(route.engine)\t\(state)")
+            }
+        }
     }
 
     // MARK: - Output
@@ -190,6 +245,19 @@ struct Options {
     }
 
     subscript(name: String) -> String? { values[name] }
+
+    func additive() throws -> Bool? {
+        switch values["additive"] {
+        case nil: nil
+        case "yes", "true": true
+        case "no", "false": false
+        case let other?: throw UsageError("--additive takes yes or no, not \(other)")
+        }
+    }
+
+    func precision() throws -> PrecisionPolicy {
+        PrecisionPolicy(roundingAllowed: Set(values["allow-rounding"]?.split(separator: ",").map(String.init) ?? []))
+    }
 
     func appearance() throws -> DiagramAppearance {
         guard let text = values["appearance"] else { return .light }

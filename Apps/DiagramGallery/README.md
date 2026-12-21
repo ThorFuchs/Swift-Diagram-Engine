@@ -28,7 +28,7 @@ takes, so a change to the engine shows up here at once.
 
 ## What it does
 
-- **Three columns.** The sidebar lists Home, the Playground, Projections,
+- **Three columns.** The sidebar lists Home, the Playground, Your Data, Projections,
   Styles, the Engine Room and the engines, each with its number of examples. The middle column shows an engine's
   examples under section headings, each with a live thumbnail. The detail column
   draws the selected example large, zoomable and scrollable like Preview.
@@ -45,6 +45,16 @@ takes, so a change to the engine shows up here at once.
   the design-token theme (`editorial`, `midnight`) and every engine follows;
   show the source a recipe projected, or open it in the playground. New recipes
   appear here without a change to the app.
+- **Your Data.** Starts from data instead of an example. Open a JSON file of
+  rows (a `context.json` next to it comes along) or load the sample on request;
+  nothing is filled in silently. The engine's `Projector.select` lists every
+  specimen with a recipe as fits, needs an answer or doesn't fit, with the path
+  and a possible correction for each finding. Two views (grouped and stacked
+  columns to start) draw the same data side by side with the first engine this
+  Mac renders; data and context are edited together below, additivity is
+  confirmed in the toolbar, and switching between `editorial` and `midnight`
+  changes the drawings, never the data. A failed edit keeps the last good
+  drawing, marked out of date. Exports offer only what the drawing has.
 - **Styles.** The design-token themes of Swift-DesignTokens (today `editorial`
   and `midnight`), resolved by the engine into one document style: the font,
   ink, background, lines and palette, shown as tokens, and every engine's
@@ -80,8 +90,8 @@ takes, so a change to the engine shows up here at once.
 - **Home.** One diagram of each engine on glass over a drifting gradient in the
   engine's colour, a button that opens a showcase example at random, the
   gallery's numbers, and a tile per page and engine.
-- **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘P, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
-  Home, the Playground, Projections, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
+- **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘P, ⇧⌘D, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
+  Home, the Playground, Your Data, Projections, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
   choose the theme, ⌘O opens a file.
 
 Everything is drawn on the device. The engines bundle their JavaScript or Rust

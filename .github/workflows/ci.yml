@@ -44,6 +44,12 @@ jobs:
           printf 'flowchart LR\n  A --> B\n' > /tmp/flow.mmd
           $CLI render /tmp/flow.mmd --format svg --output evidence-out/cli-flow.svg
           $CLI project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight --output evidence-out/cli-grouped-column.pdf
+          F=Tests/DiagramProjectionTests/Fixtures/sales-by-channel
+          $CLI select --data $F/data.json --context $F/context.json --additive yes \
+            --profile keyed-measures/bar/grouped-column,keyed-measures/bar/stacked-absolute-column | tee evidence-out/cli-select.txt
+          $CLI project keyed-measures/bar/grouped-column --engine vega-lite --data $F/data.json --context $F/context.json \
+            --parameters $F/parameters.json --theme editorial --format pdf --output evidence-out/cli-sales-grouped.pdf
+          test -s evidence-out/cli-sales-grouped.pdf
           set +e; $CLI render - --language g9 < /tmp/flow.mmd; echo "exit $? for an unregistered language" | tee -a evidence-out/capabilities-macos.txt
       - name: External clients
         run: |
@@ -59,6 +65,18 @@ jobs:
           (cd $DIST && ./StandardClient out) | tee evidence-out/standard-client.txt
           cp -R $DIST/out evidence-out/standard-client-artwork
           ls $DIST | tee evidence-out/standard-client-files.txt
+      - name: Dataset client (one dataset, two views, only drawable outputs)
+        run: |
+          F=$PWD/Tests/DiagramProjectionTests/Fixtures/sales-by-channel
+          mkdir -p evidence-out/dataset-client
+          (cd Examples/DatasetClient && swift run -c release DatasetClient $F/data.json $F/context.json --additive yes \
+            --parameters $F/parameters.json --output $GITHUB_WORKSPACE/evidence-out/dataset-client) | tee evidence-out/dataset-client.txt
+          set +e
+          (cd Examples/DatasetClient && swift run -c release DatasetClient $F/duplicate.json $F/context.json --additive yes) \
+            | tee evidence-out/dataset-client-duplicate.txt
+          status=${PIPESTATUS[0]}
+          echo "exit $status for duplicate rows" | tee -a evidence-out/dataset-client-duplicate.txt
+          test "$status" = 1
       - name: Baseline client (Swift-Diagrams 8a766534)
         run: |
           (cd Examples/BaselineClient && swift run -c release BaselineClient) | tee evidence-out/baseline-client.txt
@@ -99,6 +117,9 @@ jobs:
           swift test 2>&1 | tee evidence-out/test-linux.log
           swift run diagram-engine capabilities | tee evidence-out/capabilities-linux.txt
           (cd Examples/StandardClient && swift run StandardClient /tmp) | tee evidence-out/standard-client-linux.txt
+          F=$PWD/Tests/DiagramProjectionTests/Fixtures/sales-by-channel
+          (cd Examples/DatasetClient && swift run DatasetClient $F/data.json $F/context.json --additive yes \
+            --parameters $F/parameters.json) | tee evidence-out/dataset-client-linux.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

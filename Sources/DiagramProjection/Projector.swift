@@ -12,14 +12,18 @@ public struct ProjectionInput: Sendable {
     public var parameters: JSONValue?
     /// DTCG modifier contexts, for example `["theme": "midnight"]`.
     public var theme: [String: String]
+    /// Facts about the data that its values can't show, such as additivity.
+    public var qualifications: DataQualifications
 
     public init(selector: ProfileSelector, data: JSONValue, context: JSONValue? = nil,
-                parameters: JSONValue? = nil, theme: [String: String] = [:]) {
+                parameters: JSONValue? = nil, theme: [String: String] = [:],
+                qualifications: DataQualifications = DataQualifications()) {
         self.selector = selector
         self.data = data
         self.context = context
         self.parameters = parameters
         self.theme = theme
+        self.qualifications = qualifications
     }
 }
 
@@ -32,11 +36,21 @@ public struct Projection: Sendable {
     public var style: StyleRoles
     /// The parameters after the schema's defaults were filled in.
     public var parameters: JSONValue
+    /// The parameter names taken from the schema's defaults, not from the caller.
+    public var defaultedParameters: [String]
+    /// How much of the specimen's input contract was checked.
+    public var coverage: RuleCoverage
+    /// Facts the semantic rules still miss, such as unconfirmed additivity.
+    /// The projection went ahead; a client should ask for them.
+    public var openQuestions: [SemanticDiagnostic]
 }
 
 public enum ProjectionError: Error, Equatable, Sendable {
     case unknownSelector(String)
     case invalidPayload([SchemaViolation])
+    /// The payload fits the schemas but contradicts the profile, such as a
+    /// duplicate or missing key pair.
+    case semanticViolations([SemanticDiagnostic])
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
     case missingStyleRole(String)
@@ -55,9 +69,11 @@ public enum ProjectionError: Error, Equatable, Sendable {
 /// let artwork = try await registry.render(projection.request)
 /// ```
 ///
-/// The steps are fixed: validate the payload against the specimen's schemas,
-/// fill in parameter defaults, resolve the theme, render the recipe. Nothing
-/// is projected from an invalid payload.
+/// The steps are fixed: validate the payload against the specimen's schemas
+/// and semantic rules, fill in parameter defaults, resolve the theme, render
+/// the recipe. Nothing is projected from an invalid payload. A missing fact,
+/// such as unconfirmed additivity, doesn't stop the projection; it is
+/// returned in ``Projection/openQuestions``.
 public struct Projector: Sendable {
     public var catalog: Catalog
     public var recipes: RecipeBook
@@ -95,8 +111,12 @@ public struct Projector: Sendable {
         let violations = catalog.validate(data: input.data, context: input.context,
                                           parameters: input.parameters, for: specimen)
         guard violations.isEmpty else { throw ProjectionError.invalidPayload(violations) }
+        let semantics = catalog.checkSemantics(data: input.data, context: input.context,
+                                               qualifications: input.qualifications, for: specimen)
+        guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
 
         let parameters = Self.withDefaults(input.parameters, schema: specimen.parameters.schema)
+        let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try StyleRoles(theme: resolver.resolve(context: input.theme), bindings: bindings)
         let context: LiquidObject = [
             "data": try Self.liquid(input.data),
@@ -117,7 +137,16 @@ public struct Projector: Sendable {
         let request = DiagramRequest(language: language, source: source,
                                      appearance: style.isDark ? .dark : .light, chartSize: size,
                                      style: DiagramStyle(roles: style))
-        return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters)
+        return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
+                          defaultedParameters: defaulted, coverage: semantics.coverage,
+                          openQuestions: semantics.missingInformation)
+    }
+
+    /// The names of the top-level defaults ``withDefaults(_:schema:)`` fills in.
+    static func defaultedNames(_ parameters: JSONValue?, schema: JSONValue) -> [String] {
+        let given = parameters?.objectValue ?? [:]
+        return (schema["properties"]?.objectValue ?? [:])
+            .filter { given[$0.key] == nil && $0.value["default"] != nil }.map(\.key).sorted()
     }
 
     /// Fills in each top-level `default` of an object schema that the caller left out.

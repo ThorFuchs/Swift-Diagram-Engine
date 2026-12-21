@@ -20,7 +20,10 @@ One bar series per segment in declared order; categories on the x axis in declar
   },
   "yAxis": {
     "type": "value",
+    {%- assign lowest = data | sort: "value" | first %}
+    {%- if lowest.value >= 0 %}
     "min": 0,
+    {%- endif %}
     "name": {{ context.unit | to_json }},
     "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
     "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
