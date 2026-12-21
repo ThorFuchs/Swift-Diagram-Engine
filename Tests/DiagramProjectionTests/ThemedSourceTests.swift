@@ -31,6 +31,7 @@ private let shared = Result { try Projector.bundled() }
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "composition")!) == .appearance)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "color")!) == .none)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "typography")!) == .none)
+        #expect(ThemedSource.reach(of: DiagramLanguage(id: "map")!) == .none)
     }
 
     /// A typography specimen carries its face and scalars as data; a theme

@@ -78,6 +78,7 @@ let package = Package(
         // released versions after the Fonts → Typography → DesignTokens → adapter release train.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "119a54f6582539db2d00733ba2d2c924aabbff6d"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", revision: "2eee05517b16dde9ac4d4880b05633c89b6ec886"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.2.0")),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -107,6 +108,9 @@ let package = Package(
                 // Linux (SVG only there). The adapter package declares macOS and iOS.
                 .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
                          condition: .when(platforms: [.macOS, .iOS, .linux])),
+                // Maps from the bundled Natural Earth 1:50m pack; PDF with CoreGraphics and CoreText.
+                .product(name: "MapDiagrams", package: "Swift-Cartography",
+                         condition: .when(platforms: [.macOS, .iOS])),
             ]
         ),
         .target(
