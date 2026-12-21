@@ -17,6 +17,8 @@ extension Engine {
         case "antv-g2": .g2
         // Swift-Plot defines this language; DiagramCatalog doesn't link the engine.
         case "plot": DiagramLanguage(id: "observable-plot")
+        // Swift-Typography-Graphics defines this language; DiagramCatalog doesn't link the adapter.
+        case "typography-graphics": DiagramLanguage(id: "typography")
         default: nil
         }
     }

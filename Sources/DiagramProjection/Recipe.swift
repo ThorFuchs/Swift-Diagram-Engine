@@ -43,7 +43,7 @@ public struct RecipeBook: Sendable {
     }
 
     /// The recipes bundled with this module: every `<specimen>.<engine>.liquid`
-    /// file in its `Recipes` folder.
+    /// file in its `Recipes` folder. The engine is the part after the last dot.
     public static func bundled() throws -> RecipeBook {
         guard let folder = Bundle.module.url(forResource: "Recipes", withExtension: nil, subdirectory: "Resources")
             ?? Bundle.module.url(forResource: "Recipes", withExtension: nil) else {
@@ -53,9 +53,13 @@ public struct RecipeBook: Sendable {
             .filter { $0.pathExtension == "liquid" }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
         return try RecipeBook(files.map { url in
-            let parts = url.deletingPathExtension().lastPathComponent.split(separator: ".", maxSplits: 1).map(String.init)
-            guard parts.count == 2 else { throw ProjectionError.missingResource(url.lastPathComponent) }
-            return try Recipe(specimen: parts[0], engine: parts[1], source: String(decoding: Data(contentsOf: url), as: UTF8.self))
+            // Engine ids have no dots; specimen ids may (`typography.repertoire.glyph-grid`).
+            let name = url.deletingPathExtension().lastPathComponent
+            guard let dot = name.lastIndex(of: "."), dot != name.startIndex, name.index(after: dot) != name.endIndex else {
+                throw ProjectionError.missingResource(url.lastPathComponent)
+            }
+            return try Recipe(specimen: String(name[..<dot]), engine: String(name[name.index(after: dot)...]),
+                              source: String(decoding: Data(contentsOf: url), as: UTF8.self))
         })
     }
 

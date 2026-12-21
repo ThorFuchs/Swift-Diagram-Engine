@@ -30,7 +30,24 @@ private let shared = Result { try Projector.bundled() }
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "temporal")!) == .source)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "composition")!) == .appearance)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "color")!) == .none)
+        #expect(ThemedSource.reach(of: DiagramLanguage(id: "typography")!) == .none)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "map")!) == .none)
+    }
+
+    /// A typography specimen carries its face and scalars as data; a theme
+    /// changes nothing about the request, including an explicit style.
+    @Test func typographyRequestsStayAsTheyAre() throws {
+        let source = #"{"profile": "typography.repertoire.glyph-grid", "font": {"sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1", "faceIndex": 0}, "scalars": [65, 97], "properties": {"emSize": 48}}"#
+        let language = DiagramLanguage(id: "typography")!
+        let plain = DiagramRequest(language: language, source: source)
+        let themed = ThemedSource.request(plain, roles: roles, themeName: "midnight")
+        #expect(themed == plain)
+        #expect(themed.style == nil)
+        #expect(themed.appearance == plain.appearance)
+
+        let styled = DiagramRequest(language: language, source: source, style: DiagramStyle())
+        #expect(ThemedSource.request(styled, roles: roles, themeName: "midnight") == styled,
+                "an explicit style is passed on unchanged, so the engine can diagnose it")
     }
 
     @Test func plotGetsStyleAndPaletteOnTheFirstLine() throws {

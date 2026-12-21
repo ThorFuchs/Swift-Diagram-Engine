@@ -12,8 +12,9 @@ public struct SchemaViolation: Hashable, Sendable, CustomStringConvertible {
 /// Validates the JSON Schema subset the catalogue uses: `type`,
 /// `properties`, `required`, `additionalProperties`, `items`, `prefixItems`,
 /// `minItems`, `maxItems`, `uniqueItems`, `minimum`, `maximum`,
-/// `exclusiveMinimum`, `exclusiveMaximum`, `minLength`, `const`, `enum` and
-/// `oneOf`. `format`, `default` and `description` are annotations only.
+/// `exclusiveMinimum`, `exclusiveMaximum`, `minLength`, `maxLength`,
+/// `pattern`, `const`, `enum`, `oneOf` and `anyOf`. `format`, `default` and
+/// `description` are annotations only.
 /// Unknown keywords are ignored, as JSON Schema prescribes.
 public enum SchemaValidator {
     public static func validate(_ value: JSONValue, against schema: JSONValue, at path: String = "$") -> [SchemaViolation] {
@@ -48,6 +49,10 @@ public enum SchemaValidator {
             let passing = branches.filter { validate(value, against: $0, at: path).isEmpty }.count
             if passing != 1 { fail("must match exactly one oneOf branch, matched \(passing)") }
         }
+        if let branches = s["anyOf"]?.arrayValue,
+           !branches.contains(where: { validate(value, against: $0, at: path).isEmpty }) {
+            fail("must match at least one anyOf branch")
+        }
 
         switch value {
         case .number(let number):
@@ -58,6 +63,18 @@ public enum SchemaValidator {
         case .string(let string):
             if let minLength = s["minLength"]?.numberValue, Double(string.count) < minLength {
                 fail("must have at least \(format(minLength)) characters")
+            }
+            if let maxLength = s["maxLength"]?.numberValue, Double(string.count) > maxLength {
+                fail("must have at most \(format(maxLength)) characters")
+            }
+            if let pattern = s["pattern"]?.stringValue {
+                // ECMA-262 semantics as JSON Schema prescribes: a match anywhere, unless the pattern anchors itself.
+                if let expression = try? NSRegularExpression(pattern: pattern) {
+                    let range = NSRange(string.startIndex..., in: string)
+                    if expression.firstMatch(in: string, range: range) == nil { fail("must match pattern \(pattern)") }
+                } else {
+                    fail("schema pattern \(pattern) is not a valid regular expression")
+                }
             }
         case .array(let items):
             if let minItems = s["minItems"]?.numberValue, Double(items.count) < minItems { fail("must have at least \(format(minItems)) items") }

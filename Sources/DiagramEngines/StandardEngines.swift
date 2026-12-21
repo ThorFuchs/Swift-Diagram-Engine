@@ -30,6 +30,10 @@ import TemporalDiagrams
 #if canImport(ColorGraphicsDiagrams)
 import ColorGraphicsDiagrams
 #endif
+#if canImport(TypographyDiagrams)
+import TypographyDiagrams
+import TypographyGraphics
+#endif
 #if canImport(MapDiagrams)
 import MapDiagrams
 #endif
@@ -37,7 +41,7 @@ import MapDiagrams
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
     /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup,
-    /// composition requests, temporal graphics, colour specimens and maps.
+    /// composition requests, temporal graphics, colour specimens, typography specimens and maps.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations: [Registration] = []
         #if canImport(Mermaid)
@@ -74,6 +78,15 @@ extension DiagramRegistry {
         // Swift-Color-Graphics is built on DiagramKit and brings its own engine.
         registrations += ColorDiagramEngine.registrations
         #endif
+        #if canImport(TypographyDiagrams)
+        // Swift-Typography-Graphics brings the engine; fonts come from the native provider over the
+        // Swift-Fonts runtime projection that Swift-Typography pins. If that projection cannot be read
+        // the engine is left out and the runtime reports it through its capability.
+        if let provider = try? NativeFontProvider.bundled() {
+            registrations.append(TypographyDiagramEngine.registration(
+                options: TypographyDiagramOptions(provider: provider, providerVersion: typographyProviderVersion)))
+        }
+        #endif
         #if canImport(MapDiagrams)
         // Swift-Cartography is built on DiagramKit and brings its own engine with the
         // Natural Earth 1:50m pack; hosts that need 1:10m register `registrations(pack:)`.
@@ -81,6 +94,10 @@ extension DiagramRegistry {
         #endif
         return registrations
     }
+
+    /// The font evidence behind typography specimens: the native provider of Swift-Typography 0.2.
+    /// Part of the artwork's engine version, so caches change with it.
+    public nonisolated static let typographyProviderVersion = "swift-typography.0.2.native"
 
     /// A registry with every engine this build links. No engine is created
     /// until a diagram of its language is drawn.

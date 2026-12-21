@@ -71,6 +71,9 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.4.0")),
     ],
     targets: [
@@ -97,6 +100,10 @@ let package = Package(
                 // Colour specimens on Swift-Color; PDF with CoreGraphics (the package declares macOS and iOS).
                 .product(name: "ColorGraphicsDiagrams", package: "Swift-Color-Graphics",
                          condition: .when(platforms: [.macOS, .iOS])),
+                // Typography specimens from exact Swift-Fonts faces: CoreText on Apple, HarfBuzz/FreeType on
+                // Linux (SVG only there). The adapter package declares macOS and iOS.
+                .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS, .linux])),
                 // Maps from the bundled Natural Earth 1:50m pack; PDF with CoreGraphics and CoreText.
                 .product(name: "MapDiagrams", package: "Swift-Cartography",
                          condition: .when(platforms: [.macOS, .iOS])),
@@ -130,6 +137,8 @@ let package = Package(
             dependencies: [
                 "DiagramRuntime", "DiagramEngines", "DiagramProjection", "DiagramCatalog",
                 .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
+                         condition: .when(platforms: [.macOS, .iOS, .linux])),
             ]
         ),
         .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),

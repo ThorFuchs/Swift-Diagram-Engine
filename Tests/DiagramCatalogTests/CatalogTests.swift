@@ -12,21 +12,39 @@ private let bundled = Result { try Catalog.bundled() }
         catalog = try bundled.get()
     }
 
-    @Test func censusMatchesX06Summary() {
-        #expect(catalog.semanticModels.count == 12)
+    /// X06 plus the Typography W1 overlay (catalog/typography-w1): one model,
+    /// two families, two profiles, one engine and two specimens.
+    @Test func censusMatchesX06SummaryAndOverlays() {
+        #expect(catalog.semanticModels.count == 12 + 1)
         #expect(catalog.models.count - catalog.semanticModels.count == 3, "accounting lanes")
 
         let semanticFamilies = catalog.semanticModels.flatMap(\.families)
-        #expect(semanticFamilies.count == 130, "scoped family placements")
-        #expect(Set(semanticFamilies.map(\.id)).count == 122, "distinct family IDs")
+        #expect(semanticFamilies.count == 130 + 2, "scoped family placements")
+        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2, "distinct family IDs")
 
         let semanticProfiles = semanticFamilies.flatMap(\.profiles)
-        #expect(semanticProfiles.count == 294)
-        #expect(Set(semanticProfiles.map(\.id)).count == 292)
-        #expect(catalog.selectors.count == 307, "294 semantic + 13 auxiliary placements")
+        #expect(semanticProfiles.count == 294 + 2)
+        #expect(Set(semanticProfiles.map(\.id)).count == 292 + 2)
+        #expect(catalog.selectors.count == 307 + 2, "296 semantic + 13 auxiliary placements")
 
-        #expect(catalog.engines.count == 10)
-        #expect(catalog.specimens.count == 143)
+        #expect(catalog.engines.count == 10 + 1)
+        #expect(catalog.specimens.count == 143 + 2)
+    }
+
+    @Test func typographySpecimensAreTheirProfiles() throws {
+        let engine = try #require(catalog.engines.first { $0.id == "typography-graphics" })
+        #expect(engine.language == DiagramLanguage(id: "typography"))
+        #expect(catalog.engine(for: DiagramLanguage(id: "typography")!)?.id == "typography-graphics")
+        for (selector, data) in [("type-design/glyph-geometry/typography.geometry.glyph-anatomy", "glyph"),
+                                 ("type-design/glyph-repertoire/typography.repertoire.glyph-grid", "scalars")] {
+            let selector = try #require(ProfileSelector(selector))
+            let profile = try #require(catalog.profile(selector))
+            #expect(profile.engines == ["typography-graphics"])
+            let specimen = try #require(catalog.specimens(for: selector).first)
+            #expect(specimen.id == selector.profile && specimen.input.contextSchema == nil)
+            #expect(specimen.example.data[data] != nil && specimen.example.data["font"]?["sha256"] != nil)
+            #expect(specimen.parameters.schema["properties"]?["style"] == nil)
+        }
     }
 
     @Test func selectorsAreUniqueAndRoundTrip() {
@@ -73,7 +91,8 @@ private let bundled = Result { try Catalog.bundled() }
         // Observable Plot's language comes from Swift-Plot, so DiagramLanguage.known doesn't list it.
         let plot = try #require(DiagramLanguage(id: "observable-plot"))
         #expect(catalog.engine(for: plot)?.id == "plot")
-        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 1)
+        // Likewise the typography language comes from Swift-Typography-Graphics.
+        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 2)
         #expect(catalog.engines.first { $0.id == "temporal-graphics" }?.language == nil)
     }
 
@@ -129,6 +148,15 @@ private let bundled = Result { try Catalog.bundled() }
         let oneOf = try JSONValue(json: #"{"oneOf": [{"type": "string"}, {"type": "number", "exclusiveMaximum": 3}]}"#)
         #expect(SchemaValidator.validate(.number(2), against: oneOf) == [])
         #expect(SchemaValidator.validate(.number(3), against: oneOf).count == 1)
+
+        let anyOf = try JSONValue(json: #"{"anyOf": [{"type": "string", "pattern": "^U\\+[0-9A-F]{4}$", "maxLength": 6}, {"type": "integer"}]}"#)
+        #expect(SchemaValidator.validate(.string("U+0041"), against: anyOf) == [])
+        #expect(SchemaValidator.validate(.number(7), against: anyOf) == [])
+        #expect(SchemaValidator.validate(.string("U+041"), against: anyOf).count == 1)
+        #expect(SchemaValidator.validate(.string("xU+0041"), against: anyOf).count == 1, "anchored by the pattern itself")
+        let unanchored = try JSONValue(json: #"{"type": "string", "pattern": "[0-9]", "maxLength": 3}"#)
+        #expect(SchemaValidator.validate(.string("a1"), against: unanchored) == [], "a match anywhere, as in ECMA-262")
+        #expect(SchemaValidator.validate(.string("abcd"), against: unanchored).count == 2)
     }
 
     @Test func styleComesFromDesignTokens() throws {

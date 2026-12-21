@@ -74,6 +74,8 @@ public enum ProjectionError: Error, Equatable, Sendable {
 /// the recipe. Nothing is projected from an invalid payload. A missing fact,
 /// such as unconfirmed additivity, doesn't stop the projection; it is
 /// returned in ``Projection/openQuestions``.
+/// A backend the theme does not reach (``ThemeReach/none``) gets a request
+/// without style or themed appearance.
 public struct Projector: Sendable {
     public var catalog: Catalog
     public var recipes: RecipeBook
@@ -134,9 +136,17 @@ public struct Projector: Sendable {
         let size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }
-        let request = DiagramRequest(language: language, source: source,
+        let request: DiagramRequest
+        if ThemedSource.reach(of: language) == .none {
+            // The theme does not reach this backend (typography specimens): the
+            // request carries no document style, which the adapter would reject,
+            // and keeps the default appearance, as a raw request does.
+            request = DiagramRequest(language: language, source: source, chartSize: size)
+        } else {
+            request = DiagramRequest(language: language, source: source,
                                      appearance: style.isDark ? .dark : .light, chartSize: size,
                                      style: DiagramStyle(roles: style))
+        }
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
                           openQuestions: semantics.missingInformation)

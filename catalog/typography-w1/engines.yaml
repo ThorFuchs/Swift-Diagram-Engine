@@ -1,0 +1,28 @@
+schemaVersion: 1
+base: catalog/unified-x06/active-engine-scope.yaml
+engines:
+- id: typography-graphics
+  name: Typography Graphics
+  package: Swift-Typography-Graphics
+  repository: ThorFuchs/Swift-Typography-Graphics
+  lane: native-specialist
+  lifecycle: implementation-candidate
+  gallery: null
+  technicalDispatch: linked
+  catalogue:
+    source: Catalog/profiles.json
+    commit: 9e182a50348f233681c84e623150de8c5fbaa98d
+    projectedProfiles:
+    - typography.geometry.glyph-anatomy
+    - typography.repertoire.glyph-grid
+  input: 'Strict typography specimen request: profile, data (exact face ref, sha256, faceIndex; Unicode scalars) and properties;
+    no document style'
+  realization: 'TypographyDiagrams adapter with the native Swift-Typography provider: SVG everywhere, PDF with CoreGraphics'
+  scope: 'Specimen graphics of one exact, hash-identified font face: glyph anatomy and glyph grid. Not a font inventory, typesetting
+    engine or font fallback.'
+  holds: 'Two profiles projected (Swift-Diagram-Engine#10); the other adapter profiles stay raw-only. Theme reach none: an
+    explicit document style is rejected by the adapter, not ignored.'
+exclusionAmendments:
+  icons-flags-fonts: 'Standalone graphic assets, flag/index catalogues, icon libraries and font inventories are excluded as
+    engines. Glyphs, flag markers and fonts may be rendering dependencies or decoration. Exception (Typography W1): specimen
+    graphics of one exact, hash-identified face through the typography-graphics engine, profiles under type-design.'

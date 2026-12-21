@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Catalogue and projection for typography specimens (#10): the additive
+  overlay `catalog/typography-w1` (X06 stays frozen) adds the `type-design`
+  model with `typography.geometry.glyph-anatomy` and
+  `typography.repertoire.glyph-grid`, the `typography-graphics` engine
+  (language `typography`) and both specimens with the adapter's schemas copied
+  verbatim from Swift-Typography-Graphics 9e182a5. The recipes write the
+  strict request: exact face and scalars as data, specimen properties as
+  given, no document style. A backend the theme does not reach
+  (`ThemeReach.none`) gets projected requests without style or themed
+  appearance, equal to the raw request. `SchemaValidator` supports `pattern`,
+  `maxLength` and `anyOf`; recipe file names split specimen and engine at the
+  last dot. `tools/validate_typography_w1.py` checks the overlay.
+
 - `DiagramProjection`: a theme for raw sources of every backend.
   `Projector.themedRequest(_:theme:)` gives a request the theme's document
   style and appearance, and `ThemedSource` says how far a theme reaches each

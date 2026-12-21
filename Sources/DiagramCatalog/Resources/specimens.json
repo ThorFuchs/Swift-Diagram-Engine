@@ -28165,6 +28165,354 @@
    },
    "sourcePath": "catalog/specimens/trees/tree/tidy-tree.yaml",
    "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, glyph>",
+    "primaryModel": "type-design",
+    "reason": "Exact face identity and declared scalars; the profile defines the projection.",
+    "requiredRoles": [
+     "font",
+     "glyph"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "glyph": "U+0067"
+    },
+    "notes": [
+     "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-anatomy.typography.json"
+    ],
+    "parameters": {
+     "emSize": 320,
+     "showCodepoints": true
+    }
+   },
+   "family": "glyph-geometry",
+   "group": "typography",
+   "id": "typography.geometry.glyph-anatomy",
+   "implementation": {
+    "apiVersion": "9e182a5",
+    "engine": "typography-graphics",
+    "qualification": "raw-vs-projected-tested",
+    "recipeGroupCandidate": "typography.geometry.glyph-anatomy",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The face is identified by ref, SHA-256 and face index; the provider must hold exactly those bytes.",
+     "Scalars are data in request order; no substitution from another face."
+    ],
+    "dataSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "properties": {
+        "faceIndex": {
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "glyph": {
+       "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "font",
+      "glyph"
+     ],
+     "title": "typography.geometry.glyph-anatomy data",
+     "type": "object"
+    },
+    "derivationBoundary": "none",
+    "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
+    "sourceShape": "Record<font, glyph>"
+   },
+   "name": "Glyph Anatomy",
+   "parameters": {
+    "schema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "showCodepoints": {
+       "type": "boolean"
+      }
+     },
+     "required": [],
+     "title": "typography.geometry.glyph-anatomy properties",
+     "type": "object"
+    },
+    "semantics": "Specimen properties as the adapter defines them, passed through unchanged as the request's properties. No defaults are filled in and no unit conversion happens here; rounding stays in the backend. Document style is not a parameter."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-geometry/typography.geometry.glyph-anatomy",
+   "semantics": {
+    "avoidWhen": [
+     "The font only labels another diagram (that is document style).",
+     "The face cannot be identified by hash and index."
+    ],
+    "purpose": "One glyph of an exact face with ascender, cap height, x-height, baseline and descender guides.",
+    "recommendWhen": [
+     "The exact face itself is the subject of the graphic."
+    ],
+    "relations": [
+     "Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars."
+    ]
+   },
+   "sourcePath": "catalog/typography-w1/specimens/typography.geometry.glyph-anatomy.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, scalars>",
+    "primaryModel": "type-design",
+    "reason": "Exact face identity and declared scalars; the profile defines the projection.",
+    "requiredRoles": [
+     "font",
+     "scalars"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "scalars": [
+      "U+0041",
+      "U+0067",
+      "U+00E4",
+      "U+03B1",
+      "U+0030",
+      "U+004F",
+      "U+0031",
+      "U+006C"
+     ]
+    },
+    "notes": [
+     "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-grid.typography.json"
+    ],
+    "parameters": {
+     "columns": 4,
+     "emSize": 72,
+     "showCodepoints": true
+    }
+   },
+   "family": "glyph-repertoire",
+   "group": "typography",
+   "id": "typography.repertoire.glyph-grid",
+   "implementation": {
+    "apiVersion": "9e182a5",
+    "engine": "typography-graphics",
+    "qualification": "raw-vs-projected-tested",
+    "recipeGroupCandidate": "typography.repertoire.glyph-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The face is identified by ref, SHA-256 and face index; the provider must hold exactly those bytes.",
+     "Scalars are data in request order; no substitution from another face."
+    ],
+    "dataSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "anyOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "font": {
+         "additionalProperties": false,
+         "properties": {
+          "faceIndex": {
+           "maximum": 65535,
+           "minimum": 0,
+           "type": "integer"
+          },
+          "ref": {
+           "maxLength": 120,
+           "minLength": 1,
+           "type": "string"
+          },
+          "sha256": {
+           "pattern": "^[0-9a-f]{64}$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+         ],
+         "type": "object"
+        },
+        "scalars": {
+         "items": {
+          "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+          "type": "string"
+         },
+         "maxItems": 128,
+         "minItems": 1,
+         "type": "array",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "font",
+        "scalars"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "font": {
+         "additionalProperties": false,
+         "properties": {
+          "faceIndex": {
+           "maximum": 65535,
+           "minimum": 0,
+           "type": "integer"
+          },
+          "ref": {
+           "maxLength": 120,
+           "minLength": 1,
+           "type": "string"
+          },
+          "sha256": {
+           "pattern": "^[0-9a-f]{64}$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+         ],
+         "type": "object"
+        },
+        "probe": {
+         "enum": [
+          "geometric",
+          "status",
+          "astronomy",
+          "inline-math"
+         ]
+        }
+       },
+       "required": [
+        "font",
+        "probe"
+       ],
+       "type": "object"
+      }
+     ],
+     "title": "typography.repertoire.glyph-grid data"
+    },
+    "derivationBoundary": "none",
+    "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
+    "sourceShape": "Record<font, scalars>"
+   },
+   "name": "Glyph Grid",
+   "parameters": {
+    "schema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "anyOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "columns": {
+         "maximum": 16,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "emSize": {
+         "maximum": 512,
+         "minimum": 16,
+         "type": "number"
+        },
+        "showCodepoints": {
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "columns": {
+         "maximum": 16,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "emSize": {
+         "maximum": 512,
+         "minimum": 16,
+         "type": "number"
+        },
+        "showCodepoints": {
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      }
+     ],
+     "title": "typography.repertoire.glyph-grid properties"
+    },
+    "semantics": "Specimen properties as the adapter defines them, passed through unchanged as the request's properties. No defaults are filled in and no unit conversion happens here; rounding stays in the backend. Document style is not a parameter."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-repertoire/typography.repertoire.glyph-grid",
+   "semantics": {
+    "avoidWhen": [
+     "The font only labels another diagram (that is document style).",
+     "The face cannot be identified by hash and index."
+    ],
+    "purpose": "Declared scalars of an exact face as independent glyph outlines in a grid, optionally with code points.",
+    "recommendWhen": [
+     "The exact face itself is the subject of the graphic."
+    ],
+    "relations": [
+     "Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars."
+    ]
+   },
+   "sourcePath": "catalog/typography-w1/specimens/typography.repertoire.glyph-grid.yaml",
+   "status": "draft"
   }
  ]
 }

@@ -53,6 +53,8 @@ struct CatalogueTests {
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"profile": "calendar.month-grid", "period": "2026-12"}"#) == .temporal)
         #expect(GalleryEngine.detect(fileName: "swatches.color.json", source: "{}") == .color)
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"context": {}, "request": {"profile": "color-palette"}}"#) == .color)
+        #expect(GalleryEngine.detect(fileName: "g.typography.json", source: "{}") == .typography)
+        #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"profile": "typography.repertoire.glyph-grid", "data": {"font": {"ref": "sans.source", "sha256": "0"}}}"#) == .typography)
         #expect(GalleryEngine.detect(fileName: "kenya.map.json", source: "{}") == .map)
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"schemaVersion": 1, "preset": {"id": "S02", "version": 1}}"#) == .map)
         #expect(GalleryEngine.detect(fileName: "a.txt", source: "") == nil)
@@ -137,6 +139,27 @@ struct CatalogueTests {
             #expect((request.source != engine.starter) == (engine.themeReach == .source), "\(engine.title)")
             let drawing = try await GalleryRenderer.draw(request)
             #expect(!drawing.pdf.isEmpty, "\(engine.title), \(look.theme)")
+        }
+    }
+
+    /// Typography specimens are data: a theme switch keeps the request, so
+    /// face, scalars, `emSize` and appearance stay as the example says.
+    @Test func typographyExamplesIgnoreTheTheme() throws {
+        #expect(GalleryEngine.typography.themeReach == .none)
+        let showcase = ProjectionShowcase()
+        let examples = Catalogue.load().examples(of: .typography)
+        #expect(examples.count >= 4)
+        for example in examples {
+            let plain = DrawingKey(example: example, source: example.source, darkAppearance: false)
+            let unthemed = GalleryRenderer.request(.typography, source: plain.source, dark: plain.dark, look: nil)
+            for look in showcase.looks {
+                let key = DrawingKey(example: example, source: example.source, darkAppearance: false, look: look)
+                #expect(key.look == nil && key.styledPage == nil, "\(example.id), \(look.theme)")
+                let request = GalleryRenderer.request(.typography, source: key.source, dark: key.dark, look: key.look)
+                #expect(request == unthemed, "\(example.id), \(look.theme)")
+                #expect(GalleryRenderer.request(.typography, source: example.source, dark: false, look: look) == unthemed,
+                        "\(example.id): even a direct theme leaves the specimen alone")
+            }
         }
     }
 
