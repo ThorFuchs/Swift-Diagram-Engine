@@ -75,6 +75,10 @@ class Inputs:
         os.makedirs(path, exist_ok=True)
         return path
 
+    def pin(self, package):
+        """Every package builds with the dependency versions of the source checkout."""
+        shutil.copyfile(os.path.join(self.source, 'Package.resolved'), os.path.join(package, 'Package.resolved'))
+
     def build(self):
         print('== The command line and the client packages', flush=True)
         build = ['swift', 'build', '--package-path', self.source, '--product', 'diagram-engine']
@@ -90,6 +94,7 @@ class Inputs:
             if text.count('path: "../.."') != 1:
                 raise InputError(f'{client} must depend on the package by path: "../.."')
             write(manifest, text.replace('path: "../.."', f'path: {json.dumps(self.source)}'))
+            self.pin(package)
             build = ['swift', 'build', '--package-path', package, '--scratch-path', self.scratch]
             run(build)
             self.bin = run(build + ['--show-bin-path']).stdout.strip()
@@ -121,7 +126,9 @@ class Inputs:
 
     def overviews(self):
         print('== Overview images', flush=True)
-        print(run(['swift', 'run', '--package-path', os.path.join(self.source, 'Apps/DiagramGallery'),
+        app = os.path.join(self.source, 'Apps/DiagramGallery')
+        self.pin(app)
+        print(run(['swift', 'run', '--package-path', app,
                    '--scratch-path', os.path.join(self.work, 'gallery'), 'diagram-gallery-overview',
                    '--out', self.folder('overviews')]).stdout, end='')
 

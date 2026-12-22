@@ -98,6 +98,10 @@ and public symbol graphs including DiagramViews. The Linux job relocates the
 graphs to the documented checkout before DocC conversion so source links point
 to that commit. Changes confined to site files skip the separate engine CI.
 
+The Linux job alone resolves the dependencies. The Mac job builds with its
+`Package.resolved`, so a renderer released while the Mac job waits for a runner
+neither mixes versions nor stops the build.
+
 Each cold build transfers the Apple inputs within the run. After site validation,
 the workflow caches those inputs by schema, Xcode version, source and example
 trees, drawing recipes, native scripts and resolved dependency revisions.
