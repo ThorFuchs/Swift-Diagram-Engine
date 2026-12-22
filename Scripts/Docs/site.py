@@ -650,8 +650,8 @@ class Site:
         if self.args.mode != 'preview':
             return ''
         v = self.values
-        return (f'<div class="preview-banner" role="note">\n  <div class="wrap"><strong>Preview.</strong> This site documents revision '
-                f'<a href="{v["source_tree"]}"><code>{v["sha_short"]}</code></a>, which is not a published release.</div>\n</div>')
+        return (f'<aside class="preview-banner" aria-label="Preview">\n  <div class="wrap"><strong>Preview.</strong> This site documents revision '
+                f'<a href="{v["source_tree"]}"><code>{v["sha_short"]}</code></a>, which is not a published release.</div>\n</aside>')
 
     def site_footer(self):
         v = self.values
@@ -678,8 +678,9 @@ class Site:
         self.capabilities()
         for target, template in self.config['pages'].items():
             self.root = '../' * target.count('/')
-            write(os.path.join(self.out, target),
-                  render_template(read(os.path.join(self.tooling, template)), self.flags, self.value))
+            page = render_template(read(os.path.join(self.tooling, template)), self.flags, self.value)
+            # Code that is wider than the page scrolls; the keyboard must reach it.
+            write(os.path.join(self.out, target), re.sub(r'<pre(?![^>]*tabindex)', '<pre tabindex="0"', page))
         unused = [e for e in self.entries if e not in self.used]
         if unused:
             raise SiteError(f'gallery.json has drawings that no page shows: {", ".join(unused)}')

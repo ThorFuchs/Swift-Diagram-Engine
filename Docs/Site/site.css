@@ -205,7 +205,7 @@ tr.wrong-row td, tr.wrong-row th { background: var(--fail-soft); }
   .split, .pair, .example, .dataset, .wrong, .engines, .cards { grid-template-columns: minmax(0, 1fr); }
   .teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 520px) { .teaser { grid-template-columns: minmax(0, 1fr); } .architecture { padding: 12px; } }
+@media (max-width: 520px) { th, td { padding: 8px 6px; font-size: 14px; } .teaser { grid-template-columns: minmax(0, 1fr); } .architecture { padding: 12px; } }
 
 /* Reference */
 .modules { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px; }
