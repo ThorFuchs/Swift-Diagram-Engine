@@ -1,0 +1,63 @@
+{
+  "marginLeft": 50,
+  "x": {"axis": null, "domain": [-8.5, 8.5]},
+  "y": {"label": null, "domain": ["80+", "70–79", "60–69", "50–59", "40–49", "30–39", "20–29", "10–19", "0–9"]},
+  "color": {"legend": true, "domain": ["Men", "Women"], "range": ["#0EA5E9", "#8B5CF6"]},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [
+        {"age": "0–9", "sex": "Men", "x": -5.4, "label": "5.4"},
+        {"age": "10–19", "sex": "Men", "x": -5.7, "label": "5.7"},
+        {"age": "20–29", "sex": "Men", "x": -6.9, "label": "6.9"},
+        {"age": "30–39", "sex": "Men", "x": -6.8, "label": "6.8"},
+        {"age": "40–49", "sex": "Men", "x": -6.5, "label": "6.5"},
+        {"age": "50–59", "sex": "Men", "x": -7.0, "label": "7.0"},
+        {"age": "60–69", "sex": "Men", "x": -5.6, "label": "5.6"},
+        {"age": "70–79", "sex": "Men", "x": -3.6, "label": "3.6"},
+        {"age": "80+", "sex": "Men", "x": -1.8, "label": "1.8"},
+        {"age": "0–9", "sex": "Women", "x": 5.1, "label": "5.1"},
+        {"age": "10–19", "sex": "Women", "x": 5.4, "label": "5.4"},
+        {"age": "20–29", "sex": "Women", "x": 6.6, "label": "6.6"},
+        {"age": "30–39", "sex": "Women", "x": 7.0, "label": "7.0"},
+        {"age": "40–49", "sex": "Women", "x": 6.8, "label": "6.8"},
+        {"age": "50–59", "sex": "Women", "x": 7.3, "label": "7.3"},
+        {"age": "60–69", "sex": "Women", "x": 6.1, "label": "6.1"},
+        {"age": "70–79", "sex": "Women", "x": 4.4, "label": "4.4"},
+        {"age": "80+", "sex": "Women", "x": 2.9, "label": "2.9"}
+      ],
+      "options": {"x": "x", "y": "age", "fill": "sex"}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"age": "0–9", "sex": "Women", "x": 5.1, "label": "5.1"},
+        {"age": "10–19", "sex": "Women", "x": 5.4, "label": "5.4"},
+        {"age": "20–29", "sex": "Women", "x": 6.6, "label": "6.6"},
+        {"age": "30–39", "sex": "Women", "x": 7.0, "label": "7.0"},
+        {"age": "40–49", "sex": "Women", "x": 6.8, "label": "6.8"},
+        {"age": "50–59", "sex": "Women", "x": 7.3, "label": "7.3"},
+        {"age": "60–69", "sex": "Women", "x": 6.1, "label": "6.1"},
+        {"age": "70–79", "sex": "Women", "x": 4.4, "label": "4.4"},
+        {"age": "80+", "sex": "Women", "x": 2.9, "label": "2.9"}
+      ],
+      "options": {"x": "x", "y": "age", "text": "label", "textAnchor": "start", "dx": 4}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"age": "0–9", "sex": "Men", "x": -5.4, "label": "5.4"},
+        {"age": "10–19", "sex": "Men", "x": -5.7, "label": "5.7"},
+        {"age": "20–29", "sex": "Men", "x": -6.9, "label": "6.9"},
+        {"age": "30–39", "sex": "Men", "x": -6.8, "label": "6.8"},
+        {"age": "40–49", "sex": "Men", "x": -6.5, "label": "6.5"},
+        {"age": "50–59", "sex": "Men", "x": -7.0, "label": "7.0"},
+        {"age": "60–69", "sex": "Men", "x": -5.6, "label": "5.6"},
+        {"age": "70–79", "sex": "Men", "x": -3.6, "label": "3.6"},
+        {"age": "80+", "sex": "Men", "x": -1.8, "label": "1.8"}
+      ],
+      "options": {"x": "x", "y": "age", "text": "label", "textAnchor": "end", "dx": -4}
+    },
+    {"mark": "ruleX", "data": [0]}
+  ]
+}

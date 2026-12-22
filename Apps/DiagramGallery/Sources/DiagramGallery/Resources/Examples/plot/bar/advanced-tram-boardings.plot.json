@@ -1,0 +1,31 @@
+{
+  "x": {"axis": null, "domain": ["Harbour", "Hill", "Airport"]},
+  "fx": {"label": null, "domain": ["Spring", "Summer", "Autumn", "Winter"]},
+  "y": {"label": "Boardings (thousand)", "grid": true, "domain": [0, 60]},
+  "color": {"legend": true, "domain": ["Harbour", "Hill", "Airport"], "range": ["#4F46E5", "#0D9488", "#F59E0B"]},
+  "marks": [
+    {"mark": "barY", "data": "boardings", "options": {"x": "line", "y": "riders", "fx": "season", "fill": "line"}},
+    {
+      "mark": "text",
+      "data": "boardings",
+      "options": {"x": "line", "y": "riders", "fx": "season", "text": "riders", "dy": -7}
+    },
+    {"mark": "ruleY", "data": [0]}
+  ],
+  "data": {
+    "boardings": [
+      {"season": "Spring", "line": "Harbour", "riders": 42},
+      {"season": "Spring", "line": "Hill", "riders": 31},
+      {"season": "Spring", "line": "Airport", "riders": 18},
+      {"season": "Summer", "line": "Harbour", "riders": 55},
+      {"season": "Summer", "line": "Hill", "riders": 38},
+      {"season": "Summer", "line": "Airport", "riders": 29},
+      {"season": "Autumn", "line": "Harbour", "riders": 47},
+      {"season": "Autumn", "line": "Hill", "riders": 35},
+      {"season": "Autumn", "line": "Airport", "riders": 20},
+      {"season": "Winter", "line": "Harbour", "riders": 36},
+      {"season": "Winter", "line": "Hill", "riders": 40},
+      {"season": "Winter", "line": "Airport", "riders": 11}
+    ]
+  }
+}

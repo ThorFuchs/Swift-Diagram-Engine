@@ -39,8 +39,8 @@ run's `docs-site-inputs-<sha>` artifact:
 bash Scripts/Docs/site.sh --out /tmp/site --inputs /tmp/inputs
 ```
 
-The scripts delete nothing: give each build a new directory. On Linux the site
-lacks `DiagramViews`, and the links from `DiagramEngines` to its adapters are
+The scripts delete nothing: give each build a new directory. A local Linux build
+without Apple symbol graphs lacks `DiagramViews`, and the links from `DiagramEngines` to its adapters are
 not checked.
 
 ## How a drawing gets on the page
@@ -64,8 +64,27 @@ in `site.json`), `theme`, `gallery` and `page` (placed by a template).
 
 The capability table is not written by hand either. Platforms, outputs and
 limits come from `DiagramRegistry.standardCapabilities`. *Drawn* appears only where
-this build drew: macOS in the build job, Linux in a job of its own. iOS and
+this build drew: macOS in the native inputs, Linux in a fresh probe. iOS and
 visionOS are compiled by `ci.yml` and shown as *Linked*.
+
+## Runner split
+
+Ubuntu resolves the release, probes the gallery on Linux, converts **all seven**
+catalogues with strict warnings, checks the assembled site and handles Pages.
+Xcode 27.2 is needed for the Apple renderers, PDFKit validation, SwiftUI examples
+and public symbol graphs including DiagramViews. The Linux job relocates the
+graphs to the documented checkout before DocC conversion so source links point
+to that commit. Changes confined to site files skip the separate engine CI.
+
+Each cold build transfers the Apple inputs within the run. After site validation,
+the workflow caches those inputs by schema, Xcode version, source and example
+trees, drawing recipes, native scripts and resolved dependency revisions.
+Changing only CSS or templates leaves that key intact. Releases also require
+the exact release SHA and never consume preview caches. Preview writes are
+scoped to the pull request. A manual rebuild on the default branch can seed
+subsequent previews with validated release inputs. On a hit, the Mac job is
+skipped. A missing entry requires one native build, and mismatched dependencies
+or a stale release commit fail the build.
 
 ## Checks
 

@@ -1,0 +1,63 @@
+{
+  "x": {"type": "log", "label": "Income per person", "tickFormat": "~s", "grid": true},
+  "y": {"label": "Life span (years)", "grid": true},
+  "r": {"range": [0, 26]},
+  "color": {"legend": true, "range": ["#F59E0B", "#0EA5E9", "#4F46E5", "#0D9488"]},
+  "marks": [
+    {
+      "mark": "dot",
+      "data": [
+        {"region": "Highlands", "income": 5413, "life": 64.4, "people": 14.7},
+        {"region": "Highlands", "income": 3835, "life": 61.2, "people": 1.1},
+        {"region": "Highlands", "income": 2463, "life": 63.5, "people": 3.2},
+        {"region": "Highlands", "income": 2131, "life": 60, "people": 1.1},
+        {"region": "Highlands", "income": 3281, "life": 60.7, "people": 9},
+        {"region": "Highlands", "income": 956, "life": 59.4, "people": 3},
+        {"region": "Highlands", "income": 1203, "life": 60.9, "people": 4.5},
+        {"region": "Highlands", "income": 1027, "life": 57.5, "people": 8.3},
+        {"region": "Highlands", "income": 2720, "life": 63.6, "people": 13.8},
+        {"region": "Highlands", "income": 5049, "life": 64.8, "people": 26.2},
+        {"region": "Plains", "income": 11500, "life": 71, "people": 0.6},
+        {"region": "Plains", "income": 13099, "life": 72.9, "people": 4.4},
+        {"region": "Plains", "income": 6179, "life": 71.7, "people": 0.9},
+        {"region": "Plains", "income": 10353, "life": 74.2, "people": 2.2},
+        {"region": "Plains", "income": 11690, "life": 73.6, "people": 5.3},
+        {"region": "Plains", "income": 10893, "life": 71.6, "people": 2.2},
+        {"region": "Plains", "income": 7617, "life": 69.4, "people": 15},
+        {"region": "Plains", "income": 7849, "life": 68.6, "people": 2},
+        {"region": "Plains", "income": 6567, "life": 70, "people": 6.8},
+        {"region": "Plains", "income": 5004, "life": 66, "people": 113.7},
+        {"region": "Coast", "income": 26206, "life": 77.2, "people": 0.3},
+        {"region": "Coast", "income": 19705, "life": 76, "people": 38.6},
+        {"region": "Coast", "income": 17713, "life": 74.6, "people": 10.7},
+        {"region": "Coast", "income": 4805, "life": 72.4, "people": 8.6},
+        {"region": "Coast", "income": 9515, "life": 75.2, "people": 44.3},
+        {"region": "Coast", "income": 6474, "life": 70.3, "people": 8.3},
+        {"region": "Coast", "income": 15486, "life": 73.6, "people": 2.1},
+        {"region": "Coast", "income": 44939, "life": 79.6, "people": 1.6},
+        {"region": "Coast", "income": 6681, "life": 74.7, "people": 18},
+        {"region": "Coast", "income": 38114, "life": 78.7, "people": 2.3},
+        {"region": "Coast", "income": 16158, "life": 70.6, "people": 2.7},
+        {"region": "Islands", "income": 40661, "life": 81.8, "people": 2.7},
+        {"region": "Islands", "income": 39226, "life": 81.6, "people": 9.2},
+        {"region": "Islands", "income": 59654, "life": 82.5, "people": 4.2},
+        {"region": "Islands", "income": 64826, "life": 82.5, "people": 2.4},
+        {"region": "Islands", "income": 29767, "life": 79.9, "people": 5.4},
+        {"region": "Islands", "income": 45788, "life": 81.3, "people": 7.3},
+        {"region": "Islands", "income": 39010, "life": 78.5, "people": 9.6},
+        {"region": "Islands", "income": 74978, "life": 83.6, "people": 4.9},
+        {"region": "Islands", "income": 53689, "life": 80, "people": 0.8}
+      ],
+      "options": {
+        "x": "income",
+        "y": "life",
+        "r": "people",
+        "fill": "region",
+        "fillOpacity": 0.65,
+        "stroke": "currentColor",
+        "strokeWidth": 0.5,
+        "sort": {"channel": "r", "order": "descending"}
+      }
+    }
+  ]
+}

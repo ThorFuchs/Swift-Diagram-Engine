@@ -1,0 +1,88 @@
+{
+  "width": 480,
+  "height": 480,
+  "axis": null,
+  "x": {"domain": [-13, 13]},
+  "y": {"domain": [-13, 13]},
+  "color": {"legend": true, "range": ["#F59E0B", "#0D9488"]},
+  "marks": [
+    {
+      "mark": "line",
+      "data": [
+        {"ring": 2.5, "x": 0, "y": 2.5},
+        {"ring": 2.5, "x": 2.165, "y": 1.25},
+        {"ring": 2.5, "x": 2.165, "y": -1.25},
+        {"ring": 2.5, "x": 0, "y": -2.5},
+        {"ring": 2.5, "x": -2.165, "y": -1.25},
+        {"ring": 2.5, "x": -2.165, "y": 1.25},
+        {"ring": 2.5, "x": 0, "y": 2.5},
+        {"ring": 5, "x": 0, "y": 5},
+        {"ring": 5, "x": 4.33, "y": 2.5},
+        {"ring": 5, "x": 4.33, "y": -2.5},
+        {"ring": 5, "x": 0, "y": -5},
+        {"ring": 5, "x": -4.33, "y": -2.5},
+        {"ring": 5, "x": -4.33, "y": 2.5},
+        {"ring": 5, "x": 0, "y": 5},
+        {"ring": 7.5, "x": 0, "y": 7.5},
+        {"ring": 7.5, "x": 6.495, "y": 3.75},
+        {"ring": 7.5, "x": 6.495, "y": -3.75},
+        {"ring": 7.5, "x": 0, "y": -7.5},
+        {"ring": 7.5, "x": -6.495, "y": -3.75},
+        {"ring": 7.5, "x": -6.495, "y": 3.75},
+        {"ring": 7.5, "x": 0, "y": 7.5},
+        {"ring": 10, "x": 0, "y": 10},
+        {"ring": 10, "x": 8.66, "y": 5},
+        {"ring": 10, "x": 8.66, "y": -5},
+        {"ring": 10, "x": 0, "y": -10},
+        {"ring": 10, "x": -8.66, "y": -5},
+        {"ring": 10, "x": -8.66, "y": 5},
+        {"ring": 10, "x": 0, "y": 10}
+      ],
+      "options": {"x": "x", "y": "y", "z": "ring", "stroke": "currentColor", "strokeOpacity": 0.2}
+    },
+    {
+      "mark": "link",
+      "data": [
+        {"n": "Sweet", "x": 0, "y": 10, "lx": 0, "ly": 11.4},
+        {"n": "Sour", "x": 8.66, "y": 5, "lx": 9.873, "ly": 5.7},
+        {"n": "Salty", "x": 8.66, "y": -5, "lx": 9.873, "ly": -5.7},
+        {"n": "Bitter", "x": 0, "y": -10, "lx": 0, "ly": -11.4},
+        {"n": "Spicy", "x": -8.66, "y": -5, "lx": -9.873, "ly": -5.7},
+        {"n": "Fresh", "x": -8.66, "y": 5, "lx": -9.873, "ly": 5.7}
+      ],
+      "options": {"x1": 0, "y1": 0, "x2": "x", "y2": "y", "stroke": "currentColor", "strokeOpacity": 0.2}
+    },
+    {
+      "mark": "line",
+      "data": [
+        {"dish": "Lemon tart", "x": 0, "y": 8},
+        {"dish": "Lemon tart", "x": 6.062, "y": 3.5},
+        {"dish": "Lemon tart", "x": 0.866, "y": -0.5},
+        {"dish": "Lemon tart", "x": 0, "y": -2},
+        {"dish": "Lemon tart", "x": -0.866, "y": -0.5},
+        {"dish": "Lemon tart", "x": -5.196, "y": 3},
+        {"dish": "Lemon tart", "x": 0, "y": 8},
+        {"dish": "Green curry", "x": 0, "y": 3},
+        {"dish": "Green curry", "x": 2.598, "y": 1.5},
+        {"dish": "Green curry", "x": 4.33, "y": -2.5},
+        {"dish": "Green curry", "x": 0, "y": -2},
+        {"dish": "Green curry", "x": -7.794, "y": -4.5},
+        {"dish": "Green curry", "x": -6.062, "y": 3.5},
+        {"dish": "Green curry", "x": 0, "y": 3}
+      ],
+      "options": {"x": "x", "y": "y", "stroke": "dish", "fill": "dish", "fillOpacity": 0.25, "strokeWidth": 2.5}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"n": "Sweet", "x": 0, "y": 10, "lx": 0, "ly": 11.4},
+        {"n": "Sour", "x": 8.66, "y": 5, "lx": 9.873, "ly": 5.7},
+        {"n": "Salty", "x": 8.66, "y": -5, "lx": 9.873, "ly": -5.7},
+        {"n": "Bitter", "x": 0, "y": -10, "lx": 0, "ly": -11.4},
+        {"n": "Spicy", "x": -8.66, "y": -5, "lx": -9.873, "ly": -5.7},
+        {"n": "Fresh", "x": -8.66, "y": 5, "lx": -9.873, "ly": 5.7}
+      ],
+      "options": {"x": "lx", "y": "ly", "text": "n", "fontSize": 12}
+    }
+  ]
+}

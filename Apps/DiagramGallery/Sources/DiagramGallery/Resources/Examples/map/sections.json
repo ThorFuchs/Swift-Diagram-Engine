@@ -41,6 +41,15 @@
           ]
         },
         {
+          "file": "world-peaks.map.json",
+          "title": "Peaks of the world",
+          "summary": "High points of every continent with their names and elevations.",
+          "size": [
+            960,
+            500
+          ]
+        },
+        {
           "file": "world-capitals.map.json",
           "title": "World capitals",
           "summary": "Capitals on a world map with graticule, sphere outline and a legend.",

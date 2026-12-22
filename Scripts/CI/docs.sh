@@ -11,6 +11,8 @@
 # an output directory that already has a modules.txt is an error.
 #
 # Optional environment, used by the documentation site (Scripts/Docs/site.sh):
+#   DOCS_APPLE_GRAPHS  precomputed public symbol graphs from the documented
+#                      Apple build, relocated to this checkout by native.py.
 #   DOCS_SOURCE        another checkout to document, such as a release tag.
 #                      A catalog that checkout does not contain is skipped;
 #                      in this repository a missing catalog fails the build.
@@ -30,21 +32,25 @@ out="$(cd "$out" && pwd)"
 work="$(mktemp -d)"
 
 modules=(Diagrams DiagramRuntime DiagramEngines DiagramCatalog DiagramProjection)
-if [[ "$(uname -s)" == "Darwin" ]]; then
+if [[ "$(uname -s)" == Darwin || -n "${DOCS_APPLE_GRAPHS:-}" ]]; then
     modules+=(DiagramViews)
+fi
+if [[ "$(uname -s)" == Darwin ]]; then
     docc=(xcrun docc)
 else
-    # DiagramViews needs SwiftUI: on Linux the target compiles to nothing.
     docc=(docc)
 fi
 # The command line has a catalog of articles and no public symbols.
 modules+=(DiagramEngineCLI)
 
-# Extension blocks: DiagramEngines and DiagramProjection extend types of other modules.
-swift package dump-symbol-graph --minimum-access-level public --emit-extension-block-symbols \
-    >"$work/graphs.log" 2>&1 || { cat "$work/graphs.log"; exit 1; }
-graphs="$(sed -n 's/^Files written to //p' "$work/graphs.log" | tail -1)"
-[[ -d "$graphs" ]] || { cat "$work/graphs.log"; echo "error: no symbol graphs" >&2; exit 1; }
+graphs="${DOCS_APPLE_GRAPHS:-}"
+if [[ -z "$graphs" ]]; then
+    # Extension blocks: DiagramEngines and DiagramProjection extend types of other modules.
+    swift package dump-symbol-graph --minimum-access-level public --emit-extension-block-symbols \
+        >"$work/graphs.log" 2>&1 || { cat "$work/graphs.log"; exit 1; }
+    graphs="$(sed -n 's/^Files written to //p' "$work/graphs.log" | tail -1)"
+    [[ -d "$graphs" ]] || { cat "$work/graphs.log"; echo "error: no symbol graphs" >&2; exit 1; }
+fi
 
 built=()
 for module in "${modules[@]}"; do
@@ -65,9 +71,9 @@ for module in "${modules[@]}"; do
         cp "$graphs/$module"@*.symbols.json "$work/$module/" 2>/dev/null || true
     fi
     # Two modules link to declarations that exist on Apple platforms only
-    # (DiagramKit's bitmap export, the adapters). They are strict on macOS alone.
+    # (DiagramKit's bitmap export, the adapters). They require the Apple symbol graphs.
     strict=(--warnings-as-errors)
-    if [[ "$(uname -s)" != Darwin ]]; then
+    if [[ "$(uname -s)" != Darwin && -z "${DOCS_APPLE_GRAPHS:-}" ]]; then
         case "$module" in Diagrams | DiagramEngines) strict=() ;; esac
     fi
     echo "== $module"

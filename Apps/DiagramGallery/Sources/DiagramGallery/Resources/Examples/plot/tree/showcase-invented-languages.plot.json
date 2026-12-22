@@ -1,0 +1,36 @@
+{
+  "title": "From Old Marrow to Mirrin",
+  "subtitle": "Ten languages of the Marrow Isles and their common roots",
+  "axis": null,
+  "width": 760,
+  "height": 460,
+  "insetTop": 12,
+  "insetBottom": 12,
+  "marginLeft": 100,
+  "marginRight": 90,
+  "marks": [
+    {
+      "mark": "tree",
+      "data": "languages",
+      "options": {
+        "stroke": "#0D9488",
+        "strokeOpacity": 0.4,
+        "strokeWidth": 6,
+        "curve": "bump-x",
+        "fill": "#F97362",
+        "r": 6,
+        "textStroke": "none",
+        "fontSize": 14,
+        "dx": 10
+      }
+    }
+  ],
+  "data": {
+    "languages": [
+      "Old Marrow/Highland/Kerric", "Old Marrow/Highland/Tolun", "Old Marrow/Highland/Aske",
+      "Old Marrow/Coastal/Northern/Skerrish", "Old Marrow/Coastal/Northern/Lindic",
+      "Old Marrow/Coastal/Southern/Ambric", "Old Marrow/Coastal/Southern/Ruvel", "Old Marrow/Coastal/Southern/Tasse",
+      "Old Marrow/Island/Mirrin", "Old Marrow/Island/Osk"
+    ]
+  }
+}

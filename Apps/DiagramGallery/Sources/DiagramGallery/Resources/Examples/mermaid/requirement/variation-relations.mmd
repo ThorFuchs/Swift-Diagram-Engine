@@ -1,0 +1,39 @@
+requirementDiagram
+    direction TB
+    requirement safe {
+        id: 1
+        text: Nobody gets hurt.
+        risk: high
+        verifymethod: inspection
+    }
+    performanceRequirement strong {
+        id: 1.1
+        text: Ropes hold 300 kg.
+        risk: medium
+        verifymethod: test
+    }
+    physicalRequirement soft {
+        id: 1.2
+        text: Falls end on sand.
+        risk: low
+        verifymethod: inspection
+    }
+    designConstraint near_ground {
+        id: 1.3
+        text: Nothing above two metres.
+        risk: low
+        verifymethod: analysis
+    }
+    element ropes {
+        type: net
+    }
+    element pull {
+        type: load test
+    }
+    safe - contains -> strong
+    safe - contains -> soft
+    near_ground - derives -> safe
+    ropes - satisfies -> strong
+    pull - verifies -> strong
+    soft - refines -> near_ground
+    ropes - traces -> soft

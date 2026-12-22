@@ -131,7 +131,7 @@
     },
     {
       "id": "typography-anatomy",
-      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-anatomy.typography.json",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/glyph-anatomy/simple-source-sans-g.typography.json",
       "language": "typography",
       "title": "Glyph anatomy",
       "alt": "The letter g of Source Sans 3 with its outline and metric lines.",
@@ -179,7 +179,7 @@
     },
     {
       "id": "plot-lines",
-      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plot/lines.plot.json",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plot/line/advanced-sea-temperature.plot.json",
       "language": "observable-plot",
       "title": "Lines",
       "alt": "A line chart with several series.",

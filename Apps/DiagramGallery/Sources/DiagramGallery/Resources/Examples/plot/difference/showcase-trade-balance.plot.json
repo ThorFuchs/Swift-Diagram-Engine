@@ -1,0 +1,76 @@
+{
+  "title": "The islands now sell more honey than they buy",
+  "subtitle": "Tonnes a year; green years ran a surplus, red years a deficit",
+  "width": 760,
+  "height": 420,
+  "marginRight": 70,
+  "x": {"label": null, "tickFormat": "d"},
+  "y": {"label": "Tonnes", "grid": true},
+  "color": {"type": "identity"},
+  "marks": [
+    {
+      "mark": "differenceY",
+      "data": "trade",
+      "options": {
+        "x": "y",
+        "y1": "i",
+        "y2": "o",
+        "curve": "monotone-x",
+        "positiveFill": "#0D9488",
+        "negativeFill": "#E11D48",
+        "fillOpacity": 0.4,
+        "stroke": "none"
+      }
+    },
+    {
+      "mark": "lineY",
+      "data": "trade",
+      "options": {"x": "y", "y": "i", "curve": "monotone-x", "stroke": "#E11D48", "strokeWidth": 2.5}
+    },
+    {
+      "mark": "lineY",
+      "data": "trade",
+      "options": {"x": "y", "y": "o", "curve": "monotone-x", "stroke": "#0D9488", "strokeWidth": 2.5}
+    },
+    {
+      "mark": "text",
+      "data": [{"x": 2026, "y": 75, "t": "Exports", "c": "#0D9488"}, {"x": 2026, "y": 66, "t": "Imports", "c": "#E11D48"}],
+      "options": {"x": "x", "y": "y", "text": "t", "fill": "c", "textAnchor": "start", "dx": 8, "fontWeight": "bold"}
+    }
+  ],
+  "data": {
+    "trade": [
+      {"y": 1996, "o": 30, "i": 36},
+      {"y": 1997, "o": 31, "i": 36},
+      {"y": 1998, "o": 33, "i": 37},
+      {"y": 1999, "o": 34, "i": 37},
+      {"y": 2000, "o": 33, "i": 38},
+      {"y": 2001, "o": 36, "i": 40},
+      {"y": 2002, "o": 38, "i": 41},
+      {"y": 2003, "o": 41, "i": 42},
+      {"y": 2004, "o": 43, "i": 42},
+      {"y": 2005, "o": 42, "i": 44},
+      {"y": 2006, "o": 45, "i": 46},
+      {"y": 2007, "o": 47, "i": 48},
+      {"y": 2008, "o": 46, "i": 49},
+      {"y": 2009, "o": 41, "i": 46},
+      {"y": 2010, "o": 44, "i": 46},
+      {"y": 2011, "o": 47, "i": 46},
+      {"y": 2012, "o": 49, "i": 47},
+      {"y": 2013, "o": 52, "i": 49},
+      {"y": 2014, "o": 55, "i": 51},
+      {"y": 2015, "o": 54, "i": 53},
+      {"y": 2016, "o": 57, "i": 55},
+      {"y": 2017, "o": 60, "i": 57},
+      {"y": 2018, "o": 63, "i": 58},
+      {"y": 2019, "o": 62, "i": 60},
+      {"y": 2020, "o": 50, "i": 55},
+      {"y": 2021, "o": 56, "i": 58},
+      {"y": 2022, "o": 64, "i": 61},
+      {"y": 2023, "o": 67, "i": 62},
+      {"y": 2024, "o": 69, "i": 64},
+      {"y": 2025, "o": 72, "i": 65},
+      {"y": 2026, "o": 75, "i": 66}
+    ]
+  }
+}

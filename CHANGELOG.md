@@ -8,6 +8,9 @@
   but every request failed because the adapter draws no PDF on Linux. The runtime
   now reports it as unavailable with the supported platforms, as for the other
   renderers. `TypographyDiagramEngine.drawing(for:options:)` still draws SVG (#26).
+- Swift-Typography-Graphics 0.3.x: 16 of its 25 profiles draw with the bundled
+  fonts (from 6), among them pangram, waterfall, type scale, Unicode block and
+  coverage matrix.
 
 ## 0.4.1 — 2026-12-22
 

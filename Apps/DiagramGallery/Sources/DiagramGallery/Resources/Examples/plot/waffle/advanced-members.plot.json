@@ -1,0 +1,22 @@
+{
+  "x": {"label": null},
+  "y": {"label": "Members", "grid": true},
+  "color": {"legend": true, "domain": ["Children", "Adults", "Seniors"], "range": ["#F59E0B", "#4F46E5", "#0D9488"]},
+  "marks": [
+    {"mark": "waffleY", "data": "members", "options": {"x": "branch", "y": "n", "fill": "age", "unit": 10, "rx": 2}},
+    {"mark": "ruleY", "data": [0]}
+  ],
+  "data": {
+    "members": [
+      {"branch": "Harbour", "age": "Children", "n": 210},
+      {"branch": "Harbour", "age": "Adults", "n": 480},
+      {"branch": "Harbour", "age": "Seniors", "n": 160},
+      {"branch": "Old Town", "age": "Children", "n": 90},
+      {"branch": "Old Town", "age": "Adults", "n": 390},
+      {"branch": "Old Town", "age": "Seniors", "n": 310},
+      {"branch": "Hillside", "age": "Children", "n": 340},
+      {"branch": "Hillside", "age": "Adults", "n": 360},
+      {"branch": "Hillside", "age": "Seniors", "n": 80}
+    ]
+  }
+}

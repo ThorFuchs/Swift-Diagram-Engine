@@ -1,0 +1,14 @@
+gitGraph BT:
+    commit id: "sketch"
+    commit id: "first song"
+    branch live order: 2
+    commit id: "faster beat"
+    commit id: "fix tuning" type: HIGHLIGHT
+    checkout main
+    branch acoustic order: 1
+    commit id: "no drums"
+    cherry-pick id: "fix tuning"
+    commit id: "add cello"
+    checkout main
+    merge live tag: "demo"
+    merge acoustic tag: "album"

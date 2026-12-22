@@ -1,0 +1,35 @@
+{
+  "marginLeft": 90,
+  "marginTop": 30,
+  "height": 300,
+  "x": {"type": "utc", "grid": true, "label": null},
+  "y": {"label": null, "domain": ["Plan", "Soil and beds", "Sowing", "Paths", "Greenhouse", "Opening days"]},
+  "color": {"legend": true, "domain": ["done", "now", "next"], "range": ["#64748B", "#4F46E5", "#0EA5E9"]},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [
+        {"task": "Plan", "start": "2026-03-02", "end": "2026-03-13", "state": "done"},
+        {"task": "Soil and beds", "start": "2026-03-10", "end": "2026-04-03", "state": "done"},
+        {"task": "Sowing", "start": "2026-03-30", "end": "2026-05-08", "state": "now"},
+        {"task": "Paths", "start": "2026-04-13", "end": "2026-05-01", "state": "now"},
+        {"task": "Greenhouse", "start": "2026-04-27", "end": "2026-06-12", "state": "next"},
+        {"task": "Opening days", "start": "2026-06-13", "end": "2026-06-21", "state": "next"}
+      ],
+      "options": {"x1": "start", "x2": "end", "y": "task", "fill": "state", "rx": 4, "insetTop": 6, "insetBottom": 6}
+    },
+    {"mark": "ruleX", "data": [{"$date": "2026-04-20"}], "options": {"stroke": "#E11D48", "strokeWidth": 2}},
+    {
+      "mark": "text",
+      "data": [{"$date": "2026-04-20"}],
+      "options": {
+        "x": [{"$date": "2026-04-20"}],
+        "text": ["today"],
+        "frameAnchor": "top",
+        "dy": -10,
+        "fill": "#E11D48",
+        "fontWeight": "bold"
+      }
+    }
+  ]
+}

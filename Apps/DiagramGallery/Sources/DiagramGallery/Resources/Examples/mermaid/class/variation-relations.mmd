@@ -1,0 +1,14 @@
+classDiagram
+    direction LR
+    Animal <|-- Otter : inherits
+    Swimmer <|.. Otter : realizes
+    Boat *-- Hull : is made of
+    Harbour o-- Boat : gathers
+    Captain --> Boat : steers
+    Captain ..> Weather : depends on
+    Boat -- Rope : linked
+    Sail .. Wind : loosely linked
+    class Swimmer {
+        <<interface>>
+        +swim()
+    }

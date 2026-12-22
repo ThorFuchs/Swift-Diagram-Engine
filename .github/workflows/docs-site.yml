@@ -77,7 +77,11 @@ jobs:
         run: python3 Scripts/Docs/resolve-release.py
 
   linux:
-    name: What Linux draws
+    name: Linux gallery and native input fingerprint
+    outputs:
+      key: ${{ steps.native.outputs.key }}
+      cache_key: ${{ steps.native.outputs.cache_key }}
+      cached: ${{ steps.lookup.outputs.cache-hit }}
     needs: resolve
     if: needs.resolve.outputs.build == 'true'
     runs-on: ubuntu-24.04
@@ -119,15 +123,70 @@ jobs:
           path: linux/manifest.json
           retention-days: 14
 
-  build:
-    name: Build and check the site (macOS)
+      - id: native
+        env:
+          MODE: ${{ needs.resolve.outputs.mode }}
+        run: |
+          key="$(python3 tooling/Scripts/Docs/native.py key)"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          if [[ "$MODE" == release ]]; then
+            echo "cache_key=$key-release-$SHA" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache_key=$key-preview" >> "$GITHUB_OUTPUT"
+          fi
+      - id: lookup
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: native
+          key: ${{ steps.native.outputs.cache_key }}
+          lookup-only: true
+
+  apple:
+    name: SwiftUI symbols, renderers and PDFKit (macOS)
     needs: [resolve, linux]
-    if: needs.resolve.outputs.build == 'true'
-    # The renderers and DiagramViews need macOS.
+    if: needs.resolve.outputs.build == 'true' && needs.linux.outputs.cached != 'true'
     runs-on: xcode-27
     timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      SHA: ${{ needs.resolve.outputs.sha }}
+      KEY: ${{ needs.linux.outputs.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tooling
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - name: Run the native examples, check PDFs and extract symbols
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$SHA"
+          xcodebuild -version
+          python3 tooling/Scripts/Docs/inputs.py --source source --out native/inputs --scratch-path "$RUNNER_TEMP/clients"
+          python3 source/Scripts/CI/doc-examples.py --scratch-path "$RUNNER_TEMP/clients"
+          python3 tooling/Scripts/Docs/native.py export
+          echo "$KEY" > native/key
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: docs-site-native
+          path: native
+          if-no-files-found: error
+          retention-days: 1
+
+  build:
+    name: DocC, assembly and checks (Linux)
+    needs: [resolve, linux, apple]
+    if: >-
+      !cancelled() && needs.resolve.outputs.build == 'true' && needs.linux.result == 'success' &&
+      (needs.apple.result == 'success' || (needs.apple.result == 'skipped' && needs.linux.outputs.cached == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      KEY: ${{ needs.linux.outputs.key }}
+      CACHED: ${{ needs.linux.outputs.cached }}
       MODE: ${{ needs.resolve.outputs.mode }}
       SHA: ${{ needs.resolve.outputs.sha }}
       TAG: ${{ needs.resolve.outputs.tag }}
@@ -147,34 +206,61 @@ jobs:
         with:
           name: docs-site-linux
           path: linux
-      - name: The source is the resolved commit
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.CACHED == 'true'
+        id: restore
+        with:
+          path: native
+          key: ${{ needs.linux.outputs.cache_key }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: env.CACHED != 'true'
+        with:
+          name: docs-site-native
+          path: native
+      - name: Verify the native bundle and relocate source links
+        env:
+          HIT: ${{ steps.restore.outputs.cache-hit }}
         run: |
+          test "$CACHED" != true || test "$HIT" = true
           test "$(git -C source rev-parse HEAD)" = "$SHA"
-          swift --version
-          sw_vers
-      - name: Run every example of the site
-        run: python3 tooling/Scripts/Docs/inputs.py --source source --out "$RUNNER_TEMP/inputs" --scratch-path "$RUNNER_TEMP/clients"
+          python3 tooling/Scripts/Docs/native.py prepare "$KEY" "$MODE" "$SHA"
+      - name: Install Swift 6.4.2 for DocC
+        run: |
+          curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
+          echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> "$GITHUB_PATH"
       # Everything the pages show, to work on them without a Mac.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: env.MODE == 'preview' && !cancelled()
         with:
           name: docs-site-inputs-${{ needs.resolve.outputs.sha }}
-          path: ${{ runner.temp }}/inputs
+          path: native/inputs
           retention-days: 14
-      - name: Compile the examples of the README and the articles
-        if: env.MODE == 'preview' && !cancelled()
-        run: python3 source/Scripts/CI/doc-examples.py --scratch-path "$RUNNER_TEMP/clients"
-      - name: Build and check
+      - name: Build and check all seven catalogs
         run: |
-          options=(--out "$RUNNER_TEMP/site" --source source --inputs "$RUNNER_TEMP/inputs"
+          export DOCS_APPLE_GRAPHS="$PWD/source/.docc-graphs"
+          options=(--out "$RUNNER_TEMP/site" --source source --inputs "$PWD/native/inputs"
                    --linux-manifest "$PWD/linux/manifest.json" --mode "$MODE" --external)
           if [ "$MODE" = release ]; then
             options+=(--tag "$TAG" --release-url "$RELEASE_URL" --release-date "$RELEASE_DATE")
-          else
-            # A preview is the full candidate: every catalog must be there.
-            options+=(--expect-modules Diagrams,DiagramRuntime,DiagramEngines,DiagramCatalog,DiagramProjection,DiagramViews,DiagramEngineCLI)
           fi
+          options+=(--expect-modules Diagrams,DiagramRuntime,DiagramEngines,DiagramCatalog,DiagramProjection,DiagramViews,DiagramEngineCLI)
           bash tooling/Scripts/Docs/site.sh "${options[@]}"
+      # Preview keys live under the PR merge ref. Production only requests
+      # the separate release key for that exact SHA.
+      - name: Cache validated native inputs
+        if: env.CACHED != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: native
+          key: ${{ needs.linux.outputs.cache_key }}
+      # Only a trusted main-branch rebuild can seed previews across PRs.
+      - name: Seed preview inputs from a validated default-branch rebuild
+        if: env.MODE == 'release' && github.event_name == 'workflow_dispatch' && env.CACHED != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: native
+          key: ${{ env.KEY }}-preview
       # DocC names symbol files such as ==(_:_:).json, which upload-artifact
       # refuses; the preview is kept as one archive (Pages takes a tar anyway).
       - name: Pack the preview
@@ -196,7 +282,7 @@ jobs:
   deploy:
     name: Publish on GitHub Pages
     needs: [resolve, build]
-    if: needs.resolve.outputs.deploy == 'true' && needs.build.result == 'success'
+    if: ${{ !cancelled() && needs.resolve.outputs.deploy == 'true' && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:

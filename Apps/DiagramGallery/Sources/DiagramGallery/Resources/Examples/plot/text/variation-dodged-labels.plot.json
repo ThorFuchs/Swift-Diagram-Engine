@@ -1,0 +1,41 @@
+{
+  "height": 250,
+  "marginLeft": 40,
+  "marginRight": 50,
+  "x": {"type": "utc", "label": null},
+  "y": {"axis": null},
+  "marks": [
+    {"mark": "frame", "options": {"anchor": "bottom", "strokeOpacity": 0.4}},
+    {
+      "mark": "text",
+      "data": [
+        {"d": "2026-01-18", "n": "Seed swap"},
+        {"d": "2026-02-03", "n": "Frost record"},
+        {"d": "2026-02-12", "n": "New bees"},
+        {"d": "2026-02-20", "n": "Pond dug"},
+        {"d": "2026-04-02", "n": "First swallow"},
+        {"d": "2026-04-11", "n": "Path laid"},
+        {"d": "2026-05-23", "n": "Open day"},
+        {"d": "2026-06-06", "n": "Honey harvest"},
+        {"d": "2026-06-12", "n": "School visit"}
+      ],
+      "options": {"x": "d", "text": "n", "r": 32, "dy": 16, "fontSize": 12},
+      "transform": [{"dodgeY": {"anchor": "bottom", "padding": 2}}]
+    },
+    {
+      "mark": "dot",
+      "data": [
+        {"d": "2026-01-18", "n": "Seed swap"},
+        {"d": "2026-02-03", "n": "Frost record"},
+        {"d": "2026-02-12", "n": "New bees"},
+        {"d": "2026-02-20", "n": "Pond dug"},
+        {"d": "2026-04-02", "n": "First swallow"},
+        {"d": "2026-04-11", "n": "Path laid"},
+        {"d": "2026-05-23", "n": "Open day"},
+        {"d": "2026-06-06", "n": "Honey harvest"},
+        {"d": "2026-06-12", "n": "School visit"}
+      ],
+      "options": {"x": "d", "frameAnchor": "bottom", "fill": "#4F46E5", "r": 5}
+    }
+  ]
+}

@@ -22,7 +22,7 @@ struct TypographyGalleryTests {
     static let sourceSans = "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
     static let cascadia = "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
 
-    /// The gallery's copies of Swift-Typography-Graphics `Examples/Galleries` (see SOURCE.json there).
+    /// The gallery's copies of Swift-Typography-Graphics `Examples/Catalog` (see SOURCE.json there).
     static var examples: URL {
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography")
@@ -30,10 +30,10 @@ struct TypographyGalleryTests {
 
     /// Expected per cell: profile, face hash, page size in points (from the snapshot reference run).
     static let cells: [(file: String, profile: String, sha: String, width: Double, height: Double)] = [
-        ("cascadia-mono-anatomy.typography.json", "typography.geometry.glyph-anatomy", cascadia, 560, 554.875),
-        ("cascadia-mono-grid.typography.json", "typography.repertoire.glyph-grid", cascadia, 480, 389.609),
-        ("source-sans-3-anatomy.typography.json", "typography.geometry.glyph-anatomy", sourceSans, 560, 607.32),
-        ("source-sans-3-grid.typography.json", "typography.repertoire.glyph-grid", sourceSans, 480, 388.256),
+        ("glyph-anatomy/advanced-cascadia-mono-g.typography.json", "typography.geometry.glyph-anatomy", cascadia, 560, 554.875),
+        ("glyph-grid/variation-cascadia-mono-latin-greek-digits.typography.json", "typography.repertoire.glyph-grid", cascadia, 480, 389.609),
+        ("glyph-anatomy/simple-source-sans-g.typography.json", "typography.geometry.glyph-anatomy", sourceSans, 560, 607.32),
+        ("glyph-grid/simple-source-sans-latin-greek-digits.typography.json", "typography.repertoire.glyph-grid", sourceSans, 480, 388.256),
     ]
 
     /// Whether this build can draw the specimens at all: through the registry, or as SVG with the adapter.
@@ -50,7 +50,7 @@ struct TypographyGalleryTests {
         guard capability.isLinked() else { return }
         let registry = DiagramRegistry.standard()
         #expect(registry.language(forFence: "typography") == Self.language)
-        #expect(registry.language(forFileName: "source-sans-3-grid.typography.json") == Self.language)
+        #expect(registry.language(forFileName: "glyph-grid/simple-source-sans-latin-greek-digits.typography.json") == Self.language)
         #expect(registry.language(forFileName: "chart.json") != Self.language, "plain JSON is not claimed")
         let descriptor = try #require(registry.descriptor(for: Self.language))
         #expect(descriptor.upstreamVersion == DiagramRegistry.typographyProviderVersion)
@@ -89,7 +89,7 @@ struct TypographyGalleryTests {
 
     @Test func aWrongFaceHashIsNeverSubstituted() async throws {
         guard drawable else { return }
-        let source = try String(contentsOf: Self.examples.appendingPathComponent("source-sans-3-anatomy.typography.json"),
+        let source = try String(contentsOf: Self.examples.appendingPathComponent("glyph-anatomy/simple-source-sans-g.typography.json"),
                                 encoding: .utf8).replacingOccurrences(of: Self.sourceSans, with: Self.cascadia)
         #if canImport(Darwin)
         await #expect(throws: (any Error).self) {
@@ -103,7 +103,7 @@ struct TypographyGalleryTests {
 
     @Test func aDocumentStyleIsRejectedNotIgnored() async throws {
         guard drawable else { return }
-        let source = try String(contentsOf: Self.examples.appendingPathComponent("cascadia-mono-grid.typography.json"),
+        let source = try String(contentsOf: Self.examples.appendingPathComponent("glyph-grid/variation-cascadia-mono-latin-greek-digits.typography.json"),
                                 encoding: .utf8)
         let request = DiagramRequest(language: Self.language, source: source, style: DiagramStyle())
         #if canImport(Darwin)

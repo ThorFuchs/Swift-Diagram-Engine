@@ -161,7 +161,8 @@ private struct DetailColumn: View {
 }
 
 /// An engine's examples under their diagram types, each with its simple,
-/// advanced and showcase example; the toolbar narrows them to one tier.
+/// advanced and showcase example and then its variations; the toolbar
+/// narrows them to one tier.
 struct ExampleList: View {
     @Bindable var model: GalleryModel
     let engine: GalleryEngine

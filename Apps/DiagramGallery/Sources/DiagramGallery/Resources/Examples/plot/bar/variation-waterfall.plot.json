@@ -1,0 +1,37 @@
+{
+  "width": 720,
+  "x": {"domain": ["Opening", "Plant sale", "Seed swap", "Tools", "Water", "Grant", "Shed roof", "Closing"], "label": null},
+  "y": {"label": "Balance (hundred)", "grid": true, "domain": [0, 75]},
+  "color": {"legend": true, "domain": ["total", "in", "out"], "range": ["#4F46E5", "#0D9488", "#F97362"]},
+  "marks": [
+    {
+      "mark": "barY",
+      "data": [
+        {"step": "Opening", "y1": 0, "y2": 42, "top": 42, "kind": "total", "label": "42"},
+        {"step": "Plant sale", "y1": 42, "y2": 60, "top": 60, "kind": "in", "label": "+18"},
+        {"step": "Seed swap", "y1": 60, "y2": 67, "top": 67, "kind": "in", "label": "+7"},
+        {"step": "Tools", "y1": 67, "y2": 54, "top": 67, "kind": "out", "label": "−13"},
+        {"step": "Water", "y1": 54, "y2": 45, "top": 54, "kind": "out", "label": "−9"},
+        {"step": "Grant", "y1": 45, "y2": 60, "top": 60, "kind": "in", "label": "+15"},
+        {"step": "Shed roof", "y1": 60, "y2": 39, "top": 60, "kind": "out", "label": "−21"},
+        {"step": "Closing", "y1": 0, "y2": 39, "top": 39, "kind": "total", "label": "39"}
+      ],
+      "options": {"x": "step", "y1": "y1", "y2": "y2", "fill": "kind"}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"step": "Opening", "y1": 0, "y2": 42, "top": 42, "kind": "total", "label": "42"},
+        {"step": "Plant sale", "y1": 42, "y2": 60, "top": 60, "kind": "in", "label": "+18"},
+        {"step": "Seed swap", "y1": 60, "y2": 67, "top": 67, "kind": "in", "label": "+7"},
+        {"step": "Tools", "y1": 67, "y2": 54, "top": 67, "kind": "out", "label": "−13"},
+        {"step": "Water", "y1": 54, "y2": 45, "top": 54, "kind": "out", "label": "−9"},
+        {"step": "Grant", "y1": 45, "y2": 60, "top": 60, "kind": "in", "label": "+15"},
+        {"step": "Shed roof", "y1": 60, "y2": 39, "top": 60, "kind": "out", "label": "−21"},
+        {"step": "Closing", "y1": 0, "y2": 39, "top": 39, "kind": "total", "label": "39"}
+      ],
+      "options": {"x": "step", "y": "top", "text": "label", "dy": -8, "fontWeight": "bold"}
+    },
+    {"mark": "ruleY", "data": [0]}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "grid": true,
+  "inset": 20,
+  "x": {"label": "Visitors (thousand)"},
+  "y": {"label": "Rating"},
+  "color": {"legend": true, "domain": ["better", "worse"], "range": ["#0D9488", "#E11D48"]},
+  "marks": [
+    {
+      "mark": "arrow",
+      "data": [
+        {"n": "Harbour", "a": 31, "b": 6.8, "c": 38, "d": 7.6, "k": "better"},
+        {"n": "Old Town", "a": 44, "b": 7.9, "c": 49, "d": 7.1, "k": "worse"},
+        {"n": "Hillside", "a": 22, "b": 5.2, "c": 24, "d": 6.9, "k": "better"},
+        {"n": "Meadow", "a": 36, "b": 6.1, "c": 29, "d": 5.4, "k": "worse"},
+        {"n": "Station", "a": 52, "b": 5.6, "c": 57, "d": 6.6, "k": "better"}
+      ],
+      "options": {"x1": "a", "y1": "b", "x2": "c", "y2": "d", "stroke": "k", "strokeWidth": 2, "bend": true}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"n": "Harbour", "a": 31, "b": 6.8, "c": 38, "d": 7.6, "k": "better"},
+        {"n": "Old Town", "a": 44, "b": 7.9, "c": 49, "d": 7.1, "k": "worse"},
+        {"n": "Hillside", "a": 22, "b": 5.2, "c": 24, "d": 6.9, "k": "better"},
+        {"n": "Meadow", "a": 36, "b": 6.1, "c": 29, "d": 5.4, "k": "worse"},
+        {"n": "Station", "a": 52, "b": 5.6, "c": 57, "d": 6.6, "k": "better"}
+      ],
+      "options": {"x": "a", "y": "b", "text": "n", "dy": 12}
+    }
+  ]
+}
