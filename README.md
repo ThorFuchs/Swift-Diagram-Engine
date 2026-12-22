@@ -100,7 +100,8 @@ diagram-engine select --data rows.json --context context.json --additive yes
 Every product has a DocC catalogue in `Sources/<Target>/<Target>.docc`. The
 documentation site adds a landing page and a visual gallery to them; every
 drawing on it comes from this package. [Docs/DOCS-SITE.md](Docs/DOCS-SITE.md)
-explains how to preview it and how it will be published with a stable release.
+explains how to preview it. Each stable release publishes it at
+<https://thorfuchs.github.io/Swift-Diagram-Engine/>.
 
 ```bash
 bash Scripts/Docs/site.sh --out /tmp/site && python3 Scripts/Docs/serve.py /tmp/site
