@@ -1,12 +1,12 @@
 # Getting started
 
-Find the language of a code block or file, draw it, and show the artwork.
+Find the language of a code block or file, draw it, and use the artwork.
 
 ## Create a registry
 
 An app creates one registry with the standard engines from `DiagramEngines`.
 Creating it loads no engine: an engine starts when the first diagram of its
-language is drawn, cached or prewarmed.
+language is drawn or prewarmed.
 
 ```swift
 import Diagrams
@@ -18,32 +18,45 @@ let registry = DiagramRegistry.standard()
 ## Find the language
 
 A fenced code block names its language in its info string; the whole string
-must match a fence name exactly. A file is matched by its extension.
+must match a fence name. A file is matched by its extension.
 
 ```swift
-let fromFence = registry.language(forFence: "mermaid")     // .mermaid
+import Diagrams
+import DiagramEngines
+
+let registry = DiagramRegistry.standard()
+let fromFence = registry.language(forFence: "mermaid")         // .mermaid
 let fromFile = registry.language(forFileName: "chart.vl.json") // .vegaLite
 ```
 
-Both return nil when no registered engine claims the name, so the block or
-file can be shown as plain source.
+Both return nil when no registered engine claims the name, so the block or file
+can be shown as plain source.
 
 ## Draw
 
-A ``DiagramRequest`` holds the language, the source and the appearance to draw
-for. ``DiagramRegistry/render(_:)`` returns ``DiagramArtwork``:
-
 ```swift
-let request = DiagramRequest(language: .mermaid, source: source, appearance: .dark)
+import Diagrams
+import DiagramEngines
+
+let registry = DiagramRegistry.standard()
+let request = DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B",
+                             appearance: .dark)
 let artwork = try await registry.render(request)
-artwork.pdf        // one vector PDF page
-artwork.svg        // the engine's SVG
-artwork.size       // in points
-let png = try artwork.png(scale: 2)
+
+let page = artwork.pdf        // one vector PDF page
+let drawing = artwork.svg     // the engine's SVG, if it makes one
+let width = artwork.width     // in points
 ```
 
-Charts from ECharts and AntV G2 have no intrinsic size; set
-``DiagramRequest/chartSize`` when the source doesn't set one.
+``DiagramRequest/chartSize`` sets the size of charts that have none of their
+own, such as an ECharts option or a G2 specification.
+
+## Draw in an app
+
+When several views show diagrams, or requests change while a diagram draws, use
+`DiagramRuntime` from the `DiagramRuntime` product instead of the registry. It
+takes a registry and adds a bounded cache, one render for equal requests,
+cancellation, and errors that keep the request.
 
 ## Show what is cached first
 

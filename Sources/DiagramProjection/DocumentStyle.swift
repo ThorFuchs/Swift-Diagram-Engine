@@ -4,13 +4,13 @@ import Diagrams
 import Foundation
 
 /// The DTCG theme of a projection as the document style of Swift-DiagramKit
-/// (``DiagramStyle``), so that raw sources (a Mermaid or Graphviz fence) and
+/// (`DiagramStyle`), so that raw sources (a Mermaid or Graphviz fence) and
 /// projected catalogue specimens take on the same theme.
 ///
-/// ``DiagramStyle`` is the resolved form: one family name, sizes in points
+/// `DiagramStyle` is the resolved form: one family name, sizes in points
 /// and plain colors. The mapping takes the resolved ``StyleRoles``:
 ///
-/// | ``DiagramStyle``    | ``StyleRoles`` (role binding)          |
+/// | `DiagramStyle`    | ``StyleRoles`` (role binding)          |
 /// |---------------------|----------------------------------------|
 /// | `fontFamily`        | `fontFamily` (`label` typography)      |
 /// | `fontSize`          | `fontSize`, CSS pixels × 72/96         |

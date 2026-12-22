@@ -88,7 +88,7 @@ public struct RenderSupport: Hashable, Sendable {
 /// correction.
 public struct SelectionFinding: Hashable, Sendable, CustomStringConvertible {
     /// What found it: `schema`, `precision`, or a semantic rule such as
-    /// `duplicatePair` (``SemanticDiagnostic/Kind``).
+    /// `duplicatePair` (`SemanticDiagnostic.Kind`).
     public var rule: String
     public var path: String
     public var related: [String]
@@ -180,13 +180,14 @@ extension Projector {
     /// Evaluates `dataset` against catalogue profiles, without starting a
     /// renderer.
     ///
-    /// The schemas and the same semantic rules that ``project(_:engine:)``
+    /// The schemas and the same semantic rules that ``project(_:as:engine:parameters:theme:)``
     /// enforces decide suitability, so a candidate marked suitable projects.
     /// Missing context members and unconfirmed facts become
     /// ``SelectionCandidate/missing`` instead of violations. Nothing is filled
     /// in from the specimen's example.
     ///
     /// - Parameters:
+    ///   - dataset: the rows, their context and what is known about them.
     ///   - selectors: the profiles to consider; nil considers every specimen
     ///     of the catalogue.
     ///   - support: what the runtime can draw (``RenderSupport/init(runtime:)``).

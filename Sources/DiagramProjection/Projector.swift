@@ -27,7 +27,7 @@ public struct ProjectionInput: Sendable {
     }
 }
 
-/// The result of a projection: the request to hand to a ``DiagramRegistry``,
+/// The result of a projection: the request to hand to a `DiagramRegistry`,
 /// and what went into it.
 public struct Projection: Sendable {
     public var request: DiagramRequest
@@ -59,7 +59,7 @@ public enum ProjectionError: Error, Equatable, Sendable {
 }
 
 /// Projects a catalogue specimen onto an engine's native source with a
-/// Liquid recipe, so that ``DiagramRegistry`` can render it.
+/// Liquid recipe, so that `DiagramRegistry` can render it.
 ///
 /// ```swift
 /// let projector = try Projector.bundled()

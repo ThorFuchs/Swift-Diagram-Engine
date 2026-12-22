@@ -1,0 +1,4 @@
+<Card size="sm">
+  <Title value="Quarterly review" size="sm"/>
+  <Badge label="Confirmed" color="success"/>
+</Card>

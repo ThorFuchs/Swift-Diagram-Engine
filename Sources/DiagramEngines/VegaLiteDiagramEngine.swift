@@ -26,7 +26,7 @@ public final class VegaLiteDiagramEngine: DiagramEngine {
         self.renderer = renderer
     }
 
-    /// Vega-Lite specifications size themselves, so ``DiagramRequest/chartSize`` is ignored.
+    /// Vega-Lite specifications size themselves, so `DiagramRequest.chartSize` is ignored.
     func options(for request: DiagramRequest) -> VegaLiteOptions {
         guard let style = request.style, !style.isEmpty else {
             return VegaLiteOptions(theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)

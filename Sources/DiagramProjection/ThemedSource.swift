@@ -4,7 +4,7 @@ import Foundation
 
 /// How far a design-token theme reaches into a backend's drawing.
 public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
-    /// The adapter applies the request's ``DiagramStyle``: Mermaid,
+    /// The adapter applies the request's `DiagramStyle`: Mermaid,
     /// PlantUML, Graphviz, Vega-Lite, ECharts and G2.
     case documentStyle
     /// The backend ignores the document style, so the theme is written into
@@ -22,10 +22,12 @@ public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
 extension Projector {
     /// A raw request in a design-token theme, as far as its backend takes one.
     ///
-    /// The request gets the theme's ``DiagramStyle`` and appearance. Plot and
+    /// The request gets the theme's `DiagramStyle` and appearance. Plot and
     /// temporal sources get the theme written in; see ``ThemedSource``.
     ///
-    /// - Parameter theme: DTCG modifier contexts, as in ``ProjectionInput/theme``.
+    /// - Parameters:
+    ///   - request: a request with your own source.
+    ///   - theme: DTCG modifier contexts, as in ``ProjectionInput/theme``.
     /// - Throws: ``ProjectionError/missingStyleRole(_:)`` when the theme does
     ///   not define a role.
     public func themedRequest(_ request: DiagramRequest, theme: [String: String]) throws -> DiagramRequest {
@@ -35,7 +37,7 @@ extension Projector {
 }
 
 /// Puts raw sources into a design-token theme, for backends whose adapters
-/// do not apply ``DiagramRequest/style`` themselves.
+/// do not apply `DiagramRequest.style` themselves.
 ///
 /// What the source already says wins: a Plot specification that sets its own
 /// `style`, or a colour scale with a `range`, `scheme` or `interpolate`,
@@ -66,8 +68,11 @@ public enum ThemedSource {
     /// Plot and temporal graphics its source. A backend the theme does not
     /// reach gets the request unchanged.
     ///
-    /// - Parameter themeName: the theme context, such as `midnight`, which
-    ///   temporal graphics draw by name.
+    /// - Parameters:
+    ///   - request: a request with your own source.
+    ///   - roles: the resolved theme.
+    ///   - themeName: the theme context, such as `midnight`, which temporal
+    ///     graphics draw by name.
     public static func request(_ request: DiagramRequest, roles: StyleRoles, themeName: String?) -> DiagramRequest {
         let reach = reach(of: request.language)
         guard reach != .none else { return request }

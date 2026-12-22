@@ -4,7 +4,7 @@ import Foundation
 import JSON
 
 /// What would change if an exact payload were read as the catalogue's
-/// ``JSONValue``.
+/// `JSONValue`.
 public enum PrecisionIssue: Hashable, Sendable, CustomStringConvertible {
     /// A number that has no exact Double: the original spelling and the
     /// nearest Double.
@@ -56,7 +56,7 @@ public struct PrecisionPolicy: Hashable, Sendable {
 /// A projection request read exactly, with Swift-JSON.
 ///
 /// Numbers keep their spelling and keys their UTF-8 until the projector
-/// lowers them to the catalogue's ``JSONValue``. That step either loses
+/// lowers them to the catalogue's `JSONValue`. That step either loses
 /// nothing or names every field that would change, so a caller never gets a
 /// rounded chart silently. Identifiers belong in schema-typed strings; they
 /// pass through unchanged.
@@ -98,9 +98,9 @@ public struct ExactPayloadError: Error, Equatable, Sendable, CustomStringConvert
     public var description: String { issues.map(\.description).joined(separator: "\n") }
 }
 
-/// Lowers Swift-JSON values to ``JSONValue`` and reports what changes.
+/// Lowers Swift-JSON values to `JSONValue` and reports what changes.
 public enum ExactPayload {
-    /// The ``JSONValue`` for `value` and every issue on the way, with paths
+    /// The `JSONValue` for `value` and every issue on the way, with paths
     /// rooted at `path` in the catalogue's notation (`data[0].value`).
     public static func lower(_ value: JSON, at path: String) -> (value: JSONValue, issues: [PrecisionIssue]) {
         var issues: [PrecisionIssue] = []

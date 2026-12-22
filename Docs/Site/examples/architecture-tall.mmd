@@ -1,0 +1,11 @@
+flowchart TD
+    text["Diagram source<br/>and its language"] --> request
+    rows["Rows and context"] --> catalog["Schema and profile<br/>DiagramCatalog"]
+    catalog --> projection["Recipe and theme<br/>DiagramProjection"]
+    projection --> request["DiagramRequest"]
+    request --> runtime["DiagramRuntime<br/>caches and shares work"]
+    runtime --> registry["DiagramRegistry<br/>picks the renderer"]
+    registry --> artwork["Artwork<br/>PDF, SVG, size"]
+    registry -.-> diagnostic["Diagnostic<br/>keeps the request"]
+    classDef way fill:#086550,stroke:#19A478,color:#ffffff
+    class text,rows way

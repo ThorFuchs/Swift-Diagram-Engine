@@ -6,8 +6,8 @@ public enum DiagramFailure: Error, Equatable, Sendable, CustomStringConvertible 
     /// No backend draws the language here. The input may be fine; show the
     /// source and say which backend is missing.
     case unavailable(DiagramLanguage, DiagramUnavailability)
-    /// The backend rejected the input: ``DiagramError/parse(_:)``,
-    /// ``DiagramError/tooLong(limit:)`` or ``DiagramError/invalidOptions(_:)``.
+    /// The backend rejected the input: `DiagramError.parse(_:)`,
+    /// `DiagramError.tooLong(limit:)` or `DiagramError.invalidOptions(_:)`.
     /// Depends on the request alone, so it is cached.
     case invalidInput(DiagramError)
     /// The backend failed or timed out. Transient: never cached.

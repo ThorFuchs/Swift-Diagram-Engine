@@ -31,7 +31,7 @@ independent packages; Swift-DiagramKit stays the contract below them.
 | Product | What it does | Links |
 | --- | --- | --- |
 | `Diagrams` | Re-exports Swift-DiagramKit: languages, requests, artwork, errors, `DiagramEngine`, `DiagramRegistry`. | DiagramKit |
-| `DiagramCatalog` | Taxonomy `model/family/profile`, 143 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens |
+| `DiagramCatalog` | Taxonomy `model/family/profile`, 145 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens |
 | `DiagramProjection` | Validated payload + parameters + DTCG theme → a renderer's native source via a Liquid recipe. | Catalog, Color, Liquid |
 | `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms |
 | `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |
@@ -41,8 +41,12 @@ independent packages; Swift-DiagramKit stays the contract below them.
 ## Usage
 
 ```swift
+import DiagramCatalog
 import DiagramEngines      // DiagramRuntime.standard()
 import DiagramProjection
+import DiagramRuntime
+import Diagrams
+import Foundation
 
 let runtime = DiagramRuntime.standard()
 
@@ -51,9 +55,11 @@ let flow = DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B")
 let artwork = try await runtime.render(flow)
 
 // 2. Typed data through catalogue, schema, recipe and theme.
+let rowsJSON = try String(contentsOfFile: "rows.json", encoding: .utf8)
+let contextJSON = try String(contentsOfFile: "context.json", encoding: .utf8)
 let projector = try Projector.bundled()
-let input = ProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
-                            data: data, context: context, theme: ["theme": "midnight"])
+let input = try ExactProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
+                                     data: rowsJSON, context: contextJSON, theme: ["theme": "midnight"])
 let projection = try await projector.project(input, engine: "vega-lite")
 let chart = try await runtime.render(projection.request)   // same runtime, same registry
 
