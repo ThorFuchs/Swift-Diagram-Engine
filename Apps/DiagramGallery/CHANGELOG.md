@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Overview images: `swift run diagram-gallery-overview` writes one JPEG per
+  engine with every example of its catalogue. CI keeps them as the artifact
+  `engine-overviews`.
 - Many more examples: 1,051 in twelve engines, from 611. Mermaid has 120,
   PlantUML 98, Graphviz 68, Vega-Lite 122, ECharts 161, AntV G2 142 (with
   funnel and candlestick as new types), Observable Plot 129 in 25 types (from

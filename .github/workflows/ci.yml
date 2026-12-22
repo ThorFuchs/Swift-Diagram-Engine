@@ -166,6 +166,16 @@ jobs:
       - name: Draw every example and every projection through the engine
         run: swift test
         timeout-minutes: 40
+        env:
+          DIAGRAM_GALLERY_DRAWINGS: ${{ runner.temp }}/drawings
+      # One contact sheet per engine, from the drawings the tests just made.
+      - name: Overview images
+        run: swift run diagram-gallery-overview --drawings "$RUNNER_TEMP/drawings" --out "$RUNNER_TEMP/overview"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: "!cancelled()"
+        with:
+          name: engine-overviews
+          path: ${{ runner.temp }}/overview
       - run: swift build -c release --product diagram-gallery
       - name: Build the sandboxed Mac app
         run: >-

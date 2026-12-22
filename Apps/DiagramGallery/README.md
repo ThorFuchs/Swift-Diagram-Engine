@@ -112,6 +112,19 @@ swift run diagram-gallery
 or open `Apps/DiagramGallery/App/DiagramGallery.xcodeproj`, choose your team
 under Signing & Capabilities, and run the *Diagram Gallery* scheme.
 
+### Overview images
+
+```bash
+swift run diagram-gallery-overview                    # overview/<engine>.jpg for all engines
+swift run diagram-gallery-overview --out ~/Desktop/sheets mermaid map
+```
+
+writes one contact sheet per engine with every example of its catalogue, drawn by
+the engine. An example that doesn't draw is noted in its field and fails the
+command. Every CI run builds the sheets of all engines from the drawings its tests
+made and keeps them as the artifact `engine-overviews` of the *CI* run, so new
+examples and engine versions appear in them without further steps.
+
 ## Layout
 
 | Path | What it is |
@@ -124,6 +137,7 @@ under Signing & Capabilities, and run the *Diagram Gallery* scheme.
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, projections, styles, engine room, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
+| `Sources/DiagramGallery/Overview.swift`, `Sources/DiagramGalleryOverview/` | The overview images and their command. |
 | `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`, and its Liquid Glass app icon (`AppIcon.icon`, two glass layers from Icon Composer's format). |
 | `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every projection on macOS CI. |
 | `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the eight engines that keep `Examples/Catalog`. |
