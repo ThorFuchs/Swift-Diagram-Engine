@@ -42,12 +42,16 @@ public final class MermaidDiagramEngine: DiagramEngine {
 
     /// Mermaid's `base` theme from the document style: nodes are a light tint
     /// of the accent with an accent border, text in the ink, lines in the line
-    /// color, and the palette colors pie slices and git branches.
+    /// color, edge labels on the paper, and the palette colors pie slices and
+    /// git branches.
     static func variables(_ style: DiagramStyle, appearance: DiagramAppearance) -> MermaidThemeVariables {
         let paper = style.paper(for: appearance)
         var variables = MermaidThemeVariables(darkMode: appearance == .dark,
                                               background: style.background?.hex ?? "transparent",
                                               fontFamily: style.cssFontFamily, fontSize: style.cssFontSize)
+        // Edge labels interrupt their line with a box. Mermaid would darken `secondaryColor` for it, which
+        // is black on any dark paper.
+        variables.additional["edgeLabelBackground"] = paper.opaqueHex
         if let accent = style.accent {
             variables.primaryColor = DiagramStyle.mix(accent, into: paper, amount: 0.14).hex
             variables.primaryBorderColor = accent.opaqueHex
