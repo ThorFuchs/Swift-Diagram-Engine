@@ -33,27 +33,4 @@ candidate() { # package, version, commit
 }
 
 candidate Swift-DiagramKit 0.3.2 9441a96d0478c0d8df6f1a3c069f44d98d22179e
-
-# Swift-Composition-Graphics#12 has no published commit yet. Until then: main
-# with the manifest change that the issue describes, and nothing else.
-composition=https://github.com/ThorFuchs/Swift-Composition-Graphics.git
-if [ -z "$(git ls-remote --tags "$composition" refs/tags/0.2.0)" ]; then
-    git clone --quiet "$composition" "$folder/Swift-Composition-Graphics"
-    cd "$folder/Swift-Composition-Graphics"
-    git checkout --quiet --detach 3947afbce4c4e4fa5a63c50d415a7608e5e08821
-    python3 - <<'PATCH'
-manifest = open('Package.swift').read()
-for old, new in [
-    ('Swift-DesignTokens.git", from: "0.2.1")', 'Swift-Styles.git", "0.1.0"..<"0.2.0", traits: ["FontResolution"])'),
-    ('package: "Swift-DesignTokens"', 'package: "Swift-Styles"'),
-]:
-    assert old in manifest, old
-    manifest = manifest.replace(old, new)
-open('Package.swift', 'w').write(manifest)
-PATCH
-    git -c user.name=candidate -c user.email=candidate@example.invalid -c commit.gpgsign=false \
-        commit --quiet --all --message "Candidate: DesignTokens from Swift-Styles"
-    git -c tag.gpgsign=false tag 0.2.0
-    git config "${config[@]}" "url.file://$folder/Swift-Composition-Graphics.insteadOf" "$composition"
-    echo "Swift-Composition-Graphics 0.2.0 is main 3947afb with Swift-Styles in the manifest"
-fi
+candidate Swift-Composition-Graphics 0.2.0 7f54311ac964c0be03ae36e6744f64fa3b622fc0
