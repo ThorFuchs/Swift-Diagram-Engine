@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Swift-Typography-Graphics 0.3.x: 16 of its 25 profiles draw with the bundled
+  fonts (from 6), among them pangram, waterfall, type scale, Unicode block and
+  coverage matrix.
+
 ## 0.4.1 — 2026-12-22
 
 - No change to the API or to any drawing; an update from 0.4.0 is optional.

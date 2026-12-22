@@ -80,7 +80,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .composition: "Cards, boards and figures composed natively, from a JSON request."
         case .temporal: "Calendars for a day, a week, a month, a quarter or a year, from a JSON document."
         case .color: "Swatches, palettes, contrast and theme matrices, from a JSON colour request."
-        case .typography: "Alphabets, figures, glyph grids and glyph anatomy of exact Swift-Fonts faces, from a JSON specimen request."
+        case .typography: "Pangrams, type scales, code charts and glyph anatomy of exact Swift-Fonts faces, from a JSON specimen request."
         case .map: "World, country and regional maps on Natural Earth, from a JSON map request."
         }
     }
