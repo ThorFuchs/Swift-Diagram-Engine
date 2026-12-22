@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{engine_title}} examples · {{title}} {{version}}</title>
+<meta name="description" content="{{engine_examples}} {{engine_title}} examples drawn by Swift Diagram Engine {{version}}, each with its source.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-diagram-docs:version" content="{{package_version}}">
+<meta name="swift-diagram-docs:commit" content="{{sha}}">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{site_header}}
+{{preview_banner}}
+<main id="main">
+<section class="hero small" aria-labelledby="engine-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow"><a href="../">Engines</a></p>
+      <h1 id="engine-title">{{engine_title}}</h1>
+      <p class="lead">{{engine_text}}</p>
+      <dl class="release-facts">
+        <div><dt>Examples</dt><dd>{{engine_examples}}</dd></div>
+        <div><dt>Language</dt><dd><code>{{engine_language}}</code></dd></div>
+        <div><dt>Package</dt><dd><a href="https://github.com/ThorFuchs/{{engine_package}}">{{engine_package}}</a></dd></div>
+      </dl>
+      <p class="note engine-version">{{engine_version}}</p>
+    </div>
+    <figure class="sheet">
+      <a href="overview.jpg"><img src="examples/card.webp" width="960" height="720" alt="Part of the overview image of {{engine_title}}. Open the whole image."></a>
+      <figcaption><a href="overview.jpg">All {{engine_examples}} examples on one image</a> (JPEG, {{engine_sheet_width}} × {{engine_sheet_height}} pixels)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="examples-title">
+  <div class="wrap">
+    <h2 id="examples-title">All examples</h2>
+    <p class="section-lead">Choose a picture to read its source on GitHub.</p>
+    <nav aria-label="Groups"><ul class="jump-list">{{engine_jump}}</ul></nav>
+{{engine_chapters}}
+    <p class="links neighbours">{{engine_neighbours}}</p>
+  </div>
+</section>
+</main>
+{{site_footer}}
+</body>
+</html>

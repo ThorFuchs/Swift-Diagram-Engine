@@ -14,6 +14,8 @@ Scripts/Docs/site.py shows, and nothing on the site is drawn in any other way:
                     Examples/DatasetClient, specifications from the command line
     commands/       each command of Docs/Site/site.json, run beside the examples,
                     with its status, messages and files (commands.json)
+    overviews/      one image per engine with every example of the gallery app,
+                    drawn by Apps/DiagramGallery (macOS 27)
     pdf-checks.json every PDF opened with PDFKit: pages, size, ink, text
 
 The client packages come from this checkout and are built against --source, by
@@ -73,6 +75,10 @@ class Inputs:
         os.makedirs(path, exist_ok=True)
         return path
 
+    def pin(self, package):
+        """Every package builds with the dependency versions of the source checkout."""
+        shutil.copyfile(os.path.join(self.source, 'Package.resolved'), os.path.join(package, 'Package.resolved'))
+
     def build(self):
         print('== The command line and the client packages', flush=True)
         build = ['swift', 'build', '--package-path', self.source, '--product', 'diagram-engine']
@@ -88,6 +94,7 @@ class Inputs:
             if text.count('path: "../.."') != 1:
                 raise InputError(f'{client} must depend on the package by path: "../.."')
             write(manifest, text.replace('path: "../.."', f'path: {json.dumps(self.source)}'))
+            self.pin(package)
             build = ['swift', 'build', '--package-path', package, '--scratch-path', self.scratch]
             run(build)
             self.bin = run(build + ['--show-bin-path']).stdout.strip()
@@ -116,6 +123,14 @@ class Inputs:
         print(run([os.path.join(self.bin, 'SiteGallery'), 'draw',
                    '--selection', os.path.join(TOOLING, self.config['gallery']),
                    '--source', self.source, '--tooling', TOOLING, '--out', self.folder('gallery')]).stdout, end='')
+
+    def overviews(self):
+        print('== Overview images', flush=True)
+        app = os.path.join(self.source, 'Apps/DiagramGallery')
+        self.pin(app)
+        print(run(['swift', 'run', '--package-path', app,
+                   '--scratch-path', os.path.join(self.work, 'gallery'), 'diagram-gallery-overview',
+                   '--out', self.folder('overviews')]).stdout, end='')
 
     def dataset(self):
         print('== One dataset, every engine, view and theme', flush=True)
@@ -183,6 +198,7 @@ class Inputs:
         self.drawings()
         self.dataset()
         self.commands()
+        self.overviews()
         self.verify()
         self.info()
 

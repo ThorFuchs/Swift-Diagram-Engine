@@ -178,7 +178,18 @@
   </div>
 </section>
 
-<section id="gallery" class="band alt" aria-labelledby="gallery-title">
+<section id="engines" class="band alt" aria-labelledby="engines-title">
+  <div class="wrap">
+    <h2 id="engines-title">{{example_count}} examples at a glance</h2>
+    <p class="section-lead">Each picture is part of an engine's overview: every example it draws, side by side on one sheet. Choose an engine to see all of them with their sources.</p>
+    <ul class="engine-cards strip">
+{{engine_strip}}
+    </ul>
+    <p class="actions"><a class="button primary" href="engines/">Compare the engines</a></p>
+  </div>
+</section>
+
+<section id="gallery" class="band" aria-labelledby="gallery-title">
   <div class="wrap">
     <h2 id="gallery-title">Visual gallery</h2>
     <p class="section-lead">Real output of this version. The gallery page shows each drawing with its source, compares one dataset across engines, views and themes, and offers SVG and PDF downloads.</p>
@@ -195,7 +206,7 @@
   </div>
 </section>
 
-<section id="reference" class="band" aria-labelledby="reference-title">
+<section id="reference" class="band alt" aria-labelledby="reference-title">
   <div class="wrap">
     <h2 id="reference-title">API reference</h2>
     <p class="section-lead">Start with <code>DiagramEngines</code> and <code>DiagramRuntime</code> to draw, and add <code>DiagramProjection</code> for data. Every page belongs to {{version}}.</p>
