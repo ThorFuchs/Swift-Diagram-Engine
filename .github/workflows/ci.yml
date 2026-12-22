@@ -1,8 +1,23 @@
 name: CI
 
 on:
+  # The documentation workflow owns presentation and site tooling.
   push:
+    paths-ignore:
+      - 'Docs/Site/**'
+      - 'Docs/Identity/**'
+      - 'Docs/DOCS-SITE.md'
+      - 'Scripts/Docs/**'
+      - 'Scripts/CI/docs.sh'
+      - '.github/workflows/docs-site.yml'
   pull_request:
+    paths-ignore:
+      - 'Docs/Site/**'
+      - 'Docs/Identity/**'
+      - 'Docs/DOCS-SITE.md'
+      - 'Scripts/Docs/**'
+      - 'Scripts/CI/docs.sh'
+      - '.github/workflows/docs-site.yml'
   workflow_dispatch:
 
 permissions:
