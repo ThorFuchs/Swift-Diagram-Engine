@@ -1,15 +1,16 @@
 # Changelog
 
-## 0.5.0 — 2026-12-22
+## Unreleased
 
-<<<<<<< HEAD
 - `DesignTokens` comes from Swift-Styles 0.1.x (trait `FontResolution`) instead
   of Swift-DesignTokens. `DiagramCatalog` re-exports it as before; no public
   declaration and no drawing changes. Needs Swift-DiagramKit 0.3.2 and
   Swift-Composition-Graphics 0.2.x. A package graph can't contain both token
   packages, so a host that links Swift-DesignTokens itself moves to
   Swift-Styles with this update; see [Docs/StylesMigration.md](Docs/StylesMigration.md).
-=======
+
+## 0.5.0 — 2026-12-22
+
 - Swift-Typography-Graphics 0.3.x (from 0.2.x): 16 of its 25 profiles draw with
   the bundled fonts (from 6), among them pangram, waterfall, type scale, Unicode
   block and coverage matrix. The API of this package does not change, but a
@@ -17,7 +18,6 @@
 - Diagram Gallery (built from the repository, not part of the package): 1,051
   examples in twelve engines, and an overview image of every engine from CI.
 - The documentation site is assembled on Linux from drawings made on macOS.
->>>>>>> origin/main
 - Swift-Plot 0.1.1 and Swift-Mermaid 0.4.3 or later. Plot backgrounds fill the
   whole drawing, legend and titles included, and default box plots are grey
   instead of black. Mermaid labels in SVG stay complete when the reader's font
