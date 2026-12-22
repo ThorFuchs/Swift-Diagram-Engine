@@ -6,9 +6,9 @@ import DiagramRuntime
 import ImageIO
 import SwiftUI
 
-/// Shows one diagram drawn by a ``DiagramRuntime``.
+/// Shows one diagram drawn by a `DiagramRuntime`.
 ///
-/// The view uses the same path as every other host: a ``DiagramSlot``, so a
+/// The view uses the same path as every other host: a `DiagramSlot`, so a
 /// result for an older request is never shown over a newer one. While a
 /// diagram draws, or when it fails, the source stays visible.
 public struct DiagramView: View {

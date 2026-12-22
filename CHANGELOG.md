@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Documentation site (#24) with a visual gallery (#23): DocC catalogues for all
+  six library products and the command line, a landing page with a quick start
+  and a capability table, and a gallery that compares one dataset across
+  engines, views and themes. `Scripts/Docs/site.sh` builds and checks it, the
+  *Documentation site* workflow keeps a preview of every pull request and
+  publishes stable releases once GitHub Pages is enabled. No engine behaviour
+  changed; documentation comments no longer link to types of other modules.
+- `Examples/QuickStart` and `Examples/SiteGallery`; `Scripts/CI/doc-examples.py`
+  compiles every Swift example of the README and the articles.
+
 ## 0.4.0
 
 - First tagged release. Typography specimens run on the released font stack:

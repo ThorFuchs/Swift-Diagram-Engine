@@ -1,0 +1,52 @@
+{
+  "title": "Swift Diagram Engine",
+  "repository": "ThorFuchs/Swift-Diagram-Engine",
+  "pathPrefix": "Swift-Diagram-Engine",
+  "version": {"file": "VERSION", "pattern": "^(\\d+\\.\\d+\\.\\d+\\S*)"},
+  "pages": {"index.html": "Docs/Site/index.html", "gallery/index.html": "Docs/Site/gallery.html"},
+  "assets": ["Docs/Site/site.css", "Docs/Site/site.js"],
+  "toolingFiles": [
+    {"from": "Docs/Site/favicon.svg", "to": "assets/favicon.svg"},
+    {"from": "Docs/Identity/compact/light.svg", "to": "assets/identity/light.svg"},
+    {"from": "Docs/Identity/compact/dark.svg", "to": "assets/identity/dark.svg"}
+  ],
+  "docc": {"header": "Docs/Site/docc-header.html", "theme": "Docs/Site/theme-settings.json"},
+  "modules": [
+    {"name": "Diagrams", "entry": "DiagramRequest", "platforms": "macOS, iOS, visionOS, Linux"},
+    {"name": "DiagramRuntime", "entry": "DiagramRuntime", "platforms": "macOS, iOS, visionOS, Linux"},
+    {"name": "DiagramEngines", "entry": "DiagramRuntime.standard()", "platforms": "Renderers per platform"},
+    {"name": "DiagramCatalog", "entry": "Catalog", "platforms": "macOS, iOS, visionOS, Linux"},
+    {"name": "DiagramProjection", "entry": "Projector", "platforms": "macOS, iOS, visionOS, Linux"},
+    {"name": "DiagramViews", "entry": "DiagramView", "platforms": "macOS, iOS, visionOS"},
+    {"name": "DiagramEngineCLI", "title": "diagram-engine", "root": "diagram-engine", "entry": "diagram-engine render", "platforms": "macOS, Linux"}
+  ],
+  "gallery": "Docs/Site/gallery.json",
+  "quickStart": {
+    "package": "Examples/QuickStart",
+    "programs": {"RenderDiagram": ["flow"], "ProjectData": ["grouped-column", "stacked-absolute-column"]}
+  },
+  "dataset": {
+    "directory": "Tests/DiagramProjectionTests/Fixtures/sales-by-channel",
+    "files": ["data.json", "context.json", "duplicate.json"],
+    "parameters": "Docs/Site/examples/parameters.json",
+    "client": "Examples/DatasetClient",
+    "views": [
+      {"specimen": "grouped-column", "selector": "keyed-measures/bar/grouped-column", "title": "Grouped columns"},
+      {"specimen": "stacked-absolute-column", "selector": "keyed-measures/bar/stacked-absolute-column", "title": "Stacked columns"}
+    ],
+    "engines": [
+      {"id": "vega-lite", "language": "vega-lite", "title": "Vega-Lite"},
+      {"id": "echarts", "language": "echarts", "title": "ECharts"},
+      {"id": "plot", "language": "observable-plot", "title": "Observable Plot"}
+    ]
+  },
+  "commands": [
+    {"id": "render-svg", "run": "diagram-engine render flowchart.mmd --output flowchart.svg", "writes": ["flowchart.svg"]},
+    {"id": "render-pdf", "run": "diagram-engine render flowchart.mmd --appearance dark --output flowchart.pdf", "writes": ["flowchart.pdf"]},
+    {"id": "render-plantuml", "run": "diagram-engine render order.puml --output order.svg", "writes": ["order.svg"]},
+    {"id": "render-graphviz", "run": "diagram-engine render tea.dot --output tea.svg", "writes": ["tea.svg"]},
+    {"id": "select", "run": "diagram-engine select --data data.json --context context.json --additive yes --profile keyed-measures/bar/grouped-column,keyed-measures/bar/stacked-absolute-column"},
+    {"id": "project", "run": "diagram-engine project keyed-measures/bar/grouped-column --engine vega-lite --data data.json --context context.json --parameters parameters.json --theme editorial --output chart.svg", "writes": ["chart.svg"]},
+    {"id": "duplicate", "run": "diagram-engine project keyed-measures/bar/grouped-column --engine vega-lite --data duplicate.json --context context.json --parameters parameters.json --output duplicate.svg", "status": 1, "leaves": ["duplicate.svg"]}
+  ]
+}

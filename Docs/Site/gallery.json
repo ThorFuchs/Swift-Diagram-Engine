@@ -1,0 +1,206 @@
+{
+  "comment": "The drawings of the documentation site. Sources stay in the Diagram Gallery app; only the architecture diagram and the widget card live here. Examples/SiteGallery draws every entry, Scripts/Docs/site.py places it. Docs/DOCS-SITE.md explains the keys.",
+  "themes": [
+    "editorial",
+    "midnight"
+  ],
+  "drawings": [
+    {
+      "id": "architecture-wide-light",
+      "file": "Docs/Site/examples/architecture-wide.mmd",
+      "from": "tooling",
+      "language": "mermaid",
+      "appearance": "light",
+      "role": "page",
+      "alt": "Two ways into one request. A diagram source with its language becomes a DiagramRequest directly. Rows and context pass DiagramCatalog, which checks schema and profile, and DiagramProjection, which applies a recipe and a theme, and become a DiagramRequest too. DiagramRuntime caches and shares the work, DiagramRegistry picks the renderer, and the result is artwork or a diagnostic that keeps the request."
+    },
+    {
+      "id": "architecture-wide-dark",
+      "file": "Docs/Site/examples/architecture-wide.mmd",
+      "from": "tooling",
+      "language": "mermaid",
+      "appearance": "dark",
+      "role": "page",
+      "alt": "Two ways into one request. A diagram source with its language becomes a DiagramRequest directly. Rows and context pass DiagramCatalog, which checks schema and profile, and DiagramProjection, which applies a recipe and a theme, and become a DiagramRequest too. DiagramRuntime caches and shares the work, DiagramRegistry picks the renderer, and the result is artwork or a diagnostic that keeps the request."
+    },
+    {
+      "id": "architecture-tall-light",
+      "file": "Docs/Site/examples/architecture-tall.mmd",
+      "from": "tooling",
+      "language": "mermaid",
+      "appearance": "light",
+      "role": "page",
+      "alt": "Two ways into one request. A diagram source with its language becomes a DiagramRequest directly. Rows and context pass DiagramCatalog, which checks schema and profile, and DiagramProjection, which applies a recipe and a theme, and become a DiagramRequest too. DiagramRuntime caches and shares the work, DiagramRegistry picks the renderer, and the result is artwork or a diagnostic that keeps the request."
+    },
+    {
+      "id": "architecture-tall-dark",
+      "file": "Docs/Site/examples/architecture-tall.mmd",
+      "from": "tooling",
+      "language": "mermaid",
+      "appearance": "dark",
+      "role": "page",
+      "alt": "Two ways into one request. A diagram source with its language becomes a DiagramRequest directly. Rows and context pass DiagramCatalog, which checks schema and profile, and DiagramProjection, which applies a recipe and a theme, and become a DiagramRequest too. DiagramRuntime caches and shares the work, DiagramRegistry picks the renderer, and the result is artwork or a diagnostic that keeps the request."
+    },
+    {
+      "id": "mermaid-flowchart",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/mermaid/flowchart/simple-morning-coffee.mmd",
+      "language": "mermaid",
+      "title": "Morning coffee",
+      "alt": "A flowchart: fill the kettle, grind the beans, then a decision whether the water boils. Yes leads to pouring over the grounds and enjoying the coffee; not yet leads back to the beans.",
+      "role": "source",
+      "command": "flowchart.mmd"
+    },
+    {
+      "id": "plantuml-sequence",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plantuml/sequence/simple-coffee-order.puml",
+      "language": "plantuml",
+      "title": "Ordering a flat white",
+      "alt": "A sequence diagram: a guest orders at a kiosk, the kiosk sends order 42 to the barista, the barista reports it ready and the kiosk calls the number.",
+      "role": "source",
+      "command": "order.puml"
+    },
+    {
+      "id": "graphviz-digraph",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/graphviz/dot/simple-brew-tea.dot",
+      "language": "graphviz",
+      "title": "Brewing tea",
+      "alt": "A directed graph: boil water, warm the pot, add leaves, steep four minutes and pour, with a dashed branch asking whether the tea is too strong.",
+      "role": "source",
+      "command": "tea.dot"
+    },
+    {
+      "id": "theme-editorial",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/mermaid/flowchart/simple-morning-coffee.mmd",
+      "language": "mermaid",
+      "title": "Morning coffee, editorial",
+      "alt": "The morning coffee flowchart drawn with the editorial theme.",
+      "role": "theme",
+      "theme": "editorial"
+    },
+    {
+      "id": "theme-midnight",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/mermaid/flowchart/simple-morning-coffee.mmd",
+      "language": "mermaid",
+      "title": "Morning coffee, midnight",
+      "alt": "The morning coffee flowchart drawn with the midnight theme.",
+      "role": "theme",
+      "theme": "midnight"
+    },
+    {
+      "id": "theme-order-editorial",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plantuml/sequence/simple-coffee-order.puml",
+      "language": "plantuml",
+      "title": "Ordering a flat white, editorial",
+      "alt": "The sequence diagram of a coffee order drawn with the editorial theme.",
+      "role": "theme",
+      "theme": "editorial"
+    },
+    {
+      "id": "theme-order-midnight",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plantuml/sequence/simple-coffee-order.puml",
+      "language": "plantuml",
+      "title": "Ordering a flat white, midnight",
+      "alt": "The sequence diagram of a coffee order drawn with the midnight theme.",
+      "role": "theme",
+      "theme": "midnight"
+    },
+    {
+      "id": "temporal-quarter",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/temporal/quarter.temporal.json",
+      "language": "temporal",
+      "title": "A quarter",
+      "alt": "The calendar of October, November and December 2026 side by side, with highlighted days.",
+      "role": "gallery",
+      "size": [900, 410]
+    },
+    {
+      "id": "map-europe",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/map/europe-albers.map.json",
+      "language": "map",
+      "title": "Europe",
+      "alt": "A map of Europe in an equal-area conic projection.",
+      "role": "gallery"
+    },
+    {
+      "id": "map-hemisphere",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/map/africa-hemisphere.map.json",
+      "language": "map",
+      "title": "Africa hemisphere",
+      "alt": "A globe view centred on Africa.",
+      "role": "gallery"
+    },
+    {
+      "id": "typography-anatomy",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-anatomy.typography.json",
+      "language": "typography",
+      "title": "Glyph anatomy",
+      "alt": "The letter g of Source Sans 3 with its outline and metric lines.",
+      "role": "gallery"
+    },
+    {
+      "id": "color-wheel",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/color/color-hue-wheel/showcase.color.json",
+      "language": "color",
+      "title": "Hue wheel",
+      "alt": "Swatches placed on a hue wheel.",
+      "role": "gallery"
+    },
+    {
+      "id": "vega-lite-climate",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/vegalite/layer/advanced-climate-chart.json",
+      "language": "vega-lite",
+      "title": "Climate chart",
+      "alt": "A chart with rainfall bars and a temperature line on two axes.",
+      "role": "gallery"
+    },
+    {
+      "id": "echarts-sankey",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/echarts/sankey/simple-monthly-budget.json",
+      "language": "echarts",
+      "title": "A monthly budget",
+      "alt": "A Sankey diagram of how a monthly income splits into spending.",
+      "role": "gallery",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "id": "g2-radar",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/antv/radar/advanced-team-skills.json",
+      "language": "g2",
+      "title": "Skill profiles of three teams",
+      "alt": "A radar chart comparing three teams.",
+      "role": "gallery",
+      "size": [
+        640,
+        480
+      ]
+    },
+    {
+      "id": "plot-lines",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plot/lines.plot.json",
+      "language": "observable-plot",
+      "title": "Lines",
+      "alt": "A line chart with several series.",
+      "role": "gallery"
+    },
+    {
+      "id": "composition-scorecard",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/composition/scorecard/advanced.composition.json",
+      "language": "composition",
+      "title": "Scorecard",
+      "alt": "A scorecard with several quality measures and their status.",
+      "role": "gallery"
+    },
+    {
+      "id": "widget-card",
+      "file": "Docs/Site/examples/review-card.widget",
+      "language": "widget",
+      "title": "Widget markup",
+      "alt": "A small card titled Quarterly review with a green Confirmed badge.",
+      "role": "gallery",
+      "from": "tooling"
+    }
+  ]
+}

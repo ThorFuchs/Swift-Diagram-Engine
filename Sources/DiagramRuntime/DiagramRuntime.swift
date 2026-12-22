@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import Diagrams
 
-/// One render path for every host: an injected ``DiagramRegistry`` behind a
+/// One render path for every host: an injected `DiagramRegistry` behind a
 /// bounded cache, shared work for equal requests and cancellation per
 /// subscriber.
 ///
@@ -99,8 +99,11 @@ public final class DiagramRuntime {
 
     /// Draws `request`, from the cache when it can.
     ///
-    /// - Parameter resources: what else the artwork depends on (see
-    ///   ``DiagramRenderKey/resources``).
+    /// - Parameters:
+    ///   - request: what to draw.
+    ///   - resources: what else the artwork depends on (see
+    ///     ``DiagramRenderKey/resources``).
+    /// - Returns: the artwork, drawn now, joined or from the cache.
     /// - Throws: ``DiagramRenderError`` with the original request, or
     ///   `CancellationError` when this caller is cancelled.
     public func render(_ request: DiagramRequest, resources: [String: String] = [:]) async throws -> DiagramArtwork {

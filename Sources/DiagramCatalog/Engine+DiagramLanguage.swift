@@ -2,7 +2,7 @@
 import Diagrams
 
 extension Engine {
-    /// The language under which ``Diagrams`` renders this engine's native
+    /// The language under which `Diagrams` renders this engine's native
     /// source, or nil while Swift-Diagrams has no adapter for the engine.
     ///
     /// Catalogue engine ids name packages (`antv-g2`), languages name the

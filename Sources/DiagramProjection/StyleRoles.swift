@@ -4,7 +4,7 @@ import DiagramCatalog
 import Foundation
 
 /// The resolved style a recipe sees as `style`: the shared roles of
-/// ``StyleBindings`` turned into plain values an engine understands.
+/// `StyleBindings` turned into plain values an engine understands.
 public struct StyleRoles: Hashable, Sendable, Codable {
     /// `#RRGGBB`, or `#RRGGBBAA` when not opaque.
     public var background: String

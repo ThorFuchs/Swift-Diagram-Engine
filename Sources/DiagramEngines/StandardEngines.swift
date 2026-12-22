@@ -108,7 +108,7 @@ extension DiagramRegistry {
 }
 
 extension DiagramError {
-    /// Any engine's error as a ``DiagramError``.
+    /// Any engine's error as a `DiagramError`.
     init(any error: any Error) {
         switch error {
         case let error as DiagramError: self = error

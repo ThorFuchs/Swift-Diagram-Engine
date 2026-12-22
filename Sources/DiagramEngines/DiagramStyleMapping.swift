@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import Diagrams
 
-/// How the adapters turn a request's ``DiagramStyle`` into engine options.
+/// How the adapters turn a request's `DiagramStyle` into engine options.
 extension DiagramStyle {
     /// The font family as a CSS list with a generic fallback, such as
     /// `"Source Serif 4", system-ui, sans-serif`.

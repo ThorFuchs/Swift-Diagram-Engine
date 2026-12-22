@@ -31,7 +31,7 @@ independent packages; Swift-DiagramKit stays the contract below them.
 | Product | What it does | Links |
 | --- | --- | --- |
 | `Diagrams` | Re-exports Swift-DiagramKit: languages, requests, artwork, errors, `DiagramEngine`, `DiagramRegistry`. | DiagramKit |
-| `DiagramCatalog` | Taxonomy `model/family/profile`, 143 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens |
+| `DiagramCatalog` | Taxonomy `model/family/profile`, 145 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens |
 | `DiagramProjection` | Validated payload + parameters + DTCG theme → a renderer's native source via a Liquid recipe. | Catalog, Color, Liquid |
 | `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms |
 | `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |
@@ -41,8 +41,12 @@ independent packages; Swift-DiagramKit stays the contract below them.
 ## Usage
 
 ```swift
+import DiagramCatalog
 import DiagramEngines      // DiagramRuntime.standard()
 import DiagramProjection
+import DiagramRuntime
+import Diagrams
+import Foundation
 
 let runtime = DiagramRuntime.standard()
 
@@ -51,9 +55,11 @@ let flow = DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B")
 let artwork = try await runtime.render(flow)
 
 // 2. Typed data through catalogue, schema, recipe and theme.
+let rowsJSON = try String(contentsOfFile: "rows.json", encoding: .utf8)
+let contextJSON = try String(contentsOfFile: "context.json", encoding: .utf8)
 let projector = try Projector.bundled()
-let input = ProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
-                            data: data, context: context, theme: ["theme": "midnight"])
+let input = try ExactProjectionInput(selector: ProfileSelector("keyed-measures/bar/grouped-column")!,
+                                     data: rowsJSON, context: contextJSON, theme: ["theme": "midnight"])
 let projection = try await projector.project(input, engine: "vega-lite")
 let chart = try await runtime.render(projection.request)   // same runtime, same registry
 
@@ -89,6 +95,17 @@ diagram-engine project keyed-measures/bar/grouped-column --engine echarts --them
 diagram-engine select --data rows.json --context context.json --additive yes
 ```
 
+## Documentation
+
+Every product has a DocC catalogue in `Sources/<Target>/<Target>.docc`. The
+documentation site adds a landing page and a visual gallery to them; every
+drawing on it comes from this package. [Docs/DOCS-SITE.md](Docs/DOCS-SITE.md)
+explains how to preview it and how it will be published with a stable release.
+
+```bash
+bash Scripts/Docs/site.sh --out /tmp/site && python3 Scripts/Docs/serve.py /tmp/site
+```
+
 ## Platforms
 
 macOS 15, iOS 18 and visionOS 2 with Swift 6.4. The renderers need WebKit,
@@ -99,13 +116,14 @@ itself as unavailable on this platform.
 
 ## Examples
 
-`Examples/` holds three client packages that CI builds on their own:
+`Examples/` holds client packages that CI builds on their own:
 `CoreClient` (only `Diagrams` and `DiagramRuntime`, with its own engine),
 `StandardClient` (both reference paths, run from outside the checkout) and
 `BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
 `DatasetClient` runs the data-first path without UI: it selects views for a
 data and context file, projects every usable view onto every recipe in both
-themes, checks each source and draws what this platform renders.
+themes, checks each source and draws what this platform renders. `QuickStart`
+and `SiteGallery` make the drawings of the documentation site.
 
 ## Gallery
 

@@ -63,3 +63,8 @@ fastlane/test_output
 Examples/*/Package.resolved
 /Package.resolved
 Apps/*/Package.resolved
+
+__pycache__/
+Examples/QuickStart/*.json
+Examples/QuickStart/*.pdf
+Examples/QuickStart/*.svg

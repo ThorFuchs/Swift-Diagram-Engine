@@ -1,27 +1,62 @@
 # ``Diagrams``
 
-One API for the diagram engines of the Swift diagram family.
+Languages, requests, artwork and the registry: what every diagram engine and every host agree on.
 
 ## Overview
 
-`Diagrams` routes a diagram's source to the engine for its language and
-returns the same `DiagramArtwork` for every engine: one vector PDF page, the
-engine's SVG, the size in points and the engine version. It contains no engine
-itself. The `DiagramEngines` product adds the adapters for Swift-Mermaid,
-Swift-PlantUML, Swift-GraphViz, Swift-Vega-Lite, Swift-ECharts and Swift-AntV
-and `DiagramRegistry.standard()`.
+A ``DiagramRequest`` names a language and carries its source. A
+``DiagramRegistry`` finds the engine for that language, and every engine answers
+with the same ``DiagramArtwork``: one vector PDF page, the engine's SVG if it
+makes one, the size in points and the engine version.
 
-Depend on `Diagrams` alone in a package that only routes diagrams, and on
-`DiagramEngines` in the app that draws them.
+`Diagrams` contains no engine. Depend on it alone in a package that only routes
+diagrams, such as a Markdown parser. An app that draws them adds the
+`DiagramEngines` product, which registers the thirteen languages of this
+package, and usually `DiagramRuntime`, which adds caching, shared work and
+cancellation.
 
-The types themselves (`DiagramRegistry`, `DiagramRequest`, `DiagramArtwork`,
-`DiagramLanguage`, `DiagramError`, the `DiagramEngine` protocol) live in
+| You want to | Use |
+| --- | --- |
+| describe a diagram, or read a language from a fence or file name | `Diagrams` |
+| draw with the bundled renderers | `DiagramEngines` |
+| draw the same diagram once for many places, and cancel | `DiagramRuntime` |
+| turn rows of data into a chart | `DiagramProjection` with `DiagramCatalog` |
+| show a diagram in SwiftUI | `DiagramViews` |
+
+### Where the types come from
+
+The types are declared in
 [Swift-DiagramKit](https://github.com/ThorFuchs/Swift-DiagramKit), below the
-engines, and `Diagrams` re-exports them unchanged. Their reference, errors and
-caching, and how to add an engine, are documented there.
+engines, so that a renderer such as Swift-Mermaid can adopt them without
+depending on this package. `Diagrams` re-exports DiagramKit unchanged, and the
+source links on these pages lead to that repository. Propose changes to the
+contract there. How a language is read and laid out belongs to its renderer
+package.
 
 ## Topics
 
 ### Essentials
 
 - <doc:GettingStarted>
+- <doc:AddingAnEngine>
+
+### Requests
+
+- ``DiagramRequest``
+- ``DiagramLanguage``
+- ``DiagramSourceFormat``
+- ``DiagramAppearance``
+- ``DiagramSize``
+- ``DiagramStyle``
+
+### Results
+
+- ``DiagramArtwork``
+- ``DiagramError``
+- ``DiagramDiagnostic``
+
+### Engines
+
+- ``DiagramRegistry``
+- ``DiagramEngine``
+- ``DiagramEngineDescriptor``

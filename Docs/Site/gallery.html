@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual gallery · {{title}} {{version}}</title>
+<meta name="description" content="Diagrams drawn by Swift Diagram Engine {{version}}, each with its source and its SVG and PDF files.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-diagram-docs:version" content="{{package_version}}">
+<meta name="swift-diagram-docs:commit" content="{{sha}}">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{site_header}}
+{{preview_banner}}
+<main id="main">
+<section class="hero small" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <p class="eyebrow">Drawn by {{version}}</p>
+    <h1 id="gallery-title">Visual gallery</h1>
+    <p class="lead">Every picture here is a file that the Swift renderers wrote while this site was built. Select one to open its SVG at full size.</p>
+    <p class="links jump"><a href="#from-source">From source</a> · <a href="#one-dataset">One dataset, three engines</a> · <a href="#wrong-data">Wrong data</a> · <a href="#themes">Themes</a> · <a href="#more">More engines</a> · <a href="#native">Mac app</a></p>
+  </div>
+</section>
+
+<section id="from-source" class="band" aria-labelledby="from-source-title">
+  <div class="wrap">
+    <h2 id="from-source-title">From source to drawing</h2>
+    <p class="section-lead">Three languages, one command. The renderer follows from the file name.</p>
+{{source_examples}}
+  </div>
+</section>
+
+<section id="one-dataset" class="band alt" aria-labelledby="one-dataset-title">
+  <div class="wrap">
+    <h2 id="one-dataset-title">One dataset, three engines</h2>
+    <p class="section-lead">All charts in this section show the same six values. The engine checks them once and writes a specification for Vega-Lite, ECharts and Observable Plot, which each renderer draws in its own way.</p>
+    <div class="dataset">
+      {{data_table}}
+      <div>
+        <h3>What to compare</h3>
+        <p><strong>Grouped or stacked.</strong> Grouped columns compare Partner with Direkt within a city. Stacked columns show the total of each city as well.</p>
+        <p><strong>Why stacking needs your word.</strong> A stacked column adds its parts. Units sold can be added; averages or percentages cannot, and the numbers do not show the difference. These charts were made with <code>--additive yes</code>. Without that statement the engine draws the chart and reports the open question; with <code>--additive no</code> it refuses to stack.</p>
+        <p class="links"><a href="../examples/data.json" download>data.json</a> · <a href="../examples/context.json" download>context.json</a> · <a href="../examples/parameters.json" download>parameters.json</a></p>
+      </div>
+    </div>
+    <fieldset class="chooser" hidden>
+      <legend>Show</legend>
+{{chooser}}
+    </fieldset>
+{{comparisons}}
+    <details class="command"><summary>Repeat it</summary>
+      <p>Change the profile, the engine and the theme to get the other charts. Add <code>--source-only</code> to get the specification.</p>
+      <div class="code"><button class="copy" type="button" data-copy="project-line">Copy</button><pre id="project-line" class="lines"><code>{{command_lines:project}}</code></pre></div>
+    </details>
+  </div>
+</section>
+
+<section id="wrong-data" class="band" aria-labelledby="wrong-data-title">
+  <div class="wrap">
+    <h2 id="wrong-data-title">When the data is wrong</h2>
+    <p class="section-lead">This table lists Berlin / Direkt twice. Drawn as it is, the chart would show a wrong sum or hide one of the values. The engine stops before it writes a specification, so there is no drawing.</p>
+    <div class="wrong">
+      {{duplicate_table}}
+      <div>
+        <div class="code"><button class="copy" type="button" data-copy="duplicate-line">Copy</button><pre id="duplicate-line" class="lines"><code>{{command_lines:duplicate}}</code></pre></div>
+        <div class="code failure"><pre><code>{{command_output:duplicate}}</code></pre></div>
+        <p>The command ends with status {{command_status:duplicate}} and writes no file. Remove one of the two rows, and you have the data of the section above, which draws.</p>
+        <p class="links"><a href="../examples/duplicate.json" download>duplicate.json</a> · <a href="../{{article:DiagramCatalog/CheckingData}}">Checking data</a> · <a href="../{{article:DiagramEngineCLI/ExitCodes}}">Exit codes</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="themes" class="band alt" aria-labelledby="themes-title">
+  <div class="wrap">
+    <h2 id="themes-title">Same source, two themes</h2>
+    <p class="section-lead">The theme belongs to the request, not to this page: the drawings stay the same when you switch your system between light and dark.</p>
+    <div class="pair">
+{{theme_examples}}
+    </div>
+    <p>How far a theme reaches depends on the renderer. <a href="../{{article:DiagramProjection/Theming}}">The theming guide</a> lists it for every language.</p>
+  </div>
+</section>
+
+<section id="more" class="band" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">More engines</h2>
+    <p class="section-lead">Examples from the other renderers. The Mac app has several hundred.</p>
+    <ul class="cards">
+{{gallery_examples}}
+    </ul>
+  </div>
+</section>
+
+<section id="native" class="band alt" aria-labelledby="native-title">
+  <div class="wrap">
+    <h2 id="native-title">Diagram Gallery for the Mac</h2>
+    <p class="section-lead">Edit the source of an example and watch it redraw, or put a chart in all engines side by side. The app needs macOS 27 and is built from source.</p>
+    <div class="code"><button class="copy" type="button" data-copy="gallery-run">Copy</button><pre id="gallery-run"><code>{{gallery_run}}</code></pre></div>
+    <p class="links"><a href="{{source_blob}}/Apps/DiagramGallery/README.md">Gallery guide</a> · <a href="{{source_tree}}/Apps/DiagramGallery">Source</a></p>
+    <h3 class="sub">What this page covers</h3>
+    <p>The catalogue describes {{specimen_count}} kinds of diagram. {{recipe_specimens}} of them have a recipe that turns data into a chart, {{recipe_count}} recipes in all engines together. This page draws two of those kinds, with {{comparison_count}} charts, and {{drawing_count}} diagrams from source.</p>
+    <p class="note">The list of drawings with engine versions and sizes is in <a href="manifest.json">manifest.json</a>. <a href="{{tooling_blob}}/Docs/DOCS-SITE.md">How the site is built</a></p>
+  </div>
+</section>
+</main>
+{{site_footer}}
+</body>
+</html>
