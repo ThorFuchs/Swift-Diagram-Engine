@@ -219,3 +219,10 @@ tr.wrong-row td, tr.wrong-row th { background: var(--fail-soft); }
 .foot { padding: 36px 0 48px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
 .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 .foot p { margin: 0; }
+/* On a phone a drawing gets the whole width of its card, so that a chart fits without scrolling. */
+@media (max-width: 520px) {
+  .figure { padding: 0 0 14px; overflow: hidden; }
+  .figure > :not(.canvas) { margin-left: 14px; margin-right: 14px; }
+  .figure > .canvas { border-radius: 0; padding: 8px 0; }
+  .canvas.scroll .drawing { min-width: min(var(--w, 0px), 330px); }
+}
