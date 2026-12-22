@@ -3,7 +3,7 @@
   "repository": "ThorFuchs/Swift-Diagram-Engine",
   "pathPrefix": "Swift-Diagram-Engine",
   "version": {"file": "VERSION", "pattern": "^(\\d+\\.\\d+\\.\\d+\\S*)"},
-  "pages": {"index.html": "Docs/Site/index.html", "gallery/index.html": "Docs/Site/gallery.html"},
+  "pages": {"index.html": "Docs/Site/index.html", "gallery/index.html": "Docs/Site/gallery.html", "engines/index.html": "Docs/Site/engines.html"},
   "assets": ["Docs/Site/site.css", "Docs/Site/site.js"],
   "toolingFiles": [
     {"from": "Docs/Site/favicon.svg", "to": "assets/favicon.svg"},
@@ -21,6 +21,21 @@
     {"name": "DiagramEngineCLI", "title": "diagram-engine", "root": "diagram-engine", "entry": "diagram-engine render", "platforms": "macOS, Linux"}
   ],
   "gallery": "Docs/Site/gallery.json",
+  "enginePage": "Docs/Site/engine.html",
+  "engines": [
+    {"id": "mermaid", "language": "mermaid", "title": "Mermaid", "text": "Flowcharts, sequences, timelines and many more diagram types, written as text."},
+    {"id": "plantuml", "language": "plantuml", "title": "PlantUML", "text": "UML and beyond: sequence, class and activity diagrams, mind maps and Gantt charts."},
+    {"id": "graphviz", "language": "graphviz", "title": "Graphviz", "text": "Graphs in the DOT language, laid out for you."},
+    {"id": "vegalite", "language": "vega-lite", "title": "Vega-Lite", "text": "Statistical charts from a JSON grammar of graphics."},
+    {"id": "echarts", "language": "echarts", "title": "ECharts", "text": "Business charts from a JSON option object."},
+    {"id": "antv", "language": "g2", "title": "AntV G2", "text": "Expressive charts from a JSON G2 specification."},
+    {"id": "plot", "language": "observable-plot", "title": "Observable Plot", "text": "Marks, scales and transforms in the style of Observable Plot, from JSON."},
+    {"id": "composition", "language": "composition", "title": "Composition", "text": "Cards, boards and figures from a JSON request."},
+    {"id": "temporal", "language": "temporal", "title": "Temporal", "text": "Calendars for a day, a week, a month, a quarter or a year."},
+    {"id": "color", "language": "color", "title": "Colour", "text": "Swatches, palettes, contrast and theme matrices."},
+    {"id": "typography", "language": "typography", "title": "Typography", "text": "Alphabets, type scales, code charts and glyph anatomy of exact font faces."},
+    {"id": "map", "language": "map", "title": "Maps", "text": "World, country and regional maps on Natural Earth data."}
+  ],
   "quickStart": {
     "package": "Examples/QuickStart",
     "programs": {"RenderDiagram": ["flow"], "ProjectData": ["grouped-column", "stacked-absolute-column"]}

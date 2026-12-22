@@ -11,6 +11,9 @@ a project repository):
     gallery/data/                    one dataset on every engine, view and theme:
                                      drawings and projected specifications
     gallery/manifest.json            what was drawn, from what, by which engine
+    engines/                         one page per engine: every example of the
+                                     gallery app, cut from the engine's overview
+                                     image, and manifest.json
     quickstart/, examples/           what the programs wrote, and their input
     assets/                          identity and icon
     build-info.json                  version, tag, commits and every route
@@ -24,6 +27,7 @@ Docs/Site/site.json configures the content; Docs/DOCS-SITE.md explains it.
 Adapted from Scripts/Docs/site.py of Swift Math Engine (Apache-2.0).
 """
 import argparse
+import concurrent.futures
 import datetime
 import glob
 import html
@@ -32,6 +36,9 @@ import os
 import re
 import shutil
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sheets  # noqa: E402 - beside this script
 
 PLATFORMS = [('macOS', 'macOS'), ('iOS', 'iOS'), ('visionOS', 'visionOS'), ('linux', 'Linux')]
 REACH = {'documentStyle': 'Full', 'source': 'Written into source', 'appearance': 'Light or dark', 'none': 'None'}
@@ -206,7 +213,8 @@ def platform_state(backend, platform, evidence):
     return 'linked', 'Linked', None
 
 
-def capability_rows(backends, evidence):
+def capability_rows(backends, evidence, pages=None):
+    """`pages` maps a language to the link to its engine page."""
     rows, notes = [], []
     for backend in backends:
         cells = []
@@ -222,7 +230,7 @@ def capability_rows(backends, evidence):
         rows.append(
             f'<tr><th scope="row">{esc(backend["displayName"])}<small><code>{esc(backend["language"])}</code> · '
             f'<a href="https://github.com/ThorFuchs/{esc(backend["package"])}">{esc(backend["package"])}</a></small>'
-            f'<small>{esc(backend.get("engineVersion") or "")}</small></th>' + ''.join(cells)
+            f'<small>{esc(backend.get("engineVersion") or "")}</small>{(pages or {}).get(backend["language"], "")}</th>' + ''.join(cells)
             + f'<td>{esc(" + ".join(x.upper() for x in backend["outputs"]))}</td>'
               f'<td>{"Yes" if backend["dark"] else "No"}</td><td>{REACH[backend["themeReach"]]}</td><td>{reasons}</td></tr>')
     return rows, notes
@@ -245,6 +253,8 @@ class Site:
         self.flags = {args.mode}
         self.routes = {}
         self.root = ''
+        self.page = ''
+        self.written = []
         self.used = set()
 
     # -- Inputs ---------------------------------------------------------------
@@ -334,6 +344,85 @@ class Site:
                 self.quick[name] = self.place_drawing(f'quickstart/{name}', f'quickstart/{name}', id=f'quickstart-{name}',
                                                       input=f'{self.config["quickStart"]["package"]}/Sources/{program}/main.swift')
         self.values['quickstart_path'] = self.config['quickStart']['package']
+
+    # -- Engines --------------------------------------------------------------
+    def overviews(self):
+        """Every example of the gallery app, from the overview image of its engine."""
+        backends = {b['language']: b for b in self.manifest['backends']}
+        self.engines = [dict(e) for e in self.config['engines']]
+        listed, found = sorted(e['id'] for e in self.engines), sheets.engines_in(self.source)
+        if listed != found:
+            raise SiteError(f'site.json lists the engines {", ".join(listed)}, the source has examples for {", ".join(found) or "none"}')
+
+        def cut(engine):
+            name = engine['id']
+            sheet = self.place(f'overviews/{name}.jpg', f'engines/{name}/overview.jpg')
+            engine['chapters'] = sheets.read_chapters(self.source, name)
+            engine['count'] = sum(len(c['examples']) for c in engine['chapters'])
+            engine['thumbnail'] = sheets.cut(sheet, engine['count'], os.path.join(self.out, 'engines', name, 'examples'))
+            engine['sheet_size'] = sheets.Layout.width, sheets.Layout(engine['count']).height
+            engine['backend'] = backends[engine['language']]
+        try:
+            with concurrent.futures.ThreadPoolExecutor() as pool:
+                list(pool.map(cut, self.engines))
+        except sheets.SheetError as error:
+            raise SiteError(str(error)) from None
+        for engine in self.engines:
+            index = 0
+            for position, chapter in enumerate(engine['chapters'], 1):
+                chapter['anchor'] = f'c{position}-' + re.sub(r'[^a-z0-9]+', '-', chapter['title'].lower()).strip('-')
+                for example in chapter['examples']:
+                    index += 1
+                    example['thumbnail'] = f'engines/{engine["id"]}/examples/{index:03}.webp'
+        self.values['engine_count'] = number_word(len(self.engines))
+        self.values['example_count'] = f'{sum(e["count"] for e in self.engines):,}'
+
+    def engine_cards(self, detailed):
+        parts = []
+        for engine in self.engines:
+            base, (width, height) = f'{self.root}engines/{engine["id"]}/', sheets.CARD_SIZE
+            text = f'<span class="abstract">{esc(engine["text"])}</span>' if detailed else ''
+            parts.append(
+                f'      <li><a href="{base}"><img src="{base}examples/card.webp" width="{width}" height="{height}" alt="" loading="lazy">'
+                f'<span class="label"><strong>{esc(engine["title"])}</strong>{text}'
+                f'<span class="meta">{engine["count"]} examples in {len(engine["chapters"])} groups</span></span></a></li>')
+        return '\n'.join(parts)
+
+    def engine_page(self, engine):
+        base = f'{self.values["source_blob"]}/{sheets.EXAMPLES}/{engine["id"]}'
+        width, height = engine['thumbnail']
+        jump, parts = [], []
+        for chapter in engine['chapters']:
+            tiles = []
+            for example in chapter['examples']:
+                tier = f'<span class="meta">{esc(example["tier"].capitalize())}</span>' if example.get('tier') else ''
+                tiles.append(
+                    f'        <li><a href="{base}/{esc(example["file"])}"><img src="{self.root}{example["thumbnail"]}" width="{width}" '
+                    f'height="{height}" alt="{esc(example["summary"])}" loading="lazy"><span>{esc(example["title"])}{tier}</span></a></li>')
+            summary = f'\n      <p class="note">{esc(chapter["summary"])}</p>' if chapter['summary'] else ''
+            jump.append(f'<li><a href="#{chapter["anchor"]}">{esc(chapter["title"])}</a></li>')
+            parts.append(f'    <section class="chapter" id="{chapter["anchor"]}" aria-labelledby="{chapter["anchor"]}-title">\n'
+                         f'      <h3 id="{chapter["anchor"]}-title">{esc(chapter["title"])}</h3>{summary}\n      <ul class="tiles">\n'
+                         + '\n'.join(tiles) + '\n      </ul>\n    </section>')
+        backend, place = engine['backend'], self.engines.index(engine)
+        around = [f'<a href="../{e["id"]}/">{label} {esc(e["title"])}</a>' for e, label in
+                  ((self.engines[place - 1], 'Previous:'), (self.engines[(place + 1) % len(self.engines)], 'Next:'))]
+        return {
+            'engine_title': esc(engine['title']), 'engine_text': esc(engine['text']), 'engine_id': engine['id'],
+            'engine_examples': str(engine['count']), 'engine_groups': str(len(engine['chapters'])),
+            'engine_package': esc(backend['package']), 'engine_language': esc(backend['language']),
+            'engine_version': esc(backend.get('engineVersion') or ''),
+            'engine_sheet_width': str(engine['sheet_size'][0]), 'engine_sheet_height': str(engine['sheet_size'][1]),
+            'engine_jump': ''.join(jump), 'engine_chapters': '\n'.join(parts), 'engine_neighbours': ' · '.join(around),
+        }
+
+    def engine_pages(self):
+        template = read(os.path.join(self.tooling, self.config['enginePage']))
+        self.root = '../../'
+        for engine in self.engines:
+            self.page, values = f'engines/{engine["id"]}/', self.engine_page(engine)
+            page = render_template(template, self.flags, lambda key: values[key] if key in values else self.value(key))
+            self.write_page(f'engines/{engine["id"]}/index.html', page)
 
     # -- DocC archives --------------------------------------------------------
     def docc(self):
@@ -535,7 +624,8 @@ class Site:
         return '\n'.join(parts)
 
     def capabilities(self):
-        rows, notes = capability_rows(self.manifest['backends'], self.evidence)
+        rows, notes = capability_rows(self.manifest['backends'], self.evidence, {
+            e['language']: f'<small><a href="engines/{e["id"]}/">{e["count"]} examples</a></small>' for e in self.engines})
         head = ''.join(f'<th scope="col">{x}</th>' for x in
                        ['Engine', *(name for _, name in PLATFORMS), 'Output', 'Dark', 'Themes', 'Limits'])
         table = f'<table class="capabilities"><thead><tr>{head}</tr></thead><tbody>\n' + '\n'.join(rows) + '\n</tbody></table>'
@@ -584,6 +674,7 @@ class Site:
         pages = {'architecture': self.architecture, 'source_examples': self.source_examples, 'comparisons': self.comparisons,
                  'chooser': self.chooser, 'gallery_examples': lambda: self.cards('gallery'),
                  'theme_examples': lambda: self.cards('theme'), 'site_header': self.site_header,
+                 'engine_cards': lambda: self.engine_cards(True), 'engine_strip': lambda: self.engine_cards(False),
                  'site_footer': self.site_footer, 'preview_banner': self.preview_banner}
         return pages[key]() if key in pages else None
 
@@ -630,6 +721,9 @@ class Site:
         })
 
     # -- Shared page parts ----------------------------------------------------
+    def current(self, folder):
+        return ' aria-current="page"' if self.page.startswith(folder) else ''
+
     def site_header(self):
         r = self.root
         home = r or './'
@@ -644,7 +738,8 @@ class Site:
       <a href="{r}#get-started">Get started</a>
       <a href="{r}#capabilities">Capabilities</a>
       <a href="{r}#platforms">Platforms</a>
-      <a href="{r}gallery/"{' aria-current="page"' if r else ""}>Gallery</a>
+      <a href="{r}engines/"{self.current("engines/")}>Engines</a>
+      <a href="{r}gallery/"{self.current("gallery/")}>Gallery</a>
       <a href="{r}#reference">API reference</a>
       <a href="{self.repo_url}">GitHub</a>
     </nav>
@@ -679,22 +774,35 @@ class Site:
         self.drawings()
         self.dataset()
         self.quickstart()
+        self.overviews()
         self.input_values()
         self.capabilities()
         for target, template in self.config['pages'].items():
-            self.root = '../' * target.count('/')
+            self.root, self.page = '../' * target.count('/'), target
             page = render_template(read(os.path.join(self.tooling, template)), self.flags, self.value)
-            # Code that is wider than the page scrolls; the keyboard must reach it.
-            write(os.path.join(self.out, target), re.sub(r'<pre(?![^>]*tabindex)', '<pre tabindex="0"', page))
+            self.write_page(target, page)
+        self.engine_pages()
         unused = [e for e in self.entries if e not in self.used]
         if unused:
             raise SiteError(f'gallery.json has drawings that no page shows: {", ".join(unused)}')
-        self.root = self.prefix
+        self.root, self.page = self.prefix, ''
         write(os.path.join(self.out, '404.html'), not_found_page(self))
         self.records()
 
+    def write_page(self, target, page):
+        # Code that is wider than the page scrolls; the keyboard must reach it.
+        write(os.path.join(self.out, target), re.sub(r'<pre(?![^>]*tabindex)', '<pre tabindex="0"', page))
+        self.written.append(target)
+
     def records(self):
         a = self.args
+        write(os.path.join(self.out, 'engines', 'manifest.json'), json.dumps({
+            'commit': self.info['commit'], 'reproduce': 'swift run diagram-gallery-overview', 'engines': [{
+                'id': e['id'], 'language': e['language'], 'engine': e['backend'].get('engineVersion'),
+                'overview': f'engines/{e["id"]}/overview.jpg', 'width': e['sheet_size'][0], 'height': e['sheet_size'][1],
+                'examples': [{'title': x['title'], 'file': f'{sheets.EXAMPLES}/{e["id"]}/{x["file"]}', 'thumbnail': x['thumbnail']}
+                             for c in e['chapters'] for x in c['examples']]} for e in self.engines],
+        }, indent=2, ensure_ascii=False) + '\n')
         write(os.path.join(self.out, 'gallery', 'manifest.json'), json.dumps({
             'commit': self.info['commit'], 'drawnOn': self.info['platform'], 'swift': self.info['swift'],
             'reproduce': 'python3 Scripts/Docs/inputs.py --out DIR', 'drawings': self.files,
@@ -704,7 +812,7 @@ class Site:
             'project': self.config['title'], 'repository': self.config['repository'], 'mode': a.mode,
             'version': self.version, 'tag': a.tag or None, 'commit': a.sha, 'releaseURL': a.release_url or None,
             'releaseDate': a.release_date or None, 'toolingCommit': a.tooling_sha, 'drawingsCommit': self.info['commit'],
-            'built': a.build_time, 'pathPrefix': self.prefix, 'pages': list(self.config['pages']),
+            'built': a.build_time, 'pathPrefix': self.prefix, 'pages': self.written,
             'modules': {m['name']: m['route'] for m in self.modules},
             'articles': {k: v for k, v in sorted(self.routes.items()) if '/' in k},
             'platforms': {b['language']: {name: platform_state(b, p, self.evidence)[0] for p, name in PLATFORMS}

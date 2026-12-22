@@ -34,7 +34,7 @@ on:
       - 'Examples/QuickStart/**'
       - 'Examples/SiteGallery/**'
       - 'Examples/DatasetClient/**'
-      - 'Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/**'
+      - 'Apps/DiagramGallery/Sources/**'
       - 'Tests/DiagramProjectionTests/Fixtures/sales-by-channel/**'
       - 'Package.swift'
       - '.github/workflows/docs-site.yml'
@@ -69,7 +69,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Tests of the site scripts
-        run: python3 Scripts/Docs/test_docs_site.py
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends python3-pil
+          python3 Scripts/Docs/test_docs_site.py
       - id: plan
         name: Release, tag and commit
         env:
@@ -117,10 +119,13 @@ jobs:
           echo "exit status $status"
           test "$status" -le 1
           test -s linux/manifest.json
+          cp tooling/Examples/SiteGallery/Package.resolved linux/
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: docs-site-linux
-          path: linux/manifest.json
+          path: |
+            linux/manifest.json
+            linux/Package.resolved
           retention-days: 14
 
       - id: native
@@ -161,9 +166,16 @@ jobs:
           path: source
           ref: ${{ needs.resolve.outputs.sha }}
           persist-credentials: false
+      # The Mac may wait hours for a runner. It builds with the versions the Linux job
+      # resolved, whatever a dependency has released since.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: docs-site-linux
+          path: linux
       - name: Run the native examples, check PDFs and extract symbols
         run: |
           test "$(git -C source rev-parse HEAD)" = "$SHA"
+          cp linux/Package.resolved source/Package.resolved
           xcodebuild -version
           python3 tooling/Scripts/Docs/inputs.py --source source --out native/inputs --scratch-path "$RUNNER_TEMP/clients"
           python3 source/Scripts/CI/doc-examples.py --scratch-path "$RUNNER_TEMP/clients"
@@ -225,8 +237,9 @@ jobs:
           test "$CACHED" != true || test "$HIT" = true
           test "$(git -C source rev-parse HEAD)" = "$SHA"
           python3 tooling/Scripts/Docs/native.py prepare "$KEY" "$MODE" "$SHA"
-      - name: Install Swift 6.4.2 for DocC
+      - name: Install Swift 6.4.2 for DocC and Pillow for the engine pages
         run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends python3-pil
           curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
           echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> "$GITHUB_PATH"
       # Everything the pages show, to work on them without a Mac.
