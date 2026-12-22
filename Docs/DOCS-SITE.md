@@ -1,6 +1,7 @@
 # The documentation site
 
-One static site: a landing page, a visual gallery and the DocC documentation of
+One static site: a landing page, a page per engine with all its examples, a visual
+gallery and the DocC documentation of
 every product. Its address is
 `https://thorfuchs.github.io/Swift-Diagram-Engine/`. It publishes only **the newest
 stable release**, built from that release's tag. Pull requests get a checked
@@ -12,6 +13,7 @@ preview, marked as such, which is never published.
 | `<Module>/documentation/…/` | DocC of each product and the command line | catalogues and symbol graphs of the documented commit |
 | `gallery/drawings/`, `gallery/data/` | SVG, PDF and projected specifications | drawn by the documented commit |
 | `gallery/manifest.json` | each drawing's input, engine version, theme, size and files | the build |
+| `engines/` | every example of the gallery app, one page and one overview image per engine | drawn by the documented commit's `Apps/DiagramGallery` |
 | `quickstart/`, `examples/` | output of the two programs; input files to download | `Examples/QuickStart`, fixtures |
 | `build-info.json` | version, commits, routes, platform states, dependencies | the build |
 
@@ -67,6 +69,26 @@ limits come from `DiagramRegistry.standardCapabilities`. *Drawn* appears only wh
 this build drew: macOS in the native inputs, Linux in a fresh probe. iOS and
 visionOS are compiled by `ci.yml` and shown as *Linked*.
 
+## Engine pages
+
+`engines/<id>/` shows all examples of an engine. Nothing on it is maintained by hand:
+
+1. On the Mac, `inputs.py` runs `swift run diagram-gallery-overview` in the documented
+   commit's `Apps/DiagramGallery`. It writes one image per engine and fails if an example
+   does not draw. The first run after a change to sources or examples draws all of
+   them; later runs take the cached inputs.
+2. `Scripts/Docs/sheets.py` reads the examples' manifests, cuts each image into its
+   fields and writes a WebP picture per example. It needs Pillow
+   (`python3-pil` on Ubuntu). An image that does not have the size its manifest asks
+   for, or has an empty field, stops the build.
+3. `site.py` fills `Docs/Site/engine.html` with the groups, titles and links to the sources.
+
+New or changed examples appear without a change here. A new engine needs an entry under
+`engines` in `Docs/Site/site.json`; the build fails until it has one. A change to
+the layout in `Overview.swift` must be repeated in `sheets.py`; a test compares them.
+The documented commit must contain the overview tool, so 0.4.1 and older cannot
+be rebuilt with these pages.
+
 ## Runner split
 
 Ubuntu resolves the release, probes the gallery on Linux, converts **all seven**
@@ -75,6 +97,10 @@ Xcode 27.2 is needed for the Apple renderers, PDFKit validation, SwiftUI example
 and public symbol graphs including DiagramViews. The Linux job relocates the
 graphs to the documented checkout before DocC conversion so source links point
 to that commit. Changes confined to site files skip the separate engine CI.
+
+The Linux job alone resolves the dependencies. The Mac job builds with its
+`Package.resolved`, so a renderer released while the Mac job waits for a runner
+neither mixes versions nor stops the build.
 
 Each cold build transfers the Apple inputs within the run. After site validation,
 the workflow caches those inputs by schema, Xcode version, source and example
@@ -100,8 +126,10 @@ The build fails when one of these fails:
 - In each chart of the shared dataset the bars have the heights and the order of
   the rows and stand side by side or stacked as the view says. The names and the
   unit are there.
+- Every example of the gallery app is on its engine's page with its own picture.
 - Every local link, anchor, image and DocC reference resolves below the path
-  prefix. Every external link of the pages answers. Every image has an
+  prefix. Every external link of the pages answers; links to files of the documented
+  commit are looked up in its checkout. Every image has an
   alternative text and a size.
 - Pages, DocC header and `build-info.json` state the same version and commit. A
   release's version equals its tag. No path of the build machine leaks.

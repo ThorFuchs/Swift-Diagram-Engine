@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engines · {{title}} {{version}}</title>
+<meta name="description" content="{{example_count}} examples drawn by the {{engine_count}} engines of Swift Diagram Engine {{version}}, one overview per engine.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-diagram-docs:version" content="{{package_version}}">
+<meta name="swift-diagram-docs:commit" content="{{sha}}">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{site_header}}
+{{preview_banner}}
+<main id="main">
+<section class="hero small" aria-labelledby="engines-title">
+  <div class="wrap">
+    <p class="eyebrow">Drawn by {{version}}</p>
+    <h1 id="engines-title">{{example_count}} examples, {{engine_count}} engines</h1>
+    <p class="lead">What can each engine draw? These are the examples of the Diagram Gallery app, all drawn by the engine itself while this site was built.</p>
+  </div>
+</section>
+
+<section class="band" aria-label="Engines">
+  <div class="wrap">
+    <ul class="engine-cards">
+{{engine_cards}}
+    </ul>
+    <p>To choose by platform, output format or theme support, see <a href="../#platforms">the table of engines and platforms</a>. For a chart from your own numbers, <a href="../gallery/#one-dataset">compare one dataset in three engines</a>.</p>
+    <p class="note">The list of examples and pictures is in <a href="manifest.json">manifest.json</a>. The app itself needs macOS 27: <a href="../gallery/#native">Diagram Gallery for the Mac</a>.</p>
+  </div>
+</section>
+</main>
+{{site_footer}}
+</body>
+</html>

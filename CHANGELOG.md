@@ -9,6 +9,9 @@
 - Diagram Gallery (built from the repository, not part of the package): 1,051
   examples in twelve engines, and an overview image of every engine from CI.
 - The documentation site is assembled on Linux from drawings made on macOS.
+- Documentation site: a page per engine with every example of the gallery app
+  and its overview image, 1,051 examples on twelve engines, with links to
+  their sources. The images are drawn from the documented commit during the build.
 
 ## 0.4.1 — 2026-12-22
 
