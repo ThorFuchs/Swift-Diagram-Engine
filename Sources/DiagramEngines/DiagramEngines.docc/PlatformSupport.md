@@ -9,8 +9,7 @@ A renderer is linked only on the platforms its package supports:
 | Renderers | macOS | iOS | visionOS | Linux |
 | --- | --- | --- | --- | --- |
 | Mermaid, Vega-Lite, ECharts, widget markup, composition requests | yes | yes | yes | no |
-| PlantUML, Graphviz, AntV G2, Observable Plot, temporal graphics, colour specimens, maps | yes | yes | no | no |
-| Typography | yes | yes | no | see below |
+| PlantUML, Graphviz, AntV G2, Observable Plot, temporal graphics, colour specimens, typography, maps | yes | yes | no | no |
 
 *Linked* means that the package builds with the renderer. It does not mean that
 every diagram of that language was tested on that platform. The documentation
@@ -24,9 +23,9 @@ a request for a renderer that is not there fails as unavailable with the list of
 platforms that have it. You can still validate data and write the native source
 of a chart.
 
-The typography renderer is linked on Linux, but it produces SVG only. An
-artwork also needs a PDF page, so a typography request through the registry or
-the runtime fails there. Use the SVG function of Swift-Typography-Graphics
+Typography is unavailable there too, although its package builds on Linux: it
+produces SVG only, and an artwork also needs a PDF page. Call
+`TypographyDiagramEngine.drawing(for:options:)` of Swift-Typography-Graphics
 directly when you need these drawings on Linux.
 
 ## Ask at run time

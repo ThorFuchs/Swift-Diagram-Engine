@@ -57,6 +57,19 @@ import Mermaid
 @MainActor @Test func mermaidReceivesCSSPixels() {
     #expect(MermaidDiagramEngine.variables(style, appearance: .light).fontSize == 16)
 }
+
+/// Edge labels sit on the document's background, or on the paper the appearance stands for (#27).
+@MainActor @Test func mermaidEdgeLabelsSitOnThePaper() {
+    func box(_ background: String?, _ appearance: DiagramAppearance) -> String? {
+        var style = style
+        style.background = background.flatMap(DiagramColor.init(hex:))
+        return MermaidDiagramEngine.variables(style, appearance: appearance).additional["edgeLabelBackground"]
+    }
+    #expect(box("#222D36", .dark) == "#222D36")
+    #expect(box("#F7F2E8", .light) == "#F7F2E8")
+    #expect(box(nil, .light) == "#FFFFFF")
+    #expect(box(nil, .dark) == "#000000")
+}
 #endif
 
 @Test func styleG2ThemeDefaultsYieldToTheSpecification() throws {

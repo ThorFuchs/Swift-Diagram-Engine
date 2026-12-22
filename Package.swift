@@ -61,13 +61,13 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", .upToNextMinor(from: "1.14.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.1")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.2")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.3")),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
@@ -101,7 +101,8 @@ let package = Package(
                 .product(name: "ColorGraphicsDiagrams", package: "Swift-Color-Graphics",
                          condition: .when(platforms: [.macOS, .iOS])),
                 // Typography specimens from exact Swift-Fonts faces: CoreText on Apple, HarfBuzz/FreeType on
-                // Linux (SVG only there). The adapter package declares macOS and iOS.
+                // Linux. The adapter package declares macOS and iOS. On Linux it draws SVG but no PDF, so
+                // `standardRegistrations` leaves it out there; clients and tests can still call it directly.
                 .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
                          condition: .when(platforms: [.macOS, .iOS, .linux])),
                 // Maps from the bundled Natural Earth 1:50m pack; PDF with CoreGraphics and CoreText.

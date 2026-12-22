@@ -30,7 +30,8 @@ import TemporalDiagrams
 #if canImport(ColorGraphicsDiagrams)
 import ColorGraphicsDiagrams
 #endif
-#if canImport(TypographyDiagrams)
+// Linked on Linux too, but not registered there: without CoreGraphics the adapter has no PDF and so no artwork.
+#if canImport(TypographyDiagrams) && canImport(CoreGraphics)
 import TypographyDiagrams
 import TypographyGraphics
 #endif
@@ -78,7 +79,7 @@ extension DiagramRegistry {
         // Swift-Color-Graphics is built on DiagramKit and brings its own engine.
         registrations += ColorDiagramEngine.registrations
         #endif
-        #if canImport(TypographyDiagrams)
+        #if canImport(TypographyDiagrams) && canImport(CoreGraphics)
         // Swift-Typography-Graphics brings the engine; fonts come from the native provider over the
         // Swift-Fonts runtime projection that Swift-Typography pins. If that projection cannot be read
         // the engine is left out and the runtime reports it through its capability.

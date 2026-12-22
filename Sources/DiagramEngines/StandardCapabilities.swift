@@ -68,11 +68,11 @@ extension DiagramRegistry {
                               "Sources up to 4 MiB."]),
             BackendCapability(
                 language: language("typography"), displayName: "Typography", package: "Swift-Typography-Graphics",
-                platforms: [.macOS, .iOS, .linux], outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,
+                platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,
                 limitations: ["Glyph outlines come from exact Swift-Fonts faces (reference, SHA-256, face index); no font fallback.",
                               "The native provider draws scalar profiles (glyph anatomy, glyph grid, family grid, font card, alphabet, numerals).",
                               "Drawn for a light background; the request's document style and chart size are not used.",
-                              "PDF on Apple platforms only; Linux delivers SVG."]),
+                              "Not on Linux: an artwork needs a PDF, and the package draws only SVG there (`TypographyDiagramEngine.drawing(for:options:)`)."]),
             BackendCapability(
                 language: language("map"), displayName: "Map", package: "Swift-Cartography",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,

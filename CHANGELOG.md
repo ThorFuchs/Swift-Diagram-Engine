@@ -9,6 +9,16 @@
 - Diagram Gallery (built from the repository, not part of the package): 1,051
   examples in twelve engines, and an overview image of every engine from CI.
 - The documentation site is assembled on Linux from drawings made on macOS.
+- Swift-Plot 0.1.1 and Swift-Mermaid 0.4.3 or later. Plot backgrounds fill the
+  whole drawing, legend and titles included, and default box plots are grey
+  instead of black. Mermaid labels in SVG stay complete when the reader's font
+  is wider than the measured one.
+- Mermaid: edge labels sit on the document style's background. In a dark style
+  Mermaid derived black boxes for them (#27).
+- Typography is no longer registered on Linux. It was listed as available there,
+  but every request failed because the adapter draws no PDF on Linux. The runtime
+  now reports it as unavailable with the supported platforms, as for the other
+  renderers. `TypographyDiagramEngine.drawing(for:options:)` still draws SVG (#26).
 - Documentation site: a page per engine with every example of the gallery app
   and its overview image, 1,051 examples on twelve engines, with links to
   their sources. The images are drawn from the documented commit during the build.

@@ -5,6 +5,7 @@ import CoreGraphics
 import CompositionDiagrams
 import Diagrams
 import DiagramEngines
+import DiagramProjection
 import Foundation
 import Testing
 
@@ -188,6 +189,21 @@ struct StandardEnginesTests {
             let line = ["#7a8794", "rgb(122,135,148)", "rgb(122, 135, 148)", "rgba(122,135,148,"]
             let accent = ["#0b6e75", "rgb(11,110,117)", "rgb(11, 110, 117)", "rgba(11,110,117,"]
             #expect((ink + line + accent).contains { svg.contains($0) }, "\(language) shows none of the style colors")
+        }
+    }
+
+    /// The boxes behind Mermaid's edge labels have the theme's background, never a colour Mermaid derives (#27).
+    @Test func mermaidEdgeLabelsMatchTheThemesBackground() async throws {
+        let projector = try Projector.bundled()
+        for theme in ["editorial", "midnight"] {
+            let plain = DiagramRequest(language: .mermaid, source: Self.samples[.mermaid]!)
+            let request = try projector.themedRequest(plain, theme: ["theme": theme])
+            let background = try #require(request.style?.background)
+            let svg = try #require(try await registry.render(request).svg).lowercased().replacing(" ", with: "")
+            let boxes = svg.matches(of: /\.edgelabel\{background-color:([^;}]+)/).map { String($0.output.1) }
+            #expect(!boxes.isEmpty, "\(theme): Mermaid styles the boxes")
+            let expected = [background.opaqueHex.lowercased(), "rgb(\(background.red),\(background.green),\(background.blue))"]
+            #expect(boxes.allSatisfy(expected.contains), "\(theme): \(boxes)")
         }
     }
 
