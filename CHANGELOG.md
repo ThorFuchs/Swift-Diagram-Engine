@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-22
 
+- Swift-Typography-Graphics 0.3.x (from 0.2.x): 16 of its 25 profiles draw with
+  the bundled fonts (from 6), among them pangram, waterfall, type scale, Unicode
+  block and coverage matrix. The API of this package does not change, but a
+  package that pins Swift-Typography-Graphics 0.2 itself has to move to 0.3.
+- Diagram Gallery (built from the repository, not part of the package): 1,051
+  examples in twelve engines, and an overview image of every engine from CI.
+- The documentation site is assembled on Linux from drawings made on macOS.
 - Swift-Plot 0.1.1 and Swift-Mermaid 0.4.3 or later. Plot backgrounds fill the
   whole drawing, legend and titles included, and default box plots are grey
   instead of black. Mermaid labels in SVG stay complete when the reader's font
@@ -15,9 +22,6 @@
 - Documentation site: a page per engine with every example of the gallery app
   and its overview image, 1,051 examples on twelve engines, with links to
   their sources. The images are drawn from the documented commit during the build.
-- Swift-Typography-Graphics 0.3.x: 16 of its 25 profiles draw with the bundled
-  fonts (from 6), among them pangram, waterfall, type scale, Unicode block and
-  coverage matrix.
 
 ## 0.4.1 — 2026-12-22
 
