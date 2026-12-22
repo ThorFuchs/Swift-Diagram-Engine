@@ -1,10 +1,10 @@
 # The documentation site
 
 One static site: a landing page, a visual gallery and the DocC documentation of
-every product. Its address will be
+every product. Its address is
 `https://thorfuchs.github.io/Swift-Diagram-Engine/`. It publishes only **the newest
-stable release**, built from that release's tag. Until there is one, pull
-requests get a checked preview, marked as such, which is never published.
+stable release**, built from that release's tag. Pull requests get a checked
+preview, marked as such, which is never published.
 
 | Path below `/Swift-Diagram-Engine/` | Content | Comes from |
 | --- | --- | --- |
@@ -99,6 +99,7 @@ browser by hand; there is no browser test in the workflow.
 | --- | --- | --- |
 | Pull request to `main` that touches sources, docs, examples or these scripts | the head commit | no; keeps preview and inputs for 14 days |
 | Release published: stable, not a draft or prerelease, highest version | the tag's commit | yes |
+| *Release* workflow created a stable release | the newest stable release, through Run workflow | yes |
 | Any other release | nothing, with a notice | no |
 | Run workflow, from `main` | the newest stable release | yes; fails if there is none |
 | Run workflow, from another ref | nothing; fails | no |
@@ -112,13 +113,12 @@ serves the new commit and opens the main pages.
 
 ## Turning on GitHub Pages (once, by the owner)
 
-The repository has no stable release and no Pages site yet.
-
-1. Merge the site, then publish the first stable release as `RELEASING.md` says.
-   The tag must contain `Docs/Site`, `Scripts/Docs` and the catalogues.
+1. Publish a stable release as `RELEASING.md` says. Its tag must contain
+   `Docs/Site`, `Scripts/Docs` and the catalogues; 0.4.1 is the first that does.
 2. **Settings → Pages → Source: GitHub Actions.**
 3. **Settings → Environments → `github-pages` → Deployment branches and tags:**
-   keep `main` and add the tag rule `*.*.*`. Without it the deploy job is refused.
+   keep `main`. Add the tag rule `*.*.*` if you publish releases by hand; without it
+   GitHub refuses the deploy job of such a run.
 4. If the release came first: **Actions → Documentation site → Run workflow** on
    `main`.
 5. Open the live site, compare version and commit with the release, reload a

@@ -1,15 +1,15 @@
 cff-version: 1.2.0
-message: If you use Swift-Diagrams in your work, please cite it as below.
-title: Swift-Diagrams
+message: If you use Swift-Diagram-Engine in your work, please cite it as below.
+title: Swift-Diagram-Engine
 abstract: One Swift API for the Swift diagram engines (Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and AntV G2), rendering offline into vector PDF and SVG.
 type: software
 authors:
   - given-names: Thor
     family-names: Fuchs
-repository-code: https://github.com/ThorFuchs/Swift-Diagrams
+repository-code: https://github.com/ThorFuchs/Swift-Diagram-Engine
 license: Apache-2.0
-version: 0.3.0
-date-released: 2026-12-16
+version: 0.4.1
+date-released: 2026-12-22
 keywords:
   - swift
   - swiftui
