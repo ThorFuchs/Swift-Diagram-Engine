@@ -50,6 +50,9 @@ packages of the manifest: 88 MB of checkouts and 79 MB of binary artifacts
 (VectorKit and GraphViz bridges), measured on Linux. A minimal client is
 minimal in what it links, not in what it downloads.
 
+> The revisions and the DesignTokens edges in this note are those of the first
+> build (2026-12-19). [StylesMigration.md](StylesMigration.md) has the current ones.
+
 ## Resolved revisions
 
 Identical in the engine package and in the baseline client, apart from

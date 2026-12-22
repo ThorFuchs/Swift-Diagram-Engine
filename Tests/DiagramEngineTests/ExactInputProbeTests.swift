@@ -27,7 +27,7 @@ import Testing
         #expect(throws: (any Error).self) { try value.doubleValue(policy: .exact) }
     }
 
-    /// Gap: the catalogue's `JSONValue` (Swift-DesignTokens) stores numbers
+    /// Gap: the catalogue's `JSONValue` (Swift-Styles) stores numbers
     /// as Double, so both values change before validation.
     @Test func gapCatalogValuesRoundToDouble() throws {
         let value = try JSONValue(json: Self.payload)

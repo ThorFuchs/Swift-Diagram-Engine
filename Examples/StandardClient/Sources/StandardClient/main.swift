@@ -15,6 +15,9 @@ func run() async throws {
     func save(_ name: String, _ artwork: DiagramArtwork) throws {
         try artwork.pdf.write(to: output.appendingPathComponent("\(name).pdf"))
         if let svg = artwork.svg { try Data(svg.utf8).write(to: output.appendingPathComponent("\(name).svg")) }
+        #if canImport(CoreGraphics)
+        try artwork.png().write(to: output.appendingPathComponent("\(name).png"))
+        #endif
         print("\(name): \(artwork.engineVersion) \(artwork.width)x\(artwork.height) pt, pdf \(artwork.pdf.count) B")
     }
 
@@ -26,8 +29,21 @@ func run() async throws {
         print("raw-mermaid: \(error.failure)")
     }
 
-    // 2. The grouped-column specimen through catalogue, projection and the same runtime.
+    // 2. A raw source in each theme's document style, then with colours of its own, which win.
     let projector = try Projector.bundled()
+    let flowchart = "flowchart LR\n  A[Draft] -->|approved| B[Published]\n"
+    for theme in ["editorial", "midnight"] {
+        for (name, source) in [("themed", flowchart), ("override", flowchart + "  style B fill:#AA0011,color:#FFFFFF\n")] {
+            let request = try projector.themedRequest(DiagramRequest(language: .mermaid, source: source), theme: ["theme": theme])
+            do {
+                try save("\(name)-mermaid.\(theme)", try await runtime.render(request))
+            } catch let error as DiagramRenderError {
+                print("\(name)-mermaid.\(theme): \(error.failure)")
+            }
+        }
+    }
+
+    // 3. The grouped-column specimen through catalogue, projection and the same runtime.
     let selector = ProfileSelector("keyed-measures/bar/grouped-column")!
     let specimen = projector.catalog.specimens(for: selector).first!
     for engine in projector.engines(for: selector) {

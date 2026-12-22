@@ -35,13 +35,18 @@ jobs:
   apple:
     name: Apple platforms / Xcode 27.2
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Before the candidates: the baseline must resolve released packages only.
+      - name: Baseline clients (before Swift-Styles)
+        run: Scripts/CI/compare-baseline.sh baseline f6b13f5e344cc0aa66861aa5ec96cd58510ff067 "$RUNNER_TEMP/compare"
+      - name: Provider candidates until their release
+        run: Scripts/CI/provider-candidates.sh "$RUNNER_TEMP/candidates"
       - name: Toolchain and manifest
         run: |
           mkdir -p evidence-out
@@ -49,6 +54,7 @@ jobs:
           swift package dump-package > evidence-out/dump-package.json
           swift package show-dependencies --format json > evidence-out/dependencies.json
           cp Package.resolved evidence-out/Package.resolved
+          python3 Scripts/CI/check-package-graph.py < evidence-out/dependencies.json | tee evidence-out/packages.txt
       - name: Test macOS
         run: swift test 2>&1 | tee evidence-out/test-macos.log
       - name: CLI
@@ -66,9 +72,17 @@ jobs:
             --parameters $F/parameters.json --theme editorial --format pdf --output evidence-out/cli-sales-grouped.pdf
           test -s evidence-out/cli-sales-grouped.pdf
           set +e; $CLI render - --language g9 < /tmp/flow.mmd; echo "exit $? for an unregistered language" | tee -a evidence-out/capabilities-macos.txt
-      - name: External clients
+      - name: Same tokens and drawings as before Swift-Styles
+        if: "!cancelled()"
         run: |
-          (cd Examples/CoreClient && swift run -c release CoreClient) | tee evidence-out/core-client.txt
+          status=0
+          Scripts/CI/compare-baseline.sh candidate "$RUNNER_TEMP/compare" | tee evidence-out/compare.txt || status=1
+          cp -R "$RUNNER_TEMP/compare/baseline" "$RUNNER_TEMP/compare/candidate" evidence-out/
+          exit $status
+      - name: External clients
+        if: "!cancelled()"
+        run: |
+          (cd Examples/CoreClient && swift run -c release CoreClient && swift run -c release DiagramsClient) | tee evidence-out/core-client.txt
           (cd Examples/StandardClient && swift build -c release)
           # Run the standard client from a copy outside the source checkout,
           # with the build folder moved away, so resources load from bundles.
@@ -127,16 +141,25 @@ jobs:
           echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
       - name: Native font backends (Swift-Typography on Linux)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
+      # Before the candidates: the baseline must resolve released packages only.
+      - name: Baseline clients (before Swift-Styles)
+        run: Scripts/CI/compare-baseline.sh baseline f6b13f5e344cc0aa66861aa5ec96cd58510ff067 "$RUNNER_TEMP/compare"
+      - name: Provider candidates until their release
+        run: Scripts/CI/provider-candidates.sh "$RUNNER_TEMP/candidates"
       - name: Test
         run: |
           mkdir -p evidence-out
           swift --version | tee evidence-out/toolchain.txt
+          swift package show-dependencies --format json > evidence-out/dependencies.json
+          python3 Scripts/CI/check-package-graph.py < evidence-out/dependencies.json | tee evidence-out/packages.txt
           swift test 2>&1 | tee evidence-out/test-linux.log
           swift run diagram-engine capabilities | tee evidence-out/capabilities-linux.txt
           (cd Examples/StandardClient && swift run StandardClient /tmp) | tee evidence-out/standard-client-linux.txt
           F=$PWD/Tests/DiagramProjectionTests/Fixtures/sales-by-channel
           (cd Examples/DatasetClient && swift run DatasetClient $F/data.json $F/context.json --additive yes \
             --parameters $F/parameters.json) | tee evidence-out/dataset-client-linux.txt
+          (cd Examples/CoreClient && swift run DiagramsClient) | tee evidence-out/diagrams-client-linux.txt
+          Scripts/CI/compare-baseline.sh candidate "$RUNNER_TEMP/compare" | tee evidence-out/compare.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -177,6 +200,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Provider candidates until their release
+        run: ../../Scripts/CI/provider-candidates.sh "$RUNNER_TEMP/candidates"
       - run: swift build
       - name: Draw every example and every projection through the engine
         run: swift test

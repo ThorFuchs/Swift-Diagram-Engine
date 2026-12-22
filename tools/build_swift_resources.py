@@ -32,7 +32,7 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 OVERLAYS = [ROOT / "catalog/typography-w1"]
 
 # The DTCG style inputs under contracts/design/ are not bundled here: the
-# resolver and its candidate themes ship in Swift-DesignTokens, which this
+# resolver and its candidate themes ship in Swift-Styles, which this
 # module depends on.
 
 

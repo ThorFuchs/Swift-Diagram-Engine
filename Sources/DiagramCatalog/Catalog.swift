@@ -2,7 +2,7 @@
 import Foundation
 
 /// The engine-independent diagram catalogue: taxonomy, engine scope,
-/// and specimens with their JSON Schemas. Style comes from Swift-DesignTokens.
+/// and specimens with their JSON Schemas. Style comes from Swift-Styles.
 public struct Catalog: Sendable {
     public var taxonomy: Taxonomy
     public var engineScope: EngineScope

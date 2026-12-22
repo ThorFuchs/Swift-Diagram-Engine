@@ -13,6 +13,10 @@ let package = Package(
             .product(name: "Diagrams", package: "Swift-Diagram-Engine"),
             .product(name: "DiagramRuntime", package: "Swift-Diagram-Engine"),
         ]),
+        // The same without the runtime: only the request, artwork and registry types.
+        .executableTarget(name: "DiagramsClient", dependencies: [
+            .product(name: "Diagrams", package: "Swift-Diagram-Engine"),
+        ]),
     ],
     swiftLanguageModes: [.v6]
 )

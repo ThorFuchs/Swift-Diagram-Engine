@@ -27,7 +27,7 @@ struct StyleList: View {
             } header: {
                 Text("Document style")
             } footer: {
-                Text("A theme from Swift-DesignTokens, resolved by the engine into one document style. Every request of the gallery carries it, so the examples, the playground and the home page draw with it too.")
+                Text("A theme from Swift-Styles, resolved by the engine into one document style. Every request of the gallery carries it, so the examples, the playground and the home page draw with it too.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

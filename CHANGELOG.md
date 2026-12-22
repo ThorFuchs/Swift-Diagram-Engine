@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `DesignTokens` comes from Swift-Styles 0.1.x (trait `FontResolution`) instead
+  of Swift-DesignTokens. `DiagramCatalog` re-exports it as before; no public
+  declaration and no drawing changes. Needs Swift-DiagramKit 0.3.2 and
+  Swift-Composition-Graphics 0.2.x. A package graph can't contain both token
+  packages, so a host that links Swift-DesignTokens itself moves to
+  Swift-Styles with this update; see [Docs/StylesMigration.md](Docs/StylesMigration.md).
 - Swift-Plot 0.1.1 and Swift-Mermaid 0.4.3 or later. Plot backgrounds fill the
   whole drawing, legend and titles included, and default box plots are grey
   instead of black. Mermaid labels in SVG stay complete when the reader's font
