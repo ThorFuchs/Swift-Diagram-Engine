@@ -168,7 +168,7 @@ in their section and are hidden while the list is narrowed to one tier.
 | ECharts | 26 | 161 |
 | AntV G2 | 32 | 142 |
 | Observable Plot | 25 | 129 |
-| Typography | 6 | 28 |
+| Typography | 15 | 59 |
 
 All of them are written by us with invented data. The galleries on the upstream
 websites only served as a list of forms to cover.

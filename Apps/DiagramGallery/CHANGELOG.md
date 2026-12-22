@@ -5,10 +5,10 @@
 - Overview images: `swift run diagram-gallery-overview` writes one JPEG per
   engine with every example of its catalogue. CI keeps them as the artifact
   `engine-overviews`.
-- Many more examples: 1,020 in twelve engines, from 611. Mermaid has 120,
+- Many more examples: 1,051 in twelve engines, from 611. Mermaid has 120,
   PlantUML 98, Graphviz 68, Vega-Lite 122, ECharts 161, AntV G2 142 (with
   funnel and candlestick as new types), Observable Plot 129 in 25 types (from
-  12 files without sections), Typography 28 in 6 types (from 4) and Maps 35.
+  12 files without sections), Typography 59 in 15 types (from 4) and Maps 35.
 - A diagram type can list variations after its three tiers: other forms of the
   type, without a tier. `sync-examples.py` and `check-examples.py` accept them.
 - Plot and Typography are copied from their repositories' `Examples/Catalog`
