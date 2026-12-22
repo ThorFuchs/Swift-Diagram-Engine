@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Mermaid: edge labels sit on the document style's background. In a dark style
+  Mermaid derived black boxes for them (#27).
+- Typography is no longer registered on Linux. It was listed as available there,
+  but every request failed because the adapter draws no PDF on Linux. The runtime
+  now reports it as unavailable with the supported platforms, as for the other
+  renderers. `TypographyDiagramEngine.drawing(for:options:)` still draws SVG (#26).
 - Documentation site (#24) with a visual gallery (#23): DocC catalogues for all
   six library products and the command line, a landing page with a quick start
   and a capability table, and a gallery that compares one dataset across

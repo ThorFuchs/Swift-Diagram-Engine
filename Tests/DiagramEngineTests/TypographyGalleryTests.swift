@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Typography Integration Wave 1 (#10): the four shared gallery requests through the standard
 // registry and runtime, drawn by TypographyDiagrams with the native Swift-Typography provider.
-// Runs wherever the adapter is linked (macOS, iOS, Linux); PDF only on Apple platforms.
+// On Apple platforms through the runtime. On Linux the runtime reports the language as unavailable (#26) and
+// the tests draw the SVG with the adapter itself.
 import DiagramCatalog
 import DiagramEngines
 import DiagramProjection
@@ -35,7 +36,14 @@ struct TypographyGalleryTests {
         ("source-sans-3-grid.typography.json", "typography.repertoire.glyph-grid", sourceSans, 480, 388.256),
     ]
 
-    var linked: Bool { DiagramRegistry.standard().descriptor(for: Self.language) != nil }
+    /// Whether this build can draw the specimens at all: through the registry, or as SVG with the adapter.
+    var drawable: Bool {
+        #if !canImport(Darwin) && canImport(TypographyDiagrams)
+        true
+        #else
+        DiagramRegistry.standard().descriptor(for: Self.language) != nil
+        #endif
+    }
 
     @Test func routesTheTypographyLanguage() throws {
         let capability = try #require(DiagramRegistry.standardCapabilities.first { $0.language == Self.language })
@@ -50,13 +58,13 @@ struct TypographyGalleryTests {
     }
 
     @Test func drawsTheFourSharedSpecimensNatively() async throws {
-        guard linked else { return }
+        guard drawable else { return }
         let runtime = DiagramRuntime.standard()
         for cell in Self.cells {
             let source = try String(contentsOf: Self.examples.appendingPathComponent(cell.file), encoding: .utf8)
+            #if canImport(Darwin)
             let language = try #require(runtime.registry.language(forFileName: cell.file))
             let request = DiagramRequest(language: language, source: source)
-            #if canImport(Darwin)
             let artwork = try await runtime.render(request)
             #expect(artwork.pdf.starts(with: Data("%PDF".utf8)), "\(cell.file)")
             #expect(artwork.width == cell.width && artwork.height == cell.height, "\(cell.file)")
@@ -65,11 +73,13 @@ struct TypographyGalleryTests {
                     runtime.registry.descriptor(for: language)?.upstreamVersion == DiagramRegistry.typographyProviderVersion)
             Evidence.record("typography \(cell.file)", artwork)
             #else
-            // Linux: the adapter draws SVG; the artwork (with PDF) is an Apple capability.
-            do {
-                _ = try await runtime.render(request)
-                Issue.record("\(cell.file): a PDF artwork on Linux")
-            } catch {}
+            // Linux: the adapter draws SVG, but an artwork needs a PDF. The runtime says so up front.
+            let request = DiagramRequest(language: Self.language, source: source)
+            let reason = DiagramUnavailability.unsupportedPlatform(current: .linux, supported: [.macOS, .iOS])
+            #expect(runtime.availability(of: Self.language) == .unavailable(reason))
+            await #expect(throws: DiagramRenderError(request: request, failure: .unavailable(Self.language, reason))) {
+                try await runtime.render(request)
+            }
             let svg = try #require(try? Self.linuxSVG(source))
             #endif
             #expect(svg.contains("<svg"), "\(cell.file)")
@@ -78,7 +88,7 @@ struct TypographyGalleryTests {
     }
 
     @Test func aWrongFaceHashIsNeverSubstituted() async throws {
-        guard linked else { return }
+        guard drawable else { return }
         let source = try String(contentsOf: Self.examples.appendingPathComponent("source-sans-3-anatomy.typography.json"),
                                 encoding: .utf8).replacingOccurrences(of: Self.sourceSans, with: Self.cascadia)
         #if canImport(Darwin)
@@ -92,7 +102,7 @@ struct TypographyGalleryTests {
     }
 
     @Test func aDocumentStyleIsRejectedNotIgnored() async throws {
-        guard linked else { return }
+        guard drawable else { return }
         let source = try String(contentsOf: Self.examples.appendingPathComponent("cascadia-mono-grid.typography.json"),
                                 encoding: .utf8)
         let request = DiagramRequest(language: Self.language, source: source, style: DiagramStyle())
@@ -120,7 +130,7 @@ struct TypographyGalleryTests {
             for theme in themes {
                 let themed = try projector.themedRequest(plain, theme: ["theme": theme])
                 #expect(themed == plain, "\(cell.file) in \(theme)")
-                guard linked else { continue }
+                guard drawable else { continue }
                 #if canImport(Darwin)
                 let artwork = try await DiagramRegistry.standard().render(themed)
                 #expect(artwork.width == cell.width && artwork.height == cell.height, "\(cell.file) in \(theme)")
@@ -129,7 +139,7 @@ struct TypographyGalleryTests {
                 drawings.insert(try Self.linuxSVG(themed.source))
                 #endif
             }
-            if linked { #expect(drawings.count == 1, "\(cell.file): one drawing in every theme") }
+            if drawable { #expect(drawings.count == 1, "\(cell.file): one drawing in every theme") }
         }
     }
 
@@ -183,11 +193,11 @@ struct TypographyGalleryTests {
             let projection = try await projector.project(Self.input(json, projector: projector), engine: Self.engine)
             #expect(projection.specimen == cell.profile && projection.engine == Self.engine, "\(cell.file)")
             #expect(try JSONValue(json: projection.request.source) == json, "\(cell.file): projected source")
-            let raw = DiagramRequest(language: try #require(registry.language(forFileName: cell.file)), source: source)
+            let raw = DiagramRequest(language: registry.language(forFileName: cell.file) ?? Self.language, source: source)
             var expected = raw
             expected.source = projection.request.source
             #expect(projection.request == expected, "\(cell.file): language, appearance, size and style as raw")
-            guard linked else { continue }
+            guard drawable else { continue }
             let drawnRaw = try await Self.draw(raw)
             let drawnProjected = try await Self.draw(projection.request)
             #expect(drawnRaw.svg == drawnProjected.svg, "\(cell.file): identical drawing")
@@ -276,7 +286,7 @@ struct TypographyGalleryTests {
             data["font"] = .object(font)
             input.data = .object(data)
             let projection = try await projector.project(input, engine: Self.engine)
-            guard linked else { continue }
+            guard drawable else { continue }
             await #expect(throws: (any Error).self, "\(cell.file): no substitution") {
                 _ = try await Self.draw(projection.request)
             }
@@ -300,7 +310,7 @@ struct TypographyGalleryTests {
             }
             input.data = .object(data)
             let projection = try await projector.project(input, engine: Self.engine)
-            guard linked else { continue }
+            guard drawable else { continue }
             if grid {
                 let drawn = try await Self.draw(projection.request)
                 #expect(drawn.svg.contains("<svg"), "\(cell.file): a valid SVG")

@@ -101,7 +101,8 @@ let package = Package(
                 .product(name: "ColorGraphicsDiagrams", package: "Swift-Color-Graphics",
                          condition: .when(platforms: [.macOS, .iOS])),
                 // Typography specimens from exact Swift-Fonts faces: CoreText on Apple, HarfBuzz/FreeType on
-                // Linux (SVG only there). The adapter package declares macOS and iOS.
+                // Linux. The adapter package declares macOS and iOS. On Linux it draws SVG but no PDF, so
+                // `standardRegistrations` leaves it out there; clients and tests can still call it directly.
                 .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",
                          condition: .when(platforms: [.macOS, .iOS, .linux])),
                 // Maps from the bundled Natural Earth 1:50m pack; PDF with CoreGraphics and CoreText.
