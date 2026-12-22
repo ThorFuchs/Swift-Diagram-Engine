@@ -87,12 +87,31 @@
       "theme": "midnight"
     },
     {
-      "id": "temporal-month",
-      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/temporal/sheet-month.temporal.json",
+      "id": "theme-order-editorial",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plantuml/sequence/simple-coffee-order.puml",
+      "language": "plantuml",
+      "title": "Ordering a flat white, editorial",
+      "alt": "The sequence diagram of a coffee order drawn with the editorial theme.",
+      "role": "theme",
+      "theme": "editorial"
+    },
+    {
+      "id": "theme-order-midnight",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/plantuml/sequence/simple-coffee-order.puml",
+      "language": "plantuml",
+      "title": "Ordering a flat white, midnight",
+      "alt": "The sequence diagram of a coffee order drawn with the midnight theme.",
+      "role": "theme",
+      "theme": "midnight"
+    },
+    {
+      "id": "temporal-quarter",
+      "file": "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/temporal/quarter.temporal.json",
       "language": "temporal",
-      "title": "A month sheet",
-      "alt": "A printed calendar sheet for one month.",
-      "role": "gallery"
+      "title": "A quarter",
+      "alt": "The calendar of October, November and December 2026 side by side, with highlighted days.",
+      "role": "gallery",
+      "size": [900, 410]
     },
     {
       "id": "map-europe",

@@ -32,6 +32,7 @@ import tempfile
 
 TOOLING = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CLIENTS = ['Examples/QuickStart', 'Examples/SiteGallery', 'Examples/DatasetClient']
+BUILT_FROM = ['Package.swift', 'Sources', 'Examples', 'Apps', 'Docs/Site', 'Docs/Identity']
 
 
 class InputError(Exception):
@@ -160,7 +161,12 @@ class Inputs:
 
     def info(self):
         commit = run(['git', '-C', self.source, 'rev-parse', 'HEAD']).stdout.strip()
-        changed = run(['git', '-C', self.source, 'status', '--porcelain', '--untracked-files=no']).stdout.strip()
+        # Only what the build reads: two documents under Docs/ differ in case alone, so
+        # a Mac checkout always reports one of them as changed.
+        changed = run(['git', '-C', self.source, 'status', '--porcelain', '--untracked-files=no', '--',
+                       *BUILT_FROM]).stdout.splitlines()
+        if changed:
+            print('changed in the source: ' + ', '.join(line[3:] for line in changed), flush=True)
         resolved = os.path.join(self.source, 'Package.resolved')
         write(os.path.join(self.out, 'inputs.json'), json.dumps({
             'commit': commit, 'modified': bool(changed),
