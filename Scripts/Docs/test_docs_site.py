@@ -32,6 +32,7 @@ resolve = load('resolve_release', 'resolve-release.py')
 native = load('native_inputs', 'native.py')
 site = load('site', 'site.py')
 check = load('check_site', 'check-site.py')
+sheets = site.sheets
 
 
 def release(tag, draft=False, prerelease=False, assets=()):
@@ -288,6 +289,62 @@ class Drawings(unittest.TestCase):
         self.assertIsNone(check.path_box('M0,0L10,10L0,20Z'))
 
 
+class Sheets(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = Path(temp.name)
+
+    def sheet(self, count, empty=None):
+        from PIL import Image
+        layout = sheets.Layout(count)
+        image = Image.new('RGB', (layout.width, layout.height), 'white')
+        for index in range(count):
+            if index != empty:
+                image.paste((index * 10, 0, 200), layout.art(index))
+        image.save(self.dir / 'sheet.jpg')
+        return self.dir / 'sheet.jpg'
+
+    def test_layout_repeats_the_app(self):
+        # Sizes the gallery app wrote on macOS.
+        for count, height in ((14, 3156), (35, 3246), (59, 5306), (68, 3028), (120, 5182), (161, 6618)):
+            self.assertEqual(sheets.Layout(count).height, height)
+
+    def test_layout_constants_match_the_app(self):
+        code = (Path(HERE).parents[1] / sheets.GALLERY / 'Sources/DiagramGallery/Overview.swift').read_text()
+        for line in ('static let width = 3600', 'margin: CGFloat = 48, gap: CGFloat = 20, padding: CGFloat = 14',
+                     'header: CGFloat = 80, captionHeight: CGFloat = 36', 'case ...16: 4', 'case ...60: 6', 'default: 9'):
+            self.assertIn(line, code)
+
+    def test_every_field_becomes_its_own_picture(self):
+        from PIL import Image
+        size = sheets.cut(self.sheet(14), 14, self.dir / 'out')
+        self.assertEqual(len(list((self.dir / 'out').glob('[0-9]*.webp'))), 14)
+        for index in (0, 5, 13):
+            with Image.open(self.dir / 'out' / f'{index + 1:03}.webp') as picture:
+                self.assertEqual(picture.size, size)
+                self.assertAlmostEqual(picture.convert('RGB').getpixel((9, 9))[0], index * 10, delta=8)
+
+    def test_sheet_for_another_catalogue_or_with_an_empty_field_fails(self):
+        with self.assertRaisesRegex(sheets.SheetError, '17 examples need'):
+            sheets.cut(self.sheet(14), 17, self.dir / 'a')
+        with self.assertRaisesRegex(sheets.SheetError, 'field 4 is empty'):
+            sheets.cut(self.sheet(14, empty=3), 14, self.dir / 'b')
+
+    def test_examples_come_in_the_order_of_the_app(self):
+        folder = self.dir / sheets.EXAMPLES / 'demo'
+        folder.mkdir(parents=True)
+        for name in 'abcd':
+            (folder / name).write_text(name)
+        entries = [{'file': 'a'}, {'file': 'b', 'tier': 'showcase'}, {'file': 'c', 'tier': 'simple'}, {'file': 'd'}]
+        (folder / 'catalog.json').write_text(json.dumps({'types': [{'title': 'T', 'examples': entries}, {'title': 'E', 'examples': []}]}))
+        chapters = sheets.read_chapters(self.dir, 'demo')
+        self.assertEqual([[e['file'] for e in c['examples']] for c in chapters], [['c', 'b', 'a', 'd']])
+        (folder / 'd').unlink()
+        with self.assertRaisesRegex(sheets.SheetError, 'demo/d is missing'):
+            sheets.read_chapters(self.dir, 'demo')
+
+
 class Checks(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -308,6 +365,13 @@ class Checks(unittest.TestCase):
             'gallery/chart.svg': bar_chart(False), 'gallery/chart.json': json.dumps(ROWS),
             'examples/data.json': json.dumps(ROWS), 'examples/context.json': json.dumps(CONTEXT),
             'gallery/manifest.json': json.dumps({'drawings': [self.drawing, chart]}),
+            'engines/manifest.json': json.dumps({'engines': [{
+                'id': 'e', 'overview': 'engines/e/overview.jpg', 'width': 4, 'height': 3,
+                'examples': [{'title': 'One', 'file': 'one', 'thumbnail': 'engines/e/examples/001.webp'}]}]}),
+            'engines/e/index.html': f'<a href="https://github.com/o/r/blob/{"a" * 40}/one"><img src="../../engines/e/examples/001.webp" '
+                                    'alt="One" width="1" height="1"></a>',
+            'engines/e/examples/001.webp': 'RIFF0000WEBP',
+            'engines/e/overview.jpg': b'\xff\xd8\xff\xc0\x00\x11\x08\x00\x03\x00\x04\x03',
             'M/index.html': '<script>var baseUrl = "/P/M/"</script><template id="custom-header">Documentation for 1.0.0</template>'
                             '<script src="/P/M/js/a.js"></script>',
             'M/js/a.js': '', 'M/theme-settings.json': '{}', 'M/index/index.json': '{}',
@@ -319,7 +383,7 @@ class Checks(unittest.TestCase):
         for name, text in self.files.items():
             self.put(name, text)
         self.info = {'mode': 'release', 'tag': '1.0.0', 'version': '1.0.0', 'commit': 'a' * 40, 'pathPrefix': '/P/',
-                     'pages': ['index.html', 'gallery/index.html'], 'modules': {'M': route}, 'articles': {}}
+                     'pages': ['index.html', 'gallery/index.html'], 'modules': {'M': route}, 'articles': {}, 'repository': 'o/r'}
         self.write_info()
 
     def tearDown(self):
@@ -328,8 +392,8 @@ class Checks(unittest.TestCase):
     def put(self, name, text):
         path = os.path.join(self.site, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, 'w', encoding='utf-8') as f:
-            f.write(text)
+        with open(path, 'wb') as f:
+            f.write(text if isinstance(text, bytes) else text.encode())
 
     def write_info(self):
         self.put('build-info.json', json.dumps(self.info))
@@ -388,6 +452,19 @@ class Checks(unittest.TestCase):
         for change, message in (({'pdfPages': 2}, '2 pages'), ({'pdfInk': 0}, 'blank'), ({'pdfWidth': 40}, 'width is 20')):
             self.put('gallery/manifest.json', json.dumps({'drawings': [{**self.drawing, **change}]}))
             self.assertFails(message)
+
+    def test_engine_page_without_an_example_or_overview_fails(self):
+        self.put('engines/e/index.html', '')
+        self.assertFails('shows 0 of 1 examples')
+        self.put('engines/e/overview.jpg', 'x')
+        self.assertFails('the overview image is None')
+
+    def test_link_to_a_source_the_commit_lacks_fails(self):
+        source = os.path.join(self.dir, 'source')
+        os.makedirs(source)
+        self.assertFails('no such file in the documented commit', '--external', '--source', source)
+        open(os.path.join(source, 'one'), 'w').close()
+        self.assertEqual(self.run_check('--external', '--source', source), 0, self.output)
 
     def test_chart_that_drifts_from_the_data_fails(self):
         self.put('examples/data.json', json.dumps([{**ROWS[0], 'value': 41}, *ROWS[1:]]))

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Documentation site: a page per engine with every example of the gallery app
+  and its overview image, 1,051 examples on twelve engines, with links to
+  their sources. The images are drawn from the documented commit during the build.
 - Swift-Typography-Graphics 0.3.x: 16 of its 25 profiles draw with the bundled
   fonts (from 6), among them pangram, waterfall, type scale, Unicode block and
   coverage matrix.

@@ -14,6 +14,8 @@ Scripts/Docs/site.py shows, and nothing on the site is drawn in any other way:
                     Examples/DatasetClient, specifications from the command line
     commands/       each command of Docs/Site/site.json, run beside the examples,
                     with its status, messages and files (commands.json)
+    overviews/      one image per engine with every example of the gallery app,
+                    drawn by Apps/DiagramGallery (macOS 27)
     pdf-checks.json every PDF opened with PDFKit: pages, size, ink, text
 
 The client packages come from this checkout and are built against --source, by
@@ -117,6 +119,12 @@ class Inputs:
                    '--selection', os.path.join(TOOLING, self.config['gallery']),
                    '--source', self.source, '--tooling', TOOLING, '--out', self.folder('gallery')]).stdout, end='')
 
+    def overviews(self):
+        print('== Overview images', flush=True)
+        print(run(['swift', 'run', '--package-path', os.path.join(self.source, 'Apps/DiagramGallery'),
+                   '--scratch-path', os.path.join(self.work, 'gallery'), 'diagram-gallery-overview',
+                   '--out', self.folder('overviews')]).stdout, end='')
+
     def dataset(self):
         print('== One dataset, every engine, view and theme', flush=True)
         folder, examples = self.folder('dataset'), os.path.join(self.out, 'examples')
@@ -183,6 +191,7 @@ class Inputs:
         self.drawings()
         self.dataset()
         self.commands()
+        self.overviews()
         self.verify()
         self.info()
 

@@ -21,11 +21,14 @@ SITE is the output of Scripts/Docs/site.py. The checks:
               runs no script and loads nothing from outside, and a PDF of one
               page of the same size that is not blank. Of the quick start and the
               commands, too.
+  engines     every example of engines/manifest.json is on its engine's page, with
+              its own picture, and the overview image has the stated size.
   data        in every chart of the shared dataset, the bars have the heights and
               the order of the rows, grouped or stacked as the view says, with the
               category and segment names. The specification holds every value.
   leaks       no page names the build machine's checkout paths.
-  external    with --external: every https link of the pages answers.
+  external    with --external: every https link of the pages answers. Links to a
+              file of the documented commit are looked up in --source instead.
 
 Exit status 1 lists every problem; 0 prints a summary.
 
@@ -274,6 +277,29 @@ class Checker:
             self.fail('drawings', 'the manifest is empty')
         self.data([d for d in manifest['drawings'] if d.get('selector')])
 
+    def engines(self):
+        path = os.path.join(self.site, 'engines', 'manifest.json')
+        if not os.path.isfile(path):
+            self.fail('engines', 'engines/manifest.json is missing')
+            return
+        for engine in json.loads(read(path))['engines']:
+            name, examples = engine['id'], engine['examples']
+            size = jpeg_size(os.path.join(self.site, engine['overview']))
+            if size != (engine['width'], engine['height']):
+                self.fail('engines', f'{name}: the overview image is {size}, not {engine["width"]} × {engine["height"]}')
+            page = os.path.join(self.site, 'engines', name, 'index.html')
+            shown = [i['src'].rsplit('/', 1)[-1] for i in parse(page).images if '/examples/' in i['src'] and i.get('alt')] \
+                if os.path.isfile(page) else []
+            wanted = [e['thumbnail'].rsplit('/', 1)[-1] for e in examples]
+            if not examples or shown != wanted or len(set(wanted)) != len(wanted):
+                self.fail('engines', f'{name}: the page shows {len(shown)} of {len(wanted)} examples or another order')
+            for example in examples:
+                thumbnail = os.path.join(self.site, example['thumbnail'])
+                if not os.path.isfile(thumbnail) or not is_webp(thumbnail):
+                    self.fail('engines', f'{example["thumbnail"]} is missing or not a WebP image')
+                self.count('gallery examples')
+            self.count('engines')
+
     def data(self, charts):
         if not charts:
             self.fail('data', 'no chart of the shared dataset')
@@ -307,7 +333,14 @@ class Checker:
 
     # -------------------------------------------------------------------
     def external_links(self):
+        own = f'https://github.com/{self.info.get("repository")}/blob/{self.info.get("commit")}/'
         for url in sorted(self.external):
+            if self.args.source and url.startswith(own):
+                file = urllib.parse.unquote(url[len(own):])
+                if not os.path.isfile(os.path.join(self.args.source, file)):
+                    self.fail('external', f'{url}: no such file in the documented commit')
+                self.count('links into the documented commit')
+                continue
             status = None
             for attempt in range(3):
                 try:
@@ -333,10 +366,35 @@ class Checker:
         self.docc()
         self.version()
         self.drawings()
+        self.engines()
         self.leaks()
         if self.args.external:
             self.external_links()
         return not self.problems
+
+
+# ---------------------------------------------------------------------------
+# Pictures
+
+def jpeg_size(path):
+    """(width, height) of a JPEG file, or None."""
+    if not os.path.isfile(path):
+        return None
+    with open(path, 'rb') as f:
+        data = f.read()
+    position = 2
+    while data[:2] == b'\xff\xd8' and position + 9 <= len(data) and data[position] == 0xff:
+        marker, length = data[position + 1], int.from_bytes(data[position + 2:position + 4], 'big')
+        if 0xc0 <= marker <= 0xcf and marker not in (0xc4, 0xc8, 0xcc):
+            return int.from_bytes(data[position + 7:position + 9], 'big'), int.from_bytes(data[position + 5:position + 7], 'big')
+        position += 2 + length
+    return None
+
+
+def is_webp(path):
+    with open(path, 'rb') as f:
+        head = f.read(12)
+    return head[:4] == b'RIFF' and head[8:] == b'WEBP'
 
 
 # ---------------------------------------------------------------------------

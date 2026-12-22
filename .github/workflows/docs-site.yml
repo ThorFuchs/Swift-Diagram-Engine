@@ -34,7 +34,7 @@ on:
       - 'Examples/QuickStart/**'
       - 'Examples/SiteGallery/**'
       - 'Examples/DatasetClient/**'
-      - 'Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/**'
+      - 'Apps/DiagramGallery/Sources/**'
       - 'Tests/DiagramProjectionTests/Fixtures/sales-by-channel/**'
       - 'Package.swift'
       - '.github/workflows/docs-site.yml'
@@ -69,7 +69,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Tests of the site scripts
-        run: python3 Scripts/Docs/test_docs_site.py
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends python3-pil
+          python3 Scripts/Docs/test_docs_site.py
       - id: plan
         name: Release, tag and commit
         env:
@@ -225,8 +227,9 @@ jobs:
           test "$CACHED" != true || test "$HIT" = true
           test "$(git -C source rev-parse HEAD)" = "$SHA"
           python3 tooling/Scripts/Docs/native.py prepare "$KEY" "$MODE" "$SHA"
-      - name: Install Swift 6.4.2 for DocC
+      - name: Install Swift 6.4.2 for DocC and Pillow for the engine pages
         run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends python3-pil
           curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
           echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> "$GITHUB_PATH"
       # Everything the pages show, to work on them without a Mac.
