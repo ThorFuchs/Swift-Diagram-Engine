@@ -80,6 +80,10 @@ struct CatalogueTests {
         let drawing = try await GalleryRenderer.draw(example.engine, source: example.source, dark: false, hints: example.hints)
         #expect(!drawing.pdf.isEmpty)
         #expect(drawing.size.width > 0 && drawing.size.height > 0)
+        // CI builds the overview images from these drawings.
+        if let folder = ProcessInfo.processInfo.environment[Overview.drawingsVariable] {
+            try Overview.keep(drawing, of: example, in: URL(filePath: folder, directoryHint: .isDirectory))
+        }
     }
 
     @Test(arguments: Catalogue.load().allExamples.filter { $0.darkSafe && $0.engine.drawsDark && $0.tier == .showcase })
