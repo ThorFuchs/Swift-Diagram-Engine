@@ -10,10 +10,13 @@ import importlib.util
 import io
 import json
 import os
+from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -26,6 +29,7 @@ def load(name, file):
 
 
 resolve = load('resolve_release', 'resolve-release.py')
+native = load('native_inputs', 'native.py')
 site = load('site', 'site.py')
 check = load('check_site', 'check-site.py')
 
@@ -43,6 +47,63 @@ SHAS = {'1.0.1': 'a' * 40, '1.0.0': 'b' * 40, '1.1.0': 'c' * 40}
 
 def published(tag, **flags):
     return {'action': 'published', 'release': release(tag, **flags)}
+
+
+class NativeInputs(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.source = Path(temp.name) / 'source'
+        self.bundle = Path(temp.name) / 'native'
+        (self.source / 'Docs/Site').mkdir(parents=True)
+        (self.source / 'Sources').mkdir()
+        (self.bundle / 'inputs').mkdir(parents=True)
+        self.lock = self.bundle / 'Package.resolved'
+        self.lock.write_text('{"pins":[{"identity":"lib","state":{"revision":"abc"}}]}')
+        self.git('init', '-q')
+        self.edit('Sources/Sample.swift', 'public struct Sample {}')
+
+    def git(self, *args):
+        subprocess.run(['git', '-c', 'user.name=Tester', '-c', 'user.email=test@example.com',
+                        *args], cwd=self.source, check=True)
+
+    def edit(self, path, text):
+        (self.source / path).write_text(text)
+        self.git('add', path)
+        self.git('commit', '-qm', path)
+
+    def key(self):
+        return native.key(self.source, self.source, self.lock)
+
+    def test_native_fingerprint(self):
+        before = self.key()
+        self.edit('Docs/Site/site.css', 'body { color: red }')
+        self.assertEqual(self.key(), before)
+        for path in ['Docs/Site/gallery.json', 'Sources/Sample.swift']:
+            self.edit(path, 'changed')
+            self.assertNotEqual(self.key(), before)
+            before = self.key()
+        self.lock.write_text('{"pins":[]}')
+        self.assertNotEqual(self.key(), before)
+
+    def test_identity_and_source_link(self):
+        key = self.key()
+        (self.bundle / 'key').write_text(key)
+        info = self.bundle / 'inputs/inputs.json'
+        info.write_text('{"modified":false,"commit":"original"}')
+        with self.assertRaisesRegex(ValueError, 'another release'):
+            native.prepare(self.source, self.bundle, key, 'release', 'different')
+        with self.assertRaisesRegex(ValueError, 'do not match'):
+            native.prepare(self.source, self.bundle, 'wrong-key', 'preview', 'original')
+        (self.bundle / 'checkout-uri').write_text('file:///old')
+        (self.bundle / 'graphs').mkdir()
+        graph = self.bundle / 'graphs/DiagramViews.symbols.json'
+        graph.write_text('{"symbols":[{"location":{"uri":"file:///old/Sources/Sample.swift"}}]}')
+        with patch.object(native, 'TOOLING', self.source):
+            native.prepare(self.source, self.bundle, key, 'release', 'original')
+        result = json.loads((self.source / '.docc-graphs' / graph.name).read_text())
+        self.assertEqual(result['symbols'][0]['location']['uri'],
+                         (self.source / 'Sources/Sample.swift').as_uri())
 
 
 class ReleaseDecisions(unittest.TestCase):
