@@ -1,0 +1,18 @@
+{
+  "meta": {},
+  "theme": {
+    "color": {
+      "documentation-intro-fill": "radial-gradient(circle at top, #0f7a62 0%, #086550 45%, #053d31 100%)",
+      "documentation-intro-accent": "#81e4c0",
+      "link": {"light": "#086550", "dark": "#81e4c0"},
+      "nav-link-color": {"light": "#086550", "dark": "#81e4c0"},
+      "nav-dark-link-color": "#81e4c0",
+      "fill-light-blue-secondary": {"light": "#d4ece7", "dark": "#1c3f40"}
+    }
+  },
+  "features": {
+    "docs": {
+      "quickNavigation": {"enable": true}
+    }
+  }
+}

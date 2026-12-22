@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} {{version}}: diagrams from source code and data in Swift</title>
+<meta name="description" content="Swift Diagram Engine draws Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and other diagram languages through one Swift API, and turns rows of data into charts. Documentation for {{version}}.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-diagram-docs:version" content="{{package_version}}">
+<meta name="swift-diagram-docs:commit" content="{{sha}}">
+<meta property="og:title" content="{{title}} {{version}}">
+<meta property="og:description" content="Turn source code and data into diagrams with one Swift API.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{site_header}}
+{{preview_banner}}
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Swift package · {{language_count}} diagram languages · macOS, iOS, visionOS, Linux core</p>
+      <h1 id="hero-title">Turn source code and data into diagrams with one Swift API.</h1>
+      <p class="lead">Hand Swift Diagram Engine a Mermaid block, a Graphviz file or rows of measured values. It finds the renderer, draws, and returns one vector PDF page and an SVG, or tells you what is wrong with the input.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="gallery/">See the gallery</a>
+        <a class="button" href="#reference">API reference</a>
+      </p>
+      <dl class="release-facts" aria-label="Documented version">
+        <div><dt>Version</dt><dd><a href="{{release_url}}">{{version}}</a></dd></div>
+<!-- if:release -->
+        <div><dt>Released</dt><dd>{{release_date}}</dd></div>
+<!-- endif:release -->
+        <div><dt>Commit</dt><dd><a href="{{source_tree}}"><code>{{sha_short}}</code></a></dd></div>
+        <div><dt>Licence</dt><dd><a href="{{source_blob}}/LICENSE">Apache 2.0</a></dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/identity/dark.svg">
+        <img src="assets/identity/light.svg" width="1600" height="540" alt="The Swift Diagram Engine wordmark beside a data table that becomes a grouped chart">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section id="get-started" class="band" aria-labelledby="get-started-title">
+  <div class="wrap">
+    <h2 id="get-started-title">Get started</h2>
+    <p class="section-lead">Both programs and all commands below ran against this version when the page was built. The drawings are their output.</p>
+    <ol class="steps">
+      <li>
+        <h3>Add the package</h3>
+        <p>In your <code>Package.swift</code>, then add the products you need to your target:</p>
+        <div class="code"><button class="copy" type="button" data-copy="package-line">Copy</button><pre id="package-line"><code>{{package_line}}</code></pre></div>
+<!-- if:preview -->
+        <p class="note">There is no release of this revision, so the line pins its commit.</p>
+<!-- endif:preview -->
+      </li>
+      <li>
+        <h3>Draw a diagram from source</h3>
+        <p>Use this path when you already have the diagram's text. The target depends on <code>Diagrams</code>, <code>DiagramEngines</code> and <code>DiagramRuntime</code>:</p>
+        <div class="split">
+          <div class="code"><button class="copy" type="button" data-copy="render-program">Copy</button><pre id="render-program"><code>{{program:RenderDiagram}}</code></pre></div>
+          {{quickstart_figure:flow|A flowchart: Draft leads to Review. Approved leads on to Publish, changes lead back to Draft.}}
+        </div>
+      </li>
+      <li>
+        <h3>Draw a chart from data</h3>
+        <p>Use this path when you have numbers. The rows are in <a href="examples/data.json"><code>data.json</code></a>, the unit and the order of the categories in <a href="examples/context.json"><code>context.json</code></a>. The target also depends on <code>DiagramCatalog</code> and <code>DiagramProjection</code>:</p>
+        <div class="split">
+          <div class="code"><button class="copy" type="button" data-copy="data-program">Copy</button><pre id="data-program"><code>{{program:ProjectData}}</code></pre></div>
+          <div class="stack">
+            {{quickstart_figure:grouped-column|Grouped columns of units sold in München, Berlin and Hamburg, with Partner and Direkt side by side.}}
+            {{quickstart_figure:stacked-absolute-column|The same values as stacked columns, Partner and Direkt on top of each other.}}
+          </div>
+        </div>
+      </li>
+      <li>
+        <h3>Or use the command line</h3>
+        <p>In a checkout of the package, start each command with <code>swift run</code>.</p>
+        <div class="code"><button class="copy" type="button" data-copy="cli-lines">Copy</button><pre id="cli-lines"><code>{{command_lines:render-svg,select,project}}</code></pre></div>
+        <p><code>select</code> tells which charts fit your data before anything is drawn. It printed:</p>
+        <div class="code"><pre tabindex="0" aria-label="Output of diagram-engine select"><code>{{command_output:select}}</code></pre></div>
+      </li>
+    </ol>
+    <p class="note">The programs are in <a href="{{tooling_blob}}/{{quickstart_path}}">{{quickstart_path}}</a>. They draw on Apple platforms; on Linux they build, and rendering reports the missing renderer.</p>
+  </div>
+</section>
+
+<section id="capabilities" class="band alt" aria-labelledby="capabilities-title">
+  <div class="wrap">
+    <h2 id="capabilities-title">What the engine does</h2>
+    <p class="section-lead">Two kinds of input become the same <code>DiagramRequest</code>. From there on, everything is shared: the cache, the choice of renderer, the result and the errors.</p>
+    <figure class="architecture">
+      {{architecture}}
+      <figcaption>Drawn by the engine from <a href="{{tooling_blob}}/Docs/Site/examples/architecture-wide.mmd">this Mermaid source</a>.</figcaption>
+    </figure>
+
+    <article class="feature" aria-labelledby="f-contract">
+      <div class="feature-text">
+        <p class="eyebrow">Diagram source</p>
+        <h3 id="f-contract">One call for every language</h3>
+        <p>A request names the language and carries the source. The registry finds the renderer, so your code does not change when a document contains a Graphviz graph instead of a Mermaid chart. It also reads the language from a code fence or a file name.</p>
+        <ul class="checks">
+          <li>You decide which renderers a registry contains, and you can add your own.</li>
+          <li>Every result has the same shape: a PDF page, usually an SVG, the size and the renderer's version.</li>
+        </ul>
+        <p class="links"><a href="{{doc:Diagrams}}">Diagrams</a> · <a href="{{article:Diagrams/AddingAnEngine}}">Adding an engine</a> · <a href="{{article:DiagramEngines/ChoosingRegistrations}}">Choosing registrations</a></p>
+      </div>
+      <div class="feature-art">{{drawing:graphviz-digraph}}</div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-data">
+      <div class="feature-text">
+        <p class="eyebrow">Data</p>
+        <h3 id="f-data">Checked data, then a chart</h3>
+        <p>The catalogue describes what data a chart needs. Before a recipe writes the Vega-Lite, ECharts or Observable Plot source, the engine looks for duplicate and missing values and for numbers that would be rounded. It never picks one of two contradicting rows.</p>
+        <p>This is what you get for a table that lists Berlin / Direkt twice:</p>
+        <div class="code failure"><pre><code>{{command_output:duplicate}}</code></pre></div>
+        <p class="links"><a href="gallery/#wrong-data">See the example</a> · <a href="{{article:DiagramCatalog/CheckingData}}">Checking data</a> · <a href="{{article:DiagramProjection/FromDataToRequest}}">From data to a request</a></p>
+      </div>
+      <div class="feature-art themed" style="background:{{background:editorial}}">{{chart:grouped-column.echarts.editorial}}</div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-runtime">
+      <div class="feature-text">
+        <p class="eyebrow">Runtime</p>
+        <h3 id="f-runtime">Made for apps that redraw</h3>
+        <p>Views that ask for the same diagram share one render and a bounded cache. A cancelled view leaves without stopping the others. While someone types, a slow result for old text never replaces a newer drawing.</p>
+        <p>When a diagram cannot be drawn, the error keeps the request, so the source stays visible, and it says whether the renderer is missing, the input is wrong or a second try may help.</p>
+        <p class="links"><a href="{{article:DiagramRuntime/RenderingOnce}}">Drawing once for many places</a> · <a href="{{article:DiagramRuntime/HandlingFailures}}">Handling failures</a>
+<!-- if:module:DiagramViews -->
+          · <a href="{{doc:DiagramViews}}">SwiftUI view</a>
+<!-- endif:module:DiagramViews -->
+        </p>
+      </div>
+      <div class="feature-art plain">
+        <dl class="probe">
+          <div><dt>Same request, sent twice</dt><dd>{{runtime_renders}} render, {{runtime_hits}} answer from the cache</dd></div>
+          <div><dt>Renderer left out of the registry</dt><dd>“{{runtime_missing}}”</dd></div>
+        </dl>
+        <p class="note">Measured by this build.</p>
+      </div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-themes">
+      <div class="feature-text">
+        <p class="eyebrow">Themes</p>
+        <h3 id="f-themes">A look of your own</h3>
+        <p>Themes are design tokens. In a projected chart they set background, text, lines and colours. Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 also take them for source you wrote yourself; other renderers follow in part or not at all, and the engine tells you which.</p>
+        <p class="links"><a href="{{article:DiagramProjection/Theming}}">Theming</a> · <a href="gallery/#themes">Compare themes</a></p>
+      </div>
+      <div class="pair">
+        <div class="feature-art themed" style="background:{{background:editorial}}">{{drawing:theme-editorial}}</div>
+        <div class="feature-art themed" style="background:{{background:midnight}}">{{drawing:theme-midnight}}</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="platforms" class="band" aria-labelledby="platforms-title">
+  <div class="wrap">
+    <h2 id="platforms-title">Supported engines and platforms</h2>
+    <p class="section-lead">The table comes from the package itself and from what this build could draw. “Drawn” means that a diagram was drawn there for this page. “Linked” means that the package builds with the renderer, but no drawing was made here.</p>
+    <div class="scroll" role="region" aria-label="Engines and platforms" tabindex="0">
+{{capability_table}}
+    </div>
+    <div class="notes">
+{{capability_notes}}
+    </div>
+    <p>On Linux, use the engine to check data, choose a chart and write its source. To draw, you need a Mac or an iOS device. <a href="{{article:DiagramEngines/PlatformSupport}}">More about platforms</a></p>
+  </div>
+</section>
+
+<section id="gallery" class="band alt" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <h2 id="gallery-title">Visual gallery</h2>
+    <p class="section-lead">Real output of this version. The gallery page shows each drawing with its source, compares one dataset across engines, views and themes, and offers SVG and PDF downloads.</p>
+    <ul class="teaser">
+{{teaser:map-europe,temporal-month,echarts-sankey,typography-anatomy,vega-lite-climate,color-wheel}}
+    </ul>
+    <p class="actions"><a class="button primary" href="gallery/">Open the gallery</a></p>
+    <div class="app">
+      <h3>Diagram Gallery for the Mac</h3>
+      <p>The native app has the examples of every engine with editable source, a playground and the catalogue's charts side by side in every engine that can draw them. It needs macOS 27 and is built from source:</p>
+      <div class="code"><button class="copy" type="button" data-copy="gallery-run">Copy</button><pre id="gallery-run"><code>{{gallery_run}}</code></pre></div>
+      <p class="links"><a href="{{source_blob}}/Apps/DiagramGallery/README.md">Gallery guide</a> · <a href="{{source_tree}}/Apps/DiagramGallery">Source</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="reference" class="band" aria-labelledby="reference-title">
+  <div class="wrap">
+    <h2 id="reference-title">API reference</h2>
+    <p class="section-lead">Start with <code>DiagramEngines</code> and <code>DiagramRuntime</code> to draw, and add <code>DiagramProjection</code> for data. Every page belongs to {{version}}.</p>
+    <ul class="modules">
+{{module_cards}}
+    </ul>
+    <p class="note">Search a module's pages with the filter above its sidebar, or press <kbd>/</kbd> for quick navigation.</p>
+    <h3 class="sub">What lives in other packages</h3>
+    <p>The shared types come from <a href="https://github.com/ThorFuchs/Swift-DiagramKit">Swift-DiagramKit</a>; <code>Diagrams</code> passes them on, and their pages link to the source there. Each renderer is a package of its own. Report a wrong layout there, and a missing style, cache or data check here.</p>
+  </div>
+</section>
+</main>
+{{site_footer}}
+</body>
+</html>

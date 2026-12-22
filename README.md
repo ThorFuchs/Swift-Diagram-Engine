@@ -95,6 +95,17 @@ diagram-engine project keyed-measures/bar/grouped-column --engine echarts --them
 diagram-engine select --data rows.json --context context.json --additive yes
 ```
 
+## Documentation
+
+Every product has a DocC catalogue in `Sources/<Target>/<Target>.docc`. The
+documentation site adds a landing page and a visual gallery to them; every
+drawing on it comes from this package. [Docs/DOCS-SITE.md](Docs/DOCS-SITE.md)
+explains how to preview it and how it will be published with a stable release.
+
+```bash
+bash Scripts/Docs/site.sh --out /tmp/site && python3 Scripts/Docs/serve.py /tmp/site
+```
+
 ## Platforms
 
 macOS 15, iOS 18 and visionOS 2 with Swift 6.4. The renderers need WebKit,
@@ -105,13 +116,14 @@ itself as unavailable on this platform.
 
 ## Examples
 
-`Examples/` holds three client packages that CI builds on their own:
+`Examples/` holds client packages that CI builds on their own:
 `CoreClient` (only `Diagrams` and `DiagramRuntime`, with its own engine),
 `StandardClient` (both reference paths, run from outside the checkout) and
 `BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
 `DatasetClient` runs the data-first path without UI: it selects views for a
 data and context file, projects every usable view onto every recipe in both
-themes, checks each source and draws what this platform renders.
+themes, checks each source and draws what this platform renders. `QuickStart`
+and `SiteGallery` make the drawings of the documentation site.
 
 ## Gallery
 

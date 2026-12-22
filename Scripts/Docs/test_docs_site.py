@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Tests of the documentation site's release decisions, template and checks.
+"""Tests of the documentation site's release decisions, pages and checks.
 
     python3 Scripts/Docs/test_docs_site.py
 
 Adapted from Scripts/Docs/test_docs_site.py of Swift Math Engine (Apache-2.0).
 """
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -24,6 +26,8 @@ def load(name, file):
 
 
 resolve = load('resolve_release', 'resolve-release.py')
+site = load('site', 'site.py')
+check = load('check_site', 'check-site.py')
 
 
 def release(tag, draft=False, prerelease=False, assets=()):
@@ -103,6 +107,230 @@ class ReleaseDecisions(unittest.TestCase):
             resolve.recheck('1.0.1', 'a' * 40, RELEASES + [release('1.1.0')], SHAS.__getitem__)
         with self.assertRaisesRegex(resolve.Rejected, 'moved'):
             resolve.recheck('1.0.1', 'e' * 40, RELEASES, SHAS.__getitem__)
+
+
+class Template(unittest.TestCase):
+    def render(self, text, flags=(), values=None):
+        return site.render_template(text, set(flags), (values or {}).get)
+
+    def test_blocks_and_placeholders(self):
+        text = 'a<!-- if:x -->X{{v}}<!-- endif:x -->b<!-- if-not:x -->N<!-- endif-not:x -->c'
+        self.assertEqual(self.render(text, {'x'}, {'v': '1'}), 'aX1bc')
+        self.assertEqual(self.render(text, set(), {'v': '1'}), 'abNc')
+
+    def test_nested_blocks(self):
+        text = '<!-- if:a -->A<!-- if:b -->B<!-- endif:b --><!-- endif:a -->'
+        self.assertEqual(self.render(text, {'a'}), 'A')
+        self.assertEqual(self.render(text, {'a', 'b'}), 'AB')
+        self.assertEqual(self.render(text, {'b'}), '')
+
+    def test_unknown_placeholder_and_unbalanced_block_fail(self):
+        with self.assertRaises(site.SiteError):
+            self.render('{{nope}}')
+        with self.assertRaises(site.SiteError):
+            self.render('<!-- if:a -->open')
+
+    def test_source_text_is_escaped(self):
+        self.assertEqual(site.esc('A["<b>x</b>"] --> B'), 'A[&quot;&lt;b&gt;x&lt;/b&gt;&quot;] --&gt; B')
+
+
+CONTEXT = {'unit': 'Stück', 'categoryOrder': ['B', 'A'], 'segmentOrder': ['p', 'q']}
+ROWS = [{'category': c, 'segment': s, 'value': v} for c, s, v in
+        [('A', 'p', 40), ('A', 'q', 80), ('B', 'p', 60), ('B', 'q', 100)]]
+
+
+class Tables(unittest.TestCase):
+    def test_table_follows_the_declared_order(self):
+        table = site.data_table(ROWS, CONTEXT)
+        self.assertIn('<th scope="row">B</th><td class="number">60</td><td class="number">100</td><td class="number">160</td>', table)
+        self.assertLess(table.index('>B<'), table.index('>A<'))
+
+    def test_table_refuses_duplicate_and_missing_rows(self):
+        with self.assertRaises(site.SiteError):
+            site.data_table(ROWS + ROWS[:1], CONTEXT)
+        with self.assertRaises(site.SiteError):
+            site.data_table(ROWS[1:], CONTEXT)
+
+    def test_duplicate_table_marks_both_rows(self):
+        self.assertEqual(site.duplicate_table(ROWS + ROWS[:1]).count('wrong-row'), 2)
+        with self.assertRaises(site.SiteError):
+            site.duplicate_table(ROWS)
+
+
+class Capabilities(unittest.TestCase):
+    backend = {'language': 'x', 'platforms': ['macOS', 'iOS', 'linux']}
+
+    def state(self, platform, **drawings):
+        evidence = {p: {'drawings': [{'language': 'x', 'status': s, 'message': 'why'}]} for p, s in drawings.items()}
+        return site.platform_state(self.backend, platform, evidence)
+
+    def test_only_a_drawing_counts_as_drawn(self):
+        self.assertEqual(self.state('macOS', macOS='drawn')[0], 'drawn')
+        self.assertEqual(self.state('iOS', macOS='drawn')[0], 'linked')
+        self.assertEqual(self.state('visionOS', macOS='drawn')[0], 'none')
+
+    def test_a_linked_renderer_that_fails_says_why(self):
+        self.assertEqual(self.state('linux', linux='failed'), ('failed', 'Linked, does not draw', 'why'))
+
+
+def bar_chart(stacked, rows=ROWS):
+    """The shape that Observable Plot writes: rects with the baseline at 200."""
+    values, parts = {(r['category'], r['segment']): r['value'] for r in rows}, []
+    for i, category in enumerate(CONTEXT['categoryOrder']):
+        top = 200
+        for j, segment in enumerate(CONTEXT['segmentOrder']):
+            height = values[category, segment]
+            x = 100 * i + (0 if stacked else 30 * j)
+            y = (top if stacked else 200) - height
+            top = y
+            parts.append(f'<rect x="{x}" y="{y}" width="30" height="{height}" fill="{"#111" if j else "#999"}"/>')
+    labels = ''.join(f'<text>{t}</text>' for t in ['Stück', 'A', 'B', 'p', 'q'])
+    return f'<svg xmlns="http://www.w3.org/2000/svg"><g aria-label="bar">{"".join(parts)}</g>{labels}</svg>'
+
+
+class Drawings(unittest.TestCase):
+    def problems(self, body):
+        return check.svg_problems(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">{body}</svg>')
+
+    def test_plain_svg_passes(self):
+        self.assertEqual(self.problems('<style>.a{fill:url(#g)}</style><use xlink:href="#a"/><image href="data:image/png;base64,AA"/>'), [])
+
+    def test_active_and_external_content_fails(self):
+        for body in ('<script>1</script>', '<g onclick="x()"/>', '<image href="https://example.invalid/a.png"/>',
+                     '<style>@import "a.css";</style>', '<rect fill="url(https://example.invalid/#g)"/>',
+                     '<a href="javascript:x()"/>', '<foreignObject><iframe xmlns="http://www.w3.org/1999/xhtml"/></foreignObject>'):
+            self.assertTrue(self.problems(body), body)
+        self.assertTrue(check.svg_problems('<!DOCTYPE svg><svg/>'))
+        self.assertTrue(check.svg_problems('<svg'))
+
+    def chart(self, svg, rows=ROWS, stacked=False):
+        return check.chart_problems(svg, {'data': ROWS}, rows, CONTEXT, stacked)
+
+    def test_bars_match_the_rows(self):
+        self.assertEqual(self.chart(bar_chart(False)), [])
+        self.assertEqual(self.chart(bar_chart(True), stacked=True), [])
+
+    def test_wrong_view_is_noticed(self):
+        self.assertIn('not stacked', self.chart(bar_chart(False), stacked=True)[0])
+        self.assertIn('side by side', self.chart(bar_chart(True))[0])
+
+    def test_wrong_value_and_label_are_noticed(self):
+        rows = [dict(r) for r in ROWS]
+        rows[0]['value'] = 55
+        self.assertTrue(self.chart(bar_chart(False, rows)))
+        self.assertIn('the label Stück is missing', self.chart(bar_chart(False).replace('Stück', '')))
+        self.assertIn('the specification lacks the value 40', check.chart_problems(bar_chart(False), {}, ROWS, CONTEXT, False))
+
+    def test_vega_and_echarts_bars_are_read(self):
+        self.assertEqual(check.path_box('M0,196h50v98h-50Z'), (0, 196, 50, 98))
+        self.assertEqual(check.path_box('M310.9 388.1l82.2 0l0 -174.1l-82.2 0Z')[3], 174.1)
+        self.assertIsNone(check.path_box('M0,0L10,10L0,20Z'))
+
+
+class Checks(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.site = os.path.join(self.dir, 'site')
+        route = 'M/documentation/m/'
+        meta = ('<meta name="swift-diagram-docs:version" content="1.0.0"><meta name="swift-diagram-docs:commit" '
+                f'content="{"a" * 40}">')
+        self.drawing = {'id': 'one', 'svg': 'gallery/one.svg', 'pdf': 'gallery/one.pdf', 'width': 20, 'height': 10,
+                        'pdfPages': 1, 'pdfWidth': 20, 'pdfHeight': 10, 'pdfInk': .1}
+        chart = {**self.drawing, 'id': 'chart', 'svg': 'gallery/chart.svg', 'selector': 'm/bar/grouped-column',
+                 'specification': 'gallery/chart.json'}
+        self.files = {
+            'index.html': f'{meta}<a href="#x">x</a><p id="x">from: &quot;1.0.0&quot;)</p>'
+                          f'<a href="{route}">M</a><a href="gallery/#g">g</a><img src="pic.svg" alt="" width="1" height="1">',
+            'gallery/index.html': f'{meta}<p id="g"><a href="../#x">x</a>',
+            '404.html': '<a href="/P/">home</a>', 'pic.svg': '<svg/>',
+            'gallery/one.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>', 'gallery/one.pdf': '%PDF-1.4',
+            'gallery/chart.svg': bar_chart(False), 'gallery/chart.json': json.dumps(ROWS),
+            'examples/data.json': json.dumps(ROWS), 'examples/context.json': json.dumps(CONTEXT),
+            'gallery/manifest.json': json.dumps({'drawings': [self.drawing, chart]}),
+            'M/index.html': '<script>var baseUrl = "/P/M/"</script><template id="custom-header">Documentation for 1.0.0</template>'
+                            '<script src="/P/M/js/a.js"></script>',
+            'M/js/a.js': '', 'M/theme-settings.json': '{}', 'M/index/index.json': '{}',
+            f'{route}index.html': '<script>var baseUrl = "/P/M/"</script>Documentation for 1.0.0',
+            'M/data/documentation/m.json': json.dumps({'references': {
+                'doc://m/a': {'url': '/documentation/m/a'}, 'img': {'variants': [{'url': '/images/m/i.png'}]}}}),
+            'M/data/documentation/m/a.json': '{}', 'M/images/m/i.png': '',
+        }
+        for name, text in self.files.items():
+            self.put(name, text)
+        self.info = {'mode': 'release', 'tag': '1.0.0', 'version': '1.0.0', 'commit': 'a' * 40, 'pathPrefix': '/P/',
+                     'pages': ['index.html', 'gallery/index.html'], 'modules': {'M': route}, 'articles': {}}
+        self.write_info()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def put(self, name, text):
+        path = os.path.join(self.site, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(text)
+
+    def write_info(self):
+        self.put('build-info.json', json.dumps(self.info))
+
+    def run_check(self, *extra):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            status = check.main([self.site, *extra])
+        self.output = output.getvalue()
+        return status
+
+    def assertFails(self, text, *extra):
+        self.assertEqual(self.run_check(*extra), 1)
+        self.assertIn(text, self.output)
+
+    def test_clean_site_passes(self):
+        self.assertEqual(self.run_check('--expect-version', '1.0.0', '--expect-modules', 'M'), 0, self.output)
+
+    def test_missing_asset_fails(self):
+        os.remove(os.path.join(self.site, 'pic.svg'))
+        self.assertFails('pic.svg does not resolve')
+
+    def test_missing_anchor_on_another_page_fails(self):
+        self.put('gallery/index.html', self.files['gallery/index.html'].replace('id="g"', ''))
+        self.assertFails('no element with id "g"')
+
+    def test_link_escaping_prefix_fails(self):
+        self.put('404.html', '<a href="/other/">x</a>')
+        self.assertFails('escapes the prefix')
+
+    def test_broken_docc_reference_fails(self):
+        os.remove(os.path.join(self.site, 'M/images/m/i.png'))
+        self.assertFails('does not resolve in M')
+
+    def test_wrong_version_fails(self):
+        self.assertFails('expected 1.0.1', '--expect-version', '1.0.1')
+        self.info['tag'] = '1.0.1'
+        self.write_info()
+        self.assertFails('does not match version')
+
+    def test_preview_without_banner_or_revision_fails(self):
+        self.info['mode'] = 'preview'
+        self.write_info()
+        self.assertFails('lacks its preview banner')
+        self.assertIn('the package line does not say revision', self.output)
+
+    def test_missing_module_fails(self):
+        self.assertFails('differ from the expected', '--expect-modules', 'M,N')
+
+    def test_missing_download_and_unlisted_drawing_fail(self):
+        os.remove(os.path.join(self.site, 'gallery/one.pdf'))
+        self.put('gallery/two.svg', '<svg/>')
+        self.assertFails('one.pdf is missing')
+        self.assertIn('two.svg is not in the manifest', self.output)
+
+    def test_bad_pdf_fails(self):
+        for change, message in (({'pdfPages': 2}, '2 pages'), ({'pdfInk': 0}, 'blank'), ({'pdfWidth': 40}, 'width is 20')):
+            self.put('gallery/manifest.json', json.dumps({'drawings': [{**self.drawing, **change}]}))
+            self.assertFails(message)
+
+    def test_chart_that_drifts_from_the_data_fails(self):
+        self.put('examples/data.json', json.dumps([{**ROWS[0], 'value': 41}, *ROWS[1:]]))
+        self.assertFails('[data]')
 
 
 if __name__ == '__main__':
