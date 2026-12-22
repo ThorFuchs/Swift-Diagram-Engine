@@ -8,6 +8,10 @@
   but every request failed because the adapter draws no PDF on Linux. The runtime
   now reports it as unavailable with the supported platforms, as for the other
   renderers. `TypographyDiagramEngine.drawing(for:options:)` still draws SVG (#26).
+
+## 0.4.1 — 2026-12-22
+
+- No change to the API or to any drawing; an update from 0.4.0 is optional.
 - Documentation site (#24) with a visual gallery (#23): DocC catalogues for all
   six library products and the command line, a landing page with a quick start
   and a capability table, and a gallery that compares one dataset across
@@ -17,8 +21,10 @@
   changed; documentation comments no longer link to types of other modules.
 - `Examples/QuickStart` and `Examples/SiteGallery`; `Scripts/CI/doc-examples.py`
   compiles every Swift example of the README and the articles.
+- Merging a new `VERSION` creates the tag and the GitHub release and starts the
+  documentation site (`release.yml`).
 
-## 0.4.0
+## 0.4.0 — 2026-12-22
 
 - First tagged release. Typography specimens run on the released font stack:
   Swift-Typography 0.3.x, Swift-Typography-Graphics 0.2.x and
