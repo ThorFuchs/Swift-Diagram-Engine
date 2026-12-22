@@ -1,0 +1,56 @@
+%%{init: {"theme": "base", "themeVariables": {"lineColor": "#64748B", "primaryTextColor": "#334155", "fontSize": "14px"}, "flowchart": {"nodeSpacing": 24, "rankSpacing": 26}}}%%
+flowchart TB
+    s0_0@{ shape: rect, label: "Step" }
+    s0_1@{ shape: rounded, label: "Event" }
+    s0_2@{ shape: stadium, label: "Start or end" }
+    s0_3@{ shape: diam, label: "Decision" }
+    s0_4@{ shape: hex, label: "Preparation" }
+    s1_0@{ shape: lean-r, label: "Input" }
+    s1_1@{ shape: lean-l, label: "Output" }
+    s1_2@{ shape: trap-b, label: "Priority" }
+    s1_3@{ shape: trap-t, label: "By hand" }
+    s1_4@{ shape: cyl, label: "Database" }
+    s2_0@{ shape: h-cyl, label: "Direct storage" }
+    s2_1@{ shape: lin-cyl, label: "Disk" }
+    s2_2@{ shape: doc, label: "Document" }
+    s2_3@{ shape: docs, label: "Documents" }
+    s2_4@{ shape: lin-doc, label: "Lined document" }
+    s3_0@{ shape: tag-doc, label: "Tagged document" }
+    s3_1@{ shape: fr-rect, label: "Subprocess" }
+    s3_2@{ shape: st-rect, label: "Many steps" }
+    s3_3@{ shape: div-rect, label: "Divided step" }
+    s3_4@{ shape: tag-rect, label: "Tagged step" }
+    s4_0@{ shape: win-pane, label: "Memory" }
+    s4_1@{ shape: manual-input, label: "Typed input" }
+    s4_2@{ shape: notch-rect, label: "Card" }
+    s4_3@{ shape: curv-trap, label: "Display" }
+    s4_4@{ shape: delay, label: "Delay" }
+    s5_0@{ shape: flag, label: "Paper tape" }
+    s5_1@{ shape: bow-rect, label: "Stored data" }
+    s5_2@{ shape: odd, label: "Odd" }
+    s5_3@{ shape: circle, label: "Circle" }
+    s5_4@{ shape: dbl-circ, label: "Stop" }
+    s6_0@{ shape: hourglass, label: "Collate" }
+    s6_1@{ shape: bolt, label: "Link" }
+    s6_2@{ shape: brace, label: "Comment" }
+    s6_3@{ shape: cloud, label: "Cloud" }
+    s6_4@{ shape: bang, label: "Bang" }
+    s0_0 ~~~ s1_0 ~~~ s2_0 ~~~ s3_0 ~~~ s4_0 ~~~ s5_0 ~~~ s6_0
+    s0_1 ~~~ s1_1 ~~~ s2_1 ~~~ s3_1 ~~~ s4_1 ~~~ s5_1 ~~~ s6_1
+    s0_2 ~~~ s1_2 ~~~ s2_2 ~~~ s3_2 ~~~ s4_2 ~~~ s5_2 ~~~ s6_2
+    s0_3 ~~~ s1_3 ~~~ s2_3 ~~~ s3_3 ~~~ s4_3 ~~~ s5_3 ~~~ s6_3
+    s0_4 ~~~ s1_4 ~~~ s2_4 ~~~ s3_4 ~~~ s4_4 ~~~ s5_4 ~~~ s6_4
+    classDef ind fill:#EEF2FF,stroke:#4F46E5,color:#334155
+    classDef teal fill:#CCFBF1,stroke:#0D9488,color:#334155
+    classDef coral fill:#FFE4DE,stroke:#F97362,color:#334155
+    classDef amb fill:#FEF3C7,stroke:#F59E0B,color:#334155
+    classDef vio fill:#EDE9FE,stroke:#8B5CF6,color:#334155
+    classDef sky fill:#E0F2FE,stroke:#0EA5E9,color:#334155
+    classDef slate fill:#F1F5F9,stroke:#64748B,color:#334155
+    class s0_0,s0_1,s0_2,s0_3,s0_4 ind
+    class s1_0,s1_1,s1_2,s1_3,s1_4 teal
+    class s2_0,s2_1,s2_2,s2_3,s2_4 coral
+    class s3_0,s3_1,s3_2,s3_3,s3_4 amb
+    class s4_0,s4_1,s4_2,s4_3,s4_4 vio
+    class s5_0,s5_1,s5_2,s5_3,s5_4 sky
+    class s6_0,s6_1,s6_2,s6_3,s6_4 slate

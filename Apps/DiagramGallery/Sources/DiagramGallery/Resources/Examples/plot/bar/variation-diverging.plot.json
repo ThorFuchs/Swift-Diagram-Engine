@@ -1,0 +1,41 @@
+{
+  "marginLeft": 70,
+  "x": {"label": "Change in five years (%)", "grid": true, "domain": [-38, 44]},
+  "y": {"label": null},
+  "color": {"domain": ["up", "down"], "range": ["#0D9488", "#F97362"]},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [
+        {"mode": "Cycling", "change": 34, "sign": "up", "label": "+34 %"},
+        {"mode": "Night bus", "change": 21, "sign": "up", "label": "+21 %"},
+        {"mode": "Tram", "change": 12, "sign": "up", "label": "+12 %"},
+        {"mode": "Ferry", "change": 4, "sign": "up", "label": "+4 %"},
+        {"mode": "Taxi", "change": -9, "sign": "down", "label": "−9 %"},
+        {"mode": "Car", "change": -17, "sign": "down", "label": "−17 %"},
+        {"mode": "Moped", "change": -28, "sign": "down", "label": "−28 %"}
+      ],
+      "options": {"x": "change", "y": "mode", "fill": "sign", "sort": {"y": "x", "reverse": true}}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"mode": "Cycling", "change": 34, "sign": "up", "label": "+34 %"},
+        {"mode": "Night bus", "change": 21, "sign": "up", "label": "+21 %"},
+        {"mode": "Tram", "change": 12, "sign": "up", "label": "+12 %"},
+        {"mode": "Ferry", "change": 4, "sign": "up", "label": "+4 %"}
+      ],
+      "options": {"x": "change", "y": "mode", "text": "label", "textAnchor": "start", "dx": 4}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"mode": "Taxi", "change": -9, "sign": "down", "label": "−9 %"},
+        {"mode": "Car", "change": -17, "sign": "down", "label": "−17 %"},
+        {"mode": "Moped", "change": -28, "sign": "down", "label": "−28 %"}
+      ],
+      "options": {"x": "change", "y": "mode", "text": "label", "textAnchor": "end", "dx": -4}
+    },
+    {"mark": "ruleX", "data": [0]}
+  ]
+}

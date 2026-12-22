@@ -1,0 +1,31 @@
+{
+  "title": "Last month in Skerry Bay",
+  "width": 760,
+  "height": 320,
+  "axis": null,
+  "x": {"domain": [-0.5, 2.5]},
+  "y": {"domain": [1.5, -0.5]},
+  "color": {"type": "identity"},
+  "marks": [
+    {
+      "mark": "text",
+      "data": "facts",
+      "options": {"x": "x", "y": "y", "text": "n", "fill": "c", "fontSize": 44, "fontWeight": "bold", "dy": -10}
+    },
+    {
+      "mark": "text",
+      "data": "facts",
+      "options": {"x": "x", "y": "y", "text": "t", "fontSize": 14, "dy": 26, "fillOpacity": 0.8}
+    }
+  ],
+  "data": {
+    "facts": [
+      {"n": "412", "t": "loaves on Saturday", "x": 0, "y": 0, "c": "#F97362"},
+      {"n": "3.8 km", "t": "of new cycle lanes", "x": 1, "y": 0, "c": "#0D9488"},
+      {"n": "97 %", "t": "of trams on time", "x": 2, "y": 0, "c": "#4F46E5"},
+      {"n": "26", "t": "swifts’ nests", "x": 0, "y": 1, "c": "#0EA5E9"},
+      {"n": "1,940", "t": "library cards", "x": 1, "y": 1, "c": "#8B5CF6"},
+      {"n": "11 °C", "t": "sea in October", "x": 2, "y": 1, "c": "#F59E0B"}
+    ]
+  }
+}

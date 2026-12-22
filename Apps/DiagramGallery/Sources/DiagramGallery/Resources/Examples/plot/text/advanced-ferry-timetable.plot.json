@@ -1,0 +1,50 @@
+{
+  "height": 230,
+  "x": {
+    "domain": ["Harbour", "First", "Second", "Third", "Last"],
+    "axis": "top",
+    "label": null,
+    "tickSize": 0,
+    "type": "band"
+  },
+  "y": {"axis": null, "type": "band", "domain": [0, 1, 2, 3]},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [{"row": 0}, {"row": 2}],
+      "options": {"y": "row", "fill": "#0EA5E9", "fillOpacity": 0.12}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"row": 0, "col": "Harbour", "t": "Skerry Bay"},
+        {"row": 1, "col": "Harbour", "t": "Port Linden"},
+        {"row": 2, "col": "Harbour", "t": "Amber Quay"},
+        {"row": 3, "col": "Harbour", "t": "Marrow Head"}
+      ],
+      "options": {"x": "col", "y": "row", "text": "t", "fontWeight": "bold", "fontSize": 13}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"row": 0, "col": "First", "t": "06:40"},
+        {"row": 0, "col": "Second", "t": "09:10"},
+        {"row": 0, "col": "Third", "t": "13:25"},
+        {"row": 0, "col": "Last", "t": "17:50"},
+        {"row": 1, "col": "First", "t": "07:15"},
+        {"row": 1, "col": "Second", "t": "09:45"},
+        {"row": 1, "col": "Third", "t": "14:00"},
+        {"row": 1, "col": "Last", "t": "18:25"},
+        {"row": 2, "col": "First", "t": "08:05"},
+        {"row": 2, "col": "Second", "t": "–"},
+        {"row": 2, "col": "Third", "t": "14:50"},
+        {"row": 2, "col": "Last", "t": "19:15"},
+        {"row": 3, "col": "First", "t": "08:40"},
+        {"row": 3, "col": "Second", "t": "11:05"},
+        {"row": 3, "col": "Third", "t": "15:30"},
+        {"row": 3, "col": "Last", "t": "–"}
+      ],
+      "options": {"x": "col", "y": "row", "text": "t", "fontVariant": "tabular-nums", "fontSize": 13}
+    }
+  ]
+}

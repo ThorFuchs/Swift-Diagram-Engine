@@ -1,0 +1,12 @@
+{
+  "height": 130,
+  "x": {"label": "Pupils"},
+  "color": {"legend": true, "domain": ["Yes", "Maybe", "No"], "range": ["#0D9488", "#F59E0B", "#E11D48"]},
+  "marks": [
+    {
+      "mark": "waffleX",
+      "data": [{"a": "Yes", "n": 57}, {"a": "Maybe", "n": 24}, {"a": "No", "n": 19}],
+      "options": {"x": "n", "fill": "a", "multiple": 4, "gap": 2}
+    }
+  ]
+}

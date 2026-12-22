@@ -1,0 +1,19 @@
+{
+  "height": 260,
+  "marginLeft": 70,
+  "x": {"label": "Rent per m²", "grid": true},
+  "y": {"label": null},
+  "marks": [
+    {
+      "mark": "arrow",
+      "data": [
+        {"d": "Harbour", "a": 11, "b": 15.2},
+        {"d": "Old Town", "a": 12.4, "b": 14.1},
+        {"d": "Hillside", "a": 9.1, "b": 12.6},
+        {"d": "Meadow", "a": 8.2, "b": 8.9},
+        {"d": "Station", "a": 10.3, "b": 9.6}
+      ],
+      "options": {"x1": "a", "x2": "b", "y": "d", "stroke": "#4F46E5", "strokeWidth": 2.5}
+    }
+  ]
+}

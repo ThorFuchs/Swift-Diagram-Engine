@@ -1,0 +1,27 @@
+---
+displayMode: compact
+config:
+  gantt:
+    useWidth: 760
+    barHeight: 30
+    fontSize: 13
+    leftPadding: 80
+---
+gantt
+    title A week in the workshop
+    dateFormat YYYY-MM-DD
+    axisFormat %a
+    tickInterval 1day
+    todayMarker off
+    section Bikes
+    Brakes        :done, b1, 2026-05-04, 1d
+    Wheels        :done, b2, 2026-05-05, 2d
+    Paint         :active, b3, 2026-05-07, 2d
+    section Clocks
+    Cleaning      :c1, 2026-05-04, 2d
+    Springs       :crit, c2, 2026-05-06, 1d
+    Test run      :c3, 2026-05-07, 3d
+    section Radios
+    Solder        :r1, 2026-05-05, 1d
+    Tune          :r2, 2026-05-08, 2d
+    Open day      :vert, v1, 2026-05-09, 0d

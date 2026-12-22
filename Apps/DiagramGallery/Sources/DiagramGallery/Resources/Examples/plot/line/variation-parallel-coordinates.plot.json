@@ -1,0 +1,51 @@
+{
+  "marginTop": 30,
+  "marginRight": 70,
+  "x": {"type": "point", "domain": ["Price", "Range", "Comfort", "Load"], "axis": "top", "label": null},
+  "y": {"label": null, "percent": true, "tickFormat": ".0f"},
+  "color": {"range": ["#4F46E5", "#0D9488", "#F97362", "#F59E0B", "#8B5CF6"]},
+  "marks": [
+    {
+      "mark": "ruleX",
+      "data": ["Price", "Range", "Comfort", "Load"],
+      "options": {"stroke": "currentColor", "strokeOpacity": 0.4}
+    },
+    {
+      "mark": "line",
+      "data": [
+        {"bike": "Harebell", "axis": "Price", "value": 0.5},
+        {"bike": "Harebell", "axis": "Range", "value": 0.653},
+        {"bike": "Harebell", "axis": "Comfort", "value": 0.7},
+        {"bike": "Harebell", "axis": "Load", "value": 0.6},
+        {"bike": "Finch", "axis": "Price", "value": 0.333},
+        {"bike": "Finch", "axis": "Range", "value": 0.853},
+        {"bike": "Finch", "axis": "Comfort", "value": 0.9},
+        {"bike": "Finch", "axis": "Load", "value": 0.425},
+        {"bike": "Badger", "axis": "Price", "value": 0.944},
+        {"bike": "Badger", "axis": "Range", "value": 0.4},
+        {"bike": "Badger", "axis": "Comfort", "value": 0.4},
+        {"bike": "Badger", "axis": "Load", "value": 0.975},
+        {"bike": "Otter", "axis": "Price", "value": 0.722},
+        {"bike": "Otter", "axis": "Range", "value": 0.579},
+        {"bike": "Otter", "axis": "Comfort", "value": 0.6},
+        {"bike": "Otter", "axis": "Load", "value": 0.8},
+        {"bike": "Wren", "axis": "Price", "value": 0.25},
+        {"bike": "Wren", "axis": "Range", "value": 0.947},
+        {"bike": "Wren", "axis": "Comfort", "value": 1},
+        {"bike": "Wren", "axis": "Load", "value": 0.275}
+      ],
+      "options": {"x": "axis", "y": "value", "stroke": "bike", "curve": "monotone-x", "strokeWidth": 2.5, "marker": "dot"}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"bike": "Harebell", "axis": "Load", "value": 0.6},
+        {"bike": "Finch", "axis": "Load", "value": 0.425},
+        {"bike": "Badger", "axis": "Load", "value": 0.975},
+        {"bike": "Otter", "axis": "Load", "value": 0.8},
+        {"bike": "Wren", "axis": "Load", "value": 0.275}
+      ],
+      "options": {"x": "axis", "y": "value", "text": "bike", "textAnchor": "start", "dx": 8}
+    }
+  ]
+}

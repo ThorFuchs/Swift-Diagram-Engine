@@ -1,0 +1,51 @@
+{
+  "title": "What a coffee machine is up to",
+  "width": 700,
+  "height": 460,
+  "axis": null,
+  "color": {"type": "identity"},
+  "r": {"type": "identity"},
+  "x": {"domain": [0, 8]},
+  "y": {"domain": [0, 6]},
+  "marks": [
+    {
+      "mark": "arrow",
+      "data": "moves",
+      "options": {
+        "x1": "x1",
+        "y1": "y1",
+        "x2": "x2",
+        "y2": "y2",
+        "bend": 22,
+        "inset": 42,
+        "stroke": "currentColor",
+        "strokeOpacity": 0.7,
+        "strokeWidth": 2,
+        "headLength": 10
+      }
+    },
+    {"mark": "dot", "data": "states", "options": {"x": "x", "y": "y", "r": 36, "fill": "c"}},
+    {
+      "mark": "text",
+      "data": "states",
+      "options": {"x": "x", "y": "y", "text": "n", "fill": "white", "fontWeight": "bold", "fontSize": 13}
+    },
+    {"mark": "text", "data": "moves", "options": {"x": "lx", "y": "ly", "text": "t", "fontSize": 12}}
+  ],
+  "data": {
+    "states": [
+      {"n": "Idle", "x": 1.2, "y": 3, "c": "#64748B"},
+      {"n": "Heating", "x": 4, "y": 5, "c": "#F59E0B"},
+      {"n": "Brewing", "x": 6.8, "y": 3, "c": "#0D9488"},
+      {"n": "Error", "x": 4, "y": 1, "c": "#E11D48"}
+    ],
+    "moves": [
+      {"x1": 1.2, "y1": 3, "x2": 4, "y2": 5, "t": "start", "lx": 2.14, "ly": 4.48},
+      {"x1": 4, "y1": 5, "x2": 6.8, "y2": 3, "t": "93 °C", "lx": 5.86, "ly": 4.48},
+      {"x1": 6.8, "y1": 3, "x2": 1.2, "y2": 3, "t": "cup full", "lx": 3.1, "ly": 1.89},
+      {"x1": 4, "y1": 5, "x2": 4, "y2": 1, "t": "no water", "lx": 4.91, "ly": 3},
+      {"x1": 4, "y1": 1, "x2": 1.2, "y2": 3, "t": "refilled", "lx": 2.14, "ly": 1.52},
+      {"x1": 6.8, "y1": 3, "x2": 4, "y2": 1, "t": "jam", "lx": 5.86, "ly": 1.52}
+    ]
+  }
+}

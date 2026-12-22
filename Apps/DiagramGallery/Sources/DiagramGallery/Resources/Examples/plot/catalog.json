@@ -1,0 +1,2136 @@
+{
+  "schemaVersion": 1,
+  "engine": "plot",
+  "tiers": [
+    "simple",
+    "advanced",
+    "showcase"
+  ],
+  "types": [
+    {
+      "id": "dot",
+      "title": "Dot and scatter",
+      "symbol": "chart.dots.scatter",
+      "summary": "Points placed by two values, with colour, size and symbol for more.",
+      "examples": [
+        {
+          "file": "dot/simple-sunflowers.plot.json",
+          "tier": "simple",
+          "title": "Sunflowers and sunshine",
+          "summary": "Fifteen plants, each a dot at its hours of sun and its height.",
+          "features": [
+            "dot mark",
+            "two quantitative axes",
+            "axis labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "dot/advanced-pebbles.plot.json",
+          "tier": "advanced",
+          "title": "Pebbles from three beaches",
+          "summary": "Length against width, with colour and symbol both showing the beach.",
+          "features": [
+            "colour and symbol channels",
+            "shared legend",
+            "grid",
+            "named dataset"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "dot/showcase-hiking-trails.plot.json",
+          "tier": "showcase",
+          "title": "Hiking trails at a glance",
+          "summary": "Distance against climb, bubble size for walkers a day and median rules that split easy from hard.",
+          "features": [
+            "radius scale",
+            "reference rules",
+            "text labels",
+            "custom colour range",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            480
+          ]
+        },
+        {
+          "file": "dot/variation-diverging-colour.plot.json",
+          "title": "Diverging colour: monthly anomalies",
+          "summary": "Ten years of temperature anomalies, coloured from cool to warm around zero.",
+          "features": [
+            "diverging colour scale",
+            "continuous legend",
+            "zero rule",
+            "date axis"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "dot/variation-income-and-life.plot.json",
+          "title": "Log-scale bubbles: income and life span",
+          "summary": "Forty invented regions on a logarithmic income axis, bubble area for population.",
+          "features": [
+            "log scale",
+            "radius channel",
+            "sort by size descending",
+            "tick format"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "dot/variation-trellis.plot.json",
+          "title": "Trellis: crop yields by farm",
+          "summary": "A dot plot per farm; the one farm whose two years are swapped stands out.",
+          "features": [
+            "vertical facets",
+            "sorted ordinal axis",
+            "colour by year",
+            "frame per panel"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            600
+          ]
+        },
+        {
+          "file": "dot/variation-dumbbell.plot.json",
+          "title": "Dumbbell: market stalls then and now",
+          "summary": "Two dots per row joined by a rule, sorted by the higher value.",
+          "features": [
+            "groupY rule from min to max",
+            "two-colour dots",
+            "sort by value",
+            "top axis"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            340
+          ]
+        },
+        {
+          "file": "dot/variation-quantile-quantile.plot.json",
+          "title": "Quantile-quantile plot: two ovens",
+          "summary": "Matching quantiles of two loaf-weight samples against the line of equal values.",
+          "features": [
+            "quantiles as pairs",
+            "identity line from a link",
+            "square aspect"
+          ],
+          "darkSafe": true,
+          "size": [
+            480,
+            480
+          ]
+        },
+        {
+          "file": "dot/variation-punch-card.plot.json",
+          "title": "Punch card: cups by weekday and hour",
+          "summary": "Dots sized by the number of coffees in every hour of the week.",
+          "features": [
+            "two ordinal positions",
+            "radius channel",
+            "fixed ordinal domain",
+            "axis at the top"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            330
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "title": "Bar and column",
+      "symbol": "chart.bar.fill",
+      "summary": "Lengths that compare amounts across categories.",
+      "examples": [
+        {
+          "file": "bar/simple-books-read.plot.json",
+          "tier": "simple",
+          "title": "Books read each month",
+          "summary": "Six columns in data order with a baseline.",
+          "features": [
+            "barY mark",
+            "ordinal domain in data order",
+            "zero rule"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/advanced-tram-boardings.plot.json",
+          "tier": "advanced",
+          "title": "Tram boardings by line and season",
+          "summary": "Grouped columns: seasons are facets, lines are the bars inside them.",
+          "features": [
+            "grouped bars with fx",
+            "hidden inner axis",
+            "colour legend",
+            "value labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/showcase-visitor-survey.plot.json",
+          "tier": "showcase",
+          "title": "Park visitor survey",
+          "summary": "Diverging stacked bars centred on the neutral answer, sorted by how happy visitors are.",
+          "features": [
+            "diverging stack from x1 and x2",
+            "labels inside bars",
+            "custom diverging range",
+            "title and subtitle",
+            "sorted categories"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            360
+          ]
+        },
+        {
+          "file": "bar/variation-sorted-horizontal.plot.json",
+          "title": "Horizontal and sorted: loans by genre",
+          "summary": "Bars sorted by value with labels at their ends.",
+          "features": [
+            "barX mark",
+            "sort y by x descending",
+            "end labels",
+            "text anchor"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/variation-stacked.plot.json",
+          "title": "Stacked: an island’s power mix",
+          "summary": "Columns stacked by source over eight years.",
+          "features": [
+            "implicit stackY",
+            "ordinal years",
+            "colour domain and range",
+            "legend"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/variation-diverging.plot.json",
+          "title": "Diverging: change in trips",
+          "summary": "Bars left and right of zero, coloured by sign, with signed labels.",
+          "features": [
+            "negative values",
+            "colour by sign",
+            "two label layers",
+            "zero rule"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/variation-population-pyramid.plot.json",
+          "title": "Population pyramid: a small town",
+          "summary": "Two groups back to back by age, with labels in place of an axis.",
+          "features": [
+            "mirrored bars",
+            "reversed ordinal domain",
+            "labels instead of an axis",
+            "legend"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/variation-waterfall.plot.json",
+          "title": "Waterfall: the allotment’s year",
+          "summary": "Running totals from opening to closing balance, income up and costs down.",
+          "features": [
+            "y1 and y2 channels",
+            "colour by kind",
+            "labels at the higher end",
+            "ordinal domain"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            400
+          ]
+        },
+        {
+          "file": "bar/variation-marimekko.plot.json",
+          "title": "Marimekko: trips by district and mode",
+          "summary": "Column width shows a district’s trips, height the share of each mode.",
+          "features": [
+            "rect with four edges",
+            "inset gaps",
+            "centred labels",
+            "two part-to-whole axes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bar/variation-bullet.plot.json",
+          "title": "Bullet graph: garden goals",
+          "summary": "Progress bars over qualitative bands with a target tick.",
+          "features": [
+            "layered bars of different height",
+            "tickX target",
+            "opacity by band",
+            "insets"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            290
+          ]
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "Line",
+      "symbol": "chart.xyaxis.line",
+      "summary": "Values connected in order, for change over time and other ordered axes.",
+      "examples": [
+        {
+          "file": "line/simple-water-level.plot.json",
+          "tier": "simple",
+          "title": "Water level in May",
+          "summary": "One daily series on a date axis.",
+          "features": [
+            "lineY mark",
+            "UTC date axis",
+            "y grid"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/advanced-sea-temperature.plot.json",
+          "tier": "advanced",
+          "title": "Sea temperature at three harbours",
+          "summary": "Three series coloured by harbour and labelled at their ends instead of a legend.",
+          "features": [
+            "multiple series with stroke",
+            "selectLast labels",
+            "monotone curve",
+            "point markers"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/showcase-price-index.plot.json",
+          "tier": "showcase",
+          "title": "Prices at the co-op, indexed",
+          "summary": "Four prices as change since the start on a logarithmic axis, with labels at the line ends.",
+          "features": [
+            "normalizeY to the first value",
+            "log scale",
+            "tick format",
+            "end labels",
+            "title and caption"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            440
+          ]
+        },
+        {
+          "file": "line/variation-burndown.plot.json",
+          "title": "Burndown: two weeks of work",
+          "summary": "A step line of open tasks against the planned diagonal.",
+          "features": [
+            "step-after curve",
+            "dashed plan line",
+            "area under the step",
+            "direct labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/variation-missing-data.plot.json",
+          "title": "Missing data: an air sensor",
+          "summary": "Gaps where the sensor was off, bridged by a thin dashed line.",
+          "features": [
+            "null breaks the line",
+            "second layer without the nulls",
+            "two line styles"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/variation-moving-average.plot.json",
+          "title": "Moving average: a year of afternoons",
+          "summary": "Daily highs as faint dots under a 28-day centred mean.",
+          "features": [
+            "windowY transform",
+            "window size and strict ends",
+            "dot layer",
+            "two layers from one dataset"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/variation-slope.plot.json",
+          "title": "Slope chart: how the town commutes",
+          "summary": "Two years, four lines and labels on both sides.",
+          "features": [
+            "ordinal x with two values",
+            "labels on both ends",
+            "hidden y axis"
+          ],
+          "darkSafe": true,
+          "size": [
+            440,
+            420
+          ]
+        },
+        {
+          "file": "line/variation-bump.plot.json",
+          "title": "Bump chart: favourite toys",
+          "summary": "Rank over six years, with numbered dots and direct labels.",
+          "features": [
+            "reversed rank axis",
+            "bump-x curve",
+            "text on dots",
+            "end labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            340
+          ]
+        },
+        {
+          "file": "line/variation-gradient-encoding.plot.json",
+          "title": "Colour along the line: a warm year",
+          "summary": "A line whose colour follows its own value.",
+          "features": [
+            "stroke bound to a quantitative channel",
+            "z null for one series",
+            "sequential scheme",
+            "continuous legend"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/variation-radar.plot.json",
+          "title": "Radar: two dishes by taste",
+          "summary": "Closed lines on a hexagonal grid that is itself drawn with marks.",
+          "features": [
+            "precomputed polar positions",
+            "closed line with fill",
+            "grid from lines and links",
+            "hidden axes"
+          ],
+          "darkSafe": true,
+          "size": [
+            480,
+            480
+          ]
+        },
+        {
+          "file": "line/variation-parallel-coordinates.plot.json",
+          "title": "Parallel coordinates: cargo bikes",
+          "summary": "Five bikes across four rescaled measures, one line each.",
+          "features": [
+            "ordinal x as axes",
+            "rules as axes",
+            "monotone curve",
+            "end labels"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/variation-train-graph.plot.json",
+          "title": "Train graph: a morning on the hill line",
+          "summary": "Time across, distance down: steeper lines are faster trains, crossings are meets.",
+          "features": [
+            "distance as position",
+            "rules as stations",
+            "z for one line per train",
+            "UTC time ticks"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "line/variation-connected-scatter.plot.json",
+          "title": "Connected scatterplot: cycling and exhaust",
+          "summary": "Points joined in time order show two measures moving together.",
+          "features": [
+            "line in data order",
+            "catmull-rom curve",
+            "dot markers",
+            "year labels"
+          ],
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "title": "Area",
+      "symbol": "chart.line.uptrend.xyaxis",
+      "summary": "Filled series, stacks and bands.",
+      "examples": [
+        {
+          "file": "area/simple-solar-day.plot.json",
+          "tier": "simple",
+          "title": "A sunny day on the roof",
+          "summary": "One area with a line on top.",
+          "features": [
+            "areaY mark",
+            "lineY overlay",
+            "translucent fill"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "area/advanced-museum-visitors.plot.json",
+          "tier": "advanced",
+          "title": "Museum visitors by group",
+          "summary": "Four stacked areas ordered by size.",
+          "features": [
+            "stackY order by sum",
+            "colour legend",
+            "UTC dates",
+            "monotone curve"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "area/showcase-birdsong-streamgraph.plot.json",
+          "tier": "showcase",
+          "title": "Birdsong through the year",
+          "summary": "A streamgraph: wiggle offset, inside-out order and a label in each stream.",
+          "features": [
+            "stackY offset wiggle",
+            "order inside-out",
+            "filtered labels",
+            "hidden y axis",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            420
+          ]
+        },
+        {
+          "file": "area/variation-normalized.plot.json",
+          "title": "Normalized: share of visitors",
+          "summary": "The same groups as shares of every month.",
+          "features": [
+            "stackY offset normalize",
+            "percent axis",
+            "area order"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "area/variation-ridgeline.plot.json",
+          "title": "Ridgeline: temperatures month by month",
+          "summary": "Twelve overlapping densities, one row each.",
+          "features": [
+            "fy facets as rows",
+            "y range beyond the facet for overlap",
+            "fill with outline",
+            "hidden y axis"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            520
+          ]
+        },
+        {
+          "file": "area/variation-horizon.plot.json",
+          "title": "Horizon chart: water level at five sites",
+          "summary": "Four bands folded into one row per site; darker is higher.",
+          "features": [
+            "folded bands",
+            "row facets",
+            "ordinal colour range",
+            "labels in the frame"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            300
+          ]
+        },
+        {
+          "file": "area/variation-range-band.plot.json",
+          "title": "Band: the week’s low and high",
+          "summary": "An area between two values with a freezing line.",
+          "features": [
+            "y1 and y2 channels",
+            "reference rule",
+            "monotone curve",
+            "annotation"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "area/variation-small-multiples.plot.json",
+          "title": "Small multiples: a day in three parks",
+          "summary": "One area panel per park on shared scales.",
+          "features": [
+            "fy facets",
+            "shared y scale",
+            "facet labels inside the frame",
+            "line overlay"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "id": "histogram",
+      "title": "Histogram",
+      "symbol": "chart.bar.xaxis",
+      "summary": "Values sorted into bins and counted.",
+      "examples": [
+        {
+          "file": "histogram/simple-loaf-weights.plot.json",
+          "tier": "simple",
+          "title": "Loaf weights",
+          "summary": "One measure binned on x and counted.",
+          "features": [
+            "rectY mark",
+            "binX transform",
+            "count reducer"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "histogram/advanced-fun-run.plot.json",
+          "tier": "advanced",
+          "title": "Finishing times in a fun run",
+          "summary": "Stacked bins coloured by start group, two minutes wide.",
+          "features": [
+            "bin interval",
+            "stacked bins by colour",
+            "legend",
+            "named dataset"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "histogram/showcase-delivery-times.plot.json",
+          "tier": "showcase",
+          "title": "Bikes beat vans across town",
+          "summary": "Two overlapping histograms with mean rules and labels.",
+          "features": [
+            "unstacked bins with y2",
+            "translucent fills",
+            "mean from groupZ",
+            "annotations",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            420
+          ]
+        },
+        {
+          "file": "histogram/variation-cumulative.plot.json",
+          "title": "Cumulative: how many have finished",
+          "summary": "The fun run again, each bin adding to the ones before.",
+          "features": [
+            "cumulative binX",
+            "rule at half the field",
+            "annotation"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "histogram/variation-rug.plot.json",
+          "title": "Bins with a rug: delivery minutes",
+          "summary": "Bins above, every observation as a tick below.",
+          "features": [
+            "proportion reducer",
+            "percent axis",
+            "ruleX as a rug"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "histogram/variation-two-dimensional.plot.json",
+          "title": "Two-way bins: sleep and steps",
+          "summary": "Rectangles binned on both axes and coloured by count.",
+          "features": [
+            "bin on x and y",
+            "fill count",
+            "sequential scheme",
+            "continuous legend"
+          ],
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "cell",
+      "title": "Heatmap",
+      "symbol": "square.grid.3x3.fill",
+      "summary": "A grid of two ordinal axes coloured by a value.",
+      "examples": [
+        {
+          "file": "cell/simple-meeting-load.plot.json",
+          "tier": "simple",
+          "title": "Meeting load",
+          "summary": "Weekdays by time of day, coloured by hours in meetings.",
+          "features": [
+            "cell mark",
+            "two ordinal axes",
+            "sequential colour"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            240
+          ]
+        },
+        {
+          "file": "cell/advanced-correlation.plot.json",
+          "tier": "advanced",
+          "title": "Which flavours go together",
+          "summary": "A correlation matrix with values in the cells.",
+          "features": [
+            "diverging scale",
+            "cell labels",
+            "contrast colours for text",
+            "fixed colour domain"
+          ],
+          "darkSafe": true,
+          "size": [
+            520,
+            480
+          ]
+        },
+        {
+          "file": "cell/showcase-year-of-running.plot.json",
+          "tier": "showcase",
+          "title": "A year of running",
+          "summary": "A calendar: weeks across, weekdays down, colour for kilometres and grey for rest days.",
+          "features": [
+            "calendar layout from data",
+            "muted layer for zero",
+            "month labels",
+            "rounded cells",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            860,
+            160
+          ]
+        },
+        {
+          "file": "cell/variation-warming-stripes.plot.json",
+          "title": "Warming stripes: 127 years",
+          "summary": "Only colour: one stripe a year, no axis in the way.",
+          "features": [
+            "rects by year",
+            "diverging scheme",
+            "no axes",
+            "insets that hide seams"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            220
+          ]
+        },
+        {
+          "file": "cell/variation-before-and-after.plot.json",
+          "title": "Heatmap with an event: a town vaccine",
+          "summary": "Cases by town and year; a rule marks the year the vaccine arrived.",
+          "features": [
+            "quantitative years with an interval",
+            "threshold rule",
+            "warm sequential scheme",
+            "annotation"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            280
+          ]
+        },
+        {
+          "file": "cell/variation-episode-ratings.plot.json",
+          "title": "Rated grid: seven seasons of a radio play",
+          "summary": "Scores as numbers in coloured cells.",
+          "features": [
+            "cell plus text",
+            "top axis",
+            "red-yellow-green scheme"
+          ],
+          "darkSafe": true,
+          "size": [
+            420,
+            420
+          ]
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "title": "Box plot",
+      "symbol": "chart.bar.doc.horizontal",
+      "summary": "Quartiles, whiskers and outliers.",
+      "examples": [
+        {
+          "file": "box/simple-commute-times.plot.json",
+          "tier": "simple",
+          "title": "Commute minutes by mode",
+          "summary": "Vertical boxes from raw values.",
+          "features": [
+            "boxY mark",
+            "automatic quartiles",
+            "outlier dots"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "box/advanced-dough-rise.plot.json",
+          "tier": "advanced",
+          "title": "How long dough rises",
+          "summary": "Horizontal boxes, one panel per flour, coloured by room temperature.",
+          "features": [
+            "boxX mark",
+            "fy facets",
+            "fill by a second category",
+            "named dataset"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            360
+          ]
+        },
+        {
+          "file": "box/showcase-sleep-by-age.plot.json",
+          "tier": "showcase",
+          "title": "Sleep by age",
+          "summary": "Every person as a dodged dot behind a slim box, with a band for the recommended range.",
+          "features": [
+            "dodged dots under boxes",
+            "rectY band",
+            "dodgeX transform",
+            "annotation",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            440
+          ]
+        },
+        {
+          "file": "box/variation-binned.plot.json",
+          "title": "Binned boxes: stones and price",
+          "summary": "A numeric x cut into intervals, one box each.",
+          "features": [
+            "precomputed intervals",
+            "boxY per bin",
+            "dense data made readable"
+          ],
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "rule-tick",
+      "title": "Rule and tick",
+      "symbol": "lines.measurement.vertical",
+      "summary": "Thin marks for ranges, events and single observations.",
+      "examples": [
+        {
+          "file": "rule-tick/simple-tram-waits.plot.json",
+          "tier": "simple",
+          "title": "Waiting for the tram",
+          "summary": "Each wait is one tick on a single axis.",
+          "features": [
+            "tickX mark",
+            "one-dimensional plot",
+            "opacity for overlap"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            110
+          ]
+        },
+        {
+          "file": "rule-tick/advanced-candlestick.plot.json",
+          "tier": "advanced",
+          "title": "Tea co-op shares",
+          "summary": "Candlesticks: a thin rule from low to high, a thick one from open to close.",
+          "features": [
+            "ruleX with y1 and y2",
+            "two rule layers",
+            "colour by direction",
+            "weekend gaps"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            400
+          ]
+        },
+        {
+          "file": "rule-tick/showcase-lollipop.plot.json",
+          "tier": "showcase",
+          "title": "Favourite teas",
+          "summary": "Lollipops: a rule with a dot, sorted, with the winner picked out.",
+          "features": [
+            "ruleX and dot layers",
+            "highlight by colour",
+            "sorted ordinal axis",
+            "labels above the dots",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            400
+          ]
+        },
+        {
+          "file": "rule-tick/variation-barcode.plot.json",
+          "title": "Barcode strips: broadband by place",
+          "summary": "Three rows of ticks show the spread without binning.",
+          "features": [
+            "tickX by category",
+            "opacity for overplotting",
+            "median from groupY"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            230
+          ]
+        },
+        {
+          "file": "rule-tick/variation-timeline.plot.json",
+          "title": "Timeline: tools through the ages",
+          "summary": "Bars from start to end, labelled at their beginning.",
+          "features": [
+            "barX with x1 and x2",
+            "colour by theme",
+            "labels before the bars",
+            "top axis"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            400
+          ]
+        },
+        {
+          "file": "rule-tick/variation-gantt.plot.json",
+          "title": "Gantt: building a community garden",
+          "summary": "Tasks as bars on a date axis with a line for today.",
+          "features": [
+            "date intervals",
+            "colour by state",
+            "today rule",
+            "task labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Text",
+      "symbol": "textformat",
+      "summary": "Words and numbers as marks: labels, tables and leaves.",
+      "examples": [
+        {
+          "file": "text/simple-herb-map.plot.json",
+          "tier": "simple",
+          "title": "A map of herbs",
+          "summary": "Names placed by two tastes.",
+          "features": [
+            "text mark",
+            "text channel",
+            "two quantitative axes"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "text/advanced-ferry-timetable.plot.json",
+          "tier": "advanced",
+          "title": "Ferry timetable",
+          "summary": "A table drawn with text marks and row bands.",
+          "features": [
+            "ordinal grid as a table",
+            "barX row bands",
+            "font weight per layer",
+            "top axis as header"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            230
+          ]
+        },
+        {
+          "file": "text/showcase-town-in-numbers.plot.json",
+          "tier": "showcase",
+          "title": "A town in numbers",
+          "summary": "Big numbers in a grid, each with its caption.",
+          "features": [
+            "large type",
+            "identity colour scale",
+            "two text layers",
+            "no axes",
+            "title"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            320
+          ]
+        },
+        {
+          "file": "text/variation-stem-and-leaf.plot.json",
+          "title": "Stem-and-leaf: ages in a choir",
+          "summary": "Tens on the left, one digit per singer.",
+          "features": [
+            "leaves from positions",
+            "monospaced digits",
+            "ordinal stems"
+          ],
+          "darkSafe": true,
+          "size": [
+            480,
+            300
+          ]
+        },
+        {
+          "file": "text/variation-dodged-labels.plot.json",
+          "title": "Dodged labels: events of a season",
+          "summary": "Labels that would collide are pushed up.",
+          "features": [
+            "dodgeY transform on text",
+            "dots on a date axis",
+            "anchored labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waffle",
+      "title": "Waffle",
+      "symbol": "square.grid.4x3.fill",
+      "summary": "Counts as grids of unit squares.",
+      "examples": [
+        {
+          "file": "waffle/simple-fruit-crates.plot.json",
+          "tier": "simple",
+          "title": "Crates at the market",
+          "summary": "One square per crate.",
+          "features": [
+            "waffleY mark",
+            "one unit per cell",
+            "fill by category"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "waffle/advanced-members.plot.json",
+          "tier": "advanced",
+          "title": "Library members by branch and age",
+          "summary": "Stacked waffles, one square for ten members.",
+          "features": [
+            "stacked units",
+            "unit option",
+            "legend",
+            "rounded cells"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "waffle/showcase-hundred-trips.plot.json",
+          "tier": "showcase",
+          "title": "Of every hundred trips",
+          "summary": "Three ten-by-ten grids with the share filled in.",
+          "features": [
+            "waffleY in facets",
+            "faded remainder",
+            "big labels in the frame",
+            "round units",
+            "title"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            330
+          ]
+        },
+        {
+          "file": "waffle/variation-survey-row.plot.json",
+          "title": "Horizontal: answers of one class",
+          "summary": "One long waffle split by answer.",
+          "features": [
+            "waffleX mark",
+            "stacked in one row",
+            "top legend"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            130
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beeswarm",
+      "title": "Beeswarm",
+      "symbol": "circle.hexagongrid.fill",
+      "summary": "One dot per observation, pushed apart so that none overlap.",
+      "examples": [
+        {
+          "file": "beeswarm/simple-parcel-weights.plot.json",
+          "tier": "simple",
+          "title": "Parcel weights",
+          "summary": "Dots stacked upwards on one axis.",
+          "features": [
+            "dodgeY transform",
+            "one-dimensional data",
+            "constant radius"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            200
+          ]
+        },
+        {
+          "file": "beeswarm/advanced-fish-lengths.plot.json",
+          "tier": "advanced",
+          "title": "Fish from three lakes",
+          "summary": "Mirrored swarms per lake, coloured by species.",
+          "features": [
+            "dodgeX in facets",
+            "middle anchor",
+            "colour by group",
+            "legend"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "beeswarm/showcase-town-growth.plot.json",
+          "tier": "showcase",
+          "title": "Growing and shrinking towns",
+          "summary": "Bubbles sized by population, swarmed around zero and coloured by region.",
+          "features": [
+            "dodge with variable radius",
+            "sort by size",
+            "zero rule",
+            "radius range",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            360
+          ]
+        },
+        {
+          "file": "beeswarm/variation-dot-histogram.plot.json",
+          "title": "Dot histogram: books per reader",
+          "summary": "Dots stacked into exact columns.",
+          "features": [
+            "one dot per unit",
+            "integer positions",
+            "equal dots"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hexbin",
+      "title": "Hexbin",
+      "symbol": "hexagon.fill",
+      "summary": "Dense scatterplots gathered into hexagons.",
+      "examples": [
+        {
+          "file": "hexbin/simple-landing-spots.plot.json",
+          "tier": "simple",
+          "title": "Where the seeds land",
+          "summary": "Hexagons coloured by the number of points inside.",
+          "features": [
+            "hexbin transform",
+            "fill count",
+            "sequential scheme"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        },
+        {
+          "file": "hexbin/advanced-sized-hexagons.plot.json",
+          "tier": "advanced",
+          "title": "Seeds by count and flight",
+          "summary": "Area shows the count, colour the mean of a third value.",
+          "features": [
+            "r and fill reducers",
+            "mean reducer",
+            "binWidth",
+            "hexgrid background"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            460
+          ]
+        },
+        {
+          "file": "hexbin/showcase-shot-chart.plot.json",
+          "tier": "showcase",
+          "title": "A season of shots",
+          "summary": "Shots at the hoop in small hexagons on a log scale, with the court drawn on top.",
+          "features": [
+            "log colour scale",
+            "small binWidth",
+            "line marks as a court",
+            "no axes",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "hexbin/variation-hexbin-text.plot.json",
+          "title": "Counts as text in hexagons",
+          "summary": "Numbers instead of colour, on a hexagon grid.",
+          "features": [
+            "text reducer",
+            "hexgrid mark",
+            "fill by count"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "title": "Density",
+      "symbol": "aqi.medium",
+      "summary": "Smoothed estimates of where points crowd together.",
+      "examples": [
+        {
+          "file": "density/simple-hot-spring.plot.json",
+          "tier": "simple",
+          "title": "Two kinds of eruption",
+          "summary": "Contours of a two-dimensional density over the points of an invented hot spring.",
+          "features": [
+            "density mark",
+            "stroke contours",
+            "dot layer"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "density/advanced-leaves.plot.json",
+          "tier": "advanced",
+          "title": "Leaves of three trees",
+          "summary": "One set of contours per species, filled translucently.",
+          "features": [
+            "density by group",
+            "fill and stroke by group",
+            "bandwidth",
+            "thresholds"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "density/showcase-fireflies.plot.json",
+          "tier": "showcase",
+          "title": "Fireflies over the meadow",
+          "summary": "Filled density in a glowing scheme, like a summer night seen from above.",
+          "features": [
+            "fill density",
+            "continuous scheme",
+            "clip to frame",
+            "annotations",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            680,
+            480
+          ]
+        },
+        {
+          "file": "density/variation-one-dimensional.plot.json",
+          "title": "One dimension: when bikes are out",
+          "summary": "Two overlapping density curves.",
+          "features": [
+            "precomputed kernel density",
+            "overlapping areas with y2",
+            "direct labels"
+          ],
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "contour",
+      "title": "Contour",
+      "symbol": "circle.circle",
+      "summary": "Lines and bands of equal value on a surface.",
+      "examples": [
+        {
+          "file": "contour/simple-two-hills.plot.json",
+          "tier": "simple",
+          "title": "Two hills",
+          "summary": "Contour lines from a grid of heights.",
+          "features": [
+            "contour mark",
+            "grid data with width and height",
+            "stroke lines"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            420
+          ]
+        },
+        {
+          "file": "contour/advanced-terrain.plot.json",
+          "tier": "advanced",
+          "title": "Terrain in bands",
+          "summary": "Filled bands every ten metres with thin outlines and a legend.",
+          "features": [
+            "filled contours",
+            "threshold interval",
+            "outline",
+            "continuous legend"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        },
+        {
+          "file": "contour/showcase-interference.plot.json",
+          "tier": "showcase",
+          "title": "Ripples in a pond",
+          "summary": "Interfering waves as filled contours in a diverging scheme.",
+          "features": [
+            "diverging contours",
+            "many thresholds",
+            "dark outline",
+            "no axes",
+            "title and caption"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            460
+          ]
+        },
+        {
+          "file": "contour/variation-scattered-samples.plot.json",
+          "title": "From scattered samples: ground water",
+          "summary": "Contours interpolated between ninety wells.",
+          "features": [
+            "x, y and fill channels",
+            "barycentric interpolation",
+            "blur",
+            "sample dots"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raster",
+      "title": "Raster",
+      "symbol": "square.grid.3x3.topleft.filled",
+      "summary": "Continuous fields drawn pixel by pixel.",
+      "examples": [
+        {
+          "file": "raster/simple-heat-in-a-plate.plot.json",
+          "tier": "simple",
+          "title": "Heat in a metal plate",
+          "summary": "A grid of values as pixels.",
+          "features": [
+            "raster mark",
+            "width and height of the grid",
+            "sequential scheme"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "raster/advanced-soil-moisture.plot.json",
+          "tier": "advanced",
+          "title": "Soil moisture between sensors",
+          "summary": "Ninety readings interpolated into a field, with the sensors on top.",
+          "features": [
+            "interpolate barycentric",
+            "x, y and fill channels",
+            "blur",
+            "dot overlay"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        },
+        {
+          "file": "raster/showcase-mandelbrot.plot.json",
+          "tier": "showcase",
+          "title": "The Mandelbrot set",
+          "summary": "Escape times on a logarithmic colour scale.",
+          "features": [
+            "log colour scale",
+            "fine grid",
+            "no axes",
+            "title and caption"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            526
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voronoi",
+      "title": "Voronoi and Delaunay",
+      "symbol": "point.3.filled.connected.trianglepath.dotted",
+      "summary": "Cells, links and hulls between neighbouring points.",
+      "examples": [
+        {
+          "file": "voronoi/simple-nearest-well.plot.json",
+          "tier": "simple",
+          "title": "The nearest well",
+          "summary": "Every place belongs to its closest well.",
+          "features": [
+            "voronoi mark",
+            "dot and text layers",
+            "translucent cells"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        },
+        {
+          "file": "voronoi/advanced-groups.plot.json",
+          "tier": "advanced",
+          "title": "Pebble groups outlined",
+          "summary": "Convex hulls around the three beaches and a faint mesh of neighbours.",
+          "features": [
+            "hull mark by group",
+            "delaunayMesh",
+            "dot layer",
+            "legend"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "voronoi/showcase-sunflower-head.plot.json",
+          "tier": "showcase",
+          "title": "A sunflower head",
+          "summary": "Voronoi cells of a golden-angle spiral, coloured from the centre out.",
+          "features": [
+            "voronoi with a fill channel",
+            "spiral positions",
+            "multi-hue scheme",
+            "white seams",
+            "title"
+          ],
+          "darkSafe": true,
+          "size": [
+            560,
+            560
+          ]
+        },
+        {
+          "file": "voronoi/variation-delaunay-links.plot.json",
+          "title": "Delaunay links: a cabin network",
+          "summary": "Links between neighbours in a triangulation.",
+          "features": [
+            "delaunayLink mark",
+            "triangulated neighbours",
+            "labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "title": "Tree",
+      "symbol": "list.bullet.indent",
+      "summary": "Hierarchies from paths.",
+      "examples": [
+        {
+          "file": "tree/simple-kinds-of-bread.plot.json",
+          "tier": "simple",
+          "title": "Kinds of bread",
+          "summary": "A tidy tree from slash-separated paths.",
+          "features": [
+            "tree mark",
+            "path strings",
+            "automatic labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            300
+          ]
+        },
+        {
+          "file": "tree/advanced-package-modules.plot.json",
+          "tier": "advanced",
+          "title": "Modules of a package",
+          "summary": "A cluster layout: all leaves on one line.",
+          "features": [
+            "cluster mark",
+            "custom stroke and dots",
+            "uneven depths",
+            "margins for labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            680,
+            400
+          ]
+        },
+        {
+          "file": "tree/showcase-invented-languages.plot.json",
+          "tier": "showcase",
+          "title": "A family of invented languages",
+          "summary": "A tree with broad curved branches and coral nodes.",
+          "features": [
+            "bump-x curve",
+            "thick translucent links",
+            "node colour and size",
+            "large type",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            460
+          ]
+        },
+        {
+          "file": "tree/variation-indented.plot.json",
+          "title": "Indented tree: a folder",
+          "summary": "Rows for entries, indentation for depth, elbow links.",
+          "features": [
+            "link with step curve",
+            "row per node",
+            "two node colours"
+          ],
+          "darkSafe": true,
+          "size": [
+            420,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrow-link",
+      "title": "Arrow and link",
+      "symbol": "arrow.up.right",
+      "summary": "Straight, bent and curved connections between two points.",
+      "examples": [
+        {
+          "file": "arrow-link/simple-rent-change.plot.json",
+          "tier": "simple",
+          "title": "Rents five years on",
+          "summary": "An arrow from the old value to the new.",
+          "features": [
+            "arrow mark",
+            "x1 and x2 channels",
+            "one row per district"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            260
+          ]
+        },
+        {
+          "file": "arrow-link/advanced-arc-diagram.plot.json",
+          "tier": "advanced",
+          "title": "Who writes to whom",
+          "summary": "An arc diagram: people on a line, letters as arcs.",
+          "features": [
+            "arrow with a wide bend",
+            "stroke width by value",
+            "no arrowheads",
+            "dot and text layers"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            330
+          ]
+        },
+        {
+          "file": "arrow-link/showcase-coffee-machine.plot.json",
+          "tier": "showcase",
+          "title": "States of a coffee machine",
+          "summary": "A finite state machine with bent arrows, labelled transitions and round states.",
+          "features": [
+            "arrow with inset and bend",
+            "large dots as states",
+            "labels beside the arrows",
+            "identity colours",
+            "title"
+          ],
+          "darkSafe": true,
+          "size": [
+            700,
+            460
+          ]
+        },
+        {
+          "file": "arrow-link/variation-before-after.plot.json",
+          "title": "Change in two measures at once",
+          "summary": "Arrows from last year to this one on two axes.",
+          "features": [
+            "arrow in two dimensions",
+            "colour by direction",
+            "labels at the start"
+          ],
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "title": "Vector",
+      "symbol": "arrow.up.left.and.arrow.down.right",
+      "summary": "Direction and strength at many points.",
+      "examples": [
+        {
+          "file": "vector/simple-breeze.plot.json",
+          "tier": "simple",
+          "title": "A breeze over a field",
+          "summary": "Arrows turned by direction and sized by strength.",
+          "features": [
+            "vector mark",
+            "rotate channel",
+            "length channel"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            380
+          ]
+        },
+        {
+          "file": "vector/advanced-around-an-island.plot.json",
+          "tier": "advanced",
+          "title": "Currents around an island",
+          "summary": "Flow past a round island, coloured by speed.",
+          "features": [
+            "stroke by speed",
+            "length scale",
+            "dot as an island",
+            "legend"
+          ],
+          "darkSafe": true,
+          "size": [
+            700,
+            460
+          ]
+        },
+        {
+          "file": "vector/showcase-noise-field.plot.json",
+          "tier": "showcase",
+          "title": "Wind on paper",
+          "summary": "A dense field of short strokes that turn with a smooth noise.",
+          "features": [
+            "shape spike",
+            "cyclical colour",
+            "dense grid",
+            "no axes",
+            "title"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            460
+          ]
+        },
+        {
+          "file": "vector/variation-spikes.plot.json",
+          "title": "Spike map: visitors along the coast",
+          "summary": "Narrow triangles whose height shows a count.",
+          "features": [
+            "spike mark",
+            "length scale",
+            "labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geo",
+      "title": "Map",
+      "symbol": "map.fill",
+      "summary": "Projected shapes, points and routes from GeoJSON.",
+      "examples": [
+        {
+          "file": "geo/simple-archipelago.plot.json",
+          "tier": "simple",
+          "title": "An archipelago",
+          "summary": "Five invented islands fitted to the frame.",
+          "features": [
+            "geo mark",
+            "projection with a domain",
+            "inline GeoJSON"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            420
+          ]
+        },
+        {
+          "file": "geo/advanced-choropleth.plot.json",
+          "tier": "advanced",
+          "title": "People on the islands",
+          "summary": "A choropleth with names and a colour legend.",
+          "features": [
+            "fill from feature properties",
+            "colour legend",
+            "labels with a halo",
+            "named dataset"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        },
+        {
+          "file": "geo/showcase-earthquake-globe.plot.json",
+          "tier": "showcase",
+          "title": "Quakes along a ridge",
+          "summary": "An orthographic globe of an invented planet with sized epicentres.",
+          "features": [
+            "orthographic projection with rotation",
+            "sphere and graticule",
+            "radius channel on a sphere",
+            "translucent dots",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            560,
+            560
+          ]
+        },
+        {
+          "file": "geo/variation-world-projection.plot.json",
+          "title": "World projection: equal earth",
+          "summary": "The whole invented world on an equal-area projection.",
+          "features": [
+            "equal-earth projection",
+            "sphere outline",
+            "graticule",
+            "ordinal fill"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            370
+          ]
+        },
+        {
+          "file": "geo/variation-routes.plot.json",
+          "title": "Routes: great circles from one airport",
+          "summary": "Links that follow the globe, thicker for more flights.",
+          "features": [
+            "geodesic link",
+            "stroke width channel",
+            "dots and labels",
+            "equal-earth projection"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            370
+          ]
+        },
+        {
+          "file": "geo/variation-bubble-map.plot.json",
+          "title": "Bubble map: harbours by freight",
+          "summary": "Proportional circles on the islands.",
+          "features": [
+            "dot on a projection",
+            "radius scale",
+            "land in the background",
+            "labels"
+          ],
+          "darkSafe": true,
+          "size": [
+            640,
+            440
+          ]
+        },
+        {
+          "file": "geo/variation-polar-view.plot.json",
+          "title": "Polar view: looking down on the pole",
+          "summary": "An azimuthal projection centred on the north pole, down to the equator.",
+          "features": [
+            "azimuthal-equidistant projection",
+            "rotated to the pole",
+            "domain from points",
+            "clip option"
+          ],
+          "darkSafe": true,
+          "size": [
+            520,
+            520
+          ]
+        },
+        {
+          "file": "geo/variation-voronoi-map.plot.json",
+          "title": "Voronoi map: the nearest station",
+          "summary": "Spherical cells clipped to the globe.",
+          "features": [
+            "voronoi on a sphere",
+            "orthographic projection",
+            "dots on top"
+          ],
+          "darkSafe": true,
+          "size": [
+            480,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "title": "Difference",
+      "symbol": "plus.forwardslash.minus",
+      "summary": "The gap between two series, coloured by sign.",
+      "examples": [
+        {
+          "file": "difference/simple-above-zero.plot.json",
+          "tier": "simple",
+          "title": "Above and below the usual",
+          "summary": "A series against zero, two colours.",
+          "features": [
+            "differenceY mark",
+            "comparison with zero",
+            "positive and negative fill"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "difference/advanced-two-stations.plot.json",
+          "tier": "advanced",
+          "title": "Hill and harbour",
+          "summary": "Two stations’ temperatures and which one is warmer.",
+          "features": [
+            "y1 and y2 channels",
+            "custom fills",
+            "stroke for the second series",
+            "annotations"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "difference/showcase-trade-balance.plot.json",
+          "tier": "showcase",
+          "title": "Honey in, honey out",
+          "summary": "Exports against imports over thirty years, with surplus and deficit shaded.",
+          "features": [
+            "difference of two series",
+            "monotone curve",
+            "labels in place of a legend",
+            "identity colours",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            420
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regression",
+      "title": "Linear regression",
+      "symbol": "line.diagonal",
+      "summary": "Fitted lines with confidence bands.",
+      "examples": [
+        {
+          "file": "regression/simple-ice-cream.plot.json",
+          "tier": "simple",
+          "title": "Ice cream and heat",
+          "summary": "A fitted line with its confidence band over the points.",
+          "features": [
+            "linearRegressionY mark",
+            "confidence band",
+            "dot layer"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "regression/advanced-simpsons-paradox.plot.json",
+          "tier": "advanced",
+          "title": "A trend that turns around",
+          "summary": "Growth rises with water in every group and falls over all of them.",
+          "features": [
+            "one fit per group",
+            "overall dashed fit",
+            "colour by group",
+            "ci option"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "regression/showcase-same-line.plot.json",
+          "tier": "showcase",
+          "title": "Four clouds, one line",
+          "summary": "Invented datasets with the same mean, spread and fit that look nothing alike.",
+          "features": [
+            "facets with a fit each",
+            "shared scales",
+            "frames",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            820,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bollinger",
+      "title": "Bollinger band",
+      "symbol": "waveform.path.ecg",
+      "summary": "A moving average with a band of its spread.",
+      "examples": [
+        {
+          "file": "bollinger/simple-honey-price.plot.json",
+          "tier": "simple",
+          "title": "The price of honey",
+          "summary": "A twenty-day mean and two standard deviations.",
+          "features": [
+            "bollingerY mark",
+            "default window of 20",
+            "date axis"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bollinger/advanced-with-price.plot.json",
+          "tier": "advanced",
+          "title": "Band and daily price",
+          "summary": "The daily price drawn over a wider, slower band.",
+          "features": [
+            "n and k options",
+            "line layer",
+            "colour constants",
+            "fill opacity"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "bollinger/showcase-candles-in-a-band.plot.json",
+          "tier": "showcase",
+          "title": "Candles in a band",
+          "summary": "Weekly candlesticks inside a Bollinger band.",
+          "features": [
+            "bollinger from close prices",
+            "ruleX candles",
+            "colour by direction",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            420
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facet",
+      "title": "Facets",
+      "symbol": "rectangle.split.3x1",
+      "summary": "The same chart repeated for each group.",
+      "examples": [
+        {
+          "file": "facet/simple-by-beach.plot.json",
+          "tier": "simple",
+          "title": "One panel per beach",
+          "summary": "Columns of a scatterplot on shared axes.",
+          "features": [
+            "fx channel",
+            "shared scales",
+            "frame mark"
+          ],
+          "darkSafe": true,
+          "size": [
+            720,
+            300
+          ]
+        },
+        {
+          "file": "facet/advanced-two-ways.plot.json",
+          "tier": "advanced",
+          "title": "Season by time of day",
+          "summary": "A grid of panels, with all readings in grey behind each.",
+          "features": [
+            "fx and fy",
+            "facet null for a background",
+            "frame per panel",
+            "opacity"
+          ],
+          "darkSafe": true,
+          "size": [
+            680,
+            480
+          ]
+        },
+        {
+          "file": "facet/showcase-wrapped.plot.json",
+          "tier": "showcase",
+          "title": "When the town is busy",
+          "summary": "Nine small charts wrapped into three columns, each titled in place.",
+          "features": [
+            "wrapped facets from two channels",
+            "title text per panel",
+            "area and line",
+            "hidden facet axes",
+            "title and subtitle"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axes",
+      "title": "Axes and grids",
+      "symbol": "ruler",
+      "summary": "Axes, ticks and grids as marks of their own.",
+      "examples": [
+        {
+          "file": "axes/simple-grid-and-ticks.plot.json",
+          "tier": "simple",
+          "title": "Grid and ticks",
+          "summary": "A plain chart with grids, tick counts and labels set.",
+          "features": [
+            "grid option",
+            "ticks option",
+            "tickFormat",
+            "label option"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "axes/advanced-labels-in-the-plot.plot.json",
+          "tier": "advanced",
+          "title": "Labels inside the plot",
+          "summary": "Newspaper style: y labels sit on the grid lines, inside the chart.",
+          "features": [
+            "axisY mark",
+            "gridY mark",
+            "tickSize zero",
+            "text offsets"
+          ],
+          "darkSafe": true
+        },
+        {
+          "file": "axes/showcase-layered-date-axis.plot.json",
+          "tier": "showcase",
+          "title": "Months and years on two levels",
+          "summary": "Minor ticks for quarters, major ones for years, and shaded winters.",
+          "features": [
+            "two axisX marks",
+            "major and minor ticks",
+            "rectX bands",
+            "date constants",
+            "title and caption"
+          ],
+          "darkSafe": true,
+          "size": [
+            760,
+            380
+          ]
+        }
+      ]
+    }
+  ]
+}

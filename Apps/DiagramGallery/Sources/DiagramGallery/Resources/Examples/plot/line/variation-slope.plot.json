@@ -1,0 +1,47 @@
+{
+  "width": 440,
+  "height": 420,
+  "insetTop": 14,
+  "insetBottom": 12,
+  "marginLeft": 90,
+  "marginRight": 90,
+  "x": {"type": "point", "axis": "top", "label": null},
+  "y": {"axis": null},
+  "color": {"range": ["#0EA5E9", "#0D9488", "#F59E0B", "#F97362"]},
+  "marks": [
+    {
+      "mark": "line",
+      "data": [
+        {"mode": "Bus", "year": "2016", "share": 38, "left": "Bus 38 %", "right": "38 % Bus"},
+        {"mode": "Bus", "year": "2026", "share": 30, "left": "Bus 30 %", "right": "30 % Bus"},
+        {"mode": "Bicycle", "year": "2016", "share": 12, "left": "Bicycle 12 %", "right": "12 % Bicycle"},
+        {"mode": "Bicycle", "year": "2026", "share": 27, "left": "Bicycle 27 %", "right": "27 % Bicycle"},
+        {"mode": "On foot", "year": "2016", "share": 20, "left": "On foot 20 %", "right": "20 % On foot"},
+        {"mode": "On foot", "year": "2026", "share": 23, "left": "On foot 23 %", "right": "23 % On foot"},
+        {"mode": "Car", "year": "2016", "share": 30, "left": "Car 30 %", "right": "30 % Car"},
+        {"mode": "Car", "year": "2026", "share": 20, "left": "Car 20 %", "right": "20 % Car"}
+      ],
+      "options": {"x": "year", "y": "share", "z": "mode", "stroke": "mode", "marker": "dot", "strokeWidth": 2.5}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"mode": "Bus", "year": "2016", "share": 38, "left": "Bus 38 %", "right": "38 % Bus"},
+        {"mode": "Bicycle", "year": "2016", "share": 12, "left": "Bicycle 12 %", "right": "12 % Bicycle"},
+        {"mode": "On foot", "year": "2016", "share": 20, "left": "On foot 20 %", "right": "20 % On foot"},
+        {"mode": "Car", "year": "2016", "share": 30, "left": "Car 30 %", "right": "30 % Car"}
+      ],
+      "options": {"x": "year", "y": "share", "text": "left", "textAnchor": "end", "dx": -10}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"mode": "Bus", "year": "2026", "share": 30, "left": "Bus 30 %", "right": "30 % Bus"},
+        {"mode": "Bicycle", "year": "2026", "share": 27, "left": "Bicycle 27 %", "right": "27 % Bicycle"},
+        {"mode": "On foot", "year": "2026", "share": 23, "left": "On foot 23 %", "right": "23 % On foot"},
+        {"mode": "Car", "year": "2026", "share": 20, "left": "Car 20 %", "right": "20 % Car"}
+      ],
+      "options": {"x": "year", "y": "share", "text": "right", "textAnchor": "start", "dx": 10}
+    }
+  ]
+}

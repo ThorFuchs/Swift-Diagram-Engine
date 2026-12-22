@@ -28188,7 +28188,7 @@
      "glyph": "U+0067"
     },
     "notes": [
-     "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-anatomy.typography.json"
+     "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/glyph-anatomy/simple-source-sans-g.typography.json"
     ],
     "parameters": {
      "emSize": 320,
@@ -28325,7 +28325,7 @@
      ]
     },
     "notes": [
-     "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-grid.typography.json"
+     "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/glyph-grid/simple-source-sans-latin-greek-digits.typography.json"
     ],
     "parameters": {
      "columns": 4,

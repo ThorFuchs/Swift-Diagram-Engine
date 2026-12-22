@@ -93,4 +93,4 @@ example:
     emSize: 320
     showCodepoints: true
   notes:
-  - Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-anatomy.typography.json
+  - Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/glyph-anatomy/simple-source-sans-g.typography.json

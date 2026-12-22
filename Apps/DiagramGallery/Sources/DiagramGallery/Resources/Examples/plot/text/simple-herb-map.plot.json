@@ -1,0 +1,21 @@
+{
+  "inset": 44,
+  "x": {"label": "Freshness"},
+  "y": {"label": "Strength"},
+  "marks": [
+    {
+      "mark": "text",
+      "data": [
+        {"h": "Mint", "x": 8, "y": 3},
+        {"h": "Basil", "x": 6, "y": 5},
+        {"h": "Sage", "x": 2, "y": 7},
+        {"h": "Thyme", "x": 3, "y": 8},
+        {"h": "Dill", "x": 7, "y": 2},
+        {"h": "Rosemary", "x": 2, "y": 9},
+        {"h": "Parsley", "x": 5, "y": 2},
+        {"h": "Chive", "x": 4, "y": 5}
+      ],
+      "options": {"x": "x", "y": "y", "text": "h", "fontSize": 14}
+    }
+  ]
+}

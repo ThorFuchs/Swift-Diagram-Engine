@@ -1,0 +1,58 @@
+{
+  "height": 330,
+  "marginBottom": 40,
+  "marginTop": 10,
+  "x": {"type": "point", "domain": ["Ada", "Bo", "Cleo", "Dov", "Esme", "Finn", "Gro", "Hal"], "axis": null},
+  "y": {"axis": null, "domain": [0, 10]},
+  "marks": [
+    {
+      "mark": "arrow",
+      "data": "letters",
+      "options": {
+        "x1": "a",
+        "x2": "b",
+        "y1": 0,
+        "y2": 0,
+        "bend": 80,
+        "headLength": 0,
+        "stroke": "#8B5CF6",
+        "strokeOpacity": 0.6,
+        "strokeWidth": "w"
+      }
+    },
+    {
+      "mark": "dot",
+      "data": ["Ada", "Bo", "Cleo", "Dov", "Esme", "Finn", "Gro", "Hal"],
+      "options": {
+        "x": ["Ada", "Bo", "Cleo", "Dov", "Esme", "Finn", "Gro", "Hal"],
+        "y": [0, 0, 0, 0, 0, 0, 0, 0],
+        "fill": "currentColor",
+        "r": 6
+      }
+    },
+    {
+      "mark": "text",
+      "data": ["Ada", "Bo", "Cleo", "Dov", "Esme", "Finn", "Gro", "Hal"],
+      "options": {
+        "x": ["Ada", "Bo", "Cleo", "Dov", "Esme", "Finn", "Gro", "Hal"],
+        "y": [0, 0, 0, 0, 0, 0, 0, 0],
+        "text": ["Ada", "Bo", "Cleo", "Dov", "Esme", "Finn", "Gro", "Hal"],
+        "dy": 18,
+        "fontSize": 13
+      }
+    }
+  ],
+  "data": {
+    "letters": [
+      {"a": "Ada", "b": "Cleo", "w": 5},
+      {"a": "Ada", "b": "Gro", "w": 2},
+      {"a": "Bo", "b": "Dov", "w": 4},
+      {"a": "Cleo", "b": "Esme", "w": 6},
+      {"a": "Cleo", "b": "Hal", "w": 2},
+      {"a": "Dov", "b": "Finn", "w": 3},
+      {"a": "Esme", "b": "Gro", "w": 4},
+      {"a": "Ada", "b": "Bo", "w": 3},
+      {"a": "Finn", "b": "Hal", "w": 5}
+    ]
+  }
+}

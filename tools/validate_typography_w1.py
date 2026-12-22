@@ -55,11 +55,12 @@ assert {r["qualified_family_id"]: int(r["profile_count"]) for r in families} == 
 assert all(set(filter(None, (r["engines"] + "," + r["candidate_engines"]).split(","))) <= engine_ids for r in profiles)
 assert all(r["classification"] == "semantic-model" and r["purpose"] and r["contract"] for r in profiles)
 
-# Specimens: one per profile, the adapter's schemas, the gallery's requests.
+# Specimens: one per profile, the adapter's schemas, the gallery's requests
+# (the gallery also has typography profiles that this catalogue doesn't cover).
 specimens = {p.stem: yaml.safe_load(p.read_text()) for p in sorted((W / "specimens").glob("*.yaml"))}
 assert set(specimens) == {r["profile"] for r in profiles}
-requests = {p.name: json.loads(p.read_text()) for p in sorted(EXAMPLES.glob("*.typography.json"))}
-assert len(requests) == 4 and {r["profile"] for r in requests.values()} == set(specimens)
+requests = {str(p.relative_to(EXAMPLES)): json.loads(p.read_text()) for p in sorted(EXAMPLES.rglob("*.typography.json"))}
+assert set(specimens) <= {r["profile"] for r in requests.values()}, "the gallery has every catalogue specimen"
 pattern = re.compile(r"\{\{(.*?)\}\}", re.S)
 for sid, s in specimens.items():
     assert s["id"] == sid and s["binding"]["primaryModel"] in {g["model"] for g in taxonomy["groups"]}
@@ -71,7 +72,7 @@ for sid, s in specimens.items():
     example = s["example"]
     assert valid(example["data"], data_schema) and valid(example["parameters"], parameter_schema)
     own = [r for r in requests.values() if r["profile"] == sid]
-    assert len(own) == 2 and any(r["data"] == example["data"] and r["properties"] == example["parameters"] for r in own)
+    assert len(own) >= 3 and any(r["data"] == example["data"] and r["properties"] == example["parameters"] for r in own)
     for r in own:
         assert set(r) == {"profile", "data", "properties"}
         assert valid(r["data"], data_schema) and valid(r["properties"], parameter_schema)

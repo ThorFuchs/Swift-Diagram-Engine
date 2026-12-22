@@ -1,0 +1,15 @@
+architecture-beta
+    group house(cloud)[Smart house]
+    service hub(server)[Hub] in house
+    service kitchen(disk)[Kitchen] in house
+    service attic(disk)[Attic] in house
+    service garden(internet)[Garden] in house
+    service cellar(database)[Cellar] in house
+    junction mid in house
+    junction far in house
+    hub:R -- L:mid
+    mid:T -- B:attic
+    mid:B -- T:cellar
+    mid:R -- L:far
+    far:T -- B:kitchen
+    far:B -- T:garden

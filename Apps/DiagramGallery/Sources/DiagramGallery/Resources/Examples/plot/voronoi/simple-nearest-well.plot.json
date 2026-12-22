@@ -1,0 +1,55 @@
+{
+  "height": 440,
+  "axis": null,
+  "inset": 30,
+  "marks": [
+    {
+      "mark": "voronoi",
+      "data": [
+        {"n": "Oak", "x": 2, "y": 3},
+        {"n": "Mill", "x": 4.5, "y": 6.2},
+        {"n": "Gate", "x": 7.2, "y": 2.1},
+        {"n": "Tower", "x": 8.4, "y": 7},
+        {"n": "Ford", "x": 5.4, "y": 3.6},
+        {"n": "Pond", "x": 1.2, "y": 7.4},
+        {"n": "Chapel", "x": 9.3, "y": 4.4},
+        {"n": "Quarry", "x": 3.2, "y": 9},
+        {"n": "Barn", "x": 6.6, "y": 8.8},
+        {"n": "Lock", "x": 3.6, "y": 1.1}
+      ],
+      "options": {"x": "x", "y": "y", "fill": "n", "fillOpacity": 0.35, "stroke": "currentColor", "strokeOpacity": 0.4}
+    },
+    {
+      "mark": "dot",
+      "data": [
+        {"n": "Oak", "x": 2, "y": 3},
+        {"n": "Mill", "x": 4.5, "y": 6.2},
+        {"n": "Gate", "x": 7.2, "y": 2.1},
+        {"n": "Tower", "x": 8.4, "y": 7},
+        {"n": "Ford", "x": 5.4, "y": 3.6},
+        {"n": "Pond", "x": 1.2, "y": 7.4},
+        {"n": "Chapel", "x": 9.3, "y": 4.4},
+        {"n": "Quarry", "x": 3.2, "y": 9},
+        {"n": "Barn", "x": 6.6, "y": 8.8},
+        {"n": "Lock", "x": 3.6, "y": 1.1}
+      ],
+      "options": {"x": "x", "y": "y", "fill": "currentColor"}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"n": "Oak", "x": 2, "y": 3},
+        {"n": "Mill", "x": 4.5, "y": 6.2},
+        {"n": "Gate", "x": 7.2, "y": 2.1},
+        {"n": "Tower", "x": 8.4, "y": 7},
+        {"n": "Ford", "x": 5.4, "y": 3.6},
+        {"n": "Pond", "x": 1.2, "y": 7.4},
+        {"n": "Chapel", "x": 9.3, "y": 4.4},
+        {"n": "Quarry", "x": 3.2, "y": 9},
+        {"n": "Barn", "x": 6.6, "y": 8.8},
+        {"n": "Lock", "x": 3.6, "y": 1.1}
+      ],
+      "options": {"x": "x", "y": "y", "text": "n", "dy": -10}
+    }
+  ]
+}

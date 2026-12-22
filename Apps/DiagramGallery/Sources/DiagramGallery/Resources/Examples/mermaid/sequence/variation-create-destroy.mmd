@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#334155", "lineColor": "#64748B", "fontSize": "15px", "actorBkg": "#EEF2FF", "actorBorder": "#4F46E5", "noteBkgColor": "#FEF3C7", "noteBorderColor": "#F59E0B", "signalColor": "#64748B", "signalTextColor": "#334155", "activationBkgColor": "#CCFBF1", "activationBorderColor": "#0D9488"}}}%%
+sequenceDiagram
+    actor Rosa
+    participant Desk as Festival desk
+    Rosa->>Desk: I lost my umbrella
+    create participant Helper as Search helper
+    Desk->>Helper: One green umbrella, please
+    Helper<<->>Desk: Tent 3? Tent 5?
+    Note over Desk,Helper: Twelve minutes later
+    Helper-)Desk: Found it by the stage
+    destroy Helper
+    Desk-xHelper: Thank you, all done
+    Desk-->>Rosa: Here you are

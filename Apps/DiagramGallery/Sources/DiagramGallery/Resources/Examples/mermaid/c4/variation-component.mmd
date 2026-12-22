@@ -1,0 +1,15 @@
+C4Component
+    title Inside the booking service
+    Person(guest, "Guest", "Books a cabin")
+    Container(site, "Website", "HTML", "Shows free cabins")
+    Container_Boundary(api, "Booking service") {
+        Component(search, "Search", "Swift", "Finds free cabins")
+        Component(book, "Booking", "Swift", "Holds and confirms")
+        ComponentDb(store, "Calendar", "SQLite", "Who sleeps where")
+    }
+    Rel_R(guest, site, "Looks around")
+    Rel_D(site, search, "Asks for dates")
+    Rel_D(site, book, "Confirms")
+    Rel_R(search, store, "Reads")
+    Rel_L(book, store, "Writes")
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

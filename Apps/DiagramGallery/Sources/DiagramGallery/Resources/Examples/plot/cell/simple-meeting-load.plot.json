@@ -1,0 +1,30 @@
+{
+  "height": 240,
+  "marginLeft": 70,
+  "x": {"domain": ["Mon", "Tue", "Wed", "Thu", "Fri"], "label": null},
+  "y": {"domain": ["Morning", "Noon", "Afternoon"], "label": null},
+  "color": {"scheme": "Blues", "legend": true, "label": "Hours", "marginLeft": 12, "marginRight": 12},
+  "marks": [
+    {
+      "mark": "cell",
+      "data": [
+        {"day": "Mon", "part": "Morning", "h": 2},
+        {"day": "Mon", "part": "Noon", "h": 1},
+        {"day": "Mon", "part": "Afternoon", "h": 3},
+        {"day": "Tue", "part": "Morning", "h": 1},
+        {"day": "Tue", "part": "Noon", "h": 2},
+        {"day": "Tue", "part": "Afternoon", "h": 2},
+        {"day": "Wed", "part": "Morning", "h": 0},
+        {"day": "Wed", "part": "Noon", "h": 3},
+        {"day": "Wed", "part": "Afternoon", "h": 4},
+        {"day": "Thu", "part": "Morning", "h": 2},
+        {"day": "Thu", "part": "Noon", "h": 1},
+        {"day": "Thu", "part": "Afternoon", "h": 1},
+        {"day": "Fri", "part": "Morning", "h": 1},
+        {"day": "Fri", "part": "Noon", "h": 0},
+        {"day": "Fri", "part": "Afternoon", "h": 0}
+      ],
+      "options": {"x": "day", "y": "part", "fill": "h", "inset": 1}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+C4Dynamic
+    title One booking, step by step
+    Person(guest, "Guest", "Wants a cabin")
+    Container(site, "Website", "HTML", "Form and calendar")
+    Container(service, "Booking service", "Swift", "Rules and prices")
+    ContainerDb(store, "Calendar", "SQLite", "Dates")
+    RelIndex(1, guest, site, "Picks a weekend")
+    RelIndex(2, site, service, "Sends the request")
+    RelIndex(3, service, store, "Blocks the dates")
+    RelIndex(4, service, guest, "Mails a receipt")
+    UpdateRelStyle(service, guest, $textColor="#E11D48", $lineColor="#E11D48", $offsetY="-40")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
