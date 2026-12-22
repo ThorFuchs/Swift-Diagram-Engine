@@ -130,7 +130,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 .drawing img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .canvas { background: #fff; border-radius: 10px; padding: 14px; }
 .scroll { overflow-x: auto; }
-.canvas.scroll .drawing { min-width: max(min(var(--w, 0px), 340px), calc(var(--w, 0px) * .6)); }
+.canvas.scroll .drawing { min-width: max(min(var(--w, 0px), 255px), calc(var(--w, 0px) * .47)); }
 .downloads { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
 .architecture { margin: 0 0 24px; padding: 24px; background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); }
 .architecture img { display: block; margin-inline: auto; max-width: 100%; height: auto; }
@@ -228,5 +228,5 @@ tr.wrong-row td, tr.wrong-row th { background: var(--fail-soft); }
   .figure { padding: 0 0 14px; overflow: hidden; }
   .figure > :not(.canvas) { margin-left: 14px; margin-right: 14px; }
   .figure > .canvas { border-radius: 0; padding: 8px 0; }
-  .canvas.scroll .drawing { min-width: max(min(var(--w, 0px), 330px), calc(var(--w, 0px) * .6)); }
+  .canvas.scroll .drawing { min-width: max(min(var(--w, 0px), 330px), calc(var(--w, 0px) * .47)); }
 }
