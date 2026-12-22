@@ -416,6 +416,11 @@ class Site:
         self.used.add(name)
         return self.image(f'gallery/drawings/{name}.svg', entry['size'], entry['alt'])
 
+    def figure_class(self, name):
+        """A long, flat drawing gets the full width, or its labels would be too small."""
+        width, height = self.entries[name]['size']
+        return 'figure wide' if width > 700 and width > 3 * height else 'figure'
+
     def downloads(self, path, more=''):
         return (f'<span class="downloads"><a href="{self.root}{path}.svg">SVG</a>'
                 f'<a href="{self.root}{path}.pdf">PDF</a>{more}</span>')
@@ -460,7 +465,7 @@ class Site:
         <div class="code"><button class="copy" type="button" data-copy="{code}">Copy</button><pre id="{code}"><code>{esc(entry["source"].strip())}</code></pre></div>
         <div class="code"><pre><code>{esc(command["run"])}</code></pre></div>
       </div>
-      <figure class="figure">
+      <figure class="{self.figure_class(entry["id"])}">
         {self.canvas(self.drawing(entry["id"]), label=entry["title"])}
         <figcaption>{self.downloads("gallery/drawings/" + entry["id"])}</figcaption>
       </figure>
@@ -513,7 +518,7 @@ class Site:
                           f'<code>{esc(code)}</code></pre></div></details>')
             else:
                 source = f'<a href="{self.repo_url}/blob/{self.args.sha}/{esc(entry["file"])}">Source</a>'
-            figure = (f'<figure class="figure" id="drawing-{name}">{self.canvas(self.drawing(name), background, entry["title"])}'
+            figure = (f'<figure class="{self.figure_class(name)}" id="drawing-{name}">{self.canvas(self.drawing(name), background, entry["title"])}'
                       f'<figcaption><strong>{title}</strong><span class="meta">{esc(entry["engine"])}</span>'
                       f'{self.downloads("gallery/drawings/" + name)}{source}</figcaption></figure>')
             parts.append(f'      <li>{figure}</li>' if role == 'gallery' else figure)

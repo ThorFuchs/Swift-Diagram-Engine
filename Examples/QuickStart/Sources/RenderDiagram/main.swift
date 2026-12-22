@@ -4,7 +4,7 @@ import Diagrams
 import Foundation
 
 let source = """
-    flowchart LR
+    flowchart TD
         draft[Draft] --> review{Review}
         review -->|approved| publish([Publish])
         review -->|changes| draft

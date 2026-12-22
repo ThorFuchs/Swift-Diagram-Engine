@@ -130,7 +130,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 .drawing img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .canvas { background: #fff; border-radius: 10px; padding: 14px; }
 .scroll { overflow-x: auto; }
-.canvas.scroll .drawing { min-width: min(var(--w, 0px), 340px); }
+.canvas.scroll .drawing { min-width: max(min(var(--w, 0px), 340px), calc(var(--w, 0px) * .6)); }
 .downloads { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
 .architecture { margin: 0 0 24px; padding: 24px; background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); }
 .architecture img { display: block; margin-inline: auto; max-width: 100%; height: auto; }
@@ -153,6 +153,8 @@ details > summary { cursor: pointer; font-weight: 600; color: var(--accent); pad
 .figure details .code pre { max-height: 340px; overflow: auto; font-size: 12.5px; }
 .example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.example:has(.wide) { grid-template-columns: minmax(0, 1fr); }
+.pair .wide { grid-column: 1 / -1; }
 .example h3 { margin-bottom: 4px; }
 .example .code { margin-top: 12px; }
 .dataset, .wrong { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; margin-bottom: 32px; }
@@ -226,5 +228,5 @@ tr.wrong-row td, tr.wrong-row th { background: var(--fail-soft); }
   .figure { padding: 0 0 14px; overflow: hidden; }
   .figure > :not(.canvas) { margin-left: 14px; margin-right: 14px; }
   .figure > .canvas { border-radius: 0; padding: 8px 0; }
-  .canvas.scroll .drawing { min-width: min(var(--w, 0px), 330px); }
+  .canvas.scroll .drawing { min-width: max(min(var(--w, 0px), 330px), calc(var(--w, 0px) * .6)); }
 }
