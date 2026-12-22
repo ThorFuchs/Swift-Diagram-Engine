@@ -57,7 +57,7 @@
       <li>
         <h3>Add the package</h3>
         <p>In your <code>Package.swift</code>, then add the products you need to your target:</p>
-        <div class="code"><button class="copy" type="button" data-copy="package-line">Copy</button><pre id="package-line"><code>{{package_line}}</code></pre></div>
+        <div class="code"><button class="copy" type="button" data-copy="package-line">Copy</button><pre id="package-line" class="lines"><code>{{package_line}}</code></pre></div>
 <!-- if:preview -->
         <p class="note">There is no release of this revision, so the line pins its commit.</p>
 <!-- endif:preview -->
@@ -84,7 +84,7 @@
       <li>
         <h3>Or use the command line</h3>
         <p>In a checkout of the package, start each command with <code>swift run</code>.</p>
-        <div class="code"><button class="copy" type="button" data-copy="cli-lines">Copy</button><pre id="cli-lines"><code>{{command_lines:render-svg,select,project}}</code></pre></div>
+        <div class="code"><button class="copy" type="button" data-copy="cli-lines">Copy</button><pre id="cli-lines" class="lines"><code>{{command_lines:render-svg,select,project}}</code></pre></div>
         <p><code>select</code> tells which charts fit your data before anything is drawn. It printed:</p>
         <div class="code"><pre tabindex="0" aria-label="Output of diagram-engine select"><code>{{command_output:select}}</code></pre></div>
       </li>
@@ -174,7 +174,7 @@
     <div class="notes">
 {{capability_notes}}
     </div>
-    <p>On Linux, use the engine to check data, choose a chart and write its source. To draw, you need a Mac or an iOS device. <a href="{{article:DiagramEngines/PlatformSupport}}">More about platforms</a></p>
+    <p>On Linux, use the engine to check data, choose a chart and write its source. Drawing needs an Apple platform. <a href="{{article:DiagramEngines/PlatformSupport}}">More about platforms</a></p>
   </div>
 </section>
 

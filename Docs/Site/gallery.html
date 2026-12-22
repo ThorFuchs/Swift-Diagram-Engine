@@ -55,7 +55,7 @@
 {{comparisons}}
     <details class="command"><summary>Repeat it</summary>
       <p>Change the profile, the engine and the theme to get the other charts. Add <code>--source-only</code> to get the specification.</p>
-      <div class="code"><button class="copy" type="button" data-copy="project-line">Copy</button><pre id="project-line"><code>{{command_lines:project}}</code></pre></div>
+      <div class="code"><button class="copy" type="button" data-copy="project-line">Copy</button><pre id="project-line" class="lines"><code>{{command_lines:project}}</code></pre></div>
     </details>
   </div>
 </section>
@@ -63,11 +63,11 @@
 <section id="wrong-data" class="band" aria-labelledby="wrong-data-title">
   <div class="wrap">
     <h2 id="wrong-data-title">When the data is wrong</h2>
-    <p class="section-lead">This table lists Berlin / Direkt twice. A chart library would add the values or draw one over the other. The engine stops before it writes a specification, so there is no drawing.</p>
+    <p class="section-lead">This table lists Berlin / Direkt twice. Drawn as it is, the chart would show a wrong sum or hide one of the values. The engine stops before it writes a specification, so there is no drawing.</p>
     <div class="wrong">
       {{duplicate_table}}
       <div>
-        <div class="code"><button class="copy" type="button" data-copy="duplicate-line">Copy</button><pre id="duplicate-line"><code>{{command_lines:duplicate}}</code></pre></div>
+        <div class="code"><button class="copy" type="button" data-copy="duplicate-line">Copy</button><pre id="duplicate-line" class="lines"><code>{{command_lines:duplicate}}</code></pre></div>
         <div class="code failure"><pre><code>{{command_output:duplicate}}</code></pre></div>
         <p>The command ends with status {{command_status:duplicate}} and writes no file. Remove one of the two rows, and you have the data of the section above, which draws.</p>
         <p class="links"><a href="../examples/duplicate.json" download>duplicate.json</a> · <a href="../{{article:DiagramCatalog/CheckingData}}">Checking data</a> · <a href="../{{article:DiagramEngineCLI/ExitCodes}}">Exit codes</a></p>

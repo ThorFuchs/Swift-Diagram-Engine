@@ -222,7 +222,7 @@ def capability_rows(backends, evidence):
         rows.append(
             f'<tr><th scope="row">{esc(backend["displayName"])}<small><code>{esc(backend["language"])}</code> · '
             f'<a href="https://github.com/ThorFuchs/{esc(backend["package"])}">{esc(backend["package"])}</a></small>'
-            f'<small>{esc(backend["engineVersion"] or "")}</small></th>' + ''.join(cells)
+            f'<small>{esc(backend.get("engineVersion") or "")}</small></th>' + ''.join(cells)
             + f'<td>{esc(" + ".join(x.upper() for x in backend["outputs"]))}</td>'
               f'<td>{"Yes" if backend["dark"] else "No"}</td><td>{REACH[backend["themeReach"]]}</td><td>{reasons}</td></tr>')
     return rows, notes
@@ -310,7 +310,7 @@ class Site:
             self.place(f'examples/{name}', f'examples/{name}')
         rows, context = read_json(os.path.join(examples, 'data.json')), read_json(os.path.join(examples, 'context.json'))
         self.charts = {}
-        versions = {b['language']: b['engineVersion'] for b in self.manifest['backends']}
+        versions = {b['language']: b.get('engineVersion') for b in self.manifest['backends']}
         for view in spec['views']:
             for engine in spec['engines']:
                 for theme in self.themes:
@@ -566,7 +566,8 @@ class Site:
         if kind == 'quickstart_figure':
             name, _, alt = name.partition('|')
             path = f'quickstart/{name}'
-            return (f'<figure class="result canvas">{self.image(f"{path}.svg", self.quick[name], alt, lazy=False)}'
+            image = self.image(f'{path}.svg', self.quick[name], alt, lazy=False)
+            return (f'<figure class="figure">{self.canvas(image, label=alt)}'
                     f'<figcaption>{self.downloads(path)}</figcaption></figure>')
         if kind == 'background':
             return esc(self.themes[name]['background'])
