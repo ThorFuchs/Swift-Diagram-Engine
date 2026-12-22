@@ -3,7 +3,8 @@
 
 Each engine folder under `Sources/DiagramGallery/Resources/Examples/` holds
 either a `catalog.json` copied from the engine repository (types, each with a
-simple, an advanced and a showcase example) or the older `sections.json`.
+simple, an advanced and a showcase example, then variations without a tier) or
+the older `sections.json`.
 The manifest must parse, name only files that exist, and list every file;
 JSON examples must parse; titles and summaries must be present. Runs in CI
 on Linux; the macOS job then draws every example.
@@ -34,10 +35,11 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
             if not group.get(key):
                 problems.append(f"{folder.name}: section without {key}")
         if manifest == catalog:
-            # A diagram type has one example per tier, or (for collections an
-            # engine keeps outside its tiered catalogue) no tiers at all.
+            # A diagram type has one example per tier and then its variations
+            # without one, or (for collections an engine keeps outside its
+            # tiered catalogue) no tiers at all.
             tiers = [entry.get("tier") for entry in group.get("examples", [])]
-            if any(tiers) and tiers != ["simple", "advanced", "showcase"]:
+            if any(tiers) and (tiers[:3] != ["simple", "advanced", "showcase"] or any(tiers[3:])):
                 problems.append(f"{folder.name}/{group.get('id')}: tiers are {tiers}")
         for entry in group.get("examples", []):
             name = entry.get("file", "")

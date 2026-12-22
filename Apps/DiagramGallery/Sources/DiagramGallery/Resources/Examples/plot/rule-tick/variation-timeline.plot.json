@@ -1,0 +1,45 @@
+{
+  "width": 760,
+  "insetLeft": 80,
+  "x": {"axis": "top", "grid": true, "label": null, "tickFormat": "d"},
+  "y": {
+    "axis": null,
+    "domain": [
+      "Reed boats", "Clay tablets", "Bronze tools", "Water clocks", "Sailing ships", "Parchment", "Windmills",
+      "Printing press", "Railways"
+    ]
+  },
+  "color": {"legend": true, "domain": ["Travel", "Craft", "Writing"], "range": ["#0EA5E9", "#F59E0B", "#8B5CF6"]},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [
+        {"name": "Reed boats", "start": -3200, "end": -900, "theme": "Travel"},
+        {"name": "Clay tablets", "start": -3100, "end": -100, "theme": "Writing"},
+        {"name": "Bronze tools", "start": -2700, "end": -600, "theme": "Craft"},
+        {"name": "Water clocks", "start": -1400, "end": 900, "theme": "Craft"},
+        {"name": "Sailing ships", "start": -500, "end": 1890, "theme": "Travel"},
+        {"name": "Parchment", "start": -200, "end": 1450, "theme": "Writing"},
+        {"name": "Windmills", "start": 650, "end": 1900, "theme": "Craft"},
+        {"name": "Printing press", "start": 1440, "end": 1980, "theme": "Writing"},
+        {"name": "Railways", "start": 1825, "end": 2026, "theme": "Travel"}
+      ],
+      "options": {"x1": "start", "x2": "end", "y": "name", "fill": "theme", "rx": 3}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"name": "Reed boats", "start": -3200, "end": -900, "theme": "Travel"},
+        {"name": "Clay tablets", "start": -3100, "end": -100, "theme": "Writing"},
+        {"name": "Bronze tools", "start": -2700, "end": -600, "theme": "Craft"},
+        {"name": "Water clocks", "start": -1400, "end": 900, "theme": "Craft"},
+        {"name": "Sailing ships", "start": -500, "end": 1890, "theme": "Travel"},
+        {"name": "Parchment", "start": -200, "end": 1450, "theme": "Writing"},
+        {"name": "Windmills", "start": 650, "end": 1900, "theme": "Craft"},
+        {"name": "Printing press", "start": 1440, "end": 1980, "theme": "Writing"},
+        {"name": "Railways", "start": 1825, "end": 2026, "theme": "Travel"}
+      ],
+      "options": {"x": "start", "y": "name", "text": "name", "textAnchor": "end", "dx": -6}
+    }
+  ]
+}

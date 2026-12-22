@@ -158,4 +158,4 @@ example:
     showCodepoints: true
     columns: 4
   notes:
-  - Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/source-sans-3-grid.typography.json
+  - Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography/glyph-grid/simple-source-sans-latin-greek-digits.typography.json

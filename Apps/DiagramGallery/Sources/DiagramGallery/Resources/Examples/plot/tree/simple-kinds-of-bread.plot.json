@@ -1,0 +1,18 @@
+{
+  "axis": null,
+  "height": 300,
+  "insetTop": 10,
+  "insetBottom": 10,
+  "marginLeft": 50,
+  "marginRight": 80,
+  "marks": [
+    {
+      "mark": "tree",
+      "data": [
+        "Bread/Flat/Pita", "Bread/Flat/Naan", "Bread/Flat/Tortilla", "Bread/Loaf/Rye", "Bread/Loaf/Sourdough",
+        "Bread/Loaf/Brioche", "Bread/Rolls/Bagel", "Bread/Rolls/Pretzel"
+      ],
+      "options": {"textStroke": "none"}
+    }
+  ]
+}

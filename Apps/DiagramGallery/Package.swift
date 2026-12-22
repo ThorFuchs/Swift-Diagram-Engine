@@ -10,7 +10,8 @@ import PackageDescription
 // standard registry, and the Projections page through its catalogue and
 // Liquid projection.
 //
-// The library holds the whole app; `swift run diagram-gallery` opens it, and
+// The library holds the whole app; `swift run diagram-gallery` opens it,
+// `swift run diagram-gallery-overview` writes one overview image per engine, and
 // App/DiagramGallery.xcodeproj builds a sandboxed Mac app around it. The app
 // is a separate package so that the engine's own manifest keeps its platform
 // floor (macOS 15, iOS 18, visionOS 2) and never depends on the editor.
@@ -20,6 +21,7 @@ let package = Package(
     products: [
         .library(name: "DiagramGallery", targets: ["DiagramGallery"]),
         .executable(name: "diagram-gallery", targets: ["DiagramGalleryMac"]),
+        .executable(name: "diagram-gallery-overview", targets: ["DiagramGalleryOverview"]),
     ],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
@@ -41,6 +43,7 @@ let package = Package(
             resources: [.copy("Resources/Examples"), .copy("Resources/Datasets")]
         ),
         .executableTarget(name: "DiagramGalleryMac", dependencies: ["DiagramGallery"]),
+        .executableTarget(name: "DiagramGalleryOverview", dependencies: ["DiagramGallery"]),
         .testTarget(name: "DiagramGalleryTests", dependencies: ["DiagramGallery"]),
     ],
     swiftLanguageModes: [.v6]

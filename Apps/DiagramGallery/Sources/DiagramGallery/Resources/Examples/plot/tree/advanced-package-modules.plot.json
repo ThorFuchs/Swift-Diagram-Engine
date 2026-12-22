@@ -1,0 +1,31 @@
+{
+  "axis": null,
+  "width": 680,
+  "height": 400,
+  "insetTop": 10,
+  "insetBottom": 10,
+  "marginLeft": 50,
+  "marginRight": 90,
+  "marks": [
+    {
+      "mark": "cluster",
+      "data": "paths",
+      "options": {
+        "stroke": "#94A3B8",
+        "strokeWidth": 1.5,
+        "fill": "#4F46E5",
+        "dot": true,
+        "r": 4,
+        "textStroke": "none",
+        "fontSize": 12
+      }
+    }
+  ],
+  "data": {
+    "paths": [
+      "Atlas/Core/Geometry", "Atlas/Core/Scenes", "Atlas/Core/Text", "Atlas/Data/Reader", "Atlas/Data/Schema/Rules",
+      "Atlas/Data/Schema/Types", "Atlas/Data/Cache", "Atlas/Data/Writer", "Atlas/Views/Canvas",
+      "Atlas/Views/Inspector", "Atlas/Views/Timeline", "Atlas/Tests/Snapshots", "Atlas/Tests/Units"
+    ]
+  }
+}

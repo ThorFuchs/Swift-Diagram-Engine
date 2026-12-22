@@ -1,0 +1,50 @@
+{
+  "marginLeft": 130,
+  "x": {"axis": "top", "grid": true, "label": "Share of visitors (%)", "domain": [0, 40]},
+  "y": {"label": null},
+  "color": {"legend": true, "domain": ["2016", "2026"], "range": ["#F59E0B", "#4F46E5"]},
+  "height": 340,
+  "marks": [
+    {
+      "mark": "ruleY",
+      "data": [
+        {"stall": "Bread and cakes", "share": 18, "year": "2016"},
+        {"stall": "Bread and cakes", "share": 27, "year": "2026"},
+        {"stall": "Repairs", "share": 9, "year": "2016"},
+        {"stall": "Repairs", "share": 21, "year": "2026"},
+        {"stall": "Coffee", "share": 31, "year": "2016"},
+        {"stall": "Coffee", "share": 34, "year": "2026"},
+        {"stall": "Plants", "share": 14, "year": "2016"},
+        {"stall": "Plants", "share": 12, "year": "2026"},
+        {"stall": "Second-hand books", "share": 22, "year": "2016"},
+        {"stall": "Second-hand books", "share": 15, "year": "2026"},
+        {"stall": "Music lessons", "share": 6, "year": "2016"},
+        {"stall": "Music lessons", "share": 16, "year": "2026"},
+        {"stall": "Bike hire", "share": 11, "year": "2016"},
+        {"stall": "Bike hire", "share": 24, "year": "2026"}
+      ],
+      "options": {"x": "share", "y": "stall", "stroke": "#94A3B8", "strokeWidth": 3},
+      "transform": [{"groupY": {"x1": "min", "x2": "max"}}]
+    },
+    {
+      "mark": "dot",
+      "data": [
+        {"stall": "Bread and cakes", "share": 18, "year": "2016"},
+        {"stall": "Bread and cakes", "share": 27, "year": "2026"},
+        {"stall": "Repairs", "share": 9, "year": "2016"},
+        {"stall": "Repairs", "share": 21, "year": "2026"},
+        {"stall": "Coffee", "share": 31, "year": "2016"},
+        {"stall": "Coffee", "share": 34, "year": "2026"},
+        {"stall": "Plants", "share": 14, "year": "2016"},
+        {"stall": "Plants", "share": 12, "year": "2026"},
+        {"stall": "Second-hand books", "share": 22, "year": "2016"},
+        {"stall": "Second-hand books", "share": 15, "year": "2026"},
+        {"stall": "Music lessons", "share": 6, "year": "2016"},
+        {"stall": "Music lessons", "share": 16, "year": "2026"},
+        {"stall": "Bike hire", "share": 11, "year": "2016"},
+        {"stall": "Bike hire", "share": 24, "year": "2026"}
+      ],
+      "options": {"x": "share", "y": "stall", "fill": "year", "r": 6, "sort": {"y": "x", "reduce": "max", "reverse": true}}
+    }
+  ]
+}

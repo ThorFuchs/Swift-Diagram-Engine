@@ -24,6 +24,7 @@ takes, so a change to the engine shows up here at once.
 | Composition | [Swift-Composition-Graphics](https://github.com/ThorFuchs/Swift-Composition-Graphics) | Composition request JSON |
 | Temporal | [Swift-Temporal-Graphics](https://github.com/ThorFuchs/Swift-Temporal-Graphics) | Temporal calendar JSON |
 | Colour | [Swift-Color-Graphics](https://github.com/ThorFuchs/Swift-Color-Graphics) | Colour request JSON |
+| Typography | [Swift-Typography-Graphics](https://github.com/ThorFuchs/Swift-Typography-Graphics) | Specimen request JSON |
 | Maps | [Swift-Cartography](https://github.com/ThorFuchs/Swift-Cartography) | Map request JSON |
 
 ## What it does
@@ -111,6 +112,19 @@ swift run diagram-gallery
 or open `Apps/DiagramGallery/App/DiagramGallery.xcodeproj`, choose your team
 under Signing & Capabilities, and run the *Diagram Gallery* scheme.
 
+### Overview images
+
+```bash
+swift run diagram-gallery-overview                    # overview/<engine>.jpg for all engines
+swift run diagram-gallery-overview --out ~/Desktop/sheets mermaid map
+```
+
+writes one contact sheet per engine with every example of its catalogue, drawn by
+the engine. An example that doesn't draw is noted in its field and fails the
+command. Every CI run builds the sheets of all engines from the drawings its tests
+made and keeps them as the artifact `engine-overviews` of the *CI* run, so new
+examples and engine versions appear in them without further steps.
+
 ## Layout
 
 | Path | What it is |
@@ -123,22 +137,41 @@ under Signing & Capabilities, and run the *Diagram Gallery* scheme.
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, projections, styles, engine room, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
+| `Sources/DiagramGallery/Overview.swift`, `Sources/DiagramGalleryOverview/` | The overview images and their command. |
 | `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`, and its Liquid Glass app icon (`AppIcon.icon`, two glass layers from Icon Composer's format). |
 | `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every projection on macOS CI. |
-| `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the engines that keep `Examples/Catalog`. |
-| `Scripts/import-native-examples.py` | Builds the Plot, Composition, Colour and Maps examples from those engines' released tags. |
+| `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the eight engines that keep `Examples/Catalog`. |
+| `Scripts/import-native-examples.py` | Builds the Composition, Colour and Maps examples from those engines' released tags. |
 | `Scripts/check-examples.py` | Checks the manifests and JSON examples without building. |
 
 ## Where the examples come from
 
 The engine repositories own the examples. Mermaid, PlantUML, Graphviz,
-Vega-Lite, ECharts and AntV G2 each have an `Examples/Catalog/` folder whose
-`catalog.json` lists every diagram type the engine supports, each with three
-examples:
+Vega-Lite, ECharts, AntV G2, Observable Plot and Typography each have an
+`Examples/Catalog/` folder whose `catalog.json` lists every diagram type the
+engine supports, each with three examples:
 
 - **Simple:** the smallest diagram that shows what the type is for.
 - **Advanced:** a realistic case with the type's important features.
 - **Showcase:** a polished, custom-styled example.
+
+After these a type can list **variations**: other forms of the same type, such
+as a waterfall or a population pyramid under Bar. They carry no tier, come last
+in their section and are hidden while the list is narrowed to one tier.
+
+| Engine | Types | Examples |
+| --- | --- | --- |
+| Mermaid | 32 | 120 |
+| PlantUML | 24 | 98 |
+| Graphviz | 15 | 68 |
+| Vega-Lite | 21 | 122 |
+| ECharts | 26 | 161 |
+| AntV G2 | 32 | 142 |
+| Observable Plot | 25 | 129 |
+| Typography | 15 | 59 |
+
+All of them are written by us with invented data. The galleries on the upstream
+websites only served as a list of forms to cover.
 
 `Scripts/sync-examples.py` copies those folders into
 `Sources/DiagramGallery/Resources/Examples/<engine>/` and records the repository,
@@ -147,7 +180,6 @@ The native engines keep their examples in their own formats, and
 `Scripts/import-native-examples.py` reads them at the tag the engine pins and
 writes the gallery's manifests:
 
-- Swift-Plot 0.1.0: the plain `Examples/*.plot.json` files.
 - Swift-Composition-Graphics 0.1.0: the R0 specimens, three tiers per profile.
   Profiles whose requests name an image or graphic asset are left out, because
   the engine's standard registration binds no assets.
@@ -157,7 +189,7 @@ writes the gallery's manifests:
   (CG04) bound to the built-in catalogue.
 - Swift-Cartography 0.4.0: the map declarations of SC05 to SC09 and the
   engine's own `*.map.json` examples, with route inputs merged into the
-  document, in five sections.
+  document, in five sections (35 maps).
 
 Swift-Temporal-Graphics 0.1.0 ships one example per profile for six of its ten
 profiles; the gallery adds documents for the other four (multi-month,
@@ -171,7 +203,7 @@ copies and never fetches at run time.
 python3 Scripts/sync-examples.py                     # the catalogue engines
 python3 Scripts/sync-examples.py --local mermaid=../../../Swift-Mermaid   # from a checkout
 python3 Scripts/sync-examples.py --check             # is the gallery up to date?
-python3 Scripts/import-native-examples.py            # Plot, Composition, Colour and Maps
+python3 Scripts/import-native-examples.py            # Composition, Colour and Maps
 ```
 
 `python3 Scripts/check-examples.py` checks the copies without building;

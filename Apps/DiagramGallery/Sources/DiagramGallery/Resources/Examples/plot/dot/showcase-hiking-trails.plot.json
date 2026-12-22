@@ -1,0 +1,40 @@
+{
+  "title": "Eleven trails, one valley",
+  "subtitle": "Bubble size shows walkers on a summer day; dashed rules mark the medians",
+  "width": 760,
+  "height": 480,
+  "marginRight": 40,
+  "x": {"label": "Distance (km)", "domain": [2, 21]},
+  "y": {"label": "Climb (m)", "domain": [0, 1600], "grid": true},
+  "r": {"range": [4, 18]},
+  "color": {"legend": true, "domain": ["easy", "moderate", "hard"], "range": ["#0D9488", "#F59E0B", "#E11D48"]},
+  "marks": [
+    {"mark": "ruleX", "data": [9.3], "options": {"stroke": "#94A3B8", "strokeDasharray": "3,3"}},
+    {"mark": "ruleY", "data": [560], "options": {"stroke": "#94A3B8", "strokeDasharray": "3,3"}},
+    {
+      "mark": "dot",
+      "data": "trails",
+      "options": {"x": "km", "y": "climb", "r": "walkers", "fill": "grade", "fillOpacity": 0.75, "stroke": "grade"}
+    },
+    {
+      "mark": "text",
+      "data": "trails",
+      "options": {"x": "km", "y": "climb", "text": "trail", "dy": -24, "fontSize": 11}
+    }
+  ],
+  "data": {
+    "trails": [
+      {"trail": "Fern Hollow", "km": 4.2, "climb": 120, "walkers": 310, "grade": "easy"},
+      {"trail": "Mill Race", "km": 6.8, "climb": 90, "walkers": 420, "grade": "easy"},
+      {"trail": "Otter Loop", "km": 5.1, "climb": 270, "walkers": 260, "grade": "easy"},
+      {"trail": "Beacon Ridge", "km": 11.4, "climb": 640, "walkers": 380, "grade": "moderate"},
+      {"trail": "Cinder Pass", "km": 14.8, "climb": 980, "walkers": 170, "grade": "hard"},
+      {"trail": "Larch Traverse", "km": 17.6, "climb": 1240, "walkers": 95, "grade": "hard"},
+      {"trail": "Heron Shore", "km": 9.3, "climb": 150, "walkers": 510, "grade": "easy"},
+      {"trail": "Quarry Steps", "km": 7.4, "climb": 560, "walkers": 240, "grade": "moderate"},
+      {"trail": "Three Tarns", "km": 13.4, "climb": 760, "walkers": 330, "grade": "moderate"},
+      {"trail": "Raven Edge", "km": 19.5, "climb": 1420, "walkers": 60, "grade": "hard"},
+      {"trail": "Moss Gate", "km": 8.6, "climb": 380, "walkers": 200, "grade": "moderate"}
+    ]
+  }
+}

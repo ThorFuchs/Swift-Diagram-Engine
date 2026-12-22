@@ -53,6 +53,42 @@
             "links between subgraphs"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "flowchart/variation-shapes.mmd",
+          "title": "Shapes: the whole box of forms",
+          "summary": "Thirty-five node shapes, each labelled with its usual meaning.",
+          "features": [
+            "@{ shape } syntax",
+            "classDef",
+            "invisible links",
+            "flowchart config"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "flowchart/variation-hand-drawn.mmd",
+          "title": "Hand-drawn: a treehouse plan",
+          "summary": "The sketch look turns a plan into a note on a napkin.",
+          "features": [
+            "look: handDrawn",
+            "front matter config",
+            "edge labels",
+            "style per node"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "flowchart/variation-edges.mmd",
+          "title": "Edges: every kind of arrow",
+          "summary": "Heads, lengths and strokes side by side.",
+          "features": [
+            "arrowheads",
+            "two-way links",
+            "longer links",
+            "linkStyle"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -102,6 +138,30 @@
             "sequence config"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "sequence/variation-create-destroy.mmd",
+          "title": "Life and end: a helper that comes and goes",
+          "summary": "Participants appear in the middle of the story and leave again.",
+          "features": [
+            "create participant",
+            "destroy",
+            "bidirectional arrows",
+            "notes over two"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "sequence/variation-break-and-parallel.mmd",
+          "title": "Breaks and parallel work: a night train",
+          "summary": "Three things happen at once, and one of them can end it all.",
+          "features": [
+            "par and and",
+            "break",
+            "nested activations",
+            "half-open async arrows"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -151,6 +211,18 @@
             "direction LR"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "class/variation-relations.mmd",
+          "title": "Relations: all eight arrows",
+          "summary": "Every relationship of a class diagram, spelled out.",
+          "features": [
+            "inheritance and realization",
+            "composition and aggregation",
+            "dependency",
+            "lollipop interface"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -196,6 +268,18 @@
             "fork and join",
             "classDef",
             "transition labels"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "state/variation-light-switch.mmd",
+          "title": "Nested states: a bicycle lamp",
+          "summary": "A composite state remembers its own small cycle.",
+          "features": [
+            "composite state",
+            "direction per level",
+            "transition cycle",
+            "start and end inside"
           ],
           "darkSafe": false
         }
@@ -244,6 +328,18 @@
             "attribute comments"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "er/variation-aliases.mmd",
+          "title": "Aliases and standard notation: a ferry line",
+          "summary": "Readable names for tables, and optional sides spelled out in words.",
+          "features": [
+            "entity aliases",
+            "cardinality in words",
+            "direction TB",
+            "classDef"
+          ],
+          "darkSafe": false
         }
       ]
     },
@@ -290,6 +386,18 @@
             "gantt config",
             "tickInterval",
             "milestone"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "gantt/variation-compact.mmd",
+          "title": "Compact: a week in the workshop",
+          "summary": "Short tasks share a row, and a marker shows the open day.",
+          "features": [
+            "displayMode: compact",
+            "vertical marker",
+            "weekday axis",
+            "todayMarker off"
           ],
           "darkSafe": false
         }
@@ -465,6 +573,18 @@
             "sections"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "timeline/variation-vertical.mmd",
+          "title": "Top down: how a chair is made",
+          "summary": "Time runs from top to bottom with details to the side.",
+          "features": [
+            "TD direction",
+            "sections",
+            "several events per step",
+            "no extra styling"
+          ],
+          "darkSafe": false
         }
       ]
     },
@@ -512,6 +632,18 @@
             "tags"
           ],
           "darkSafe": true
+        },
+        {
+          "file": "gitgraph/variation-parallel.mmd",
+          "title": "Bottom to top with a cherry-pick",
+          "summary": "A fix is picked from one branch onto another.",
+          "features": [
+            "cherry-pick",
+            "BT orientation",
+            "branch order",
+            "highlighted commits"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -556,6 +688,18 @@
             "chart config"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "quadrant/variation-styled-points.mmd",
+          "title": "Styled points: city trees",
+          "summary": "Size and colour say more about each point.",
+          "features": [
+            "radius per point",
+            "classDef for points",
+            "stroke styles",
+            "axis labels"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -598,6 +742,30 @@
             "plotColorPalette",
             "several series",
             "chart size"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "xychart/variation-horizontal.mmd",
+          "title": "Horizontal: hours in the air",
+          "summary": "Bars from left to right with a value at every end.",
+          "features": [
+            "horizontal orientation",
+            "showDataLabel",
+            "one plot colour",
+            "numeric axis range"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "xychart/variation-lines.mmd",
+          "title": "Lines only: three rivers",
+          "summary": "Three lines over months without any bars.",
+          "features": [
+            "several lines",
+            "plotColorPalette",
+            "theme colours for axes",
+            "numeric axis"
           ],
           "darkSafe": false
         }
@@ -647,6 +815,30 @@
             "UpdateRelStyle"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "c4/variation-component.mmd",
+          "title": "Component view: inside the booking service",
+          "summary": "One container opened up to show its parts.",
+          "features": [
+            "C4Component",
+            "Container_Boundary",
+            "ComponentDb",
+            "relationship direction"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "c4/variation-dynamic.mmd",
+          "title": "Dynamic view: one booking, step by step",
+          "summary": "Numbered relations tell the order of the calls.",
+          "features": [
+            "C4Dynamic",
+            "RelIndex",
+            "UpdateRelStyle",
+            "layout config"
+          ],
+          "darkSafe": false
         }
       ]
     },
@@ -693,6 +885,18 @@
             "contains"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "requirement/variation-relations.mmd",
+          "title": "All relations: a safe playground",
+          "summary": "Seven kinds of links between rules and things.",
+          "features": [
+            "all relationship types",
+            "performance and interface requirements",
+            "direction",
+            "element types"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -734,6 +938,18 @@
             "value suffix",
             "node alignment",
             "sankey config"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "sankey/variation-by-source.mmd",
+          "title": "Coloured by source: where the milk goes",
+          "summary": "Ribbons take the colour of where they come from.",
+          "features": [
+            "linkColor: source",
+            "node alignment",
+            "hidden values",
+            "three stages"
           ],
           "darkSafe": false
         }
@@ -782,6 +998,18 @@
             "links between groups"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "block/variation-arrows.mmd",
+          "title": "Block arrows: how rain becomes tea",
+          "summary": "Wide arrows are blocks of their own.",
+          "features": [
+            "blockArrowId shapes",
+            "spans over columns",
+            "space",
+            "classDef"
+          ],
+          "darkSafe": false
         }
       ]
     },
@@ -826,6 +1054,18 @@
             "nested groups"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "architecture/variation-junctions.mmd",
+          "title": "Junctions: one line to four rooms",
+          "summary": "Four-way crossings split one connection.",
+          "features": [
+            "junction",
+            "edge sides",
+            "group with icon",
+            "plain lines"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -912,6 +1152,18 @@
             "packet config"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "packet/variation-bit-counts.mmd",
+          "title": "Bit counts: a letter by pigeon",
+          "summary": "Fields given by length only; the positions add up by themselves.",
+          "features": [
+            "relative +n fields",
+            "wide payload",
+            "single-bit flags",
+            "title"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -957,6 +1209,18 @@
             "curve tension",
             "circle graticule",
             "chart size and margins"
+          ],
+          "darkSafe": false
+        },
+        {
+          "file": "radar/variation-polygon.mmd",
+          "title": "Polygon rings: three runners",
+          "summary": "Straight rings and lightly filled curves.",
+          "features": [
+            "graticule polygon",
+            "three curves",
+            "key-value entries",
+            "min and max"
           ],
           "darkSafe": false
         }
@@ -1136,6 +1400,18 @@
             "direction LR"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "usecase/variation-radio-station.mmd",
+          "title": "Three actors: a radio station",
+          "summary": "Listeners, members and hosts each reach their own part.",
+          "features": [
+            "three actors",
+            "system boundary",
+            "include relationship",
+            "direction LR"
+          ],
+          "darkSafe": true
         }
       ]
     },
@@ -1311,6 +1587,18 @@
             "value ranges"
           ],
           "darkSafe": false
+        },
+        {
+          "file": "railroad/variation-peg.mmd",
+          "title": "Parsing expression grammar: a time of day",
+          "summary": "Ordered choices, nested rules and an optional part in PEG notation.",
+          "features": [
+            "railroad-peg-beta",
+            "ordered choice",
+            "nested rules",
+            "optional parts"
+          ],
+          "darkSafe": true
         }
       ]
     },

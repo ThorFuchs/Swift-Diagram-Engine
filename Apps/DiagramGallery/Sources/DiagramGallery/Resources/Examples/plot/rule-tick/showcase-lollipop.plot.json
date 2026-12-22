@@ -1,0 +1,35 @@
+{
+  "title": "Assam it is",
+  "subtitle": "Votes of 192 readers for the office tea shelf",
+  "width": 720,
+  "height": 400,
+  "x": {"label": null},
+  "y": {"axis": null, "domain": [0, 48]},
+  "color": {"domain": [true, false], "range": ["#F97362", "#64748B"]},
+  "marks": [
+    {
+      "mark": "ruleX",
+      "data": "teas",
+      "options": {"x": "tea", "y": "votes", "stroke": "top", "strokeWidth": 3, "sort": {"x": "y", "reverse": true}}
+    },
+    {"mark": "dot", "data": "teas", "options": {"x": "tea", "y": "votes", "fill": "top", "r": 9}},
+    {
+      "mark": "text",
+      "data": "teas",
+      "options": {"x": "tea", "y": "votes", "text": "votes", "dy": -20, "fontWeight": "bold"}
+    },
+    {"mark": "ruleY", "data": [0]}
+  ],
+  "data": {
+    "teas": [
+      {"tea": "Chamomile", "votes": 21, "top": false},
+      {"tea": "Mint", "votes": 34, "top": false},
+      {"tea": "Rooibos", "votes": 17, "top": false},
+      {"tea": "Assam", "votes": 42, "top": true},
+      {"tea": "Oolong", "votes": 12, "top": false},
+      {"tea": "Fennel", "votes": 26, "top": false},
+      {"tea": "Verbena", "votes": 9, "top": false},
+      {"tea": "Sencha", "votes": 31, "top": false}
+    ]
+  }
+}

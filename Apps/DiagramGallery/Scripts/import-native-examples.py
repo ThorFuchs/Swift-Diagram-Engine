@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the gallery's examples for the native engines: Plot, Composition,
+"""Builds the gallery's examples for the native engines: Composition,
 Colour and Maps.
 
 The native engines keep their examples in their own formats, not in an
@@ -7,8 +7,6 @@ The native engines keep their examples in their own formats, not in an
 script reads them at the released tag the engine pins and writes the
 gallery's manifests:
 
-- `plot/sections.json` from Swift-Plot's `Examples/*.plot.json`, one section
-  of marks without tiers;
 - `composition/catalog.json` from Swift-Composition-Graphics'
   `Examples/Catalog/R0/specimens.json` and `Catalogue/R0/profiles.json`, one
   type per design profile with its simple, advanced and showcase request.
@@ -27,7 +25,7 @@ gallery's manifests:
 `SOURCE.json` records repository, ref and commit, as `sync-examples.py` does.
 
     python3 Scripts/import-native-examples.py                       # all, refs below
-    python3 Scripts/import-native-examples.py --local plot=../Swift-Plot
+    python3 Scripts/import-native-examples.py --local map=../Swift-Cartography
 """
 import argparse
 import json
@@ -40,26 +38,9 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "Sources/DiagramGallery/Resources/Examples"
 SOURCES = {
-    "plot": {"repository": "https://github.com/ThorFuchs/Swift-Plot", "ref": "0.1.0"},
     "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.1.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.1.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.4.0"},
-}
-
-# What each Plot example shows; the files carry no titles of their own.
-PLOT = {
-    "bars": ("Penguins by species", "Counts grouped on x with a zero rule."),
-    "boxplot": ("Body mass box plot", "Quartiles, whiskers and outliers per species."),
-    "density": ("Bill density", "Contours of a two-dimensional density estimate."),
-    "facets": ("Faceted scatter", "One panel per island, shared scales."),
-    "globe": ("Globe", "An equal-earth projection with sphere, graticule and a polygon."),
-    "heatmap": ("Heat map", "Binned cells coloured by count."),
-    "histogram": ("Histogram", "Body mass binned on x and counted."),
-    "lines": ("Two series", "Lines and dots over time with a colour legend."),
-    "raster": ("Raster", "A continuous field drawn as a raster."),
-    "scatter": ("Scatter plot", "Bill length against depth, coloured by species."),
-    "stacked-area": ("Stacked areas", "Monthly series stacked over a fixed time domain."),
-    "tree": ("Tree", "A path hierarchy laid out as a tidy tree."),
 }
 
 FAMILY_SYMBOLS = {
@@ -89,19 +70,6 @@ def fresh(engine):
         shutil.rmtree(target)
     target.mkdir(parents=True)
     return target
-
-
-def plot(repo):
-    target = fresh("plot")
-    entries = []
-    for path in sorted((repo / "Examples").glob("*.plot.json")):
-        name = path.name.removesuffix(".plot.json")
-        title, summary = PLOT.get(name, (name.replace("-", " ").capitalize(), "An Observable Plot specification."))
-        shutil.copy2(path, target / path.name)
-        entries.append({"file": path.name, "title": title, "summary": summary})
-    manifest = {"sections": [{"title": "Marks", "symbol": "chart.dots.scatter", "examples": entries}]}
-    (target / "sections.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    return len(entries)
 
 
 def composition(repo):
@@ -248,6 +216,7 @@ MAP = [
         ("MapDeclarations/SC05/world-pacific.json", "Pacific-centred world", "The world centred on the Pacific, split at the antimeridian."),
         ("MapDeclarations/SC06b/world-natural-earth.json", "Natural Earth world", "The world on the Natural Earth projection."),
         ("MapDeclarations/SC05b/world-political-de.json", "World, in German", "The political world labelled in German."),
+        ("MapDeclarations/SC05b/world-peaks.json", "Peaks of the world", "High points of every continent with their names and elevations."),
         ("MapDeclarations/SC09/world-capitals.json", "World capitals", "Capitals on a world map with graticule, sphere outline and a legend."),
         ("MapDeclarations/SC09/world-cities-region.json", "Cities of a region", "Populated places filtered to one region of the world."),
         ("MapDeclarations/SC05/country-locator-zaf.json", "South Africa locator", "A country locator for South Africa."),
@@ -317,13 +286,13 @@ def maps(repo):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("engines", nargs="*", help="plot, composition, color, map (default: all)")
+    parser.add_argument("engines", nargs="*", help="composition, color, map (default: all)")
     parser.add_argument("--local", action="append", default=[], metavar="ENGINE=PATH",
                         help="read from a local checkout instead of cloning the ref")
     args = parser.parse_args()
     local = dict(item.split("=", 1) for item in args.local)
     engines = args.engines or list(SOURCES)
-    builders = {"plot": plot, "composition": composition, "color": color, "map": maps}
+    builders = {"composition": composition, "color": color, "map": maps}
     with tempfile.TemporaryDirectory() as temporary:
         for engine in engines:
             if engine not in SOURCES:

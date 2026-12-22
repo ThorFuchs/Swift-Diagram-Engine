@@ -1,0 +1,76 @@
+{
+  "x": {"type": "utc", "label": null},
+  "y": {"label": "Open tasks", "grid": true},
+  "marks": [
+    {
+      "mark": "areaY",
+      "data": [
+        {"day": "2026-03-02", "open": 64, "plan": 64},
+        {"day": "2026-03-03", "open": 64, "plan": 59.1},
+        {"day": "2026-03-04", "open": 60, "plan": 54.2},
+        {"day": "2026-03-05", "open": 55, "plan": 49.2},
+        {"day": "2026-03-06", "open": 55, "plan": 44.3},
+        {"day": "2026-03-07", "open": 55, "plan": 39.4},
+        {"day": "2026-03-08", "open": 48, "plan": 34.5},
+        {"day": "2026-03-09", "open": 41, "plan": 29.5},
+        {"day": "2026-03-10", "open": 37, "plan": 24.6},
+        {"day": "2026-03-11", "open": 30, "plan": 19.7},
+        {"day": "2026-03-12", "open": 28, "plan": 14.8},
+        {"day": "2026-03-13", "open": 28, "plan": 9.8},
+        {"day": "2026-03-14", "open": 15, "plan": 4.9},
+        {"day": "2026-03-15", "open": 4, "plan": 0}
+      ],
+      "options": {"x": "day", "y": "open", "curve": "step-after", "fill": "#4F46E5", "fillOpacity": 0.15}
+    },
+    {
+      "mark": "lineY",
+      "data": [
+        {"day": "2026-03-02", "open": 64, "plan": 64},
+        {"day": "2026-03-03", "open": 64, "plan": 59.1},
+        {"day": "2026-03-04", "open": 60, "plan": 54.2},
+        {"day": "2026-03-05", "open": 55, "plan": 49.2},
+        {"day": "2026-03-06", "open": 55, "plan": 44.3},
+        {"day": "2026-03-07", "open": 55, "plan": 39.4},
+        {"day": "2026-03-08", "open": 48, "plan": 34.5},
+        {"day": "2026-03-09", "open": 41, "plan": 29.5},
+        {"day": "2026-03-10", "open": 37, "plan": 24.6},
+        {"day": "2026-03-11", "open": 30, "plan": 19.7},
+        {"day": "2026-03-12", "open": 28, "plan": 14.8},
+        {"day": "2026-03-13", "open": 28, "plan": 9.8},
+        {"day": "2026-03-14", "open": 15, "plan": 4.9},
+        {"day": "2026-03-15", "open": 4, "plan": 0}
+      ],
+      "options": {"x": "day", "y": "plan", "stroke": "#94A3B8", "strokeWidth": 2, "strokeDasharray": "5,4"}
+    },
+    {
+      "mark": "lineY",
+      "data": [
+        {"day": "2026-03-02", "open": 64, "plan": 64},
+        {"day": "2026-03-03", "open": 64, "plan": 59.1},
+        {"day": "2026-03-04", "open": 60, "plan": 54.2},
+        {"day": "2026-03-05", "open": 55, "plan": 49.2},
+        {"day": "2026-03-06", "open": 55, "plan": 44.3},
+        {"day": "2026-03-07", "open": 55, "plan": 39.4},
+        {"day": "2026-03-08", "open": 48, "plan": 34.5},
+        {"day": "2026-03-09", "open": 41, "plan": 29.5},
+        {"day": "2026-03-10", "open": 37, "plan": 24.6},
+        {"day": "2026-03-11", "open": 30, "plan": 19.7},
+        {"day": "2026-03-12", "open": 28, "plan": 14.8},
+        {"day": "2026-03-13", "open": 28, "plan": 9.8},
+        {"day": "2026-03-14", "open": 15, "plan": 4.9},
+        {"day": "2026-03-15", "open": 4, "plan": 0}
+      ],
+      "options": {"x": "day", "y": "open", "curve": "step-after", "stroke": "#4F46E5", "strokeWidth": 2.5}
+    },
+    {
+      "mark": "text",
+      "data": [{"day": "2026-03-09", "open": 41, "plan": 29.5}],
+      "options": {"x": "day", "y": "open", "text": ["open"], "dx": 18, "dy": -10, "fill": "#4F46E5", "fontWeight": "bold"}
+    },
+    {
+      "mark": "text",
+      "data": [{"day": "2026-03-06", "open": 55, "plan": 44.3}],
+      "options": {"x": "day", "y": "plan", "text": ["plan"], "dx": -14, "dy": 12, "fill": "#94A3B8", "fontWeight": "bold"}
+    }
+  ]
+}

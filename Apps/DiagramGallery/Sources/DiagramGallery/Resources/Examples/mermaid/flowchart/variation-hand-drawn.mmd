@@ -1,0 +1,15 @@
+---
+config:
+  look: handDrawn
+  theme: neutral
+---
+flowchart LR
+    wood[Collect boards] --> tree{Oak or beech?}
+    tree -- oak --> floor[Build the floor]
+    tree -- beech --> rope[Hang the rope]
+    floor --> walls[Three walls]
+    rope --> walls
+    walls --> flag([Raise the flag])
+    walls -.-> snack[(Snack box)]
+    style flag fill:#FEF3C7,stroke:#F59E0B
+    style snack fill:#CCFBF1,stroke:#0D9488

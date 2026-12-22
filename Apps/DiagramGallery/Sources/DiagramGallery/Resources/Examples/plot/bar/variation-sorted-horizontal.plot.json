@@ -1,0 +1,35 @@
+{
+  "marginLeft": 70,
+  "marginRight": 40,
+  "x": {"label": "Loans", "grid": true},
+  "y": {"label": null},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [
+        {"genre": "Mystery", "loans": 412},
+        {"genre": "Fantasy", "loans": 368},
+        {"genre": "Travel", "loans": 244},
+        {"genre": "Cooking", "loans": 231},
+        {"genre": "History", "loans": 197},
+        {"genre": "Poetry", "loans": 88},
+        {"genre": "Science", "loans": 163}
+      ],
+      "options": {"x": "loans", "y": "genre", "fill": "#0D9488", "sort": {"y": "x", "reverse": true}}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"genre": "Mystery", "loans": 412},
+        {"genre": "Fantasy", "loans": 368},
+        {"genre": "Travel", "loans": 244},
+        {"genre": "Cooking", "loans": 231},
+        {"genre": "History", "loans": 197},
+        {"genre": "Poetry", "loans": 88},
+        {"genre": "Science", "loans": 163}
+      ],
+      "options": {"x": "loans", "y": "genre", "text": "loans", "textAnchor": "start", "dx": 4}
+    },
+    {"mark": "ruleX", "data": [0]}
+  ]
+}

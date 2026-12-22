@@ -1,0 +1,10 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#EEF2FF", "primaryBorderColor": "#4F46E5", "primaryTextColor": "#334155", "lineColor": "#64748B", "fontSize": "15px"}}}%%
+block-beta
+    columns 5
+    cloud(("Rain")) a1<["falls"]>(right) roof["Roof"] a2<["runs"]>(right) barrel[("Barrel")]
+    space:4 a3<["pump"]>(down)
+    cup(["Cup of tea"]) a4<["pour"]>(left) kettle{{"Kettle"}} a5<["fill"]>(left) filter["Filter"]
+    classDef water fill:#E0F2FE,stroke:#0EA5E9
+    classDef warm fill:#FFE4DE,stroke:#F97362
+    class cloud,roof,barrel,filter water
+    class kettle,cup warm

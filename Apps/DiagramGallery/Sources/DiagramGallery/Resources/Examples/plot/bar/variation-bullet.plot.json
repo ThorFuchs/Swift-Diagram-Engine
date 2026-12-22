@@ -1,0 +1,47 @@
+{
+  "marginLeft": 90,
+  "height": 290,
+  "opacity": {"type": "identity"},
+  "x": {"label": "Per cent of plan"},
+  "y": {"label": null, "domain": ["Compost", "Rain barrels", "Volunteers", "New beds"]},
+  "marks": [
+    {
+      "mark": "barX",
+      "data": [
+        {"goal": "Compost", "x1": 0, "x2": 40, "o": 0.5},
+        {"goal": "Compost", "x1": 40, "x2": 70, "o": 0.32},
+        {"goal": "Compost", "x1": 70, "x2": 100, "o": 0.18},
+        {"goal": "Rain barrels", "x1": 0, "x2": 40, "o": 0.5},
+        {"goal": "Rain barrels", "x1": 40, "x2": 70, "o": 0.32},
+        {"goal": "Rain barrels", "x1": 70, "x2": 100, "o": 0.18},
+        {"goal": "Volunteers", "x1": 0, "x2": 30, "o": 0.5},
+        {"goal": "Volunteers", "x1": 30, "x2": 60, "o": 0.32},
+        {"goal": "Volunteers", "x1": 60, "x2": 100, "o": 0.18},
+        {"goal": "New beds", "x1": 0, "x2": 30, "o": 0.5},
+        {"goal": "New beds", "x1": 30, "x2": 60, "o": 0.32},
+        {"goal": "New beds", "x1": 60, "x2": 100, "o": 0.18}
+      ],
+      "options": {"x1": "x1", "x2": "x2", "y": "goal", "fill": "#94A3B8", "fillOpacity": "o"}
+    },
+    {
+      "mark": "barX",
+      "data": [
+        {"goal": "Compost", "v": 62},
+        {"goal": "Rain barrels", "v": 88},
+        {"goal": "Volunteers", "v": 54},
+        {"goal": "New beds", "v": 36}
+      ],
+      "options": {"x": "v", "y": "goal", "fill": "#4F46E5", "insetTop": 16, "insetBottom": 16}
+    },
+    {
+      "mark": "tickX",
+      "data": [
+        {"goal": "Compost", "t": 80},
+        {"goal": "Rain barrels", "t": 75},
+        {"goal": "Volunteers", "t": 60},
+        {"goal": "New beds", "t": 65}
+      ],
+      "options": {"x": "t", "y": "goal", "stroke": "#F97362", "strokeWidth": 4, "insetTop": 8, "insetBottom": 8}
+    }
+  ]
+}

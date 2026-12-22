@@ -1,0 +1,13 @@
+{
+  "x": {"label": null},
+  "y": {"label": "Crates"},
+  "color": {"range": ["#E11D48", "#0D9488", "#8B5CF6", "#F59E0B"]},
+  "marks": [
+    {
+      "mark": "waffleY",
+      "data": [{"f": "Apples", "n": 42}, {"f": "Pears", "n": 27}, {"f": "Plums", "n": 34}, {"f": "Quinces", "n": 9}],
+      "options": {"x": "f", "y": "n", "fill": "f"}
+    },
+    {"mark": "ruleY", "data": [0]}
+  ]
+}

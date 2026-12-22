@@ -1,0 +1,26 @@
+erDiagram
+    direction TB
+    f["Ferry"] {
+        string name PK
+        int seats
+    }
+    s["Sailing"] {
+        int id PK
+        string ferry FK
+        time departs
+    }
+    p["Passenger"] {
+        int id PK
+        string name
+    }
+    t["Ticket"] {
+        int number PK
+        int sailing FK
+        int passenger FK
+        decimal price "in euros"
+    }
+    f only one to zero or more s : makes
+    s only one to zero or more t : sells
+    p only one to one or more t : holds
+    classDef sea fill:#E0F2FE,stroke:#0EA5E9
+    class f,s sea

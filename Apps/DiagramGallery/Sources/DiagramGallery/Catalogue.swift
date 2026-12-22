@@ -65,7 +65,7 @@ public struct CatalogueSource: Hashable, Sendable, Codable {
 /// The bundled examples. Each engine's folder under `Resources/Examples`
 /// is a copy of that engine repository's `Examples/Catalog`: a
 /// `catalog.json` listing diagram types, each with a simple, an advanced
-/// and a showcase example. Folders not migrated yet carry the older
+/// and a showcase example, then variations without a tier. Some carry the older
 /// `sections.json`.
 public struct Catalogue: Sendable {
     public let sections: [GalleryEngine: [GallerySection]]

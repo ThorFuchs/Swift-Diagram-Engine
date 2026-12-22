@@ -1,0 +1,61 @@
+{
+  "title": "The playground wins, the car park loses",
+  "subtitle": "Answers of 480 visitors in per cent, centred on “neutral”",
+  "width": 760,
+  "height": 360,
+  "marginLeft": 110,
+  "x": {"axis": null},
+  "y": {"label": null, "domain": ["Playground", "Quiet areas", "Opening hours", "Signs and maps", "Café", "Parking"]},
+  "color": {
+    "legend": true,
+    "domain": ["Very poor", "Poor", "Neutral", "Good", "Very good"],
+    "range": ["#BE123C", "#EA580C", "#64748B", "#0D9488", "#0F5F59"]
+  },
+  "marks": [
+    {
+      "mark": "barX",
+      "data": "survey",
+      "options": {"x1": "x1", "x2": "x2", "y": "question", "fill": "answer", "insetLeft": 0.5, "insetRight": 0.5}
+    },
+    {
+      "mark": "text",
+      "data": "survey",
+      "options": {"x": "mid", "y": "question", "text": "share", "fill": "white", "fontWeight": "bold"}
+    },
+    {"mark": "ruleX", "data": [0], "options": {"stroke": "currentColor", "strokeOpacity": 0.6}}
+  ],
+  "data": {
+    "survey": [
+      {"question": "Opening hours", "answer": "Very poor", "share": 4, "x1": -21.5, "x2": -17.5, "mid": -19.5},
+      {"question": "Opening hours", "answer": "Poor", "share": 9, "x1": -17.5, "x2": -8.5, "mid": -13},
+      {"question": "Opening hours", "answer": "Neutral", "share": 17, "x1": -8.5, "x2": 8.5, "mid": 0},
+      {"question": "Opening hours", "answer": "Good", "share": 45, "x1": 8.5, "x2": 53.5, "mid": 31},
+      {"question": "Opening hours", "answer": "Very good", "share": 25, "x1": 53.5, "x2": 78.5, "mid": 66},
+      {"question": "Signs and maps", "answer": "Very poor", "share": 8, "x1": -42.5, "x2": -34.5, "mid": -38.5},
+      {"question": "Signs and maps", "answer": "Poor", "share": 22, "x1": -34.5, "x2": -12.5, "mid": -23.5},
+      {"question": "Signs and maps", "answer": "Neutral", "share": 25, "x1": -12.5, "x2": 12.5, "mid": 0},
+      {"question": "Signs and maps", "answer": "Good", "share": 32, "x1": 12.5, "x2": 44.5, "mid": 28.5},
+      {"question": "Signs and maps", "answer": "Very good", "share": 13, "x1": 44.5, "x2": 57.5, "mid": 51},
+      {"question": "Playground", "answer": "Very poor", "share": 3, "x1": -16, "x2": -13, "mid": -14.5},
+      {"question": "Playground", "answer": "Poor", "share": 6, "x1": -13, "x2": -7, "mid": -10},
+      {"question": "Playground", "answer": "Neutral", "share": 14, "x1": -7, "x2": 7, "mid": 0},
+      {"question": "Playground", "answer": "Good", "share": 41, "x1": 7, "x2": 48, "mid": 27.5},
+      {"question": "Playground", "answer": "Very good", "share": 36, "x1": 48, "x2": 84, "mid": 66},
+      {"question": "Café", "answer": "Very poor", "share": 11, "x1": -49, "x2": -38, "mid": -43.5},
+      {"question": "Café", "answer": "Poor", "share": 24, "x1": -38, "x2": -14, "mid": -26},
+      {"question": "Café", "answer": "Neutral", "share": 28, "x1": -14, "x2": 14, "mid": 0},
+      {"question": "Café", "answer": "Good", "share": 27, "x1": 14, "x2": 41, "mid": 27.5},
+      {"question": "Café", "answer": "Very good", "share": 10, "x1": 41, "x2": 51, "mid": 46},
+      {"question": "Quiet areas", "answer": "Very poor", "share": 2, "x1": -19, "x2": -17, "mid": -18},
+      {"question": "Quiet areas", "answer": "Poor", "share": 7, "x1": -17, "x2": -10, "mid": -13.5},
+      {"question": "Quiet areas", "answer": "Neutral", "share": 20, "x1": -10, "x2": 10, "mid": 0},
+      {"question": "Quiet areas", "answer": "Good", "share": 39, "x1": 10, "x2": 49, "mid": 29.5},
+      {"question": "Quiet areas", "answer": "Very good", "share": 32, "x1": 49, "x2": 81, "mid": 65},
+      {"question": "Parking", "answer": "Very poor", "share": 21, "x1": -62, "x2": -41, "mid": -51.5},
+      {"question": "Parking", "answer": "Poor", "share": 30, "x1": -41, "x2": -11, "mid": -26},
+      {"question": "Parking", "answer": "Neutral", "share": 22, "x1": -11, "x2": 11, "mid": 0},
+      {"question": "Parking", "answer": "Good", "share": 19, "x1": 11, "x2": 30, "mid": 20.5},
+      {"question": "Parking", "answer": "Very good", "share": 8, "x1": 30, "x2": 38, "mid": 34}
+    ]
+  }
+}

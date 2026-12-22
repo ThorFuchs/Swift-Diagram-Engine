@@ -1,0 +1,40 @@
+{
+  "inset": 14,
+  "grid": true,
+  "x": {"label": "Cycled per person (km a week)"},
+  "y": {"label": "Exhaust per person (kg a year)"},
+  "marks": [
+    {
+      "mark": "line",
+      "data": [
+        {"year": "2008", "km": 9.1, "co": 310},
+        {"year": "2010", "km": 10.4, "co": 296},
+        {"year": "2012", "km": 12.2, "co": 303},
+        {"year": "2014", "km": 13.4, "co": 276},
+        {"year": "2016", "km": 12.1, "co": 251},
+        {"year": "2018", "km": 13.9, "co": 233},
+        {"year": "2020", "km": 9.6, "co": 236},
+        {"year": "2022", "km": 14.4, "co": 212},
+        {"year": "2024", "km": 16.9, "co": 188},
+        {"year": "2026", "km": 18.2, "co": 171}
+      ],
+      "options": {"x": "km", "y": "co", "curve": "catmull-rom", "stroke": "#8B5CF6", "strokeWidth": 2, "marker": "dot"}
+    },
+    {
+      "mark": "text",
+      "data": [
+        {"year": "2008", "km": 9.1, "co": 310},
+        {"year": "2010", "km": 10.4, "co": 296},
+        {"year": "2012", "km": 12.2, "co": 303},
+        {"year": "2014", "km": 13.4, "co": 276},
+        {"year": "2016", "km": 12.1, "co": 251},
+        {"year": "2018", "km": 13.9, "co": 233},
+        {"year": "2020", "km": 9.6, "co": 236},
+        {"year": "2022", "km": 14.4, "co": 212},
+        {"year": "2024", "km": 16.9, "co": 188},
+        {"year": "2026", "km": 18.2, "co": 171}
+      ],
+      "options": {"x": "km", "y": "co", "text": "year", "dy": -11}
+    }
+  ]
+}

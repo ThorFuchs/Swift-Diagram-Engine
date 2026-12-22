@@ -1,0 +1,28 @@
+{
+  "x": {"label": "Hours of sun a day"},
+  "y": {"label": "Height (cm)"},
+  "grid": true,
+  "marks": [
+    {
+      "mark": "dot",
+      "data": [
+        {"hours": 2, "height": 62},
+        {"hours": 2.5, "height": 75},
+        {"hours": 3, "height": 75},
+        {"hours": 3.5, "height": 81},
+        {"hours": 4, "height": 82},
+        {"hours": 4.5, "height": 95},
+        {"hours": 5, "height": 113},
+        {"hours": 5.5, "height": 113},
+        {"hours": 6, "height": 125},
+        {"hours": 6.5, "height": 125},
+        {"hours": 7, "height": 133},
+        {"hours": 7.5, "height": 137},
+        {"hours": 8, "height": 127},
+        {"hours": 8.5, "height": 156},
+        {"hours": 9, "height": 160}
+      ],
+      "options": {"x": "hours", "y": "height"}
+    }
+  ]
+}

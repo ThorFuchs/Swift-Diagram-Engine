@@ -1,0 +1,19 @@
+{
+  "x": {"domain": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], "label": null},
+  "y": {"label": "Books", "grid": true},
+  "marks": [
+    {
+      "mark": "barY",
+      "data": [
+        {"month": "Jan", "books": 3},
+        {"month": "Feb", "books": 5},
+        {"month": "Mar", "books": 4},
+        {"month": "Apr", "books": 6},
+        {"month": "May", "books": 2},
+        {"month": "Jun", "books": 7}
+      ],
+      "options": {"x": "month", "y": "books", "fill": "#4F46E5"}
+    },
+    {"mark": "ruleY", "data": [0]}
+  ]
+}

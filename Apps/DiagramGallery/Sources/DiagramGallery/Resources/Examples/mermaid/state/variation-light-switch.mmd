@@ -1,0 +1,16 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#CCFBF1", "primaryBorderColor": "#0D9488", "primaryTextColor": "#334155", "lineColor": "#64748B", "fontSize": "15px", "noteBkgColor": "#FEF3C7", "noteBorderColor": "#F59E0B"}}}%%
+stateDiagram-v2
+    direction TB
+    [*] --> Off
+    Off --> On : press
+    On --> Off : hold two seconds
+    state On {
+        direction LR
+        [*] --> Steady
+        Steady --> Blinking : press
+        Blinking --> Dimmed : press
+        Dimmed --> Steady : press
+    }
+    On --> Empty : battery runs out
+    Empty --> Off : charge
+    Empty --> [*]

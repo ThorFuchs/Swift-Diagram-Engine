@@ -1,0 +1,17 @@
+usecase-beta
+    direction LR
+    actor Listener("Listener")
+    actor Member("Member")
+    actor Host("Host")
+    systemBoundary "Community radio"
+      Listen("Listen live")
+      Wish("Request a song")
+      Vote("Vote for a show")
+      Air("Go on air")
+      Check("Sound check")
+    end
+    Listener --> Listen
+    Member --> Wish
+    Member --> Vote
+    Host --> Air
+    Air ..> : include Check

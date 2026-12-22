@@ -1,0 +1,7 @@
+railroad-peg-beta
+    title A time of day
+    time <- hour ":" minute half? ;
+    hour <- "0" digit / "1" digit / "2" quarter ;
+    quarter <- "0" / "1" / "2" / "3" ;
+    minute <- "00" / "15" / "30" / "45" ;
+    half <- " am" / " pm" ;

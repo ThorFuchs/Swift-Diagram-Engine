@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant D as Driver
+    participant C as Control
+    participant S as Signals
+    D->>+C: Ready to leave
+    par doors
+        C-)D: Close the doors
+    and route
+        C->>+S: Set route to platform 4
+        S-->>-C: Route is set
+    and lights
+        C-)D: Dim the lights
+    end
+    break signal stays red
+        S--)C: Track blocked
+        C->>D: Wait at the platform
+    end
+    C-->>-D: Good night and good journey

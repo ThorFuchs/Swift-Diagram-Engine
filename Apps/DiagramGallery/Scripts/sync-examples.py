@@ -3,7 +3,8 @@
 
 The engine repositories own their examples: `Examples/Catalog/` with a
 `catalog.json` that lists every diagram type with a simple, an advanced and
-a showcase example. This script copies that folder to
+a showcase example, then any number of variations without a tier (other forms
+of the type). This script copies that folder to
 `Sources/DiagramGallery/Resources/Examples/<engine>/` and records the
 repository, ref and commit in `SOURCE.json` beside it, so the app never
 fetches anything at run time and every copy is traceable.
@@ -13,8 +14,8 @@ fetches anything at run time and every copy is traceable.
     python3 Scripts/sync-examples.py --local mermaid=../Swift-Mermaid   # from a local checkout
     python3 Scripts/sync-examples.py --check         # fail if a copy differs from the ref's current catalogue
 
-Refs are branches or tags; switch them to release tags in
-`Scripts/example-sources.json` as the engines are released.
+Refs are branches or tags, set in `Scripts/example-sources.json`. A copy from
+a local checkout records the branch that is checked out there.
 """
 import argparse
 import filecmp
@@ -51,7 +52,7 @@ def validate(engine, catalog):
     problems, listed = [], {"catalog.json"}
     for kind in manifest.get("types", []):
         tiers = [entry.get("tier") for entry in kind.get("examples", [])]
-        if tiers != ["simple", "advanced", "showcase"]:
+        if tiers[:3] != ["simple", "advanced", "showcase"] or any(tiers[3:]):
             problems.append(f"{engine}/{kind.get('id')}: tiers are {tiers}")
         for entry in kind.get("examples", []):
             listed.add(entry["file"])
@@ -101,6 +102,8 @@ def main():
             if engine in local:
                 checkout = pathlib.Path(local[engine]).resolve()
                 commit = git("rev-parse", "HEAD", cwd=checkout)
+                ref = git("rev-parse", "--abbrev-ref", "HEAD", cwd=checkout)
+                source = {**source, "ref": source["ref"] if ref == "HEAD" else ref}
             else:
                 try:
                     checkout, commit = fetch(engine, source, workspace)
