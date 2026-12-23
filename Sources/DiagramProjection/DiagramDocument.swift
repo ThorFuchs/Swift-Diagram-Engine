@@ -1,0 +1,341 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramCatalog
+import JSON
+
+/// One diagram as a portable, versioned JSON document that names no engine.
+///
+/// The four parts answer four questions, and none repeats another:
+///
+/// - ``source``: what the data is. Columns, dimensions, measures, units, rows.
+/// - ``projection``: what is shown. The diagram type, which column fills which
+///   role, and the options that change what is computed or selected.
+/// - ``presentation``: how the drawing is laid out. Size, legend, grid.
+/// - ``style``: how it looks. The theme.
+///
+/// ```json
+/// {
+///   "version": 1,
+///   "source": {
+///     "columns": {
+///       "region": { "kind": "dimension", "order": ["Nord", "Süd"] },
+///       "channel": { "kind": "dimension", "order": ["Direkt", "Partner"] },
+///       "sales": { "kind": "measure", "unit": "Stück" }
+///     },
+///     "rows": [
+///       { "region": "Nord", "channel": "Direkt", "sales": 125 }
+///     ]
+///   },
+///   "projection": {
+///     "type": "keyed-measures/bar/grouped-column",
+///     "roles": { "category": "region", "segment": "channel", "value": "sales" }
+///   },
+///   "presentation": { "width": 640, "height": 360, "legend": true },
+///   "style": { "theme": "editorial" }
+/// }
+/// ```
+///
+/// Reading is strict: an unknown member is an error, never ignored. Numbers
+/// keep their spelling until the projection.
+public struct DiagramDocument: Hashable, Sendable {
+    /// The version this package reads and writes.
+    public static let version = 1
+
+    public var source: Source
+    public var projection: View
+    /// Layout settings by their document name, such as `legend`; the diagram
+    /// type's catalogue entry lists them (`Specimen.Parameters.presentation`).
+    public var presentation: [String: JSON]
+    /// The theme and any other modifier of Swift-Styles, such as
+    /// `["theme": "midnight"]`.
+    public var style: [String: String]
+
+    public init(source: Source, projection: View, presentation: [String: JSON] = [:], style: [String: String] = [:]) {
+        self.source = source
+        self.projection = projection
+        self.presentation = presentation
+        self.style = style
+    }
+
+    /// The data and what its owner knows about it, independent of any view.
+    public struct Source: Hashable, Sendable {
+        /// Where the data comes from, for people; nothing is loaded from it.
+        public var name: String?
+        /// What is known about each column. A column without an entry can
+        /// still fill a role.
+        public var columns: [String: Column]
+        public var content: Content
+        /// Declared facts that belong to no single column, such as a
+        /// coordinate system or an estimator, by the diagram type's context
+        /// member. Units and orders belong to the columns.
+        public var context: [String: JSON]
+
+        public init(name: String? = nil, columns: [String: Column] = [:], content: Content, context: [String: JSON] = [:]) {
+            self.name = name
+            self.columns = columns
+            self.content = content
+            self.context = context
+        }
+    }
+
+    public enum Content: Hashable, Sendable {
+        /// One object per row, `rows` in JSON.
+        case rows([JSON])
+        /// Data that isn't a table, such as a font reference, `value` in JSON.
+        case value(JSON)
+    }
+
+    public struct Column: Hashable, Sendable {
+        public enum Kind: String, Hashable, Sendable, CaseIterable {
+            /// Identifies, groups or positions the rows.
+            case dimension
+            /// A measured quantity.
+            case measure
+        }
+
+        public var kind: Kind?
+        public var unit: String?
+        /// The column's values in the order they should appear.
+        public var order: [JSON]?
+
+        public init(kind: Kind? = nil, unit: String? = nil, order: [JSON]? = nil) {
+            self.kind = kind
+            self.unit = unit
+            self.order = order
+        }
+    }
+
+    /// What is shown: the diagram type and how the columns fill it.
+    public struct View: Hashable, Sendable {
+        /// `model/family/profile` of the catalogue.
+        public var type: ProfileSelector
+        /// The column for each role. A role left out reads the column with
+        /// its own name.
+        public var roles: [String: String]
+        /// Parameters that change what is computed or selected, such as
+        /// `binWidth` (`Specimen.Parameters.options`).
+        public var options: [String: JSON]
+        /// Whether the measure can be added up in this grouping; `nil` while
+        /// nobody has confirmed it.
+        public var additive: Bool?
+
+        public init(type: ProfileSelector, roles: [String: String] = [:], options: [String: JSON] = [:], additive: Bool? = nil) {
+            self.type = type
+            self.roles = roles
+            self.options = options
+            self.additive = additive
+        }
+    }
+}
+
+/// Why a document can't be read or projected: every finding, each with its
+/// location in the document and a correction.
+public struct DiagramDocumentError: Error, Hashable, Sendable, CustomStringConvertible {
+    public var findings: [SelectionFinding]
+
+    public init(findings: [SelectionFinding]) {
+        self.findings = findings
+    }
+
+    public var description: String {
+        findings.map { "\($0.path): \($0.message) \($0.suggestion)" }.joined(separator: "\n")
+    }
+}
+
+// MARK: - JSON
+
+extension DiagramDocument {
+    /// Reads a document from JSON text.
+    public init(parsing text: String) throws {
+        try self.init(json: JSON.parse(text))
+    }
+
+    /// Reads a document and reports everything that doesn't belong in it.
+    public init(json: JSON) throws {
+        var reader = DocumentReader()
+        let document = reader.document(json)
+        guard reader.findings.isEmpty, let document else { throw DiagramDocumentError(findings: reader.findings) }
+        self = document
+    }
+
+    /// The document as JSON. Empty parts are left out, except the columns.
+    public var json: JSON {
+        get throws {
+            var columns: [String: JSON] = [:]
+            for (name, column) in source.columns {
+                var members: [String: JSON] = [:]
+                members["kind"] = column.kind.map { .string($0.rawValue) }
+                members["unit"] = column.unit.map(JSON.string)
+                members["order"] = column.order.map(JSON.array)
+                columns[name] = try Self.object(members)
+            }
+            var source: [String: JSON] = ["columns": try Self.object(columns)]
+            source["name"] = self.source.name.map(JSON.string)
+            switch self.source.content {
+            case .rows(let rows): source["rows"] = .array(rows)
+            case .value(let value): source["value"] = value
+            }
+            if !self.source.context.isEmpty { source["context"] = try Self.object(self.source.context) }
+
+            var projection: [String: JSON] = ["type": .string(self.projection.type.description)]
+            if !self.projection.roles.isEmpty {
+                projection["roles"] = try Self.object(self.projection.roles.mapValues(JSON.string))
+            }
+            if !self.projection.options.isEmpty { projection["options"] = try Self.object(self.projection.options) }
+            projection["additive"] = self.projection.additive.map(JSON.boolean)
+
+            var members: [JSONMember] = [
+                JSONMember("version", value: try JSON.parse(String(Self.version))),
+                JSONMember("source", value: try Self.object(source, first: ["name", "columns", "context"])),
+                JSONMember("projection", value: try Self.object(projection, first: ["type", "roles"])),
+            ]
+            if !presentation.isEmpty { members.append(JSONMember("presentation", value: try Self.object(presentation))) }
+            if !style.isEmpty { members.append(JSONMember("style", value: try Self.object(style.mapValues(JSON.string)))) }
+            return .object(try JSONObject(members: members))
+        }
+    }
+
+    /// The document as readable JSON text; the same document gives the same text.
+    public func text(indentation: Int? = 2) throws -> String {
+        try JSONWriter(options: JSONWritingOptions(indentation: indentation, numberStyle: .preserved)).writeString(json)
+    }
+
+    private static func object(_ members: [String: JSON], first: [String] = []) throws -> JSON {
+        let names = first.filter { members[$0] != nil } + members.keys.filter { !first.contains($0) }.sorted()
+        return .object(try JSONObject(members: names.map { JSONMember($0, value: members[$0]!) }))
+    }
+}
+
+/// Reads the document's structure and collects every finding instead of
+/// stopping at the first.
+private struct DocumentReader {
+    var findings: [SelectionFinding] = []
+
+    mutating func report(_ path: String, _ message: String, _ suggestion: String) {
+        findings.append(SelectionFinding(rule: "document", path: path, message: message, suggestion: suggestion))
+    }
+
+    /// The members of an object, after reporting the ones it can't have.
+    mutating func members(_ value: JSON?, at path: String, allowed: [String]? = nil) -> [String: JSON]? {
+        guard let value else { return [:] }
+        guard let object = value.objectValue else {
+            report(path, "This has to be an object.", "Write it as { … }.")
+            return nil
+        }
+        var members: [String: JSON] = [:]
+        for member in object {
+            let name = member.key.string
+            if let allowed, !allowed.contains(name) {
+                report(path.isEmpty ? name : "\(path).\(name)", "\(name) is not part of \(path.isEmpty ? "a diagram document" : path).",
+                       "Use \(allowed.joined(separator: ", ")).")
+            }
+            members[name] = member.value
+        }
+        return members
+    }
+
+    mutating func string(_ value: JSON?, at path: String) -> String? {
+        guard let value else { return nil }
+        guard let text = value.stringValue, !text.isEmpty else {
+            report(path, "This has to be a text.", "Write a text in quotes, or leave the member out.")
+            return nil
+        }
+        return text
+    }
+
+    mutating func strings(_ value: JSON?, at path: String) -> [String: String] {
+        var result: [String: String] = [:]
+        for (name, value) in members(value, at: path) ?? [:] {
+            result[name] = string(value, at: "\(path).\(name)")
+        }
+        return result
+    }
+
+    mutating func document(_ json: JSON) -> DiagramDocument? {
+        guard let root = members(json, at: "", allowed: ["version", "source", "projection", "presentation", "style"]) else { return nil }
+        guard root["version"]?.intValue == DiagramDocument.version else {
+            // Another version may mean something else by the same members.
+            findings = []
+            report("version", root["version"] == nil ? "The document has no version." : "This version can't be read.",
+                   "This package reads version \(DiagramDocument.version).")
+            return nil
+        }
+        let source = source(root["source"])
+        let view = view(root["projection"])
+        let presentation = members(root["presentation"], at: "presentation")
+        let style = strings(root["style"], at: "style")
+        guard let source, let view, let presentation else { return nil }
+        return DiagramDocument(source: source, projection: view, presentation: presentation, style: style)
+    }
+
+    private mutating func source(_ json: JSON?) -> DiagramDocument.Source? {
+        guard let json else {
+            report("source", "The document has no source.", "Add the columns and rows.")
+            return nil
+        }
+        guard let members = members(json, at: "source", allowed: ["name", "columns", "rows", "value", "context"]) else { return nil }
+        var columns: [String: DiagramDocument.Column] = [:]
+        for (name, value) in self.members(members["columns"], at: "source.columns") ?? [:] {
+            columns[name] = column(value, at: "source.columns.\(name)")
+        }
+        let name = string(members["name"], at: "source.name")
+        let context = self.members(members["context"], at: "source.context") ?? [:]
+        let content: DiagramDocument.Content
+        switch (members["rows"], members["value"]) {
+        case (let rows?, nil):
+            guard let rows = rows.arrayValue else {
+                report("source.rows", "The rows have to be a list.", "Write one object per row, or use value for data that isn't a table.")
+                return nil
+            }
+            for (index, row) in rows.enumerated() where row.objectValue == nil {
+                report("source.rows[\(index)]", "A row has to be an object.", "Write each value under its column's name.")
+            }
+            content = .rows(rows)
+        case (nil, let value?):
+            content = .value(value)
+        case (nil, nil):
+            report("source.rows", "The source has no data.", "Add rows.")
+            return nil
+        case (_?, _?):
+            report("source.value", "The source has both rows and a value.", "Keep one of them.")
+            return nil
+        }
+        return DiagramDocument.Source(name: name, columns: columns, content: content, context: context)
+    }
+
+    private mutating func column(_ json: JSON, at path: String) -> DiagramDocument.Column? {
+        guard let members = members(json, at: path, allowed: ["kind", "unit", "order"]) else { return nil }
+        var kind: DiagramDocument.Column.Kind?
+        if let text = string(members["kind"], at: "\(path).kind") {
+            kind = DiagramDocument.Column.Kind(rawValue: text)
+            if kind == nil { report("\(path).kind", "\(text) is not a kind of column.", "Use dimension or measure.") }
+        }
+        var order: [JSON]?
+        if let value = members["order"] {
+            order = value.arrayValue
+            if order == nil { report("\(path).order", "The order has to be a list.", "List the column's values in order.") }
+        }
+        return DiagramDocument.Column(kind: kind, unit: string(members["unit"], at: "\(path).unit"), order: order)
+    }
+
+    private mutating func view(_ json: JSON?) -> DiagramDocument.View? {
+        guard let json else {
+            report("projection", "The document has no projection.", "Add the diagram type and its roles.")
+            return nil
+        }
+        guard let members = members(json, at: "projection", allowed: ["type", "roles", "options", "additive"]) else { return nil }
+        let roles = strings(members["roles"], at: "projection.roles")
+        let options = self.members(members["options"], at: "projection.options") ?? [:]
+        var additive: Bool?
+        if let value = members["additive"] {
+            additive = value.booleanValue
+            if additive == nil {
+                report("projection.additive", "This has to be true or false.", "Leave it out while it isn't confirmed.")
+            }
+        }
+        guard let type = string(members["type"], at: "projection.type").flatMap({ ProfileSelector($0) }) else {
+            report("projection.type", "The projection names no diagram type.", "Use model/family/profile, such as keyed-measures/bar/grouped-column.")
+            return nil
+        }
+        return DiagramDocument.View(type: type, roles: roles, options: options, additive: additive)
+    }
+}

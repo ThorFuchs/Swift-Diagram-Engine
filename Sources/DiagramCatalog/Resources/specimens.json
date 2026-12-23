@@ -156,6 +156,29 @@
     },
     "derivationBoundary": "Caller supplies sampled field and interpolation policy; arbitrary function execution excluded.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -204,6 +227,14 @@
    },
    "name": "Sampled Scalar Contours",
    "parameters": {
+    "options": [
+     "thresholdCount"
+    ],
+    "presentation": {
+     "filledContours": "showFilledContours",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -379,6 +410,28 @@
     },
     "derivationBoundary": "Caller provides discrete samples and explicit class assignment policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "class",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -397,6 +450,12 @@
    },
    "name": "Categorical Field Raster",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "samples": "showSamples",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -573,6 +632,29 @@
     },
     "derivationBoundary": "Caller supplies sampled scalar field, not user expressions.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -601,6 +683,14 @@
    },
    "name": "Sampled Scalar Field Raster",
    "parameters": {
+    "options": [
+     "colorScale",
+     "interpolation"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -783,6 +873,22 @@
     },
     "derivationBoundary": "Caller supplies function samples; source examples are model and sampled-function inspiration, not a native function-curve API.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -807,6 +913,12 @@
    },
    "name": "Sampled Function Curve",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "sampleSites": "showSampleSites",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -969,6 +1081,22 @@
     },
     "derivationBoundary": "Explicit planar Delaunay transform only.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -992,6 +1120,12 @@
    },
    "name": "Delaunay Neighborhood",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "sites": "showSites",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -1171,6 +1305,28 @@
     },
     "derivationBoundary": "Explicit convex hull construction within groups.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -1189,6 +1345,12 @@
    },
    "name": "Grouped Convex Hull",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "opacity": "opacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -1361,6 +1523,28 @@
     },
     "derivationBoundary": "Explicit planar Voronoi transform; clipped to plotting frame.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "site",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -1379,6 +1563,13 @@
    },
    "name": "Planar Voronoi Cells",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "cellOpacity": "cellOpacity",
+     "height": "height",
+     "sites": "showSites",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -1564,6 +1755,36 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "u",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "vectorUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "v",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "vectorUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Sampled field; explicitly indexed records"
    },
    "inspiration": {
@@ -1582,6 +1803,12 @@
    },
    "name": "Planar Vector Field",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "vectorScale": "vectorScale",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -1873,6 +2100,31 @@
     },
     "derivationBoundary": "Adjacent D3 bivariate example plus native Plot geo primitive; caller provides classified data, valid geometry and paired legend. Sketch is incomplete without bivariate legend.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "a",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "b",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "geometry",
+      "name": "geometry",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -1903,6 +2155,12 @@
    },
    "name": "Bivariate Region Choropleth",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "regionBorders": "showRegionBorders",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -2071,6 +2329,33 @@
     },
     "derivationBoundary": "Caller provides tile layout and joined statistic.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "layout",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -2089,6 +2374,12 @@
    },
    "name": "Grid Tile Choropleth",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -2335,6 +2626,26 @@
     },
     "derivationBoundary": "Caller owns topology validation, winding, coordinate conversion and stable region-statistic join. No implicit geospatial data download.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "geometry",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -2358,6 +2669,12 @@
    },
    "name": "Region Choropleth",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -2517,6 +2834,20 @@
     },
     "derivationBoundary": "Projected density runtime compatibility and physical meaning require qualification.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -2535,6 +2866,13 @@
    },
    "name": "Geographic Density Contours",
    "parameters": {
+    "options": [
+     "bandwidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -2691,6 +3029,20 @@
     },
     "derivationBoundary": "Explicit projection and screen-space aggregation; runtime projection compatibility needs qualification.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -2714,6 +3066,13 @@
    },
    "name": "Geographic Hexbin Count",
    "parameters": {
+    "options": [
+     "binWidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -2896,6 +3255,38 @@
     },
     "derivationBoundary": "Host Geo authority derives/splits bounds; Plot renders declared extent.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "place",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -2920,6 +3311,11 @@
    },
    "name": "Geographic Bounding Boxes",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -3136,6 +3532,27 @@
     },
     "derivationBoundary": "Host decodes geospatial raster/irregular samples, validates grid geometry and declares resampling. Plot uses grid and projection.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Rank-2 scalar grid with geographic extent; normalized indexed records"
    },
    "inspiration": {
@@ -3178,6 +3595,11 @@
    },
    "name": "Geographic Grid Contours",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -3394,6 +3816,27 @@
     },
     "derivationBoundary": "Host decodes geospatial raster/irregular samples, validates grid geometry and declares resampling. Plot uses grid and projection.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Rank-2 scalar grid with geographic extent; normalized indexed records"
    },
    "inspiration": {
@@ -3412,6 +3855,11 @@
    },
    "name": "Geographic Grid Raster",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -3584,6 +4032,26 @@
     },
     "derivationBoundary": "Plot computes display-space partition. Native Geo must supply true spherical or network-distance regions separately.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "site",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -3634,6 +4102,11 @@
    },
    "name": "Projected Voronoi Map",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -3827,6 +4300,39 @@
     },
     "derivationBoundary": "Host supplies validated ordered route; Plot handles projected geodesic line and stroke segmentation.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -3851,6 +4357,11 @@
    },
    "name": "Value-Colored Geographic Route",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -4023,6 +4534,33 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "direction",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "magnitudeUnit"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -4051,6 +4589,12 @@
    },
    "name": "Geographic Direction Vectors",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "vectorScale": "vectorScale",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -4214,6 +4758,26 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -4257,6 +4821,14 @@
    },
    "name": "Geographic Point Map",
    "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -4457,6 +5029,32 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -4493,6 +5091,12 @@
    },
    "name": "Geographic Route Line",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "waypoints": "showWaypoints",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -4654,6 +5258,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -4672,6 +5297,12 @@
    },
    "name": "Geographic Spike Map",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -4834,6 +5465,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Place-associated List<Record>"
    },
    "inspiration": {
@@ -4862,6 +5514,14 @@
    },
    "name": "Proportional Symbol Map",
    "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "symbolOpacity": "symbolOpacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -5217,6 +5877,99 @@
     },
     "derivationBoundary": "Graph validation, flow balancing, layout and collision handling are upstream responsibilities (e.g. D3 Sankey adapter). Plot renders prepared geometry only; no native layout claim.",
     "qualification": "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "edge",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "lower",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "point",
+      "required": false,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "role",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "upper",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "layout",
+      "name": "x",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x0",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x1",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y0",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y1",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Directed weighted acyclic graph with independently prepared node rectangles and ribbon endpoints; mixed closed-role records for rendering."
    },
    "inspiration": {
@@ -5243,6 +5996,11 @@
    },
    "name": "Prepared Weighted Sankey",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -5401,6 +6159,32 @@
     },
     "derivationBoundary": "Caller defines node order; independent illustrative arc samples, no graph layout.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "layout",
+      "name": "a",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "layout",
+      "name": "b",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Graph (prepared edge records)"
    },
    "inspiration": {
@@ -5419,6 +6203,12 @@
    },
    "name": "Arc Diagram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "strokeOpacity": "strokeOpacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -5599,6 +6389,44 @@
     },
     "derivationBoundary": "Caller provides referentially validated graph and prepared layout; isolated nodes not represented in this edge-only draft.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Graph (prepared edge records)"
    },
    "inspiration": {
@@ -5617,6 +6445,12 @@
    },
    "name": "Prepared Directed Network",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "nodeRadius": "nodeRadius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -5790,6 +6624,27 @@
     },
     "derivationBoundary": "Caller maps validated graph edges to complete node-pair matrix; explicit zero is no edge.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Graph with prepared adjacency matrix"
    },
    "inspiration": {
@@ -5814,6 +6669,12 @@
    },
    "name": "Weighted Adjacency Matrix",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -5990,6 +6851,42 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record> of explicitly paired endpoints"
    },
    "inspiration": {
@@ -6018,6 +6915,12 @@
    },
    "name": "Paired Displacement Arrows",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "headLength": "headLength",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -6185,6 +7088,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -6210,6 +7134,12 @@
    },
    "name": "Centered Streamgraph",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -6361,6 +7291,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -6379,6 +7324,12 @@
    },
    "name": "Gap-Preserving Area",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -6545,6 +7496,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -6563,6 +7535,12 @@
    },
    "name": "Overlapping Area Series",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "opacity": "opacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -6730,6 +7708,34 @@
     },
     "derivationBoundary": "Caller computes ordered ribbon boundaries and crossing policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -6748,6 +7754,12 @@
    },
    "name": "Rank or Flow Ribbon",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "opacity": "opacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -6906,6 +7918,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -6934,6 +7967,12 @@
    },
    "name": "Stacked Absolute Area",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -7090,6 +8129,27 @@
     },
     "derivationBoundary": "Normalization is explicit and local per coordinate.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -7113,6 +8173,12 @@
    },
    "name": "Stacked Proportion Area",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -7299,6 +8365,29 @@
     },
     "derivationBoundary": "Explicit wiggle stacking selected; stacking qualification and order deferred.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "series",
+      "order": "seriesOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -7318,6 +8407,13 @@
    },
    "name": "Wiggle Streamgraph",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -7477,6 +8573,22 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -7500,6 +8612,14 @@
    },
    "name": "Zero-Baseline Area",
    "parameters": {
+    "options": [
+     "curve"
+    ],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -7679,6 +8799,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -7697,6 +8839,12 @@
    },
    "name": "Connected Scatterplot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "markers": "showMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -7846,6 +8994,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "reference",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -7869,6 +9039,12 @@
    },
    "name": "Signed Difference Area",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "reference": "showReference",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -8034,6 +9210,35 @@
     },
     "derivationBoundary": "Caller prepares center and bounds; no hidden rolling or confidence calculation.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "center",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -8062,6 +9267,12 @@
    },
    "name": "Line with Interval Band",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "bandOpacity": "bandOpacity",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -8239,6 +9450,42 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "close",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "high",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "low",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "open",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -8257,6 +9504,12 @@
    },
    "name": "OHLC Candlestick",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "candleWidthInset": "candleWidthInset",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -8432,6 +9685,28 @@
     },
     "derivationBoundary": "Caller computes brick sequence under explicit threshold and reversal model; no trading recommendation or real market data.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "brick",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "close",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "open",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -8450,6 +9725,11 @@
    },
    "name": "Renko Price Bricks",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -8599,6 +9879,21 @@
     },
     "derivationBoundary": "Explicit illustrative band clipping; interpolate crossings before folding for a production recipe.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -8635,6 +9930,14 @@
    },
    "name": "Folded Horizon Series",
    "parameters": {
+    "options": [
+     "bandCount",
+     "bandWidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -8804,6 +10107,27 @@
     },
     "derivationBoundary": "Caller computes ratios with explicit baseline; percent change is index minus one.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "index",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -8827,6 +10151,12 @@
    },
    "name": "Relative Index Line",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "baseline": "showBaseline",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -8979,6 +10309,21 @@
     },
     "derivationBoundary": "Explicit cumulative sum from initial value zero for this fixture.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "delta",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -8997,6 +10342,12 @@
    },
    "name": "Cumulative Sum Line",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "markers": "showMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -9148,6 +10499,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -9171,6 +10537,12 @@
    },
    "name": "Gap-Preserving Line",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "observedMarkers": "showObservedMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -9324,6 +10696,22 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -9347,6 +10735,14 @@
    },
    "name": "Ordered Numeric Line",
    "parameters": {
+    "options": [
+     "curve"
+    ],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -9541,6 +10937,29 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "series",
+      "order": "seriesOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -9564,6 +10983,13 @@
    },
    "name": "Ordered Multi-Series Line",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -9728,6 +11154,28 @@
     },
     "derivationBoundary": "Caller provides normalized role data.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "fitted",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "observed",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -9746,6 +11194,11 @@
    },
    "name": "Residual Over Time",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -9924,6 +11377,27 @@
     },
     "derivationBoundary": "Caller provides normalized role data.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "season",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -9948,6 +11422,11 @@
    },
    "name": "Seasonal Cycle Plot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -10097,6 +11576,28 @@
     },
     "derivationBoundary": "Caller supplies target/trend including moving window policy if applicable.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "reference",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -10120,6 +11621,12 @@
    },
    "name": "Line with Reference / Target",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "reference": "showReference",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -10309,6 +11816,26 @@
     },
     "derivationBoundary": "Caller computes ranks under declared tie and missing policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "rank",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "stage",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -10327,6 +11854,12 @@
    },
    "name": "Multi-Stage Rank / Bump Chart",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "markers": "showMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -10490,6 +12023,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "stage",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -10513,6 +12067,12 @@
    },
    "name": "Two-Endpoint Slope Chart",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "markers": "showMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -10702,6 +12262,27 @@
     },
     "derivationBoundary": "Host frame selection and optional animation; Plot renders individual static frames.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "frame",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -10726,6 +12307,13 @@
    },
    "name": "Ranked Bar Sequence",
    "parameters": {
+    "options": [
+     "frame"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -10916,6 +12504,27 @@
     },
     "derivationBoundary": "Caller supplies aligned frequencies; a trusted glyph geometry provider must deliver normalized outlines. The fixed illustrative code defines three original block-letter outlines only, not a general font adapter.",
     "qualification": "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "fraction",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "symbol",
+      "order": "alphabet",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Ordered sequence of discrete symbol distributions; normalized records (position, symbol, fraction) from aligned sequences or prepared frequency matrix."
    },
    "inspiration": {
@@ -10941,6 +12550,11 @@
    },
    "name": "Frequency Sequence Logo",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -11147,6 +12761,34 @@
     },
     "derivationBoundary": "Host supplies ordered aligned measurements and common display offset; no density estimator.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "amplitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "amplitudeUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "lane",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "positionUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "profile",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -11195,6 +12837,12 @@
    },
    "name": "Ordered Signal Ridgeline",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "laneSpacing": "laneSpacing",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -11347,6 +12995,26 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -11365,6 +13033,12 @@
    },
    "name": "Interval Timeline",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "showGrid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -11546,6 +13220,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "distance",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "distanceUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "minute",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "timeUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "trip",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -11564,6 +13260,12 @@
    },
    "name": "Route-Time Diagram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "stops": "showStops",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -11724,6 +13426,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -11742,6 +13465,12 @@
    },
    "name": "Temporal Period Column",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -11908,6 +13637,34 @@
     },
     "derivationBoundary": "Caller prepares verified running totals and step roles. Source waterfall is adjacent D3; independent Plot interval-bar composition, not native waterfall API.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "end",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "start",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Ordered List<Record>"
    },
    "inspiration": {
@@ -11938,6 +13695,12 @@
    },
    "name": "Waterfall Contributions",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -12092,6 +13855,22 @@
     },
     "derivationBoundary": "None; signed deviation is established input, not calculated from comparison values.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -12109,6 +13888,13 @@
    },
    "name": "Diverging Bar",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -12271,6 +14057,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -12289,6 +14096,12 @@
    },
    "name": "Diverging Stacked Bar",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -12474,6 +14287,29 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "segment",
+      "order": "segmentOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -12496,6 +14332,13 @@
    },
    "name": "Grouped Column",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -12661,6 +14504,22 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -12684,6 +14543,15 @@
    },
    "name": "Horizontal Ranked Bar",
    "parameters": {
+    "options": [
+     "order"
+    ],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -12855,6 +14723,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -12878,6 +14767,11 @@
    },
    "name": "Horizontal Absolute Stacked Bar",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -13030,6 +14924,27 @@
     },
     "derivationBoundary": "Explicit per-category normalization; no implicit missing part.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -13048,6 +14963,12 @@
    },
    "name": "Horizontal 100% Stacked Bar",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -13202,6 +15123,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -13220,6 +15156,12 @@
    },
    "name": "Ordinal Period Column",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -13376,6 +15318,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -13394,6 +15357,12 @@
    },
    "name": "Overlapping Category Bars",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "opacity": "opacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -13570,6 +15539,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "side",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "stratum",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -13588,6 +15578,12 @@
    },
    "name": "Population Pyramid",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -13775,6 +15771,29 @@
     },
     "derivationBoundary": "Explicit stacking requested; stack order and zero behavior still require recipe qualification.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "segment",
+      "order": "segmentOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -13799,6 +15818,13 @@
    },
    "name": "Absolute Stacked Column",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -13992,6 +16018,29 @@
     },
     "derivationBoundary": "Normalization is a declared, distinct semantic derivation; not performed implicitly by catalog.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "segment",
+      "order": "segmentOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -14015,6 +16064,13 @@
    },
    "name": "100% Stacked Column",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -14178,6 +16234,22 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -14201,6 +16273,15 @@
    },
    "name": "Vertical Category Column",
    "parameters": {
+    "options": [
+     "order"
+    ],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -14420,6 +16501,22 @@
     },
     "derivationBoundary": "Explicit sample summarization requested; no statistical convention is silently adopted; Rhoe prepared-summary profile remains separate.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "order": "groupOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -14438,6 +16535,12 @@
    },
    "name": "Grouped Sample Boxplot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -14596,6 +16699,35 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "capacity",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "target",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -14619,6 +16751,12 @@
    },
    "name": "Bullet / Target Comparison",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "capacity": "showCapacity",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -14837,6 +16975,45 @@
     },
     "derivationBoundary": "Host builds conserved categorical band geometry; Plot renders ordered interval ribbons. Not a native Sankey or parallel-sets layout.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "path",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "stage",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "layout",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     }
+    ],
     "sourceShape": "List<Record> weighted categorical paths plus prepared stage intervals"
    },
    "inspiration": {
@@ -14861,6 +17038,11 @@
    },
    "name": "Prepared Parallel Sets",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -15018,6 +17200,27 @@
     },
     "derivationBoundary": "Explicit per-whole normalization and independent annular sector geometry, not built-in Plot mark.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "ring",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -15037,6 +17240,12 @@
    },
    "name": "Concentric Ring Composition",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -15187,6 +17396,21 @@
     },
     "derivationBoundary": "Independent planar polygon sector composition built from numeric shares. Plot has no native pie/donut mark; runtime/geometry approximation pending.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -15224,6 +17448,13 @@
    },
    "name": "Pie / Donut Composition",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "innerRadius": "innerRadius",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -15380,6 +17611,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -15403,6 +17649,12 @@
    },
    "name": "Beeswarm Distribution",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "radius": "radius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -15571,6 +17823,22 @@
     },
     "derivationBoundary": "Plot density estimator explicit; weighted form needs separate role qualification.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -15619,6 +17887,14 @@
    },
    "name": "Bivariate Density Contours",
    "parameters": {
+    "options": [
+     "bandwidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "samples": "showSamples",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -15783,6 +18059,26 @@
     },
     "derivationBoundary": "Caller provides normalized role data.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "glyph",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -15807,6 +18103,12 @@
    },
    "name": "Image Beeswarm",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "radius": "radius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -15985,6 +18287,28 @@
     },
     "derivationBoundary": "Caller supplies estimated density curves with method, bandwidth and normalization.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "density",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "densityUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -16013,6 +18337,12 @@
    },
    "name": "Overlapping Density Curves",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -16283,6 +18613,61 @@
     },
     "derivationBoundary": "Estimator and quantiles are prepared externally; no implicit distribution fitting, arbitrary expressions or sample reconstruction.",
     "qualification": "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "density",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "id",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "median",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "q1",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "q3",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "One quantitative sample distribution with prepared density grid and explicit summary; normalized mixed records with separate sample, density and summary roles."
    },
    "inspiration": {
@@ -16316,6 +18701,11 @@
    },
    "name": "Raincloud Distribution",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -16492,6 +18882,28 @@
     },
     "derivationBoundary": "Caller provides comparable density curves; this independent sketch uses separated facets before overlap qualification.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "density",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "densityUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -16515,6 +18927,12 @@
    },
    "name": "Ridgeline Distribution",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "curveOverlap": "curveOverlap",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -16685,6 +19103,29 @@
     },
     "derivationBoundary": "Screen-space weighted KDE; estimator validity and normalization to be qualified.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -16703,6 +19144,13 @@
    },
    "name": "Weighted Density Contours",
    "parameters": {
+    "options": [
+     "bandwidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -16864,6 +19312,21 @@
     },
     "derivationBoundary": "Caller bins bearings; independently authored planar sector geometry; compass labels and area qualification pending.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "bearing",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -16882,6 +19345,11 @@
    },
    "name": "Directional Frequency Rose",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -17034,6 +19502,21 @@
     },
     "derivationBoundary": "Caller supplies comparable directional magnitudes; explicit polar projection and compass guides pending.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "bearing",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -17052,6 +19535,11 @@
    },
    "name": "Directional Radial Profile",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -17207,6 +19695,28 @@
     },
     "derivationBoundary": "Caller provides normalized role data.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "after",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "before",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -17225,6 +19735,11 @@
    },
    "name": "Category Change Arrow",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -17372,6 +19887,22 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -17390,6 +19921,13 @@
    },
    "name": "Category Dot Plot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "pointRadius": "pointRadius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -17554,6 +20092,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "measure",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -17596,6 +20155,12 @@
    },
    "name": "Category Range Comparison",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -17770,6 +20335,27 @@
     },
     "derivationBoundary": "Plot group reducer; raw sample records supplied.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -17800,6 +20386,12 @@
    },
    "name": "Grouped Sample Strip with Summary",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "range": "showRange",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -17937,6 +20529,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -17960,6 +20567,12 @@
    },
    "name": "Lollipop Comparison",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -18106,6 +20719,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -18124,6 +20752,12 @@
    },
    "name": "Ordinal Strip Plot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -18291,6 +20925,35 @@
     },
     "derivationBoundary": "Caller provides estimate and bounds plus estimator semantics.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "estimate",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -18315,6 +20978,12 @@
    },
    "name": "Point and Interval Estimate",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -18472,6 +21141,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -18510,6 +21200,12 @@
    },
    "name": "Categorical Heatmap",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -18693,6 +21389,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "slot",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -18711,6 +21428,12 @@
    },
    "name": "Temporal-Categorical Heatmap",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -18885,6 +21608,28 @@
     },
     "derivationBoundary": "Explicit bin count and categorical mode transform; tie policy requires verification.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "class",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -18903,6 +21648,13 @@
    },
    "name": "Bivariate Hexbin",
    "parameters": {
+    "options": [
+     "binWidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -19071,6 +21823,28 @@
     },
     "derivationBoundary": "Explicit grouping and bin count transform.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -19089,6 +21863,13 @@
    },
    "name": "Overlapping Group Hexbins",
    "parameters": {
+    "options": [
+     "binWidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -19271,6 +22052,22 @@
     },
     "derivationBoundary": "Explicit layout-space bin aggregation; resolution-dependent derived result must be qualified.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -19289,6 +22086,14 @@
    },
    "name": "2D Hexbin Count",
    "parameters": {
+    "options": [
+     "binWidth"
+    ],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -19441,6 +22246,22 @@
     },
     "derivationBoundary": "Explicit screen-space bin count transform; binWidth and extent must be fixed for comparison.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -19464,6 +22285,13 @@
    },
    "name": "Area-Encoded Hexbin",
    "parameters": {
+    "options": [
+     "binWidth"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -19614,6 +22442,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -19632,6 +22475,12 @@
    },
    "name": "Barcode / Rug Distribution",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "tickOpacity": "tickOpacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -19780,6 +22629,21 @@
     },
     "derivationBoundary": "Caller computes ECDF or cumulative bin counts; boundary conventions must be explicit.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "fraction",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "threshold",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -19803,6 +22667,12 @@
    },
    "name": "Cumulative Distribution",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "markers": "showMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -19964,6 +22834,21 @@
     },
     "derivationBoundary": "Raw samples; illustrative derivation only; efficient tied-rank implementation and endpoint support pending.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -19988,6 +22873,11 @@
    },
    "name": "Empirical Cumulative Distribution Function",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -20147,6 +23037,34 @@
     },
     "derivationBoundary": "Caller supplies aligned bin counts.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -20165,6 +23083,12 @@
    },
    "name": "Overlapping Frequency Histograms",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "opacity": "opacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -20331,6 +23255,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -20349,6 +23295,12 @@
    },
    "name": "Prepared Frequency Histogram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -20517,6 +23469,34 @@
     },
     "derivationBoundary": "Caller produces normalized masses using common bin definitions.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "fraction",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -20535,6 +23515,12 @@
    },
    "name": "Relative-Frequency Histogram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "opacity": "opacity",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -20705,6 +23691,15 @@
     },
     "derivationBoundary": "Explicit bin-count derivation requested; domain, edge inclusion, and count semantics require qualification before runtime.",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -20724,6 +23719,14 @@
    },
    "name": "Sample Frequency Histogram",
    "parameters": {
+    "options": [
+     "thresholds"
+    ],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -20902,6 +23905,34 @@
     },
     "derivationBoundary": "Caller supplies aligned counts; no implicit bins.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -20920,6 +23951,12 @@
    },
    "name": "Stacked Frequency Histogram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -21071,6 +24108,28 @@
     },
     "derivationBoundary": "Caller specifies bins and mass; density conversion explicit.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "mass",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -21089,6 +24148,12 @@
    },
    "name": "Variable-Width Density Histogram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width",
+     "zeroRule": "showZeroRule"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -21283,6 +24348,44 @@
     },
     "derivationBoundary": "Caller derives cumulative shares and conditional partitions.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -21301,6 +24404,12 @@
    },
    "name": "Marimekko",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -21474,6 +24583,28 @@
     },
     "derivationBoundary": "Caller supplies comparable sampled densities and fit parameters; no implicit fitting.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "empirical",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "reference",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -21492,6 +24623,11 @@
    },
    "name": "Empirical versus Theoretical Density",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -21661,6 +24797,26 @@
     },
     "derivationBoundary": "Caller derives ROC points; adjacent source exposes rate computation, not a native Plot chart.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "fpr",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "tpr",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -21685,6 +24841,11 @@
    },
    "name": "ROC Curve",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -21854,6 +25015,26 @@
     },
     "derivationBoundary": "Caller normalizes and expands multivariate records into axis-indexed values.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "axis",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "normalized",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -21872,6 +25053,12 @@
    },
    "name": "Parallel Coordinates",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -22035,6 +25222,27 @@
     },
     "derivationBoundary": "Independent equal-angle planar sector geometry; physical area is approximated by polygon sampling.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sector",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -22054,6 +25262,12 @@
    },
    "name": "Radial Rose Area Profile",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -22205,6 +25419,28 @@
     },
     "derivationBoundary": "Caller computes matched quantiles including the estimator and probabilities.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "probability",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -22223,6 +25459,12 @@
    },
    "name": "Quantile–Quantile Plot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "equalityReference": "equalityReference",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -22397,6 +25639,26 @@
     },
     "derivationBoundary": "Caller supplies normalized values and axis order; illustrative 3-axis coordinate construction only.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "axis",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -22420,6 +25682,12 @@
    },
    "name": "Radar Profile",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "markers": "showMarkers",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -22586,6 +25854,22 @@
     },
     "derivationBoundary": "Explicit linear model and confidence level; statistical qualification deferred.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -22616,6 +25900,13 @@
    },
    "name": "Regression with Confidence Band",
    "parameters": {
+    "options": [
+     "confidenceLevel"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -22780,6 +26071,28 @@
     },
     "derivationBoundary": "Linear regression is an explicit estimator, not a generic inference; confirm confidence and grouping policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -22803,6 +26116,12 @@
    },
    "name": "Stratified Regression Scatter",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "regression": "showRegression",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -22973,6 +26292,29 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "deviation",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "deviationUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -22996,6 +26338,12 @@
    },
    "name": "Diverging Color Scatter",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -23158,6 +26506,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -23191,6 +26561,12 @@
    },
    "name": "Grouped Scatterplot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "symbolEncoding": "symbolEncoding",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -23350,6 +26726,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "asset",
+      "required": true
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -23373,6 +26770,12 @@
    },
    "name": "Image Scatterplot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "imageSize": "imageSize",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -23526,6 +26929,27 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -23549,6 +26973,12 @@
    },
    "name": "Ordinal Bubble Matrix",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "maxRadius": "maxRadius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -23716,6 +27146,29 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "size",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "sizeUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -23734,6 +27187,13 @@
    },
    "name": "Proportional Area Bubble",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "maximumRadius": "maximumRadius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -23918,6 +27378,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -23936,6 +27418,12 @@
    },
    "name": "Quadrant Reference Scatter",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -24118,6 +27606,29 @@
     },
     "derivationBoundary": "Caller prepares rectangular bins, centres and counts; area scale qualification pending.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -24136,6 +27647,11 @@
    },
    "name": "Rectangular Binned Bubble Plot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -24286,6 +27802,22 @@
     },
     "derivationBoundary": "none",
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -24309,6 +27841,13 @@
    },
    "name": "XY Scatterplot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "pointRadius": "pointRadius",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -24511,6 +28050,26 @@
     },
     "derivationBoundary": "Host role alignment and per-variable scale normalization; Plot facets render the pairs.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "dimension",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record> multivariate measurements normalized to long role records"
    },
    "inspiration": {
@@ -24547,6 +28106,11 @@
    },
    "name": "Scatterplot Matrix",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -24731,6 +28295,32 @@
     },
     "derivationBoundary": "Host allocates counts to unique prepared seats; Plot renders equal-sized dots.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "seat",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -24755,6 +28345,11 @@
    },
    "name": "Prepared Semicircular Seat Map",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -24938,6 +28533,33 @@
     },
     "derivationBoundary": "Caller derives exact intersection counts; aligned composite Plot instances require host layout/ARIA; no monolithic UpSet mark.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "included",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "intersection",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "set",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -24956,6 +28578,13 @@
    },
    "name": "UpSet Intersection Matrix",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "marginalTotals": "showMarginalTotals",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -25118,6 +28747,20 @@
     },
     "derivationBoundary": "Caller provides normalized role data.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "leaf",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "stem",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -25136,6 +28779,11 @@
    },
    "name": "Stem and Leaf Plot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -25313,6 +28961,32 @@
     },
     "derivationBoundary": "Caller validates simplex membership; independent Cartesian barycentric geometry. Vertex labels and ternary grid need runtime qualification.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "a",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "b",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "c",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -25331,6 +29005,11 @@
    },
    "name": "Ternary Composition Scatterplot",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -25491,6 +29170,21 @@
     },
     "derivationBoundary": "Caller prepares plausible outcome samples; host owns animation, reduced motion and accessible static alternatives. Sketch renders one frame only.",
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "frame",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -25509,6 +29203,13 @@
    },
    "name": "Hypothetical Outcome Swarm",
    "parameters": {
+    "options": [
+     "frameIndex"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -25657,6 +29358,20 @@
     },
     "derivationBoundary": "Caller expands counts to unit slots under an explicit rounding policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "position",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -25685,6 +29400,12 @@
    },
    "name": "Equal-Unit Isotype",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "glyphSize": "glyphSize",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -25831,6 +29552,20 @@
     },
     "derivationBoundary": "Caller derives bins and stack positions; no hidden count or binning.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "bin",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "layout",
+      "name": "level",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -25854,6 +29589,12 @@
    },
    "name": "Stacked Observation Dots",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "dotRadius": "dotRadius",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -26019,6 +29760,26 @@
     },
     "derivationBoundary": "Caller allocates discrete equal units with explicit grid-size and rounding policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "layout",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -26042,6 +29803,12 @@
    },
    "name": "Waffle Composition",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -26209,6 +29976,28 @@
     },
     "derivationBoundary": "Host supplies validated count/subset and bounded accessible dot placement; no random quantitative encoding.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "positive",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "total",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
     "sourceShape": "List<Record>"
    },
    "inspiration": {
@@ -26227,6 +30016,11 @@
    },
    "name": "Count and Subset Unit Strip",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -26408,6 +30202,43 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     },
+     {
+      "kind": "dimension",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
     "sourceShape": "Tensor with explicitly indexed records"
    },
    "inspiration": {
@@ -26436,6 +30267,12 @@
    },
    "name": "Continuous Grid Heatmap",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -26600,6 +30437,26 @@
     },
     "derivationBoundary": "Caller computes coefficients under declared estimator and missing-data policy.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "correlation",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Square rank-2 Tensor with dimension labels"
    },
    "inspiration": {
@@ -26618,6 +30475,12 @@
    },
    "name": "Correlation Matrix",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "cellLabels": "showCellLabels",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -26766,6 +30629,21 @@
     },
     "derivationBoundary": "none",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "anomaly",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "Rank-1 Tensor with ordered axis"
    },
    "inspiration": {
@@ -26784,6 +30662,12 @@
    },
    "name": "Diverging Value Stripes",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -26996,6 +30880,51 @@
     },
     "derivationBoundary": "External tree circle layout owns radii and positions. On resize regenerate prepared geometry; Plot renders identity radius.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "depth",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "r",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     },
+     {
+      "kind": "layout",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Tree with positive weights plus prepared circle geometry"
    },
    "inspiration": {
@@ -27044,6 +30973,11 @@
    },
    "name": "Prepared Circle Packing",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -27250,6 +31184,45 @@
     },
     "derivationBoundary": "Host hierarchy partition yields normalized intervals and depth; Plot renders depth bands.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "depth",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     },
+     {
+      "kind": "layout",
+      "name": "x0",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Tree plus prepared interval-per-node records"
    },
    "inspiration": {
@@ -27268,6 +31241,11 @@
    },
    "name": "Prepared Icicle",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -27507,6 +31485,57 @@
     },
     "derivationBoundary": "Validated tree and weights -> external treemap layout -> normalized rectangles. Plot does not compute D3 hierarchy layout.",
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "depth",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+     },
+     {
+      "kind": "layout",
+      "name": "x0",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y0",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Tree with positive leaf weights plus prepared hierarchy rectangle records"
    },
    "inspiration": {
@@ -27549,6 +31578,11 @@
    },
    "name": "Prepared Treemap",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -27735,6 +31769,44 @@
     },
     "derivationBoundary": "Caller provides aligned, validated cluster layout; no clustering inferred.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "child",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "layout",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
     "sourceShape": "Tree (prepared node records)"
    },
    "inspiration": {
@@ -27753,6 +31825,12 @@
    },
    "name": "Cluster Dendrogram",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "endpointDots": "showEndpointDots",
+     "height": "height",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -27939,6 +32017,38 @@
     },
     "derivationBoundary": "Caller supplies validated preorder and depth.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "depth",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
     "sourceShape": "Tree (prepared node records)"
    },
    "inspiration": {
@@ -27957,6 +32067,12 @@
    },
    "name": "Indented Hierarchical Outline",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -28102,6 +32218,14 @@
     },
     "derivationBoundary": "Path normalization and tree validation belong to caller; Plot tree layout explicit.",
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "path",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Tree (prepared node records)"
    },
    "inspiration": {
@@ -28120,6 +32244,12 @@
    },
    "name": "Tidy Tree",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "width": "width"
+    },
     "schema": {
      "additionalProperties": false,
      "properties": {
@@ -28253,10 +32383,28 @@
     },
     "derivationBoundary": "none",
     "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "glyph",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Record<font, glyph>"
    },
    "name": "Glyph Anatomy",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "emSize": "emSize"
+    },
     "schema": {
      "$schema": "https://json-schema.org/draft/2020-12/schema",
      "additionalProperties": false,
@@ -28444,10 +32592,35 @@
     },
     "derivationBoundary": "none",
     "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "probe",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "scalars",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
     "sourceShape": "Record<font, scalars>"
    },
    "name": "Glyph Grid",
    "parameters": {
+    "options": [],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "columns": "columns",
+     "emSize": "emSize"
+    },
     "schema": {
      "$schema": "https://json-schema.org/draft/2020-12/schema",
      "anyOf": [

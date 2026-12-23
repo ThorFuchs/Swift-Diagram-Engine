@@ -1,0 +1,64 @@
+parameter	section	name	reason
+bandCount	projection	bandCount	The number of folds decides how values are read.
+bandOpacity	presentation	bandOpacity	Changes the drawing, not what is read from the data.
+bandWidth	projection	bandWidth	The value range of one fold decides how values are read.
+bandwidth	projection	bandwidth	The bandwidth changes the estimated density.
+binWidth	projection	binWidth	The bin width decides which observations are counted together.
+candleWidthInset	presentation	candleWidthInset	Changes the drawing, not what is read from the data.
+cellOpacity	presentation	cellOpacity	Changes the drawing, not what is read from the data.
+colorScale	projection	colorScale	A linear or logarithmic scale changes how values are read.
+columns	presentation	columns	Changes the drawing, not what is read from the data.
+confidenceLevel	projection	confidenceLevel	The level changes the computed interval.
+curve	projection	curve	States which values hold between the points.
+curveOverlap	presentation	curveOverlap	Changes the drawing, not what is read from the data.
+dotRadius	presentation	dotRadius	Changes the drawing, not what is read from the data.
+emSize	presentation	emSize	Changes the drawing, not what is read from the data.
+equalityReference	presentation	equalityReference	Changes the drawing, not what is read from the data.
+frame	projection	frame	Selects the rows that are drawn.
+frameIndex	projection	frameIndex	Selects the rows that are drawn.
+glyphSize	presentation	glyphSize	Changes the drawing, not what is read from the data.
+grid	presentation	grid	Changes the drawing, not what is read from the data.
+headLength	presentation	headLength	Changes the drawing, not what is read from the data.
+height	presentation	height	Changes the drawing, not what is read from the data.
+imageSize	presentation	imageSize	Changes the drawing, not what is read from the data.
+innerRadius	presentation	innerRadius	Changes the drawing, not what is read from the data.
+interpolation	projection	interpolation	States which values hold between the samples.
+laneSpacing	presentation	laneSpacing	Changes the drawing, not what is read from the data.
+maxRadius	presentation	maxRadius	Changes the drawing, not what is read from the data.
+maximumRadius	presentation	maximumRadius	Changes the drawing, not what is read from the data.
+nodeRadius	presentation	nodeRadius	Changes the drawing, not what is read from the data.
+opacity	presentation	opacity	Changes the drawing, not what is read from the data.
+order	projection	order	The ranking is a statement about the data.
+pointRadius	presentation	pointRadius	Changes the drawing, not what is read from the data.
+projection	projection	projection	The map projection changes distances, areas and angles.
+radius	presentation	radius	Changes the drawing, not what is read from the data.
+showBaseline	presentation	baseline	Changes the drawing, not what is read from the data.
+showCapacity	presentation	capacity	Changes the drawing, not what is read from the data.
+showCellLabels	presentation	cellLabels	Changes the drawing, not what is read from the data.
+showCodepoints	presentation	codepoints	Changes the drawing, not what is read from the data.
+showEndpointDots	presentation	endpointDots	Changes the drawing, not what is read from the data.
+showFilledContours	presentation	filledContours	Changes the drawing, not what is read from the data.
+showGrid	presentation	grid	Changes the drawing, not what is read from the data.
+showLabels	presentation	labels	Changes the drawing, not what is read from the data.
+showLegend	presentation	legend	Changes the drawing, not what is read from the data.
+showMarginalTotals	presentation	marginalTotals	Changes the drawing, not what is read from the data.
+showMarkers	presentation	markers	Changes the drawing, not what is read from the data.
+showObservedMarkers	presentation	observedMarkers	Changes the drawing, not what is read from the data.
+showRange	presentation	range	Changes the drawing, not what is read from the data.
+showReference	presentation	reference	Changes the drawing, not what is read from the data.
+showRegionBorders	presentation	regionBorders	Changes the drawing, not what is read from the data.
+showRegression	presentation	regression	Changes the drawing, not what is read from the data.
+showSampleSites	presentation	sampleSites	Changes the drawing, not what is read from the data.
+showSamples	presentation	samples	Changes the drawing, not what is read from the data.
+showSites	presentation	sites	Changes the drawing, not what is read from the data.
+showStops	presentation	stops	Changes the drawing, not what is read from the data.
+showWaypoints	presentation	waypoints	Changes the drawing, not what is read from the data.
+showZeroRule	presentation	zeroRule	Changes the drawing, not what is read from the data.
+strokeOpacity	presentation	strokeOpacity	Changes the drawing, not what is read from the data.
+symbolEncoding	presentation	symbolEncoding	Changes the drawing, not what is read from the data.
+symbolOpacity	presentation	symbolOpacity	Changes the drawing, not what is read from the data.
+thresholdCount	projection	thresholdCount	The number of levels decides which contours exist.
+thresholds	projection	thresholds	Bin edges decide which observations are counted together.
+tickOpacity	presentation	tickOpacity	Changes the drawing, not what is read from the data.
+vectorScale	presentation	vectorScale	Changes the drawing, not what is read from the data.
+width	presentation	width	Changes the drawing, not what is read from the data.

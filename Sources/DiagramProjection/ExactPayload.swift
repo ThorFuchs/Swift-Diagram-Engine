@@ -38,13 +38,30 @@ public struct PrecisionPolicy: Hashable, Sendable {
     /// Field paths, or path prefixes ending in `.` or `[`, where rounding is
     /// allowed, such as `data[` for every data value. Nothing else may round.
     public var roundingAllowed: Set<String>
+    /// Whether a decimal may pass whose nearest Double reads back as the same
+    /// decimal, such as 0.1. No digit is lost; 0.12345678901234567890 is
+    /// still reported.
+    public var acceptsRoundTrips: Bool
 
-    public init(roundingAllowed: Set<String> = []) {
+    public init(roundingAllowed: Set<String> = [], acceptsRoundTrips: Bool = false) {
         self.roundingAllowed = roundingAllowed
+        self.acceptsRoundTrips = acceptsRoundTrips
     }
 
     /// Every number must survive exactly; any loss is reported.
     public static let exact = PrecisionPolicy()
+    /// Every digit must survive. The policy of a ``DiagramDocument``.
+    public static let everyDigit = PrecisionPolicy(acceptsRoundTrips: true)
+
+    /// Whether `issue` stops a projection under this policy.
+    func blocks(_ issue: PrecisionIssue) -> Bool {
+        guard case .roundedNumber(let path, let original, let nearest) = issue else { return true }
+        if allowsRounding(at: path) { return false }
+        guard acceptsRoundTrips, let given = try? JSON.parse(original), let read = try? JSON.parse(String(nearest)) else {
+            return true
+        }
+        return given != read
+    }
 
     func allowsRounding(at path: String) -> Bool {
         roundingAllowed.contains(path) || roundingAllowed.contains { prefix in
@@ -156,10 +173,7 @@ extension Projector {
         let data = lowered(input.data, "data") ?? .null
         let context = lowered(input.context, "context")
         let parameters = lowered(input.parameters, "parameters")
-        let blocking = issues.filter { issue in
-            if case .roundedNumber(let path, _, _) = issue { return !input.precision.allowsRounding(at: path) }
-            return true
-        }
+        let blocking = issues.filter(input.precision.blocks)
         guard blocking.isEmpty else { throw ExactPayloadError(issues: blocking) }
         return try await project(ProjectionInput(selector: input.selector, data: data, context: context,
                                                  parameters: parameters, theme: input.theme,

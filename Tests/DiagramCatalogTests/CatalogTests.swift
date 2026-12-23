@@ -47,6 +47,31 @@ private let bundled = Result { try Catalog.bundled() }
         }
     }
 
+    /// catalog/input-roles classifies every field and parameter.
+    @Test func everyFieldAndParameterHasAMeaning() throws {
+        for specimen in catalog.specimens {
+            let schema = specimen.input.dataSchema
+            let record = schema["items"] ?? schema
+            let shapes = record["oneOf"]?.arrayValue ?? record["anyOf"]?.arrayValue ?? [record]
+            let fields = Set(shapes.flatMap { ($0["properties"]?.objectValue ?? [:]).keys })
+            #expect(Set(specimen.input.roles.map(\.name)) == fields, "\(specimen.id)")
+            let context = specimen.input.contextSchema?["properties"]?.objectValue ?? [:]
+            for role in specimen.input.roles {
+                for member in [role.unit, role.order].compactMap({ $0 }) {
+                    #expect(context[member] != nil, "\(specimen.id).\(role.name)")
+                }
+            }
+            let settings = specimen.parameters.schema["anyOf"]?.arrayValue ?? [specimen.parameters.schema]
+            let parameters = Set(settings.flatMap { ($0["properties"]?.objectValue ?? [:]).keys })
+            #expect(Set(specimen.parameters.options).union(specimen.parameters.presentation.values) == parameters, "\(specimen.id)")
+            #expect(Set(specimen.parameters.options).isDisjoint(with: specimen.parameters.presentation.values), "\(specimen.id)")
+        }
+        let grouped = try #require(catalog.specimen("grouped-column"))
+        #expect(grouped.role("value") == DataRole(name: "value", kind: .measure, scale: .quantitative, required: true, unit: "unit", order: nil))
+        #expect(grouped.role("segment")?.order == "segmentOrder")
+        #expect(catalog.specimen("sample-frequency-histogram")?.parameters.options == ["thresholds"])
+    }
+
     @Test func selectorsAreUniqueAndRoundTrip() {
         let selectors = catalog.selectors
         #expect(Set(selectors).count == selectors.count)

@@ -30,6 +30,11 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # columns), engines.yaml (engine entries and exclusion amendments) and
 # specimens/*.yaml (specimens that carry their own `binding`).
 OVERLAYS = [ROOT / "catalog/typography-w1"]
+# What the data fields and parameters of every specimen mean (README there).
+INPUT_ROLES = ROOT / "catalog/input-roles"
+KINDS = {"dimension", "measure", "geometry", "layout", "asset"}
+SCALES = {"nominal", "ordinal", "quantitative", "temporal"}
+SECTIONS = {"projection", "presentation"}
 
 # The DTCG style inputs under contracts/design/ are not bundled here: the
 # resolver and its candidate themes ship in Swift-Styles, which this
@@ -221,7 +226,77 @@ def build_specimens(taxonomy: dict) -> dict:
             record["selector"] = candidates[0]
             record["sourcePath"] = path.relative_to(ROOT).as_posix()
             specimens.append(record)
+    add_input_roles(specimens)
     return {"source": "catalog/specimens", "specimens": specimens}
+
+
+def schema_members(schema: dict) -> tuple[dict[str, dict], set[str]]:
+    """The members of a schema's records (or of its one object) and the names
+    every record must have. Several record shapes are read as their union."""
+    record = schema.get("items", schema)
+    shapes = record.get("oneOf") or record.get("anyOf") or [record]
+    fields: dict[str, dict] = {}
+    for shape in shapes:
+        for name, field in shape.get("properties", {}).items():
+            fields.setdefault(name, field)
+    required = set.intersection(*(set(shape.get("required", [])) for shape in shapes))
+    return fields, required
+
+
+def add_input_roles(specimens: list[dict]) -> None:
+    """Join catalog/input-roles into the specimens, completely or not at all."""
+    roles: dict[str, dict[str, dict]] = {}
+    for row in tsv(INPUT_ROLES / "roles.tsv"):
+        if row["role"] in roles.setdefault(row["specimen"], {}):
+            raise SystemExit(f"roles.tsv: {row['specimen']}.{row['role']} appears twice")
+        if row["kind"] not in KINDS or (row["scale"] and row["scale"] not in SCALES):
+            raise SystemExit(f"roles.tsv: {row['specimen']}.{row['role']}: {row['kind']}/{row['scale']}")
+        roles[row["specimen"]][row["role"]] = row
+    sections: dict[str, dict] = {}
+    for row in tsv(INPUT_ROLES / "parameters.tsv"):
+        if row["section"] not in SECTIONS or row["parameter"] in sections:
+            raise SystemExit(f"parameters.tsv: {row['parameter']}")
+        sections[row["parameter"]] = row
+    used: set[str] = set()
+    for record in specimens:
+        name = record["id"]
+        fields, required = schema_members(record["input"]["dataSchema"])
+        rows = roles.pop(name, {})
+        if set(rows) != set(fields):
+            raise SystemExit(f"roles.tsv: {name}: fields differ: {sorted(set(rows) ^ set(fields))}")
+        context = (record["input"].get("contextSchema") or {}).get("properties", {})
+        entries = []
+        for field, row in sorted(rows.items()):
+            for column in ("unit", "order"):
+                if row[column] and row[column] not in context:
+                    raise SystemExit(f"roles.tsv: {name}.{field}: no context member {row[column]}")
+            if row["order"] and context[row["order"]].get("type") != "array":
+                raise SystemExit(f"roles.tsv: {name}.{field}: {row['order']} is not a list")
+            entry = {"name": field, "kind": row["kind"], "required": field in required}
+            for column in ("scale", "unit", "order"):
+                if row[column]:
+                    entry[column] = row[column]
+            entries.append(entry)
+        record["input"]["roles"] = entries
+        presentation: dict[str, str] = {}
+        options = []
+        for parameter in sorted(schema_members(record["parameters"]["schema"])[0]):
+            if parameter not in sections:
+                raise SystemExit(f"parameters.tsv: {name}.{parameter} is missing")
+            used.add(parameter)
+            section = sections[parameter]
+            if section["section"] == "projection":
+                options.append(parameter)
+            elif section["name"] in presentation:
+                raise SystemExit(f"parameters.tsv: {name}: two parameters named {section['name']}")
+            else:
+                presentation[section["name"]] = parameter
+        record["parameters"]["options"] = options
+        record["parameters"]["presentation"] = presentation
+    if roles:
+        raise SystemExit(f"roles.tsv: unknown specimens {sorted(roles)}")
+    if set(sections) - used:
+        raise SystemExit(f"parameters.tsv: unused {sorted(set(sections) - used)}")
 
 
 def dump(value) -> str:
