@@ -6317,6 +6317,24 @@
    "type": "sample-populations/histogram/overlapping-frequency-histogram"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/histogram/prebinned-frequency"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/histogram/prebinned-frequency"
+  },
+  {
+   "engine": "echarts",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/histogram/prebinned-frequency"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 0,
    "route": "unreleased",

@@ -1,0 +1,36 @@
+{%- comment -%}
+sample-populations/histogram/prebinned-frequency → Observable Plot (Swift-Plot specification).
+One rectY per supplied bin in the first palette colour, from its lower to its upper edge and from zero to its
+count. Nothing is binned or counted here. No legend, so the plot gets the full height.
+{%- endcomment -%}
+{%- assign first = data | first -%}
+{%- assign last = data | last -%}
+{%- comment -%} Ticks stand on bin edges: every edge up to ten bins, then every second, third and so on, and always the last. {%- endcomment -%}
+{%- assign bins = data | size -%}
+{%- assign step = bins | divided_by: 10.0 | ceil -%}
+{%- capture edges -%}
+[{%- for bin in data -%}
+  {%- assign skipped = forloop.index0 | modulo: step -%}
+  {%- assign next = forloop.index0 | plus: step -%}
+  {%- if skipped == 0 and next <= bins -%}{{ bin.lower | to_json }}, {% endif -%}
+{%- endfor -%}{{ last.upper | to_json }}]
+{%- endcapture -%}
+{%- comment -%} A hairline parts neighbouring bars while there is room for one. {%- endcomment -%}
+{%- if bins <= 60 -%}{%- assign gap = 1 -%}{%- else -%}{%- assign gap = 0 -%}{%- endif -%}
+{%- comment -%} Counts below five would get ticks between whole numbers. {%- endcomment -%}
+{%- assign highest = data | map: "count" | sort | last -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 32, "marginRight": 24, "marginBottom": 52,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ first.lower | to_json }}, {{ last.upper | to_json }}], "ticks": {{ edges }}, "label": {{ context.unit | to_json }}, "labelAnchor": "center", "labelOffset": 44},
+  "y": {"grid": {{ parameters.grid }}, "label": "count"{% if highest < 5 %}, "tickFormat": "d", "ticks": [{% for tick in (0..highest) %}{{ tick }}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}},
+  "data": {"rows": {{ data | to_json }}},
+  "marks": [
+    {"mark": "rectY", "data": "rows", "options": {"x1": "lower", "x2": "upper", "y": "count", "insetLeft": {{ gap }},
+                                                  "fill": {{ style.palette | first | to_json }}}},
+    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}
