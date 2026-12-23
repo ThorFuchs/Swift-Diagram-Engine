@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.fact-board",
+  "input": {
+    "facts": {
+      "title": "Product",
+      "groups": [
+        {
+          "id": "a",
+          "heading": "Dimensions",
+          "fields": [
+            {
+              "key": "width",
+              "label": "Width",
+              "value": 12,
+              "unit": "cm"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "heading": "Materials",
+          "fields": [
+            {
+              "key": "finish",
+              "label": "Finish",
+              "value": "Matte"
+            }
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "id": "e",
+        "content": {
+          "kind": "graphic",
+          "asset": {
+            "assetID": "sample-graphic",
+            "kind": "graphic",
+            "alt": "Two blue bars"
+          }
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "columns": 2
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

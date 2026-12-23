@@ -6,17 +6,38 @@ either a `catalog.json` copied from the engine repository (types, each with a
 simple, an advanced and a showcase example, then variations without a tier) or
 the older `sections.json`.
 The manifest must parse, name only files that exist, and list every file;
-JSON examples must parse; titles and summaries must be present. Runs in CI
+JSON examples must parse; titles and summaries must be present. An `assets.json`
+lists the pictures that requests name by `assetID`; both sides must match. The
+examples of a native engine come from the version the engine package requires.
+Runs in CI
 on Linux; the macOS job then draws every example.
 """
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "Sources/DiagramGallery/Resources/Examples"
 ENGINES = {"mermaid", "plantuml", "graphviz", "vegalite", "echarts", "antv", "plot", "composition", "temporal", "color", "typography", "map"}
+# The examples of these engines are read at the tag the engine package requires.
+NATIVE = {"composition", "color", "map"}
+PACKAGE = (ROOT.parents[5] / "Package.swift").read_text(encoding="utf-8")
 problems = []
 count = 0
+
+
+def asset_ids(value):
+    """Every asset ID that a request names."""
+    if isinstance(value, dict):
+        if isinstance(value.get("assetID"), str):
+            yield value["assetID"]
+        for item in value.values():
+            yield from asset_ids(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from asset_ids(item)
+
+
 for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
     if folder.name not in ENGINES:
         problems.append(f"{folder.name}: not an engine id")
@@ -30,6 +51,19 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
         problems.append(f"{manifest}: {error}")
         continue
     listed = {manifest.name, "SOURCE.json", "README.md"}
+    if folder.name in NATIVE:
+        source = json.loads((folder / "SOURCE.json").read_text(encoding="utf-8"))
+        package = source["repository"].rsplit("/", 1)[-1]
+        required = re.search(re.escape(package) + r'\.git", [^)]*from: "([0-9.]+)"', PACKAGE)
+        if not required or required.group(1) != source["ref"]:
+            problems.append(f"{folder.name}: examples from {source['ref']}, but Package.swift requires "
+                            f"{package} {required.group(1) if required else 'nowhere'}")
+    assets, named = {}, set()
+    if (folder / "assets.json").exists():
+        listed.add("assets.json")
+        assets = {a["assetID"]: a["path"] for a in json.loads((folder / "assets.json").read_text(encoding="utf-8"))}
+        listed |= set(assets.values())
+        problems += [f"{folder.name}/{path}: missing" for path in assets.values() if not (folder / path).is_file()]
     for group in groups:
         for key in ("title", "symbol", "examples"):
             if not group.get(key):
@@ -56,9 +90,13 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
                 problems.append(f"{folder.name}/{name}: empty")
             if name.endswith(".json"):
                 try:
-                    json.loads(text)
+                    document = json.loads(text)
+                    if folder.name == "composition":
+                        named |= set(asset_ids(document))
                 except json.JSONDecodeError as error:
                     problems.append(f"{folder.name}/{name}: {error}")
+    if named != set(assets):
+        problems.append(f"{folder.name}: requests name the assets {sorted(named)}, assets.json lists {sorted(assets)}")
     for path in sorted(p for p in folder.rglob("*") if p.is_file()):
         relative = str(path.relative_to(folder))
         if relative not in listed:

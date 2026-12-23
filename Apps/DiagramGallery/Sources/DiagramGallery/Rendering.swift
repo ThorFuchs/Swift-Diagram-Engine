@@ -1,5 +1,6 @@
 import Foundation
 import CoreGraphics
+import CompositionDiagrams
 import Diagrams
 import DiagramRuntime
 import DiagramEngines
@@ -82,13 +83,18 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
 
     /// The runtime the gallery draws with.
     ///
-    /// It is the standard composition with two changes. The gallery's advanced
+    /// It is the standard composition with three changes. The gallery's advanced
     /// and showcase Mermaid examples set their own theme with `%%{init}%%` or
     /// front matter, so Mermaid lets the source choose its theme here. The
     /// Vega-Lite showcases set colours for light paper in `config`, so there
     /// the gallery's theme replaces them and they stay legible in every theme.
+    /// Some Composition examples name a picture, which a host has to hand over.
     public static let runtime: DiagramRuntime = {
+        let composition = CompositionDiagramEngine.registrations(options: CompositionAssets.options)
         let registrations = DiagramRegistry.standardRegistrations.map { registration in
+            if let own = composition.first(where: { $0.descriptor.language == registration.descriptor.language }) {
+                return own
+            }
             #if canImport(Mermaid)
             if registration.descriptor.language == .mermaid {
                 return DiagramRegistry.Registration(descriptor: MermaidDiagramEngine.descriptor) {

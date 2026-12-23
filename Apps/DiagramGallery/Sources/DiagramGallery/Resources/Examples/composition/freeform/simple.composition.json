@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.freeform",
+  "input": {
+    "kind": "column",
+    "children": [
+      {
+        "kind": "text",
+        "role": "heading",
+        "value": "System Architecture"
+      },
+      {
+        "kind": "rectangle",
+        "width": 160,
+        "height": 80
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

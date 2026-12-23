@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.side-by-side",
+  "input": {
+    "leftLabel": "A",
+    "left": {
+      "id": "a",
+      "content": {
+        "kind": "graphic",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    },
+    "rightLabel": "B",
+    "right": {
+      "id": "b",
+      "content": {
+        "kind": "graphic",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "gap": 20
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

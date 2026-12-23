@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.before-after",
+  "input": {
+    "subject": "Layout",
+    "beforeLabel": "Before",
+    "before": {
+      "id": "a",
+      "content": {
+        "kind": "graphic",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    },
+    "afterLabel": "After",
+    "after": {
+      "id": "b",
+      "content": {
+        "kind": "graphic",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "gap": 20
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

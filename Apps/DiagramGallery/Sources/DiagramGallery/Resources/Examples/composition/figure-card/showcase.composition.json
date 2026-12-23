@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.figure-card",
+  "input": {
+    "asset": {
+      "assetID": "sample-image",
+      "kind": "image",
+      "alt": "Blue circle on a pale field"
+    },
+    "caption": "Synthetic image",
+    "credit": "Original fixture"
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "fit": "cover",
+    "showCredit": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.before-after",
+  "input": {
+    "subject": "Release",
+    "beforeLabel": "Draft",
+    "before": {
+      "id": "a",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.status-card",
+          "input": {
+            "title": "Release",
+            "status": "pending",
+            "statusLabel": "Draft"
+          },
+          "parameters": {}
+        }
+      }
+    },
+    "afterLabel": "Final",
+    "after": {
+      "id": "b",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.status-card",
+          "input": {
+            "title": "Release",
+            "status": "success",
+            "statusLabel": "Qualified"
+          },
+          "parameters": {}
+        }
+      }
+    }
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "orientation": "vertical"
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

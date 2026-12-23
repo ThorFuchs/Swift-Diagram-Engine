@@ -25,6 +25,8 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
+        // Pictures for the Composition examples (CompositionAssets.swift); the same range as the engine's.
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.3.0")),
         // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
     ],
@@ -37,6 +39,8 @@ let package = Package(
                 .product(name: "DiagramRuntime", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramCatalog", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramProjection", package: "Swift-Diagram-Engine"),
+                .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics"),
+                .product(name: "CompositionLayout", package: "Swift-Composition-Graphics"),
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
             ],

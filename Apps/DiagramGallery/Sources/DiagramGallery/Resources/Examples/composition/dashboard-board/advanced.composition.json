@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.dashboard-board",
+  "input": {
+    "title": "Board",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Metrics",
+        "slots": [
+          {
+            "id": "a",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Users",
+                  "value": 12
+                },
+                "parameters": {}
+              }
+            }
+          },
+          {
+            "id": "b",
+            "content": {
+              "kind": "component",
+              "request": {
+                "profile": "composition.scalar-card",
+                "input": {
+                  "title": "Teams",
+                  "value": 3
+                },
+                "parameters": {}
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "heading": "Evidence",
+        "slots": [
+          {
+            "id": "a",
+            "content": {
+              "kind": "graphic",
+              "asset": {
+                "assetID": "sample-graphic",
+                "kind": "graphic",
+                "alt": "Two blue bars"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "columns": 3
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

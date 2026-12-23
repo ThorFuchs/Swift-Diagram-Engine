@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.figure-grid",
+  "input": {
+    "title": "Gallery",
+    "figures": [
+      {
+        "id": "a",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      },
+      {
+        "id": "b",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      },
+      {
+        "id": "c",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      },
+      {
+        "id": "d",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "showCaptions": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

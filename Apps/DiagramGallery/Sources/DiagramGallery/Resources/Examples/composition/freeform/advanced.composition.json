@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.freeform",
+  "input": {
+    "kind": "overlay",
+    "width": 200,
+    "height": 120,
+    "children": [
+      {
+        "x": 10,
+        "y": 20,
+        "node": {
+          "kind": "ellipse",
+          "width": 80,
+          "height": 80
+        }
+      },
+      {
+        "x": 60,
+        "y": 20,
+        "node": {
+          "kind": "ellipse",
+          "width": 80,
+          "height": 80
+        }
+      },
+      {
+        "x": 30,
+        "y": 90,
+        "node": {
+          "kind": "text",
+          "value": "Shared context"
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "overflow": "error"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

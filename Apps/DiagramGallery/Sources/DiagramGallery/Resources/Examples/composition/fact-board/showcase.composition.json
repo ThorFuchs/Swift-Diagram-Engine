@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.fact-board",
+  "input": {
+    "facts": {
+      "title": "Profile",
+      "groups": [
+        {
+          "id": "facts",
+          "heading": "Facts",
+          "fields": [
+            {
+              "key": "a",
+              "label": "Known",
+              "value": true
+            },
+            {
+              "key": "b",
+              "label": "Missing",
+              "value": null
+            }
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "id": "a",
+        "content": {
+          "kind": "graphic",
+          "asset": {
+            "assetID": "sample-graphic",
+            "kind": "graphic",
+            "alt": "Two blue bars"
+          }
+        }
+      },
+      {
+        "id": "b",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "columns": 1
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

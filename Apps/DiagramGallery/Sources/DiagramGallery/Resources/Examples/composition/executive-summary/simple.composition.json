@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.executive-summary",
+  "input": {
+    "title": "Overview",
+    "metrics": [
+      {
+        "title": "Users",
+        "value": 1280
+      },
+      {
+        "title": "Teams",
+        "value": 42
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {
+    "metricColumns": 2
+  },
+  "style": {
+    "variant": "plain"
+  }
+}
