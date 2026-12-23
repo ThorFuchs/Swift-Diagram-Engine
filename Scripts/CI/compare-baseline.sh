@@ -2,7 +2,8 @@
 # Compares this checkout with an earlier commit through the same two outside
 # clients: stored design tokens (CatalogClient) and both reference paths in
 # both themes (StandardClient). Text, SVG and PNG (drawn from the PDF) must be
-# equal byte for byte, except for the IDs that an SVG makes from its source.
+# equal byte for byte, except for the IDs that an SVG makes from its source and
+# the number of specimens, which may grow.
 #
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
@@ -19,6 +20,13 @@ clients() { # package root, output folder
     bin=$(cd "$1/Examples/StandardClient" && swift build -c release --show-bin-path)
     "$bin/StandardClient" "$2/artwork" > "$2/standard.txt"
     cp "$1/Examples/StandardClient/Package.resolved" "$2/"
+}
+
+specimens() { # catalog.txt; fails without exactly one count
+    local count
+    count=$(sed -nE 's/^catalogue: ([0-9]+) specimens$/\1/p' "$1")
+    [[ $count =~ ^[0-9]+$ ]] || { echo "$1 has no specimen count" >&2; return 1; }
+    echo "$count"
 }
 
 case ${1:-} in
@@ -38,9 +46,13 @@ candidate)
     folder=$(cd "$2" && pwd)
     clients "$root" "$folder/candidate"
     status=0
-    for file in catalog.txt standard.txt; do
-        diff "$folder/baseline/$file" "$folder/candidate/$file" || status=1
-    done
+    # The catalogue may grow, but it never loses a specimen.
+    before=$(specimens "$folder/baseline/catalog.txt")
+    after=$(specimens "$folder/candidate/catalog.txt")
+    echo "catalogue: $before specimens before, $after now"
+    [ "$after" -ge "$before" ] || status=1
+    diff <(grep -v '^catalogue: ' "$folder/baseline/catalog.txt") <(grep -v '^catalogue: ' "$folder/candidate/catalog.txt") || status=1
+    diff "$folder/baseline/standard.txt" "$folder/candidate/standard.txt" || status=1
     # A PDF carries its creation date, so its pages are compared as PNG.
     # An SVG's ID prefix is a digest of its source, such as vega-lite-0825129e2336f645, so it is left out.
     for side in baseline candidate; do
@@ -59,7 +71,7 @@ candidate)
     exit $status
     ;;
 *)
-    sed -n '2,10s/^# \{0,1\}//p' "$0"
+    sed -n '2,11s/^# \{0,1\}//p' "$0"
     exit 2
     ;;
 esac
