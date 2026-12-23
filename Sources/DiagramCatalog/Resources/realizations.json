@@ -7459,7 +7459,7 @@
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/state-timing/state-timing-traces"
   },
   {
@@ -7513,13 +7513,13 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/timeline/gantt-task-schedule"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/timeline/gantt-task-schedule"
   },
   {
@@ -7555,7 +7555,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/timeline/ordered-event-timeline"
   },
   {
@@ -7567,7 +7567,7 @@
   {
    "engine": "graphviz",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/timeline/rank-constrained-event-timeline"
   },
   {
@@ -7795,7 +7795,7 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/cynefin/cynefin-context-framework"
   },
   {
@@ -7867,13 +7867,13 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/venn/venn-membership-regions"
   },
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/wardley/wardley-map"
   },
   {
@@ -7981,7 +7981,7 @@
   {
    "engine": "graphviz",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/tournament/tournament-bracket"
   },
   {
@@ -8077,7 +8077,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/block-layout"
   },
   {
@@ -8089,7 +8089,7 @@
   {
    "engine": "mermaid",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/c4-deployment"
   },
   {
@@ -8107,7 +8107,7 @@
   {
    "engine": "plantuml",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/enterprise-architecture"
   },
   {
@@ -8119,7 +8119,7 @@
   {
    "engine": "graphviz",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/component-diagram/record-port-network"
   },
   {
@@ -8149,7 +8149,7 @@
   {
    "engine": "plantuml",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/entity-relationship/entity-relationship-chen"
   },
   {
@@ -8191,7 +8191,7 @@
   {
    "engine": "graphviz",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/linked-structure/linked-data-structure"
   },
   {
@@ -8413,7 +8413,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/version-history/commit-history"
   },
   {
@@ -8425,7 +8425,7 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/workflow/agent-workflow"
   },
   {

@@ -1,4 +1,7 @@
 specimen	role	kind	scale	unit	order
+agent-workflow	label	dimension	nominal		
+agent-workflow	source	dimension	nominal		
+agent-workflow	target	dimension	nominal		
 arc-network	a	layout	ordinal		
 arc-network	b	layout	ordinal		
 arc-network	source	dimension	nominal		
@@ -16,10 +19,21 @@ bivariate-region-choropleth	a	dimension	ordinal
 bivariate-region-choropleth	b	dimension	ordinal		
 bivariate-region-choropleth	geometry	geometry			
 bivariate-region-choropleth	region	dimension	nominal		
+block-layout	block	dimension	nominal		
+block-layout	gap	layout	quantitative		
+block-layout	label	dimension	nominal		
+block-layout	shape	dimension	nominal		
+block-layout	span	layout	quantitative		
 c4-container	label	dimension	nominal		
 c4-container	source	dimension	nominal		
 c4-container	target	dimension	nominal		
 c4-container	technology	dimension	nominal		
+c4-deployment	description	dimension	nominal		
+c4-deployment	kind	dimension	nominal		
+c4-deployment	label	dimension	nominal		
+c4-deployment	node	dimension	nominal		
+c4-deployment	parent	dimension	nominal		
+c4-deployment	technology	dimension	nominal		
 c4-system-context	label	dimension	nominal		
 c4-system-context	source	dimension	nominal		
 c4-system-context	target	dimension	nominal		
@@ -123,6 +137,10 @@ color-tone-scale	index	dimension	ordinal
 color-tone-scale	name	dimension	nominal		
 color-vision-preview	color	color			
 color-vision-preview	name	dimension	nominal		
+commit-history	branch	dimension	nominal		
+commit-history	commit	dimension	nominal		
+commit-history	merges	dimension	nominal		
+commit-history	tag	dimension	nominal		
 component-interface	component	dimension	nominal		
 component-interface	interface	dimension	nominal		
 component-interface	role	dimension	nominal		
@@ -150,6 +168,8 @@ cumulative-distribution	fraction	measure	quantitative
 cumulative-distribution	threshold	dimension	quantitative	unit	
 cumulative-sum-line	delta	measure	quantitative	unit	
 cumulative-sum-line	step	dimension	ordinal		
+cynefin-context-framework	domain	dimension	nominal		
+cynefin-context-framework	item	dimension	nominal		
 delaunay-neighborhood	x	dimension	quantitative	xUnit	
 delaunay-neighborhood	y	dimension	quantitative	yUnit	
 deployment-topology	kind	dimension	nominal		
@@ -182,10 +202,16 @@ empirical-cdf	value	measure	quantitative	unit
 empirical-theoretical-density	empirical	measure	quantitative	unit	
 empirical-theoretical-density	reference	measure	quantitative	unit	
 empirical-theoretical-density	x	dimension	quantitative		
+enterprise-architecture	label	dimension	nominal		
+enterprise-architecture	source	dimension	nominal		
+enterprise-architecture	target	dimension	nominal		
 entity-relationship	attribute	dimension	nominal		
 entity-relationship	entity	dimension	nominal		
 entity-relationship	key	dimension	nominal		
 entity-relationship	type	dimension	nominal		
+entity-relationship-chen	attribute	dimension	nominal		
+entity-relationship-chen	kind	dimension	nominal		
+entity-relationship-chen	owner	dimension	nominal		
 folded-horizon-series	value	measure	quantitative	unit	
 folded-horizon-series	x	dimension	quantitative		
 force-network	label	dimension	nominal		
@@ -194,6 +220,12 @@ force-network	target	dimension	nominal
 frequency-sequence-logo	fraction	measure	quantitative		
 frequency-sequence-logo	position	dimension	ordinal		
 frequency-sequence-logo	symbol	dimension	nominal		alphabet
+gantt-task-schedule	critical	dimension	nominal		
+gantt-task-schedule	end	dimension	temporal		
+gantt-task-schedule	section	dimension	nominal		
+gantt-task-schedule	start	dimension	temporal		
+gantt-task-schedule	state	dimension	nominal		
+gantt-task-schedule	task	dimension	nominal		
 gapped-area	x	dimension	quantitative		
 gapped-area	y	measure	quantitative	unit	
 gapped-line	x	dimension	quantitative		
@@ -296,6 +328,10 @@ line-with-band	center	measure	quantitative	unit
 line-with-band	lower	measure	quantitative	unit	
 line-with-band	upper	measure	quantitative	unit	
 line-with-band	x	dimension	quantitative		
+linked-data-structure	field	dimension	nominal		
+linked-data-structure	node	dimension	nominal		
+linked-data-structure	target	dimension	nominal		
+linked-data-structure	value	dimension	nominal		
 lollipop-comparison	category	dimension	nominal		
 lollipop-comparison	value	measure	quantitative	unit	
 marimekko	component	dimension	nominal		
@@ -323,6 +359,9 @@ ohlc-candlestick	high	measure	quantitative	unit
 ohlc-candlestick	low	measure	quantitative	unit	
 ohlc-candlestick	open	measure	quantitative	unit	
 ohlc-candlestick	period	dimension	ordinal		
+ordered-event-timeline	event	dimension	nominal		
+ordered-event-timeline	period	dimension	nominal		
+ordered-event-timeline	section	dimension	nominal		
 ordered-signal-ridgeline	amplitude	measure	quantitative	amplitudeUnit	
 ordered-signal-ridgeline	lane	dimension	ordinal		
 ordered-signal-ridgeline	position	dimension	quantitative	positionUnit	
@@ -465,6 +504,8 @@ raincloud-distribution	x	dimension	quantitative	unit
 rank-bump-series	entity	dimension	nominal		
 rank-bump-series	rank	measure	ordinal		
 rank-bump-series	stage	dimension	ordinal		
+rank-constrained-event-timeline	event	dimension	nominal		
+rank-constrained-event-timeline	period	dimension	ordinal		periods
 rank-constrained-network	label	dimension	nominal		
 rank-constrained-network	source	dimension	nominal		
 rank-constrained-network	target	dimension	nominal		
@@ -475,6 +516,9 @@ rank-ribbon	x	dimension	quantitative
 ranked-bar-sequence	frame	dimension	ordinal		
 ranked-bar-sequence	id	dimension	nominal		
 ranked-bar-sequence	value	measure	quantitative	unit	
+record-port-network	node	dimension	nominal		
+record-port-network	port	dimension	nominal		
+record-port-network	side	dimension	nominal		
 rectangular-binned-bubble	count	measure	quantitative	weightUnit	
 rectangular-binned-bubble	x	dimension	quantitative	xUnit	
 rectangular-binned-bubble	y	dimension	quantitative	yUnit	
@@ -553,6 +597,9 @@ stacked-proportion-area	x	dimension	quantitative
 stacked-proportion-column	category	dimension	nominal		categoryOrder
 stacked-proportion-column	segment	dimension	nominal		segmentOrder
 stacked-proportion-column	value	measure	quantitative	unit	
+state-timing-traces	signal	dimension	nominal		
+state-timing-traces	state	dimension	nominal		
+state-timing-traces	time	dimension	quantitative		
 state-transition	action	dimension	nominal		
 state-transition	event	dimension	nominal		
 state-transition	guard	dimension	nominal		
@@ -581,6 +628,12 @@ ternary-composition	b	measure	quantitative
 ternary-composition	c	measure	quantitative		
 ternary-composition	id	dimension	nominal		
 tidy-tree	path	dimension	nominal		
+tournament-bracket	first	dimension	nominal		
+tournament-bracket	match	dimension	nominal		
+tournament-bracket	next	dimension	nominal		
+tournament-bracket	score	dimension	nominal		
+tournament-bracket	second	dimension	nominal		
+tournament-bracket	winner	dimension	nominal		
 typography.geometry.glyph-anatomy	font	asset			
 typography.geometry.glyph-anatomy	glyph	dimension	nominal		
 typography.repertoire.glyph-grid	font	asset			
@@ -610,11 +663,19 @@ vector-field	u	measure	quantitative	vectorUnit
 vector-field	v	measure	quantitative	vectorUnit	
 vector-field	x	dimension	quantitative	xUnit	
 vector-field	y	dimension	quantitative	yUnit	
+venn-membership-regions	label	dimension	nominal		
+venn-membership-regions	sets	dimension	nominal		
+venn-membership-regions	size	measure	quantitative		
 vertical-category-column	category	dimension	nominal		categoryOrder
 vertical-category-column	value	measure	quantitative	unit	
 waffle-composition	column	layout	ordinal		
 waffle-composition	component	dimension	nominal		
 waffle-composition	row	layout	ordinal		
+wardley-map	component	dimension	nominal		
+wardley-map	evolution	measure	quantitative		
+wardley-map	evolvesTo	measure	quantitative		
+wardley-map	kind	dimension	nominal		
+wardley-map	visibility	measure	quantitative		
 waterfall-contributions	end	measure	quantitative	unit	
 waterfall-contributions	kind	dimension	nominal		
 waterfall-contributions	start	measure	quantitative	unit	

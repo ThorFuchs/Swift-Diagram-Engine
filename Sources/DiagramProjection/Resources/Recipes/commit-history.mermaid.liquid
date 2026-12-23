@@ -1,0 +1,20 @@
+{%- comment -%}
+graphs/version-history/commit-history → Mermaid gitGraph. A branch leaves another one before its first commit.
+{%- endcomment -%}
+%%{init: {"gitGraph": {"mainBranchName": {{ data[0].branch | to_json }}}}}%%
+gitGraph
+{%- assign current = data[0].branch -%}
+{%- for row in data %}
+    {%- assign first = data | where: "branch", row.branch | first -%}
+    {%- if first.commit == row.commit and row.branch != data[0].branch -%}
+        {%- assign origin = context.branches | where: "branch", row.branch | first -%}
+        {%- if origin.from != current %}
+    checkout "{{ origin.from }}"
+        {%- endif %}
+    branch "{{ row.branch }}"
+    {%- elsif row.branch != current %}
+    checkout "{{ row.branch }}"
+    {%- endif -%}
+    {%- assign current = row.branch %}
+    {% if row.merges %}merge "{{ row.merges }}"{% else %}commit{% endif %} id: "{{ row.commit | mermaid_text }}"{% if row.tag %} tag: "{{ row.tag | mermaid_text }}"{% endif %}
+{%- endfor %}

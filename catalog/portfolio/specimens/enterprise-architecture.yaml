@@ -1,0 +1,171 @@
+schemaVersion: 0.1.0
+id: enterprise-architecture
+group: graphs
+family: architecture
+name: Enterprise Architecture
+status: draft
+semantics:
+  purpose: Show how goals, work, applications and technology support each other.
+  relations:
+  - One row is one relation between two elements.
+  - Each element is in one layer.
+  recommendWhen:
+  - It is explained why a system exists and what carries it.
+  avoidWhen:
+  - Only one system matters; use its containers.
+input:
+  sourceShape: Graph (links as rows)
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 300
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - source
+      - target
+      properties:
+        source:
+          type: string
+          minLength: 1
+          description: The element the relation starts at.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        target:
+          type: string
+          minLength: 1
+          description: The other element.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        label:
+          type: string
+          minLength: 1
+          description: What the relation means, such as serves or realises.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - elements
+    properties:
+      elements:
+        type: array
+        maxItems: 512
+        description: Every element with its layer and kind.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - element
+          - layer
+          - kind
+          properties:
+            element:
+              type: string
+              minLength: 1
+              description: Its name, as the rows use it.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            layer:
+              type: string
+              enum:
+              - motivation
+              - business
+              - application
+              - technology
+              description: The layer it is in. The layers are drawn in this order.
+            kind:
+              type: string
+              enum:
+              - actor
+              - artifact
+              - component
+              - data-object
+              - device
+              - goal
+              - node
+              - object
+              - process
+              - requirement
+              - role
+              - service
+              - stakeholder
+              description: What it is within its layer.
+        minItems: 1
+  constraints:
+  - Each relation appears once.
+  - elements lists each one once, and every source and target.
+  - 'The kind belongs to the layer: motivation: stakeholder, goal, requirement; business: actor, role,
+    process, service, object; application: component, service, data-object; technology: node, device,
+    service, artifact.'
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<source, target, label?>>
+  requiredRoles:
+  - source
+  - target
+  reason: Relations; the layers of the elements are declared.
+  status: proposed-not-admitted
+implementation:
+  engine: plantuml
+  apiVersion: 0.2.0
+  recipeGroupCandidate: enterprise-architecture
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - source: Lending
+    target: Reading for all
+    label: realises
+  - source: Member
+    target: Lending
+    label: uses
+  - source: Reserve and collect
+    target: Lending
+    label: realises
+  - source: Search
+    target: Reserve and collect
+    label: serves
+  - source: Catalogue
+    target: Search
+    label: realises
+  - source: Library server
+    target: Catalogue
+    label: carries
+  context:
+    elements:
+    - element: Reading for all
+      layer: motivation
+      kind: goal
+    - element: Member
+      layer: business
+      kind: actor
+    - element: Lending
+      layer: business
+      kind: service
+    - element: Reserve and collect
+      layer: business
+      kind: process
+    - element: Search
+      layer: application
+      kind: service
+    - element: Catalogue
+      layer: application
+      kind: component
+    - element: Library server
+      layer: technology
+      kind: node
+  parameters: {}
+  notes:
+  - Illustrative library.

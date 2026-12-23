@@ -8,7 +8,7 @@
   (theme). It names no engine; `Projector.project(_:engine:)` draws the same
   document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
   The existing inputs stay valid and draw the same.
-- The catalogue says what every data field and parameter of its 197 specimens
+- The catalogue says what every data field and parameter of its 213 specimens
   means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
   `Specimen.Parameters.options` and `presentation`.
 - `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
@@ -44,7 +44,12 @@
   rank-constrained networks, network topology, radial node tree, packed
   containment, cause and effect, swimlanes, use cases, requirements, C4 context
   and containers, component interfaces, deployment, objects, user journey,
-  kanban and packet layout. With them, 62 types do.
+  kanban and packet layout.
+- Sixteen more take data (17 recipes): Gantt schedule, two timelines, state
+  timing, commit history, C4 deployment, ArchiMate, block layout, agent
+  workflow, Chen's entity relationship, port networks, linked data structures,
+  Cynefin, Wardley map, Venn diagram and tournament bracket. With them, 78
+  types do.
 - Recipes for text languages have the filters `mermaid_text`, `mermaid_c4_text`,
   `plantuml_text` and `dot_string`, which keep names from being read as syntax, and `alias`,
   `endpoints` and `outline` for ids, links and trees.

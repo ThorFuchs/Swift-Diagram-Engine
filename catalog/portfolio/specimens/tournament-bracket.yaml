@@ -1,0 +1,115 @@
+schemaVersion: 0.1.0
+id: tournament-bracket
+group: trees
+family: tournament
+name: Tournament Bracket
+status: draft
+semantics:
+  purpose: Show who met whom in a knock-out tournament and who won.
+  relations:
+  - One row is one match.
+  - The winner of a match plays in the next one.
+  recommendWhen:
+  - A tournament is planned or its result shown.
+  avoidWhen:
+  - Everyone plays everyone; use a matrix.
+input:
+  sourceShape: Tree (matches as rows)
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 255
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - match
+      properties:
+        match:
+          type: string
+          minLength: 1
+          description: The match, such as Final. It has to be unique.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        next:
+          type: string
+          minLength: 1
+          description: The match its winner plays in; the final has none.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        first:
+          type: string
+          minLength: 1
+          description: One side, if it is known.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        second:
+          type: string
+          minLength: 1
+          description: The other side.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        winner:
+          type: string
+          minLength: 1
+          description: Who won.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        score:
+          type: string
+          minLength: 1
+          description: The result, such as 3–1.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+  constraints:
+  - Each match appears once.
+  - Exactly one match has no next.
+  - Every next is a match of the rows.
+  - No match follows itself.
+  - At most two matches lead to the same one.
+  - The winner is one of the two sides.
+  - A side that is known in a match with earlier ones won one of them, if both are decided.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: trees
+  domainPolicy: open
+  normalizedWire: List<Record<match, next?, first?, second?, winner?, score?>>
+  requiredRoles:
+  - match
+  reason: Matches with the one that follows.
+  status: proposed-not-admitted
+implementation:
+  engine: graphviz
+  apiVersion: 0.2.0
+  recipeGroupCandidate: tournament-bracket
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - match: Semi-final 1
+    next: Final
+    first: Otters
+    second: Comets
+    winner: Otters
+    score: 3–1
+  - match: Semi-final 2
+    next: Final
+    first: Owls
+    second: Foxes
+    winner: Foxes
+    score: 2–0
+  - match: Final
+    first: Otters
+    second: Foxes
+    winner: Foxes
+    score: 1–2
+  parameters: {}
+  notes:
+  - Illustrative cup.

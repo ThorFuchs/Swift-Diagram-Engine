@@ -1,0 +1,17 @@
+{%- comment -%}
+indexed-series/timeline/ordered-event-timeline → Mermaid timeline.
+{%- endcomment -%}
+timeline
+{%- assign section = "" -%}
+{%- assign period = "" -%}
+{%- for row in data %}
+    {%- if row.section and row.section != section %}
+    section {{ row.section | mermaid_text }}
+        {%- assign section = row.section -%}
+        {%- assign period = "" -%}
+    {%- endif -%}
+    {%- if row.period != period %}
+        {{ row.period | mermaid_text }}
+        {%- assign period = row.period -%}
+    {%- endif %} : {{ row.event | mermaid_text }}
+{%- endfor %}

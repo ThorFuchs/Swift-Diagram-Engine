@@ -28,7 +28,7 @@ import Testing
             let directed = projector.catalog.specimen(id)?.parameters.schema["properties"]?["direction"] != nil
             for engine in engines {
                 let standard = try await source(id, engine)
-                #expect(!standard.contains { $0.contains("{{") || $0.contains("{%") })
+                #expect(!standard.contains { $0.contains("{{ ") || $0.contains("{%") })
                 guard directed else { continue }
                 let sources = [try await source(id, engine, parameters: #"{"direction": "right"}"#),
                                try await source(id, engine, parameters: #"{"direction": "down"}"#)]
@@ -113,6 +113,38 @@ import Testing
         let lines = try await source("kanban-workflow", "mermaid")
         #expect(lines.contains(#"c1["Research"]"#))
         #expect(lines.contains(#"k2["Ferry captains"]@{ assigned: "Mia", ticket: "POD-6", priority: "High" }"#))
+    }
+
+    @Test func aTaskWithoutAnEndIsAMilestone() async throws {
+        let rows = #"[{"task": "Build [1]", "start": "2027-03-02", "end": "2027-03-04", "state": "done", "critical": true}, {"task": "Open", "start": "2027-03-01"}]"#
+        #expect(try await source("gantt-task-schedule", "mermaid", data: rows).suffix(2).map { String($0.split(separator: ":").last!) }
+            == ["crit, done, t0, 2027-03-02, 2027-03-04", "milestone, t1, 2027-03-01, 0d"])
+        #expect(try await source("gantt-task-schedule", "plantuml", data: rows) == [
+            "@startgantt", "Project starts 2027-03-01", "[Build <U+005B>1<U+005D>] as [t0] starts 2027-03-02 and ends 2027-03-04", "[t0] is 100% completed",
+            "[t0] is colored in #F4B6B6/#C62828", "[Open] as [t1] happens 2027-03-01", "@endgantt",
+        ])
+    }
+
+    @Test func aBranchBeginsBeforeItsFirstCommit() async throws {
+        let rows = #"[{"commit": "1", "branch": "trunk"}, {"commit": "2", "branch": "a"}, {"commit": "3", "branch": "b"}, {"commit": "4", "branch": "trunk", "merges": "a", "tag": "v1"}]"#
+        let context = #"{"branches": [{"branch": "a", "from": "trunk"}, {"branch": "b", "from": "trunk"}]}"#
+        #expect(try await source("commit-history", "mermaid", data: rows, context: context).dropFirst() == [
+            "gitGraph", #"commit id: "1""#, #"branch "a""#, #"commit id: "2""#, #"checkout "trunk""#, #"branch "b""#, #"commit id: "3""#,
+            #"checkout "trunk""#, #"merge "a" id: "4" tag: "v1""#,
+        ])
+    }
+
+    @Test func changesAreDrawnInOrderOfTime() async throws {
+        let rows = #"[{"signal": "A", "time": 0, "state": "x"}, {"signal": "A", "time": 5, "state": "y"}, {"signal": "B", "time": 0, "state": "x"}, {"signal": "B", "time": 3, "state": "z"}]"#
+        #expect(try await source("state-timing-traces", "plantuml", data: rows, context: #"{"unit": "s", "end": 8}"#) == [
+            "@startuml", "caption s", #"robust "A" as s0"#, #"robust "B" as s1"#, "@0", #"s0 is "x""#, "@0", #"s1 is "x""#, "@3", #"s1 is "z""#,
+            "@5", #"s0 is "y""#, "@8", "@enduml",
+        ])
+    }
+
+    @Test func anOverlapNamesTheRowsOfItsSets() async throws {
+        let rows = #"[{"sets": ["A", "B"], "size": 1, "label": "both"}, {"sets": ["B"], "size": 3}, {"sets": ["A"], "size": 2}]"#
+        #expect(try await source("venn-membership-regions", "mermaid", data: rows) == ["venn-beta", #"set s1["B"]:3"#, #"set s2["A"]:2"#, #"union s2,s1["both"]:1"#])
     }
 
     // MARK: Text

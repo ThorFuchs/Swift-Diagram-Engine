@@ -1,0 +1,15 @@
+{%- comment -%}
+role-structured/wardley/wardley-map → Mermaid Wardley map. A position is visibility, then evolution.
+{%- endcomment -%}
+wardley-beta
+{%- for row in data %}
+    {{ row.kind | default: "component" }} "{{ row.component | mermaid_text }}" [{{ row.visibility }}, {{ row.evolution }}]
+{%- endfor %}
+{%- for link in context.links %}
+    "{{ link.source | mermaid_text }}" -> "{{ link.target | mermaid_text }}"
+{%- endfor %}
+{%- for row in data %}
+    {%- if row.evolvesTo %}
+    evolve "{{ row.component | mermaid_text }}" {{ row.evolvesTo }}
+    {%- endif %}
+{%- endfor %}

@@ -55,22 +55,22 @@ extension SemanticRules {
                 + repeats(links, by: ["source", "target", "label"], at: "context.links")
                 + unknownEnds(of: links, at: "context.links", names: names(rows + objects, "object"), what: "an object of the rows or of context.objects")
         default:
-            return nil
+            return planFindings(id, rows: rows, context: context)
         }
     }
 
     // MARK: Rows
 
-    private static func names(_ rows: [JSONValue], _ field: String) -> Set<String> {
+    static func names(_ rows: [JSONValue], _ field: String) -> Set<String> {
         Set(rows.compactMap { $0[field]?.stringValue })
     }
 
-    private static func contradiction(at path: String, related: [String] = [], _ message: String, _ suggestion: String) -> SemanticDiagnostic {
+    static func contradiction(at path: String, related: [String] = [], _ message: String, _ suggestion: String) -> SemanticDiagnostic {
         SemanticDiagnostic(kind: .contradiction, severity: .violation, path: path, related: related, message: message, suggestion: suggestion)
     }
 
     /// Rows whose field isn't one of the listed names.
-    private static func unlisted(_ rows: [JSONValue], _ field: String, of rowsPath: String = "data", in list: [String], at path: String) -> [SemanticDiagnostic] {
+    static func unlisted(_ rows: [JSONValue], _ field: String, of rowsPath: String = "data", in list: [String], at path: String) -> [SemanticDiagnostic] {
         rows.enumerated().compactMap { index, row in
             guard let name = row[field]?.stringValue, !list.contains(name) else { return nil }
             return SemanticDiagnostic(kind: .unknownReference, severity: .violation, path: "\(rowsPath)[\(index)].\(field)", related: [path],
@@ -79,7 +79,7 @@ extension SemanticRules {
     }
 
     /// Rows that return to an earlier value of `field` after another one.
-    private static func interrupted(_ rows: [JSONValue], by field: String) -> [SemanticDiagnostic] {
+    static func interrupted(_ rows: [JSONValue], by field: String) -> [SemanticDiagnostic] {
         var last: [String: Int] = [:]
         var found: [SemanticDiagnostic] = []
         for (index, row) in rows.enumerated() {

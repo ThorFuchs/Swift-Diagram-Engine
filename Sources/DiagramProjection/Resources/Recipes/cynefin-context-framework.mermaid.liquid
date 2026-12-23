@@ -1,0 +1,15 @@
+{%- comment -%}
+role-structured/cynefin/cynefin-context-framework → Mermaid Cynefin.
+{%- endcomment -%}
+{%- assign domains = data | map: "domain" | uniq -%}
+cynefin-beta
+{%- for domain in domains %}
+    {{ domain }}
+    {%- assign rows = data | where: "domain", domain -%}
+    {%- for row in rows %}
+        "{{ row.item | mermaid_text }}"
+    {%- endfor %}
+{%- endfor %}
+{%- for move in context.moves %}
+    {{ move.source }} --> {{ move.target }}{% if move.label %} : "{{ move.label | mermaid_text }}"{% endif %}
+{%- endfor %}

@@ -1,0 +1,19 @@
+{%- comment -%}
+graphs/architecture/c4-deployment → Mermaid C4 deployment diagram.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+{%- assign names = data | map: "node" -%}
+{%- assign open = 0 -%}
+C4Deployment
+{%- for row in rows %}
+    {%- for level in (row.depth..open) %}{% unless forloop.last %}
+    }{% endunless %}{% endfor -%}
+    {%- assign open = row.depth %}
+    {% case row.kind %}{% when "node" %}Deployment_Node{% when "database" %}ContainerDb{% when "queue" %}ContainerQueue{% else %}Container{% endcase %}({{ row.node | alias: "n", names }}, "{{ row.label | default: row.node | mermaid_c4_text }}", "{{ row.technology | mermaid_c4_text }}", "{{ row.description | mermaid_c4_text }}")
+    {%- if row.kind == "node" %} { {%- assign open = open | plus: 1 %}{% endif -%}
+{%- endfor -%}
+{%- for level in (0..open) %}{% unless forloop.last %}
+    }{% endunless %}{% endfor %}
+{%- for link in context.links %}
+    Rel({{ link.source | alias: "n", names }}, {{ link.target | alias: "n", names }}, "{{ link.label | mermaid_c4_text }}"{% if link.technology %}, "{{ link.technology | mermaid_c4_text }}"{% endif %})
+{%- endfor %}

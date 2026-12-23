@@ -1,0 +1,32 @@
+{%- comment -%}
+indexed-series/timeline/rank-constrained-event-timeline → Graphviz dot. Each period is one rank, held in order by a chain of their names.
+{%- endcomment -%}
+{%- assign names = data | map: "event" -%}
+{%- assign periods = data | map: "period" | uniq -%}
+{%- if context.periods %}{% assign periods = context.periods %}{% endif -%}
+digraph {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=plaintext]
+    edge [arrowhead=none]
+{%- for period in periods %}
+    period{{ forloop.index0 }} [label={{ period | dot_string }}]
+    {%- unless forloop.first %}
+    period{{ forloop.index0 | minus: 1 }} -> period{{ forloop.index0 }}
+    {%- endunless %}
+{%- endfor %}
+    node [shape=box, style=rounded]
+    edge [arrowhead=normal]
+{%- for period in periods %}
+    {
+        rank=same
+        period{{ forloop.index0 }}
+    {%- assign rows = data | where: "period", period -%}
+    {%- for row in rows %}
+        {{ row.event | alias: "n", names }} [label={{ row.event | dot_string }}]
+    {%- endfor %}
+    }
+{%- endfor %}
+{%- for link in context.links %}
+    {{ link.source | alias: "n", names }} -> {{ link.target | alias: "n", names }}
+{%- endfor %}
+}

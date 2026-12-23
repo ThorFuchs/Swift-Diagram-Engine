@@ -1,0 +1,35 @@
+{%- comment -%}
+graphs/component-diagram/record-port-network → Graphviz dot. A device is a table; inputs are on its left, outputs on its right.
+{%- endcomment -%}
+{%- assign names = data | map: "node" | uniq -%}
+{%- assign ports = data | map: "port" | uniq -%}
+digraph {
+    rankdir=LR
+    ranksep=0.8
+    node [shape=plain]
+{%- for name in names %}
+    {%- assign rows = data | where: "node", name -%}
+    {%- assign outputs = rows | where: "side", "out" -%}
+    {%- assign inputs = rows | reject: "side", "out" %}
+    n{{ forloop.index0 }} [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="4" CELLPADDING="2"><TR>
+    {%- if inputs.size > 0 %}
+        <TD><TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+        {%- for row in inputs %}
+            <TR><TD PORT="{{ row.port | alias: "p", ports }}">{{ row.port | escape }}</TD></TR>
+        {%- endfor %}
+        </TABLE></TD>
+    {%- endif %}
+        <TD CELLPADDING="6"><B>{{ name | escape }}</B></TD>
+    {%- if outputs.size > 0 %}
+        <TD><TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+        {%- for row in outputs %}
+            <TR><TD PORT="{{ row.port | alias: "p", ports }}">{{ row.port | escape }}</TD></TR>
+        {%- endfor %}
+        </TABLE></TD>
+    {%- endif %}
+    </TR></TABLE>>]
+{%- endfor %}
+{%- for link in context.links %}
+    {{ link.source | alias: "n", names }}:{{ link.sourcePort | alias: "p", ports }}:e -> {{ link.target | alias: "n", names }}:{{ link.targetPort | alias: "p", ports }}:w{% if link.label %} [label={{ link.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

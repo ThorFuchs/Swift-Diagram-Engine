@@ -1,0 +1,168 @@
+schemaVersion: 0.1.0
+id: record-port-network
+group: graphs
+family: component-diagram
+name: Record Port Network
+status: draft
+semantics:
+  purpose: Show devices with named ports and which are wired to which.
+  relations:
+  - One row is one port of a device.
+  - A link joins two ports.
+  recommendWhen:
+  - It matters where a cable or a value goes in and out.
+  avoidWhen:
+  - Ports do not matter; use a clustered network.
+input:
+  sourceShape: List<Record> with declared links
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - node
+      - port
+      properties:
+        node:
+          type: string
+          minLength: 1
+          description: The device or record.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        port:
+          type: string
+          minLength: 1
+          description: The port or field.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        side:
+          type: string
+          enum:
+          - in
+          - out
+          description: 'Where it is: in on the left, out on the right.'
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - links
+    properties:
+      links:
+        type: array
+        maxItems: 512
+        description: Which ports are joined.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - source
+          - sourcePort
+          - target
+          - targetPort
+          properties:
+            source:
+              type: string
+              minLength: 1
+              description: The device the link leaves.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            sourcePort:
+              type: string
+              minLength: 1
+              description: Its port.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            target:
+              type: string
+              minLength: 1
+              description: The device it reaches.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            targetPort:
+              type: string
+              minLength: 1
+              description: Its port.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            label:
+              type: string
+              minLength: 1
+              description: What it carries.
+              maxLength: 500
+  constraints:
+  - A device has each port once.
+  - Links name ports of the rows and appear once.
+  - No link leaves a port of the side in, or reaches one of the side out.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<node, port, side?>>
+  requiredRoles:
+  - node
+  - port
+  reason: Ports as rows; the links are declared.
+  status: proposed-not-admitted
+implementation:
+  engine: graphviz
+  apiVersion: 0.2.0
+  recipeGroupCandidate: record-port-network
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - node: Microphone
+    port: signal
+    side: out
+  - node: Channel
+    port: input
+    side: in
+  - node: Channel
+    port: fader
+    side: out
+  - node: Channel
+    port: aux
+    side: out
+  - node: Reverb
+    port: send
+    side: in
+  - node: Reverb
+    port: return
+    side: out
+  - node: Mixer
+    port: A
+    side: in
+  - node: Mixer
+    port: B
+    side: in
+  context:
+    links:
+    - source: Microphone
+      sourcePort: signal
+      target: Channel
+      targetPort: input
+    - source: Channel
+      sourcePort: fader
+      target: Mixer
+      targetPort: A
+    - source: Channel
+      sourcePort: aux
+      target: Reverb
+      targetPort: send
+    - source: Reverb
+      sourcePort: return
+      target: Mixer
+      targetPort: B
+  parameters: {}
+  notes:
+  - Illustrative mixing desk.

@@ -32690,6 +32690,496 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, label?>>",
+    "primaryModel": "graphs",
+    "reason": "Links between steps; the roles of the steps are declared.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "name": "Trip planner",
+     "nodes": [
+      {
+       "kind": "input",
+       "node": "Request"
+      },
+      {
+       "kind": "document",
+       "node": "Travel guide"
+      },
+      {
+       "kind": "task",
+       "node": "Draft a plan"
+      },
+      {
+       "kind": "tool",
+       "node": "Look up trains"
+      },
+      {
+       "kind": "decision",
+       "node": "Within budget?"
+      },
+      {
+       "kind": "action",
+       "node": "Send the plan"
+      }
+     ]
+    },
+    "data": [
+     {
+      "source": "Request",
+      "target": "Draft a plan"
+     },
+     {
+      "source": "Travel guide",
+      "target": "Draft a plan"
+     },
+     {
+      "source": "Draft a plan",
+      "target": "Look up trains"
+     },
+     {
+      "source": "Look up trains",
+      "target": "Within budget?"
+     },
+     {
+      "label": "no",
+      "source": "Within budget?",
+      "target": "Draft a plan"
+     },
+     {
+      "label": "yes",
+      "source": "Within budget?",
+      "target": "Send the plan"
+     }
+    ],
+    "notes": [
+     "Illustrative agent."
+    ],
+    "parameters": {}
+   },
+   "family": "workflow",
+   "group": "graphs",
+   "id": "agent-workflow",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "agent-workflow",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each way appears once.",
+     "nodes lists each step once, and every source and target.",
+     "No way leads into an input.",
+     "A decision has at least two ways out, each with its own label."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "description": "The name of the workflow.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]+$",
+       "type": "string"
+      },
+      "nodes": {
+       "description": "Every step with its role.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "input: what it starts with. task: the agent works. tool: it calls a tool. decision: the way parts. document: it reads or writes a source. action: it acts on the outside.",
+          "enum": [
+           "input",
+           "task",
+           "tool",
+           "decision",
+           "document",
+           "action"
+          ],
+          "type": "string"
+         },
+         "label": {
+          "description": "The text in the drawing; without it, the name.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+         },
+         "node": {
+          "description": "The step, as the rows name it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "node",
+         "kind"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "nodes"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "When the way is taken, such as yes or no.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       "source": {
+        "description": "The step the way starts at.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The step it leads to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Agent Workflow",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/workflow/agent-workflow",
+   "semantics": {
+    "avoidWhen": [
+     "No tools or sources are involved; use a control flow."
+    ],
+    "purpose": "Show what an agent does, which tools it uses and where it decides.",
+    "recommendWhen": [
+     "The work of an agent is explained or agreed."
+    ],
+    "relations": [
+     "One row is one way from a step to the next."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/agent-workflow.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<block, label?, span?, gap?, shape?>>",
+    "primaryModel": "graphs",
+    "reason": "Blocks in reading order on a declared grid.",
+    "requiredRoles": [
+     "block"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "columns": 3,
+     "links": [
+      {
+       "source": "Sensors",
+       "target": "Controller"
+      },
+      {
+       "source": "Clock",
+       "target": "Controller"
+      },
+      {
+       "label": "3.3 V",
+       "source": "Battery",
+       "target": "Radio"
+      },
+      {
+       "source": "Controller",
+       "target": "Radio"
+      }
+     ]
+    },
+    "data": [
+     {
+      "block": "Sensors",
+      "shape": "rounded",
+      "span": 2
+     },
+     {
+      "block": "Clock"
+     },
+     {
+      "block": "Controller",
+      "span": 3
+     },
+     {
+      "block": "Battery",
+      "shape": "database"
+     },
+     {
+      "block": "Radio",
+      "gap": 1,
+      "shape": "hexagon"
+     }
+    ],
+    "notes": [
+     "Illustrative weather station."
+    ],
+    "parameters": {}
+   },
+   "family": "architecture",
+   "group": "graphs",
+   "id": "block-layout",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "block-layout",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each block appears once.",
+     "No block is wider than the grid, or reaches beyond the end of its row.",
+     "Links name blocks of the rows and appear once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "description": "The number of columns.",
+       "maximum": 24,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "links": {
+       "description": "Which blocks are linked.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "description": "What the link means.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+         },
+         "source": {
+          "description": "The block the link starts at.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "target": {
+          "description": "The other block.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [
+      "columns"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "block": {
+        "description": "The block. It has to be unique; label can repeat.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "gap": {
+        "description": "How many columns stay empty before it.",
+        "maximum": 240,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "label": {
+        "description": "The text in the drawing; without it, the block.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       "shape": {
+        "description": "Its shape; box if left out.",
+        "enum": [
+         "box",
+         "rounded",
+         "database",
+         "hexagon"
+        ],
+        "type": "string"
+       },
+       "span": {
+        "description": "How many columns it covers; one if left out.",
+        "maximum": 24,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "required": [
+       "block"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "block",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "gap",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "shape",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "span",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Block Layout",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/architecture/block-layout",
+   "semantics": {
+    "avoidWhen": [
+     "The layout should follow from the links; use a clustered network."
+    ],
+    "purpose": "Show the parts of something in given places.",
+    "recommendWhen": [
+     "The position of the parts means something."
+    ],
+    "relations": [
+     "One row is one block.",
+     "The blocks fill the rows of the grid in order, from left to right."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/block-layout.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, label, technology?>>",
     "primaryModel": "graphs",
     "reason": "Relations; what the elements are is declared.",
@@ -32947,6 +33437,278 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/c4-container.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<node, parent?, kind, label?, technology?, description?>>",
+    "primaryModel": "graphs",
+    "reason": "Nodes with what they run on; the links are declared.",
+    "requiredRoles": [
+     "node",
+     "kind"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "links": [
+      {
+       "label": "Buys",
+       "source": "Ferry app",
+       "target": "Ticket service",
+       "technology": "HTTPS"
+      },
+      {
+       "label": "Stores",
+       "source": "Ticket service",
+       "target": "Tickets"
+      }
+     ]
+    },
+    "data": [
+     {
+      "kind": "node",
+      "node": "Phone",
+      "technology": "iOS"
+     },
+     {
+      "description": "Tickets and departures",
+      "kind": "container",
+      "node": "Ferry app",
+      "parent": "Phone",
+      "technology": "Swift"
+     },
+     {
+      "kind": "node",
+      "node": "Harbour cloud",
+      "technology": "Two regions"
+     },
+     {
+      "kind": "node",
+      "node": "Cluster",
+      "parent": "Harbour cloud",
+      "technology": "Containers"
+     },
+     {
+      "description": "Sells tickets",
+      "kind": "container",
+      "node": "Ticket service",
+      "parent": "Cluster",
+      "technology": "Swift"
+     },
+     {
+      "description": "Bookings",
+      "kind": "database",
+      "node": "Tickets",
+      "parent": "Harbour cloud",
+      "technology": "PostgreSQL"
+     }
+    ],
+    "notes": [
+     "Illustrative ferry tickets."
+    ],
+    "parameters": {}
+   },
+   "family": "architecture",
+   "group": "graphs",
+   "id": "c4-deployment",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "c4-deployment",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each node appears once.",
+     "Every parent is a node of the rows.",
+     "No node is below itself.",
+     "Only nodes carry others.",
+     "Every part of the system runs on a node.",
+     "Links join parts of the system and appear once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "links": {
+       "description": "How the parts talk.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "description": "What for.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "source": {
+          "description": "Who uses the other.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "target": {
+          "description": "What is used.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "technology": {
+          "description": "How, such as HTTPS.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target",
+         "label"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "description": {
+        "description": "What it does.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       "kind": {
+        "description": "A node carries others; containers, databases and queues are parts of the system.",
+        "enum": [
+         "node",
+         "container",
+         "database",
+         "queue"
+        ],
+        "type": "string"
+       },
+       "label": {
+        "description": "The text in the drawing; without it, the node.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "node": {
+        "description": "Its name; label can repeat.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The node it is on, if any.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "technology": {
+        "description": "What it is built with or runs.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "node",
+       "kind"
+      ],
+      "type": "object"
+     },
+     "maxItems": 200,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "description",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "technology",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Forest (nodes as rows)"
+   },
+   "name": "C4 Deployment",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/architecture/c4-deployment",
+   "semantics": {
+    "avoidWhen": [
+     "Only the parts matter; use the containers."
+    ],
+    "purpose": "Show on which nodes the parts of a system run.",
+    "recommendWhen": [
+     "Operation of a system is explained in terms of its containers."
+    ],
+    "relations": [
+     "One row is one node or part.",
+     "A part stands inside the node it runs on."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/c4-deployment.yaml",
    "status": "draft"
   },
   {
@@ -38635,6 +39397,235 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<commit, branch, merges?, tag?>>",
+    "primaryModel": "graphs",
+    "reason": "Ordered commits; the origins of the branches are declared.",
+    "requiredRoles": [
+     "commit",
+     "branch"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "branches": [
+      {
+       "branch": "develop",
+       "from": "main"
+      },
+      {
+       "branch": "feature/export",
+       "from": "develop"
+      },
+      {
+       "branch": "hotfix",
+       "from": "main"
+      }
+     ]
+    },
+    "data": [
+     {
+      "branch": "main",
+      "commit": "Start",
+      "tag": "1.0"
+     },
+     {
+      "branch": "develop",
+      "commit": "New theme"
+     },
+     {
+      "branch": "feature/export",
+      "commit": "Export PDF"
+     },
+     {
+      "branch": "feature/export",
+      "commit": "Export PNG"
+     },
+     {
+      "branch": "develop",
+      "commit": "Take in export",
+      "merges": "feature/export"
+     },
+     {
+      "branch": "hotfix",
+      "commit": "Fix crash"
+     },
+     {
+      "branch": "main",
+      "commit": "Take in fix",
+      "merges": "hotfix",
+      "tag": "1.0.1"
+     },
+     {
+      "branch": "main",
+      "commit": "Release",
+      "merges": "develop",
+      "tag": "1.1"
+     }
+    ],
+    "notes": [
+     "Illustrative history."
+    ],
+    "parameters": {}
+   },
+   "family": "version-history",
+   "group": "graphs",
+   "id": "commit-history",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "commit-history",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each commit appears once.",
+     "branches lists every branch but that of the first row, once.",
+     "A branch leaves and merges only branches that have a commit already.",
+     "No branch merges itself."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "branches": {
+       "description": "Where the branches begin. The branch of the first row is the main one and isn't listed.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "branch": {
+          "description": "The new branch.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+          "type": "string"
+         },
+         "from": {
+          "description": "The branch it leaves, at the last commit before its own first one.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "branch",
+         "from"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "branch": {
+        "description": "The branch it is on: letters, digits and . _ / -.",
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+        "type": "string"
+       },
+       "commit": {
+        "description": "The commit, such as its number or subject.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "merges": {
+        "description": "The branch it brings in, if it is a merge.",
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+        "type": "string"
+       },
+       "tag": {
+        "description": "A tag on it, such as a version.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "commit",
+       "branch"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "branch",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "commit",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "merges",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "tag",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Commit History",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/version-history/commit-history",
+   "semantics": {
+    "avoidWhen": [
+     "The real history is long; show a section of it."
+    ],
+    "purpose": "Show how the branches of a repository part and meet.",
+    "recommendWhen": [
+     "A way of working with branches is explained."
+    ],
+    "relations": [
+     "One row is one commit.",
+     "The order of the rows is the order in time."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/commit-history.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<component, interface, role>>",
     "primaryModel": "graphs",
@@ -39092,6 +40083,214 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/control-flow.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<domain, item>>",
+    "primaryModel": "role-structured",
+    "reason": "Items in five fixed domains.",
+    "requiredRoles": [
+     "domain",
+     "item"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "moves": [
+      {
+       "label": "stabilise",
+       "source": "chaotic",
+       "target": "complex"
+      },
+      {
+       "label": "patterns emerge",
+       "source": "complex",
+       "target": "complicated"
+      }
+     ]
+    },
+    "data": [
+     {
+      "domain": "clear",
+      "item": "Password reset"
+     },
+     {
+      "domain": "clear",
+      "item": "Checklist"
+     },
+     {
+      "domain": "complicated",
+      "item": "Data migration"
+     },
+     {
+      "domain": "complex",
+      "item": "New market"
+     },
+     {
+      "domain": "complex",
+      "item": "Price trial"
+     },
+     {
+      "domain": "chaotic",
+      "item": "Site outage"
+     },
+     {
+      "domain": "confusion",
+      "item": "Unclear owner"
+     }
+    ],
+    "notes": [
+     "Illustrative situations."
+    ],
+    "parameters": {}
+   },
+   "family": "cynefin",
+   "group": "role-structured",
+   "id": "cynefin-context-framework",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "cynefin-context-framework",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each situation appears once.",
+     "A move leads to another domain, and each appears once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "moves": {
+       "description": "How situations move between the domains.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "description": "What moves them.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "source": {
+          "description": "The domain before.",
+          "enum": [
+           "clear",
+           "complicated",
+           "complex",
+           "chaotic",
+           "confusion"
+          ],
+          "type": "string"
+         },
+         "target": {
+          "description": "The domain after.",
+          "enum": [
+           "clear",
+           "complicated",
+           "complex",
+           "chaotic",
+           "confusion"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "domain": {
+        "description": "clear: everyone sees the cause. complicated: experts find it. complex: it shows only afterwards. chaotic: there is none to see. confusion: nobody knows which of these it is.",
+        "enum": [
+         "clear",
+         "complicated",
+         "complex",
+         "chaotic",
+         "confusion"
+        ],
+        "type": "string"
+       },
+       "item": {
+        "description": "The situation.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "domain",
+       "item"
+      ],
+      "type": "object"
+     },
+     "maxItems": 60,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "domain",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "item",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Cynefin Context Framework",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/cynefin/cynefin-context-framework",
+   "semantics": {
+    "avoidWhen": [
+     "Situations have measured values; use a scatter plot."
+    ],
+    "purpose": "Sort situations by how well cause and effect are understood.",
+    "recommendWhen": [
+     "A team agrees how to act in different situations."
+    ],
+    "relations": [
+     "One row is one situation.",
+     "A situation is in one domain."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/cynefin-context-framework.yaml",
    "status": "draft"
   },
   {
@@ -39588,6 +40787,535 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, label?>>",
+    "primaryModel": "graphs",
+    "reason": "Relations; the layers of the elements are declared.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "elements": [
+      {
+       "element": "Reading for all",
+       "kind": "goal",
+       "layer": "motivation"
+      },
+      {
+       "element": "Member",
+       "kind": "actor",
+       "layer": "business"
+      },
+      {
+       "element": "Lending",
+       "kind": "service",
+       "layer": "business"
+      },
+      {
+       "element": "Reserve and collect",
+       "kind": "process",
+       "layer": "business"
+      },
+      {
+       "element": "Search",
+       "kind": "service",
+       "layer": "application"
+      },
+      {
+       "element": "Catalogue",
+       "kind": "component",
+       "layer": "application"
+      },
+      {
+       "element": "Library server",
+       "kind": "node",
+       "layer": "technology"
+      }
+     ]
+    },
+    "data": [
+     {
+      "label": "realises",
+      "source": "Lending",
+      "target": "Reading for all"
+     },
+     {
+      "label": "uses",
+      "source": "Member",
+      "target": "Lending"
+     },
+     {
+      "label": "realises",
+      "source": "Reserve and collect",
+      "target": "Lending"
+     },
+     {
+      "label": "serves",
+      "source": "Search",
+      "target": "Reserve and collect"
+     },
+     {
+      "label": "realises",
+      "source": "Catalogue",
+      "target": "Search"
+     },
+     {
+      "label": "carries",
+      "source": "Library server",
+      "target": "Catalogue"
+     }
+    ],
+    "notes": [
+     "Illustrative library."
+    ],
+    "parameters": {}
+   },
+   "family": "architecture",
+   "group": "graphs",
+   "id": "enterprise-architecture",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "enterprise-architecture",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each relation appears once.",
+     "elements lists each one once, and every source and target.",
+     "The kind belongs to the layer: motivation: stakeholder, goal, requirement; business: actor, role, process, service, object; application: component, service, data-object; technology: node, device, service, artifact."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "elements": {
+       "description": "Every element with its layer and kind.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "element": {
+          "description": "Its name, as the rows use it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "kind": {
+          "description": "What it is within its layer.",
+          "enum": [
+           "actor",
+           "artifact",
+           "component",
+           "data-object",
+           "device",
+           "goal",
+           "node",
+           "object",
+           "process",
+           "requirement",
+           "role",
+           "service",
+           "stakeholder"
+          ],
+          "type": "string"
+         },
+         "layer": {
+          "description": "The layer it is in. The layers are drawn in this order.",
+          "enum": [
+           "motivation",
+           "business",
+           "application",
+           "technology"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "element",
+         "layer",
+         "kind"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "elements"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "What the relation means, such as serves or realises.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "source": {
+        "description": "The element the relation starts at.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The other element.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Enterprise Architecture",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/architecture/enterprise-architecture",
+   "semantics": {
+    "avoidWhen": [
+     "Only one system matters; use its containers."
+    ],
+    "purpose": "Show how goals, work, applications and technology support each other.",
+    "recommendWhen": [
+     "It is explained why a system exists and what carries it."
+    ],
+    "relations": [
+     "One row is one relation between two elements.",
+     "Each element is in one layer."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/enterprise-architecture.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<owner, attribute, kind?>>",
+    "primaryModel": "graphs",
+    "reason": "Attributes as rows; relationships are declared beside them.",
+    "requiredRoles": [
+     "owner",
+     "attribute"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "relationships": [
+      {
+       "relationship": "learns",
+       "source": "Student",
+       "sourceCount": "N",
+       "target": "Instrument",
+       "targetCount": "M"
+      },
+      {
+       "relationship": "attends",
+       "source": "Student",
+       "sourceCount": "1",
+       "target": "Lesson",
+       "targetCount": "N"
+      }
+     ],
+     "weak": [
+      "Lesson"
+     ]
+    },
+    "data": [
+     {
+      "attribute": "Number",
+      "kind": "key",
+      "owner": "Student"
+     },
+     {
+      "attribute": "Name",
+      "owner": "Student"
+     },
+     {
+      "attribute": "Telephone",
+      "kind": "multivalued",
+      "owner": "Student"
+     },
+     {
+      "attribute": "Age",
+      "kind": "derived",
+      "owner": "Student"
+     },
+     {
+      "attribute": "Name",
+      "kind": "key",
+      "owner": "Instrument"
+     },
+     {
+      "attribute": "Since",
+      "owner": "learns"
+     },
+     {
+      "attribute": "Date",
+      "kind": "key",
+      "owner": "Lesson"
+     }
+    ],
+    "notes": [
+     "Illustrative music school."
+    ],
+    "parameters": {}
+   },
+   "family": "entity-relationship",
+   "group": "graphs",
+   "id": "entity-relationship-chen",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "entity-relationship-chen",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "An owner has each attribute once.",
+     "Each relationship is declared once and is not named like an entity.",
+     "Every owner is an entity or a relationship, and every entity takes part in a relationship.",
+     "weak lists entities of the relationships."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "relationships": {
+       "description": "How the entities relate.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "relationship": {
+          "description": "Its name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "source": {
+          "description": "One entity.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "sourceCount": {
+          "description": "How many of the source take part: 1, or N or M for many.",
+          "enum": [
+           "1",
+           "N",
+           "M"
+          ],
+          "type": "string"
+         },
+         "target": {
+          "description": "The other entity.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "targetCount": {
+          "description": "How many of the target take part: 1, or N or M for many.",
+          "enum": [
+           "1",
+           "N",
+           "M"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "relationship",
+         "source",
+         "target",
+         "sourceCount",
+         "targetCount"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      },
+      "weak": {
+       "description": "Entities that exist only with another one.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "relationships"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "attribute": {
+        "description": "The attribute.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "kind": {
+        "description": "key: it identifies the entity. multivalued: there can be several. derived: it follows from others. plain if left out.",
+        "enum": [
+         "plain",
+         "key",
+         "multivalued",
+         "derived"
+        ],
+        "type": "string"
+       },
+       "owner": {
+        "description": "The entity or relationship it belongs to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "owner",
+       "attribute"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "attribute",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "owner",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record> with declared relationships"
+   },
+   "name": "Entity Relationship Chen",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/entity-relationship/entity-relationship-chen",
+   "semantics": {
+    "avoidWhen": [
+     "Tables and keys are given; use crow's feet."
+    ],
+    "purpose": "Show entities, attributes and relationships of a subject before tables exist.",
+    "recommendWhen": [
+     "The concepts of a subject are agreed."
+    ],
+    "relations": [
+     "One row is one attribute of an entity or a relationship.",
+     "A relationship joins two entities."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/entity-relationship-chen.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<entity, attribute, type, key?>>",
     "primaryModel": "graphs",
     "reason": "A data dictionary; the relationships are declared beside it.",
@@ -40040,6 +41768,214 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/force-network.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<task, start, end?, section?, state?, critical?>>",
+    "primaryModel": "indexed-series",
+    "reason": "Tasks with their first and last day.",
+    "requiredRoles": [
+     "task",
+     "start"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "end": "2027-03-05",
+      "section": "Plan",
+      "start": "2027-03-01",
+      "state": "done",
+      "task": "Collect wishes"
+     },
+     {
+      "end": "2027-03-10",
+      "section": "Plan",
+      "start": "2027-03-08",
+      "state": "done",
+      "task": "Write the plan"
+     },
+     {
+      "section": "Plan",
+      "start": "2027-03-11",
+      "task": "Plan approved"
+     },
+     {
+      "critical": true,
+      "end": "2027-03-24",
+      "section": "Build",
+      "start": "2027-03-12",
+      "state": "active",
+      "task": "Hall"
+     },
+     {
+      "end": "2027-03-22",
+      "section": "Build",
+      "start": "2027-03-15",
+      "state": "open",
+      "task": "Texts"
+     },
+     {
+      "critical": true,
+      "end": "2027-03-26",
+      "section": "Open",
+      "start": "2027-03-25",
+      "task": "Trial day"
+     },
+     {
+      "section": "Open",
+      "start": "2027-03-27",
+      "task": "Opening"
+     }
+    ],
+    "notes": [
+     "Illustrative exhibition."
+    ],
+    "parameters": {}
+   },
+   "family": "timeline",
+   "group": "indexed-series",
+   "id": "gantt-task-schedule",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "gantt-task-schedule",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A section has each task once.",
+     "Every day exists, and no task ends before it starts.",
+     "Either every task has a section or none has.",
+     "The rows of a section follow one another."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "critical": {
+        "description": "Whether a delay would delay the whole plan.",
+        "type": "boolean"
+       },
+       "end": {
+        "description": "The last day. Without it, the row is a milestone on the day start.",
+        "format": "date",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "section": {
+        "description": "The part of the plan it belongs to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "start": {
+        "description": "The first day, as YYYY-MM-DD.",
+        "format": "date",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "state": {
+        "description": "How far it is.",
+        "enum": [
+         "done",
+         "active",
+         "open"
+        ],
+        "type": "string"
+       },
+       "task": {
+        "description": "What is done.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "task",
+       "start"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "critical",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "section",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "state",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "task",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Gantt Task Schedule",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/timeline/gantt-task-schedule",
+   "semantics": {
+    "avoidWhen": [
+     "Only the order matters; use a control flow."
+    ],
+    "purpose": "Show when the tasks of a plan begin and end.",
+    "recommendWhen": [
+     "The time plan of a project is agreed."
+    ],
+    "relations": [
+     "One row is one task or milestone.",
+     "A task covers all its days, the first and the last included."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/gantt-task-schedule.yaml",
    "status": "draft"
   },
   {
@@ -40660,6 +42596,179 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/kanban-workflow.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<node, field, value?, target?>>",
+    "primaryModel": "graphs",
+    "reason": "Fields as rows; a target is a pointer.",
+    "requiredRoles": [
+     "node",
+     "field"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "field": "first",
+      "node": "head",
+      "target": "A"
+     },
+     {
+      "field": "key",
+      "node": "A",
+      "value": "apple"
+     },
+     {
+      "field": "next",
+      "node": "A",
+      "target": "B"
+     },
+     {
+      "field": "key",
+      "node": "B",
+      "value": "kiwi"
+     },
+     {
+      "field": "next",
+      "node": "B",
+      "target": "C"
+     },
+     {
+      "field": "key",
+      "node": "C",
+      "value": "pear"
+     },
+     {
+      "field": "next",
+      "node": "C"
+     }
+    ],
+    "notes": [
+     "Illustrative linked list."
+    ],
+    "parameters": {}
+   },
+   "family": "linked-structure",
+   "group": "graphs",
+   "id": "linked-data-structure",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "graphviz",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "linked-data-structure",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A record has each field once.",
+     "A field has a value or a target, not both. Without either, it points nowhere.",
+     "Every target is a record of the rows."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "field": {
+        "description": "Its field.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "node": {
+        "description": "The record.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The record it points to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "value": {
+        "description": "What the field holds.",
+        "type": [
+         "string",
+         "number",
+         "boolean"
+        ]
+       }
+      },
+      "required": [
+       "node",
+       "field"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "field",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "value",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Linked Data Structure",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/linked-structure/linked-data-structure",
+   "semantics": {
+    "avoidWhen": [
+     "Classes matter, not single records; use a class diagram."
+    ],
+    "purpose": "Show records in memory and what their pointers point to.",
+    "recommendWhen": [
+     "A list, a tree or a table of a program is explained."
+    ],
+    "relations": [
+     "One row is one field of a record.",
+     "A field holds a value or points to a record."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/linked-data-structure.yaml",
    "status": "draft"
   },
   {
@@ -41301,6 +43410,162 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/object-instance.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<period, event, section?>>",
+    "primaryModel": "indexed-series",
+    "reason": "Events in ordered periods.",
+    "requiredRoles": [
+     "period",
+     "event"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "event": "Club meets in a garage",
+      "period": "1998",
+      "section": "Founding"
+     },
+     {
+      "event": "Land donated",
+      "period": "2003",
+      "section": "Founding"
+     },
+     {
+      "event": "First concert",
+      "period": "2003",
+      "section": "Founding"
+     },
+     {
+      "event": "Dome built",
+      "period": "2006",
+      "section": "Building"
+     },
+     {
+      "event": "Telescope installed",
+      "period": "2008",
+      "section": "Building"
+     },
+     {
+      "event": "School programme",
+      "period": "2014",
+      "section": "Growing"
+     }
+    ],
+    "notes": [
+     "Illustrative observatory."
+    ],
+    "parameters": {}
+   },
+   "family": "timeline",
+   "group": "indexed-series",
+   "id": "ordered-event-timeline",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "ordered-event-timeline",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The events of a period follow one another.",
+     "The periods of a section follow one another.",
+     "A period has each event once.",
+     "Either every event has a section or none has."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "event": {
+        "description": "What happened.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "period": {
+        "description": "When it happened, such as 1998 or Morning.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "section": {
+        "description": "The larger part the period belongs to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "period",
+       "event"
+      ],
+      "type": "object"
+     },
+     "maxItems": 200,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "event",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "section",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Ordered Event Timeline",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/timeline/ordered-event-timeline",
+   "semantics": {
+    "avoidWhen": [
+     "The distance in time matters; use a time axis."
+    ],
+    "purpose": "Show what happened in which period, in order.",
+    "recommendWhen": [
+     "A story or a history is told."
+    ],
+    "relations": [
+     "One row is one event.",
+     "The periods follow the order of the rows; their distance has no meaning."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/ordered-event-timeline.yaml",
    "status": "draft"
   },
   {
@@ -41983,6 +44248,246 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<event, period>>",
+    "primaryModel": "indexed-series",
+    "reason": "Events in ordered periods; links are declared.",
+    "requiredRoles": [
+     "event",
+     "period"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "links": [
+      {
+       "source": "First preview",
+       "target": "Plugins"
+      },
+      {
+       "source": "Plugins",
+       "target": "Stable version"
+      },
+      {
+       "source": "Plugins",
+       "target": "Language server"
+      },
+      {
+       "source": "Stable version",
+       "target": "Themes"
+      },
+      {
+       "source": "Themes",
+       "target": "Tablet app"
+      },
+      {
+       "source": "Themes",
+       "target": "New core"
+      },
+      {
+       "source": "Language server",
+       "target": "New core"
+      }
+     ],
+     "periods": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ]
+    },
+    "data": [
+     {
+      "event": "First preview",
+      "period": "2023"
+     },
+     {
+      "event": "Plugins",
+      "period": "2023"
+     },
+     {
+      "event": "Stable version",
+      "period": "2024"
+     },
+     {
+      "event": "Language server",
+      "period": "2024"
+     },
+     {
+      "event": "Themes",
+      "period": "2025"
+     },
+     {
+      "event": "Tablet app",
+      "period": "2025"
+     },
+     {
+      "event": "New core",
+      "period": "2026"
+     }
+    ],
+    "notes": [
+     "Illustrative releases."
+    ],
+    "parameters": {}
+   },
+   "family": "timeline",
+   "group": "indexed-series",
+   "id": "rank-constrained-event-timeline",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "graphviz",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "rank-constrained-event-timeline",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each event appears once.",
+     "periods lists every period of the rows.",
+     "Links name events of the rows and appear once.",
+     "No link leads back to an earlier period."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "links": {
+       "description": "Which event led to which.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "source": {
+          "description": "The earlier event.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "target": {
+          "description": "The later one.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      },
+      "periods": {
+       "description": "The periods in their order. Without it, they appear in the order of the rows.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 64,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "event": {
+        "description": "What happened.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "period": {
+        "description": "When it happened.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "event",
+       "period"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "event",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "period",
+      "order": "periods",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
+    "sourceShape": "List<Record> with declared links"
+   },
+   "name": "Rank Constrained Event Timeline",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/timeline/rank-constrained-event-timeline",
+   "semantics": {
+    "avoidWhen": [
+     "Events have no links; use an ordered timeline."
+    ],
+    "purpose": "Show which event led to which, along ordered periods.",
+    "recommendWhen": [
+     "Events depend on each other across several periods."
+    ],
+    "relations": [
+     "One row is one event.",
+     "The events of one period stand side by side.",
+     "Their distance has no meaning."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/rank-constrained-event-timeline.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, label?>>",
     "primaryModel": "graphs",
@@ -42249,6 +44754,260 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/rank-constrained-network.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<node, port, side?>>",
+    "primaryModel": "graphs",
+    "reason": "Ports as rows; the links are declared.",
+    "requiredRoles": [
+     "node",
+     "port"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "links": [
+      {
+       "source": "Microphone",
+       "sourcePort": "signal",
+       "target": "Channel",
+       "targetPort": "input"
+      },
+      {
+       "source": "Channel",
+       "sourcePort": "fader",
+       "target": "Mixer",
+       "targetPort": "A"
+      },
+      {
+       "source": "Channel",
+       "sourcePort": "aux",
+       "target": "Reverb",
+       "targetPort": "send"
+      },
+      {
+       "source": "Reverb",
+       "sourcePort": "return",
+       "target": "Mixer",
+       "targetPort": "B"
+      }
+     ]
+    },
+    "data": [
+     {
+      "node": "Microphone",
+      "port": "signal",
+      "side": "out"
+     },
+     {
+      "node": "Channel",
+      "port": "input",
+      "side": "in"
+     },
+     {
+      "node": "Channel",
+      "port": "fader",
+      "side": "out"
+     },
+     {
+      "node": "Channel",
+      "port": "aux",
+      "side": "out"
+     },
+     {
+      "node": "Reverb",
+      "port": "send",
+      "side": "in"
+     },
+     {
+      "node": "Reverb",
+      "port": "return",
+      "side": "out"
+     },
+     {
+      "node": "Mixer",
+      "port": "A",
+      "side": "in"
+     },
+     {
+      "node": "Mixer",
+      "port": "B",
+      "side": "in"
+     }
+    ],
+    "notes": [
+     "Illustrative mixing desk."
+    ],
+    "parameters": {}
+   },
+   "family": "component-diagram",
+   "group": "graphs",
+   "id": "record-port-network",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "graphviz",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "record-port-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A device has each port once.",
+     "Links name ports of the rows and appear once.",
+     "No link leaves a port of the side in, or reaches one of the side out."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "links": {
+       "description": "Which ports are joined.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "description": "What it carries.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+         },
+         "source": {
+          "description": "The device the link leaves.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "sourcePort": {
+          "description": "Its port.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "target": {
+          "description": "The device it reaches.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "targetPort": {
+          "description": "Its port.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "sourcePort",
+         "target",
+         "targetPort"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [
+      "links"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "node": {
+        "description": "The device or record.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "port": {
+        "description": "The port or field.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "side": {
+        "description": "Where it is: in on the left, out on the right.",
+        "enum": [
+         "in",
+         "out"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "node",
+       "port"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "port",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "side",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record> with declared links"
+   },
+   "name": "Record Port Network",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/component-diagram/record-port-network",
+   "semantics": {
+    "avoidWhen": [
+     "Ports do not matter; use a clustered network."
+    ],
+    "purpose": "Show devices with named ports and which are wired to which.",
+    "recommendWhen": [
+     "It matters where a cable or a value goes in and out."
+    ],
+    "relations": [
+     "One row is one port of a device.",
+     "A link joins two ports."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/record-port-network.yaml",
    "status": "draft"
   },
   {
@@ -42795,6 +45554,199 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<signal, time, state>>",
+    "primaryModel": "indexed-series",
+    "reason": "Changes of state on a common axis.",
+    "requiredRoles": [
+     "signal",
+     "time",
+     "state"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "end": 15,
+     "unit": "seconds"
+    },
+    "data": [
+     {
+      "signal": "Button",
+      "state": "Released",
+      "time": 0
+     },
+     {
+      "signal": "Button",
+      "state": "Pressed",
+      "time": 5
+     },
+     {
+      "signal": "Button",
+      "state": "Released",
+      "time": 7
+     },
+     {
+      "signal": "Chime",
+      "state": "Silent",
+      "time": 0
+     },
+     {
+      "signal": "Chime",
+      "state": "Ringing",
+      "time": 5
+     },
+     {
+      "signal": "Chime",
+      "state": "Silent",
+      "time": 12
+     },
+     {
+      "signal": "Light",
+      "state": "Off",
+      "time": 0
+     },
+     {
+      "signal": "Light",
+      "state": "On",
+      "time": 6
+     }
+    ],
+    "notes": [
+     "Illustrative door bell."
+    ],
+    "parameters": {}
+   },
+   "family": "state-timing",
+   "group": "indexed-series",
+   "id": "state-timing-traces",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "state-timing-traces",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A signal changes once at a time.",
+     "The changes of a signal are in order of time.",
+     "Every signal has a state from the first moment on.",
+     "No change is after the end."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "end": {
+       "description": "When the drawing ends; without it, at the last change.",
+       "maximum": 1000000000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "unit": {
+       "description": "The unit of time, such as seconds.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]+$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "signal": {
+        "description": "What changes.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "state": {
+        "description": "The state from then on.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "time": {
+        "description": "When, counted from the start in the unit of the context.",
+        "maximum": 1000000000,
+        "minimum": 0,
+        "type": "integer"
+       }
+      },
+      "required": [
+       "signal",
+       "time",
+       "state"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "signal",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "state",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "time",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "State Timing Traces",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/state-timing/state-timing-traces",
+   "semantics": {
+    "avoidWhen": [
+     "Only the possible changes matter; use a state diagram."
+    ],
+    "purpose": "Show which state several things have at the same time.",
+    "recommendWhen": [
+     "The timing between devices or programs is explained."
+    ],
+    "relations": [
+     "One row is one change.",
+     "A state lasts until the next change of the same signal."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/state-timing-traces.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, event?, guard?, action?>>",
     "primaryModel": "graphs",
@@ -43268,6 +46220,195 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/swimlane-process.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<match, next?, first?, second?, winner?, score?>>",
+    "primaryModel": "trees",
+    "reason": "Matches with the one that follows.",
+    "requiredRoles": [
+     "match"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "first": "Otters",
+      "match": "Semi-final 1",
+      "next": "Final",
+      "score": "3–1",
+      "second": "Comets",
+      "winner": "Otters"
+     },
+     {
+      "first": "Owls",
+      "match": "Semi-final 2",
+      "next": "Final",
+      "score": "2–0",
+      "second": "Foxes",
+      "winner": "Foxes"
+     },
+     {
+      "first": "Otters",
+      "match": "Final",
+      "score": "1–2",
+      "second": "Foxes",
+      "winner": "Foxes"
+     }
+    ],
+    "notes": [
+     "Illustrative cup."
+    ],
+    "parameters": {}
+   },
+   "family": "tournament",
+   "group": "trees",
+   "id": "tournament-bracket",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "graphviz",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "tournament-bracket",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each match appears once.",
+     "Exactly one match has no next.",
+     "Every next is a match of the rows.",
+     "No match follows itself.",
+     "At most two matches lead to the same one.",
+     "The winner is one of the two sides.",
+     "A side that is known in a match with earlier ones won one of them, if both are decided."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "first": {
+        "description": "One side, if it is known.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "match": {
+        "description": "The match, such as Final. It has to be unique.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "next": {
+        "description": "The match its winner plays in; the final has none.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "score": {
+        "description": "The result, such as 3–1.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "second": {
+        "description": "The other side.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "winner": {
+        "description": "Who won.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "match"
+      ],
+      "type": "object"
+     },
+     "maxItems": 255,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "first",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "match",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "next",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "score",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "second",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "winner",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Tree (matches as rows)"
+   },
+   "name": "Tournament Bracket",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/tournament/tournament-bracket",
+   "semantics": {
+    "avoidWhen": [
+     "Everyone plays everyone; use a matrix."
+    ],
+    "purpose": "Show who met whom in a knock-out tournament and who won.",
+    "recommendWhen": [
+     "A tournament is planned or its result shown."
+    ],
+    "relations": [
+     "One row is one match.",
+     "The winner of a match plays in the next one."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/tournament-bracket.yaml",
    "status": "draft"
   },
   {
@@ -44014,6 +47155,431 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/user-journey.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<sets, size, label?>>",
+    "primaryModel": "role-structured",
+    "reason": "Sizes of sets and of what they share.",
+    "requiredRoles": [
+     "sets",
+     "size"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "sets": [
+       "Spanish"
+      ],
+      "size": 12
+     },
+     {
+      "sets": [
+       "Arabic"
+      ],
+      "size": 8
+     },
+     {
+      "sets": [
+       "Sign language"
+      ],
+      "size": 5
+     },
+     {
+      "label": "Noor, Sam",
+      "sets": [
+       "Spanish",
+       "Arabic"
+      ],
+      "size": 3
+     },
+     {
+      "label": "Ada, Ivy",
+      "sets": [
+       "Spanish",
+       "Sign language"
+      ],
+      "size": 3
+     },
+     {
+      "label": "Omar",
+      "sets": [
+       "Arabic",
+       "Sign language"
+      ],
+      "size": 2
+     },
+     {
+      "label": "Lina",
+      "sets": [
+       "Spanish",
+       "Arabic",
+       "Sign language"
+      ],
+      "size": 1
+     }
+    ],
+    "notes": [
+     "Illustrative volunteers."
+    ],
+    "parameters": {}
+   },
+   "family": "venn",
+   "group": "role-structured",
+   "id": "venn-membership-regions",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "venn-membership-regions",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Two or three rows name a single set.",
+     "Each combination of sets appears once and names sets of the rows.",
+     "Three sets overlap only where every two of them do.",
+     "No overlap is larger than what contains it."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The text in the region; without it, the name of the set.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "sets": {
+        "description": "One set, or the sets that share the region.",
+        "items": {
+         "maxLength": 200,
+         "minLength": 1,
+         "pattern": "^[^\\r\\n]+$",
+         "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+       },
+       "size": {
+        "description": "How much is in it. For a set, all of it; for an overlap, everything the sets share.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "sets",
+       "size"
+      ],
+      "type": "object"
+     },
+     "maxItems": 7,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sets",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "size",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Venn Membership Regions",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/venn/venn-membership-regions",
+   "semantics": {
+    "avoidWhen": [
+     "There are more than three sets; use a matrix."
+    ],
+    "purpose": "Show what two or three sets have in common.",
+    "recommendWhen": [
+     "Two or three groups overlap."
+    ],
+    "relations": [
+     "One row is one region: a set, or what the named sets share.",
+     "The size of a circle and an overlap follows its value."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/venn-membership-regions.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<component, visibility, evolution, kind?, evolvesTo?>>",
+    "primaryModel": "role-structured",
+    "reason": "Judged positions; the links are declared.",
+    "requiredRoles": [
+     "component",
+     "visibility",
+     "evolution"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "links": [
+      {
+       "source": "Rider",
+       "target": "Ride app"
+      },
+      {
+       "source": "Rider",
+       "target": "Bikes"
+      },
+      {
+       "source": "Bikes",
+       "target": "Smart locks"
+      },
+      {
+       "source": "Ride app",
+       "target": "Payment"
+      },
+      {
+       "source": "Ride app",
+       "target": "Hosting"
+      }
+     ]
+    },
+    "data": [
+     {
+      "component": "Rider",
+      "evolution": 0.62,
+      "kind": "anchor",
+      "visibility": 0.95
+     },
+     {
+      "component": "Ride app",
+      "evolution": 0.52,
+      "visibility": 0.8
+     },
+     {
+      "component": "Bikes",
+      "evolution": 0.72,
+      "visibility": 0.62
+     },
+     {
+      "component": "Smart locks",
+      "evolution": 0.28,
+      "evolvesTo": 0.6,
+      "visibility": 0.45
+     },
+     {
+      "component": "Payment",
+      "evolution": 0.88,
+      "visibility": 0.5
+     },
+     {
+      "component": "Hosting",
+      "evolution": 0.93,
+      "visibility": 0.2
+     }
+    ],
+    "notes": [
+     "Illustrative judgement."
+    ],
+    "parameters": {}
+   },
+   "family": "wardley",
+   "group": "role-structured",
+   "id": "wardley-map",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "wardley-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each part appears once.",
+     "There is at least one anchor.",
+     "A part evolves to the right.",
+     "Links name parts of the rows and appear once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "links": {
+       "description": "What needs what.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "source": {
+          "description": "The part that needs the other.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "target": {
+          "description": "What it needs.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "component": {
+        "description": "The part or the user.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "evolution": {
+        "description": "How mature it is, from 0 (new) to 1 (a commodity).",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       },
+       "evolvesTo": {
+        "description": "How mature it will be.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       },
+       "kind": {
+        "description": "anchor: the user or need the map starts from. component if left out.",
+        "enum": [
+         "anchor",
+         "component"
+        ],
+        "type": "string"
+       },
+       "visibility": {
+        "description": "How close it is to the user, from 0 to 1.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "component",
+       "visibility",
+       "evolution"
+      ],
+      "type": "object"
+     },
+     "maxItems": 100,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "evolution",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "evolvesTo",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "visibility",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Wardley Map",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/wardley/wardley-map",
+   "semantics": {
+    "avoidWhen": [
+     "The positions are measured values; use a scatter plot."
+    ],
+    "purpose": "Show what a service needs, how visible each part is and how mature.",
+    "recommendWhen": [
+     "A strategy is discussed."
+    ],
+    "relations": [
+     "One row is one part.",
+     "Upwards is closer to the user, to the right is more mature."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/wardley-map.yaml",
    "status": "draft"
   },
   {

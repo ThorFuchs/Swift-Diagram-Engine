@@ -1,0 +1,16 @@
+{%- comment -%}
+indexed-series/timeline/gantt-task-schedule → Mermaid Gantt chart. The last day belongs to the task.
+{%- endcomment -%}
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %Y-%m-%d
+    todayMarker off
+    inclusiveEndDates
+{%- assign section = "" -%}
+{%- for row in data %}
+    {%- if row.section and row.section != section %}
+    section {{ row.section | mermaid_text }}
+        {%- assign section = row.section -%}
+    {%- endif %}
+    {{ row.task | mermaid_text }} :{% if row.critical %}crit, {% endif %}{% case row.state %}{% when "done" %}done, {% when "active" %}active, {% endcase %}{% unless row.end %}milestone, {% endunless %}t{{ forloop.index0 }}, {{ row.start }}, {{ row.end | default: "0d" }}
+{%- endfor %}
