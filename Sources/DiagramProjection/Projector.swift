@@ -90,7 +90,7 @@ public struct Projector: Sendable {
     }
 
     /// The bundled catalogue and recipes with the candidate themes of
-    /// Swift-DesignTokens.
+    /// Swift-Styles.
     public static func bundled() throws -> Projector {
         try Projector(catalog: .bundled(), recipes: .bundled(), resolver: .candidate(), bindings: .candidate())
     }

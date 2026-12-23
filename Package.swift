@@ -18,7 +18,7 @@ import PackageDescription
 //   layer: taxonomy (model/family/profile), specimens with their JSON
 //   Schemas, and payload validation. Its YAML sources live in `catalog/`;
 //   `tools/build_swift_resources.py` projects them into JSON resources. It
-//   links no engine; style tokens come from Swift-DesignTokens.
+//   links no engine; style tokens come from Swift-Styles.
 // - `DiagramProjection` projects a catalogue specimen onto an engine's native
 //   source with a Liquid recipe (Swift-Liquid) and returns the
 //   `DiagramRequest` that `DiagramEngines` renders. It links no engine.
@@ -40,7 +40,10 @@ import PackageDescription
 // The dependency graph of the family runs one way:
 //
 //   Swift-Fonts → Swift-Typography ─┐
-//                 Swift-Color ──────┴→ Swift-DesignTokens → Swift-DiagramKit → engines → Swift-Diagram-Engine
+//                 Swift-Color ──────┴→ Swift-Styles (DesignTokens) ─┬→ Swift-Diagram-Engine
+//   Swift-DiagramKit (no dependencies) → engines ───────────────────┘
+//
+// Of the engines only Swift-Composition-Graphics reads tokens itself, from the same Swift-Styles.
 let apple: [Platform] = [.macOS, .iOS, .visionOS]
 
 let package = Package(
@@ -56,11 +59,16 @@ let package = Package(
         .executable(name: "diagram-engine", targets: ["DiagramEngineCLI"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-DesignTokens.git", .upToNextMinor(from: "0.3.0")),
+        // The only provider of the module `DesignTokens`, which `DiagramCatalog` re-exports. The trait
+        // carries the published API: without it `Theme`, `TokenValue` and `resolve(context:)` are absent.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", .upToNextMinor(from: "0.1.0"),
+                 traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", .upToNextMinor(from: "1.14.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.1")),
+        // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
+        // second `DesignTokens` target into the graph, which SwiftPM refuses.
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.3")),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.3.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.2.0")),
@@ -68,7 +76,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.1")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.2.0")),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
@@ -112,7 +120,7 @@ let package = Package(
         ),
         .target(
             name: "DiagramCatalog",
-            dependencies: ["Diagrams", .product(name: "DesignTokens", package: "Swift-DesignTokens")],
+            dependencies: ["Diagrams", .product(name: "DesignTokens", package: "Swift-Styles")],
             resources: [.copy("Resources")]
         ),
         .target(

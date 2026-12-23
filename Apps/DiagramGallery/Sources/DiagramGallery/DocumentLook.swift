@@ -5,7 +5,7 @@ import DiagramProjection
 /// A design-token theme as the whole gallery draws with it.
 ///
 /// The engine resolves the theme (`editorial`, `midnight`, …) from
-/// Swift-DesignTokens into style roles and turns them into the document
+/// Swift-Styles into style roles and turns them into the document
 /// style of Swift-DiagramKit (``DiagramStyle``). A request that carries that
 /// style restyles raw Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2
 /// sources, the same way a projected catalogue specimen takes on the theme.

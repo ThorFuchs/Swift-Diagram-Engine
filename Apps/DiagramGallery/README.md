@@ -56,7 +56,7 @@ takes, so a change to the engine shows up here at once.
   confirmed in the toolbar, and switching between `editorial` and `midnight`
   changes the drawings, never the data. A failed edit keeps the last good
   drawing, marked out of date. Exports offer only what the drawing has.
-- **Styles.** The design-token themes of Swift-DesignTokens (today `editorial`
+- **Styles.** The design-token themes of Swift-Styles (today `editorial`
   and `midnight`), resolved by the engine into one document style: the font,
   ink, background, lines and palette, shown as tokens, and every engine's
   starter drawn with them side by side. The theme applies to the whole gallery

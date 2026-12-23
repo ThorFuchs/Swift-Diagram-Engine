@@ -1,0 +1,12 @@
+color	{"color":{"_0":{"alpha":1,"blue":0.3,"green":0.25,"red":0.2}}}
+dimension	{"dimension":{"_0":2}}
+number	{"number":{"_0":1.25}}
+font.default	{"font":{"_0":{"family":"inter","italic":false,"weight":400}}}
+font.boldItalic	{"font":{"_0":{"family":"liberation-sans","italic":true,"weight":700}}}
+paint.color	{"paint":{"_0":{"color":{"_0":{"alpha":1,"blue":0.3,"green":0.25,"red":0.2}}}}}
+paint.linearGradient	{"paint":{"_0":{"linearGradient":{"angle":90,"stops":[{"color":{"alpha":1,"blue":0.3,"green":0.25,"red":0.2},"offset":0},{"color":{"alpha":0.5,"blue":1,"green":1,"red":1},"offset":1}]}}}}
+paint.pattern	{"paint":{"_0":{"pattern":{"foreground":{"alpha":1,"blue":0.3,"green":0.25,"red":0.2},"id":"dots.fine"}}}}
+fontFamily	{"fontFamily":{"_0":"Liberation Sans"}}
+fontWeight	{"fontWeight":{"_0":600}}
+strokeStyle	{"strokeStyle":{"_0":"dashed"}}
+typography	{"typography":{"_0":{"fontFamily":"Source Sans 3","fontSize":16,"fontWeight":400,"letterSpacing":0.5,"lineHeight":1.25}}}

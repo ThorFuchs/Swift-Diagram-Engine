@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `DesignTokens` comes from Swift-Styles 0.1.x (trait `FontResolution`) instead
+  of Swift-DesignTokens. `DiagramCatalog` re-exports it as before; no public
+  declaration and no drawing changes. Needs Swift-DiagramKit 0.3.2 and
+  Swift-Composition-Graphics 0.2.x. A package graph can't contain both token
+  packages, so a host that links Swift-DesignTokens itself moves to
+  Swift-Styles with this update; see [Docs/StylesMigration.md](Docs/StylesMigration.md).
+
 ## 0.5.0 — 2026-12-22
 
 - Swift-Typography-Graphics 0.3.x (from 0.2.x): 16 of its 25 profiles draw with
