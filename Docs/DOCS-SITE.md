@@ -14,6 +14,7 @@ preview, marked as such, which is never published.
 | `gallery/drawings/`, `gallery/data/` | SVG, PDF and projected specifications | drawn by the documented commit |
 | `gallery/manifest.json` | each drawing's input, engine version, theme, size and files | the build |
 | `engines/` | every example of the gallery app, one page and one overview image per engine | drawn by the documented commit's `Apps/DiagramGallery` |
+| `types/` | every diagram type with its data roles, options, presentation settings and engines, one page per model | the resources of `DiagramCatalog` in the documented commit; left out for a commit without `realizations.json` |
 | `quickstart/`, `examples/` | output of the two programs; input files to download | `Examples/QuickStart`, fixtures |
 | `build-info.json` | version, commits, routes, platform states, dependencies | the build |
 

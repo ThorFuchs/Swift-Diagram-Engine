@@ -22,6 +22,8 @@
 - The catalogue covers the whole portfolio: a composition model with 29
   profiles, all 25 typography profiles, and records for Composition, Chart and
   Graph Graphics. 348 diagram types in all. `Profile.name` is the id as words.
+- Diagram Gallery and documentation site: a second way in, by diagram type. Each
+  type shows every engine's drawing, its data roles, options and presentation.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 
 ## 0.7.0 — 2026-12-23

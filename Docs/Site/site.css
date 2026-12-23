@@ -207,6 +207,15 @@ details > summary { cursor: pointer; font-weight: 600; color: var(--accent); pad
 .jump-list a:hover { border-color: var(--accent); }
 .chapter { padding-top: 28px; }
 .chapter .note { margin: -4px 0 14px; }
+.type h4 { font-size: 20px; margin: 0 0 4px; }
+.type { border-top: 1px solid var(--line); padding: 22px 0 6px; }
+.type > p { margin: 0 0 12px; }
+.type > p code { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.type > p .meta { color: var(--muted); }
+.type .tiles { margin-bottom: 14px; }
+.contract { margin: 0 0 18px; }
+.contract table { margin: 12px 0; background: var(--surface); }
+.contract td { min-width: 70px; }
 .tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); }
 .tiles a { border-radius: 10px; }
 .tiles img { padding: 8px; }
@@ -250,6 +259,7 @@ tr.wrong-row td, tr.wrong-row th { background: var(--fail-soft); }
 .modules a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--wash); text-decoration: none; color: var(--ink); }
 .modules a:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .modules strong { font-size: 18px; color: var(--accent); font-family: var(--mono); font-weight: 600; }
+.models strong { font-family: inherit; font-weight: 650; }
 .modules .abstract { color: var(--ink); }
 .modules .meta { font-size: 13px; color: var(--muted); margin-top: auto; }
 

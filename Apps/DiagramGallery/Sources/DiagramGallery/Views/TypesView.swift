@@ -472,7 +472,7 @@ private struct DocumentCards: View {
     }
 
     private func edit(_ change: (inout DiagramDocument) -> Void) {
-        var document = document
+        var document = self.document
         change(&document)
         model.projections.setDocument(document, of: specimen)
     }
@@ -497,7 +497,7 @@ private struct DocumentCards: View {
                             Text(name).font(.callout.monospaced())
                             Text(column?.kind?.rawValue.capitalized ?? "–")
                             Text(column?.unit ?? "–")
-                            Text(column?.order.map { $0.map { $0.stringValue ?? $0.description }.joined(separator: ", ") } ?? "–")
+                            Text(Self.order(of: column))
                                 .lineLimit(1)
                         }
                         .font(.callout)
@@ -522,6 +522,11 @@ private struct DocumentCards: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    private static func order(of column: DiagramDocument.Column?) -> String {
+        guard let order = column?.order else { return "–" }
+        return order.map { $0.stringValue ?? $0.description }.joined(separator: ", ")
     }
 
     /// Takes over the edited source once it reads; until then the last good

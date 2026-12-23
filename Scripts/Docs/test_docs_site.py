@@ -32,7 +32,7 @@ resolve = load('resolve_release', 'resolve-release.py')
 native = load('native_inputs', 'native.py')
 site = load('site', 'site.py')
 check = load('check_site', 'check-site.py')
-sheets = site.sheets
+sheets, diagram_types = site.sheets, site.diagram_types
 
 
 def release(tag, draft=False, prerelease=False, assets=()):
@@ -343,6 +343,26 @@ class Sheets(unittest.TestCase):
         (folder / 'd').unlink()
         with self.assertRaisesRegex(sheets.SheetError, 'demo/d is missing'):
             sheets.read_chapters(self.dir, 'demo')
+
+
+class DiagramTypes(unittest.TestCase):
+    def test_older_commit_has_no_types(self):
+        self.assertIsNone(diagram_types.read(tempfile.gettempdir()))
+
+    def test_every_type_and_its_contract(self):
+        models = diagram_types.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+        types = {t['id']: t for m in models for t in diagram_types.types_of(m)}
+        self.assertEqual(len(types), sum(len(diagram_types.types_of(m)) for m in models))
+        for model in models:
+            anchors = [t['anchor'] for t in diagram_types.types_of(model)]
+            self.assertEqual(len(set(anchors)), len(anchors), model['id'])
+        column = types['keyed-measures/bar/grouped-column']
+        self.assertTrue(diagram_types.is_drawn(column) and diagram_types.from_document(column))
+        settings = {n: (diagram_types.values(s), diagram_types.standard(s)) for n, s in diagram_types.presentation(column['specimen'])}
+        self.assertEqual(settings['legend'], ('true or false', 'true'))
+        for kind in types.values():
+            for name, schema in diagram_types.options(kind['specimen']) + diagram_types.presentation(kind['specimen']) if kind['specimen'] else []:
+                self.assertTrue(diagram_types.values(schema), f'{kind["id"]}: {name} has no schema')
 
 
 class Checks(unittest.TestCase):
