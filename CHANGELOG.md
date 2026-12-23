@@ -29,6 +29,9 @@
 - Diagram Gallery and documentation site: all 87 Composition originals instead
   of 54, 1,084 examples in all.
 - Recipes can use `style.gridColor` and `style.fontStack`.
+- The Observable Plot recipes for the categorical heatmap and the ranked bar
+  leave room for long row labels, which lost their first letters before. Drawings
+  with short labels stay the same.
 
 ## 0.6.0 — 2026-12-23
 

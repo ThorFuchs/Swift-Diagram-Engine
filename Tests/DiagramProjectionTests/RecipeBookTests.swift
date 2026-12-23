@@ -236,4 +236,31 @@ private let shared = Result { try Projector.bundled() }
         let (_, bare) = try await project("categorical-heatmap", "plot", parameters: ["showLegend": .bool(false)], data: cells)
         #expect(bare["height"] == .number(360))
     }
+
+    /// Observable Plot draws labels past the left margin without a warning, so
+    /// the recipe has to leave room for the longest one.
+    @Test func plotLeavesRoomForLongRowLabels() async throws {
+        func margin(heatmap label: String, width: Double = 640) async throws -> Double {
+            let cells: JSONValue = .array(["A", label].map {
+                .object(["row": .string($0), "column": .string("Q"), "value": .number(4)])
+            })
+            let (_, plot) = try await project("categorical-heatmap", "plot", parameters: ["width": .number(width)], data: cells)
+            return try #require(plot["marginLeft"]?.numberValue)
+        }
+        #expect(try await margin(heatmap: "B") == 60, "short labels keep the margin")
+        let size = try await project("categorical-heatmap", "plot").0.style.fontSize
+        #expect(try await margin(heatmap: "München") >= 7 * size * 0.65 + 9)
+        #expect(try await margin(heatmap: "Mecklenburg-Vorpommern") > margin(heatmap: "München"))
+        #expect(try await margin(heatmap: String(repeating: "n", count: 200)) == 320, "never more than half the width")
+        #expect(try await margin(heatmap: "München", width: 90) == 60)
+
+        func bar(_ label: String) async throws -> Double {
+            let rows: JSONValue = .array([.object(["category": .string(label), "value": .number(4)])])
+            let context: JSONValue = .object(["unit": .string("h"), "categoryOrder": .array([.string(label)])])
+            let (_, plot) = try await project("horizontal-ranked-bar", "plot", data: rows, context: context)
+            return try #require(plot["marginLeft"]?.numberValue)
+        }
+        #expect(try await bar("Delivery") >= 80)
+        #expect(try await bar("Customer support") > 16 * size * 0.65)
+    }
 }
