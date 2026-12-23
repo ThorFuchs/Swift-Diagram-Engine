@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-23
 
 - Requires Swift-Liquid 4 (4.0.2 or later) and Swift-JSON 2, so a host can use
   `DiagramProjection` next to other packages on Liquid 4, such as
