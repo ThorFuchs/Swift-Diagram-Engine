@@ -8,7 +8,7 @@
   (theme). It names no engine; `Projector.project(_:engine:)` draws the same
   document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
   The existing inputs stay valid and draw the same.
-- The catalogue says what every data field and parameter of its 170 specimens
+- The catalogue says what every data field and parameter of its 177 specimens
   means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
   `Specimen.Parameters.options` and `presentation`.
 - `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
@@ -35,6 +35,14 @@
   others. `Catalog.checkSemantics` takes the view's parameters for rules that
   relate settings to the data. `DataRole.Kind` has a new case `color`.
 - Recipes can turn `#RRGGBB` into components with the `srgb` filter.
+- Seven types of order and structure take data: control flow, state transition,
+  sequence, entity relationship, UML class, mindmap and work breakdown, with
+  Mermaid, PlantUML and Graphviz (15 recipes). The rows are links, messages,
+  members or nodes with their parent. Their rules are checked, with the new
+  kinds `cycle` and `unreachable`. With them, 42 types do.
+- Recipes for text languages have the filters `mermaid_text`, `plantuml_text`
+  and `dot_string`, which keep names from being read as syntax, and `alias`,
+  `endpoints` and `outline` for ids, links and trees.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 
 ## 0.7.0 — 2026-12-23

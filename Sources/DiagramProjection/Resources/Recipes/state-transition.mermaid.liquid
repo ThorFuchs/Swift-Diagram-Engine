@@ -1,0 +1,20 @@
+{%- comment -%}
+graphs/state-machine/state-transition → Mermaid state diagram.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+stateDiagram-v2
+    direction {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- for name in names %}
+    state "{{ name | mermaid_text }}" as s{{ forloop.index0 }}
+{%- endfor %}
+    [*] --> {{ context.initial | alias: "s", names }}
+{%- for row in data %}
+    {%- capture text -%}
+      {{ row.event | mermaid_text }}{% if row.guard %} [{{ row.guard | mermaid_text }}]{% endif %}{% if row.action %} / {{ row.action | mermaid_text }}{% endif %}
+    {%- endcapture -%}
+    {%- assign text = text | strip %}
+    {{ row.source | alias: "s", names }} --> {{ row.target | alias: "s", names }}{% if text != "" %} : {{ text }}{% endif %}
+{%- endfor %}
+{%- for name in context.final %}
+    {{ name | alias: "s", names }} --> [*]
+{%- endfor %}

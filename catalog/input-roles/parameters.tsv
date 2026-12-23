@@ -15,6 +15,7 @@ confidenceLevel	projection	confidenceLevel	The level changes the computed interv
 criterion	projection	criterion	The criterion decides which pairs pass.
 curve	projection	curve	States which values hold between the points.
 curveOverlap	presentation	curveOverlap	Changes the drawing, not what is read from the data.
+direction	presentation	direction	Changes the drawing, not what is read from the data.
 dotRadius	presentation	dotRadius	Changes the drawing, not what is read from the data.
 emSize	presentation	emSize	Changes the drawing, not what is read from the data.
 equalityReference	presentation	equalityReference	Changes the drawing, not what is read from the data.
@@ -40,6 +41,7 @@ minimumAlpha	projection	minimumAlpha	Selects the pixels that are counted.
 mutedWeekdays	presentation	mutedWeekdays	Changes the drawing, not what is read from the data.
 neutralPolicy	presentation	neutralPolicy	Changes the drawing, not what is read from the data.
 nodeRadius	presentation	nodeRadius	Changes the drawing, not what is read from the data.
+numbered	presentation	numbered	Changes the drawing, not what is read from the data.
 opacity	presentation	opacity	Changes the drawing, not what is read from the data.
 order	projection	order	The ranking is a statement about the data.
 orientation	presentation	orientation	Changes the drawing, not what is read from the data.

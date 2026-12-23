@@ -120,6 +120,9 @@ continuous-grid-heatmap	x1	dimension	quantitative	xUnit
 continuous-grid-heatmap	x2	dimension	quantitative	xUnit	
 continuous-grid-heatmap	y1	dimension	quantitative	yUnit	
 continuous-grid-heatmap	y2	dimension	quantitative	yUnit	
+control-flow	label	dimension	nominal		
+control-flow	source	dimension	nominal		
+control-flow	target	dimension	nominal		
 correlation-matrix	column	dimension	nominal		
 correlation-matrix	correlation	measure	quantitative		
 correlation-matrix	row	dimension	nominal		
@@ -158,6 +161,10 @@ empirical-cdf	value	measure	quantitative	unit
 empirical-theoretical-density	empirical	measure	quantitative	unit	
 empirical-theoretical-density	reference	measure	quantitative	unit	
 empirical-theoretical-density	x	dimension	quantitative		
+entity-relationship	attribute	dimension	nominal		
+entity-relationship	entity	dimension	nominal		
+entity-relationship	key	dimension	nominal		
+entity-relationship	type	dimension	nominal		
 folded-horizon-series	value	measure	quantitative	unit	
 folded-horizon-series	x	dimension	quantitative		
 frequency-sequence-logo	fraction	measure	quantitative		
@@ -265,6 +272,9 @@ marimekko	x1	layout	quantitative
 marimekko	x2	layout	quantitative		
 marimekko	y1	layout	quantitative		
 marimekko	y2	layout	quantitative		
+mindmap	label	dimension	nominal		
+mindmap	node	dimension	nominal		
+mindmap	parent	dimension	nominal		
 numeric-line	x	dimension	quantitative	xUnit	
 numeric-line	y	measure	quantitative	yUnit	
 numeric-multiseries-line	series	dimension	nominal		seriesOrder
@@ -458,6 +468,10 @@ scatterplot-matrix	value	measure	quantitative
 seasonal-cycle-plot	period	dimension	ordinal		
 seasonal-cycle-plot	season	dimension	ordinal		
 seasonal-cycle-plot	value	measure	quantitative	unit	
+sequence-interaction	kind	dimension	nominal		
+sequence-interaction	source	dimension	nominal		
+sequence-interaction	target	dimension	nominal		
+sequence-interaction	text	dimension	nominal		
 series-with-reference	actual	measure	quantitative	unit	
 series-with-reference	reference	measure	quantitative	unit	
 series-with-reference	x	dimension	quantitative		
@@ -482,6 +496,11 @@ stacked-proportion-area	x	dimension	quantitative
 stacked-proportion-column	category	dimension	nominal		categoryOrder
 stacked-proportion-column	segment	dimension	nominal		segmentOrder
 stacked-proportion-column	value	measure	quantitative	unit	
+state-transition	action	dimension	nominal		
+state-transition	event	dimension	nominal		
+state-transition	guard	dimension	nominal		
+state-transition	source	dimension	nominal		
+state-transition	target	dimension	nominal		
 stem-and-leaf	leaf	measure	quantitative		
 stem-and-leaf	stem	dimension	ordinal		
 stratified-regression	group	dimension	nominal		
@@ -507,6 +526,12 @@ typography.geometry.glyph-anatomy	glyph	dimension	nominal
 typography.repertoire.glyph-grid	font	asset			
 typography.repertoire.glyph-grid	probe	dimension	nominal		
 typography.repertoire.glyph-grid	scalars	dimension	nominal		
+uml-class	class	dimension	nominal		
+uml-class	member	dimension	nominal		
+uml-class	parameters	dimension	nominal		
+uml-class	section	dimension	nominal		
+uml-class	type	dimension	nominal		
+uml-class	visibility	dimension	nominal		
 upset-intersections	count	measure	quantitative	unit	
 upset-intersections	included	dimension	nominal		
 upset-intersections	intersection	dimension	nominal		
@@ -536,6 +561,9 @@ weighted-density-contours	y	measure	quantitative	yUnit
 wiggle-streamgraph	series	dimension	nominal		seriesOrder
 wiggle-streamgraph	x	dimension	quantitative	xUnit	
 wiggle-streamgraph	y	measure	quantitative	yUnit	
+work-breakdown	label	dimension	nominal		
+work-breakdown	node	dimension	nominal		
+work-breakdown	parent	dimension	nominal		
 xy-scatter	x	measure	quantitative	xUnit	
 xy-scatter	y	measure	quantitative	yUnit	
 zero-baseline-area	x	dimension	quantitative	xUnit	

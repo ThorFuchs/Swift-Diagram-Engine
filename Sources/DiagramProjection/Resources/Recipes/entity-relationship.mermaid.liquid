@@ -1,0 +1,17 @@
+{%- comment -%}
+graphs/entity-relationship/entity-relationship → Mermaid ER diagram.
+{%- endcomment -%}
+{%- assign names = data | map: "entity" | uniq -%}
+erDiagram
+    direction {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- for name in names %}
+    e{{ forloop.index0 }}["{{ name | mermaid_text }}"] {
+    {%- assign rows = data | where: "entity", name -%}
+    {%- for row in rows %}
+        {{ row.type }} {{ row.attribute }}{% if row.key %} {% case row.key %}{% when "primary" %}PK{% when "foreign" %}FK{% when "unique" %}UK{% endcase %}{% endif %}
+    {%- endfor %}
+    }
+{%- endfor %}
+{%- for link in context.relationships %}
+    {{ link.source | alias: "e", names }} {% case link.sourceCount %}{% when "one" %}||{% when "zeroOrOne" %}|o{% when "oneOrMore" %}}|{% else %}}o{% endcase %}--{% case link.targetCount %}{% when "one" %}||{% when "zeroOrOne" %}o|{% when "oneOrMore" %}|{ {%- else %}o{ {%- endcase %} {{ link.target | alias: "e", names }} : "{{ link.label | mermaid_text }}"
+{%- endfor %}

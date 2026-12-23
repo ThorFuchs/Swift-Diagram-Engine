@@ -37760,6 +37760,233 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, label?>>",
+    "primaryModel": "graphs",
+    "reason": "Links between steps; the roles of the steps are declared.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "nodes": [
+      {
+       "kind": "start",
+       "node": "Order arrives"
+      },
+      {
+       "kind": "decision",
+       "node": "In stock?"
+      },
+      {
+       "node": "Pack"
+      },
+      {
+       "node": "Reorder"
+      },
+      {
+       "kind": "end",
+       "node": "Ship"
+      }
+     ]
+    },
+    "data": [
+     {
+      "source": "Order arrives",
+      "target": "In stock?"
+     },
+     {
+      "label": "yes",
+      "source": "In stock?",
+      "target": "Pack"
+     },
+     {
+      "label": "no",
+      "source": "In stock?",
+      "target": "Reorder"
+     },
+     {
+      "source": "Reorder",
+      "target": "Pack"
+     },
+     {
+      "source": "Pack",
+      "target": "Ship"
+     }
+    ],
+    "notes": [
+     "Illustrative process."
+    ],
+    "parameters": {}
+   },
+   "family": "workflow",
+   "group": "graphs",
+   "id": "control-flow",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "control-flow",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each way appears once.",
+     "nodes lists each step once, and every source and target.",
+     "No way leads into a start or out of an end.",
+     "A decision has at least two ways out, each with its own label."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "nodes": {
+       "description": "What the steps are. Without it, every step is an ordinary one under its own name. If it is given, it lists every step.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "The role of the step; step if left out.",
+          "enum": [
+           "start",
+           "end",
+           "step",
+           "decision",
+           "data"
+          ],
+          "type": "string"
+         },
+         "label": {
+          "description": "The text in the drawing; without it, the name.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+         },
+         "node": {
+          "description": "The step, as the rows name it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "node"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "When the way is taken, such as yes or no.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       "source": {
+        "description": "The step the way starts at.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The step it leads to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target"
+      ],
+      "type": "object"
+     },
+     "maxItems": 2000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Control Flow",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/workflow/control-flow",
+   "semantics": {
+    "avoidWhen": [
+     "Messages between participants matter; use a sequence.",
+     "The steps have durations; use a timeline."
+    ],
+    "purpose": "Show the steps of a process and the ways between them.",
+    "recommendWhen": [
+     "The order of steps and the decisions between them matter."
+    ],
+    "relations": [
+     "One row is one way from a step to the next.",
+     "A label says when a way is taken."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/control-flow.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "complete-grid",
     "normalizedWire": "List<Record<row, column, color?, name?>>",
     "primaryModel": "color-design",
@@ -38003,6 +38230,293 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/direct-color-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<entity, attribute, type, key?>>",
+    "primaryModel": "graphs",
+    "reason": "A data dictionary; the relationships are declared beside it.",
+    "requiredRoles": [
+     "entity",
+     "attribute",
+     "type"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "relationships": [
+      {
+       "label": "borrows",
+       "source": "Member",
+       "sourceCount": "one",
+       "target": "Loan",
+       "targetCount": "zeroOrMore"
+      },
+      {
+       "label": "is lent as",
+       "source": "Book",
+       "sourceCount": "one",
+       "target": "Loan",
+       "targetCount": "zeroOrMore"
+      }
+     ]
+    },
+    "data": [
+     {
+      "attribute": "id",
+      "entity": "Member",
+      "key": "primary",
+      "type": "int"
+     },
+     {
+      "attribute": "name",
+      "entity": "Member",
+      "type": "text"
+     },
+     {
+      "attribute": "id",
+      "entity": "Loan",
+      "key": "primary",
+      "type": "int"
+     },
+     {
+      "attribute": "member_id",
+      "entity": "Loan",
+      "key": "foreign",
+      "type": "int"
+     },
+     {
+      "attribute": "book_id",
+      "entity": "Loan",
+      "key": "foreign",
+      "type": "int"
+     },
+     {
+      "attribute": "due",
+      "entity": "Loan",
+      "type": "date"
+     },
+     {
+      "attribute": "id",
+      "entity": "Book",
+      "key": "primary",
+      "type": "int"
+     },
+     {
+      "attribute": "isbn",
+      "entity": "Book",
+      "key": "unique",
+      "type": "varchar(13)"
+     },
+     {
+      "attribute": "title",
+      "entity": "Book",
+      "type": "text"
+     }
+    ],
+    "notes": [
+     "Illustrative library model."
+    ],
+    "parameters": {}
+   },
+   "family": "entity-relationship",
+   "group": "graphs",
+   "id": "entity-relationship",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "entity-relationship",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "An entity has each attribute once.",
+     "Relationships name entities of the rows."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "relationships": {
+       "description": "How the entities relate.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "description": "What the relationship means, read from source to target.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "source": {
+          "description": "One entity.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "sourceCount": {
+          "description": "How many of the source belong to one on the other side.",
+          "enum": [
+           "zeroOrOne",
+           "one",
+           "zeroOrMore",
+           "oneOrMore"
+          ],
+          "type": "string"
+         },
+         "target": {
+          "description": "The other entity.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "targetCount": {
+          "description": "How many of the target belong to one on the other side.",
+          "enum": [
+           "zeroOrOne",
+           "one",
+           "zeroOrMore",
+           "oneOrMore"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target",
+         "sourceCount",
+         "targetCount"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [
+      "relationships"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "attribute": {
+        "description": "The attribute: letters, digits and _.",
+        "maxLength": 100,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "type": "string"
+       },
+       "entity": {
+        "description": "The entity, such as a table.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "key": {
+        "description": "Its role as a key.",
+        "enum": [
+         "primary",
+         "foreign",
+         "unique"
+        ],
+        "type": "string"
+       },
+       "type": {
+        "description": "Its type, such as text or varchar(80).",
+        "maxLength": 60,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\([0-9]+\\))?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "entity",
+       "attribute",
+       "type"
+      ],
+      "type": "object"
+     },
+     "maxItems": 2000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "attribute",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "key",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "type",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record> with declared relationships"
+   },
+   "name": "Entity Relationship",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/entity-relationship/entity-relationship",
+   "semantics": {
+    "avoidWhen": [
+     "Behaviour or inheritance matters; use a class diagram."
+    ],
+    "purpose": "Show the entities of a data model, their attributes and how they relate.",
+    "recommendWhen": [
+     "The structure of a database or data model is explained."
+    ],
+    "relations": [
+     "One row is one attribute of an entity.",
+     "A relationship joins two entities and says how many of each belong together."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/entity-relationship.yaml",
    "status": "draft"
   },
   {
@@ -38257,6 +38771,1136 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/image-palette.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<node, parent?, label?>>",
+    "primaryModel": "trees",
+    "reason": "Parent links between topics.",
+    "requiredRoles": [
+     "node"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "node": "School garden"
+     },
+     {
+      "node": "Plants",
+      "parent": "School garden"
+     },
+     {
+      "node": "Herbs",
+      "parent": "Plants"
+     },
+     {
+      "node": "Vegetables",
+      "parent": "Plants"
+     },
+     {
+      "node": "People",
+      "parent": "School garden"
+     },
+     {
+      "node": "Pupils",
+      "parent": "People"
+     },
+     {
+      "node": "Parents",
+      "parent": "People"
+     },
+     {
+      "node": "Money",
+      "parent": "School garden"
+     },
+     {
+      "node": "Donations",
+      "parent": "Money"
+     },
+     {
+      "node": "Summer fair",
+      "parent": "Money"
+     }
+    ],
+    "notes": [
+     "Illustrative topics."
+    ],
+    "parameters": {}
+   },
+   "family": "mindmap",
+   "group": "trees",
+   "id": "mindmap",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "mindmap",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each node appears once.",
+     "Exactly one row has no parent.",
+     "Every parent is a node of the rows.",
+     "No node is below itself."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The text in the drawing; without it, the node.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       "node": {
+        "description": "The topic. It has to be unique; label can repeat.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The topic above it; the root has none.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "node"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Tree (nodes as rows)"
+   },
+   "name": "Mindmap",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/mindmap/mindmap",
+   "semantics": {
+    "avoidWhen": [
+     "Topics relate across branches; use a network."
+    ],
+    "purpose": "Show topics that branch from one idea.",
+    "recommendWhen": [
+     "Ideas are collected around one topic."
+    ],
+    "relations": [
+     "Each topic but the central one belongs to one other.",
+     "Siblings follow the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/mindmap.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<source, target, text, kind?>>",
+    "primaryModel": "role-structured",
+    "reason": "Ordered messages between declared participants.",
+    "requiredRoles": [
+     "source",
+     "target",
+     "text"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "participants": [
+      {
+       "kind": "person",
+       "participant": "Reader"
+      },
+      {
+       "participant": "Library app"
+      },
+      {
+       "participant": "Catalogue"
+      },
+      {
+       "participant": "Statistics"
+      }
+     ]
+    },
+    "data": [
+     {
+      "source": "Reader",
+      "target": "Library app",
+      "text": "Search for a book"
+     },
+     {
+      "source": "Library app",
+      "target": "Catalogue",
+      "text": "Look up title"
+     },
+     {
+      "kind": "reply",
+      "source": "Catalogue",
+      "target": "Library app",
+      "text": "3 editions"
+     },
+     {
+      "kind": "reply",
+      "source": "Library app",
+      "target": "Reader",
+      "text": "Show the results"
+     },
+     {
+      "kind": "message",
+      "source": "Library app",
+      "target": "Statistics",
+      "text": "Count the search"
+     }
+    ],
+    "notes": [
+     "Illustrative exchange."
+    ],
+    "parameters": {}
+   },
+   "family": "sequence",
+   "group": "role-structured",
+   "id": "sequence-interaction",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "sequence-interaction",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "participants lists each one once, and every source and target.",
+     "A reply answers an earlier call in the other direction that has no reply yet."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "participants": {
+       "description": "The participants from left to right. Without it, they appear in the order of the rows. If it is given, it lists everyone.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "A person or a system; system if left out.",
+          "enum": [
+           "person",
+           "system"
+          ],
+          "type": "string"
+         },
+         "label": {
+          "description": "The text in the drawing; without it, the name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "participant": {
+          "description": "The name the rows use.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "participant"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "description": "A call that waits, a message that does not, or the reply to a call; call if left out.",
+        "enum": [
+         "call",
+         "message",
+         "reply"
+        ],
+        "type": "string"
+       },
+       "source": {
+        "description": "Who sends the message.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "target": {
+        "description": "Who receives it; the sender itself for a step of its own.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "text": {
+        "description": "What the message says.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "text"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Sequence Interaction",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "numbered": "numbered"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "numbered": {
+       "default": false,
+       "description": "Number the messages.",
+       "type": "boolean"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/sequence/sequence-interaction",
+   "semantics": {
+    "avoidWhen": [
+     "The order does not matter; use a network."
+    ],
+    "purpose": "Show who sends which message to whom, in order.",
+    "recommendWhen": [
+     "The order of messages between a few participants matters."
+    ],
+    "relations": [
+     "One row is one message.",
+     "The order of the rows is the order in time."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/sequence-interaction.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, event?, guard?, action?>>",
+    "primaryModel": "graphs",
+    "reason": "Transitions with trigger, condition and effect.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "final": [
+      "Archived"
+     ],
+     "initial": "Draft"
+    },
+    "data": [
+     {
+      "event": "submit",
+      "source": "Draft",
+      "target": "In review"
+     },
+     {
+      "event": "request changes",
+      "source": "In review",
+      "target": "Draft"
+     },
+     {
+      "action": "notify authors",
+      "event": "approve",
+      "guard": "two reviewers",
+      "source": "In review",
+      "target": "Published"
+     },
+     {
+      "event": "withdraw",
+      "source": "Published",
+      "target": "Archived"
+     }
+    ],
+    "notes": [
+     "Illustrative life cycle of an article."
+    ],
+    "parameters": {}
+   },
+   "family": "state-machine",
+   "group": "graphs",
+   "id": "state-transition",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "state-transition",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "initial and final name states of the rows.",
+     "No transition leaves a final state.",
+     "One state, event and guard lead to one transition.",
+     "Every state can be reached from the initial one."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "final": {
+       "description": "States in which it ends.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 64,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "initial": {
+       "description": "The state it starts in.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]+$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "initial"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "action": {
+        "description": "What is done on the way.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "event": {
+        "description": "What triggers the transition.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "guard": {
+        "description": "The condition under which it happens.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "source": {
+        "description": "The state before.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The state after.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target"
+      ],
+      "type": "object"
+     },
+     "maxItems": 2000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "action",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "event",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "guard",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "State Transition",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/state-machine/state-transition",
+   "semantics": {
+    "avoidWhen": [
+     "Steps are done by people one after the other; use a control flow."
+    ],
+    "purpose": "Show the states of a thing and what moves it from one to another.",
+    "recommendWhen": [
+     "Something is always in exactly one state."
+    ],
+    "relations": [
+     "One row is one transition.",
+     "The machine starts in the initial state and may end in a final one."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/state-transition.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<class, member, section?, type?, parameters?, visibility?>>",
+    "primaryModel": "graphs",
+    "reason": "Members as rows; kinds and relations are declared beside them.",
+    "requiredRoles": [
+     "class",
+     "member"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "classes": [
+      {
+       "class": "Shape",
+       "kind": "interface"
+      }
+     ],
+     "relations": [
+      {
+       "kind": "realization",
+       "source": "Circle",
+       "target": "Shape"
+      },
+      {
+       "kind": "realization",
+       "source": "Rectangle",
+       "target": "Shape"
+      },
+      {
+       "kind": "aggregation",
+       "label": "shows",
+       "source": "Drawing",
+       "sourceCount": "1",
+       "target": "Shape",
+       "targetCount": "0..*"
+      }
+     ]
+    },
+    "data": [
+     {
+      "class": "Shape",
+      "member": "area",
+      "section": "operation",
+      "type": "Double",
+      "visibility": "public"
+     },
+     {
+      "class": "Circle",
+      "member": "radius",
+      "type": "Double",
+      "visibility": "private"
+     },
+     {
+      "class": "Rectangle",
+      "member": "width",
+      "type": "Double",
+      "visibility": "private"
+     },
+     {
+      "class": "Rectangle",
+      "member": "height",
+      "type": "Double",
+      "visibility": "private"
+     },
+     {
+      "class": "Drawing",
+      "member": "title",
+      "type": "String",
+      "visibility": "public"
+     },
+     {
+      "class": "Drawing",
+      "member": "add",
+      "parameters": "shape: Shape",
+      "section": "operation",
+      "visibility": "public"
+     }
+    ],
+    "notes": [
+     "Illustrative classes."
+    ],
+    "parameters": {}
+   },
+   "family": "uml-class",
+   "group": "graphs",
+   "id": "uml-class",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "uml-class",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A class has each member once; operations may differ in their parameters.",
+     "classes lists a class once.",
+     "Relations name classes of the rows or of classes.",
+     "No class inherits from itself, directly or through others.",
+     "A realization leads to an interface.",
+     "Only operations have parameters, and only enumerations have values."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "classes": {
+       "description": "What the classes are. Only those that are more than a plain class, or that have no members, have to be listed.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "class": {
+          "description": "The class.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "kind": {
+          "description": "class if left out.",
+          "enum": [
+           "class",
+           "abstract",
+           "interface",
+           "enumeration"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "class"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      },
+      "relations": {
+       "description": "How the classes relate.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "inheritance: the source is a kind of the target. realization: the source fulfils the interface. composition and aggregation: the source is the whole, the target its part. association and dependency: the source knows or needs the target.",
+          "enum": [
+           "inheritance",
+           "realization",
+           "composition",
+           "aggregation",
+           "association",
+           "dependency"
+          ],
+          "type": "string"
+         },
+         "label": {
+          "description": "What the relation means.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "source": {
+          "description": "The class the relation starts at.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "sourceCount": {
+          "description": "How many of the source, such as 1.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "target": {
+          "description": "The other class.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         },
+         "targetCount": {
+          "description": "How many of the target, such as 0..*.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "source",
+         "target",
+         "kind"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "class": {
+        "description": "The class.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "member": {
+        "description": "The name of the attribute, operation or value.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "parameters": {
+        "description": "What an operation takes, such as days: Int.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "section": {
+        "description": "What the member is; attribute if left out.",
+        "enum": [
+         "attribute",
+         "operation",
+         "value"
+        ],
+        "type": "string"
+       },
+       "type": {
+        "description": "The type of an attribute, or what an operation returns.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "visibility": {
+        "description": "Who may use it.",
+        "enum": [
+         "public",
+         "protected",
+         "package",
+         "private"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "class",
+       "member"
+      ],
+      "type": "object"
+     },
+     "maxItems": 2000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "class",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "member",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parameters",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "section",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "type",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "visibility",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record> with declared classes and relations"
+   },
+   "name": "UML Class",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/uml-class/uml-class",
+   "semantics": {
+    "avoidWhen": [
+     "Only tables and keys matter; use entities and relationships."
+    ],
+    "purpose": "Show classes, their members and how they relate.",
+    "recommendWhen": [
+     "The structure of a program is explained."
+    ],
+    "relations": [
+     "One row is one member of a class.",
+     "A relation reads from source to target."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/uml-class.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<node, parent?, label?>>",
+    "primaryModel": "trees",
+    "reason": "Parent links between parts of the work.",
+    "requiredRoles": [
+     "node"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "node": "Exhibition"
+     },
+     {
+      "node": "Content",
+      "parent": "Exhibition"
+     },
+     {
+      "node": "Texts",
+      "parent": "Content"
+     },
+     {
+      "node": "Loans",
+      "parent": "Content"
+     },
+     {
+      "node": "Space",
+      "parent": "Exhibition"
+     },
+     {
+      "node": "Lighting",
+      "parent": "Space"
+     },
+     {
+      "node": "Showcases",
+      "parent": "Space"
+     },
+     {
+      "node": "Opening",
+      "parent": "Exhibition"
+     },
+     {
+      "node": "Invitations",
+      "parent": "Opening"
+     },
+     {
+      "node": "Catering",
+      "parent": "Opening"
+     }
+    ],
+    "notes": [
+     "Illustrative project."
+    ],
+    "parameters": {}
+   },
+   "family": "work-breakdown",
+   "group": "trees",
+   "id": "work-breakdown",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "work-breakdown",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each node appears once.",
+     "Exactly one row has no parent.",
+     "Every parent is a node of the rows.",
+     "No node is below itself."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The text in the drawing; without it, the node.",
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       "node": {
+        "description": "The part. It has to be unique; label can repeat.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The part above it; the root has none.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "node"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Tree (nodes as rows)"
+   },
+   "name": "Work Breakdown",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/work-breakdown/work-breakdown",
+   "semantics": {
+    "avoidWhen": [
+     "Order or duration matters; use a flow or a timeline."
+    ],
+    "purpose": "Show how a piece of work divides into parts.",
+    "recommendWhen": [
+     "The scope of a project is agreed."
+    ],
+    "relations": [
+     "Each part belongs to one larger part.",
+     "Siblings follow the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/work-breakdown.yaml",
    "status": "draft"
   }
  ]

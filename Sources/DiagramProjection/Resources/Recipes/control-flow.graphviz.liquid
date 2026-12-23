@@ -1,0 +1,19 @@
+{%- comment -%}
+graphs/workflow/control-flow → Graphviz dot.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.nodes %}{% assign names = context.nodes | map: "node" %}{% endif -%}
+digraph {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=box, style=rounded]
+{%- for name in names %}
+    {%- assign node = context.nodes | where: "node", name | first %}
+    {{ name | dot_string }} [label={{ node.label | default: name | dot_string }}
+    {%- case node.kind -%}
+      {%- when "start", "end" %}, shape=oval{% when "decision" %}, shape=diamond, style=""{% when "data" %}, shape=parallelogram, style=""
+    {%- endcase %}]
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | dot_string }} -> {{ row.target | dot_string }}{% if row.label %} [label={{ row.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

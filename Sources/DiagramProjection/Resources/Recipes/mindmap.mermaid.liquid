@@ -1,0 +1,10 @@
+{%- comment -%}
+trees/mindmap/mindmap → Mermaid mindmap. The indentation is the tree.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+mindmap
+{%- for row in rows %}
+  {%- assign indent = "  " -%}
+  {%- for level in (1..row.depth) %}{% assign indent = indent | append: "  " %}{% endfor %}
+{{ indent }}n{{ forloop.index0 }}{% if row.depth == 0 %}(({% else %}({% endif %}"{{ row.label | default: row.node | mermaid_text }}"{% if row.depth == 0 %})){% else %}){% endif %}
+{%- endfor %}

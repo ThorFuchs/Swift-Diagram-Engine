@@ -54,6 +54,10 @@ public struct SemanticDiagnostic: Hashable, Sendable, CustomStringConvertible {
         case mixedContent
         /// Data or settings contradict each other.
         case contradiction
+        /// Something is above or before itself.
+        case cycle
+        /// No way leads there from the start.
+        case unreachable
     }
 
     public enum Severity: String, Hashable, Sendable, Codable {
@@ -134,7 +138,8 @@ public enum SemanticRules {
     public static func check(data: JSONValue, context: JSONValue?, parameters: JSONValue? = nil,
                              qualifications: DataQualifications, for specimen: Specimen) -> SemanticCheck {
         if let found = colorFindings(specimen.id, data: data, context: context, parameters: parameters)
-            ?? calendarFindings(specimen.id, data: data, context: context) {
+            ?? calendarFindings(specimen.id, data: data, context: context)
+            ?? graphFindings(specimen.id, data: data, context: context) {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }
         guard let rule = grid(for: specimen) else {

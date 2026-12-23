@@ -1,0 +1,149 @@
+schemaVersion: 0.1.0
+id: sequence-interaction
+group: role-structured
+family: sequence
+name: Sequence Interaction
+status: draft
+semantics:
+  purpose: Show who sends which message to whom, in order.
+  relations:
+  - One row is one message.
+  - The order of the rows is the order in time.
+  recommendWhen:
+  - The order of messages between a few participants matters.
+  avoidWhen:
+  - The order does not matter; use a network.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - source
+      - target
+      - text
+      properties:
+        source:
+          type: string
+          minLength: 1
+          description: Who sends the message.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        target:
+          type: string
+          minLength: 1
+          description: Who receives it; the sender itself for a step of its own.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        text:
+          type: string
+          minLength: 1
+          description: What the message says.
+          maxLength: 500
+        kind:
+          type: string
+          enum:
+          - call
+          - message
+          - reply
+          description: A call that waits, a message that does not, or the reply to a call; call if left
+            out.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties:
+      participants:
+        type: array
+        maxItems: 512
+        description: The participants from left to right. Without it, they appear in the order of the
+          rows. If it is given, it lists everyone.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - participant
+          properties:
+            participant:
+              type: string
+              minLength: 1
+              description: The name the rows use.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            label:
+              type: string
+              minLength: 1
+              description: The text in the drawing; without it, the name.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            kind:
+              type: string
+              enum:
+              - person
+              - system
+              description: A person or a system; system if left out.
+  constraints:
+  - participants lists each one once, and every source and target.
+  - A reply answers an earlier call in the other direction that has no reply yet.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      numbered:
+        type: boolean
+        description: Number the messages.
+        default: false
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: finite-order
+  normalizedWire: List<Record<source, target, text, kind?>>
+  requiredRoles:
+  - source
+  - target
+  - text
+  reason: Ordered messages between declared participants.
+  status: proposed-not-admitted
+implementation:
+  engine: mermaid
+  apiVersion: 0.4.3
+  recipeGroupCandidate: sequence-interaction
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - source: Reader
+    target: Library app
+    text: Search for a book
+  - source: Library app
+    target: Catalogue
+    text: Look up title
+  - source: Catalogue
+    target: Library app
+    text: 3 editions
+    kind: reply
+  - source: Library app
+    target: Reader
+    text: Show the results
+    kind: reply
+  - source: Library app
+    target: Statistics
+    text: Count the search
+    kind: message
+  context:
+    participants:
+    - participant: Reader
+      kind: person
+    - participant: Library app
+    - participant: Catalogue
+    - participant: Statistics
+  parameters: {}
+  notes:
+  - Illustrative exchange.

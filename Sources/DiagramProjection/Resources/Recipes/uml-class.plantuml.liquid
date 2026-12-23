@@ -1,0 +1,35 @@
+{%- comment -%}
+graphs/uml-class/uml-class → PlantUML class diagram.
+{%- endcomment -%}
+{%- assign rowNames = data | map: "class" -%}
+{%- assign names = context.classes | map: "class" | concat: rowNames | uniq -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+hide empty members
+{%- for name in names %}
+    {%- assign entry = context.classes | where: "class", name | first -%}
+    {%- assign kind = entry.kind -%}
+    {%- assign rows = data | where: "class", name %}
+    {% case kind %}{% when "interface" %}interface{% when "enumeration" %}enum{% when "abstract" %}abstract class{% else %}class{% endcase %} "{{ name | plantuml_text }}" as c{{ forloop.index0 }} {
+    {%- for row in rows %}
+        {% if row.section == "operation" %}{method} {% case row.visibility %}{% when "public" %}+{% when "protected" %}#{% when "package" %}~{% when "private" %}-{% endcase %}{{ row.member | plantuml_text }}({{ row.parameters | plantuml_text }}){% if row.type %} : {{ row.type | plantuml_text }}{% endif %}{% else %}{field} {% case row.visibility %}{% when "public" %}+{% when "protected" %}#{% when "package" %}~{% when "private" %}-{% endcase %}{{ row.member | plantuml_text }}{% if row.type %} : {{ row.type | plantuml_text }}{% endif %}{% endif %}
+    {%- endfor %}
+    }
+{%- endfor %}
+{%- for link in context.relations %}
+    {%- assign source = link.source | alias: "c", names -%}
+    {%- assign target = link.target | alias: "c", names -%}
+    {%- capture sourceCount %}{% if link.sourceCount %} "{{ link.sourceCount | plantuml_text }}"{% endif %}{% endcapture -%}
+    {%- capture targetCount %}{% if link.targetCount %} "{{ link.targetCount | plantuml_text }}"{% endif %}{% endcapture %}
+    {% case link.kind -%}
+      {%- when "inheritance" -%}{{ target }}{{ targetCount }} <|--{{ sourceCount }} {{ source }}
+      {%- when "realization" -%}{{ target }}{{ targetCount }} <|..{{ sourceCount }} {{ source }}
+      {%- when "composition" -%}{{ source }}{{ sourceCount }} *--{{ targetCount }} {{ target }}
+      {%- when "aggregation" -%}{{ source }}{{ sourceCount }} o--{{ targetCount }} {{ target }}
+      {%- when "association" -%}{{ source }}{{ sourceCount }} -->{{ targetCount }} {{ target }}
+      {%- when "dependency" -%}{{ source }}{{ sourceCount }} ..>{{ targetCount }} {{ target }}
+    {%- endcase %}{% if link.label %} : {{ link.label | plantuml_text }}{% endif %}
+{%- endfor %}
+@enduml

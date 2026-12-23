@@ -7855,13 +7855,13 @@
   {
    "engine": "mermaid",
    "examples": 5,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/sequence/sequence-interaction"
   },
   {
    "engine": "plantuml",
    "examples": 6,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/sequence/sequence-interaction"
   },
   {
@@ -7957,13 +7957,13 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/mindmap/mindmap"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/mindmap/mindmap"
   },
   {
@@ -8065,7 +8065,7 @@
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/work-breakdown/work-breakdown"
   },
   {
@@ -8131,19 +8131,19 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/entity-relationship/entity-relationship"
   },
   {
    "engine": "plantuml",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/entity-relationship/entity-relationship"
   },
   {
    "engine": "graphviz",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/entity-relationship/entity-relationship"
   },
   {
@@ -8353,31 +8353,31 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/state-machine/state-transition"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/state-machine/state-transition"
   },
   {
    "engine": "graphviz",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/state-machine/state-transition"
   },
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/uml-class/uml-class"
   },
   {
    "engine": "plantuml",
    "examples": 5,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/uml-class/uml-class"
   },
   {
@@ -8425,7 +8425,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/workflow/control-flow"
   },
   {
@@ -8437,7 +8437,7 @@
   {
    "engine": "graphviz",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/workflow/control-flow"
   },
   {

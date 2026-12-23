@@ -1,0 +1,20 @@
+{%- comment -%}
+graphs/workflow/control-flow → Mermaid flowchart. Steps get short ids; their names are labels.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.nodes %}{% assign names = context.nodes | map: "node" %}{% endif -%}
+flowchart {% if parameters.direction == "right" %}LR{% else %}TD{% endif %}
+{%- for name in names %}
+    {%- assign node = context.nodes | where: "node", name | first -%}
+    {%- capture label %}"{{ node.label | default: name | mermaid_text }}"{% endcapture -%}
+    {%- case node.kind -%}
+      {%- when "start", "end" %}{% assign open = "([" %}{% assign close = "])" -%}
+      {%- when "decision" %}{% assign open = "{" %}{% assign close = "}" -%}
+      {%- when "data" %}{% assign open = "[/" %}{% assign close = "/]" -%}
+      {%- else %}{% assign open = "[" %}{% assign close = "]" -%}
+    {%- endcase %}
+    n{{ forloop.index0 }}{{ open }}{{ label }}{{ close }}
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "n", names }} -->{% if row.label %}|"{{ row.label | mermaid_text }}"|{% endif %} {{ row.target | alias: "n", names }}
+{%- endfor %}

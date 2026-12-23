@@ -1,0 +1,9 @@
+{%- comment -%}
+trees/mindmap/mindmap → PlantUML mindmap. The stars are the depth.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+@startmindmap
+{%- for row in rows %}
+{% for level in (0..row.depth) %}*{% endfor %} {{ row.label | default: row.node | plantuml_text }}
+{%- endfor %}
+@endmindmap

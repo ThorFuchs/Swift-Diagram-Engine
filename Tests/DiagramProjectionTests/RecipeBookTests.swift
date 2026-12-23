@@ -45,6 +45,17 @@ private let shared = Result { try Projector.bundled() }
                               "calendar.week-strip", "calendar.year"],
     ]
 
+    /// Order and structure, written in the diagram languages.
+    static let graphRecipes: [String: [String]] = [
+        "control-flow": ["graphviz", "mermaid"],
+        "entity-relationship": ["graphviz", "mermaid", "plantuml"],
+        "mindmap": ["mermaid", "plantuml"],
+        "sequence-interaction": ["mermaid", "plantuml"],
+        "state-transition": ["graphviz", "mermaid", "plantuml"],
+        "uml-class": ["mermaid", "plantuml"],
+        "work-breakdown": ["plantuml"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -68,7 +79,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }

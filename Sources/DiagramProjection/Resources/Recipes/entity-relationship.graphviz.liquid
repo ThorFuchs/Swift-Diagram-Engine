@@ -1,0 +1,23 @@
+{%- comment -%}
+graphs/entity-relationship/entity-relationship → Graphviz dot with crow's feet. An entity is a table.
+{%- endcomment -%}
+{%- assign names = data | map: "entity" | uniq -%}
+digraph {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    nodesep=0.6
+    ranksep=0.9
+    node [shape=plain]
+    edge [dir=both]
+{%- for name in names %}
+    e{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+        <TR><TD COLSPAN="3"><B>{{ name | escape }}</B></TD></TR>
+    {%- assign rows = data | where: "entity", name -%}
+    {%- for row in rows %}
+        <TR><TD ALIGN="LEFT">{{ row.attribute }}</TD><TD ALIGN="LEFT">{{ row.type }}</TD><TD>{% case row.key %}{% when "primary" %}PK{% when "foreign" %}FK{% when "unique" %}UK{% endcase %}</TD></TR>
+    {%- endfor %}
+    </TABLE>>]
+{%- endfor %}
+{%- for link in context.relationships %}
+    {{ link.source | alias: "e", names }} -> {{ link.target | alias: "e", names }} [arrowtail={% case link.sourceCount %}{% when "one" %}teetee{% when "zeroOrOne" %}teeodot{% when "oneOrMore" %}crowtee{% else %}crowodot{% endcase %}, arrowhead={% case link.targetCount %}{% when "one" %}teetee{% when "zeroOrOne" %}teeodot{% when "oneOrMore" %}crowtee{% else %}crowodot{% endcase %}{% if link.label %}, label={{ link.label | dot_string }}{% endif %}]
+{%- endfor %}
+}

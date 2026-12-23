@@ -1,0 +1,24 @@
+{%- comment -%}
+graphs/state-machine/state-transition → PlantUML state diagram.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+hide empty description
+{%- for name in names %}
+    state "{{ name | plantuml_text }}" as s{{ forloop.index0 }}
+{%- endfor %}
+    [*] --> {{ context.initial | alias: "s", names }}
+{%- for row in data %}
+    {%- capture text -%}
+      {{ row.event | plantuml_text }}{% if row.guard %} [{{ row.guard | plantuml_text }}]{% endif %}{% if row.action %} / {{ row.action | plantuml_text }}{% endif %}
+    {%- endcapture -%}
+    {%- assign text = text | strip %}
+    {{ row.source | alias: "s", names }} --> {{ row.target | alias: "s", names }}{% if text != "" %} : {{ text }}{% endif %}
+{%- endfor %}
+{%- for name in context.final %}
+    {{ name | alias: "s", names }} --> [*]
+{%- endfor %}
+@enduml
