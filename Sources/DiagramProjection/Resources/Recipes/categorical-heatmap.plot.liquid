@@ -6,11 +6,19 @@ its SVG height (50) plus 5 pt, so the plot gets the requested outer height minus
 {%- endcomment -%}
 {%- assign rows = data | map: "row" | uniq -%}
 {%- assign columns = data | map: "column" | uniq -%}
+{%- comment -%} Plot doesn't measure labels, so the left margin follows the longest one: 0.7 em per character and
+12 px for the tick, at least 60 px and at most half the width. {%- endcomment -%}
+{%- assign longest = 0 -%}
+{%- for label in rows -%}
+  {%- assign longest = label | size | at_least: longest -%}
+{%- endfor -%}
+{%- assign widest = parameters.width | divided_by: 2 | at_least: 60 -%}
+{%- assign marginLeft = longest | times: style.fontSize | times: 0.7 | plus: 12 | ceil | at_least: 60 | at_most: widest -%}
 {
   "width": {{ parameters.width }},
   "height": {% if parameters.showLegend %}{{ parameters.height | minus: 55 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
   "marginTop": 24,
-  "marginLeft": 60,
+  "marginLeft": {{ marginLeft }},
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
   "x": {"domain": {{ columns | to_json }}, "label": null, "axis": "top"},
