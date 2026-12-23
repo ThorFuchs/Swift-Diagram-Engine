@@ -39,6 +39,22 @@ Without `--data` the profile's own example is used, and a note says so.
 A number that would lose digits is an error. `--allow-rounding` accepts it for the
 fields you name.
 
+A diagram document takes the place of the profile and its files, and needs only the
+engine:
+
+```bash
+diagram-engine project sales.json --engine vega-lite --output sales.pdf
+```
+
+## document
+
+```bash
+diagram-engine document keyed-measures/bar/grouped-column --theme editorial > sales.json
+```
+
+Writes the example of a diagram type as a document with its data, projection,
+presentation and style.
+
 ## capabilities
 
 ```bash

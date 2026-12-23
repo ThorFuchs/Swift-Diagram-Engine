@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The whole gallery in three columns: the engines and the playground in
-/// the sidebar, an engine's examples in sections, and the selected
-/// diagram drawn live in the detail.
+/// The whole gallery in three columns: the engines or the diagram types in
+/// the sidebar, their examples in the middle, and the selected diagram drawn
+/// live in the detail.
 public struct GalleryView: View {
     @State private var model = GalleryModel()
 
@@ -36,9 +36,6 @@ private struct Sidebar: View {
                     .tag(SidebarItem.playground)
                 Label("Your Data", systemImage: "tablecells")
                     .tag(SidebarItem.dataset)
-                Label("Projections", systemImage: "square.stack.3d.forward.dottedline")
-                    .badge(model.projections.entries.count)
-                    .tag(SidebarItem.projections)
                 Label {
                     Text("Styles")
                 } icon: {
@@ -49,31 +46,76 @@ private struct Sidebar: View {
                 Label("Engine Room", systemImage: "gauge.with.dots.needle.67percent")
                     .tag(SidebarItem.engineRoom)
             }
-            Section("Engines") {
-                ForEach(model.engines) { engine in
-                    Label {
-                        Text(engine.title)
-                    } icon: {
-                        Image(systemName: engine.symbol)
-                            .foregroundStyle(engine.tint)
-                    }
-                    .badge(model.catalogue.examples(of: engine).count)
-                    .tag(SidebarItem.engine(engine))
-                }
+            switch model.entrance {
+            case .engines: engines
+            case .types: types
             }
-            let missing = GalleryEngine.allCases.filter { !$0.isAvailable }
-            if !missing.isEmpty {
-                Section("Not on this platform") {
-                    ForEach(missing) { engine in
-                        Label(engine.title, systemImage: engine.symbol)
-                            .foregroundStyle(.tertiary)
-                            .help(unavailability(engine))
-                            .selectionDisabled()
-                    }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Picker("Browse by", selection: Binding(get: { model.entrance }, set: { entrance in
+                withAnimation(.smooth) { model.enter(entrance) }
+            })) {
+                ForEach(Entrance.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .help("Browse the examples by the engine that draws them or by what they show")
+        }
+        .navigationTitle("Diagrams")
+    }
+
+    @ViewBuilder private var engines: some View {
+        Section("Engines") {
+            ForEach(model.engines) { engine in
+                Label {
+                    Text(engine.title)
+                } icon: {
+                    Image(systemName: engine.symbol)
+                        .foregroundStyle(engine.tint)
+                }
+                .badge(model.catalogue.examples(of: engine).count)
+                .tag(SidebarItem.engine(engine))
+            }
+        }
+        let missing = GalleryEngine.allCases.filter { !$0.isAvailable }
+        if !missing.isEmpty {
+            Section("Not on this platform") {
+                ForEach(missing) { engine in
+                    Label(engine.title, systemImage: engine.symbol)
+                        .foregroundStyle(.tertiary)
+                        .help(unavailability(engine))
+                        .selectionDisabled()
                 }
             }
         }
-        .navigationTitle("Diagrams")
+    }
+
+    /// The models, each opening to its families.
+    private var types: some View {
+        Section("Diagram Types") {
+            ForEach(model.types.models) { entry in
+                DisclosureGroup(isExpanded: expansion(of: entry.id)) {
+                    ForEach(entry.families) { family in
+                        Text(family.name)
+                            .badge(family.types.count)
+                            .help(family.purpose)
+                            .tag(SidebarItem.family(family.id))
+                    }
+                } label: {
+                    Label(entry.name, systemImage: entry.symbol)
+                        .help(entry.purpose)
+                        .tag(SidebarItem.model(entry.id))
+                }
+            }
+        }
+    }
+
+    private func expansion(of id: String) -> Binding<Bool> {
+        Binding(get: { model.expandedModels.contains(id) }, set: { expanded in
+            if expanded { model.expandedModels.insert(id) } else { model.expandedModels.remove(id) }
+        })
     }
 
     /// Why the engine's runtime doesn't draw an engine here.
@@ -93,17 +135,30 @@ private struct ContentColumn: View {
     var body: some View {
         if !model.search.trimmingCharacters(in: .whitespaces).isEmpty {
             let results = model.searchResults
+            let types = model.typeResults
             List {
-                ForEach(results) { example in
-                    Button { model.show(example) } label: { ExampleRow(model: model, example: example, showsEngine: true) }
-                        .buttonStyle(.plain)
+                if !types.isEmpty {
+                    Section("Diagram Types") {
+                        ForEach(types) { type in
+                            Button { model.show(type) } label: { TypeRow(model: model, type: type) }
+                                .buttonStyle(.plain)
+                        }
+                    }
+                }
+                if !results.isEmpty {
+                    Section("Examples") {
+                        ForEach(results) { example in
+                            Button { model.show(example) } label: { ExampleRow(model: model, example: example, showsEngine: true) }
+                                .buttonStyle(.plain)
+                        }
+                    }
                 }
             }
             .overlay {
-                if results.isEmpty { ContentUnavailableView.search(text: model.search) }
+                if results.isEmpty, types.isEmpty { ContentUnavailableView.search(text: model.search) }
             }
             .navigationTitle("Search")
-            .navigationSubtitle("\(results.count) examples")
+            .navigationSubtitle("\(types.count) types, \(results.count) examples")
         } else {
             switch model.selection {
             case .engine(let engine):
@@ -112,14 +167,19 @@ private struct ContentColumn: View {
                 PlaygroundSidebar(model: model)
             case .dataset:
                 DatasetCandidateList(model: model)
-            case .projections:
-                ProjectionList(showcase: model.projections)
+            case .model(let id):
+                TypeList(model: model, item: .model(id), title: model.types.model(id)?.name ?? id, showsExamples: false)
+            case .family(let id):
+                TypeList(model: model, item: .family(id), title: model.types.family(id)?.name ?? id, showsExamples: true)
             case .styles:
                 StyleList(model: model)
             case .engineRoom:
                 RuntimePanel(model: model)
             case .home, nil:
-                EngineOverview(model: model)
+                switch model.entrance {
+                case .engines: EngineOverview(model: model)
+                case .types: ModelOverview(model: model)
+                }
             }
         }
     }
@@ -142,20 +202,33 @@ private struct DetailColumn: View {
             PlaygroundView(model: model)
         case .dataset:
             DatasetDetail(model: model)
-        case .projections:
-            if let entry = model.projections.entry(model.projections.selection) {
-                ProjectionDetail(model: model, entry: entry)
-                    .id(entry.id)
-            } else {
-                ContentUnavailableView("Choose a specimen", systemImage: "square.stack.3d.forward.dottedline",
-                                       description: Text("One payload, drawn by every engine with a recipe."))
-            }
+        case .model(let id):
+            typeDetail(in: .model(id))
+        case .family(let id):
+            typeDetail(in: .family(id))
         case .styles:
             StyleDetail(model: model)
         case .engineRoom:
             EngineRoomDetail(model: model)
         case .home, nil:
             HomeView(model: model)
+        }
+    }
+
+    @ViewBuilder private func typeDetail(in item: SidebarItem) -> some View {
+        switch model.typeSelection(in: item) {
+        case .type(let id)?:
+            if let type = model.types.type(id) {
+                TypeDetail(model: model, type: type)
+                    .id(type.id)
+            }
+        case .example(let id)?:
+            if let example = model.catalogue.example(id: id) {
+                ExampleDetail(model: model, example: example)
+                    .id(example.id)
+            }
+        case nil:
+            ContentUnavailableView("Choose a diagram type", systemImage: "square.stack.3d.up")
         }
     }
 }

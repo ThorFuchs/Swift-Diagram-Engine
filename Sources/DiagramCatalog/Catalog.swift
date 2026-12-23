@@ -7,19 +7,28 @@ public struct Catalog: Sendable {
     public var taxonomy: Taxonomy
     public var engineScope: EngineScope
     public var specimens: [Specimen]
+    /// Which engine draws which type today, and how.
+    public var realizations: [Realization]
+    /// The type of every example in the Diagram Gallery.
+    public var examples: [CatalogExample]
 
-    public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen]) {
+    public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen],
+                realizations: [Realization] = [], examples: [CatalogExample] = []) {
         self.taxonomy = taxonomy
         self.engineScope = engineScope
         self.specimens = specimens
+        self.realizations = realizations
+        self.examples = examples
     }
 
     /// Loads the catalogue bundled with this package.
     public static func bundled() throws -> Catalog {
-        try Catalog(
+        let realized = try decode(RealizationFile.self, resource: "realizations")
+        return try Catalog(
             taxonomy: decode(Taxonomy.self, resource: "taxonomy"),
             engineScope: decode(EngineScope.self, resource: "engines"),
-            specimens: decode(SpecimenFile.self, resource: "specimens").specimens
+            specimens: decode(SpecimenFile.self, resource: "specimens").specimens,
+            realizations: realized.realizations, examples: realized.examples
         )
     }
 

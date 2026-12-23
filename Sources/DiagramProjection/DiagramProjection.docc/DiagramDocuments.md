@@ -1,0 +1,87 @@
+# Diagram documents
+
+One diagram in one JSON file: data, projection, presentation and style, and no
+engine.
+
+## Four parts
+
+| Part | Question | Holds |
+| --- | --- | --- |
+| `source` | What is the data? | columns with kind, unit and order; the rows |
+| `projection` | What is shown? | the diagram type, the column for each role, options |
+| `presentation` | How is the drawing laid out? | size, legend, grid |
+| `style` | How does it look? | the theme |
+
+```json
+{
+  "version": 1,
+  "source": {
+    "columns": {
+      "region": { "kind": "dimension", "order": ["Nord", "Süd"] },
+      "channel": { "kind": "dimension", "order": ["Direkt", "Partner"] },
+      "sales": { "kind": "measure", "unit": "Stück" }
+    },
+    "rows": [
+      { "region": "Nord", "channel": "Direkt", "sales": 125 },
+      { "region": "Nord", "channel": "Partner", "sales": 80 },
+      { "region": "Süd", "channel": "Direkt", "sales": 60 },
+      { "region": "Süd", "channel": "Partner", "sales": 0 }
+    ]
+  },
+  "projection": {
+    "type": "keyed-measures/bar/grouped-column",
+    "roles": { "category": "region", "segment": "channel", "value": "sales" }
+  },
+  "presentation": { "width": 640, "height": 360, "legend": true },
+  "style": { "theme": "editorial" }
+}
+```
+
+Choose the engine when you project, so one document can be drawn by each:
+
+```swift
+import DiagramProjection
+
+func specification(of text: String, engine: String) async throws -> String {
+    let document = try DiagramDocument(parsing: text)
+    return try await Projector.bundled().project(document, engine: engine).request.source
+}
+```
+
+## Dimensions and measures
+
+A dimension identifies, groups or positions the rows. A measure is a measured
+quantity. The catalogue says for each role of a diagram type which one it needs
+(`DataRole`). A column declared as a dimension can't fill a measure, so an
+identifier made of digits is never drawn as a quantity.
+
+A unit or an order belongs to its column. When several columns share an axis, such
+as an estimate and its bounds, their units must agree.
+
+## Options and presentation
+
+An option changes what is computed, selected or stated, such as the bin width of a
+histogram. A presentation setting changes only the drawing. If you put one in the
+wrong part, the error names the right one.
+
+`additive` confirms that a measure can be added up in this grouping. It is part of
+the projection, because the same measure can be additive over channels and not over
+time. Leave it out while nobody has confirmed it.
+
+## Numbers
+
+Every digit must survive. An ordinary decimal such as 0.1 passes; a number with more
+digits than the engine's number type holds is an ``ExactPayloadError``.
+
+## Start from an example
+
+``DiagramDocument/init(example:style:)`` writes the catalogue's example of any diagram
+type as a document. ``DiagramDocument/init(_:for:)`` converts an input that already
+has the form of the type's contract. On the command line:
+
+```bash
+diagram-engine document keyed-measures/bar/grouped-column > sales.json
+diagram-engine project sales.json --engine vega-lite --output sales.pdf
+```
+
+The JSON Schema is `schema/diagram-document-1.schema.json` in the repository.

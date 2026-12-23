@@ -1,18 +1,18 @@
 {
- "asOf": "2026-12-16",
+ "asOf": "2026-12-23",
  "engines": [
   {
-   "holds": "no Swift runtime, Liquid adapter or render admission established by this catalogue",
+   "holds": null,
    "id": "plot",
-   "input": null,
+   "input": "Observable Plot program as JSON",
    "lane": "quantitative-charts",
-   "lifecycle": "catalogue-candidate",
+   "lifecycle": "existing-package",
    "name": "Observable Plot",
    "package": "Swift-Plot",
-   "realization": null,
+   "realization": "Plot in JavaScriptCore on a small DOM; SVG, Swift-VectorKit for artwork",
    "repository": "ThorFuchs/Swift-Plot",
    "scope": "statistical and quantitative chart profiles; graph, field and geographic profile candidates only where explicitly contracted",
-   "technicalDispatch": "not-linked"
+   "technicalDispatch": "linked-macos-ios"
   },
   {
    "holds": null,
@@ -93,56 +93,95 @@
    "technicalDispatch": "linked-macos-ios"
   },
   {
-   "holds": "Parallel branch is a pinned review candidate; no branch merge or render replay in X06; legacy R2 atlas and cases preserved. Clock design profiles not inferred implemented.",
+   "holds": "The month and year sheets have no contract here; their requests are written by hand.",
    "id": "temporal-graphics",
    "input": "typed civil dates, times, instants/durations and explicitly admitted presentation content",
    "lane": "native-specialist",
-   "lifecycle": "implementation-candidate",
+   "lifecycle": "existing-package",
    "name": "Temporal Graphics",
    "package": "Swift-Temporal-Graphics",
    "realization": "native Swift core, Foundation.Calendar bridge, scene geometry and passive SVG",
    "repository": "ThorFuchs/Swift-Temporal-Graphics",
    "scope": "Static civil calendars, clocks, fiscal variants and source-bound astronomical calendar overlays; no astrology interpretation, live scheduling, Gantt or full ephemeris visualization.",
-   "technicalDispatch": "separate-native-path"
+   "technicalDispatch": "linked-macos-ios"
   },
   {
-   "holds": "no implementation, admitted source packs or qualified render output claimed by SC-R3",
+   "holds": "No projection from the catalogue yet; requests are written by hand.",
    "id": "cartography",
    "input": "WGS 84 features, Place, GeoPath, separately bound catalog and typed MapSpec",
    "lane": "native-specialist",
-   "lifecycle": "architecture-candidate",
+   "lifecycle": "existing-package",
    "name": "Cartography",
    "package": "Swift-Cartography",
    "realization": "native Swift projection and clipping; D3 Geo differential reference only; Natural Earth offline build-selected 50m Standard or 10m Detail",
    "repository": "ThorFuchs/Swift-Cartography",
    "scope": "pure static vector cartography, geographic reference and locator maps; no statistical data encodings, satellites, tiles, street routing or terrain",
-   "technicalDispatch": "not-linked"
+   "technicalDispatch": "linked-macos-ios"
   },
   {
-   "holds": "Design and bounded synthetic histogram reference validation only; no Swift build, rendered specimens, catalog rights admission, color fidelity or accessibility certification.",
+   "holds": "The contracts take literal sRGB colours; references to colour catalogues are written by hand.",
    "id": "color-graphics",
    "input": "Color as data, named Swatch and catalogs, ordered or keyed palettes, Gradient, Matrix of Color, explicit role schemas and theme bindings",
    "lane": "native-specialist",
-   "lifecycle": "architecture-candidate",
+   "lifecycle": "existing-package",
    "name": "Color Graphics",
    "package": "Swift-Color-Graphics",
-   "realization": "proposed native layout and vector scene, shared color/paint codecs and catalog resolver; no separate foundational Color type",
+   "realization": "Native Swift layout and vector scene on Swift-Color",
    "repository": "ThorFuchs/Swift-Color-Graphics",
    "scope": "CG-R1 static color identity, palette, gradient, grids/tones/hues, role systems, image-derived palettes, shares, pair contrast and optional simulated vision previews. No interactive editor, general color management or physical spectrum.",
-   "technicalDispatch": "not-linked"
+   "technicalDispatch": "linked-macos-ios"
   },
   {
    "holds": "Two profiles projected (Swift-Diagram-Engine#10); the other adapter profiles stay raw-only. Theme reach none: an explicit document style is rejected by the adapter, not ignored.",
    "id": "typography-graphics",
    "input": "Strict typography specimen request: profile, data (exact face ref, sha256, faceIndex; Unicode scalars) and properties; no document style",
    "lane": "native-specialist",
-   "lifecycle": "implementation-candidate",
+   "lifecycle": "existing-package",
    "name": "Typography Graphics",
    "package": "Swift-Typography-Graphics",
    "realization": "TypographyDiagrams adapter with the native Swift-Typography provider: SVG everywhere, PDF with CoreGraphics",
    "repository": "ThorFuchs/Swift-Typography-Graphics",
    "scope": "Specimen graphics of one exact, hash-identified font face: glyph anatomy and glyph grid. Not a font inventory, typesetting engine or font fallback.",
+   "technicalDispatch": "linked-macos-ios"
+  },
+  {
+   "holds": "Pictures come from the host. No projection from the catalogue yet; requests are written by hand.",
+   "id": "composition-graphics",
+   "input": "Composition request JSON, or widget markup",
+   "lane": "native-specialist",
+   "lifecycle": "existing-package",
+   "name": "Composition Graphics",
+   "package": "Swift-Composition-Graphics",
+   "realization": "Native Swift layout and scene; SVG and vector PDF",
+   "repository": "ThorFuchs/Swift-Composition-Graphics",
+   "scope": "Static cards, records, boards and authored scenes; not application UI.",
    "technicalDispatch": "linked"
+  },
+  {
+   "holds": "No release yet, so this package does not link it.",
+   "id": "chart-graphics",
+   "input": "Selector, data, context and parameters in the form of this catalogue’s contracts",
+   "lane": "native-specialist",
+   "lifecycle": "implementation-candidate",
+   "name": "Chart Graphics",
+   "package": "Swift-Chart-Graphics",
+   "realization": "Apple Swift Charts; PDF and images, no SVG",
+   "repository": "ThorFuchs/Swift-Chart-Graphics",
+   "scope": "Quantitative charts on Apple platforms.",
+   "technicalDispatch": "not-linked"
+  },
+  {
+   "holds": "No release yet, so this package does not link it.",
+   "id": "graph-graphics",
+   "input": "Typed trees and graphs with measured labels",
+   "lane": "native-specialist",
+   "lifecycle": "implementation-candidate",
+   "name": "Graph Graphics",
+   "package": "Swift-Graph-Graphics",
+   "realization": "Native Swift layout and scene; SVG on every platform, PDF on Apple platforms",
+   "repository": "ThorFuchs/Swift-Graph-Graphics",
+   "scope": "Trees, mind maps and prepared networks; control flow through Graphviz layout.",
+   "technicalDispatch": "not-linked"
   }
  ],
  "excluded": [

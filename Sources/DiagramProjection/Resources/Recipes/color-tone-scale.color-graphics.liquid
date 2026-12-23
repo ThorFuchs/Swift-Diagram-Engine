@@ -1,0 +1,26 @@
+{%- comment -%}
+color-design/color-tone-scale/color-tone-scale → Swift-Color-Graphics.
+Rows are the steps. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- assign separator = "" -%}
+    {%- for row in data -%}
+      {%- if row.color -%}
+        {{ separator }}{"id": "c{{ forloop.index0 }}"{% if row.name %}, "name": {{ row.name | to_json }}{% endif %}, "color": {{ row.color | srgb | to_json }}}
+        {%- assign separator = ", " -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-tone-scale",
+    "input": {"kind": "toneScale", "family": {{ context.scaleName | to_json }}, "indexMeaning": {{ context.indexMeaning | to_json }}, "steps": [
+        {%- for row in data -%}
+        {"index": {{ row.index | to_json }}, "swatch": "c{{ forloop.index0 }}"}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      ]},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"orientation": {{ parameters.orientation | to_json }}, "labelFields": {{ parameters.labelFields | to_json }}}
+  }
+}

@@ -18,6 +18,7 @@ import Liquid
 ///
 /// Use the `to_json` filter for every value that ends up in a JSON source,
 /// so that strings are quoted and escaped by the projector, not by hand.
+/// The `srgb` filter turns `#RRGGBB` into a colour value with components.
 /// Unknown filters are errors, not silently ignored.
 public struct Recipe: Sendable {
     /// The specimen id, for example `grouped-column`.

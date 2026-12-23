@@ -116,12 +116,15 @@ struct HomeView: View {
     /// The engines a theme changes, as far as it reaches each.
     private var themed: [GalleryEngine] { model.engines.filter(\.takesThemes) }
 
+    /// The types an engine of the gallery draws, from data or from its own source.
+    private var drawnTypes: Int { model.types.all.count { $0.status == .document || $0.status == .source } }
+
     private var stats: some View {
         GlassEffectContainer(spacing: 14) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
                 Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
                 Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
-                Stat(value: "\(model.projections.entries.count)", label: "catalogue specimens on several engines", symbol: "square.stack.3d.forward.dottedline")
+                Stat(value: "\(model.types.all.count)", label: "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
                 Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
                 Stat(value: "0", label: "network requests", symbol: "wifi.slash")
             }
@@ -135,9 +138,10 @@ struct HomeView: View {
                      text: "Write in any engine's language and watch it drawn as you type, with errors marked in the source.") {
                     model.selection = .playground
                 }
-                Tile(title: "Projections", symbol: "square.stack.3d.forward.dottedline", tint: .cyan,
-                     text: "One catalogue specimen and one payload, projected onto every engine with a recipe and drawn side by side. \(model.projections.entries.count) specimens.") {
-                    model.selection = .projections
+                Tile(title: "Diagram Types", symbol: "square.stack.3d.up", tint: .cyan,
+                     text: "Start from what you want to show: \(model.types.models.count) kinds of relation, their families and every type, with the examples of all engines side by side and the data each needs.") {
+                    model.enter(.types)
+                    model.selection = model.types.models.first.map { .model($0.id) }
                 }
                 Tile(title: "Your Data", symbol: "tablecells", tint: .green,
                      text: "Start from your own rows instead of an example: the catalogue says which specimens fit, and two views draw the data side by side.") {

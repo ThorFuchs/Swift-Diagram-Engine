@@ -1,0 +1,147 @@
+schemaVersion: 0.1.0
+id: color-vision-preview
+group: color-design
+family: color-vision-preview
+name: Color Vision Preview
+status: draft
+semantics:
+  purpose: Preview colours as people with a colour vision deficiency may see them.
+  relations:
+  - The same colours, once as given and once per simulation.
+  recommendWhen:
+  - A palette is checked for colours that become alike.
+  avoidWhen:
+  - A medical statement or a certificate is needed.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 16
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - color
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Name of the colour.
+        color:
+          type: string
+          pattern: ^#[0-9A-Fa-f]{6}$
+          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
+  constraints:
+  - Each colour name appears once.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: machado-2009-simulation
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 400
+        description: Outer height in points.
+      simulations:
+        type: array
+        minItems: 1
+        maxItems: 11
+        uniqueItems: true
+        description: The simulated deficiencies, after the original colours.
+        default:
+        - kind: protan
+          severity: 1
+        - kind: deutan
+          severity: 1
+        - kind: tritan
+          severity: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - kind
+          - severity
+          properties:
+            kind:
+              type: string
+              enum:
+              - protan
+              - deutan
+              - tritan
+              description: Red, green or blue weakness.
+            severity:
+              type: number
+              enum:
+              - 0.1
+              - 0.2
+              - 0.3
+              - 0.4
+              - 0.5
+              - 0.6
+              - 0.7
+              - 0.8
+              - 0.9
+              - 1
+              description: From 0.1 (slight) to 1 (complete), in the steps the model has.
+      layout:
+        type: string
+        enum:
+        - rows
+        - columns
+        description: One row or one column per simulation.
+        default: rows
+      labelFields:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - name
+          - hex
+          - mode
+          - severity
+        default:
+        - name
+        - mode
+        description: The texts beside each colour, in this order.
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: color-design
+  domainPolicy: finite-order
+  normalizedWire: List<Record<name, color>>
+  requiredRoles:
+  - name
+  - color
+  reason: Colours and a declared simulation of them.
+  status: proposed-not-admitted
+implementation:
+  engine: color-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: color-vision-preview
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - name: Ocean Blue
+    color: '#1F5287'
+  - name: Terracotta
+    color: '#C17B60'
+  - name: Sage
+    color: '#A3B29A'
+  - name: Golden
+    color: '#D9AC54'
+  parameters: {}
+  notes:
+  - Model of Machado, Oliveira and Fernandes (2009) on sRGB; a preview, not a diagnosis.

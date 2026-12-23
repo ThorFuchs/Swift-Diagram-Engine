@@ -11,6 +11,8 @@ a project repository):
     gallery/data/                    one dataset on every engine, view and theme:
                                      drawings and projected specifications
     gallery/manifest.json            what was drawn, from what, by which engine
+    types/                           one page per model: every diagram type with
+                                     its data, roles, options and engines
     engines/                         one page per engine: every example of the
                                      gallery app, cut from the engine's overview
                                      image, and manifest.json
@@ -38,6 +40,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import diagram_types  # noqa: E402 - beside this script
 import sheets  # noqa: E402 - beside this script
 
 PLATFORMS = [('macOS', 'macOS'), ('iOS', 'iOS'), ('visionOS', 'visionOS'), ('linux', 'Linux')]
@@ -424,6 +427,106 @@ class Site:
             page = render_template(template, self.flags, lambda key: values[key] if key in values else self.value(key))
             self.write_page(f'engines/{engine["id"]}/index.html', page)
 
+    # -- Diagram types --------------------------------------------------------
+    def read_types(self):
+        """An older documented commit has no such pages; the flag hides their links."""
+        self.models = diagram_types.read(self.source)
+        if self.models is None:
+            return
+        self.flags.add('types')
+        types = [t for m in self.models for t in diagram_types.types_of(m)]
+        self.example_images = {f'{e["id"]}/{x["file"]}': (e, x) for e in self.engines for c in e['chapters'] for x in c['examples']}
+        self.values.update({
+            'type_count': str(len(types)), 'model_count': number_word(len(self.models)),
+            'type_family_count': str(sum(len(m['families']) for m in self.models)),
+            'type_drawn': str(sum(map(diagram_types.is_drawn, types))),
+            'type_document': str(sum(map(diagram_types.from_document, types))),
+            'type_contracts': str(sum(1 for t in types if t['specimen'])),
+        })
+
+    def model_cards(self):
+        parts = []
+        for model in self.models:
+            types = diagram_types.types_of(model)
+            parts.append(f'      <li><a href="{model["id"]}/"><strong>{esc(model["name"])}</strong>'
+                         f'<span class="abstract">{esc(model["purpose"])}</span>'
+                         f'<span class="meta">{len(types)} types, {sum(map(diagram_types.is_drawn, types))} drawn today</span></a></li>')
+        return '\n'.join(parts)
+
+    def type_section(self, kind):
+        lines = [f'    <section class="chapter type" id="{kind["anchor"]}" aria-labelledby="{kind["anchor"]}-title">',
+                 f'      <h4 id="{kind["anchor"]}-title">{esc(kind["name"])}</h4>',
+                 f'      <p>{esc(kind["purpose"])} <code>{esc(kind["id"])}</code></p>']
+        if kind['engines']:
+            drawn = []
+            for route, text in diagram_types.ROUTES.items():
+                names = [e['name'] for e in kind['engines'] if e['route'] == route]
+                if names:
+                    drawn.append(f'{esc(", ".join(names))} <span class="meta">{text}</span>')
+            lines.append(f'      <p>Drawn by {"; ".join(drawn)}.</p>')
+        else:
+            lines.append('      <p>No engine draws it yet.</p>')
+        # One picture per engine: the first of each, which is its simplest.
+        tiles, seen = [], set()
+        for path in kind['examples']:
+            engine, example = self.example_images[path]
+            if engine['id'] in seen:
+                continue
+            seen.add(engine['id'])
+            width, height = engine['thumbnail']
+            href = f'{self.values["source_blob"]}/{sheets.EXAMPLES}/{path}'
+            tiles.append(f'        <li><a href="{href}"><img src="{self.root}{example["thumbnail"]}" width="{width}" height="{height}" '
+                         f'alt="{esc(example["summary"])}" loading="lazy"><span>{esc(engine["title"])}</span></a></li>')
+        if tiles:
+            lines += ['      <ul class="tiles">', *tiles, '      </ul>']
+        lines.append(self.contract(kind['specimen']) if kind['specimen'] else
+                     '      <p class="note">The catalogue has no data contract for it yet.</p>')
+        return '\n'.join([*lines, '    </section>'])
+
+    def contract(self, specimen):
+        def table(caption, heads, rows):
+            if not rows:
+                return ''
+            head = ''.join(f'<th scope="col">{h}</th>' for h in heads)
+            body = ''.join(f'<tr><th scope="row"><code>{esc(r[0])}</code></th>' + ''.join(f'<td>{esc(c)}</td>' for c in r[1:]) + '</tr>' for r in rows)
+            return (f'        <div class="scroll" tabindex="0" role="region" aria-label="{caption} of {esc(specimen["name"])}">'
+                    f'<table><caption>{caption}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>\n')
+        roles = [(r['name'], r['kind'], r.get('scale') or '', 'yes' if r['required'] else 'no',
+                  ' and '.join(x for x in ('unit', 'order') if r.get(x)))
+                 for r in specimen['input']['roles']]
+
+        def settings(items):
+            return [(name, diagram_types.values(schema), diagram_types.standard(schema)) for name, schema in items]
+        return ('      <details class="contract"><summary>Data, options and presentation</summary>\n'
+                + table('Roles for the data', ('Role', 'Kind', 'Scale', 'Required', 'Reads the column’s'), roles)
+                + table('Options', ('Option', 'Values', 'Standard'), settings(diagram_types.options(specimen)))
+                + table('Presentation', ('Setting', 'Values', 'Standard'), settings(diagram_types.presentation(specimen)))
+                + f'        <p>An example to start from: <code>diagram-engine document {esc(specimen["selector"])}</code></p>\n      </details>')
+
+    def type_pages(self):
+        if self.models is None:
+            return
+        def write_page(template, target, values):
+            self.root, self.page = '../' * target.count('/'), target
+            page = render_template(read(os.path.join(self.tooling, template)), self.flags,
+                                   lambda key: values[key] if key in values else self.value(key))
+            self.write_page(target, page)
+        write_page('Docs/Site/types.html', 'types/index.html', {'model_cards': self.model_cards()})
+        for place, model in enumerate(self.models):
+            self.root = '../../'
+            types = diagram_types.types_of(model)
+            families = [f'    <h3>{esc(f["name"])}</h3>\n    <p class="note">{esc(f["purpose"])}</p>\n'
+                        + '\n'.join(map(self.type_section, f['types'])) for f in model['families']]
+            around = [f'<a href="../{m["id"]}/">{label} {esc(m["name"])}</a>' for m, label in
+                      ((self.models[place - 1], 'Previous:'), (self.models[(place + 1) % len(self.models)], 'Next:'))]
+            write_page('Docs/Site/model.html', f'types/{model["id"]}/index.html', {
+                'model_name': esc(model['name']), 'model_text': esc(model['purpose']), 'model_id': model['id'],
+                'model_types': str(len(types)), 'model_drawn': str(sum(map(diagram_types.is_drawn, types))),
+                'model_document': str(sum(map(diagram_types.from_document, types))),
+                'model_jump': ''.join(f'<li><a href="#{t["anchor"]}">{esc(t["name"])}</a></li>' for t in types),
+                'model_families': '\n'.join(families), 'model_neighbours': ' · '.join(around),
+            })
+
     # -- DocC archives --------------------------------------------------------
     def docc(self):
         built = read(os.path.join(self.args.archives, 'modules.txt')).split()
@@ -727,6 +830,7 @@ class Site:
     def site_header(self):
         r = self.root
         home = r or './'
+        types = f'\n      <a href="{r}types/"{self.current("types/")}>Diagram types</a>' if self.models else ''
         return f'''<header class="top">
   <div class="wrap top-row">
     <a class="brand" href="{home}" aria-label="{self.values["title"]}, home">
@@ -738,7 +842,7 @@ class Site:
       <a href="{r}#get-started">Get started</a>
       <a href="{r}#capabilities">Capabilities</a>
       <a href="{r}#platforms">Platforms</a>
-      <a href="{r}engines/"{self.current("engines/")}>Engines</a>
+      <a href="{r}engines/"{self.current("engines/")}>Engines</a>{types}
       <a href="{r}gallery/"{self.current("gallery/")}>Gallery</a>
       <a href="{r}#reference">API reference</a>
       <a href="{self.repo_url}">GitHub</a>
@@ -775,6 +879,7 @@ class Site:
         self.dataset()
         self.quickstart()
         self.overviews()
+        self.read_types()
         self.input_values()
         self.capabilities()
         for target, template in self.config['pages'].items():
@@ -782,6 +887,7 @@ class Site:
             page = render_template(read(os.path.join(self.tooling, template)), self.flags, self.value)
             self.write_page(target, page)
         self.engine_pages()
+        self.type_pages()
         unused = [e for e in self.entries if e not in self.used]
         if unused:
             raise SiteError(f'gallery.json has drawings that no page shows: {", ".join(unused)}')

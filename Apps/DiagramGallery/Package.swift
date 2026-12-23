@@ -7,8 +7,8 @@ import PackageDescription
 // engine in the same checkout (`path: "../.."`), so every change to the
 // engine shows up here at once and the app shows exactly what the engine
 // draws: every diagram goes through `DiagramRuntime` over the engine's
-// standard registry, and the Projections page through its catalogue and
-// Liquid projection.
+// standard registry, and the diagram types through its catalogue
+// and projection.
 //
 // The library holds the whole app; `swift run diagram-gallery` opens it,
 // `swift run diagram-gallery-overview` writes one overview image per engine, and
@@ -27,6 +27,8 @@ let package = Package(
         .package(name: "Swift-Diagram-Engine", path: "../.."),
         // Pictures for the Composition examples (CompositionAssets.swift); the same range as the engine's.
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.3.0"),
+        // The values of a diagram document; the same range as the engine's.
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
     ],
@@ -41,6 +43,7 @@ let package = Package(
                 .product(name: "DiagramProjection", package: "Swift-Diagram-Engine"),
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics"),
                 .product(name: "CompositionLayout", package: "Swift-Composition-Graphics"),
+                .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
             ],

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagram types · {{title}} {{version}}</title>
+<meta name="description" content="{{type_count}} diagram types in {{model_count}} kinds of relation: the data each needs, its options and the engines of Swift Diagram Engine {{version}} that draw it.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-diagram-docs:version" content="{{package_version}}">
+<meta name="swift-diagram-docs:commit" content="{{sha}}">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{site_header}}
+{{preview_banner}}
+<main id="main">
+<section class="hero small" aria-labelledby="types-title">
+  <div class="wrap">
+    <p class="eyebrow">Drawn by {{version}}</p>
+    <h1 id="types-title">What do you want to show?</h1>
+    <p class="lead">{{type_count}} diagram types, sorted by the relation in the data and not by engine. Each says which columns it needs, what you can set and which engines draw it.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="models-title">
+  <div class="wrap">
+    <h2 id="models-title">Kinds of relation</h2>
+    <p class="section-lead">A type has three levels: the kind of relation, a family such as bars, and the type itself, such as <code>keyed-measures/bar/grouped-column</code>.</p>
+    <ul class="modules models">
+{{model_cards}}
+    </ul>
+    <p>Released engines draw {{type_drawn}} of the types today. {{type_contracts}} have a data contract, and {{type_document}} of those draw straight from a <a href="../{{article:DiagramProjection/DiagramDocuments}}">diagram document</a>, the same one on every engine. The rest are drawn from an engine’s own source or wait for an engine.</p>
+    <p class="note">Looking for one engine instead? <a href="../engines/">See everything each engine draws</a>.</p>
+  </div>
+</section>
+</main>
+{{site_footer}}
+</body>
+</html>

@@ -3,7 +3,7 @@ import Diagrams
 
 extension Engine {
     /// The language under which `Diagrams` renders this engine's native
-    /// source, or nil while Swift-Diagrams has no adapter for the engine.
+    /// source, or nil while this package links no adapter for the engine.
     ///
     /// Catalogue engine ids name packages (`antv-g2`), languages name the
     /// input (`g2`), so the mapping is explicit.
@@ -19,6 +19,11 @@ extension Engine {
         case "plot": DiagramLanguage(id: "observable-plot")
         // Swift-Typography-Graphics defines this language; DiagramCatalog doesn't link the adapter.
         case "typography-graphics": DiagramLanguage(id: "typography")
+        // The native engines define their languages too. Composition also reads `widget` markup.
+        case "composition-graphics": DiagramLanguage(id: "composition")
+        case "temporal-graphics": DiagramLanguage(id: "temporal")
+        case "color-graphics": DiagramLanguage(id: "color")
+        case "cartography": DiagramLanguage(id: "map")
         default: nil
         }
     }

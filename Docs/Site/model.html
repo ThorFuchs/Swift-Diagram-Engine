@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{model_name}} · {{title}} {{version}}</title>
+<meta name="description" content="{{model_name}}: {{model_types}} diagram types with their data, options and engines in Swift Diagram Engine {{version}}.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-diagram-docs:version" content="{{package_version}}">
+<meta name="swift-diagram-docs:commit" content="{{sha}}">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{site_header}}
+{{preview_banner}}
+<main id="main">
+<section class="hero small" aria-labelledby="model-title">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../">Diagram types</a></p>
+    <h1 id="model-title">{{model_name}}</h1>
+    <p class="lead">{{model_text}}</p>
+    <dl class="release-facts">
+      <div><dt>Types</dt><dd>{{model_types}}</dd></div>
+      <div><dt>Drawn today</dt><dd>{{model_drawn}}</dd></div>
+      <div><dt>From a document</dt><dd>{{model_document}}</dd></div>
+      <div><dt>Key</dt><dd><code>{{model_id}}</code></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="types-title">
+  <div class="wrap">
+    <h2 id="types-title">All types</h2>
+    <p class="section-lead">One picture per engine. Choose it to read its source on GitHub.</p>
+    <nav aria-label="Types"><ul class="jump-list">{{model_jump}}</ul></nav>
+{{model_families}}
+    <p class="links neighbours">{{model_neighbours}}</p>
+  </div>
+</section>
+</main>
+{{site_footer}}
+</body>
+</html>

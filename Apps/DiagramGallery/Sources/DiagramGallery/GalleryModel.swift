@@ -8,13 +8,37 @@ public enum SidebarItem: Hashable, Sendable {
     case playground
     /// Your own data: the catalogue picks the views it fits.
     case dataset
-    /// The catalogue's specimens, projected onto every engine with a recipe.
-    case projections
     /// The design-token themes, drawn by every engine.
     case styles
     /// What every engine can do, and what the runtime is doing.
     case engineRoom
     case engine(GalleryEngine)
+    /// A model of the classification, such as values by key, with all its types.
+    case model(String)
+    /// A family, `model/family`, with its types and their examples.
+    case family(String)
+}
+
+/// The two ways into the examples, chosen at the top of the sidebar.
+public enum Entrance: String, CaseIterable, Identifiable, Hashable, Sendable {
+    case engines, types
+
+    public var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .engines: "Engines"
+        case .types: "Diagram Types"
+        }
+    }
+}
+
+/// What the middle column selects below a model or family.
+enum TypeSelection: Hashable, Sendable {
+    /// A diagram type, by its `model/family/profile`.
+    case type(String)
+    /// An example, by its id.
+    case example(String)
 }
 
 /// One diagram to draw.
@@ -112,11 +136,29 @@ enum DrawingState: Sendable {
 @MainActor @Observable public final class GalleryModel {
     let catalogue: Catalogue
     let store = DrawingStore()
-    let projections = ProjectionShowcase()
+    /// The engine's catalogue: its types, documents, recipes and themes.
+    let projections: ProjectionShowcase
+    /// The examples by diagram type.
+    let types: DiagramTypes
     /// One dataset with its context, drawn in two views.
     let workbench = DatasetWorkbench()
 
-    var selection: SidebarItem? = .home
+    var selection: SidebarItem? = .home {
+        didSet {
+            switch selection {
+            case .engine: entrance = .engines
+            case .model(let id): entrance = .types; expandedModels.insert(id)
+            case .family(let id): entrance = .types; expandedModels.insert(String(id.prefix { $0 != "/" }))
+            default: break
+            }
+        }
+    }
+    /// Which list the sidebar shows. Use ``enter(_:)`` to switch.
+    private(set) var entrance: Entrance = .engines
+    /// The models whose families the sidebar shows.
+    var expandedModels: Set<String> = []
+    /// The type or example shown in the detail column, per model and family.
+    private var selectedType: [SidebarItem: TypeSelection] = [:]
     /// The example shown in the detail column, per engine.
     var selectedExample: [GalleryEngine: GalleryExample.ID] = [:]
     var search = ""
@@ -136,6 +178,8 @@ enum DrawingState: Sendable {
 
     public init() {
         catalogue = Catalogue.load()
+        projections = ProjectionShowcase()
+        types = DiagramTypes(catalog: projections.catalog, examples: catalogue.allExamples)
         for engine in GalleryEngine.available {
             selectedExample[engine] = catalogue.examples(of: engine).first?.id
         }
@@ -145,6 +189,9 @@ enum DrawingState: Sendable {
 
     /// The chosen theme, resolved, or nil for each engine's own look.
     var look: DocumentLook? { theme.flatMap { projections.look($0) } }
+
+    /// The theme of the diagram documents, which always have one.
+    var documentTheme: String { theme ?? projections.themes.first ?? "editorial" }
 
     /// The key for an example as the gallery shows it now.
     func key(for example: GalleryExample, source: String? = nil, darkAppearance: Bool) -> DrawingKey {
@@ -200,9 +247,71 @@ enum DrawingState: Sendable {
         }
     }
 
+    /// Diagram types whose name, purpose or key contains the search text.
+    var typeResults: [DiagramTypes.Kind] {
+        let needle = search.trimmingCharacters(in: .whitespaces)
+        return needle.isEmpty ? [] : types.search(needle)
+    }
+
     func show(_ example: GalleryExample) {
         search = ""
         selection = .engine(example.engine)
         selectedExample[example.engine] = example.id
+    }
+
+    // MARK: Diagram types
+
+    /// The diagram type an example shows, if it shows one.
+    func type(of example: GalleryExample) -> DiagramTypes.Kind? {
+        types.typeOfExample[example.id].flatMap(types.type)
+    }
+
+    func show(_ type: DiagramTypes.Kind) {
+        search = ""
+        let family = SidebarItem.family("\(type.selector.model)/\(type.selector.family)")
+        selectedType[family] = .type(type.id)
+        selection = family
+    }
+
+    /// The families below a sidebar item.
+    func families(of item: SidebarItem) -> [DiagramTypes.Family] {
+        switch item {
+        case .model(let id): types.model(id)?.families ?? []
+        case .family(let id): types.family(id).map { [$0] } ?? []
+        default: []
+        }
+    }
+
+    /// What is shown below a model or family: the person's choice, or its first type.
+    func typeSelection(in item: SidebarItem) -> TypeSelection? {
+        selectedType[item] ?? families(of: item).first?.types.first.map { .type($0.id) }
+    }
+
+    func select(_ choice: TypeSelection?, in item: SidebarItem) { selectedType[item] = choice }
+
+    /// Switches the sidebar's list and stays with what is shown: an example
+    /// is found under its type, a type under the engine that draws it.
+    func enter(_ entrance: Entrance) {
+        guard entrance != self.entrance else { return }
+        switch (entrance, selection) {
+        case (.types, .some(.engine(let engine))):
+            if let example = selectedExample[engine].flatMap(catalogue.example(id:)), let type = type(of: example) {
+                let family = SidebarItem.family("\(type.selector.model)/\(type.selector.family)")
+                selectedType[family] = .example(example.id)
+                selection = family
+            } else {
+                selection = types.models.first.map { .model($0.id) }
+            }
+        case (.engines, .some(.model)), (.engines, .some(.family)):
+            let shown = selection.flatMap(typeSelection(in:))
+            let example: GalleryExample? = switch shown {
+            case .example(let id)?: catalogue.example(id: id)
+            case .type(let id)?: types.type(id)?.examples.first
+            case nil: nil
+            }
+            if let example { show(example) } else { selection = .home }
+        default: break
+        }
+        self.entrance = entrance
     }
 }

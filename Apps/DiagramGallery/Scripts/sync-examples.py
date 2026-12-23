@@ -14,6 +14,9 @@ fetches anything at run time and every copy is traceable.
     python3 Scripts/sync-examples.py --local mermaid=../Swift-Mermaid   # from a local checkout
     python3 Scripts/sync-examples.py --check         # fail if a copy differs from the ref's current catalogue
 
+New examples also need a row in `catalog/examples/example-types.tsv` at the
+repository's root, which names the diagram type they show.
+
 Refs are branches or tags, set in `Scripts/example-sources.json`. A copy from
 a local checkout records the branch that is checked out there.
 """

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thorfuchs.github.io/Swift-Diagram-Engine/schema/diagram-document-1.schema.json",
+  "title": "Diagram document, version 1",
+  "description": "One diagram: what the data is, what is shown, how the drawing is laid out and how it looks. It names no engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "projection"],
+  "properties": {
+    "version": { "const": 1 },
+    "source": {
+      "description": "The data and what is known about it.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Where the data comes from, for people." },
+        "columns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["dimension", "measure"], "description": "A dimension identifies, groups or positions the rows. A measure is a measured quantity." },
+              "unit": { "type": "string", "minLength": 1 },
+              "order": { "type": "array", "description": "The column's values in the order they should appear." }
+            }
+          }
+        },
+        "rows": { "type": "array", "items": { "type": "object" }, "description": "One object per row, by column name." },
+        "value": { "description": "Data that isn't a table, such as a font reference." },
+        "context": { "type": "object", "description": "Declared facts that belong to no single column, by the diagram type's context member." }
+      },
+      "oneOf": [{ "required": ["rows"] }, { "required": ["value"] }]
+    },
+    "projection": {
+      "description": "What is shown.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "pattern": "^[^/]+/[^/]+/[^/]+$", "description": "model/family/profile of the catalogue." },
+        "roles": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The column for each role." },
+        "options": { "type": "object", "description": "Parameters that change what is computed or selected." },
+        "additive": { "type": "boolean", "description": "Whether the measure can be added up in this grouping. Left out while nobody has confirmed it." }
+      }
+    },
+    "presentation": { "type": "object", "description": "Size, legend, grid and other settings of the drawing." },
+    "style": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The theme and other modifiers of Swift-Styles." }
+  }
+}

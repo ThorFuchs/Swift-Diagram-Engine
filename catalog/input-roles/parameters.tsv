@@ -1,0 +1,89 @@
+parameter	section	name	reason
+algorithm	projection	algorithm	The algorithm decides which colours are found.
+aspectPolicy	presentation	aspectPolicy	Changes the drawing, not what is read from the data.
+bandCount	projection	bandCount	The number of folds decides how values are read.
+bandOpacity	presentation	bandOpacity	Changes the drawing, not what is read from the data.
+bandWidth	projection	bandWidth	The value range of one fold decides how values are read.
+bandwidth	projection	bandwidth	The bandwidth changes the estimated density.
+binWidth	projection	binWidth	The bin width decides which observations are counted together.
+candleWidthInset	presentation	candleWidthInset	Changes the drawing, not what is read from the data.
+cellOpacity	presentation	cellOpacity	Changes the drawing, not what is read from the data.
+chipShape	presentation	chipShape	Changes the drawing, not what is read from the data.
+colorScale	projection	colorScale	A linear or logarithmic scale changes how values are read.
+columns	presentation	columns	Changes the drawing, not what is read from the data.
+confidenceLevel	projection	confidenceLevel	The level changes the computed interval.
+criterion	projection	criterion	The criterion decides which pairs pass.
+curve	projection	curve	States which values hold between the points.
+curveOverlap	presentation	curveOverlap	Changes the drawing, not what is read from the data.
+dotRadius	presentation	dotRadius	Changes the drawing, not what is read from the data.
+emSize	presentation	emSize	Changes the drawing, not what is read from the data.
+equalityReference	presentation	equalityReference	Changes the drawing, not what is read from the data.
+fields	presentation	fields	Changes the drawing, not what is read from the data.
+firstWeekday	presentation	firstWeekday	Changes the drawing, not what is read from the data.
+frame	projection	frame	Selects the rows that are drawn.
+frameIndex	projection	frameIndex	Selects the rows that are drawn.
+glyphSize	presentation	glyphSize	Changes the drawing, not what is read from the data.
+grid	presentation	grid	Changes the drawing, not what is read from the data.
+headLength	presentation	headLength	Changes the drawing, not what is read from the data.
+height	presentation	height	Changes the drawing, not what is read from the data.
+imageSize	presentation	imageSize	Changes the drawing, not what is read from the data.
+innerRadius	presentation	innerRadius	Changes the drawing, not what is read from the data.
+interpolation	projection	interpolation	States which values hold between the samples.
+labelFields	presentation	labelFields	Changes the drawing, not what is read from the data.
+laneSpacing	presentation	laneSpacing	Changes the drawing, not what is read from the data.
+layout	presentation	layout	Changes the drawing, not what is read from the data.
+locale	presentation	locale	Changes the drawing, not what is read from the data.
+maxColors	projection	maxColors	The limit decides which colours are found.
+maxRadius	presentation	maxRadius	Changes the drawing, not what is read from the data.
+maximumRadius	presentation	maximumRadius	Changes the drawing, not what is read from the data.
+minimumAlpha	projection	minimumAlpha	Selects the pixels that are counted.
+mutedWeekdays	presentation	mutedWeekdays	Changes the drawing, not what is read from the data.
+neutralPolicy	presentation	neutralPolicy	Changes the drawing, not what is read from the data.
+nodeRadius	presentation	nodeRadius	Changes the drawing, not what is read from the data.
+opacity	presentation	opacity	Changes the drawing, not what is read from the data.
+order	projection	order	The ranking is a statement about the data.
+orientation	presentation	orientation	Changes the drawing, not what is read from the data.
+pageSize	presentation	pageSize	Changes the drawing, not what is read from the data.
+pointRadius	presentation	pointRadius	Changes the drawing, not what is read from the data.
+projection	projection	projection	The map projection changes distances, areas and angles.
+radialPolicy	projection	radialPolicy	Decides whether the distance from the centre is read as saturation.
+radius	presentation	radius	Changes the drawing, not what is read from the data.
+region	projection	region	Selects the pixels that are counted.
+sampleCount	projection	sampleCount	The number of samples decides which colours are computed.
+samplePositions	projection	samplePositions	The positions decide which colours are computed.
+showBaseline	presentation	baseline	Changes the drawing, not what is read from the data.
+showCapacity	presentation	capacity	Changes the drawing, not what is read from the data.
+showCellLabels	presentation	cellLabels	Changes the drawing, not what is read from the data.
+showCodepoints	presentation	codepoints	Changes the drawing, not what is read from the data.
+showEndpointDots	presentation	endpointDots	Changes the drawing, not what is read from the data.
+showFilledContours	presentation	filledContours	Changes the drawing, not what is read from the data.
+showGrid	presentation	grid	Changes the drawing, not what is read from the data.
+showHueGuide	presentation	hueGuide	Changes the drawing, not what is read from the data.
+showLabels	presentation	labels	Changes the drawing, not what is read from the data.
+showLegend	presentation	legend	Changes the drawing, not what is read from the data.
+showMarginalTotals	presentation	marginalTotals	Changes the drawing, not what is read from the data.
+showMarkers	presentation	markers	Changes the drawing, not what is read from the data.
+showObservedMarkers	presentation	observedMarkers	Changes the drawing, not what is read from the data.
+showPairs	presentation	pairs	Changes the drawing, not what is read from the data.
+showPopulation	presentation	population	Changes the drawing, not what is read from the data.
+showRange	presentation	range	Changes the drawing, not what is read from the data.
+showReference	presentation	reference	Changes the drawing, not what is read from the data.
+showRegionBorders	presentation	regionBorders	Changes the drawing, not what is read from the data.
+showRegression	presentation	regression	Changes the drawing, not what is read from the data.
+showSampleSites	presentation	sampleSites	Changes the drawing, not what is read from the data.
+showSamples	presentation	samples	Changes the drawing, not what is read from the data.
+showSites	presentation	sites	Changes the drawing, not what is read from the data.
+showStops	presentation	stops	Changes the drawing, not what is read from the data.
+showWaypoints	presentation	waypoints	Changes the drawing, not what is read from the data.
+showZeroRule	presentation	zeroRule	Changes the drawing, not what is read from the data.
+simulations	projection	simulations	Decides which simulated colours are computed.
+strokeOpacity	presentation	strokeOpacity	Changes the drawing, not what is read from the data.
+symbolEncoding	presentation	symbolEncoding	Changes the drawing, not what is read from the data.
+symbolOpacity	presentation	symbolOpacity	Changes the drawing, not what is read from the data.
+textSize	projection	textSize	The text size changes the threshold of the criterion.
+thresholdCount	projection	thresholdCount	The number of levels decides which contours exist.
+thresholds	projection	thresholds	Bin edges decide which observations are counted together.
+tickOpacity	presentation	tickOpacity	Changes the drawing, not what is read from the data.
+tickPositions	presentation	tickPositions	Changes the drawing, not what is read from the data.
+vectorScale	presentation	vectorScale	Changes the drawing, not what is read from the data.
+width	presentation	width	Changes the drawing, not what is read from the data.

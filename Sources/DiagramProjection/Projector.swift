@@ -113,11 +113,11 @@ public struct Projector: Sendable {
         let violations = catalog.validate(data: input.data, context: input.context,
                                           parameters: input.parameters, for: specimen)
         guard violations.isEmpty else { throw ProjectionError.invalidPayload(violations) }
-        let semantics = catalog.checkSemantics(data: input.data, context: input.context,
+        let parameters = Self.withDefaults(input.parameters, schema: specimen.parameters.schema)
+        let semantics = catalog.checkSemantics(data: input.data, context: input.context, parameters: parameters,
                                                qualifications: input.qualifications, for: specimen)
         guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
 
-        let parameters = Self.withDefaults(input.parameters, schema: specimen.parameters.schema)
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try StyleRoles(theme: resolver.resolve(context: input.theme), bindings: bindings)
         let context: LiquidObject = [
@@ -126,12 +126,16 @@ public struct Projector: Sendable {
             "parameters": try Self.liquid(parameters),
             "style": try Self.liquid(style.recipeValue()),
         ]
-        let source: String
+        var source: String
         do {
-            let liquid = try LiquidEngine(filters: [JSONFilter.filter], strictFilters: true)
+            let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter], strictFilters: true)
             source = try await liquid.render(recipe.template, context: context)
         } catch {
             throw ProjectionError.template(String(describing: error))
+        }
+        if language == ThemedSource.temporal {
+            // Calendars draw their own themes; they take the document's by name.
+            source = ThemedSource.temporalSource(source, themeName: input.theme["theme"]) ?? source
         }
         let size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }

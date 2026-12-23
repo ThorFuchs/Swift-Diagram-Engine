@@ -1,5 +1,42 @@
 # Changelog
 
+## Unreleased
+
+- `DiagramDocument`: one diagram as a versioned JSON document that separates the
+  data (columns, dimensions, measures, units, rows), the projection (diagram
+  type, roles, options), the presentation (size, legend, grid) and the style
+  (theme). It names no engine; `Projector.project(_:engine:)` draws the same
+  document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
+  The existing inputs stay valid and draw the same.
+- The catalogue says what every data field and parameter of its 170 specimens
+  means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
+  `Specimen.Parameters.options` and `presentation`.
+- `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
+  as 0.1. Documents use it; the default of the other inputs stays `exact`.
+- `diagram-engine document` writes the example of a diagram type as a document,
+  and `diagram-engine project` takes one.
+- `Catalog.realizations(of:)` says which engines draw a diagram type today and
+  how: by recipe, from the engine's own input, as a gallery example, or in a
+  package without a release. `Catalog.examples(of:)` finds the gallery's 1,084
+  examples by type. `docs/type-coverage.md` shows both as tables.
+- The catalogue covers the whole portfolio: a composition model with 29
+  profiles, all 25 typography profiles, and records for Composition, Chart and
+  Graph Graphics. 348 diagram types in all. `Profile.name` is the id as words.
+- Diagram Gallery and documentation site: a second way in, by diagram type. Each
+  type shows every engine's drawing, its data roles, options and presentation.
+- 25 more diagram types take data: the 15 colour types and the 10 calendars have
+  a contract and a recipe, so 35 types draw from a document. Colours and dates
+  come as plain rows, such as `{"name": "Ocean Blue", "color": "#1F5287"}` or
+  `{"date": "2026-12-24", "text": "Concert"}`. A calendar takes the document's
+  theme; colours are data and look the same in every theme.
+- Every rule of these 25 types is checked before a projection, with new kinds of
+  `SemanticDiagnostic`: a date outside the period or one that doesn't exist,
+  shares above the whole, gradient stops out of order, names without a row, and
+  others. `Catalog.checkSemantics` takes the view's parameters for rules that
+  relate settings to the data. `DataRole.Kind` has a new case `color`.
+- Recipes can turn `#RRGGBB` into components with the `srgb` filter.
+- `Engine.language` is set for Composition, Temporal, Colour and Cartography.
+
 ## 0.7.0 — 2026-12-23
 
 - Requires Swift-Liquid 4 (4.0.2 or later) and Swift-JSON 2, so a host can use

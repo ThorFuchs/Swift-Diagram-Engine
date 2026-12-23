@@ -46,8 +46,9 @@ struct RuntimePanel: View {
                 }
                 Section("Catalogue") {
                     LabeledContent("Examples", value: "\(model.catalogue.allExamples.count)")
-                    LabeledContent("Specimens with recipes", value: "\(model.projections.entries.count)")
-                    LabeledContent("Recipes", value: "\(model.projections.entries.reduce(0) { $0 + $1.engines.count })")
+                    LabeledContent("Diagram types", value: "\(model.types.all.count)")
+                    LabeledContent("Types drawn from data", value: "\(model.types.all.count { $0.status == .document })")
+                    LabeledContent("Recipes", value: "\(model.projections.recipeCount)")
                     LabeledContent("Design-token themes", value: "\(model.projections.looks.count)")
                 }
             }

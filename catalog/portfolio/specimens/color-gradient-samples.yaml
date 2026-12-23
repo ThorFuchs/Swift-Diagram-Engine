@@ -1,0 +1,133 @@
+schemaVersion: 0.1.0
+id: color-gradient-samples
+group: color-design
+family: color-gradient
+name: Color Gradient Samples
+status: draft
+semantics:
+  purpose: Show separate colours taken from a gradient.
+  relations:
+  - Each sample is the gradient at one position.
+  recommendWhen:
+  - A gradient is turned into a fixed number of steps.
+  avoidWhen:
+  - The continuous course matters; use a gradient bar.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    maxItems: 64
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - position
+      - color
+      properties:
+        position:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Place of the stop, from 0 to 1.
+        color:
+          type: string
+          pattern: ^#[0-9A-Fa-f]{6}$
+          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
+  constraints:
+  - Stops are in order, and no two share a position.
+  - The first stop is at 0 and the last at 1.
+  - samplePositions are in increasing order.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: interpolation
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 400
+        description: Outer height in points.
+      interpolation:
+        type: string
+        enum:
+        - srgb-encoded
+        - srgb-linear
+        description: 'How colours between the stops are mixed: in encoded sRGB, as SVG and CSS do, or
+          in linear light.'
+        default: srgb-encoded
+      orientation:
+        type: string
+        enum:
+        - horizontal
+        - vertical
+        description: Which way the drawing runs.
+        default: horizontal
+      labelFields:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - position
+          - hex
+          - rgb
+        default:
+        - position
+        - hex
+        description: The texts beside each colour, in this order.
+      sampleCount:
+        type: integer
+        minimum: 2
+        maximum: 256
+        default: 5
+        description: Number of evenly spaced samples, both ends included. Not read when samplePositions
+          is given.
+      samplePositions:
+        type: array
+        minItems: 2
+        maxItems: 256
+        items:
+          type: number
+          minimum: 0
+          maximum: 1
+        description: The exact places to sample instead of evenly spaced ones.
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: color-design
+  domainPolicy: ordered-numeric
+  normalizedWire: List<Record<position, color>>
+  requiredRoles:
+  - position
+  - color
+  reason: Declared stops of one colour path; the samples are computed.
+  status: proposed-not-admitted
+implementation:
+  engine: color-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: color-gradient-samples
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - position: 0
+    color: '#143357'
+  - position: 0.4
+    color: '#679DCC'
+  - position: 0.75
+    color: '#A3B29A'
+  - position: 1
+    color: '#D8C6AA'
+  parameters:
+    sampleCount: 7
+  notes:
+  - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

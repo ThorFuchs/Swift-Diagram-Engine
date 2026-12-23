@@ -36,6 +36,7 @@ Numbers are read exactly. A value that the engine's number type would round is a
 ### Essentials
 
 - <doc:FromDataToRequest>
+- <doc:DiagramDocuments>
 - <doc:Theming>
 - <doc:WritingARecipe>
 - ``Projector``
@@ -50,6 +51,12 @@ Numbers are read exactly. A value that the engine's number type would round is a
 - ``SelectionFinding``
 - ``RenderSupport``
 - ``LocalRendering``
+
+### Diagram documents
+
+- ``DiagramDocument``
+- ``ResolvedDocument``
+- ``DiagramDocumentError``
 
 ### Input
 

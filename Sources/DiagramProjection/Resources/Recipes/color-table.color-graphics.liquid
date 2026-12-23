@@ -1,0 +1,18 @@
+{%- comment -%}
+color-design/color-table/color-table → Swift-Color-Graphics.
+Rows in order. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- for row in data -%}
+    {"id": "c{{ forloop.index0 }}", "name": {{ row.name | to_json }}, "color": {{ row.color | srgb | to_json }}}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-table",
+    "input": {"kind": "colorTable", "swatches": [{% for row in data %}"c{{ forloop.index0 }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"columns": {{ parameters.fields | to_json }}{% if parameters.pageSize %}, "pageSize": {{ parameters.pageSize | to_json }}{% endif %}}
+  }
+}

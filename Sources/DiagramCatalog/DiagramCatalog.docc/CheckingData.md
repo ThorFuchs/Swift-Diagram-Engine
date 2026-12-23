@@ -42,3 +42,8 @@ question until you answer it with ``DataQualifications``:
 
 ``SemanticCheck/coverage`` tells whether semantic rules exist for the profile.
 Without them only the schemas were compared.
+
+The colour and calendar types are checked completely: a calendar's rows must lie
+in its period, a gradient's stops must cover it in order, and a share can't be
+larger than the whole. Pass the view's parameters too, because some rules relate
+them to the data, such as a picture region and the picture.

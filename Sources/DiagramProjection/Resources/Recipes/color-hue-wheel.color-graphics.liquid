@@ -1,0 +1,19 @@
+{%- comment -%}
+color-design/color-hue-wheel/color-hue-wheel → Swift-Color-Graphics.
+A colour is named by its row; relations find it by name. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- for row in data -%}
+    {"id": {{ row.name | to_json }}, "name": {{ row.name | to_json }}, "color": {{ row.color | srgb | to_json }}}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-hue-wheel",
+    "input": {"kind": "hueWheel", "swatches": {{ data | map: "name" | to_json }}
+      {%- if context.relations %}, "relations": {{ context.relations | to_json }}{% endif %}},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"model": "hsl-srgb", "radialPolicy": {{ parameters.radialPolicy | to_json }}, "neutralPolicy": {{ parameters.neutralPolicy | to_json }}, "hueGuide": {{ parameters.showHueGuide | to_json }}, "labelFields": {{ parameters.labelFields | to_json }}}
+  }
+}

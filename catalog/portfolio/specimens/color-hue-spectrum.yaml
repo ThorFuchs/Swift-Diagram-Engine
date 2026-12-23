@@ -1,0 +1,125 @@
+schemaVersion: 0.1.0
+id: color-hue-spectrum
+group: color-design
+family: color-hue-wheel
+name: Color Hue Spectrum
+status: draft
+semantics:
+  purpose: Show a sweep of hues at one saturation and lightness.
+  relations:
+  - The sweep starts at one hue and runs a signed angle.
+  recommendWhen:
+  - A range of hues is the subject.
+  avoidWhen:
+  - Physical light is meant; this is not a wavelength spectrum.
+input:
+  sourceShape: Record<startHue, spanDegrees, saturation, lightness>
+  dataSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - startHue
+    - spanDegrees
+    - saturation
+    - lightness
+    properties:
+      startHue:
+        type: number
+        description: First hue in degrees (HSL of sRGB).
+        minimum: 0
+        exclusiveMaximum: 360
+      spanDegrees:
+        type: number
+        description: Signed angle of the sweep in degrees.
+        minimum: -360
+        maximum: 360
+      saturation:
+        type: number
+        description: HSL saturation of every colour.
+        exclusiveMinimum: 0
+        maximum: 1
+      lightness:
+        type: number
+        description: HSL lightness of every colour.
+        exclusiveMinimum: 0
+        exclusiveMaximum: 1
+  constraints:
+  - The sweep is not zero degrees long.
+  - The layout "swatchStrip" needs a sampleCount.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: hsl-sampling
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 400
+        description: Outer height in points.
+      sampleCount:
+        type: integer
+        minimum: 2
+        maximum: 360
+        description: Number of separate colours, evenly spaced. A full turn leaves out the repeated last
+          hue. Without it the sweep is continuous.
+      layout:
+        type: string
+        enum:
+        - swatchStrip
+        - ring
+        - rainbowArc
+        description: How the sweep is drawn; without it, a strip of separate colours or a continuous ring.
+      labelFields:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - hue
+          - hex
+          - rgb
+        default:
+        - hue
+        description: The texts beside each colour, in this order.
+      showHueGuide:
+        type: boolean
+        description: Mark hue angles as a guide.
+        default: false
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: color-design
+  domainPolicy: cyclic
+  normalizedWire: Record<startHue, spanDegrees, saturation, lightness>
+  requiredRoles:
+  - startHue
+  - spanDegrees
+  - saturation
+  - lightness
+  reason: A directed interval of a cyclic coordinate.
+  status: proposed-not-admitted
+implementation:
+  engine: color-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: color-hue-spectrum
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+    startHue: 0
+    spanDegrees: 360
+    saturation: 0.7
+    lightness: 0.5
+  parameters:
+    sampleCount: 12
+    layout: ring
+  notes:
+  - Colours are computed from the HSL coordinates of encoded sRGB.

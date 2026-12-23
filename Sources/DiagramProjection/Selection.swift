@@ -232,8 +232,7 @@ extension Projector {
         }
         let (data, dataIssues) = ExactPayload.lower(bound, at: "data")
         let lowered = dataset.context.map { ExactPayload.lower($0, at: "context") }
-        for issue in dataIssues + (lowered?.issues ?? []) {
-            if case .roundedNumber(let path, _, _) = issue, dataset.precision.allowsRounding(at: path) { continue }
+        for issue in dataIssues + (lowered?.issues ?? []) where dataset.precision.blocks(issue) {
             findings.append(SelectionFinding(rule: "precision", path: issue.path, message: issue.description,
                                              suggestion: Self.correction(for: issue)))
         }

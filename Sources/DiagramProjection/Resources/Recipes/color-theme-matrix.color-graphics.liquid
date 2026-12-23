@@ -1,0 +1,40 @@
+{%- comment -%}
+color-design/color-role-system/color-theme-matrix → Swift-Color-Graphics.
+Roles and themes in declared order; a role without a colour is drawn as a labelled gap. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- assign separator = "" -%}
+    {%- for row in data -%}
+      {%- if row.color -%}
+        {{ separator }}{"id": "c{{ forloop.index0 }}"{% if row.name %}, "name": {{ row.name | to_json }}{% endif %}, "color": {{ row.color | srgb | to_json }}}
+        {%- assign separator = ", " -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  "roleSchemas": [{"id": "roles", "version": 1, "roles": [
+    {%- for role in context.roleOrder -%}
+    {"id": {{ role | to_json }}, "label": {{ role | to_json }}, "required": true}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]}],
+  "roleModes": [
+    {%- for mode in context.modeOrder -%}
+    {"id": {{ mode | to_json }}, "schemaID": "roles", "schemaVersion": 1, "bindings": {
+      {%- assign separator = "" -%}
+      {%- for row in data -%}
+        {%- if row.mode == mode and row.color -%}
+          {{ separator }}{{ row.role | to_json }}: {"swatch": "c{{ forloop.index0 }}"}
+          {%- assign separator = ", " -%}
+        {%- endif -%}
+      {%- endfor -%}
+    }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-theme-matrix",
+    "input": {"kind": "themeMatrix", "schemaID": "roles", "modeIDs": {{ context.modeOrder | to_json }}},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"labelFields": {{ parameters.labelFields | to_json }}, "missingPolicy": "annotate"}
+  }
+}

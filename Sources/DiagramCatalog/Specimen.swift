@@ -36,12 +36,21 @@ public struct Specimen: Codable, Sendable, Identifiable {
         public var constraints: [String]
         public var qualification: String?
         public var derivationBoundary: String?
+        /// What each data field means, sorted by name.
+        public var roles: [DataRole]
     }
 
     public struct Parameters: Codable, Sendable {
         /// JSON Schema for diagram-specific parameters.
         public var schema: JSONValue
         public var semantics: String?
+        /// The parameters that change what is computed, selected or stated
+        /// about the data, such as a bin width or a ranking.
+        public var options: [String]
+        /// The parameters that change only the drawing: their name in a
+        /// diagram document, such as `legend`, and the parameter it sets,
+        /// such as `showLegend`.
+        public var presentation: [String: String]
     }
 
     /// Structural binding to the primary semantic model (R3A.1).
@@ -72,5 +81,49 @@ public struct Specimen: Codable, Sendable, Identifiable {
         public var codeLanguage: String?
         public var executionStatus: String?
         public var notes: [String]?
+    }
+}
+
+/// What one data field of a specimen means: the part of the input contract
+/// that a JSON Schema can't express.
+public struct DataRole: Codable, Hashable, Sendable, Identifiable {
+    public enum Kind: String, Codable, Hashable, Sendable, CaseIterable {
+        /// Identifies, groups or positions the rows.
+        case dimension
+        /// A measured quantity.
+        case measure
+        /// A place or shape on a map.
+        case geometry
+        /// A position that whoever prepared the data computed.
+        case layout
+        /// A reference to a font or picture.
+        case asset
+        /// A colour that is drawn as itself, in every theme.
+        case color
+    }
+
+    public enum Scale: String, Codable, Hashable, Sendable, CaseIterable {
+        case nominal, ordinal, quantitative, temporal
+    }
+
+    /// The field name in the specimen's data schema, such as `value`.
+    public var name: String
+    public var kind: Kind
+    /// `nil` for shapes, assets and colours.
+    public var scale: Scale?
+    /// Whether every row needs the field.
+    public var required: Bool
+    /// The context member that names the field's unit, such as `xUnit`.
+    public var unit: String?
+    /// The context member that lists the field's values in order, such as
+    /// `categoryOrder`.
+    public var order: String?
+
+    public var id: String { name }
+}
+
+extension Specimen {
+    public func role(_ name: String) -> DataRole? {
+        input.roles.first { $0.name == name }
     }
 }

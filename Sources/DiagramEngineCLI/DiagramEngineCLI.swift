@@ -13,6 +13,8 @@ import Foundation
 ///     diagram-engine render flow.mmd --format svg --output flow.svg
 ///     diagram-engine render - --language mermaid < flow.mmd > flow.pdf
 ///     diagram-engine project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight
+///     diagram-engine document keyed-measures/bar/grouped-column > sales.json
+///     diagram-engine project sales.json --engine vega-lite --output sales.pdf
 ///     diagram-engine select --data sales.json --context context.json --additive yes
 ///
 /// Exit status: 0 drawn (or selected), 1 invalid input, 2 usage, 3 backend
@@ -27,6 +29,9 @@ struct DiagramEngineCLI {
                                      [--context <file>] [--parameters <file>] [--theme <name>]
                                      [--additive yes|no] [--allow-rounding <path,...>]
                                      [--source-only] [--format pdf|svg|png] [--output <file>]
+               diagram-engine project <document.json|-> --engine <id>
+                                     [--source-only] [--format pdf|svg|png] [--output <file>]
+               diagram-engine document <model/family/profile> [--theme <name>] [--output <file>]
                diagram-engine select --data <file> [--context <file>] [--additive yes|no]
                                      [--profile <model/family/profile>,...] [--allow-rounding <path,...>]
         """
@@ -41,6 +46,7 @@ struct DiagramEngineCLI {
             case "capabilities": capabilities()
             case "render": try await render(Options(arguments))
             case "project": try await project(Options(arguments))
+            case "document": try document(Options(arguments))
             case "select": try select(Options(arguments))
             case "-h", "--help", "help": print(usage)
             default: fail(usage, status: 2)
@@ -54,6 +60,8 @@ struct DiagramEngineCLI {
             fail(error.description, status: status)
         } catch let error as ExactPayloadError {
             fail(error.description, status: 1)
+        } catch let error as DiagramDocumentError {
+            fail(error.findings.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
         } catch ProjectionError.semanticViolations(let found) {
             fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
         } catch ProjectionError.invalidPayload(let violations) {
@@ -101,11 +109,27 @@ struct DiagramEngineCLI {
 
     @MainActor
     static func project(_ options: Options) async throws {
-        guard let text = options.positional.first, let selector = ProfileSelector(text) else {
-            throw UsageError("project needs a model/family/profile selector")
+        guard let text = options.positional.first else {
+            throw UsageError("project needs a model/family/profile selector or a document")
         }
         guard let engine = options["engine"] else { throw UsageError("project needs --engine") }
         let projector = try Projector.bundled()
+        if text == "-" || text.hasSuffix(".json") {
+            // A document says everything but the engine; a second source for one fact would be ambiguous.
+            let extra = ["data", "context", "parameters", "theme", "additive", "allow-rounding"].filter { options[$0] != nil }
+            guard extra.isEmpty else {
+                throw UsageError("a document already contains \(extra.map { "--\($0)" }.joined(separator: ", "))")
+            }
+            let resolved = try projector.resolve(DiagramDocument(parsing: readText(text)))
+            for finding in resolved.unused {
+                FileHandle.standardError.write(Data("unused: \(finding.path): \(finding.message)\n".utf8))
+            }
+            try await deliver(try await projector.project(resolved.input, engine: engine), options: options)
+            return
+        }
+        guard let selector = ProfileSelector(text) else {
+            throw UsageError("project needs a model/family/profile selector or a document")
+        }
         guard let specimen = projector.catalog.specimens(for: selector).first else {
             throw UsageError("no specimen for \(selector)")
         }
@@ -126,7 +150,12 @@ struct DiagramEngineCLI {
             context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
             theme: options["theme"].map { ["theme": $0] } ?? [:], precision: try options.precision(),
             qualifications: DataQualifications(additive: try options.additive()))
-        let projection = try await projector.project(input, engine: engine)
+        try await deliver(try await projector.project(input, engine: engine), options: options)
+    }
+
+    /// Writes the native source or the drawing, and says what is still open.
+    @MainActor
+    static func deliver(_ projection: Projection, options: Options) async throws {
         for question in projection.openQuestions {
             FileHandle.standardError.write(Data("open: \(question.path): \(question.message)\n  \(question.suggestion)\n".utf8))
         }
@@ -135,6 +164,19 @@ struct DiagramEngineCLI {
             return
         }
         try write(try await DiagramRuntime.standard().render(projection.request), options: options)
+    }
+
+    /// The example of a diagram type as a document, to start from.
+    @MainActor
+    static func document(_ options: Options) throws {
+        guard let text = options.positional.first, let selector = ProfileSelector(text) else {
+            throw UsageError("document needs a model/family/profile selector")
+        }
+        guard let specimen = try Catalog.bundled().specimens(for: selector).first else {
+            throw UsageError("no specimen for \(selector)")
+        }
+        let document = try DiagramDocument(example: specimen, style: options["theme"].map { ["theme": $0] } ?? [:])
+        try emit(Data((try document.text() + "\n").utf8), to: options["output"])
     }
 
     /// Which catalogue profiles fit a dataset, what is missing and what this

@@ -1,6 +1,6 @@
 # ADR 0002 · The gallery is the engine's showcase, in this repository
 
-Status: accepted, 2026-12-19.
+Status: accepted, 2026-12-19. The entrance by diagram type was added on 2026-12-23.
 
 ## Context
 
@@ -29,8 +29,14 @@ did the same with its gallery.
   Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot and Composition. The
   `widget` language has no examples yet. KaTeX left: TeX mathematics belongs to
   the math engine and its gallery.
-- The Projections page lists every specimen with a recipe and needs no app
-  change when recipes are added.
+- The gallery has two entrances to the same examples: by engine and by diagram
+  type (model, family, type). They are a switch in the sidebar of one
+  `NavigationSplitView`. A `TabView` with sidebar tabs would need a second split
+  view inside it, which [Apple engineers advise against](https://developer.apple.com/forums/thread/762803).
+- A type's page edits the engine's `DiagramDocument`, with a card each for data,
+  projection, presentation and style. Types, routes and the type of each example
+  come from `DiagramCatalog`, so new recipes, contracts and examples need no app
+  change. Types that nothing draws stay visible and say what is missing.
 - Examples stay owned by the engine repositories and are copied with their
   commit in `SOURCE.json`.
 

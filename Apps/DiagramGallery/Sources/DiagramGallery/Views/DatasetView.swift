@@ -179,7 +179,7 @@ private struct CandidateRow: View {
     }
 }
 
-private struct FindingRow: View {
+struct FindingRow: View {
     let finding: SelectionFinding
     let symbol: String
 
