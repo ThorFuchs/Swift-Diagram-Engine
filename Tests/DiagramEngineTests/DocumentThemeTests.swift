@@ -115,14 +115,15 @@ struct DocumentThemeTests {
         Evidence.record("themed mermaid \(theme)", artwork)
     }
 
-    /// What the source sets wins over the document style, on both languages.
+    /// What a node or an axis sets itself wins over the document style. Vega-Lite's top-level `config` does not:
+    /// the adapter draws with the renderer's locked theme.
     @Test func sourceOverridesWin() async throws {
         let runtime = DiagramRuntime.standard()
         let flowchart = Self.flowchart + "  style B fill:#AA0011,color:#FFFFFF\n"
         let mermaid = try #require(try await runtime.render(raw("midnight", source: flowchart)).svg)
         #expect(Self.shows(DiagramColor(red: 0xAA, green: 0x00, blue: 0x11), in: mermaid))
 
-        let chart = ##"{"data": {"values": [{"a": "A", "b": 28}]}, "mark": "bar", "encoding": {"x": {"field": "a", "type": "nominal"}, "y": {"field": "b", "type": "quantitative"}}, "config": {"axis": {"labelColor": "#AA0011"}}}"##
+        let chart = ##"{"data": {"values": [{"a": "A", "b": 28}]}, "mark": "bar", "encoding": {"x": {"field": "a", "type": "nominal", "axis": {"labelColor": "#AA0011"}}, "y": {"field": "b", "type": "quantitative"}}}"##
         let request = try projector.themedRequest(DiagramRequest(language: .vegaLite, source: chart),
                                                   theme: ["theme": "midnight"])
         let vega = try #require(try await runtime.render(request).svg)

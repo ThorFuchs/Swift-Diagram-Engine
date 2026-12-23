@@ -55,7 +55,7 @@ cannot resolve this version. It moves to Swift-Styles in the same change.
 | Style | `DiagramStyle(roles:)`: 16 × 72/96 = 12 pt | the same value |
 | Request | `Projector.themedRequest`, appearance dark | `Projector.project`, appearance dark |
 | Runtime | one registry; request, engine version and resources are the cache key | the same |
-| Adapter | Mermaid takes CSS px: 12 pt is written as 16 px | the specification already has its config, which wins over the style |
+| Adapter | Mermaid takes CSS px: 12 pt is written as 16 px | the style becomes the locked theme, with the same colours as the `config` of the projected specification; what an encoding sets itself wins |
 
 `DiagramStyle(roles:)` is the only place that converts pixels to points. A
 `DiagramStyle` that a host sets itself is in points and is not converted.
