@@ -129,8 +129,8 @@ public enum SemanticRules {
         }
     }
 
-    /// - Parameter parameters: the view's parameters, for rules that relate
-    ///   them to the data; nil while no view is chosen.
+    /// `parameters` are the view's, for rules that relate them to the data;
+    /// nil while no view is chosen.
     public static func check(data: JSONValue, context: JSONValue?, parameters: JSONValue? = nil,
                              qualifications: DataQualifications, for specimen: Specimen) -> SemanticCheck {
         if let found = colorFindings(specimen.id, data: data, context: context, parameters: parameters)
@@ -273,7 +273,8 @@ public enum SemanticRules {
 extension Catalog {
     /// Runs the executable semantic rules of `specimen`. Schema violations
     /// are ``validate(data:context:parameters:for:)``'s; this adds what the
-    /// schemas can't say, such as unique and complete key pairs.
+    /// schemas can't say, such as unique and complete key pairs. `parameters`
+    /// are the view's, for rules that relate them to the data.
     public func checkSemantics(data: JSONValue, context: JSONValue?, parameters: JSONValue? = nil,
                                qualifications: DataQualifications = DataQualifications(),
                                for specimen: Specimen) -> SemanticCheck {
