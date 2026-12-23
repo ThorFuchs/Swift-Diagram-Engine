@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Requires Swift-Liquid 4 (4.0.2 or later) and Swift-JSON 2, so a host can use
+  `DiagramProjection` next to other packages on Liquid 4, such as
+  Swift-Content-Collections (#17). An app that uses Swift-JSON or Swift-Liquid
+  itself moves to the new major version with this update. `ExactProjectionInput`,
+  `Dataset` and the precision rules behave as before; projected sources do not
+  change.
+- Every dependency range is open up to the next major version (`from:`)
+  instead of the next minor version, so new releases of the engines arrive
+  without a release of this package.
 - A raw Vega-Lite specification keeps the colours and font of its own
   top-level `config` and `background` under a document style, as `DiagramStyle`
   describes it; the style fills in the rest. Before, the style replaced them.

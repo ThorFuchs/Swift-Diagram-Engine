@@ -33,8 +33,9 @@ import PackageDescription
 // bridges). On Linux `DiagramEngines` builds without them, so the core,
 // catalogue, projection and runtime build and test there too.
 //
-// Every engine is a released version with a minor-compatible range: the
-// engines are pre-1.0, so a new minor may change their API or output.
+// Every dependency is a released version with an open range up to its next
+// major version (`from:`), so new minor and patch releases arrive without a
+// change here. No package is pinned to a commit, a branch or an exact version.
 // AntV G2, Graphviz and PlantUML link Rust bridges and are macOS and iOS only.
 //
 // The dependency graph of the family runs one way:
@@ -61,28 +62,29 @@ let package = Package(
     dependencies: [
         // The only provider of the module `DesignTokens`, which `DiagramCatalog` re-exports. The trait
         // carries the published API: without it `Theme`, `TokenValue` and `resolve(context:)` are absent.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", .upToNextMinor(from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.0",
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "3.0.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", .upToNextMinor(from: "1.14.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", .upToNextMinor(from: "0.3.2")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", .upToNextMinor(from: "0.4.3")),
-        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", .upToNextMinor(from: "0.3.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", .upToNextMinor(from: "0.1.1")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", .upToNextMinor(from: "0.3.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", .upToNextMinor(from: "0.2.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", .upToNextMinor(from: "0.1.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.2"),
+        // ECharts 0.3.1, Vega-Lite 0.2.1 and AntV 0.2.1 are the first versions on Swift-JSON 2.
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.4.3"),
+        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.3.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", from: "0.2.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", from: "0.2.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.3.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", .upToNextMinor(from: "0.3.0")),
-        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", .upToNextMinor(from: "0.4.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.4.0"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -153,7 +155,8 @@ let package = Package(
         .testTarget(name: "DiagramEnginesTests", dependencies: ["DiagramEngines", "DiagramProjection"]),
         .testTarget(name: "DiagramCatalogTests", dependencies: ["DiagramCatalog"]),
         .testTarget(name: "DiagramProjectionTests",
-                    dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON")],
+                    dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
+                                   .product(name: "Liquid", package: "Swift-Liquid")],
                     resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]

@@ -171,6 +171,6 @@ public struct Projector: Sendable {
     static func liquid(_ value: JSONValue) throws -> LiquidValue {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
-        return try LiquidValue(json: String(decoding: encoder.encode(value), as: UTF8.self))
+        return try LiquidValue(parsing: encoder.encode(value))
     }
 }
