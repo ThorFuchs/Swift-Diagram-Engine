@@ -462,8 +462,12 @@ class Checks(unittest.TestCase):
     def test_link_to_a_source_the_commit_lacks_fails(self):
         source = os.path.join(self.dir, 'source')
         os.makedirs(source)
-        self.assertFails('no such file in the documented commit', '--external', '--source', source)
+        self.assertFails('no such path in the documented commit', '--external', '--source', source)
         open(os.path.join(source, 'one'), 'w').close()
+        self.assertEqual(self.run_check('--external', '--source', source), 0, self.output)
+        # In a release the tooling is the documented commit, so its folders are linked too.
+        os.remove(os.path.join(source, 'one'))
+        os.mkdir(os.path.join(source, 'one'))
         self.assertEqual(self.run_check('--external', '--source', source), 0, self.output)
 
     def test_chart_that_drifts_from_the_data_fails(self):
