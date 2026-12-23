@@ -15,6 +15,14 @@
   as 0.1. Documents use it; the default of the other inputs stays `exact`.
 - `diagram-engine document` writes the example of a diagram type as a document,
   and `diagram-engine project` takes one.
+- `Catalog.realizations(of:)` says which engines draw a diagram type today and
+  how: by recipe, from the engine's own input, as a gallery example, or in a
+  package without a release. `Catalog.examples(of:)` finds the gallery's 1,084
+  examples by type. `docs/type-coverage.md` shows both as tables.
+- The catalogue covers the whole portfolio: a composition model with 29
+  profiles, all 25 typography profiles, and records for Composition, Chart and
+  Graph Graphics. 348 diagram types in all. `Profile.name` is the id as words.
+- `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 
 ## 0.7.0 — 2026-12-23
 

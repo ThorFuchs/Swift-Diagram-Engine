@@ -27,14 +27,37 @@ SPECIMENS = ROOT / "catalog/specimens"
 BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # Additive overlays on the frozen X06 baseline, in order. Each may hold
 # taxonomy.yaml (new model groups), profiles.tsv and families.tsv (X06
-# columns), engines.yaml (engine entries and exclusion amendments) and
-# specimens/*.yaml (specimens that carry their own `binding`).
-OVERLAYS = [ROOT / "catalog/typography-w1"]
+# columns), engines.yaml (engine entries, updates of an engine's state and
+# exclusion amendments) and specimens/*.yaml (specimens that carry their own
+# `binding`). `extensions` in taxonomy.yaml adds families and profiles to a
+# model of an earlier overlay, never to one of X06.
+OVERLAYS = [ROOT / "catalog/typography-w1", ROOT / "catalog/portfolio"]
 # What the data fields and parameters of every specimen mean (README there).
 INPUT_ROLES = ROOT / "catalog/input-roles"
 KINDS = {"dimension", "measure", "geometry", "layout", "asset"}
 SCALES = {"nominal", "ordinal", "quantitative", "temporal"}
 SECTIONS = {"projection", "presentation"}
+
+# Which type each gallery example shows, and what draws a type.
+EXAMPLE_TYPES = ROOT / "catalog/examples/example-types.tsv"
+GALLERY = ROOT / "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples"
+UNRELEASED = ROOT / "catalog/realizations/unreleased.tsv"
+RECIPES = ROOT / "Sources/DiagramProjection/Resources/Recipes"
+COVERAGE = ROOT / "docs/type-coverage.md"
+# The gallery's folder of each engine, and whether the engine's own input
+# names the type (native) or an author wrote source that shows it (example).
+GALLERY_ENGINES = {
+    "antv": ("antv-g2", "example"), "echarts": ("echarts", "example"), "graphviz": ("graphviz", "example"),
+    "mermaid": ("mermaid", "example"), "plantuml": ("plantuml", "example"), "plot": ("plot", "example"),
+    "vegalite": ("vega-lite", "example"), "color": ("color-graphics", "native"),
+    "composition": ("composition-graphics", "native"), "map": ("cartography", "native"),
+    "temporal": ("temporal-graphics", "native"), "typography": ("typography-graphics", "native"),
+}
+# Words of a profile id that aren't written as they stand.
+WORDS = {"uml": "UML", "c4": "C4", "roc": "ROC", "ohlc": "OHLC", "xy": "XY", "ui": "UI", "cdf": "CDF", "upset": "UpSet",
+         "isotype": "ISOTYPE", "cynefin": "Cynefin", "wardley": "Wardley", "venn": "Venn", "ishikawa": "Ishikawa",
+         "delaunay": "Delaunay", "voronoi": "Voronoi", "chen": "Chen", "renko": "Renko", "gantt": "Gantt",
+         "kanban": "Kanban", "sankey": "Sankey", "marimekko": "Marimekko"}
 
 # The DTCG style inputs under contracts/design/ are not bundled here: the
 # resolver and its candidate themes ship in Swift-Styles, which this
@@ -65,16 +88,35 @@ def plain(value):
     return value
 
 
+def display_name(profile_id: str) -> str:
+    """`calendar.month-grid` is Month grid; the family says calendar."""
+    words = profile_id.split(".")[-1].split("-")
+    text = " ".join(WORDS.get(word, word) for word in words)
+    return text[0].upper() + text[1:]
+
+
 def build_taxonomy() -> dict:
     taxonomy = yaml.safe_load((X06 / "taxonomy.yaml").read_text(encoding="utf-8"))
     families_tsv = {row["qualified_family_id"]: row for row in tsv(X06 / "families.tsv")}
     profiles_tsv = {row["qualified_profile_id"]: row for row in tsv(X06 / "profiles.tsv")}
+    frozen = {group["model"] for group in taxonomy["groups"]}
     for overlay in OVERLAYS:
-        groups = yaml.safe_load((overlay / "taxonomy.yaml").read_text(encoding="utf-8"))["groups"]
+        additions = yaml.safe_load((overlay / "taxonomy.yaml").read_text(encoding="utf-8"))
+        groups = additions["groups"]
         known = {group["model"] for group in taxonomy["groups"]}
         if any(group["model"] in known for group in groups):
             raise SystemExit(f"{overlay}: overlays add models, they do not change X06 ones")
         taxonomy["groups"] += groups
+        for extension in additions.get("extensions", []):
+            model = next((g for g in taxonomy["groups"] if g["model"] == extension["model"]), None)
+            if model is None or extension["model"] in frozen:
+                raise SystemExit(f"{overlay}: {extension['model']} can't be extended")
+            for family in extension["families"]:
+                existing = next((f for f in model["families"] if f["id"] == family["id"]), None)
+                if existing is None:
+                    model["families"].append(family)
+                else:
+                    existing["profiles"] = existing["profiles"] + family["profiles"]
         for name, table in (("families.tsv", families_tsv), ("profiles.tsv", profiles_tsv)):
             key = "qualified_family_id" if name == "families.tsv" else "qualified_profile_id"
             for row in tsv(overlay / name):
@@ -100,6 +142,7 @@ def build_taxonomy() -> dict:
                 seen.add(qualified)
                 profiles.append({
                     "id": profile_id,
+                    "name": display_name(profile_id),
                     "purpose": row["purpose"],
                     "contract": opt(row["contract"]),
                     "status": row["status"],
@@ -155,6 +198,9 @@ def build_engines() -> dict:
         if {e["id"] for e in extra["engines"]} & {e["id"] for e in scope["engines"]}:
             raise SystemExit(f"{overlay}: overlays add engines, they do not change X06 ones")
         scope["engines"] = scope["engines"] + extra["engines"]
+        scope["asOf"] = extra.get("asOf", scope["asOf"])
+        for engine_id, fields in extra.get("updates", {}).items():
+            next(e for e in scope["engines"] if e["id"] == engine_id).update(fields)
         amendments.update(extra.get("exclusionAmendments", {}))
     excluded = plain(scope.get("excluded", []))
     for exclusion in excluded:
@@ -230,6 +276,103 @@ def build_specimens(taxonomy: dict) -> dict:
     return {"source": "catalog/specimens", "specimens": specimens}
 
 
+def selectors(taxonomy: dict) -> list[str]:
+    return [f"{model['id']}/{family['id']}/{profile['id']}" for model in taxonomy["models"]
+            for family in model["families"] for profile in family["profiles"]]
+
+
+def build_examples(known: set[str]) -> list[dict]:
+    """catalog/examples/example-types.tsv against the gallery's own files:
+    every example names its type or says why it has none."""
+    listed = {}
+    for folder in GALLERY_ENGINES:
+        for index in ("catalog.json", "sections.json"):
+            if (GALLERY / folder / index).exists():
+                catalog = json.loads((GALLERY / folder / index).read_text(encoding="utf-8"))
+                for group in catalog.get("types") or catalog.get("sections") or []:
+                    for example in group["examples"]:
+                        listed[(folder, example["file"])] = example
+    rows = []
+    for row in tsv(EXAMPLE_TYPES):
+        key = (row["engine"], row["example"])
+        if listed.pop(key, None) is None:
+            raise SystemExit(f"example-types.tsv: {'/'.join(key)} isn't in the gallery, or appears twice")
+        if row["type"] and row["type"] not in known or bool(row["type"]) == bool(row["note"]):
+            raise SystemExit(f"example-types.tsv: {'/'.join(key)}: give a known type or a note")
+        entry = {"engine": GALLERY_ENGINES[row["engine"]][0], "path": "/".join(key)}
+        entry.update({"type": row["type"]} if row["type"] else {"note": row["note"]})
+        rows.append(entry)
+    if listed:
+        raise SystemExit(f"example-types.tsv: without a type: {sorted('/'.join(k) for k in listed)[:10]}")
+    return rows
+
+
+def build_realizations(taxonomy: dict, specimens: dict, engines: dict) -> dict:
+    """What draws each type today, from the recipes, the gallery's examples
+    and the engines without a release. Nothing here is written by hand."""
+    order = selectors(taxonomy)
+    known = set(order)
+    examples = build_examples(known)
+    routes: dict[tuple[str, str], dict] = {}
+    selector_of = {s["id"]: s["selector"] for s in specimens["specimens"]}
+    for path in sorted(RECIPES.glob("*.liquid")):
+        specimen, engine = path.stem.rsplit(".", 1)
+        routes[(selector_of[specimen], engine)] = {"route": "recipe", "examples": 0}
+    kinds = dict(GALLERY_ENGINES.values())
+    for example in examples:
+        if "type" in example:
+            key = (example["type"], example["engine"])
+            entry = routes.setdefault(key, {"route": kinds[example["engine"]], "examples": 0})
+            entry["examples"] += 1
+    for row in tsv(UNRELEASED):
+        if row["type"] not in known or (row["type"], row["engine"]) in routes:
+            raise SystemExit(f"unreleased.tsv: {row['type']} {row['engine']}")
+        routes[(row["type"], row["engine"])] = {"route": "unreleased", "examples": 0}
+    engine_order = [engine["id"] for engine in engines["engines"]]
+    entries = [{"type": key[0], "engine": key[1], **value} for key, value in routes.items()]
+    entries.sort(key=lambda e: (order.index(e["type"]), engine_order.index(e["engine"])))
+    return {"examples": examples, "realizations": entries}
+
+
+def coverage_page(taxonomy: dict, specimens: dict, engines: dict, realized: dict) -> str:
+    """docs/type-coverage.md: the same facts for people."""
+    contracts = {s["selector"] for s in specimens["specimens"]}
+    names = {e["id"]: e["name"] for e in engines["engines"]}
+    by_type: dict[str, dict[str, list]] = {}
+    for entry in realized["realizations"]:
+        by_type.setdefault(entry["type"], {}).setdefault(entry["route"], []).append(entry)
+    lines = ["# What draws each diagram type", "",
+             "Generated by `tools/build_swift_resources.py`; do not edit. CI fails when it is stale.", "",
+             "- **Contract**: the catalogue defines the data, context and parameters, so a diagram document can hold it.",
+             "- **Recipe**: the same document becomes the engine's source.",
+             "- **Native**: the engine draws the type from its own typed input.",
+             "- **Example**: the gallery has hand-written source for the engine, with the number of examples.",
+             "- **Unreleased**: drawn by a package without a release, which this package doesn't link.", "",
+             "| Model | Types | Contract | Recipe | Native | Example | Unreleased | Nothing yet |", "| --- " * 8 + "|"]
+    totals = [0] * 7
+    body = []
+    for model in taxonomy["models"]:
+        if model["classification"] != "semantic-model":
+            continue
+        types = [f"{model['id']}/{f['id']}/{p['id']}" for f in model["families"] for p in f["profiles"]]
+        counts = [len(types), sum(t in contracts for t in types)]
+        counts += [sum(route in by_type.get(t, {}) for t in types) for route in ("recipe", "native", "example", "unreleased")]
+        counts.append(sum(t not in by_type for t in types))
+        totals = [a + b for a, b in zip(totals, counts)]
+        lines.append(f"| {model['name']} | " + " | ".join(map(str, counts)) + " |")
+        body += ["", f"## {model['name']}", "", "| Type | Contract | Recipe | Native | Example | Unreleased |", "| --- " * 6 + "|"]
+        for family in model["families"]:
+            for profile in family["profiles"]:
+                selector = f"{model['id']}/{family['id']}/{profile['id']}"
+                cells = []
+                for route in ("recipe", "native", "example", "unreleased"):
+                    found = by_type.get(selector, {}).get(route, [])
+                    cells.append(", ".join(names[e["engine"]] + (f" ({e['examples']})" if route == "example" else "") for e in found))
+                body.append(f"| {profile['name']}<br>`{selector}` | {'yes' if selector in contracts else ''} | " + " | ".join(cells) + " |")
+    lines.append("| **All** | " + " | ".join(f"**{n}**" for n in totals) + " |")
+    return "\n".join(lines + body) + "\n"
+
+
 def schema_members(schema: dict) -> tuple[dict[str, dict], set[str]]:
     """The members of a schema's records (or of its one object) and the names
     every record must have. Several record shapes are read as their union."""
@@ -303,14 +446,17 @@ def dump(value) -> str:
     return json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
 
 
-def outputs() -> dict[str, str]:
-    taxonomy = build_taxonomy()
-    files = {
-        "taxonomy.json": dump(taxonomy),
-        "engines.json": dump(build_engines()),
-        "specimens.json": dump(build_specimens(taxonomy)),
+def outputs() -> dict[Path, str]:
+    taxonomy, engines = build_taxonomy(), build_engines()
+    specimens = build_specimens(taxonomy)
+    realized = build_realizations(taxonomy, specimens, engines)
+    return {
+        OUT / "taxonomy.json": dump(taxonomy),
+        OUT / "engines.json": dump(engines),
+        OUT / "specimens.json": dump(specimens),
+        OUT / "realizations.json": dump(realized),
+        COVERAGE: coverage_page(taxonomy, specimens, engines, realized),
     }
-    return files
 
 
 def main() -> int:
@@ -318,11 +464,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="fail if resources are stale")
     args = parser.parse_args()
     stale = []
-    for name, text in outputs().items():
-        target = OUT / name
+    for target, text in outputs().items():
         if args.check:
             if not target.exists() or target.read_text(encoding="utf-8") != text:
-                stale.append(name)
+                stale.append(target.name)
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")

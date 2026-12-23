@@ -13,21 +13,23 @@ private let bundled = Result { try Catalog.bundled() }
     }
 
     /// X06 plus the Typography W1 overlay (catalog/typography-w1): one model,
-    /// two families, two profiles, one engine and two specimens.
+    /// two families, two profiles, one engine and two specimens. The portfolio
+    /// overlay adds composition (11 families, 29 profiles), 23 typography
+    /// profiles in four new families and three engines.
     @Test func censusMatchesX06SummaryAndOverlays() {
-        #expect(catalog.semanticModels.count == 12 + 1)
+        #expect(catalog.semanticModels.count == 12 + 1 + 1)
         #expect(catalog.models.count - catalog.semanticModels.count == 3, "accounting lanes")
 
         let semanticFamilies = catalog.semanticModels.flatMap(\.families)
-        #expect(semanticFamilies.count == 130 + 2, "scoped family placements")
-        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2, "distinct family IDs")
+        #expect(semanticFamilies.count == 130 + 2 + 15, "scoped family placements")
+        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15, "distinct family IDs")
 
         let semanticProfiles = semanticFamilies.flatMap(\.profiles)
-        #expect(semanticProfiles.count == 294 + 2)
-        #expect(Set(semanticProfiles.map(\.id)).count == 292 + 2)
-        #expect(catalog.selectors.count == 307 + 2, "296 semantic + 13 auxiliary placements")
+        #expect(semanticProfiles.count == 294 + 2 + 52)
+        #expect(Set(semanticProfiles.map(\.id)).count == 292 + 2 + 52)
+        #expect(catalog.selectors.count == 307 + 2 + 52, "348 semantic + 13 auxiliary placements")
 
-        #expect(catalog.engines.count == 10 + 1)
+        #expect(catalog.engines.count == 10 + 1 + 3)
         #expect(catalog.specimens.count == 143 + 2)
     }
 
@@ -45,6 +47,23 @@ private let bundled = Result { try Catalog.bundled() }
             #expect(specimen.example.data[data] != nil && specimen.example.data["font"]?["sha256"] != nil)
             #expect(specimen.parameters.schema["properties"]?["style"] == nil)
         }
+    }
+
+    /// The build derives realizations; these are the promises they make.
+    @Test func realizationsAndExamplesMatchTheCatalogue() throws {
+        let selectors = Set(catalog.selectors)
+        let engines = Set(catalog.engines.map(\.id))
+        #expect(catalog.realizations.allSatisfy { selectors.contains($0.type) && engines.contains($0.engine) })
+        #expect(Set(catalog.realizations.map { "\($0.type) \($0.engine)" }).count == catalog.realizations.count)
+        for entry in catalog.realizations {
+            #expect(catalog.examples(of: entry.type).filter { $0.engine == entry.engine }.count == entry.examples, "\(entry)")
+            if entry.route == .recipe { #expect(!catalog.specimens(for: entry.type).isEmpty, "\(entry)") }
+        }
+        #expect(catalog.examples.count >= 1084 && Set(catalog.examples.map(\.path)).count == catalog.examples.count)
+        #expect(catalog.examples.allSatisfy { ($0.type == nil) != ($0.note == nil) })
+        let grouped = try #require(ProfileSelector("keyed-measures/bar/grouped-column"))
+        #expect(catalog.realizations(of: grouped).filter { $0.route == .recipe }.map(\.engine) == ["plot", "vega-lite", "echarts"])
+        #expect(catalog.profile(grouped)?.name == "Grouped column")
     }
 
     /// catalog/input-roles classifies every field and parameter.
@@ -117,8 +136,9 @@ private let bundled = Result { try Catalog.bundled() }
         let plot = try #require(DiagramLanguage(id: "observable-plot"))
         #expect(catalog.engine(for: plot)?.id == "plot")
         // Likewise the typography language comes from Swift-Typography-Graphics.
-        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 2)
-        #expect(catalog.engines.first { $0.id == "temporal-graphics" }?.language == nil)
+        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 6)
+        #expect(catalog.engine(for: DiagramLanguage(id: "temporal")!)?.id == "temporal-graphics")
+        #expect(Set(catalog.engines.filter { $0.language == nil }.map(\.id)) == ["chart-graphics", "graph-graphics"], "no release yet")
     }
 
     @Test func everyExampleSatisfiesItsSchemas() {

@@ -27,6 +27,9 @@ find out what can be produced, ask `Projector.engines(for:)` in
 `DiagramProjection`; to find out what can be drawn on this device, ask
 `Projector.select(_:among:support:)`.
 
+``Catalog/realizations(of:)`` answers a wider question: which engines draw the type
+in any way today, including from hand-written source.
+
 This module contains no recipes and starts no renderer. It is enough for an
 editor that validates data, or for a tool that recommends a chart.
 
@@ -45,6 +48,11 @@ editor that validates data, or for a tool that recommends a chart.
 - ``SemanticModel``
 - ``Family``
 - ``Profile``
+
+### What draws a type
+
+- ``Realization``
+- ``CatalogExample``
 
 ### Checks
 

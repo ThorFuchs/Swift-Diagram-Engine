@@ -9,7 +9,7 @@ public struct Taxonomy: Codable, Sendable {
 
 public struct SemanticModel: Codable, Sendable, Identifiable {
     public enum Classification: String, Codable, Sendable {
-        /// A primary data relation (12 in X06).
+        /// A primary data relation.
         case semanticModel = "semantic-model"
         /// Bookkeeping lane for compositions, techniques and out-of-scope sources.
         case accountingLane = "accounting-lane"
@@ -38,6 +38,8 @@ public struct Family: Codable, Sendable, Identifiable {
 
 public struct Profile: Codable, Sendable, Identifiable {
     public var id: String
+    /// The id as words, such as `Grouped column`.
+    public var name: String
     public var purpose: String
     /// Reference to the authoritative contract, or `unqualified-source-candidate`.
     public var contract: String?

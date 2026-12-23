@@ -1,54 +1,72 @@
-# VizDocs in the portfolio architecture
+# From a diagram type to a drawing
 
-Status 2026-12-18. Describes where this repository sits; decisions marked
-*open* are not taken yet.
+How the catalogue, a document, the recipes and the engines fit together. The
+architecture of the whole package is [ADR 0001](../Docs/Architecture.md).
 
 ```
- request: data JSON + selector (model/family/profile) + parameters + DTCG tokens
-                │
-                ▼
- ┌─────────────────────────────┐
- │ VizDocsCatalog (this repo)  │  taxonomy, specimens, JSON Schemas,
- │ engine-free                 │  validation, token resolution
- └─────────────┬───────────────┘
-               │ validated request + resolved style roles
-               ▼
- ┌─────────────────────────────┐
- │ recipes (Swift-Liquid)      │  one recipe per profile × engine   ← open: 0 authored
- └─────────────┬───────────────┘
-               │ native source (Vega-Lite JSON, DOT, Mermaid, Plot JS, …)
-               ▼
- ┌─────────────────────────────┐
- │ Swift-Diagrams              │  common API, engine dispatch, export
- └─────────────┬───────────────┘
-               ▼
-   engines: Swift-Plot · Swift-Vega-Lite · Swift-ECharts · Swift-AntV ·
-   Swift-Mermaid · Swift-PlantUML · Swift-GraphViz · Swift-Temporal-Graphics ·
-   Swift-Cartography · Swift-Color-Graphics   →  SVG → Swift-VectorKit (PDF/PNG)
+ DiagramDocument (JSON, names no engine)
+   source        columns, dimensions, measures, units, order, rows
+   projection    type (model/family/profile), roles, options
+   presentation  size, legend, grid
+   style         theme
+        │
+        ▼
+ DiagramCatalog      classification, contracts (JSON Schema), field roles,
+                     options and presentation settings, rules
+        │  validated input
+        ▼
+ DiagramProjection   recipe per contract and engine (Swift-Liquid),
+                     design tokens (Swift-Styles)
+        │  DiagramRequest: language + source + style
+        ▼
+ DiagramRuntime  →  registered engine  →  PDF, and SVG where the engine has it
 ```
 
-## Clear now
+## Three levels, many engines
 
-- **Classification**: `model/family/profile` (X06) with 12 semantic models.
-- **Input contract**: each specimen carries JSON Schemas for data, context and
-  parameters; `Catalog.validate` checks a request against them.
-- **Style contract**: DTCG 2025.10 tokens, primitive → semantic → component
-  roles, resolved by `DesignTokenResolver`; protected data (swatches, data
-  domains, civil dates, geography) is never restyled.
-- **Many-to-many realization**: a profile lists historical and candidate
-  engines; the catalogue never picks one.
+- **Model**: the kind of relation, such as `keyed-measures`.
+- **Family**: one way to show it, such as `bar`.
+- **Profile**: one member of the family, such as `grouped-column`. The three
+  together are the diagram type, `keyed-measures/bar/grouped-column`.
 
-## Missing
+Some models are not about data (`accounting-lane`): they file techniques and
+sources that are out of scope, and are not diagram types.
 
-- Recipes: no profile × engine recipe exists; the Plot code in examples is
-  illustrative only.
-- A style mode on the Swift-Diagrams request, so engines accept resolved
-  roles instead of their locked default theme (`lockTheme`).
-- Specimens beyond Observable Plot: the 143 specimens all come from the Plot
-  catalogue; the other engines have profile placements but no specimen files.
-- Typography Graphics and Composition Graphics are not in the catalogue yet.
-- 93 profiles still have an open individual contract
-  (`unqualified-source-candidate`).
-- Runtime admission: nothing has been rendered end to end through this path.
-- *Open*: whether Swift-Liquid recipes live here, in Swift-Diagrams or in a
-  separate package, and whether a shared Swift-DiagramKit core is split out.
+The same type can be drawn by several engines. The catalogue never picks one. It
+says how each draws the type today (`Catalog.realizations(of:)`):
+
+| Route | Meaning |
+| --- | --- |
+| `recipe` | A document of the type becomes the engine's source. |
+| `native` | The engine draws the type from its own typed input. |
+| `example` | The gallery has hand-written source for it. |
+| `unreleased` | A package without a release draws it; nothing links it yet. |
+
+[type-coverage.md](type-coverage.md) lists every type with its engines. The build
+derives it from the recipes, the gallery's examples and
+`catalog/realizations/`, so it can't promise more than exists.
+`Profile.historicalEngines` and `candidateEngines` are older proposals.
+
+## Where the sources are
+
+| Folder | Content |
+| --- | --- |
+| `catalog/unified-x06/` | the frozen base classification |
+| `catalog/typography-w1/`, `catalog/portfolio/` | overlays: type design, composition, engines added since |
+| `catalog/specimens/` | the contracts: schemas and an example per type |
+| `catalog/input-roles/` | what each field and parameter means |
+| `catalog/examples/` | which type each gallery example shows |
+| `catalog/realizations/` | what packages without a release draw |
+
+`python3 tools/build_swift_resources.py` writes the resources of `DiagramCatalog`
+and the coverage page; `--check` fails when they are stale.
+
+## Adding to it
+
+- **A gallery example**: sync it, then add its line to
+  `catalog/examples/example-types.tsv`. The build fails for an example without one.
+- **A recipe**: add it to `DiagramProjection`; the route changes by itself.
+- **A type**: add it to an overlay, never to the frozen base.
+- **A released package**: link its adapter, give it a language in
+  `Engine+DiagramLanguage.swift` and remove its lines from
+  `catalog/realizations/unreleased.tsv`.

@@ -144,7 +144,8 @@ cd Apps/DiagramGallery && swift run diagram-gallery
 
 The catalogue sources are in `catalog/`, `schema/`, `contracts/`, `docs/` and
 `evidence/`; `tools/build_swift_resources.py` projects them into the
-resources of `DiagramCatalog`. See [docs/architecture.md](docs/architecture.md).
+resources of `DiagramCatalog`. See [docs/architecture.md](docs/architecture.md), and
+[docs/type-coverage.md](docs/type-coverage.md) for which engine draws which type.
 
 ## Licence
 
