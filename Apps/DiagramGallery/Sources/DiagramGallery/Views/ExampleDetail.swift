@@ -25,7 +25,7 @@ struct ExampleDetail: View {
         VStack(spacing: 0) {
             LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark), paperColor: key.paperColor)
                 .frame(minHeight: 260)
-            if example.tier != nil || !example.features.isEmpty {
+            if example.tier != nil || !example.features.isEmpty || model.type(of: example) != nil {
                 features
             }
             if showsSource {
@@ -91,9 +91,17 @@ struct ExampleDetail: View {
             GlassEffectContainer(spacing: 6) {
                 HStack(spacing: 6) {
                     if let tier = example.tier { TierBadge(tier: tier) }
-                    Text(example.section)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
+                    if let type = model.type(of: example) {
+                        Button(type.name, systemImage: "square.stack.3d.up") { model.show(type) }
+                            .font(.caption.weight(.medium))
+                            .buttonStyle(.glass)
+                            .controlSize(.small)
+                            .help("Show this diagram type with every engine that draws it")
+                    } else {
+                        Text(example.section)
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+                    }
                     ForEach(example.features, id: \.self) { feature in
                         Text(feature)
                             .font(.caption)

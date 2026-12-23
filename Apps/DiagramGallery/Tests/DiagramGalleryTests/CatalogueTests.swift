@@ -152,16 +152,21 @@ struct CatalogueTests {
         #expect(engine.isAvailable, "\(engine.package) is not in the engine's standard registry")
     }
 
-    @Test func everyProjectionDraws() async throws {
+    /// Every type with a recipe draws its document on every engine, in every theme.
+    @Test func everyDocumentDraws() async throws {
         let showcase = ProjectionShowcase()
-        let entries = showcase.entries
-        #expect(!entries.isEmpty)
-        for entry in entries {
-            for engine in entry.engines {
-                for theme in showcase.themes {
-                    let projection = try await showcase.project(entry, data: entry.data, engine: engine, theme: theme)
+        let types = DiagramTypes(catalog: showcase.catalog, examples: []).all.filter { $0.status == .document }
+        #expect(!types.isEmpty)
+        for type in types {
+            let specimen = try #require(type.specimen)
+            for theme in showcase.themes {
+                let document = try #require(showcase.document(of: specimen, theme: theme))
+                #expect(document.style == ["theme": theme])
+                for engine in type.recipeEngines {
+                    #expect(showcase.galleryEngine(engine) != nil, "The catalogue engine \(engine) has no gallery engine")
+                    let projection = try await showcase.project(document, engine: engine)
                     let drawing = try await GalleryRenderer.draw(projection.request)
-                    #expect(!drawing.pdf.isEmpty, "\(entry.specimen) on \(engine), \(theme)")
+                    #expect(!drawing.pdf.isEmpty, "\(type.id) on \(engine), \(theme)")
                 }
             }
         }
@@ -237,15 +242,6 @@ struct CatalogueTests {
         #expect(plain.look == nil && !plain.dark)
     }
 
-    @Test func catalogueEnginesNameGalleryEngines() {
-        let showcase = ProjectionShowcase()
-        for entry in showcase.entries {
-            for engine in entry.engines {
-                #expect(showcase.galleryEngine(engine) != nil, "The catalogue engine \(engine) has no gallery engine")
-            }
-        }
-    }
-
     @Test(arguments: GalleryEngine.allCases)
     func everyEngineHasACapability(_ engine: GalleryEngine) {
         #expect(GalleryRenderer.runtime.capabilities.contains { $0.language == engine.diagramLanguage },
@@ -267,12 +263,15 @@ struct CatalogueTests {
         #expect(model.surprise() != nil)
     }
 
-    @Test func invalidPayloadsDoNotProject() async {
+    @Test func invalidDocumentsDoNotProject() async throws {
         let showcase = ProjectionShowcase()
-        guard let entry = showcase.entries.first, let engine = entry.engines.first else { return }
+        let specimen = try #require(showcase.catalog?.specimen("grouped-column"))
+        let document = try #require(showcase.document(of: specimen, theme: "editorial"))
+            .replacingSource(with: #"{"rows": [{"nope": true}]}"#)
+        #expect(!showcase.findings(in: document).problems.isEmpty)
         do {
-            _ = try await showcase.project(entry, data: "{\"nope\": true}", engine: engine, theme: showcase.theme)
-            Issue.record("A payload outside the schema projected")
+            _ = try await showcase.project(document, engine: "vega-lite")
+            Issue.record("A document outside the contract projected")
         } catch {
             #expect(!error.message.isEmpty)
         }

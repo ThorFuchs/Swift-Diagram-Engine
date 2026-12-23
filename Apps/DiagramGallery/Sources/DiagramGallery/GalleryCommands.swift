@@ -22,7 +22,7 @@ public struct GalleryCommands: Commands {
                     .keyboardShortcut("p", modifiers: [.command, .shift])
                 Button("Your Data") { model?.search = ""; model?.selection = .dataset }
                     .keyboardShortcut("d", modifiers: [.command, .shift])
-                Button("Projections") { model?.search = ""; model?.selection = .projections }
+                Button("Diagram Types") { model?.search = ""; model?.enter(.types) }
                     .keyboardShortcut("k", modifiers: [.command, .shift])
                 Button("Styles") { model?.search = ""; model?.selection = .styles }
                     .keyboardShortcut("y", modifiers: [.command, .shift])

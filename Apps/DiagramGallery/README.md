@@ -29,23 +29,30 @@ takes, so a change to the engine shows up here at once.
 
 ## What it does
 
-- **Three columns.** The sidebar lists Home, the Playground, Your Data, Projections,
-  Styles, the Engine Room and the engines, each with its number of examples. The middle column shows an engine's
-  examples under section headings, each with a live thumbnail. The detail column
-  draws the selected example large, zoomable and scrollable like Preview.
+- **Two entrances.** The switch at the top of the sidebar chooses between
+  *Engines* (who draws it) and *Diagram Types* (what it shows). Both lead to the
+  same examples, and the switch stays with the one that is open.
+- **Three columns.** The sidebar lists Home, the Playground, Your Data, Styles,
+  the Engine Room and the chosen entrance. The middle column shows an engine's
+  examples under section headings, or a family's types with their examples from
+  every engine, each with a live thumbnail. The detail column draws the selected
+  example large, zoomable and scrollable like Preview.
 - **Live sources.** Under every drawing sits its source in the
   [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) code editor,
   highlighted with the engine's grammar (`mermaid`, `plantuml`, `dot`, `json`).
   Edit it and the drawing follows a moment after you stop typing; when it
   doesn't draw, the engine's message floats over the last good drawing and the
   line it names is underlined in the editor. Reset restores the example.
-- **Projections.** The engine's catalogue specimens that have Liquid recipes
-  (today `keyed-measures/bar/grouped-column` on Vega-Lite, ECharts and Plot).
-  One payload, validated against the specimen's JSON Schema, is projected onto
-  every engine with a recipe and drawn side by side. Edit the payload or switch
-  the design-token theme (`editorial`, `midnight`) and every engine follows;
-  show the source a recipe projected, or open it in the playground. New recipes
-  appear here without a change to the app.
+- **Diagram Types.** The engine's classification: models such as *Trees &
+  Hierarchy*, their families and every type. A type's page shows the drawing of
+  each engine side by side. For a type with a contract, four cards below hold the
+  engine's diagram document: **Data** (columns, dimensions, measures, units, rows),
+  **Projection** (which column plays which role, options), **Presentation** (size,
+  legend, grid) and **Style** (the theme). Edit any of them and every engine with a
+  recipe follows; copy the document for the command line or another app. A type
+  that no engine draws stays in the list and says what is missing: the contract, a
+  recipe, an engine or a release. New recipes, contracts and examples appear
+  without a change to the app.
 - **Your Data.** Starts from data instead of an example. Open a JSON file of
   rows (a `context.json` next to it comes along) or load the sample on request;
   nothing is filled in silently. The engine's `Projector.select` lists every
@@ -92,7 +99,7 @@ takes, so a change to the engine shows up here at once.
   engine's colour, a button that opens a showcase example at random, the
   gallery's numbers, and a tile per page and engine.
 - **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘P, ⇧⌘D, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
-  Home, the Playground, Your Data, Projections, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
+  Home, the Playground, Your Data, Diagram Types, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
   choose the theme, ⌘O opens a file.
 
 Everything is drawn on the device. The engines bundle their JavaScript or Rust
@@ -134,12 +141,14 @@ examples and engine versions appear in them without further steps.
 | `Sources/DiagramGallery/Rendering.swift` | The gallery's `DiagramRuntime` and one failure type with line and column. |
 | `Sources/DiagramGallery/DocumentLook.swift` | A design-token theme resolved into the document style every request carries. |
 | `Sources/DiagramGallery/Catalogue.swift` | Reads the examples. |
+| `Sources/DiagramGallery/DiagramTypes.swift` | The classification with each type's examples, engines and gaps, and the controls for its parameters. |
+| `Sources/DiagramGallery/ProjectionShowcase.swift` | The diagram documents, their edits and their projection. |
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
-| `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, projections, styles, engine room, home page and live canvas. |
+| `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, diagram types, styles, engine room, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
 | `Sources/DiagramGallery/Overview.swift`, `Sources/DiagramGalleryOverview/` | The overview images and their command. |
 | `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`, and its Liquid Glass app icon (`AppIcon.icon`, two glass layers from Icon Composer's format). |
-| `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every projection on macOS CI. |
+| `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every diagram document on macOS CI. |
 | `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the eight engines that keep `Examples/Catalog`. |
 | `Scripts/import-native-examples.py` | Builds the Composition, Colour and Maps examples from those engines' released tags. |
 | `Scripts/check-examples.py` | Checks the manifests and JSON examples without building. |
@@ -206,6 +215,9 @@ python3 Scripts/sync-examples.py --local mermaid=../../../Swift-Mermaid   # from
 python3 Scripts/sync-examples.py --check             # is the gallery up to date?
 python3 Scripts/import-native-examples.py            # Composition, Colour and Maps
 ```
+
+A new example also needs a row in `catalog/examples/example-types.tsv` at the
+repository's root, which names the diagram type it shows.
 
 `python3 Scripts/check-examples.py` checks the copies without building;
 `swift test` draws every example through the engine.
