@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.explanatory-figure",
+  "input": {
+    "title": "Architecture",
+    "figure": {
+      "id": "fig",
+      "content": {
+        "kind": "graphic",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    },
+    "explanations": [
+      {
+        "id": "a",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.scalar-card",
+            "input": {
+              "title": "Users",
+              "value": 1280
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "b",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      }
+    ],
+    "caption": "Original fixture"
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "explanationPosition": "leading",
+    "showCaption": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

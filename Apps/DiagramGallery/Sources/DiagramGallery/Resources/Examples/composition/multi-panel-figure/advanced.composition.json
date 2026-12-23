@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.multi-panel-figure",
+  "input": {
+    "title": "Analysis",
+    "panels": [
+      {
+        "id": "a",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.scalar-card",
+            "input": {
+              "title": "Users",
+              "value": 1280
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "b",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "c",
+        "content": {
+          "kind": "graphic",
+          "asset": {
+            "assetID": "sample-graphic",
+            "kind": "graphic",
+            "alt": "Two blue bars"
+          }
+        }
+      }
+    ],
+    "caption": "Independent panels"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "columns": 3,
+    "panelLabels": "ids"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

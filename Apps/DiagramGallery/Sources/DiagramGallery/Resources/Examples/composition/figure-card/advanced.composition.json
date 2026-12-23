@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.figure-card",
+  "input": {
+    "asset": {
+      "assetID": "sample-graphic",
+      "kind": "graphic",
+      "alt": "Two blue bars"
+    },
+    "caption": "Illustrative chart"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "captionPosition": "above"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

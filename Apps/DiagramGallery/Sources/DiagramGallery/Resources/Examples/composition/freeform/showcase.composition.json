@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.freeform",
+  "input": {
+    "kind": "grid",
+    "columns": 2,
+    "children": [
+      {
+        "kind": "component",
+        "width": 240,
+        "height": 120,
+        "request": {
+          "profile": "composition.scalar-card",
+          "input": {
+            "title": "Employees",
+            "value": 1280
+          },
+          "parameters": {}
+        }
+      },
+      {
+        "kind": "graphic",
+        "width": 240,
+        "height": 120,
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      },
+      {
+        "kind": "path",
+        "commands": [
+          {
+            "op": "M",
+            "to": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "op": "L",
+            "to": {
+              "x": 32,
+              "y": 24
+            }
+          },
+          {
+            "op": "L",
+            "to": {
+              "x": 48,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "row",
+        "children": [
+          {
+            "kind": "image",
+            "asset": {
+              "assetID": "sample-image",
+              "kind": "image",
+              "alt": "Blue circle on a pale field"
+            },
+            "width": 64,
+            "height": 64
+          },
+          {
+            "kind": "spacer",
+            "size": 8
+          },
+          {
+            "kind": "divider",
+            "length": 64,
+            "orientation": "vertical"
+          }
+        ]
+      },
+      {
+        "kind": "overlay",
+        "width": 120,
+        "height": 70,
+        "children": [
+          {
+            "x": 0,
+            "y": 0,
+            "node": {
+              "kind": "line",
+              "from": {
+                "x": 0,
+                "y": 0
+              },
+              "to": {
+                "x": 40,
+                "y": 30
+              }
+            }
+          },
+          {
+            "x": 24,
+            "y": 0,
+            "node": {
+              "kind": "polygon",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 24,
+                  "y": 0
+                },
+                {
+                  "x": 12,
+                  "y": 30
+                }
+              ]
+            }
+          },
+          {
+            "x": 50,
+            "y": 0,
+            "node": {
+              "kind": "polyline",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 12,
+                  "y": 20
+                },
+                {
+                  "x": 24,
+                  "y": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "path",
+        "commands": [
+          {
+            "op": "M",
+            "to": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "op": "Q",
+            "control": {
+              "x": 8,
+              "y": -4
+            },
+            "to": {
+              "x": 16,
+              "y": 0
+            }
+          },
+          {
+            "op": "C",
+            "control1": {
+              "x": 20,
+              "y": 4
+            },
+            "control2": {
+              "x": 26,
+              "y": 4
+            },
+            "to": {
+              "x": 32,
+              "y": 0
+            }
+          },
+          {
+            "op": "Z"
+          }
+        ]
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "overflow": "clip"
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

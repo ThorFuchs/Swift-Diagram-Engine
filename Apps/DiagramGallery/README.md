@@ -180,9 +180,10 @@ The native engines keep their examples in their own formats, and
 `Scripts/import-native-examples.py` reads them at the tag the engine pins and
 writes the gallery's manifests:
 
-- Swift-Composition-Graphics 0.1.0: the R0 specimens, three tiers per profile.
-  Profiles whose requests name an image or graphic asset are left out, because
-  the engine's standard registration binds no assets.
+- Swift-Composition-Graphics 0.3.0: all 87 R0 specimens, 29 profiles in three
+  tiers each. Twenty of them name a picture. The engine never opens a file, so
+  the gallery reads the two sample files listed in `composition/assets.json`
+  from its bundle and hands them over (`CompositionAssets.swift`).
 - Swift-Color-Graphics 0.1.0: the R1 specimens, all 15 profiles in three tiers,
   each written as a `*.color.json` document with the swatches, role schemas,
   role modes and images its request names, plus the CSS named-colour examples

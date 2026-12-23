@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.multi-panel-figure",
+  "input": {
+    "panels": [
+      {
+        "id": "a",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.scalar-card",
+            "input": {
+              "title": "Users",
+              "value": 1280
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "b",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

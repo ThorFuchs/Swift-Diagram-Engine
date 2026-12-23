@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.explanatory-figure",
+  "input": {
+    "title": "Trend",
+    "figure": {
+      "id": "fig",
+      "content": {
+        "kind": "graphic",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    },
+    "explanations": [
+      {
+        "id": "value",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.scalar-card",
+            "input": {
+              "title": "Change",
+              "value": 12
+            },
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "id": "state",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      }
+    ],
+    "caption": "Synthetic example"
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "explanationPosition": "trailing"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "assetID": "sample-image",
+    "kind": "image",
+    "description": "Original synthetic PNG fixture",
+    "path": "assets/sample-image.png"
+  },
+  {
+    "assetID": "sample-graphic",
+    "kind": "graphic",
+    "description": "Original synthetic static SVG fixture",
+    "path": "assets/sample-graphic.svg"
+  }
+]

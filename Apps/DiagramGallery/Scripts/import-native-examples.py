@@ -9,9 +9,10 @@ gallery's manifests:
 
 - `composition/catalog.json` from Swift-Composition-Graphics'
   `Examples/Catalog/R0/specimens.json` and `Catalogue/R0/profiles.json`, one
-  type per design profile with its simple, advanced and showcase request.
-  Profiles whose requests name a bound asset (an image or graphic) are left
-  out: the engine's standard registration binds no assets.
+  type per design profile with its simple, advanced and showcase request, as
+  far as `readiness.json` lists the request as drawn completely.
+  `composition/assets.json` lists the pictures the requests name; the gallery
+  hands them to the engine, whose standard registration has none.
 - `color/catalog.json` from Swift-Color-Graphics'
   `Examples/Catalog/R1/specimens.json` and `Catalogue/R1/profiles.json`: one
   type per profile with its three tiers. Each example is a `*.color.json`
@@ -38,7 +39,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "Sources/DiagramGallery/Resources/Examples"
 SOURCES = {
-    "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.1.0"},
+    "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.3.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.1.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.4.0"},
 }
@@ -74,39 +75,39 @@ def fresh(engine):
 
 def composition(repo):
     target = fresh("composition")
-    specimens = json.loads((repo / "Examples/Catalog/R0/specimens.json").read_text(encoding="utf-8"))
-    profiles = json.loads((repo / "Catalogue/R0/profiles.json").read_text(encoding="utf-8"))["profiles"]
-    by_profile = {}
-    for specimen in specimens["specimens"]:
-        by_profile.setdefault(specimen["request"]["profile"], []).append(specimen)
-    types, count = [], 0
-    for profile in profiles:
-        examples = sorted(by_profile.get(profile["id"], []),
-                          key=lambda s: ["simple", "advanced", "showcase"].index(s["tier"]))
-        if [s["tier"] for s in examples] != ["simple", "advanced", "showcase"]:
+    r0 = repo / "Examples/Catalog/R0"
+    source = json.loads((r0 / "specimens.json").read_text(encoding="utf-8"))
+    specimens = {s["id"]: s for s in source["specimens"]}
+    profiles = {p["id"]: p for p in json.loads((repo / "Catalogue/R0/profiles.json").read_text(encoding="utf-8"))["profiles"]}
+    inventory = json.loads((r0 / "readiness.json").read_text(encoding="utf-8"))
+    types, named = {}, set()
+    for example in inventory["examples"]:  # in catalogue order: simple, advanced, showcase
+        incomplete = [r for r in example["results"] if r["outcome"] != "rendered"]
+        if incomplete:
+            print(f"skipped {example['id']}: {incomplete}")
             continue
-        if any('"asset"' in json.dumps(s["request"]) or "assetID" in json.dumps(s["request"]) for s in examples):
-            continue
+        request, profile = specimens[example["id"]]["request"], profiles[example["profile"]]
         short = profile["id"].removeprefix("composition.")
-        (target / short).mkdir()
-        entries = []
-        for specimen in examples:
-            file = f"{short}/{specimen['tier']}.composition.json"
-            (target / file).write_text(json.dumps(specimen["request"], indent=2, ensure_ascii=False) + "\n",
-                                       encoding="utf-8")
-            data = specimen["request"].get("input")
-            title = data.get("title") if isinstance(data, dict) and isinstance(data.get("title"), str) else None
-            entries.append({
-                "file": file, "tier": specimen["tier"], "title": title or profile["name"],
-                "summary": f"{profile['name']}: {profile['intent']}", "darkSafe": True,
-            })
-            count += 1
-        types.append({"id": short, "title": profile["name"], "summary": profile["intent"],
-                      "symbol": FAMILY_SYMBOLS.get(profile["familyID"], "rectangle.3.group"), "examples": entries})
+        file = f"{short}/{example['tier']}.composition.json"
+        (target / short).mkdir(exist_ok=True)
+        (target / file).write_text(json.dumps(request, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        named |= {a["assetID"] for a in example["assets"]}
+        title = request["input"].get("title") if isinstance(request.get("input"), dict) else None
+        kind = types.setdefault(short, {
+            "id": short, "title": profile["name"], "summary": profile["intent"],
+            "symbol": FAMILY_SYMBOLS.get(profile["familyID"], "rectangle.3.group"), "examples": []})
+        kind["examples"].append({
+            "file": file, "tier": example["tier"], "title": title if isinstance(title, str) and title else profile["name"],
+            "summary": f"{profile['name']}: {profile['intent']}", "darkSafe": True})
+    bindings = [b for b in source["assetBindings"] if b["assetID"] in named]
+    for binding in bindings:
+        (target / binding["path"]).parent.mkdir(exist_ok=True)
+        shutil.copyfile(r0 / binding["path"], target / binding["path"])
+    (target / "assets.json").write_text(json.dumps(bindings, indent=2) + "\n", encoding="utf-8")
     manifest = {"schemaVersion": 1, "engine": "composition", "tiers": ["simple", "advanced", "showcase"],
-                "types": types}
+                "types": list(types.values())}
     (target / "catalog.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return count
+    return sum(len(t["examples"]) for t in types.values())
 
 
 COLOR_SYMBOLS = {

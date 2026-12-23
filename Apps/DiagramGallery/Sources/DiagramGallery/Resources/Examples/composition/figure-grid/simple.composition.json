@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.figure-grid",
+  "input": {
+    "figures": [
+      {
+        "id": "a",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      },
+      {
+        "id": "b",
+        "asset": {
+          "assetID": "sample-graphic",
+          "kind": "graphic",
+          "alt": "Two blue bars"
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

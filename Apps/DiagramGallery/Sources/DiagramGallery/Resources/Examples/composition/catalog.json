@@ -385,6 +385,35 @@
       ]
     },
     {
+      "id": "figure-card",
+      "title": "Figure Card",
+      "summary": "A caller-bound image or graphic with caption; no remote fetching.",
+      "symbol": "photo.on.rectangle",
+      "examples": [
+        {
+          "file": "figure-card/simple.composition.json",
+          "tier": "simple",
+          "title": "Figure Card",
+          "summary": "Figure Card: A caller-bound image or graphic with caption; no remote fetching.",
+          "darkSafe": true
+        },
+        {
+          "file": "figure-card/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Figure Card",
+          "summary": "Figure Card: A caller-bound image or graphic with caption; no remote fetching.",
+          "darkSafe": true
+        },
+        {
+          "file": "figure-card/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Figure Card",
+          "summary": "Figure Card: A caller-bound image or graphic with caption; no remote fetching.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
       "id": "metric-strip",
       "title": "Metric Strip",
       "summary": "Ordered same-kind labeled scalars in one unwrapped row or column.",
@@ -472,6 +501,64 @@
       ]
     },
     {
+      "id": "side-by-side",
+      "title": "Side-by-side Comparison",
+      "summary": "Exactly two labeled panels, aligned for visual comparison.",
+      "symbol": "arrow.left.arrow.right.square",
+      "examples": [
+        {
+          "file": "side-by-side/simple.composition.json",
+          "tier": "simple",
+          "title": "Side-by-side Comparison",
+          "summary": "Side-by-side Comparison: Exactly two labeled panels, aligned for visual comparison.",
+          "darkSafe": true
+        },
+        {
+          "file": "side-by-side/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Side-by-side Comparison",
+          "summary": "Side-by-side Comparison: Exactly two labeled panels, aligned for visual comparison.",
+          "darkSafe": true
+        },
+        {
+          "file": "side-by-side/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Side-by-side Comparison",
+          "summary": "Side-by-side Comparison: Exactly two labeled panels, aligned for visual comparison.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "Before & After Board",
+      "summary": "Two caller-designated temporal states of one subject; not an inferred difference.",
+      "symbol": "arrow.left.arrow.right.square",
+      "examples": [
+        {
+          "file": "before-after/simple.composition.json",
+          "tier": "simple",
+          "title": "Before & After Board",
+          "summary": "Before & After Board: Two caller-designated temporal states of one subject; not an inferred difference.",
+          "darkSafe": true
+        },
+        {
+          "file": "before-after/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Before & After Board",
+          "summary": "Before & After Board: Two caller-designated temporal states of one subject; not an inferred difference.",
+          "darkSafe": true
+        },
+        {
+          "file": "before-after/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Before & After Board",
+          "summary": "Before & After Board: Two caller-designated temporal states of one subject; not an inferred difference.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
       "id": "scorecard",
       "title": "Scorecard",
       "summary": "Ordered actual/target pairs with declared direction; no aggregate invented.",
@@ -501,6 +588,151 @@
       ]
     },
     {
+      "id": "fact-board",
+      "title": "Fact Board",
+      "summary": "Grouped factual record plus optional independent graphic evidence.",
+      "symbol": "doc.richtext",
+      "examples": [
+        {
+          "file": "fact-board/simple.composition.json",
+          "tier": "simple",
+          "title": "Fact Board",
+          "summary": "Fact Board: Grouped factual record plus optional independent graphic evidence.",
+          "darkSafe": true
+        },
+        {
+          "file": "fact-board/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Fact Board",
+          "summary": "Fact Board: Grouped factual record plus optional independent graphic evidence.",
+          "darkSafe": true
+        },
+        {
+          "file": "fact-board/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Fact Board",
+          "summary": "Fact Board: Grouped factual record plus optional independent graphic evidence.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "executive-summary",
+      "title": "Executive Summary",
+      "summary": "Title, prioritized metrics, optional evidence and explicit conclusion.",
+      "symbol": "doc.richtext",
+      "examples": [
+        {
+          "file": "executive-summary/simple.composition.json",
+          "tier": "simple",
+          "title": "Overview",
+          "summary": "Executive Summary: Title, prioritized metrics, optional evidence and explicit conclusion.",
+          "darkSafe": true
+        },
+        {
+          "file": "executive-summary/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Quarterly Summary",
+          "summary": "Executive Summary: Title, prioritized metrics, optional evidence and explicit conclusion.",
+          "darkSafe": true
+        },
+        {
+          "file": "executive-summary/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Release Summary",
+          "summary": "Executive Summary: Title, prioritized metrics, optional evidence and explicit conclusion.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "profile-sheet",
+      "title": "Profile Sheet",
+      "summary": "Named subject with identity metadata and optional figure and supporting panels.",
+      "symbol": "doc.richtext",
+      "examples": [
+        {
+          "file": "profile-sheet/simple.composition.json",
+          "tier": "simple",
+          "title": "Profile Sheet",
+          "summary": "Profile Sheet: Named subject with identity metadata and optional figure and supporting panels.",
+          "darkSafe": true
+        },
+        {
+          "file": "profile-sheet/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Profile Sheet",
+          "summary": "Profile Sheet: Named subject with identity metadata and optional figure and supporting panels.",
+          "darkSafe": true
+        },
+        {
+          "file": "profile-sheet/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Profile Sheet",
+          "summary": "Profile Sheet: Named subject with identity metadata and optional figure and supporting panels.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "explanatory-figure",
+      "title": "Explanatory Figure",
+      "summary": "Primary graphic with explicit ordered explanatory panels and caption.",
+      "symbol": "doc.richtext",
+      "examples": [
+        {
+          "file": "explanatory-figure/simple.composition.json",
+          "tier": "simple",
+          "title": "Figure 1",
+          "summary": "Explanatory Figure: Primary graphic with explicit ordered explanatory panels and caption.",
+          "darkSafe": true
+        },
+        {
+          "file": "explanatory-figure/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Trend",
+          "summary": "Explanatory Figure: Primary graphic with explicit ordered explanatory panels and caption.",
+          "darkSafe": true
+        },
+        {
+          "file": "explanatory-figure/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Architecture",
+          "summary": "Explanatory Figure: Primary graphic with explicit ordered explanatory panels and caption.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "figure-grid",
+      "title": "Figure Grid",
+      "summary": "Ordered collection of caller-bound graphic panels of independent semantics.",
+      "symbol": "rectangle.split.3x1",
+      "examples": [
+        {
+          "file": "figure-grid/simple.composition.json",
+          "tier": "simple",
+          "title": "Figure Grid",
+          "summary": "Figure Grid: Ordered collection of caller-bound graphic panels of independent semantics.",
+          "darkSafe": true
+        },
+        {
+          "file": "figure-grid/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Gallery",
+          "summary": "Figure Grid: Ordered collection of caller-bound graphic panels of independent semantics.",
+          "darkSafe": true
+        },
+        {
+          "file": "figure-grid/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Gallery",
+          "summary": "Figure Grid: Ordered collection of caller-bound graphic panels of independent semantics.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
       "id": "small-multiples",
       "title": "Small Multiples",
       "summary": "Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
@@ -525,6 +757,93 @@
           "tier": "showcase",
           "title": "Stable",
           "summary": "Small Multiples: Repeated comparable panel declarations with exact shared profile and declared comparison contract.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "multi-panel-figure",
+      "title": "Multi-panel Figure",
+      "summary": "Named ordered independently declared panels and shared caption.",
+      "symbol": "rectangle.split.3x1",
+      "examples": [
+        {
+          "file": "multi-panel-figure/simple.composition.json",
+          "tier": "simple",
+          "title": "Multi-panel Figure",
+          "summary": "Multi-panel Figure: Named ordered independently declared panels and shared caption.",
+          "darkSafe": true
+        },
+        {
+          "file": "multi-panel-figure/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Analysis",
+          "summary": "Multi-panel Figure: Named ordered independently declared panels and shared caption.",
+          "darkSafe": true
+        },
+        {
+          "file": "multi-panel-figure/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Results",
+          "summary": "Multi-panel Figure: Named ordered independently declared panels and shared caption.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "dashboard-board",
+      "title": "Dashboard Board",
+      "summary": "Static named sections carrying independent local compositions or external artifacts.",
+      "symbol": "rectangle.split.3x1",
+      "examples": [
+        {
+          "file": "dashboard-board/simple.composition.json",
+          "tier": "simple",
+          "title": "Overview",
+          "summary": "Dashboard Board: Static named sections carrying independent local compositions or external artifacts.",
+          "darkSafe": true
+        },
+        {
+          "file": "dashboard-board/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Board",
+          "summary": "Dashboard Board: Static named sections carrying independent local compositions or external artifacts.",
+          "darkSafe": true
+        },
+        {
+          "file": "dashboard-board/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Board",
+          "summary": "Dashboard Board: Static named sections carrying independent local compositions or external artifacts.",
+          "darkSafe": true
+        }
+      ]
+    },
+    {
+      "id": "freeform",
+      "title": "Freeform Composition",
+      "summary": "One fully authored static scene tree; not a data projection.",
+      "symbol": "rectangle.3.group",
+      "examples": [
+        {
+          "file": "freeform/simple.composition.json",
+          "tier": "simple",
+          "title": "Freeform Composition",
+          "summary": "Freeform Composition: One fully authored static scene tree; not a data projection.",
+          "darkSafe": true
+        },
+        {
+          "file": "freeform/advanced.composition.json",
+          "tier": "advanced",
+          "title": "Freeform Composition",
+          "summary": "Freeform Composition: One fully authored static scene tree; not a data projection.",
+          "darkSafe": true
+        },
+        {
+          "file": "freeform/showcase.composition.json",
+          "tier": "showcase",
+          "title": "Freeform Composition",
+          "summary": "Freeform Composition: One fully authored static scene tree; not a data projection.",
           "darkSafe": true
         }
       ]

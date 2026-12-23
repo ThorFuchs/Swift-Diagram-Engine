@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.figure-card",
+  "input": {
+    "asset": {
+      "assetID": "sample-image",
+      "kind": "image",
+      "alt": "Blue circle on a pale field"
+    }
+  },
+  "frame": {
+    "width": 320,
+    "height": 200,
+    "unit": "pt",
+    "padding": 12
+  },
+  "parameters": {},
+  "style": {
+    "variant": "plain"
+  }
+}

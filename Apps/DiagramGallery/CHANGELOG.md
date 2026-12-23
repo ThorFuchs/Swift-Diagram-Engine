@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Composition shows all 87 originals of Swift-Composition-Graphics 0.3.0 in 29
+  design profiles, from 54 in 18: pictures, figure grids, profile sheets,
+  dashboards and freeform boards are new. The gallery hands the two sample
+  pictures to the engine. 1,084 examples in all.
 - Overview images: `swift run diagram-gallery-overview` writes one JPEG per
   engine with every example of its catalogue. CI keeps them as the artifact
   `engine-overviews`.

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.profile-sheet",
+  "input": {
+    "name": "Product B",
+    "identity": {
+      "title": "Missingness",
+      "fields": [
+        {
+          "key": "a",
+          "label": "Zero",
+          "value": 0
+        },
+        {
+          "key": "b",
+          "label": "Unknown",
+          "value": null
+        },
+        {
+          "key": "c",
+          "label": "Latency",
+          "value": 12,
+          "unit": "ms"
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": "a",
+        "content": {
+          "kind": "component",
+          "request": {
+            "profile": "composition.status-card",
+            "input": {
+              "title": "Release",
+              "status": "success",
+              "statusLabel": "Qualified"
+            },
+            "parameters": {}
+          }
+        }
+      }
+    ]
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "columns": 1
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

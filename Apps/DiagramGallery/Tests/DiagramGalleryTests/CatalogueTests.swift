@@ -1,3 +1,5 @@
+import CompositionDiagrams
+import Diagrams
 import Foundation
 import Testing
 @testable import DiagramGallery
@@ -69,6 +71,50 @@ struct CatalogueTests {
     @Test func errorLinesBecomeEditorRanges() {
         let range = SourceEditor.range(of: DrawingFailure("bad", line: 2, column: 3), in: "abc\ndefgh\n")
         #expect(range == NSRange(location: 6, length: 3))
+    }
+}
+
+/// The originals of Swift-Composition-Graphics, with the pictures that the gallery hands over.
+@Suite("Composition")
+@MainActor struct CompositionExampleTests {
+    let examples = Catalogue.load().examples(of: .composition)
+
+    @Test func everyOriginalIsInTheGallery() {
+        let sections = Catalogue.load().sections(of: .composition)
+        #expect(sections.count == 29)
+        #expect(sections.allSatisfy { $0.examples.compactMap(\.tier) == ExampleTier.allCases })
+        #expect(examples.count == 87)
+        #expect(CompositionAssets.options.assets.ids == ["sample-graphic", "sample-image"])
+    }
+
+    /// No placeholder, no approximation and no text that does not fit, in light and dark.
+    @Test(arguments: [DiagramAppearance.light, .dark])
+    func everyOriginalDrawsCompletely(_ appearance: DiagramAppearance) throws {
+        for example in examples {
+            let request = DiagramRequest(language: GalleryEngine.composition.diagramLanguage, source: example.source, appearance: appearance)
+            let drawing = try CompositionDiagramEngine.drawing(for: request, options: CompositionAssets.options)
+            let diagnostics = drawing.diagnostics.filter { $0.code != .archivedControl }
+            #expect(drawing.limitations.isEmpty && diagnostics.isEmpty, "\(example.id): \(diagnostics)")
+        }
+    }
+
+    @Test(arguments: Catalogue.load().examples(of: .composition))
+    func originalDrawsDark(_ example: GalleryExample) async throws {
+        let drawing = try await GalleryRenderer.draw(.composition, source: example.source, dark: true, hints: example.hints)
+        #expect(!drawing.pdf.isEmpty)
+    }
+
+    /// The runtime keys its cache by engine version, which holds a fingerprint of the pictures.
+    @Test func theRuntimeDrawsWithThePictures() throws {
+        let descriptor = try #require(GalleryRenderer.runtime.registry.descriptor(for: GalleryEngine.composition.diagramLanguage))
+        #expect(descriptor.engineVersion == CompositionAssets.options.engineVersion)
+        #expect(descriptor.engineVersion.contains("+assets."))
+    }
+
+    @Test func aPictureNobodyHandedOverIsAnError() async throws {
+        let example = try #require(examples.first { $0.source.contains("\"sample-image\"") })
+        let source = example.source.replacingOccurrences(of: "\"sample-image\"", with: "\"unknown-image\"")
+        await #expect(throws: DrawingFailure.self) { try await GalleryRenderer.draw(.composition, source: source, dark: false) }
     }
 }
 

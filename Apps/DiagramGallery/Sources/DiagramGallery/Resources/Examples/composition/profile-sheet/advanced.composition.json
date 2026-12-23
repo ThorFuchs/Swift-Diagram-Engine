@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.profile-sheet",
+  "input": {
+    "name": "Studio",
+    "subtitle": "Research",
+    "identity": {
+      "title": "Record",
+      "fields": [
+        {
+          "key": "market",
+          "label": "Market",
+          "value": "Enterprise"
+        },
+        {
+          "key": "active",
+          "label": "Active",
+          "value": true
+        }
+      ]
+    },
+    "portrait": {
+      "assetID": "sample-image",
+      "kind": "image",
+      "alt": "Blue circle on a pale field"
+    }
+  },
+  "frame": {
+    "width": 640,
+    "height": 440,
+    "unit": "pt",
+    "padding": 20
+  },
+  "parameters": {
+    "portraitPosition": "above"
+  },
+  "style": {
+    "variant": "outlined"
+  }
+}

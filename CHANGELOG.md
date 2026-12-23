@@ -9,6 +9,16 @@
   specimens, requests without a style and other specifications draw the same.
   A host that stores artwork across launches discards what it stored for such
   specifications.
+- Swift-Composition-Graphics 0.3.x (from 0.2.x). Composition requests and
+  widgets draw pictures that the host hands over, and freeform compositions draw
+  their real geometry. SVG text keeps its measured width in viewers without the
+  fonts, and some theme colours have more contrast, so drawings differ from
+  0.6.0. The standard registration has no pictures; a host registers
+  `CompositionDiagramEngine.registrations(options:)` with its own. The API of
+  this package does not change, but a package that pins
+  Swift-Composition-Graphics 0.2 itself has to move to 0.3.
+- Diagram Gallery and documentation site: all 87 Composition originals instead
+  of 54, 1,084 examples in all.
 - Recipes can use `style.gridColor` and `style.fontStack`.
 
 ## 0.6.0 — 2026-12-23

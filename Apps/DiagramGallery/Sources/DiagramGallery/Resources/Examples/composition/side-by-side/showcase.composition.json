@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "profile": "composition.side-by-side",
+  "input": {
+    "leftLabel": "Method A",
+    "left": {
+      "id": "d",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.definition-card",
+          "input": {
+            "term": "Profile",
+            "definition": "A projection contract."
+          },
+          "parameters": {}
+        }
+      }
+    },
+    "rightLabel": "Method B",
+    "right": {
+      "id": "b",
+      "content": {
+        "kind": "component",
+        "request": {
+          "profile": "composition.status-card",
+          "input": {
+            "title": "Release",
+            "status": "success",
+            "statusLabel": "Qualified"
+          },
+          "parameters": {}
+        }
+      }
+    }
+  },
+  "frame": {
+    "width": 840,
+    "height": 600,
+    "unit": "pt",
+    "padding": 24
+  },
+  "parameters": {
+    "equalWidth": false
+  },
+  "style": {
+    "variant": "filled"
+  }
+}

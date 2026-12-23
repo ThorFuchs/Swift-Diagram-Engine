@@ -52,7 +52,8 @@ extension DiagramRegistry {
             BackendCapability(
                 language: language("composition"), displayName: "Composition request",
                 package: "Swift-Composition-Graphics", platforms: apple, outputs: [.pdf, .svg],
-                supportsDarkAppearance: true, sourceFormat: .json),
+                supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["Pictures come from the host; the standard registration has none."]),
             BackendCapability(
                 language: language("temporal"), displayName: "Temporal graphics", package: "Swift-Temporal-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
