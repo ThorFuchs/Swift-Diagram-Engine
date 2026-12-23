@@ -12,7 +12,9 @@ import Liquid
 /// - `data`: the payload, validated against the specimen's data schema.
 /// - `context`: the declared context (units, orders, …).
 /// - `parameters`: the parameters with the schema's defaults filled in.
-/// - `style`: the resolved style roles (see ``StyleRoles``).
+/// - `style`: the resolved style roles (see ``StyleRoles``), and made from them
+///   `gridColor`, a faint line colour, and `fontStack`, the family with generic
+///   fallbacks as a CSS list.
 ///
 /// Use the `to_json` filter for every value that ends up in a JSON source,
 /// so that strings are quoted and escaped by the projector, not by hand.

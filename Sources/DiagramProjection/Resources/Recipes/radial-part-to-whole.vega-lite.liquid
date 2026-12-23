@@ -22,14 +22,14 @@ fraction of the outer radius left open (0 draws a pie).
               "legend": {% if parameters.showLegend %}{"title": null, "orient": "right"}{% else %}null{% endif %}}
   },
   "config": {
-    "font": {{ style.fontFamily | to_json }},
-    "view": {"stroke": null},
+    "font": {{ style.fontStack | to_json }},
+    "view": {"stroke": {{ style.gridColor | to_json }}},
     "axis": {
       "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
       "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
       "labelFontWeight": {{ style.fontWeight }},
       "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
-      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+      "gridColor": {{ style.gridColor | to_json }}, "domainWidth": {{ style.strokeWidth }}
     },
     "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }},
                "titleColor": {{ style.labelColor | to_json }}, "titleFontSize": {{ style.fontSize }}}

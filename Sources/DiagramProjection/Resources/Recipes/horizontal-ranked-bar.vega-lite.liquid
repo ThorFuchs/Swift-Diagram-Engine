@@ -33,14 +33,14 @@ One bar per category in the first palette colour; categories in declared order o
     {"mark": {"type": "rule", "color": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}, "encoding": {"x": {"datum": 0}}}{% endif %}
   ],
   "config": {
-    "font": {{ style.fontFamily | to_json }},
-    "view": {"stroke": null},
+    "font": {{ style.fontStack | to_json }},
+    "view": {"stroke": {{ style.gridColor | to_json }}},
     "axis": {
       "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
       "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
       "labelFontWeight": {{ style.fontWeight }},
       "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
-      "gridColor": {{ style.stroke | to_json }}, "domainWidth": {{ style.strokeWidth }}
+      "gridColor": {{ style.gridColor | to_json }}, "domainWidth": {{ style.strokeWidth }}
     },
     "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }}}
   }

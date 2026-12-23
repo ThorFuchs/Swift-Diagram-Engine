@@ -124,7 +124,7 @@ public struct Projector: Sendable {
             "data": try Self.liquid(input.data),
             "context": try Self.liquid(input.context ?? .object([:])),
             "parameters": try Self.liquid(parameters),
-            "style": try Self.liquid(JSONValue(data: JSONEncoder().encode(style))),
+            "style": try Self.liquid(style.recipeValue()),
         ]
         let source: String
         do {

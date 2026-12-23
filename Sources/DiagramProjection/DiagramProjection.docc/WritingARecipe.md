@@ -6,8 +6,9 @@ Add a view for a specimen and an engine.
 
 A ``Recipe`` is a Liquid template that writes an engine's native source. It sees
 four objects: `data`, `context`, `parameters` with defaults filled in, and
-`style`, the resolved ``StyleRoles``. The payload has passed its checks before the
-template runs.
+`style`, the resolved ``StyleRoles``. `style` also has `gridColor`, a faint line
+colour, and `fontStack`, the font family with generic fallbacks. The payload has
+passed its checks before the template runs.
 
 ```swift
 import DiagramCatalog

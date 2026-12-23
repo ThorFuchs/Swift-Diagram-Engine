@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- A raw Vega-Lite specification keeps the colours and font of its own
+  top-level `config` and `background` under a document style, as `DiagramStyle`
+  describes it; the style fills in the rest. Before, the style replaced them.
+  `VegaLiteDiagramEngine(lockTheme: true)` draws as before. Projected
+  specimens, requests without a style and other specifications draw the same.
+  A host that stores artwork across launches discards what it stored for such
+  specifications.
+- Recipes can use `style.gridColor` and `style.fontStack`.
+
 ## 0.6.0 — 2026-12-23
 
 - `DesignTokens` comes from Swift-Styles 0.1.x (trait `FontResolution`) instead
