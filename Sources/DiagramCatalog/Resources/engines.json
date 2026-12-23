@@ -93,7 +93,7 @@
    "technicalDispatch": "linked-macos-ios"
   },
   {
-   "holds": "No projection from the catalogue yet; requests are written by hand.",
+   "holds": "The month and year sheets have no contract here; their requests are written by hand.",
    "id": "temporal-graphics",
    "input": "typed civil dates, times, instants/durations and explicitly admitted presentation content",
    "lane": "native-specialist",
@@ -119,7 +119,7 @@
    "technicalDispatch": "linked-macos-ios"
   },
   {
-   "holds": "No projection from the catalogue yet; requests are written by hand.",
+   "holds": "The contracts take literal sRGB colours; references to colour catalogues are written by hand.",
    "id": "color-graphics",
    "input": "Color as data, named Swatch and catalogs, ordered or keyed palettes, Gradient, Matrix of Color, explicit role schemas and theme bindings",
    "lane": "native-specialist",

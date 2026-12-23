@@ -1,0 +1,143 @@
+schemaVersion: 0.1.0
+id: color-palette
+group: color-design
+family: palette
+name: Color Palette
+status: draft
+semantics:
+  purpose: Show an ordered set of named colours, optionally in groups.
+  relations:
+  - Row order is the palette order.
+  - A colour belongs to at most one group.
+  recommendWhen:
+  - The colours themselves are the subject.
+  avoidWhen:
+  - Colours stand for values; use a heatmap or a chart.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 512
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - color
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Name of the colour.
+        color:
+          type: string
+          pattern: ^#[0-9A-Fa-f]{6}$
+          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
+        group:
+          type: string
+          minLength: 1
+          description: Group the colour belongs to.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties:
+      groupOrder:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+        description: The groups in display order; without it, the order of their first rows.
+  constraints:
+  - Either every colour has a group or none has.
+  - groupOrder lists exactly the groups in the data.
+  - The layout "groups" needs groups.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 400
+        description: Outer height in points.
+      layout:
+        type: string
+        enum:
+        - strip
+        - grid
+        - groups
+        description: How the colours are arranged; without it, groups if the data has groups, else a strip.
+      labelFields:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - name
+          - hex
+          - rgb
+        default:
+        - name
+        - hex
+        description: The texts beside each colour, in this order.
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: color-design
+  domainPolicy: finite-order
+  normalizedWire: List<Record<name, color, group?>>
+  requiredRoles:
+  - name
+  - color
+  reason: An ordered, optionally grouped set of colours; no value is encoded.
+  status: proposed-not-admitted
+implementation:
+  engine: color-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: color-palette
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - name: Ocean Blue
+    color: '#1F5287'
+    group: Brand
+  - name: Deep Blue
+    color: '#143357'
+    group: Brand
+  - name: Sky
+    color: '#679DCC'
+    group: Brand
+  - name: Paper
+    color: '#FAFAF5'
+    group: Neutral
+  - name: Ink
+    color: '#171F26'
+    group: Neutral
+  - name: Terracotta
+    color: '#C17B60'
+    group: Accents
+  - name: Golden
+    color: '#D9AC54'
+    group: Accents
+  context:
+    groupOrder:
+    - Brand
+    - Neutral
+    - Accents
+  parameters: {}
+  notes:
+  - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

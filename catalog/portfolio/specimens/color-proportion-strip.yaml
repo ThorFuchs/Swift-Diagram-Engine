@@ -1,0 +1,135 @@
+schemaVersion: 0.1.0
+id: color-proportion-strip
+group: color-design
+family: color-usage
+name: Color Proportion Strip
+status: draft
+semantics:
+  purpose: Show how much of a whole each colour takes.
+  relations:
+  - Each weight is a share of the declared whole.
+  - What is left over is drawn as such.
+  recommendWhen:
+  - A usage guideline such as 60/30/10 is stated.
+  avoidWhen:
+  - Shares of data categories are compared; use a part-to-whole chart.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 512
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - color
+      - weight
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Name of the colour.
+        color:
+          type: string
+          pattern: ^#[0-9A-Fa-f]{6}$
+          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
+        weight:
+          type: number
+          minimum: 0
+          description: Amount of the colour, in the units of the whole.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - whole
+    - basis
+    properties:
+      whole:
+        type: number
+        exclusiveMinimum: 0
+        description: The amount that counts as 100 percent.
+      basis:
+        type: string
+        minLength: 1
+        description: Where the shares come from, such as a brand guideline.
+        maxLength: 256
+  constraints:
+  - Each colour name appears once.
+  - The weights add up to at most the whole; the rest is shown and never spread over the colours.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 400
+        description: Outer height in points.
+      orientation:
+        type: string
+        enum:
+        - horizontal
+        - vertical
+        description: Which way the drawing runs.
+        default: horizontal
+      labelFields:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - name
+          - hex
+          - rgb
+          - share
+          - count
+        default:
+        - name
+        - share
+        description: The texts beside each colour, in this order.
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: color-design
+  domainPolicy: finite-order
+  normalizedWire: List<Record<name, color, weight>>
+  requiredRoles:
+  - name
+  - color
+  - weight
+  reason: Shares of a declared whole, attached to colours.
+  status: proposed-not-admitted
+implementation:
+  engine: color-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: color-proportion-strip
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - name: Paper
+    color: '#FAFAF5'
+    weight: 60
+  - name: Ocean Blue
+    color: '#1F5287'
+    weight: 25
+  - name: Terracotta
+    color: '#C17B60'
+    weight: 10
+  context:
+    whole: 100
+    basis: Illustrative usage target
+  parameters: {}
+  notes:
+  - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

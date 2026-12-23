@@ -1,0 +1,31 @@
+{%- comment -%}
+color-design/palette/color-palette → Swift-Color-Graphics.
+Rows in order; groups in declared order or the order of their first rows. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{%- comment -%} The groups: declared order, or the order of their first rows. {%- endcomment -%}
+{%- assign groups = context.groupOrder -%}
+{%- unless groups -%}{%- assign groups = data | map: "group" | compact | uniq -%}{%- endunless -%}
+{
+  "context": {"swatches": [
+    {%- for row in data -%}
+    {"id": "c{{ forloop.index0 }}", "name": {{ row.name | to_json }}, "color": {{ row.color | srgb | to_json }}}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-palette",
+    "input": {"kind": "palette", "swatches": [{% for row in data %}"c{{ forloop.index0 }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+      {%- if groups.size > 0 -%}, "groups": [
+        {%- for group in groups -%}
+        {"id": "g{{ forloop.index0 }}", "label": {{ group | to_json }}, "swatches": [
+          {%- assign separator = "" -%}
+          {%- for row in data -%}
+            {%- if row.group == group -%}{{ separator }}"c{{ forloop.index0 }}"{%- assign separator = ", " -%}{%- endif -%}
+          {%- endfor -%}
+        ]}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      ]{%- endif -%}},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"labelFields": {{ parameters.labelFields | to_json }}{% if parameters.layout %}, "layout": {{ parameters.layout | to_json }}{% endif %}}
+  }
+}

@@ -1,0 +1,20 @@
+{%- comment -%}
+color-design/color-hue-wheel/color-hue-spectrum → Swift-Color-Graphics.
+A full turn leaves out the last hue, which repeats the first. Without a count the sweep is continuous. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{%- assign turn = data.spanDegrees | abs -%}
+{%- assign layout = parameters.layout -%}
+{%- unless layout -%}{%- if parameters.sampleCount -%}{%- assign layout = "swatchStrip" -%}{%- else -%}{%- assign layout = "ring" -%}{%- endif -%}{%- endunless -%}
+{
+  "context": {"swatches": []},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-hue-spectrum",
+    "input": {"kind": "hueSpectrum", "model": "hsl-srgb", "startHue": {{ data.startHue | to_json }}, "spanDegrees": {{ data.spanDegrees | to_json }},
+      "saturation": {{ data.saturation | to_json }}, "lightness": {{ data.lightness | to_json }}, "sampling":
+      {%- if parameters.sampleCount %} {"kind": "discrete", "count": {{ parameters.sampleCount | to_json }}, "endPolicy": "{% if turn == 360 %}excludeFinal{% else %}includeBoth{% endif %}"}
+      {%- else %} {"kind": "continuous"}{% endif %}},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"layout": {{ layout | to_json }}, "labelFields": {{ parameters.labelFields | to_json }}, "showGuide": {{ parameters.showHueGuide | to_json }}}
+  }
+}

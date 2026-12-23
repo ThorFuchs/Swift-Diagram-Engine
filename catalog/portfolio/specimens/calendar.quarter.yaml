@@ -1,0 +1,173 @@
+schemaVersion: 0.1.0
+id: calendar.quarter
+group: civil-temporal-structure
+family: calendar-period-grid
+name: Calendar Quarter
+status: draft
+semantics:
+  purpose: Show the three months of a quarter.
+  relations:
+  - Days follow each other in the Gregorian calendar.
+  - Rows are attached to days of the period.
+  recommendWhen:
+  - A calendar or fiscal quarter is planned.
+  avoidWhen:
+  - Values per day are compared; use a calendar heatmap.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 0
+    maxItems: 4096
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - date
+      properties:
+        date:
+          type: string
+          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
+          description: The day, or the first day of a range.
+        end:
+          type: string
+          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
+          description: The last day of a highlighted range.
+        mark:
+          type: string
+          enum:
+          - accent
+          - warm
+          - secondary
+          description: A small mark in one of three colours.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - period
+    properties:
+      period:
+        description: A calendar quarter such as 2026-Q4, or a fiscal one.
+        anyOf:
+        - type: string
+          pattern: ^[0-9]{4}-Q[1-4]$
+          description: Calendar quarter.
+        - type: object
+          additionalProperties: false
+          required:
+          - fiscalYear
+          - startMonth
+          - quarter
+          properties:
+            fiscalYear:
+              type: integer
+              minimum: 1600
+              maximum: 9999
+              description: The year the fiscal year is named after.
+            startMonth:
+              type: integer
+              minimum: 1
+              maximum: 12
+              description: The month it starts in.
+            naming:
+              type: string
+              enum:
+              - startYear
+              - endYear
+              description: Whether it is named after the calendar year it starts or ends in; endYear if
+                left out.
+            quarter:
+              type: integer
+              minimum: 1
+              maximum: 4
+              description: Quarter of the fiscal year.
+  constraints:
+  - Every date exists and lies in the period; a range touches it.
+  - A range ends on or after its first day.
+  - 'All rows are of one kind: highlighted days and ranges, or marks.'
+  - A day has at most 3 marks.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer width in points. Without width and height the calendar takes the size that
+          suits it.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer height in points.
+      locale:
+        type: string
+        enum:
+        - en_US
+        - en_GB
+        - de_DE
+        - fr_FR
+        description: Language and customs of names and week start.
+        default: en_GB
+      firstWeekday:
+        type: string
+        enum:
+        - monday
+        - tuesday
+        - wednesday
+        - thursday
+        - friday
+        - saturday
+        - sunday
+        description: The first day of a displayed week; without it, the locale's.
+      mutedWeekdays:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - monday
+          - tuesday
+          - wednesday
+          - thursday
+          - friday
+          - saturday
+          - sunday
+        default:
+        - saturday
+        - sunday
+        description: Weekdays drawn quieter.
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: civil-temporal-structure
+  domainPolicy: civil-calendar
+  normalizedWire: List<Record<date, end?, mark?>>
+  requiredRoles:
+  - date
+  reason: Days of a declared period; the rows say what is on them.
+  status: proposed-not-admitted
+implementation:
+  engine: temporal-graphics
+  apiVersion: 0.2.0
+  recipeGroupCandidate: calendar.quarter
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - date: '2026-10-01'
+    mark: accent
+  - date: '2026-11-15'
+    mark: accent
+  - date: '2026-11-15'
+    mark: warm
+  - date: '2026-12-31'
+    mark: warm
+  context:
+    period: 2026-Q4
+  parameters: {}
+  notes:
+  - Illustrative dates.

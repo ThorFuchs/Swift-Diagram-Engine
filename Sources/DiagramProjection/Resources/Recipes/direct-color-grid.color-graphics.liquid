@@ -1,0 +1,32 @@
+{%- comment -%}
+color-design/color-grid/direct-color-grid → Swift-Color-Graphics.
+Cells in the declared order of rows and columns; an empty cell stays empty. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- assign separator = "" -%}
+    {%- for row in data -%}
+      {%- if row.color -%}
+        {{ separator }}{"id": "c{{ forloop.index0 }}"{% if row.name %}, "name": {{ row.name | to_json }}{% endif %}, "color": {{ row.color | srgb | to_json }}}
+        {%- assign separator = ", " -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "direct-color-grid",
+    "input": {"kind": "grid", "rowKeys": {{ context.rowOrder | to_json }}, "columnKeys": {{ context.columnOrder | to_json }}, "cells": [
+        {%- for key in context.rowOrder -%}
+        [{%- for column in context.columnOrder -%}
+          {%- assign cell = "null" -%}
+          {%- for row in data -%}
+            {%- if row.row == key and row.column == column and row.color -%}{%- capture cell -%}"c{{ forloop.index0 }}"{%- endcapture -%}{%- endif -%}
+          {%- endfor -%}
+          {{ cell }}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}]{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      ]},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"labelFields": {{ parameters.labelFields | to_json }}}
+  }
+}

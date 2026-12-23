@@ -81,7 +81,7 @@ def values(schema):
     if 'enum' in schema:
         return ', '.join(str(v) for v in schema['enum'])
     kind = {'integer': 'whole number', 'number': 'number', 'boolean': 'true or false', 'array': 'list',
-            'string': 'text'}.get(schema.get('type'), '')
+            'object': 'object', 'string': 'text'}.get(schema.get('type'), '')
     low, high = schema.get('minimum'), schema.get('maximum')
     if low is not None and high is not None:
         return f'{kind}, {low} to {high}'

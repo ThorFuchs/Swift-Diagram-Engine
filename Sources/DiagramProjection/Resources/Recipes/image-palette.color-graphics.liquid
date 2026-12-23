@@ -1,0 +1,26 @@
+{%- comment -%}
+color-design/image-derived-color/image-palette → Swift-Color-Graphics.
+The pixels are data; the engine extracts the palette. A pixel without opacity is opaque. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [], "images": [{"id": "picture", "kind": "syntheticRGBA8", "encoding": "srgb-rgba8-hex",
+    "width": {{ data.pixels.first.size | to_json }}, "height": {{ data.pixels.size | to_json }}, "pixels": [
+    {%- for line in data.pixels -%}
+    [{%- for pixel in line -%}
+      {%- if pixel.size == 7 -%}{{ pixel | append: "FF" | to_json }}{%- else -%}{{ pixel | to_json }}{%- endif -%}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}]{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]}]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "image-palette",
+    "input": {"kind": "imagePalette", "imageID": "picture", "extraction": {
+      "algorithm": "{% if parameters.algorithm == "medianCut" %}medianCutRGB8{% else %}histogramRGB8{% endif %}", "algorithmVersion": "candidate-1",
+      "maxColors": {{ parameters.maxColors | to_json }}, "workingSpace": "srgb",
+      "region": {%- if parameters.region %} {"kind": "pixelRect", "x": {{ parameters.region.x | to_json }}, "y": {{ parameters.region.y | to_json }}, "width": {{ parameters.region.width | to_json }}, "height": {{ parameters.region.height | to_json }}}
+      {%- else %} {"kind": "fullImage"}{% endif %},
+      "alphaPolicy": {"kind": "excludeTransparent", "minimumAlpha": {{ parameters.minimumAlpha | to_json }}}, "sampling": {"kind": "allPixels"}, "ranking": "population"}},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"layout": {{ parameters.layout | to_json }}, "aspectPolicy": {{ parameters.aspectPolicy | to_json }}, "labelFields": {{ parameters.labelFields | to_json }}, "showPopulation": {{ parameters.showPopulation | to_json }}}
+  }
+}

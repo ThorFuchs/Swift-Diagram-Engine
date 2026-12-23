@@ -53,7 +53,7 @@ extension DiagramDocument {
             switch role.kind {
             case .dimension: column.kind = .dimension
             case .measure: column.kind = .measure
-            case .geometry, .layout, .asset: break
+            case .geometry, .layout, .asset, .color: break
             }
             if let unit = role.unit, let text = context[unit]?.stringValue {
                 column.unit = text
@@ -146,7 +146,7 @@ private struct DocumentResolver {
             guard present.contains(column) else {
                 if given[role.name] != nil {
                     report("roles", path, "The source has no column \(column).", "Choose one of \(present.sorted().joined(separator: ", ")).")
-                } else if role.required {
+                } else if role.required, !rows.isEmpty {
                     report("roles", path, "No column fills \(role.name).", "Name the column to read as \(role.name).")
                 }
                 continue

@@ -8725,25 +8725,25 @@
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-date/calendar.day-card"
   },
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-date/calendar.day-folio"
   },
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.half-year"
   },
   {
    "engine": "temporal-graphics",
    "examples": 2,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.month-folio"
   },
   {
@@ -8755,37 +8755,37 @@
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
   },
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.multi-month"
   },
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.quarter"
   },
   {
    "engine": "temporal-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.week-grid"
   },
   {
    "engine": "temporal-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.year"
   },
   {
    "engine": "temporal-graphics",
    "examples": 2,
-   "route": "native",
+   "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-strip/calendar.week-strip"
   },
   {
@@ -8797,79 +8797,79 @@
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-gradient/color-gradient-bar"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-gradient/color-gradient-samples"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-grid/direct-color-grid"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-hue-wheel/color-hue-spectrum"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-hue-wheel/color-hue-wheel"
   },
   {
    "engine": "color-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-pair-review/color-contrast-matrix"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-role-system/color-role-board"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-role-system/color-theme-matrix"
   },
   {
    "engine": "color-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-table/color-table"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-tone-scale/color-tone-scale"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-usage/color-proportion-strip"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/color-vision-preview/color-vision-preview"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/image-derived-color/image-palette"
   },
   {
@@ -8881,13 +8881,13 @@
   {
    "engine": "color-graphics",
    "examples": 5,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/palette/color-palette"
   },
   {
    "engine": "color-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "color-design/swatch/color-swatch"
   },
   {

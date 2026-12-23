@@ -1,0 +1,35 @@
+{%- comment -%}
+civil-temporal-structure/calendar-period-grid/calendar.month-folio → Swift-Temporal-Graphics.
+The rows are of one kind: marks, text or highlighted days and ranges. The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "calendar.month-folio",
+  "period": {{ context.period | to_json }},
+  {%- if data.first.mark -%}
+  "annotations": {
+    {%- assign days = data | map: "date" | uniq -%}
+    {%- for day in days -%}
+    {{ day | to_json }}: {{ data | where: "date", day | map: "mark" | to_json }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  },
+  {%- elsif data.first.text -%}
+  "content": {
+    {%- assign days = data | map: "date" | uniq -%}
+    {%- for day in days -%}
+    {{ day | to_json }}: {{ data | where: "date", day | map: "text" | to_json }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  },
+  {%- elsif data.size > 0 -%}
+  {%- assign ranges = data | where: "end" -%}
+  "highlight": {
+    "days": [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- unless row.end -%}{{ separator }}{{ row.date | to_json }}{%- assign separator = ", " -%}{%- endunless -%}{%- endfor -%}
+    ],
+    "ranges": [{%- for row in ranges -%}[{{ row.date | to_json }}, {{ row.end | to_json }}]{% unless forloop.last %}, {% endunless %}{%- endfor -%}]
+  },
+  {%- endif -%}
+  {%- if parameters.firstWeekday -%} "firstWeekday": {{ parameters.firstWeekday | to_json }},{%- endif -%}
+  "mutedWeekdays": {{ parameters.mutedWeekdays | to_json }},
+  "locale": {{ parameters.locale | to_json }}
+}

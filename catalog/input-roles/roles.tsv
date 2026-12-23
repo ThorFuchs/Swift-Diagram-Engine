@@ -16,6 +16,39 @@ bivariate-region-choropleth	a	dimension	ordinal
 bivariate-region-choropleth	b	dimension	ordinal		
 bivariate-region-choropleth	geometry	geometry			
 bivariate-region-choropleth	region	dimension	nominal		
+calendar.day-card	date	dimension	temporal		
+calendar.day-card	end	dimension	temporal		
+calendar.day-card	mark	dimension	nominal		
+calendar.day-folio	date	dimension	temporal		
+calendar.day-folio	end	dimension	temporal		
+calendar.day-folio	mark	dimension	nominal		
+calendar.day-folio	text	dimension	nominal		
+calendar.half-year	date	dimension	temporal		
+calendar.half-year	end	dimension	temporal		
+calendar.half-year	mark	dimension	nominal		
+calendar.month-folio	date	dimension	temporal		
+calendar.month-folio	end	dimension	temporal		
+calendar.month-folio	mark	dimension	nominal		
+calendar.month-folio	text	dimension	nominal		
+calendar.month-grid	date	dimension	temporal		
+calendar.month-grid	end	dimension	temporal		
+calendar.month-grid	mark	dimension	nominal		
+calendar.multi-month	date	dimension	temporal		
+calendar.multi-month	end	dimension	temporal		
+calendar.multi-month	mark	dimension	nominal		
+calendar.quarter	date	dimension	temporal		
+calendar.quarter	end	dimension	temporal		
+calendar.quarter	mark	dimension	nominal		
+calendar.week-grid	date	dimension	temporal		
+calendar.week-grid	end	dimension	temporal		
+calendar.week-grid	mark	dimension	nominal		
+calendar.week-grid	text	dimension	nominal		
+calendar.week-strip	date	dimension	temporal		
+calendar.week-strip	end	dimension	temporal		
+calendar.week-strip	mark	dimension	nominal		
+calendar.year	date	dimension	temporal		
+calendar.year	end	dimension	temporal		
+calendar.year	mark	dimension	nominal		
 categorical-field-raster	class	dimension	nominal		
 categorical-field-raster	x	dimension	quantitative	xUnit	
 categorical-field-raster	y	dimension	quantitative	yUnit	
@@ -39,6 +72,43 @@ cluster-dendrogram	x1	layout	quantitative
 cluster-dendrogram	x2	layout	quantitative		
 cluster-dendrogram	y1	layout	quantitative		
 cluster-dendrogram	y2	layout	quantitative		
+color-contrast-matrix	color	color			
+color-contrast-matrix	name	dimension	nominal		
+color-contrast-matrix	use	dimension	nominal		
+color-gradient-bar	color	color			
+color-gradient-bar	name	dimension	nominal		
+color-gradient-bar	position	dimension	quantitative		
+color-gradient-samples	color	color			
+color-gradient-samples	position	dimension	quantitative		
+color-hue-spectrum	lightness	dimension	quantitative		
+color-hue-spectrum	saturation	dimension	quantitative		
+color-hue-spectrum	spanDegrees	dimension	quantitative		
+color-hue-spectrum	startHue	dimension	quantitative		
+color-hue-wheel	color	color			
+color-hue-wheel	name	dimension	nominal		
+color-palette	color	color			
+color-palette	group	dimension	nominal		groupOrder
+color-palette	name	dimension	nominal		
+color-proportion-strip	color	color			
+color-proportion-strip	name	dimension	nominal		
+color-proportion-strip	weight	measure	quantitative		
+color-role-board	color	color			
+color-role-board	group	dimension	nominal		groupOrder
+color-role-board	name	dimension	nominal		
+color-role-board	role	dimension	nominal		
+color-swatch	color	color			
+color-swatch	name	dimension	nominal		
+color-table	color	color			
+color-table	name	dimension	nominal		
+color-theme-matrix	color	color			
+color-theme-matrix	mode	dimension	nominal		modeOrder
+color-theme-matrix	name	dimension	nominal		
+color-theme-matrix	role	dimension	nominal		roleOrder
+color-tone-scale	color	color			
+color-tone-scale	index	dimension	ordinal		
+color-tone-scale	name	dimension	nominal		
+color-vision-preview	color	color			
+color-vision-preview	name	dimension	nominal		
 concentric-ring-composition	category	dimension	nominal		
 concentric-ring-composition	ring	dimension	nominal		
 concentric-ring-composition	value	measure	quantitative	unit	
@@ -65,6 +135,10 @@ delaunay-neighborhood	y	dimension	quantitative	yUnit
 difference-area	actual	measure	quantitative	unit	
 difference-area	reference	measure	quantitative	unit	
 difference-area	x	dimension	quantitative		
+direct-color-grid	color	color			
+direct-color-grid	column	dimension	nominal		columnOrder
+direct-color-grid	name	dimension	nominal		
+direct-color-grid	row	dimension	nominal		rowOrder
 directional-frequency-rose	bearing	dimension	quantitative		
 directional-frequency-rose	count	measure	quantitative	weightUnit	
 directional-line-profile	bearing	dimension	quantitative		
@@ -165,6 +239,7 @@ hypothetical-outcome-swarm	value	measure	quantitative	unit
 image-beeswarm	glyph	asset			
 image-beeswarm	label	dimension	nominal		
 image-beeswarm	value	measure	quantitative	unit	
+image-palette	pixels	color			
 image-scatter	asset	asset			
 image-scatter	x	measure	quantitative	xUnit	
 image-scatter	y	measure	quantitative	yUnit	

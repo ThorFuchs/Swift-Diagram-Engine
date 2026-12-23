@@ -32686,6 +32686,5578 @@
    },
    "sourcePath": "catalog/typography-w1/specimens/typography.repertoire.glyph-grid.yaml",
    "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2028-02-29"
+    },
+    "data": [],
+    "notes": [
+     "A leap day."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-date",
+   "group": "civil-temporal-structure",
+   "id": "calendar.day-card",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.day-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The day, such as 2026-12-24.",
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Day Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-date/calendar.day-card",
+   "semantics": {
+    "avoidWhen": [
+     "The day has entries; use a day folio."
+    ],
+    "purpose": "Show one date as a card.",
+    "recommendWhen": [
+     "A single date is the message."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.day-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?, text?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-12-24"
+    },
+    "data": [
+     {
+      "date": "2026-12-24",
+      "text": "Christmas Eve"
+     },
+     {
+      "date": "2026-12-24",
+      "text": "Carols at 10 pm"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-date",
+   "group": "civil-temporal-structure",
+   "id": "calendar.day-folio",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.day-folio",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, marks, or text.",
+     "A day has at most 3 marks.",
+     "A day has at most 3 lines of text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The day, such as 2026-12-24.",
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text on the day.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Day Folio",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-date/calendar.day-folio",
+   "semantics": {
+    "avoidWhen": [
+     "Entries have times or are long; use a list."
+    ],
+    "purpose": "Show one date with a few lines of text.",
+    "recommendWhen": [
+     "A day and what happens on it are announced."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.day-folio.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2027-H1"
+    },
+    "data": [
+     {
+      "date": "2027-03-20",
+      "mark": "accent"
+     },
+     {
+      "date": "2027-04-01",
+      "mark": "warm"
+     },
+     {
+      "date": "2027-06-21",
+      "mark": "accent"
+     },
+     {
+      "date": "2027-06-21",
+      "mark": "secondary"
+     }
+    ],
+    "notes": [
+     "Illustrative dates."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.half-year",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.half-year",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "anyOf": [
+        {
+         "description": "Calendar half-year.",
+         "pattern": "^[0-9]{4}-H[12]$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "fiscalYear": {
+           "description": "The year the fiscal year is named after.",
+           "maximum": 9999,
+           "minimum": 1600,
+           "type": "integer"
+          },
+          "half": {
+           "description": "Half of the fiscal year.",
+           "maximum": 2,
+           "minimum": 1,
+           "type": "integer"
+          },
+          "naming": {
+           "description": "Whether it is named after the calendar year it starts or ends in; endYear if left out.",
+           "enum": [
+            "startYear",
+            "endYear"
+           ],
+           "type": "string"
+          },
+          "startMonth": {
+           "description": "The month it starts in.",
+           "maximum": 12,
+           "minimum": 1,
+           "type": "integer"
+          }
+         },
+         "required": [
+          "fiscalYear",
+          "startMonth",
+          "half"
+         ],
+         "type": "object"
+        }
+       ],
+       "description": "A calendar half-year such as 2026-H2, or a fiscal one."
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Half-Year",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.half-year",
+   "semantics": {
+    "avoidWhen": [
+     "Values per day are compared; use a calendar heatmap."
+    ],
+    "purpose": "Show the six months of a half-year.",
+    "recommendWhen": [
+     "A calendar or fiscal half-year is planned."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.half-year.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?, text?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-12"
+    },
+    "data": [
+     {
+      "date": "2026-12-04",
+      "text": "Museum"
+     },
+     {
+      "date": "2026-12-16",
+      "text": "Exhibition"
+     },
+     {
+      "date": "2026-12-16",
+      "text": "Opening"
+     },
+     {
+      "date": "2026-12-24",
+      "text": "Concert"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.month-folio",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.month-folio",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, marks, or text.",
+     "A day has at most 3 marks.",
+     "A day has at most 2 lines of text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The month, such as 2026-12.",
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text on the day.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Month Folio",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.month-folio",
+   "semantics": {
+    "avoidWhen": [
+     "Entries have times or are long; use a list."
+    ],
+    "purpose": "Show one month with a few words on its days.",
+    "recommendWhen": [
+     "A month plan with short entries is needed."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.month-folio.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-12"
+    },
+    "data": [
+     {
+      "date": "2026-12-16"
+     },
+     {
+      "date": "2026-12-07",
+      "end": "2026-12-09"
+     },
+     {
+      "date": "2026-12-24",
+      "end": "2026-12-26"
+     }
+    ],
+    "notes": [
+     "Illustrative dates."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.month-grid",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.month-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The month, such as 2026-12.",
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Month Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.month-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Values per day are compared; use a calendar heatmap."
+    ],
+    "purpose": "Show one month as a grid of weeks.",
+    "recommendWhen": [
+     "Single days or ranges of a month are pointed out."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.month-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-11",
+      "last": "2027-02"
+     }
+    },
+    "data": [
+     {
+      "date": "2026-12-24",
+      "end": "2027-01-01"
+     }
+    ],
+    "notes": [
+     "Illustrative dates."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.multi-month",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.multi-month",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "additionalProperties": false,
+       "description": "Two to twelve months in a row.",
+       "properties": {
+        "first": {
+         "description": "First month, such as 2026-11.",
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+         "type": "string"
+        },
+        "last": {
+         "description": "Last month.",
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "first",
+        "last"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Multi-Month",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.multi-month",
+   "semantics": {
+    "avoidWhen": [
+     "Values per day are compared; use a calendar heatmap."
+    ],
+    "purpose": "Show two to twelve months in a row.",
+    "recommendWhen": [
+     "A period crosses the end of a month or year."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.multi-month.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-Q4"
+    },
+    "data": [
+     {
+      "date": "2026-10-01",
+      "mark": "accent"
+     },
+     {
+      "date": "2026-11-15",
+      "mark": "accent"
+     },
+     {
+      "date": "2026-11-15",
+      "mark": "warm"
+     },
+     {
+      "date": "2026-12-31",
+      "mark": "warm"
+     }
+    ],
+    "notes": [
+     "Illustrative dates."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.quarter",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.quarter",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "anyOf": [
+        {
+         "description": "Calendar quarter.",
+         "pattern": "^[0-9]{4}-Q[1-4]$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "fiscalYear": {
+           "description": "The year the fiscal year is named after.",
+           "maximum": 9999,
+           "minimum": 1600,
+           "type": "integer"
+          },
+          "naming": {
+           "description": "Whether it is named after the calendar year it starts or ends in; endYear if left out.",
+           "enum": [
+            "startYear",
+            "endYear"
+           ],
+           "type": "string"
+          },
+          "quarter": {
+           "description": "Quarter of the fiscal year.",
+           "maximum": 4,
+           "minimum": 1,
+           "type": "integer"
+          },
+          "startMonth": {
+           "description": "The month it starts in.",
+           "maximum": 12,
+           "minimum": 1,
+           "type": "integer"
+          }
+         },
+         "required": [
+          "fiscalYear",
+          "startMonth",
+          "quarter"
+         ],
+         "type": "object"
+        }
+       ],
+       "description": "A calendar quarter such as 2026-Q4, or a fiscal one."
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Quarter",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.quarter",
+   "semantics": {
+    "avoidWhen": [
+     "Values per day are compared; use a calendar heatmap."
+    ],
+    "purpose": "Show the three months of a quarter.",
+    "recommendWhen": [
+     "A calendar or fiscal quarter is planned."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.quarter.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?, text?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-W51"
+    },
+    "data": [
+     {
+      "date": "2026-12-14",
+      "text": "Museum"
+     },
+     {
+      "date": "2026-12-17",
+      "text": "Exhibition"
+     },
+     {
+      "date": "2026-12-17",
+      "text": "Opening"
+     },
+     {
+      "date": "2026-12-20",
+      "text": "Walk"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.week-grid",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.week-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, marks, or text.",
+     "A day has at most 3 marks.",
+     "A day has at most 2 lines of text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "anyOf": [
+        {
+         "description": "ISO week.",
+         "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "weekContaining": {
+           "description": "A day of the week.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "weekContaining"
+         ],
+         "type": "object"
+        }
+       ],
+       "description": "An ISO week such as 2026-W51, or the week around a day as the locale counts it."
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text on the day.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Week Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.week-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Entries have times; a schedule with hours is needed."
+    ],
+    "purpose": "Show one week as a row of large days with a few words.",
+    "recommendWhen": [
+     "A week plan with short entries is needed."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.week-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-W53"
+    },
+    "data": [
+     {
+      "date": "2026-12-31"
+     }
+    ],
+    "notes": [
+     "Illustrative date."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-strip",
+   "group": "civil-temporal-structure",
+   "id": "calendar.week-strip",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.week-strip",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "anyOf": [
+        {
+         "description": "ISO week.",
+         "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "weekContaining": {
+           "description": "A day of the week.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "weekContaining"
+         ],
+         "type": "object"
+        }
+       ],
+       "description": "An ISO week such as 2026-W51, or the week around a day as the locale counts it."
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Week Strip",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "orientation": "orientation",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-strip/calendar.week-strip",
+   "semantics": {
+    "avoidWhen": [
+     "Several weeks are compared; use a month grid."
+    ],
+    "purpose": "Show the seven days of a week in a line.",
+    "recommendWhen": [
+     "One week and its position are pointed out."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.week-strip.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end?, mark?>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2027"
+    },
+    "data": [
+     {
+      "date": "2027-07-19",
+      "end": "2027-08-06"
+     }
+    ],
+    "notes": [
+     "Illustrative dates."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.year",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.year",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every date exists and lies in the period; a range touches it.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "anyOf": [
+        {
+         "description": "Calendar year.",
+         "pattern": "^[0-9]{4}$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "fiscalYear": {
+           "description": "The year the fiscal year is named after.",
+           "maximum": 9999,
+           "minimum": 1600,
+           "type": "integer"
+          },
+          "naming": {
+           "description": "Whether it is named after the calendar year it starts or ends in; endYear if left out.",
+           "enum": [
+            "startYear",
+            "endYear"
+           ],
+           "type": "string"
+          },
+          "startMonth": {
+           "description": "The month it starts in.",
+           "maximum": 12,
+           "minimum": 1,
+           "type": "integer"
+          }
+         },
+         "required": [
+          "fiscalYear",
+          "startMonth"
+         ],
+         "type": "object"
+        }
+       ],
+       "description": "A calendar year such as 2026, or a fiscal one."
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Calendar Year",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.year",
+   "semantics": {
+    "avoidWhen": [
+     "Values per day are compared; use a calendar heatmap."
+    ],
+    "purpose": "Show the twelve months of a year.",
+    "recommendWhen": [
+     "A calendar or fiscal year is shown at a glance."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Rows are attached to days of the period."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.year.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<name, color, use>>",
+    "primaryModel": "color-design",
+    "reason": "Two ordered sets of colours and every pair of them.",
+    "requiredRoles": [
+     "name",
+     "color",
+     "use"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "color": "#171F26",
+      "name": "Ink",
+      "use": "foreground"
+     },
+     {
+      "color": "#1F5287",
+      "name": "Ocean Blue",
+      "use": "foreground"
+     },
+     {
+      "color": "#FAFAF5",
+      "name": "Paper",
+      "use": "foreground"
+     },
+     {
+      "color": "#FAFAF5",
+      "name": "Paper",
+      "use": "background"
+     },
+     {
+      "color": "#D8C6AA",
+      "name": "Sand",
+      "use": "background"
+     },
+     {
+      "color": "#143357",
+      "name": "Deep Blue",
+      "use": "background"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {
+     "criterion": "AA"
+    }
+   },
+   "family": "color-pair-review",
+   "group": "color-design",
+   "id": "color-contrast-matrix",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-contrast-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "At least one foreground and one background.",
+     "Each name appears once per use.",
+     "At most 64 pairs, and at most 12 as cards."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "use": {
+        "description": "Whether the colour is used in front or behind. A colour used as both has two rows.",
+        "enum": [
+         "foreground",
+         "background"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "color",
+       "use"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "wcag22-contrast-ratio",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "use",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Contrast Matrix",
+   "parameters": {
+    "options": [
+     "criterion",
+     "textSize"
+    ],
+    "presentation": {
+     "height": "height",
+     "layout": "layout",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "criterion": {
+       "default": "none",
+       "description": "The WCAG 2.2 level for text that each pair is checked against.",
+       "enum": [
+        "none",
+        "AA",
+        "AAA"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "default": 680,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "layout": {
+       "default": "matrix",
+       "description": "A matrix, or one card per pair.",
+       "enum": [
+        "matrix",
+        "pairCards"
+       ],
+       "type": "string"
+      },
+      "textSize": {
+       "default": "normal",
+       "description": "The size of text the criterion is read for.",
+       "enum": [
+        "normal",
+        "large"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 900,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-pair-review/color-contrast-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "A whole design has to be certified; a ratio of two colours is not that."
+    ],
+    "purpose": "Show the contrast ratio of foreground colours on background colours.",
+    "recommendWhen": [
+     "Text colours are chosen for given backgrounds."
+    ],
+    "relations": [
+     "Every foreground meets every background.",
+     "The ratio is that of WCAG 2.2."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-contrast-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "ordered-numeric",
+    "normalizedWire": "List<Record<position, color, name?>>",
+    "primaryModel": "color-design",
+    "reason": "Declared stops of one colour path.",
+    "requiredRoles": [
+     "position",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "color": "#143357",
+      "name": "Deep Blue",
+      "position": 0
+     },
+     {
+      "color": "#679DCC",
+      "name": "Sky",
+      "position": 0.4
+     },
+     {
+      "color": "#A3B29A",
+      "name": "Sage",
+      "position": 0.75
+     },
+     {
+      "color": "#D8C6AA",
+      "name": "Sand",
+      "position": 1
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-gradient",
+   "group": "color-design",
+   "id": "color-gradient-bar",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-gradient-bar",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Stops are in order, and no two share a position.",
+     "The first stop is at 0 and the last at 1."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour, shown at the stop.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "position": {
+        "description": "Place of the stop, from 0 to 1.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "position",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 64,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Gradient Bar",
+   "parameters": {
+    "options": [
+     "interpolation"
+    ],
+    "presentation": {
+     "height": "height",
+     "orientation": "orientation",
+     "stops": "showStops",
+     "tickPositions": "tickPositions",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "interpolation": {
+       "default": "srgb-encoded",
+       "description": "How colours between the stops are mixed: in encoded sRGB, as SVG and CSS do, or in linear light.",
+       "enum": [
+        "srgb-encoded",
+        "srgb-linear"
+       ],
+       "type": "string"
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "showStops": {
+       "default": true,
+       "description": "Mark the stops.",
+       "type": "boolean"
+      },
+      "tickPositions": {
+       "default": [
+        0,
+        0.5,
+        1
+       ],
+       "description": "Places that get a tick, in increasing order.",
+       "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       },
+       "maxItems": 256,
+       "type": "array"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-gradient/color-gradient-bar",
+   "semantics": {
+    "avoidWhen": [
+     "Separate steps are needed; use gradient samples."
+    ],
+    "purpose": "Show a continuous gradient with its stops.",
+    "recommendWhen": [
+     "A gradient itself is the subject."
+    ],
+    "relations": [
+     "Colours between two stops are mixed by the declared interpolation."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-gradient-bar.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "ordered-numeric",
+    "normalizedWire": "List<Record<position, color>>",
+    "primaryModel": "color-design",
+    "reason": "Declared stops of one colour path; the samples are computed.",
+    "requiredRoles": [
+     "position",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "color": "#143357",
+      "position": 0
+     },
+     {
+      "color": "#679DCC",
+      "position": 0.4
+     },
+     {
+      "color": "#A3B29A",
+      "position": 0.75
+     },
+     {
+      "color": "#D8C6AA",
+      "position": 1
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {
+     "sampleCount": 7
+    }
+   },
+   "family": "color-gradient",
+   "group": "color-design",
+   "id": "color-gradient-samples",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-gradient-samples",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Stops are in order, and no two share a position.",
+     "The first stop is at 0 and the last at 1.",
+     "samplePositions are in increasing order."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "position": {
+        "description": "Place of the stop, from 0 to 1.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "position",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 64,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "interpolation",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Gradient Samples",
+   "parameters": {
+    "options": [
+     "interpolation",
+     "sampleCount",
+     "samplePositions"
+    ],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "orientation": "orientation",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "interpolation": {
+       "default": "srgb-encoded",
+       "description": "How colours between the stops are mixed: in encoded sRGB, as SVG and CSS do, or in linear light.",
+       "enum": [
+        "srgb-encoded",
+        "srgb-linear"
+       ],
+       "type": "string"
+      },
+      "labelFields": {
+       "default": [
+        "position",
+        "hex"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "position",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "sampleCount": {
+       "default": 5,
+       "description": "Number of evenly spaced samples, both ends included. Not read when samplePositions is given.",
+       "maximum": 256,
+       "minimum": 2,
+       "type": "integer"
+      },
+      "samplePositions": {
+       "description": "The exact places to sample instead of evenly spaced ones.",
+       "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       },
+       "maxItems": 256,
+       "minItems": 2,
+       "type": "array"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-gradient/color-gradient-samples",
+   "semantics": {
+    "avoidWhen": [
+     "The continuous course matters; use a gradient bar."
+    ],
+    "purpose": "Show separate colours taken from a gradient.",
+    "recommendWhen": [
+     "A gradient is turned into a fixed number of steps."
+    ],
+    "relations": [
+     "Each sample is the gradient at one position."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-gradient-samples.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "cyclic",
+    "normalizedWire": "Record<startHue, spanDegrees, saturation, lightness>",
+    "primaryModel": "color-design",
+    "reason": "A directed interval of a cyclic coordinate.",
+    "requiredRoles": [
+     "startHue",
+     "spanDegrees",
+     "saturation",
+     "lightness"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "lightness": 0.5,
+     "saturation": 0.7,
+     "spanDegrees": 360,
+     "startHue": 0
+    },
+    "notes": [
+     "Colours are computed from the HSL coordinates of encoded sRGB."
+    ],
+    "parameters": {
+     "layout": "ring",
+     "sampleCount": 12
+    }
+   },
+   "family": "color-hue-wheel",
+   "group": "color-design",
+   "id": "color-hue-spectrum",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-hue-spectrum",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The sweep is not zero degrees long.",
+     "The layout \"swatchStrip\" needs a sampleCount."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "lightness": {
+       "description": "HSL lightness of every colour.",
+       "exclusiveMaximum": 1,
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "saturation": {
+       "description": "HSL saturation of every colour.",
+       "exclusiveMinimum": 0,
+       "maximum": 1,
+       "type": "number"
+      },
+      "spanDegrees": {
+       "description": "Signed angle of the sweep in degrees.",
+       "maximum": 360,
+       "minimum": -360,
+       "type": "number"
+      },
+      "startHue": {
+       "description": "First hue in degrees (HSL of sRGB).",
+       "exclusiveMaximum": 360,
+       "minimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "startHue",
+      "spanDegrees",
+      "saturation",
+      "lightness"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "hsl-sampling",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "lightness",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "saturation",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "spanDegrees",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "startHue",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "Record<startHue, spanDegrees, saturation, lightness>"
+   },
+   "name": "Color Hue Spectrum",
+   "parameters": {
+    "options": [
+     "sampleCount"
+    ],
+    "presentation": {
+     "height": "height",
+     "hueGuide": "showHueGuide",
+     "labelFields": "labelFields",
+     "layout": "layout",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "hue"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "hue",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "layout": {
+       "description": "How the sweep is drawn; without it, a strip of separate colours or a continuous ring.",
+       "enum": [
+        "swatchStrip",
+        "ring",
+        "rainbowArc"
+       ],
+       "type": "string"
+      },
+      "sampleCount": {
+       "description": "Number of separate colours, evenly spaced. A full turn leaves out the repeated last hue. Without it the sweep is continuous.",
+       "maximum": 360,
+       "minimum": 2,
+       "type": "integer"
+      },
+      "showHueGuide": {
+       "default": false,
+       "description": "Mark hue angles as a guide.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-hue-wheel/color-hue-spectrum",
+   "semantics": {
+    "avoidWhen": [
+     "Physical light is meant; this is not a wavelength spectrum."
+    ],
+    "purpose": "Show a sweep of hues at one saturation and lightness.",
+    "recommendWhen": [
+     "A range of hues is the subject."
+    ],
+    "relations": [
+     "The sweep starts at one hue and runs a signed angle."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-hue-spectrum.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<name, color>>",
+    "primaryModel": "color-design",
+    "reason": "Colours positioned by a computed coordinate.",
+    "requiredRoles": [
+     "name",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "relations": [
+      {
+       "from": "Ocean Blue",
+       "label": "Brand contrast",
+       "to": "Golden"
+      }
+     ]
+    },
+    "data": [
+     {
+      "color": "#1F5287",
+      "name": "Ocean Blue"
+     },
+     {
+      "color": "#379D99",
+      "name": "Teal"
+     },
+     {
+      "color": "#D9AC54",
+      "name": "Golden"
+     },
+     {
+      "color": "#C17B60",
+      "name": "Terracotta"
+     },
+     {
+      "color": "#8171AD",
+      "name": "Violet"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-hue-wheel",
+   "group": "color-design",
+   "id": "color-hue-wheel",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-hue-wheel",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each colour name appears once.",
+     "Relations name two different colours of the data."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "relations": {
+       "description": "Relations between two colours, as lines with a label.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "from": {
+          "description": "Name of one colour.",
+          "minLength": 1,
+          "type": "string"
+         },
+         "label": {
+          "description": "What relates them.",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+         },
+         "to": {
+          "description": "Name of the other.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "from",
+         "to",
+         "label"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "hsl-coordinates",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Hue Wheel",
+   "parameters": {
+    "options": [
+     "radialPolicy"
+    ],
+    "presentation": {
+     "height": "height",
+     "hueGuide": "showHueGuide",
+     "labelFields": "labelFields",
+     "neutralPolicy": "neutralPolicy",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 480,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "name"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "hex",
+         "rgb",
+         "hue"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "neutralPolicy": {
+       "default": "separateList",
+       "description": "Where colours without a hue go.",
+       "enum": [
+        "center",
+        "separateList"
+       ],
+       "type": "string"
+      },
+      "radialPolicy": {
+       "default": "constantRing",
+       "description": "What the distance from the centre means: nothing, or the HSL saturation.",
+       "enum": [
+        "constantRing",
+        "saturation"
+       ],
+       "type": "string"
+      },
+      "showHueGuide": {
+       "default": true,
+       "description": "Draw a ring of hues as a guide.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-hue-wheel/color-hue-wheel",
+   "semantics": {
+    "avoidWhen": [
+     "Perceived differences matter; HSL hue is not perceptually even."
+    ],
+    "purpose": "Place colours on a wheel by their hue.",
+    "recommendWhen": [
+     "The spread of hues in a palette is checked."
+    ],
+    "relations": [
+     "The angle is the HSL hue of the sRGB colour.",
+     "Colours without a hue are listed apart."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-hue-wheel.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<name, color, group?>>",
+    "primaryModel": "color-design",
+    "reason": "An ordered, optionally grouped set of colours; no value is encoded.",
+    "requiredRoles": [
+     "name",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "groupOrder": [
+      "Brand",
+      "Neutral",
+      "Accents"
+     ]
+    },
+    "data": [
+     {
+      "color": "#1F5287",
+      "group": "Brand",
+      "name": "Ocean Blue"
+     },
+     {
+      "color": "#143357",
+      "group": "Brand",
+      "name": "Deep Blue"
+     },
+     {
+      "color": "#679DCC",
+      "group": "Brand",
+      "name": "Sky"
+     },
+     {
+      "color": "#FAFAF5",
+      "group": "Neutral",
+      "name": "Paper"
+     },
+     {
+      "color": "#171F26",
+      "group": "Neutral",
+      "name": "Ink"
+     },
+     {
+      "color": "#C17B60",
+      "group": "Accents",
+      "name": "Terracotta"
+     },
+     {
+      "color": "#D9AC54",
+      "group": "Accents",
+      "name": "Golden"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "palette",
+   "group": "color-design",
+   "id": "color-palette",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-palette",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Either every colour has a group or none has.",
+     "groupOrder lists exactly the groups in the data.",
+     "The layout \"groups\" needs groups."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "groupOrder": {
+       "description": "The groups in display order; without it, the order of their first rows.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "group": {
+        "description": "Group the colour belongs to.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "order": "groupOrder",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Palette",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "layout": "layout",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "name",
+        "hex"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "layout": {
+       "description": "How the colours are arranged; without it, groups if the data has groups, else a strip.",
+       "enum": [
+        "strip",
+        "grid",
+        "groups"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/palette/color-palette",
+   "semantics": {
+    "avoidWhen": [
+     "Colours stand for values; use a heatmap or a chart."
+    ],
+    "purpose": "Show an ordered set of named colours, optionally in groups.",
+    "recommendWhen": [
+     "The colours themselves are the subject."
+    ],
+    "relations": [
+     "Row order is the palette order.",
+     "A colour belongs to at most one group."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-palette.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<name, color, weight>>",
+    "primaryModel": "color-design",
+    "reason": "Shares of a declared whole, attached to colours.",
+    "requiredRoles": [
+     "name",
+     "color",
+     "weight"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "basis": "Illustrative usage target",
+     "whole": 100
+    },
+    "data": [
+     {
+      "color": "#FAFAF5",
+      "name": "Paper",
+      "weight": 60
+     },
+     {
+      "color": "#1F5287",
+      "name": "Ocean Blue",
+      "weight": 25
+     },
+     {
+      "color": "#C17B60",
+      "name": "Terracotta",
+      "weight": 10
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-usage",
+   "group": "color-design",
+   "id": "color-proportion-strip",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-proportion-strip",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each colour name appears once.",
+     "The weights add up to at most the whole; the rest is shown and never spread over the colours."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "basis": {
+       "description": "Where the shares come from, such as a brand guideline.",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "whole": {
+       "description": "The amount that counts as 100 percent.",
+       "exclusiveMinimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "whole",
+      "basis"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "weight": {
+        "description": "Amount of the colour, in the units of the whole.",
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "color",
+       "weight"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Proportion Strip",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "orientation": "orientation",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "name",
+        "share"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "hex",
+         "rgb",
+         "share",
+         "count"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-usage/color-proportion-strip",
+   "semantics": {
+    "avoidWhen": [
+     "Shares of data categories are compared; use a part-to-whole chart."
+    ],
+    "purpose": "Show how much of a whole each colour takes.",
+    "recommendWhen": [
+     "A usage guideline such as 60/30/10 is stated."
+    ],
+    "relations": [
+     "Each weight is a share of the declared whole.",
+     "What is left over is drawn as such."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-proportion-strip.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<role, color?, name?, group?>>",
+    "primaryModel": "color-design",
+    "reason": "Role assignments of one theme.",
+    "requiredRoles": [
+     "role",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "groupOrder": [
+      "Brand",
+      "Surface"
+     ],
+     "pairs": [
+      {
+       "background": "Surface",
+       "foreground": "On Surface"
+      }
+     ]
+    },
+    "data": [
+     {
+      "color": "#1F5287",
+      "group": "Brand",
+      "name": "Ocean Blue",
+      "role": "Primary"
+     },
+     {
+      "color": "#C17B60",
+      "group": "Brand",
+      "name": "Terracotta",
+      "role": "Accent"
+     },
+     {
+      "color": "#FAFAF5",
+      "group": "Surface",
+      "name": "Paper",
+      "role": "Surface"
+     },
+     {
+      "color": "#171F26",
+      "group": "Surface",
+      "name": "Ink",
+      "role": "On Surface"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {
+     "labelFields": [
+      "role",
+      "name",
+      "hex"
+     ]
+    }
+   },
+   "family": "color-role-system",
+   "group": "color-design",
+   "id": "color-role-board",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-role-board",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each role has one row.",
+     "Pairs name roles of the data.",
+     "groupOrder lists exactly the groups in the data, and then every role has one."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "groupOrder": {
+       "description": "The groups in display order; without it, the order of their first rows.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "pairs": {
+       "description": "Roles that are used on top of each other.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "background": {
+          "description": "Role behind it.",
+          "minLength": 1,
+          "type": "string"
+         },
+         "foreground": {
+          "description": "Role in front.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "foreground",
+         "background"
+        ],
+        "type": "object"
+       },
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour of the role, as sRGB #RRGGBB; null states that the role has none yet.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "group": {
+        "description": "Group the role belongs to.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "role": {
+        "description": "Name of the role.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "role",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "group",
+      "order": "groupOrder",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "role",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Role Board",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "pairs": "showPairs",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "role",
+        "hex"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "role",
+         "name",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "showPairs": {
+       "default": true,
+       "description": "Show the declared pairs as text on background.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-role-system/color-role-board",
+   "semantics": {
+    "avoidWhen": [
+     "Several themes are compared; use a theme matrix."
+    ],
+    "purpose": "Show which colour each role of a design system has.",
+    "recommendWhen": [
+     "A colour system is documented for one theme."
+    ],
+    "relations": [
+     "One colour per role.",
+     "Pairs name a foreground role and the background it is used on."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-role-board.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "Record<name, color>",
+    "primaryModel": "color-design",
+    "reason": "One named colour is the subject.",
+    "requiredRoles": [
+     "name",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "color": "#1F5287",
+      "name": "Ocean Blue"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "swatch",
+   "group": "color-design",
+   "id": "color-swatch",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-swatch",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Exactly one colour."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Swatch",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "chipShape": "chipShape",
+     "height": "height",
+     "labelFields": "labelFields",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "chipShape": {
+       "default": "rectangle",
+       "description": "A chip that fills the space, or a square with the texts beside it.",
+       "enum": [
+        "rectangle",
+        "square"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "default": 240,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "name",
+        "hex"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/swatch/color-swatch",
+   "semantics": {
+    "avoidWhen": [
+     "Several colours are compared; use a palette."
+    ],
+    "purpose": "Show one named colour with its codes.",
+    "recommendWhen": [
+     "A single colour has to be identified."
+    ],
+    "relations": [
+     "One name to one colour."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-swatch.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<name, color>>",
+    "primaryModel": "color-design",
+    "reason": "Reference rows about colours.",
+    "requiredRoles": [
+     "name",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "color": "#1F5287",
+      "name": "Ocean Blue"
+     },
+     {
+      "color": "#FAFAF5",
+      "name": "Paper"
+     },
+     {
+      "color": "#171F26",
+      "name": "Ink"
+     },
+     {
+      "color": "#A3B29A",
+      "name": "Sage"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-table",
+   "group": "color-design",
+   "id": "color-table",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-table",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Rows keep their order."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Table",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "fields": "fields",
+     "height": "height",
+     "pageSize": "pageSize",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "fields": {
+       "default": [
+        "name",
+        "swatch",
+        "hex",
+        "rgb"
+       ],
+       "description": "The columns of the table, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "swatch",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "pageSize": {
+       "description": "Rows per page; without it, all rows are on one page.",
+       "maximum": 512,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-table/color-table",
+   "semantics": {
+    "avoidWhen": [
+     "The overall impression of a palette matters more than its codes."
+    ],
+    "purpose": "List colours with their names and codes for reference.",
+    "recommendWhen": [
+     "Exact codes have to be read or copied."
+    ],
+    "relations": [
+     "One row per colour, in the given order."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-table.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "complete-grid",
+    "normalizedWire": "List<Record<role, mode, color?, name?>>",
+    "primaryModel": "color-design",
+    "reason": "The same role schema in several themes.",
+    "requiredRoles": [
+     "role",
+     "mode",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "modeOrder": [
+      "Light",
+      "Dark"
+     ],
+     "roleOrder": [
+      "Primary",
+      "Surface",
+      "On Surface"
+     ]
+    },
+    "data": [
+     {
+      "color": "#1F5287",
+      "mode": "Light",
+      "role": "Primary"
+     },
+     {
+      "color": "#FAFAF5",
+      "mode": "Light",
+      "role": "Surface"
+     },
+     {
+      "color": "#171F26",
+      "mode": "Light",
+      "role": "On Surface"
+     },
+     {
+      "color": "#679DCC",
+      "mode": "Dark",
+      "role": "Primary"
+     },
+     {
+      "color": "#171F26",
+      "mode": "Dark",
+      "role": "Surface"
+     },
+     {
+      "color": "#FAFAF5",
+      "mode": "Dark",
+      "role": "On Surface"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-role-system",
+   "group": "color-design",
+   "id": "color-theme-matrix",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-theme-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Exactly one row for every role in every theme; a missing colour is a row with null.",
+     "roleOrder and modeOrder list the roles and themes of the data."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "modeOrder": {
+       "description": "The themes in display order.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 16,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "roleOrder": {
+       "description": "The roles in display order.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "roleOrder",
+      "modeOrder"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour of the role in this theme, as sRGB #RRGGBB; null states that it has none yet.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "mode": {
+        "description": "Name of the theme.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "role": {
+        "description": "Name of the role.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "role",
+       "mode",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "mode",
+      "order": "modeOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "role",
+      "order": "roleOrder",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Theme Matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "role",
+        "hex"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "role",
+         "name",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-role-system/color-theme-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "There is one theme; use a role board."
+    ],
+    "purpose": "Compare the colours of the same roles across themes.",
+    "recommendWhen": [
+     "Themes such as light and dark are checked against each other."
+    ],
+    "relations": [
+     "One colour per role and theme."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-theme-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "ordered-numeric",
+    "normalizedWire": "List<Record<index, color, name?>>",
+    "primaryModel": "color-design",
+    "reason": "An ordered index with one colour each.",
+    "requiredRoles": [
+     "index",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "indexMeaning": "Author-defined levels",
+     "scaleName": "Ocean"
+    },
+    "data": [
+     {
+      "color": "#EAF1F8",
+      "index": 100
+     },
+     {
+      "color": "#679DCC",
+      "index": 300
+     },
+     {
+      "color": "#1F5287",
+      "index": 500
+     },
+     {
+      "color": "#143357",
+      "index": 700
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-tone-scale",
+   "group": "color-design",
+   "id": "color-tone-scale",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-tone-scale",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Index values increase from row to row."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "indexMeaning": {
+       "description": "What the numbers mean; no lightness is concluded from them.",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "scaleName": {
+       "description": "Name of the colour family.",
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "scaleName",
+      "indexMeaning"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "index": {
+        "description": "Number of the step.",
+        "type": "number"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "index",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "index",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Tone Scale",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "orientation": "orientation",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "index",
+        "hex"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "index",
+         "name",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Which way the drawing runs.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-tone-scale/color-tone-scale",
+   "semantics": {
+    "avoidWhen": [
+     "The colours have no order; use a palette."
+    ],
+    "purpose": "Show the numbered steps of one colour family.",
+    "recommendWhen": [
+     "A scale such as 100 to 900 is documented."
+    ],
+    "relations": [
+     "Each index has one colour; indices increase."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-tone-scale.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<name, color>>",
+    "primaryModel": "color-design",
+    "reason": "Colours and a declared simulation of them.",
+    "requiredRoles": [
+     "name",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": [
+     {
+      "color": "#1F5287",
+      "name": "Ocean Blue"
+     },
+     {
+      "color": "#C17B60",
+      "name": "Terracotta"
+     },
+     {
+      "color": "#A3B29A",
+      "name": "Sage"
+     },
+     {
+      "color": "#D9AC54",
+      "name": "Golden"
+     }
+    ],
+    "notes": [
+     "Model of Machado, Oliveira and Fernandes (2009) on sRGB; a preview, not a diagnosis."
+    ],
+    "parameters": {}
+   },
+   "family": "color-vision-preview",
+   "group": "color-design",
+   "id": "color-vision-preview",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "color-vision-preview",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Each colour name appears once."
+    ],
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 16,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "machado-2009-simulation",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Color Vision Preview",
+   "parameters": {
+    "options": [
+     "simulations"
+    ],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "layout": "layout",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "name",
+        "mode"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "hex",
+         "mode",
+         "severity"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "layout": {
+       "default": "rows",
+       "description": "One row or one column per simulation.",
+       "enum": [
+        "rows",
+        "columns"
+       ],
+       "type": "string"
+      },
+      "simulations": {
+       "default": [
+        {
+         "kind": "protan",
+         "severity": 1
+        },
+        {
+         "kind": "deutan",
+         "severity": 1
+        },
+        {
+         "kind": "tritan",
+         "severity": 1
+        }
+       ],
+       "description": "The simulated deficiencies, after the original colours.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "Red, green or blue weakness.",
+          "enum": [
+           "protan",
+           "deutan",
+           "tritan"
+          ],
+          "type": "string"
+         },
+         "severity": {
+          "description": "From 0.1 (slight) to 1 (complete), in the steps the model has.",
+          "enum": [
+           0.1,
+           0.2,
+           0.3,
+           0.4,
+           0.5,
+           0.6,
+           0.7,
+           0.8,
+           0.9,
+           1
+          ],
+          "type": "number"
+         }
+        },
+        "required": [
+         "kind",
+         "severity"
+        ],
+        "type": "object"
+       },
+       "maxItems": 11,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-vision-preview/color-vision-preview",
+   "semantics": {
+    "avoidWhen": [
+     "A medical statement or a certificate is needed."
+    ],
+    "purpose": "Preview colours as people with a colour vision deficiency may see them.",
+    "recommendWhen": [
+     "A palette is checked for colours that become alike."
+    ],
+    "relations": [
+     "The same colours, once as given and once per simulation."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/color-vision-preview.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "complete-grid",
+    "normalizedWire": "List<Record<row, column, color?, name?>>",
+    "primaryModel": "color-design",
+    "reason": "Colours by two keys, drawn as themselves.",
+    "requiredRoles": [
+     "row",
+     "column",
+     "color"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "columnOrder": [
+      "Light",
+      "Base",
+      "Dark"
+     ],
+     "rowOrder": [
+      "Blue",
+      "Warm"
+     ]
+    },
+    "data": [
+     {
+      "color": "#679DCC",
+      "column": "Light",
+      "name": "Sky",
+      "row": "Blue"
+     },
+     {
+      "color": "#1F5287",
+      "column": "Base",
+      "name": "Ocean Blue",
+      "row": "Blue"
+     },
+     {
+      "color": "#143357",
+      "column": "Dark",
+      "name": "Deep Blue",
+      "row": "Blue"
+     },
+     {
+      "color": "#D8C6AA",
+      "column": "Light",
+      "name": "Sand",
+      "row": "Warm"
+     },
+     {
+      "color": "#C17B60",
+      "column": "Base",
+      "name": "Terracotta",
+      "row": "Warm"
+     },
+     {
+      "color": null,
+      "column": "Dark",
+      "row": "Warm"
+     }
+    ],
+    "notes": [
+     "Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here."
+    ],
+    "parameters": {}
+   },
+   "family": "color-grid",
+   "group": "color-design",
+   "id": "direct-color-grid",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "direct-color-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Exactly one row of data for every cell; an empty cell is a row with null.",
+     "rowOrder and columnOrder list the rows and columns of the data."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "columnOrder": {
+       "description": "The columns from left to right.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 64,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "rowOrder": {
+       "description": "The rows from top to bottom.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 64,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "rowOrder",
+      "columnOrder"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "color": {
+        "description": "The colour of the cell, as sRGB #RRGGBB; null states that the cell is empty.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "column": {
+        "description": "Name of the column.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the colour.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "row": {
+        "description": "Name of the row.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "row",
+       "column",
+       "color"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "none",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "color",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "column",
+      "order": "columnOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "order": "rowOrder",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Direct Color Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labelFields": "labelFields",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 400,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "name"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "name",
+         "hex",
+         "rgb"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/color-grid/direct-color-grid",
+   "semantics": {
+    "avoidWhen": [
+     "The cells hold numbers; use a heatmap."
+    ],
+    "purpose": "Show colours in a grid of named rows and columns.",
+    "recommendWhen": [
+     "Colours are organised by two properties, such as hue and tone."
+    ],
+    "relations": [
+     "One colour per row and column."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/direct-color-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "regular-grid",
+    "normalizedWire": "Record<pixels>",
+    "primaryModel": "color-design",
+    "reason": "Decoded pixels; the palette is computed from them.",
+    "requiredRoles": [
+     "pixels"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "pixels": [
+      [
+       "#1F5287",
+       "#1F5287",
+       "#1F5287",
+       "#1F5287",
+       "#FAFAF5",
+       "#FAFAF5"
+      ],
+      [
+       "#1F5287",
+       "#1F5287",
+       "#1F5287",
+       "#1F5287",
+       "#FAFAF5",
+       "#FAFAF5"
+      ],
+      [
+       "#C17B60",
+       "#C17B60",
+       "#A3B29A",
+       "#A3B29A",
+       "#A3B29A",
+       "#FAFAF5"
+      ],
+      [
+       "#C17B60",
+       "#C17B60",
+       "#A3B29A",
+       "#A3B29A",
+       "#A3B29A",
+       "#FAFAF5"
+      ]
+     ]
+    },
+    "notes": [
+     "A drawn picture of 24 pixels; no external image."
+    ],
+    "parameters": {
+     "maxColors": 4
+    }
+   },
+   "family": "image-derived-color",
+   "group": "color-design",
+   "id": "image-palette",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "color-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "image-palette",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row of pixels has the same length.",
+     "The region lies inside the picture."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "pixels": {
+       "description": "The decoded picture: rows of sRGB pixels as #RRGGBB, or #RRGGBBAA with opacity.",
+       "items": {
+        "items": {
+         "pattern": "^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+         "type": "string"
+        },
+        "maxItems": 1024,
+        "minItems": 1,
+        "type": "array"
+       },
+       "maxItems": 1024,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "pixels"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "color-extraction",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "color",
+      "name": "pixels",
+      "required": true
+     }
+    ],
+    "sourceShape": "Record<pixels>"
+   },
+   "name": "Image Palette",
+   "parameters": {
+    "options": [
+     "algorithm",
+     "maxColors",
+     "minimumAlpha",
+     "region"
+    ],
+    "presentation": {
+     "aspectPolicy": "aspectPolicy",
+     "height": "height",
+     "labelFields": "labelFields",
+     "layout": "layout",
+     "population": "showPopulation",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "algorithm": {
+       "default": "histogram",
+       "description": "Count exact colours, or join similar ones by median cut.",
+       "enum": [
+        "histogram",
+        "medianCut"
+       ],
+       "type": "string"
+      },
+      "aspectPolicy": {
+       "default": "fit",
+       "description": "Show the whole picture, or only the analysed region.",
+       "enum": [
+        "fit",
+        "analyzedCrop"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "default": 500,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "labelFields": {
+       "default": [
+        "hex",
+        "population"
+       ],
+       "description": "The texts beside each colour, in this order.",
+       "items": {
+        "enum": [
+         "hex",
+         "rgb",
+         "population",
+         "share",
+         "rank"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "layout": {
+       "default": "imageAbove",
+       "description": "Where the picture goes.",
+       "enum": [
+        "imageAbove",
+        "imageBeside"
+       ],
+       "type": "string"
+      },
+      "maxColors": {
+       "default": 5,
+       "description": "The most colours to show; a picture with fewer shows fewer.",
+       "maximum": 64,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "minimumAlpha": {
+       "default": 255,
+       "description": "Pixels below this opacity are not counted.",
+       "maximum": 255,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "region": {
+       "additionalProperties": false,
+       "description": "The part of the picture that is analysed, in pixels.",
+       "properties": {
+        "height": {
+         "minimum": 1,
+         "type": "integer"
+        },
+        "width": {
+         "minimum": 1,
+         "type": "integer"
+        },
+        "x": {
+         "minimum": 0,
+         "type": "integer"
+        },
+        "y": {
+         "minimum": 0,
+         "type": "integer"
+        }
+       },
+       "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+       ],
+       "type": "object"
+      },
+      "showPopulation": {
+       "default": true,
+       "description": "Show how many pixels each colour has.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "color-design/image-derived-color/image-palette",
+   "semantics": {
+    "avoidWhen": [
+     "The palette was chosen by hand; use a palette."
+    ],
+    "purpose": "Show a picture with the colours found in it.",
+    "recommendWhen": [
+     "A palette is taken from a picture and has to be traceable."
+    ],
+    "relations": [
+     "Each colour comes from the pixels of the picture, with its number of pixels."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/image-palette.yaml",
+   "status": "draft"
   }
  ]
 }

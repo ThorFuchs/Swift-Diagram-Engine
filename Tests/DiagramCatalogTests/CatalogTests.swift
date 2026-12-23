@@ -30,7 +30,7 @@ private let bundled = Result { try Catalog.bundled() }
         #expect(catalog.selectors.count == 307 + 2 + 52, "348 semantic + 13 auxiliary placements")
 
         #expect(catalog.engines.count == 10 + 1 + 3)
-        #expect(catalog.specimens.count == 143 + 2)
+        #expect(catalog.specimens.count == 143 + 2 + 25)
     }
 
     @Test func typographySpecimensAreTheirProfiles() throws {

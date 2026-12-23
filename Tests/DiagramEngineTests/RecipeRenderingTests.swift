@@ -62,6 +62,31 @@ struct RecipeRenderingTests {
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
     }
 
+    nonisolated static var nativeCases: [String] {
+        let book = (try? RecipeBook.bundled())?.recipes ?? []
+        return book.filter { ["color-graphics", "temporal-graphics"].contains($0.engine) }.map(\.specimen)
+    }
+
+    /// The colour and calendar types, drawn by their native engines.
+    @Test(arguments: nativeCases, ["editorial", "midnight"])
+    func rendersColoursAndCalendars(id: String, theme: String) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let engine = specimen.implementation.engine
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: engine)
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS, "\(engine) draws on macOS and iOS")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.svg != nil)
+        if let size = projection.request.chartSize {
+            #expect(artwork.width == size.width && artwork.height == size.height, "\(id): requested outer size")
+        }
+        Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test func plotDrawsLongRowLabelsInFull() async throws {

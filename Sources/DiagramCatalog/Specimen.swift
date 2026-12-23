@@ -98,6 +98,8 @@ public struct DataRole: Codable, Hashable, Sendable, Identifiable {
         case layout
         /// A reference to a font or picture.
         case asset
+        /// A colour that is drawn as itself, in every theme.
+        case color
     }
 
     public enum Scale: String, Codable, Hashable, Sendable, CaseIterable {
@@ -107,7 +109,7 @@ public struct DataRole: Codable, Hashable, Sendable, Identifiable {
     /// The field name in the specimen's data schema, such as `value`.
     public var name: String
     public var kind: Kind
-    /// `nil` for shapes and assets.
+    /// `nil` for shapes, assets and colours.
     public var scale: Scale?
     /// Whether every row needs the field.
     public var required: Bool

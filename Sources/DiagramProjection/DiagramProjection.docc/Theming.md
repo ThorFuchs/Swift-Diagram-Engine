@@ -31,7 +31,9 @@ which:
 | ``ThemeReach/appearance`` | Composition requests, widget markup | Light or dark only |
 | ``ThemeReach/none`` | Colour specimens, typography, maps | Drawn the same in every theme |
 
-What the source sets itself usually wins.
+What the source sets itself usually wins. A calendar takes one of the bundled
+themes by name. In a colour document the colours are the data, so no theme
+changes them.
 
 ## Backgrounds
 

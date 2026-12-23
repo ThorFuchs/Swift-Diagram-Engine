@@ -1,0 +1,129 @@
+schemaVersion: 0.1.0
+id: color-contrast-matrix
+group: color-design
+family: color-pair-review
+name: Color Contrast Matrix
+status: draft
+semantics:
+  purpose: Show the contrast ratio of foreground colours on background colours.
+  relations:
+  - Every foreground meets every background.
+  - The ratio is that of WCAG 2.2.
+  recommendWhen:
+  - Text colours are chosen for given backgrounds.
+  avoidWhen:
+  - A whole design has to be certified; a ratio of two colours is not that.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 512
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - color
+      - use
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Name of the colour.
+        color:
+          type: string
+          pattern: ^#[0-9A-Fa-f]{6}$
+          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
+        use:
+          type: string
+          enum:
+          - foreground
+          - background
+          description: Whether the colour is used in front or behind. A colour used as both has two rows.
+  constraints:
+  - At least one foreground and one background.
+  - Each name appears once per use.
+  - At most 64 pairs, and at most 12 as cards.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: wcag22-contrast-ratio
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 900
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 680
+        description: Outer height in points.
+      layout:
+        type: string
+        enum:
+        - matrix
+        - pairCards
+        description: A matrix, or one card per pair.
+        default: matrix
+      criterion:
+        type: string
+        enum:
+        - none
+        - AA
+        - AAA
+        description: The WCAG 2.2 level for text that each pair is checked against.
+        default: none
+      textSize:
+        type: string
+        enum:
+        - normal
+        - large
+        description: The size of text the criterion is read for.
+        default: normal
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: color-design
+  domainPolicy: finite-order
+  normalizedWire: List<Record<name, color, use>>
+  requiredRoles:
+  - name
+  - color
+  - use
+  reason: Two ordered sets of colours and every pair of them.
+  status: proposed-not-admitted
+implementation:
+  engine: color-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: color-contrast-matrix
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - name: Ink
+    color: '#171F26'
+    use: foreground
+  - name: Ocean Blue
+    color: '#1F5287'
+    use: foreground
+  - name: Paper
+    color: '#FAFAF5'
+    use: foreground
+  - name: Paper
+    color: '#FAFAF5'
+    use: background
+  - name: Sand
+    color: '#D8C6AA'
+    use: background
+  - name: Deep Blue
+    color: '#143357'
+    use: background
+  parameters:
+    criterion: AA
+  notes:
+  - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

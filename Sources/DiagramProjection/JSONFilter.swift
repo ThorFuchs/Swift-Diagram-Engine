@@ -41,3 +41,26 @@ enum JSONFilter {
         return out + "\""
     }
 }
+
+/// The `srgb` filter: `#1F5287` as a colour value with its space and three
+/// components from 0 to 1, for engines that take no hex text. Anything else
+/// becomes null, which such an engine reports.
+enum ColorFilter {
+    static let filter = LiquidFilter("srgb") { value, _, _ in
+        guard case .string(let text) = value, let color = components(text) else { return .null }
+        // Sorted, so that equal rows give equal sources.
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try LiquidValue(parsing: encoder.encode(Value(space: "srgb", components: color)))
+    }
+
+    private struct Value: Encodable {
+        var space: String
+        var components: [Double]
+    }
+
+    static func components(_ hex: String) -> [Double]? {
+        guard hex.utf8.count == 7, hex.hasPrefix("#"), let number = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+        return [16, 8, 0].map { Double((number >> $0) & 0xFF) / 255 }
+    }
+}

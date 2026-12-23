@@ -34,6 +34,17 @@ private let shared = Result { try Projector.bundled() }
         "typography.repertoire.glyph-grid": ["typography-graphics"],
     ]
 
+    /// Colours and calendars, drawn by native engines with their own layout.
+    static let nativeRecipes: [String: [String]] = [
+        "color-graphics": ["color-contrast-matrix", "color-gradient-bar", "color-gradient-samples", "color-hue-spectrum",
+                           "color-hue-wheel", "color-palette", "color-proportion-strip", "color-role-board", "color-swatch",
+                           "color-table", "color-theme-matrix", "color-tone-scale", "color-vision-preview", "direct-color-grid",
+                           "image-palette"],
+        "temporal-graphics": ["calendar.day-card", "calendar.day-folio", "calendar.half-year", "calendar.month-folio",
+                              "calendar.month-grid", "calendar.multi-month", "calendar.quarter", "calendar.week-grid",
+                              "calendar.week-strip", "calendar.year"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -57,8 +68,11 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        #expect(Dictionary(grouping: book.recipes, by: \.specimen).mapValues { $0.map(\.engine).sorted() }
-                == Self.recipes.merging(Self.typographyRecipes) { $1 })
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }
+        for (engine, specimens) in Self.nativeRecipes {
+            for specimen in specimens { expected[specimen] = [engine] }
+        }
+        #expect(Dictionary(grouping: book.recipes, by: \.specimen).mapValues { $0.map(\.engine).sorted() } == expected)
         for recipe in book.recipes {
             #expect(projector.catalog.specimen(recipe.specimen) != nil, "\(recipe.specimen) is a catalogue specimen")
             #expect(projector.catalog.engines.contains { $0.id == recipe.engine && $0.language != nil }, "\(recipe.engine)")
@@ -107,6 +121,70 @@ private let shared = Result { try Projector.bundled() }
             sources.insert(projection.request.source)
         }
         #expect(sources.count == 1, "one source in every theme")
+    }
+
+    // MARK: - Colours and calendars
+
+    /// The theme never reaches a colour: one source, no style, light paper.
+    @Test(arguments: nativeRecipes["color-graphics"]!)
+    func coloursAreTheSameInEveryTheme(specimen: String) async throws {
+        let (light, document) = try await project(specimen, "color-graphics")
+        let (dark, _) = try await project(specimen, "color-graphics", theme: "midnight")
+        #expect(light.request == dark.request)
+        #expect(light.request.style == nil && light.request.appearance == .light)
+        #expect(document["request"]?["profile"]?.stringValue == specimen)
+        #expect(document["request"]?["frame"]?["width"] == light.parameters["width"])
+        #expect(light.coverage == .checked)
+    }
+
+    /// Calendars draw the document's theme by its name.
+    @Test(arguments: nativeRecipes["temporal-graphics"]!)
+    func calendarsTakeTheThemeByName(specimen: String) async throws {
+        for theme in ["editorial", "midnight"] {
+            let (projection, document) = try await project(specimen, "temporal-graphics", theme: theme)
+            #expect(document["theme"]?.stringValue == theme)
+            #expect(document["profile"]?.stringValue == specimen)
+            #expect(document["period"] == projector.catalog.specimen(specimen)?.example.context?["period"])
+            #expect(projection.request.appearance == (theme == "midnight" ? .dark : .light))
+            #expect(projection.request.chartSize == nil, "the calendar knows its size")
+            #expect(projection.coverage == .checked)
+        }
+    }
+
+    @Test func calendarRowsBecomeOneKindOfContent() async throws {
+        func source(_ rows: String, _ specimen: String = "calendar.week-grid") async throws -> JSONValue {
+            try await project(specimen, "temporal-graphics", data: JSONValue(json: rows),
+                              context: JSONValue(json: #"{"period": "2026-W51"}"#)).1
+        }
+        let highlight = try await source(#"[{"date": "2026-12-14"}, {"date": "2026-12-15", "end": "2026-12-17"}]"#)
+        #expect(highlight["highlight"] == (try JSONValue(json: #"{"days": ["2026-12-14"], "ranges": [["2026-12-15", "2026-12-17"]]}"#)))
+        let text = try await source(#"[{"date": "2026-12-14", "text": "A \"b\""}, {"date": "2026-12-15", "text": "C"}, {"date": "2026-12-14", "text": "D"}]"#)
+        #expect(text["content"] == (try JSONValue(json: #"{"2026-12-14": ["A \"b\"", "D"], "2026-12-15": ["C"]}"#)))
+        #expect(text["highlight"] == nil)
+        #expect(text["annotations"] == nil)
+        let empty = try await source("[]")
+        for member in ["highlight", "annotations", "content"] { #expect(empty[member] == nil, "\(member)") }
+    }
+
+    @Test func coloursKeepEveryBit() {
+        let expected: [Double] = [31, 82, 135].map { $0 / 255 }
+        #expect(ColorFilter.components("#1F5287") == expected)
+        for text in ["#fff", "1F52870", "#GG0000"] { #expect(ColorFilter.components(text) == nil, "\(text)") }
+    }
+
+    @Test func whatTheWeightsLeaveIsStated() async throws {
+        let rows = try JSONValue(json: ##"[{"name": "A", "color": "#112233", "weight": 0.1}, {"name": "B", "color": "#AA2233", "weight": 0.2}]"##)
+        for (whole, rest) in [(0.3, 0.0), (1, 0.7)] {
+            let (_, document) = try await project("color-proportion-strip", "color-graphics", data: rows,
+                                                  context: .object(["whole": .number(whole), "basis": .string("Test")]))
+            #expect(document["request"]?["input"]?["residual"]?.numberValue == rest)
+        }
+    }
+
+    @Test func aMissingColourStaysAGap() async throws {
+        let (_, grid) = try await project("direct-color-grid", "color-graphics")
+        #expect(grid["request"]?["input"]?["cells"]?.arrayValue?.last?.arrayValue?.last == .null)
+        #expect(grid["context"]?["swatches"]?.arrayValue?.count == 5)
     }
 
     // MARK: - Ordering

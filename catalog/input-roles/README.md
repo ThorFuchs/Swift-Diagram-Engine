@@ -9,8 +9,8 @@ fails when a field or parameter is missing here or no longer exists.
 
 | Column | Meaning |
 | --- | --- |
-| `kind` | `dimension` identifies, groups or positions rows; `measure` is a measured quantity; `geometry` is a place or shape on the map; `layout` is a position the data's producer computed; `asset` refers to a font or picture |
-| `scale` | `nominal`, `ordinal`, `quantitative` or `temporal`; empty for shapes and assets |
+| `kind` | `dimension` identifies, groups or positions rows; `measure` is a measured quantity; `geometry` is a place or shape on the map; `layout` is a position the data's producer computed; `asset` refers to a font or picture; `color` is a colour that is drawn as itself |
+| `scale` | `nominal`, `ordinal`, `quantitative` or `temporal`; empty for shapes, assets and colours |
 | `unit` | the context member that names the field's unit |
 | `order` | the context member that lists the field's values in order |
 

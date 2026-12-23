@@ -36,6 +36,24 @@ public struct SemanticDiagnostic: Hashable, Sendable, CustomStringConvertible {
         case additivityUnconfirmed
         /// The declared grid is larger than the rule checks pair by pair.
         case gridTooLarge
+        /// The same name or key identifies two rows.
+        case duplicateKey
+        /// Values that have to increase from row to row don't.
+        case outOfOrder
+        /// The rows stop short of the range they have to cover.
+        case incompleteRange
+        /// The parts add up to more than the declared whole.
+        case exceedsWhole
+        /// Something names a row that isn't there.
+        case unknownReference
+        /// A text names no day of the calendar, or a range runs backwards.
+        case invalidDate
+        /// A date lies outside the declared period.
+        case outsidePeriod
+        /// The rows mix kinds of content that exclude each other.
+        case mixedContent
+        /// Data or settings contradict each other.
+        case contradiction
     }
 
     public enum Severity: String, Hashable, Sendable, Codable {
@@ -87,9 +105,10 @@ public struct SemanticCheck: Hashable, Sendable {
 
 /// Executable forms of the prose constraints in `Specimen.Input.constraints`.
 ///
-/// Rules exist for the keyed category × segment measures so far. Every other
-/// specimen reports ``RuleCoverage/schemaOnly(unchecked:)``, so a client can
-/// say that a candidate is only partly checked.
+/// Rules exist for the keyed category × segment measures, the colour profiles
+/// and the calendars. Every other specimen reports
+/// ``RuleCoverage/schemaOnly(unchecked:)``, so a client can say that a
+/// candidate is only partly checked.
 public enum SemanticRules {
     /// The largest declared grid checked pair by pair. Larger grids are
     /// reported instead of enumerated.
@@ -110,8 +129,14 @@ public enum SemanticRules {
         }
     }
 
-    public static func check(data: JSONValue, context: JSONValue?, qualifications: DataQualifications,
-                             for specimen: Specimen) -> SemanticCheck {
+    /// - Parameter parameters: the view's parameters, for rules that relate
+    ///   them to the data; nil while no view is chosen.
+    public static func check(data: JSONValue, context: JSONValue?, parameters: JSONValue? = nil,
+                             qualifications: DataQualifications, for specimen: Specimen) -> SemanticCheck {
+        if let found = colorFindings(specimen.id, data: data, context: context, parameters: parameters)
+            ?? calendarFindings(specimen.id, data: data, context: context) {
+            return SemanticCheck(coverage: .checked, diagnostics: found)
+        }
         guard let rule = grid(for: specimen) else {
             return SemanticCheck(coverage: .schemaOnly(unchecked: specimen.input.constraints), diagnostics: [])
         }
@@ -214,7 +239,7 @@ public enum SemanticRules {
         return found
     }
 
-    private static func outside(value: String, role: String, path: String, declared: [String],
+    static func outside(value: String, role: String, path: String, declared: [String],
                                 domainPath: String) -> SemanticDiagnostic {
         let close = declared.filter { distance($0.lowercased(), value.lowercased()) <= 2 }
         let hint = close.first.map { " Did you mean \($0)?" } ?? ""
@@ -224,7 +249,7 @@ public enum SemanticRules {
             suggestion: "Correct the value or add \(value) to \(domainPath).\(hint)")
     }
 
-    private static func format(_ value: Double) -> String {
+    static func format(_ value: Double) -> String {
         value == value.rounded() && abs(value) < 1e15 ? String(Int64(value)) : String(value)
     }
 
@@ -249,8 +274,9 @@ extension Catalog {
     /// Runs the executable semantic rules of `specimen`. Schema violations
     /// are ``validate(data:context:parameters:for:)``'s; this adds what the
     /// schemas can't say, such as unique and complete key pairs.
-    public func checkSemantics(data: JSONValue, context: JSONValue?, qualifications: DataQualifications = DataQualifications(),
+    public func checkSemantics(data: JSONValue, context: JSONValue?, parameters: JSONValue? = nil,
+                               qualifications: DataQualifications = DataQualifications(),
                                for specimen: Specimen) -> SemanticCheck {
-        SemanticRules.check(data: data, context: context, qualifications: qualifications, for: specimen)
+        SemanticRules.check(data: data, context: context, parameters: parameters, qualifications: qualifications, for: specimen)
     }
 }

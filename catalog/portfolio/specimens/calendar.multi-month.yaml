@@ -1,0 +1,150 @@
+schemaVersion: 0.1.0
+id: calendar.multi-month
+group: civil-temporal-structure
+family: calendar-period-grid
+name: Calendar Multi-Month
+status: draft
+semantics:
+  purpose: Show two to twelve months in a row.
+  relations:
+  - Days follow each other in the Gregorian calendar.
+  - Rows are attached to days of the period.
+  recommendWhen:
+  - A period crosses the end of a month or year.
+  avoidWhen:
+  - Values per day are compared; use a calendar heatmap.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 0
+    maxItems: 4096
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - date
+      properties:
+        date:
+          type: string
+          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
+          description: The day, or the first day of a range.
+        end:
+          type: string
+          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
+          description: The last day of a highlighted range.
+        mark:
+          type: string
+          enum:
+          - accent
+          - warm
+          - secondary
+          description: A small mark in one of three colours.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - period
+    properties:
+      period:
+        type: object
+        additionalProperties: false
+        required:
+        - first
+        - last
+        properties:
+          first:
+            type: string
+            pattern: ^[0-9]{4}-(0[1-9]|1[0-2])$
+            description: First month, such as 2026-11.
+          last:
+            type: string
+            pattern: ^[0-9]{4}-(0[1-9]|1[0-2])$
+            description: Last month.
+        description: Two to twelve months in a row.
+  constraints:
+  - Every date exists and lies in the period; a range touches it.
+  - A range ends on or after its first day.
+  - 'All rows are of one kind: highlighted days and ranges, or marks.'
+  - A day has at most 3 marks.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer width in points. Without width and height the calendar takes the size that
+          suits it.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer height in points.
+      locale:
+        type: string
+        enum:
+        - en_US
+        - en_GB
+        - de_DE
+        - fr_FR
+        description: Language and customs of names and week start.
+        default: en_GB
+      firstWeekday:
+        type: string
+        enum:
+        - monday
+        - tuesday
+        - wednesday
+        - thursday
+        - friday
+        - saturday
+        - sunday
+        description: The first day of a displayed week; without it, the locale's.
+      mutedWeekdays:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+          - monday
+          - tuesday
+          - wednesday
+          - thursday
+          - friday
+          - saturday
+          - sunday
+        default:
+        - saturday
+        - sunday
+        description: Weekdays drawn quieter.
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: civil-temporal-structure
+  domainPolicy: civil-calendar
+  normalizedWire: List<Record<date, end?, mark?>>
+  requiredRoles:
+  - date
+  reason: Days of a declared period; the rows say what is on them.
+  status: proposed-not-admitted
+implementation:
+  engine: temporal-graphics
+  apiVersion: 0.2.0
+  recipeGroupCandidate: calendar.multi-month
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - date: '2026-12-24'
+    end: '2027-01-01'
+  context:
+    period:
+      first: 2026-11
+      last: 2027-02
+  parameters: {}
+  notes:
+  - Illustrative dates.

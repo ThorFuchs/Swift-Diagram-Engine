@@ -1,0 +1,26 @@
+{%- comment -%}
+color-design/color-pair-review/color-contrast-matrix → Swift-Color-Graphics.
+Every foreground on every background, in row order. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- for row in data -%}
+    {"id": "c{{ forloop.index0 }}", "name": {{ row.name | to_json }}, "color": {{ row.color | srgb | to_json }}}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-contrast-matrix",
+    "input": {"kind": "contrastMatrix",
+      "foregrounds": [{%- assign separator = "" -%}
+        {%- for row in data -%}{%- if row.use == "foreground" -%}{{ separator }}"c{{ forloop.index0 }}"{%- assign separator = ", " -%}{%- endif -%}{%- endfor -%}],
+      "backgrounds": [{%- assign separator = "" -%}
+        {%- for row in data -%}{%- if row.use == "background" -%}{{ separator }}"c{{ forloop.index0 }}"{%- assign separator = ", " -%}{%- endif -%}{%- endfor -%}],
+      "metric": {"id": "wcag22-relative-luminance-contrast", "version": "candidate-1", "workingSpace": "srgb", "compositing": {"kind": "opaqueOnly"}},
+      "criterion": {%- if parameters.criterion == "none" %} {"kind": "none"}{% else %} {"kind": "wcag22-text", "level": {{ parameters.criterion | to_json }}, "textSizeClass": {{ parameters.textSize | to_json }}}{% endif %}},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"layout": {{ parameters.layout | to_json }},
+      {%- if parameters.criterion == "none" %} "labelFields": ["foreground", "background", "ratio"], "showCriterion": false
+      {%- else %} "labelFields": ["foreground", "background", "ratio", "criterion"], "showCriterion": true{% endif %}}
+  }
+}

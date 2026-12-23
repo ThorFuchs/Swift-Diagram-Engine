@@ -32,6 +32,9 @@ var projector = try Projector.bundled()
 projector.recipes.add(recipe)   // replaces the bundled one
 ```
 
+For an engine that takes no hex colours, `srgb` turns `#RRGGBB` into a value with
+a space and components: `{{ row.color | srgb | to_json }}`.
+
 Pass every value through `to_json`. It quotes and escapes, so a label with a
 quotation mark cannot break the source.
 

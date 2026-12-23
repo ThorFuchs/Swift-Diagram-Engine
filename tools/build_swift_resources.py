@@ -34,7 +34,7 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 OVERLAYS = [ROOT / "catalog/typography-w1", ROOT / "catalog/portfolio"]
 # What the data fields and parameters of every specimen mean (README there).
 INPUT_ROLES = ROOT / "catalog/input-roles"
-KINDS = {"dimension", "measure", "geometry", "layout", "asset"}
+KINDS = {"dimension", "measure", "geometry", "layout", "asset", "color"}
 SCALES = {"nominal", "ordinal", "quantitative", "temporal"}
 SECTIONS = {"projection", "presentation"}
 

@@ -45,7 +45,7 @@ updates:
   temporal-graphics:
     lifecycle: existing-package
     technicalDispatch: linked-macos-ios
-    holds: No projection from the catalogue yet; requests are written by hand.
+    holds: The month and year sheets have no contract here; their requests are written by hand.
   cartography:
     lifecycle: existing-package
     technicalDispatch: linked-macos-ios
@@ -54,7 +54,7 @@ updates:
     lifecycle: existing-package
     technicalDispatch: linked-macos-ios
     realization: Native Swift layout and vector scene on Swift-Color
-    holds: No projection from the catalogue yet; requests are written by hand.
+    holds: The contracts take literal sRGB colours; references to colour catalogues are written by hand.
   typography-graphics:
     lifecycle: existing-package
     technicalDispatch: linked-macos-ios

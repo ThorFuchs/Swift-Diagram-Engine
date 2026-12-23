@@ -1,0 +1,20 @@
+{%- comment -%}
+color-design/color-vision-preview/color-vision-preview → Swift-Color-Graphics.
+The original colours first, then each simulation. Colours are data: the theme does not reach this backend.
+{%- endcomment -%}
+{
+  "context": {"swatches": [
+    {%- for row in data -%}
+    {"id": "c{{ forloop.index0 }}", "name": {{ row.name | to_json }}, "color": {{ row.color | srgb | to_json }}}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ]},
+  "request": {
+    "schemaVersion": 1,
+    "profile": "color-vision-preview",
+    "input": {"kind": "visionPreview", "swatches": [{% for row in data %}"c{{ forloop.index0 }}"{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "model": {"id": "machado-oliveira-fernandes-2009", "revision": "reference-paper-2009", "workingSpace": "srgb", "outputPolicy": "qualified-preview-only"},
+      "modes": [{"kind": "original"}{% for simulation in parameters.simulations %}, {{ simulation | to_json }}{% endfor %}]},
+    "frame": {"width": {{ parameters.width | to_json }}, "height": {{ parameters.height | to_json }}, "unit": "pt", "padding": 24},
+    "parameters": {"layout": {{ parameters.layout | to_json }}, "labelFields": {{ parameters.labelFields | to_json }}, "showMode": true}
+  }
+}

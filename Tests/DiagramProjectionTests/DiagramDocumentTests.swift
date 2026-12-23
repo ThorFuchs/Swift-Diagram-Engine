@@ -87,7 +87,7 @@ private let grouped = "keyed-measures/bar/grouped-column"
             #expect(projected.request == direct.request, "\(recipe.specimen) \(recipe.engine)")
             compared += 1
         }
-        #expect(compared == projector.recipes.recipes.count && compared >= 25)
+        #expect(compared == projector.recipes.recipes.count && compared >= 50)
     }
 
     // MARK: - Columns, roles and facts
@@ -100,6 +100,16 @@ private let grouped = "keyed-measures/bar/grouped-column"
         #expect(input.parameters == (try JSON.parse(#"{"width":640,"height":360,"showLegend":false}"#)))
         #expect(input.theme == ["theme": "midnight"])
         #expect(input.qualifications.additive == nil)
+    }
+
+    /// An empty table has no columns to find; the type decides if that is allowed.
+    @Test func anEmptyTableIsACalendarWithoutEntries() async throws {
+        let document = try DiagramDocument(parsing: #"""
+            {"version": 1, "source": {"rows": [], "context": {"period": "2026-12"}},
+             "projection": {"type": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"}, "style": {"theme": "editorial"}}
+            """#)
+        let projection = try await projector.project(document, engine: "temporal-graphics")
+        #expect(!projection.request.source.contains("highlight"))
     }
 
     @Test func oneDocumentServesEveryEngine() async throws {
