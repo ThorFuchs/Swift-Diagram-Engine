@@ -2,7 +2,7 @@
 # Compares this checkout with an earlier commit through the same two outside
 # clients: stored design tokens (CatalogClient) and both reference paths in
 # both themes (StandardClient). Text, SVG and PNG (drawn from the PDF) must be
-# equal byte for byte.
+# equal byte for byte, except for the IDs that an SVG makes from its source.
 #
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
@@ -42,13 +42,24 @@ candidate)
         diff "$folder/baseline/$file" "$folder/candidate/$file" || status=1
     done
     # A PDF carries its creation date, so its pages are compared as PNG.
-    diff -rq -x '*.pdf' "$folder/baseline/artwork" "$folder/candidate/artwork" || status=1
+    # An SVG's ID prefix is a digest of its source, such as vega-lite-0825129e2336f645, so it is left out.
+    for side in baseline candidate; do
+        rm -rf "$folder/compared/$side"
+        mkdir -p "$folder/compared/$side"
+        cp "$folder/$side/artwork"/* "$folder/compared/$side/"
+        for svg in "$folder/compared/$side"/*.svg; do
+            [ -e "$svg" ] || continue
+            sed -E 's/([a-z]-)[0-9a-f]{16}/\1ID/g' "$svg" > "$svg.tmp"
+            mv "$svg.tmp" "$svg"
+        done
+    done
+    diff -rq -x '*.pdf' "$folder/compared/baseline" "$folder/compared/candidate" || status=1
     cat "$folder/candidate/standard.txt"
     echo "$(find "$folder/candidate/artwork" -type f | wc -l | tr -d ' ') files drawn; difference status $status"
     exit $status
     ;;
 *)
-    sed -n '2,13s/^# \{0,1\}//p' "$0"
+    sed -n '2,10s/^# \{0,1\}//p' "$0"
     exit 2
     ;;
 esac
