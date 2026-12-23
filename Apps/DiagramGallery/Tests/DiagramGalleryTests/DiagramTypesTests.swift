@@ -13,7 +13,11 @@ import Testing
         let catalog = try #require(model.projections.catalog)
         let listed = model.types.all.flatMap(\.examples).map(\.id)
         #expect(Set(listed).count == listed.count)
-        let without = catalog.examples.filter { $0.type == nil }.map(\.path)
+        // Techniques and sources that are out of scope, such as a sampler of
+        // node shapes, are not diagram types; they are under their engine only.
+        let models = Set(catalog.semanticModels.map(\.id))
+        let without = catalog.examples.filter { example in !(example.type.map { models.contains($0.model) } ?? false) }.map(\.path)
+        #expect(!without.isEmpty && without.count < 60)
         #expect(Set(listed).union(without) == Set(model.catalogue.allExamples.map(\.id)))
     }
 
