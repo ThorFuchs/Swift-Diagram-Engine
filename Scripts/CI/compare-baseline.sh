@@ -46,7 +46,7 @@ candidate)
     for side in baseline candidate; do
         rm -rf "$folder/compared/$side"
         mkdir -p "$folder/compared/$side"
-        cp "$folder/$side/artwork"/* "$folder/compared/$side/"
+        cp -R "$folder/$side/artwork/." "$folder/compared/$side/"
         for svg in "$folder/compared/$side"/*.svg; do
             [ -e "$svg" ] || continue
             sed -E 's/([a-z]-)[0-9a-f]{16}/\1ID/g' "$svg" > "$svg.tmp"
