@@ -7,8 +7,7 @@
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
 #
-# Run `baseline` first and before provider-candidates.sh, so that it resolves
-# only released packages.
+# Run `baseline` first; `candidate` reads its output.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 

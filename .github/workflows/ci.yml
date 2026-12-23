@@ -42,11 +42,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Before the candidates: the baseline must resolve released packages only.
       - name: Baseline clients (0.5.0, before Swift-Styles)
         run: Scripts/CI/compare-baseline.sh baseline 0c1e41174415440cfb43cadc148692e519305495 "$RUNNER_TEMP/compare"
-      - name: Provider candidates until their release
-        run: Scripts/CI/provider-candidates.sh "$RUNNER_TEMP/candidates"
       - name: Toolchain and manifest
         run: |
           mkdir -p evidence-out
@@ -141,11 +138,8 @@ jobs:
           echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
       - name: Native font backends (Swift-Typography on Linux)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
-      # Before the candidates: the baseline must resolve released packages only.
       - name: Baseline clients (0.5.0, before Swift-Styles)
         run: Scripts/CI/compare-baseline.sh baseline 0c1e41174415440cfb43cadc148692e519305495 "$RUNNER_TEMP/compare"
-      - name: Provider candidates until their release
-        run: Scripts/CI/provider-candidates.sh "$RUNNER_TEMP/candidates"
       - name: Test
         run: |
           mkdir -p evidence-out
@@ -200,8 +194,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Provider candidates until their release
-        run: ../../Scripts/CI/provider-candidates.sh "$RUNNER_TEMP/candidates"
       - run: swift build
       - name: Draw every example and every projection through the engine
         run: swift test
