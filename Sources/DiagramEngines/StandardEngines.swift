@@ -93,6 +93,12 @@ extension DiagramRegistry {
         // Natural Earth 1:50m pack; hosts that need 1:10m register `registrations(pack:)`.
         registrations += MapDiagramEngine.registrations
         #endif
+        #if NATIVE_GRAPHICS && canImport(ChartGraphicsExport)
+        registrations.append(ChartGraphicsDiagramEngine.registration)
+        #endif
+        #if NATIVE_GRAPHICS && canImport(CoreText) && canImport(GraphGraphicsPDF)
+        registrations.append(GraphGraphicsDiagramEngine.registration)
+        #endif
         return registrations
     }
 

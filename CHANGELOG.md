@@ -36,6 +36,11 @@
   relate settings to the data. `DataRole.Kind` has a new case `color`.
 - Recipes can turn `#RRGGBB` into components with the `srgb` filter.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
+- Adapters for Swift-Chart-Graphics (`swift-charts`, 134 chart types) and
+  Swift-Graph-Graphics (`graph`: indented, tidy and radial trees, mind maps).
+  Neither package has a release, so they are not registered yet:
+  `Scripts/CI/native-candidate.py` builds and tests them in a copy with fixed
+  revisions, and the shipping manifest does not change.
 
 ## 0.7.0 — 2026-12-23
 

@@ -53,12 +53,18 @@ public enum ThemedSource {
     static let temporal = DiagramLanguage(id: "temporal")!
     static let composition = DiagramLanguage(id: "composition")!
     static let widget = DiagramLanguage(id: "widget")!
+    static let swiftCharts = DiagramLanguage(id: "swift-charts")!
+    static let graph = DiagramLanguage(id: "graph")!
+
+    /// The themes Swift-Chart-Graphics draws (its `ChartTheme.Context`).
+    static let chartThemes: Set<String> = ["standard", "editorial", "midnight"]
 
     /// How far a theme reaches into drawings of `language`.
     public static func reach(of language: DiagramLanguage) -> ThemeReach {
         if DiagramLanguage.known.contains(language) { return .documentStyle }
         switch language {
-        case observablePlot, temporal: return .source
+        case observablePlot, temporal, swiftCharts: return .source
+        case graph: return .documentStyle
         case composition, widget: return .appearance
         default: return .none
         }
@@ -82,7 +88,7 @@ public enum ThemedSource {
         if reach == .source {
             switch request.language {
             case observablePlot: themed.source = plotSource(request.source, roles: roles) ?? request.source
-            case temporal: themed.source = temporalSource(request.source, themeName: themeName) ?? request.source
+            case temporal, swiftCharts: themed.source = namedThemeSource(request.source, language: request.language, themeName: themeName) ?? request.source
             default: break
             }
         }
@@ -122,10 +128,24 @@ public enum ThemedSource {
     /// document sets none and Swift-Temporal-Graphics knows the theme. Nil
     /// when nothing changes.
     public static func temporalSource(_ source: String, themeName: String?) -> String? {
-        guard let themeName, temporalThemes.contains(themeName),
+        insertTheme(themeName, among: temporalThemes, into: source)
+    }
+
+    private static func insertTheme(_ themeName: String?, among themes: Set<String>, into source: String) -> String? {
+        guard let themeName, themes.contains(themeName),
               let members = TopLevelObject(source), members.values["theme"] == nil,
               let text = fragment([("theme", themeName)]) else { return nil }
         return insert([(source.index(after: members.open), members.values.isEmpty ? text : text + ", ")], into: source)
+    }
+
+    /// The source of a backend that draws themes by name, with `theme` set
+    /// where the source sets none and the backend knows it. Nil when nothing changes.
+    static func namedThemeSource(_ source: String, language: DiagramLanguage, themeName: String?) -> String? {
+        switch language {
+        case temporal: temporalSource(source, themeName: themeName)
+        case swiftCharts: insertTheme(themeName, among: chartThemes, into: source)
+        default: nil
+        }
     }
 
     // MARK: - JSON text

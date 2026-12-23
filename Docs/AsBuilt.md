@@ -289,6 +289,35 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   (part of `engineVersion`, so cached maps miss once) and draws highlighted
   features in front within their own layer instead of on top of all layers.
 
+- Swift-Chart-Graphics and Swift-Graph-Graphics have adapters but no release,
+  and this package's manifest takes released versions only. The adapters and
+  their registrations are compiled only with the condition `NATIVE_GRAPHICS`.
+  `Scripts/CI/native-candidate.py DESTINATION` writes a copy whose manifest
+  names fixed revisions; CI builds and tests that copy on Linux and Apple.
+  A normal build is the same as before: the catalogue lists both engines
+  without a language, and their types keep the route `unreleased`.
+  - `swift-charts` (`*.chart.json`) draws the 134 qualified charts on macOS and
+    iOS. The source is `{selector, data, context, parameters, theme}` in the
+    form of the catalogue's contracts; unknown fields are an error. PDF only.
+    `theme` is `standard`, `editorial` or `midnight`; the request's style is not
+    applied. More than three categories in colour are an error. The engine
+    version contains the system version, because Swift Charts belongs to it.
+  - `graph` (`*.graph.json`) draws indented, tidy and radial trees and mind maps
+    from rows with a parent or with a path. PDF and SVG, with the document
+    style. A drawing is as large as its tree. Networks and control flow are
+    left out: they need the Graphviz layout, which that package does not
+    offer in a release yet.
+  - `Projector.bundled()` gets one recipe per contract that hands the checked
+    payload over unchanged: 104 charts and 2 trees draw from a document. The
+    other 30 charts, radial trees and mind maps have no contract here yet and
+    draw from raw source.
+  - To activate them, once Swift-Styles (with `diagram-v1`), Swift-Chart-Graphics
+    and Swift-Graph-Graphics have releases: move the lines the script adds into
+    `Package.swift` with versions, remove the condition, and let
+    `tools/build_swift_resources.py` give the rows of
+    `catalog/realizations/unreleased.tsv` the routes `recipe` (with a contract)
+    and `native`.
+
 - Data-first selection (pilot: grouped-column and stacked-absolute-column).
   `Projector.select(_:among:support:)` takes one `Dataset` (exact Swift-JSON
   data and context, role bindings, `DataQualifications`, `PrecisionPolicy`

@@ -80,3 +80,34 @@ public struct RecipeBook: Sendable {
         recipes.filter { $0.specimen == specimen }.map(\.engine).sorted()
     }
 }
+
+#if NATIVE_GRAPHICS
+extension Recipe {
+    /// The recipe for an engine that reads the catalogue's contracts itself:
+    /// the payload under its selector, unchanged.
+    init(payloadOf specimen: Specimen, engine: String) throws {
+        try self.init(specimen: specimen.id, engine: engine, source: """
+            {"selector": "\(specimen.selector)", "data": {{ data | to_json }}, "context": {{ context | to_json }}, \
+            "parameters": {{ parameters | to_json }}}
+            """)
+    }
+}
+
+extension RecipeBook {
+    /// Adds the routes to Swift-Chart-Graphics and Swift-Graph-Graphics for
+    /// every type that the catalogue lists for them and has a contract for.
+    mutating func addPayloadRecipes(from catalog: Catalog) throws {
+        for entry in catalog.realizations {
+            switch entry.engine {
+            case "chart-graphics": break
+            // Networks need a layout engine that this package does not link for them.
+            case "graph-graphics" where entry.type.model == "trees": break
+            default: continue
+            }
+            for specimen in catalog.specimens(for: entry.type) {
+                add(try Recipe(payloadOf: specimen, engine: entry.engine))
+            }
+        }
+    }
+}
+#endif
