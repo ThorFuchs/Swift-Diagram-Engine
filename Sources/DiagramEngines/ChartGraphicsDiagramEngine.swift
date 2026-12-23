@@ -4,6 +4,7 @@
 #if NATIVE_GRAPHICS && canImport(ChartGraphicsCore) && canImport(ChartGraphicsStyles)
 import ChartGraphicsCore
 import ChartGraphicsStyles
+import DiagramRuntime
 import Diagrams
 import Foundation
 #if canImport(ChartGraphicsExport)
