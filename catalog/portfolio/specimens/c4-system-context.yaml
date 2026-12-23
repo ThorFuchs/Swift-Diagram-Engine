@@ -1,0 +1,146 @@
+schemaVersion: 0.1.0
+id: c4-system-context
+group: graphs
+family: architecture
+name: C4 System Context
+status: draft
+semantics:
+  purpose: Show a system, who uses it and which other systems it needs.
+  relations:
+  - One row is one relation between people and systems.
+  recommendWhen:
+  - The surroundings of a system are explained to everyone.
+  avoidWhen:
+  - The parts of the system matter; use its containers.
+input:
+  sourceShape: Graph (links as rows)
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 300
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - source
+      - target
+      - label
+      properties:
+        source:
+          type: string
+          minLength: 1
+          description: Who or what uses the other.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        target:
+          type: string
+          minLength: 1
+          description: What is used.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        label:
+          type: string
+          minLength: 1
+          description: What for.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        technology:
+          type: string
+          minLength: 1
+          description: How, such as HTTPS.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - elements
+    properties:
+      elements:
+        type: array
+        maxItems: 512
+        description: Everything in the drawing, in order.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - element
+          - kind
+          properties:
+            element:
+              type: string
+              minLength: 1
+              description: Its name, as the rows use it.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            kind:
+              type: string
+              enum:
+              - person
+              - system
+              - externalPerson
+              - externalSystem
+              description: A person or a system; external ones are outside the own organization.
+            description:
+              type: string
+              minLength: 1
+              description: What it does.
+              maxLength: 500
+        minItems: 1
+  constraints:
+  - Each relation appears once.
+  - elements lists each one once, and every source and target.
+  - There is at least one system that is not external.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<source, target, label, technology?>>
+  requiredRoles:
+  - source
+  - target
+  - label
+  reason: Relations; what the elements are is declared.
+  status: proposed-not-admitted
+implementation:
+  engine: mermaid
+  apiVersion: 0.4.3
+  recipeGroupCandidate: c4-system-context
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - source: Cyclist
+    target: Booking site
+    label: Books a slot
+  - source: Mechanic
+    target: Booking site
+    label: Plans the day
+  - source: Booking site
+    target: Text messages
+    label: Sends a reminder
+    technology: SMS
+  context:
+    elements:
+    - element: Cyclist
+      kind: person
+      description: Has a broken bike
+    - element: Mechanic
+      kind: person
+      description: Repairs bikes
+    - element: Booking site
+      kind: system
+      description: Shows free slots
+    - element: Text messages
+      kind: externalSystem
+      description: Sends reminders
+  parameters: {}
+  notes:
+  - Illustrative system.

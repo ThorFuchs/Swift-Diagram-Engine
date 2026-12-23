@@ -1,0 +1,27 @@
+{%- comment -%}
+graphs/network/clustered-network → Graphviz dot. A group is a cluster.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.directed %}{% assign kind = "digraph" %}{% assign link = "->" %}{% else %}{% assign kind = "graph" %}{% assign link = "--" %}{% endif -%}
+{{ kind }} {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=box, style=rounded]
+{%- assign groups = context.nodes | map: "group" | compact | uniq -%}
+{%- for group in groups %}
+    subgraph cluster_{{ forloop.index0 }} {
+        label={{ group | dot_string }}
+    {%- assign nodes = context.nodes | where: "group", group -%}
+    {%- for node in nodes %}
+        {{ node.node | dot_string }} [label={{ node.label | default: node.node | dot_string }}]
+    {%- endfor %}
+    }
+{%- endfor %}
+{%- for node in context.nodes %}
+    {%- unless node.group %}
+    {{ node.node | dot_string }} [label={{ node.label | default: node.node | dot_string }}]
+    {%- endunless %}
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | dot_string }} {{ link }} {{ row.target | dot_string }}{% if row.label %} [label={{ row.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

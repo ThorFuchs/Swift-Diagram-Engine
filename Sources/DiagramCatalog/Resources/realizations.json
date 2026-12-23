@@ -7813,25 +7813,25 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/journey/user-journey"
   },
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/kanban/kanban-workflow"
   },
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/packet/packet-layout"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/packet/packet-layout"
   },
   {
@@ -7879,13 +7879,13 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/cause-effect/ishikawa-cause-effect"
   },
   {
    "engine": "graphviz",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/containment-layout/packed-containment"
   },
   {
@@ -8023,7 +8023,7 @@
   {
    "engine": "graphviz",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/tree/radial-node-tree"
   },
   {
@@ -8083,7 +8083,7 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/c4-container"
   },
   {
@@ -8095,13 +8095,13 @@
   {
    "engine": "mermaid",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/c4-system-context"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/deployment-topology"
   },
   {
@@ -8113,7 +8113,7 @@
   {
    "engine": "plantuml",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/component-diagram/component-interface"
   },
   {
@@ -8215,13 +8215,19 @@
   {
    "engine": "graphviz",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/circular-network"
+  },
+  {
+   "engine": "mermaid",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/clustered-network"
   },
   {
    "engine": "graphviz",
    "examples": 7,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/clustered-network"
   },
   {
@@ -8239,13 +8245,13 @@
   {
    "engine": "graphviz",
    "examples": 7,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/force-network"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/network-topology"
   },
   {
@@ -8287,13 +8293,13 @@
   {
    "engine": "graphviz",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/radial-network"
   },
   {
    "engine": "graphviz",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/rank-constrained-network"
   },
   {
@@ -8311,7 +8317,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/requirement-graph/requirement-traceability"
   },
   {
@@ -8389,19 +8395,19 @@
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/uml-object/object-instance"
   },
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/use-case/use-case"
   },
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/use-case/use-case"
   },
   {
@@ -8443,7 +8449,7 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/workflow/swimlane-process"
   },
   {

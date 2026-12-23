@@ -1,0 +1,25 @@
+{%- comment -%}
+graphs/architecture/c4-container → Mermaid C4Container.
+{%- endcomment -%}
+{%- assign names = context.elements | map: "element" -%}
+C4Container
+{%- for element in context.elements %}
+    {%- case element.kind %}{% when "person", "externalPerson" %}
+    Person{% if element.kind == "externalPerson" %}_Ext{% endif %}({{ element.element | alias: "e", names }}, "{{ element.element | mermaid_c4_text }}", "{{ element.description | mermaid_c4_text }}")
+    {%- endcase %}
+{%- endfor %}
+    System_Boundary(system, "{{ context.system | mermaid_c4_text }}") {
+{%- for element in context.elements %}
+    {%- case element.kind %}{% when "container", "database", "queue" %}
+        Container{% case element.kind %}{% when "database" %}Db{% when "queue" %}Queue{% endcase %}({{ element.element | alias: "e", names }}, "{{ element.element | mermaid_c4_text }}", "{{ element.technology | mermaid_c4_text }}", "{{ element.description | mermaid_c4_text }}")
+    {%- endcase %}
+{%- endfor %}
+    }
+{%- for element in context.elements %}
+    {%- if element.kind == "externalSystem" %}
+    System_Ext({{ element.element | alias: "e", names }}, "{{ element.element | mermaid_c4_text }}", "{{ element.description | mermaid_c4_text }}")
+    {%- endif %}
+{%- endfor %}
+{%- for row in data %}
+    Rel({{ row.source | alias: "e", names }}, {{ row.target | alias: "e", names }}, "{{ row.label | mermaid_c4_text }}"{% if row.technology %}, "{{ row.technology | mermaid_c4_text }}"{% endif %})
+{%- endfor %}

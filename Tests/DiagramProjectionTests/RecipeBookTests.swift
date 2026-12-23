@@ -47,12 +47,32 @@ private let shared = Result { try Projector.bundled() }
 
     /// Order and structure, written in the diagram languages.
     static let graphRecipes: [String: [String]] = [
+        "c4-container": ["mermaid"],
+        "c4-system-context": ["mermaid"],
+        "circular-network": ["graphviz"],
+        "clustered-network": ["graphviz", "mermaid"],
+        "component-interface": ["plantuml"],
         "control-flow": ["graphviz", "mermaid"],
+        "deployment-topology": ["plantuml"],
         "entity-relationship": ["graphviz", "mermaid", "plantuml"],
+        "force-network": ["graphviz"],
+        "ishikawa-cause-effect": ["mermaid"],
+        "kanban-workflow": ["mermaid"],
         "mindmap": ["mermaid", "plantuml"],
+        "network-topology": ["plantuml"],
+        "object-instance": ["plantuml"],
+        "packed-containment": ["graphviz"],
+        "packet-layout": ["mermaid", "plantuml"],
+        "radial-network": ["graphviz"],
+        "radial-node-tree": ["graphviz"],
+        "rank-constrained-network": ["graphviz"],
+        "requirement-traceability": ["mermaid"],
         "sequence-interaction": ["mermaid", "plantuml"],
         "state-transition": ["graphviz", "mermaid", "plantuml"],
+        "swimlane-process": ["mermaid"],
         "uml-class": ["mermaid", "plantuml"],
+        "use-case": ["mermaid", "plantuml"],
+        "user-journey": ["mermaid"],
         "work-breakdown": ["plantuml"],
     ]
 

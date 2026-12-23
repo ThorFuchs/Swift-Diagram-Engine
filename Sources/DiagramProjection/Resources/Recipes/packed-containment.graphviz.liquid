@@ -1,0 +1,25 @@
+{%- comment -%}
+trees/containment-layout/packed-containment → Graphviz osage. A part with parts is a cluster.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+{%- assign open = 0 -%}
+graph {
+    layout=osage
+    pack=12
+    node [shape=box, style=rounded]
+{%- for row in rows %}
+    {%- for level in (row.depth..open) %}{% unless forloop.last %}
+    }{% endunless %}{% endfor -%}
+    {%- assign open = row.depth -%}
+    {%- assign parts = data | where: "parent", row.node | size -%}
+    {%- if parts > 0 %}
+    subgraph cluster_{{ forloop.index0 }} {
+        label={{ row.label | default: row.node | dot_string }}
+        {%- assign open = open | plus: 1 -%}
+    {%- else %}
+        {{ row.node | dot_string }} [label={{ row.label | default: row.node | dot_string }}]
+    {%- endif -%}
+{%- endfor -%}
+{%- for level in (0..open) %}{% unless forloop.last %}
+    }{% endunless %}{% endfor %}
+}

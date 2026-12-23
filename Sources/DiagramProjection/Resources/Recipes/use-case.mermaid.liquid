@@ -1,0 +1,21 @@
+{%- comment -%}
+graphs/use-case/use-case → Mermaid use case diagram.
+{%- endcomment -%}
+{%- assign actors = context.actors | map: "actor" -%}
+{%- assign names = data | endpoints -%}
+{%- assign names = actors | concat: names | uniq -%}
+usecase-beta
+    direction {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- for actor in actors %}
+    actor {{ actor | alias: "n", names }}("{{ actor | mermaid_text }}")
+{%- endfor %}
+    systemBoundary "{{ context.system | default: " " | mermaid_text }}"
+{%- for name in names %}
+    {%- unless actors contains name %}
+        n{{ forloop.index0 }}("{{ name | mermaid_text }}")
+    {%- endunless %}
+{%- endfor %}
+    end
+{%- for row in data %}
+    {{ row.source | alias: "n", names }} {% case row.kind %}{% when "include", "extend" %}..> : {{ row.kind }}{% else %}-->{% endcase %} {{ row.target | alias: "n", names }}
+{%- endfor %}

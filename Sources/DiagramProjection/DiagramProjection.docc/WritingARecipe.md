@@ -41,6 +41,7 @@ a name may hold any character:
 | Filter | Use |
 | --- | --- |
 | `mermaid_text` | a label in Mermaid |
+| `mermaid_c4_text` | a text in a Mermaid C4 diagram |
 | `plantuml_text` | a name or text in PlantUML |
 | `dot_string` | a Graphviz string, with its quotation marks |
 | `alias: "n", names` | a short id such as `n3` for the name at that place in `names` |

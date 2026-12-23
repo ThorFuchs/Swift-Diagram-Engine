@@ -1,0 +1,10 @@
+{%- comment -%}
+trees/cause-effect/ishikawa-cause-effect → Mermaid Ishikawa. The indentation is the tree.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+ishikawa-beta
+{%- for row in rows %}
+  {%- assign indent = "    " -%}
+  {%- for level in (1..row.depth) %}{% assign indent = indent | append: "    " %}{% endfor %}
+{{ indent }}{{ row.label | default: row.node | mermaid_text }}
+{%- endfor %}

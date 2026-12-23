@@ -8,7 +8,7 @@
   (theme). It names no engine; `Projector.project(_:engine:)` draws the same
   document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
   The existing inputs stay valid and draw the same.
-- The catalogue says what every data field and parameter of its 177 specimens
+- The catalogue says what every data field and parameter of its 197 specimens
   means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
   `Specimen.Parameters.options` and `presentation`.
 - `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
@@ -39,9 +39,14 @@
   sequence, entity relationship, UML class, mindmap and work breakdown, with
   Mermaid, PlantUML and Graphviz (15 recipes). The rows are links, messages,
   members or nodes with their parent. Their rules are checked, with the new
-  kinds `cycle` and `unreachable`. With them, 42 types do.
-- Recipes for text languages have the filters `mermaid_text`, `plantuml_text`
-  and `dot_string`, which keep names from being read as syntax, and `alias`,
+  kinds `cycle` and `unreachable`.
+- Twenty more take data (23 recipes): force, circular, radial, clustered and
+  rank-constrained networks, network topology, radial node tree, packed
+  containment, cause and effect, swimlanes, use cases, requirements, C4 context
+  and containers, component interfaces, deployment, objects, user journey,
+  kanban and packet layout. With them, 62 types do.
+- Recipes for text languages have the filters `mermaid_text`, `mermaid_c4_text`,
+  `plantuml_text` and `dot_string`, which keep names from being read as syntax, and `alias`,
   `endpoints` and `outline` for ids, links and trees.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 

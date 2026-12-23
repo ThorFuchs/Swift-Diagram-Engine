@@ -1,0 +1,24 @@
+{%- comment -%}
+graphs/requirement-graph/requirement-traceability → Mermaid requirement diagram.
+{%- endcomment -%}
+requirementDiagram
+    direction {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- for row in data %}
+    {% case row.kind %}{% when "functional", "interface", "performance", "physical" %}{{ row.kind }}Requirement{% when "designConstraint" %}designConstraint{% else %}requirement{% endcase %} "{{ row.requirement | mermaid_text }}" {
+        text: "{{ row.text | mermaid_text }}"
+    {%- if row.risk %}
+        risk: {{ row.risk }}
+    {%- endif %}
+    {%- if row.verification %}
+        verifymethod: {{ row.verification }}
+    {%- endif %}
+    }
+{%- endfor %}
+{%- for row in context.elements %}
+    element "{{ row.element | mermaid_text }}" {
+        type: "{{ row.type | default: "element" | mermaid_text }}"
+    }
+{%- endfor %}
+{%- for link in context.relations %}
+    "{{ link.source | mermaid_text }}" - {{ link.kind }} -> "{{ link.target | mermaid_text }}"
+{%- endfor %}

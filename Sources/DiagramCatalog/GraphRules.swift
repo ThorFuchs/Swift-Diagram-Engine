@@ -20,10 +20,10 @@ extension SemanticRules {
                               names: Set(rows.compactMap { $0["entity"]?.stringValue }), what: "an entity of the rows")
         case "uml-class":
             return classes(rows, context: context)
-        case "mindmap", "work-breakdown":
+        case "mindmap", "work-breakdown", "radial-node-tree", "packed-containment":
             return tree(rows)
         default:
-            return nil
+            return systemFindings(id, rows: rows, context: context)
         }
     }
 
@@ -213,7 +213,7 @@ extension SemanticRules {
     }
 
     /// Whether `name` is found by going up from `start`.
-    private static func isAbove(_ name: String, _ start: String, in above: [String: [String]]) -> Bool {
+    static func isAbove(_ name: String, _ start: String, in above: [String: [String]]) -> Bool {
         var seen: Set = [start]
         var pending = [start]
         while let next = pending.popLast() {
@@ -225,18 +225,22 @@ extension SemanticRules {
 
     // MARK: Trees
 
+    /// One root and everything else below it.
     static func tree(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        var found = repeats(rows, by: ["node"])
+        let roots = rows.indices.filter { rows[$0]["parent"] == nil && rows[$0]["node"]?.stringValue != nil }
+        let root = roots.count == 1 ? [] : [SemanticDiagnostic(
+            kind: .contradiction, severity: .violation, path: roots.count > 1 ? "data[\(roots[1])].parent" : "data",
+            related: roots.first.map { ["data[\($0)]"] } ?? [],
+            message: roots.isEmpty ? "Every row has a parent, so nothing is at the top." : "\(roots.count) rows have no parent.",
+            suggestion: "Leave the parent out for the root only.")]
+        return repeats(rows, by: ["node"]) + root + parents(rows)
+    }
+
+    /// Parents that aren't nodes, and nodes below themselves.
+    static func parents(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        var found: [SemanticDiagnostic] = []
         let parents = Dictionary(rows.compactMap { row in row["node"]?.stringValue.map { ($0, row["parent"]?.stringValue) } },
                                  uniquingKeysWith: { first, _ in first })
-        let roots = rows.indices.filter { rows[$0]["parent"] == nil && rows[$0]["node"]?.stringValue != nil }
-        if roots.count != 1 {
-            found.append(SemanticDiagnostic(
-                kind: .contradiction, severity: .violation, path: roots.count > 1 ? "data[\(roots[1])].parent" : "data",
-                related: roots.first.map { ["data[\($0)]"] } ?? [],
-                message: roots.isEmpty ? "Every row has a parent, so nothing is at the top." : "\(roots.count) rows have no parent.",
-                suggestion: "Leave the parent out for the root only."))
-        }
         for (index, row) in rows.enumerated() {
             guard let node = row["node"]?.stringValue, let parent = row["parent"]?.stringValue else { continue }
             guard parents.keys.contains(parent) else {

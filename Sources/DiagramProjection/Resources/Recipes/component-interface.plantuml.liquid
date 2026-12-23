@@ -1,0 +1,37 @@
+{%- comment -%}
+graphs/component-diagram/component-interface → PlantUML component diagram.
+{%- endcomment -%}
+{%- assign names = data | map: "component" | uniq -%}
+{%- assign interfaces = data | map: "interface" | uniq -%}
+{%- assign packages = context.components | map: "package" | compact | uniq -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+{%- for package in packages %}
+package "{{ package | plantuml_text }}" {
+    {%- assign rows = context.components | where: "package", package -%}
+    {%- for row in rows %}
+    {{ row.kind | default: "component" }} "{{ row.component | plantuml_text }}" as {{ row.component | alias: "c", names }}
+    {%- endfor %}
+}
+{%- endfor %}
+{%- for name in names %}
+    {%- assign entry = context.components | where: "component", name | first -%}
+    {%- unless entry.package %}
+{{ entry.kind | default: "component" }} "{{ name | plantuml_text }}" as c{{ forloop.index0 }}
+    {%- endunless %}
+{%- endfor %}
+{%- for name in interfaces %}
+interface "{{ name | plantuml_text }}" as i{{ forloop.index0 }}
+{%- endfor %}
+{%- for row in data %}
+    {%- assign component = row.component | alias: "c", names -%}
+    {%- assign interface = row.interface | alias: "i", interfaces %}
+    {%- if row.role == "provides" %}
+{{ interface }} -- {{ component }}
+    {%- else %}
+{{ component }} --( {{ interface }}
+    {%- endif %}
+{%- endfor %}
+@enduml

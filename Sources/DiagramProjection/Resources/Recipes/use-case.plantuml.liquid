@@ -1,0 +1,25 @@
+{%- comment -%}
+graphs/use-case/use-case → PlantUML use case diagram.
+{%- endcomment -%}
+{%- assign actors = context.actors | map: "actor" -%}
+{%- assign names = data | endpoints -%}
+{%- assign names = actors | concat: names | uniq -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+{%- for actor in actors %}
+actor "{{ actor | plantuml_text }}" as {{ actor | alias: "n", names }}
+{%- endfor %}
+rectangle "{{ context.system | default: " " | plantuml_text }}" {
+{%- for name in names %}
+    {%- unless actors contains name %}
+    usecase "{{ name | plantuml_text }}" as n{{ forloop.index0 }}
+    {%- endunless %}
+{%- endfor %}
+}
+{%- for row in data %}
+{{ row.source | alias: "n", names }} {% case row.kind %}{% when "include", "extend" %}..>{% else %}--{% endcase %} {{ row.target | alias: "n", names }}
+{%- case row.kind %}{% when "include", "extend" %} : <<{{ row.kind }}>>{% endcase %}
+{%- endfor %}
+@enduml

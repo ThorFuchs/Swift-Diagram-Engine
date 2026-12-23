@@ -1,0 +1,23 @@
+{%- comment -%}
+graphs/workflow/swimlane-process → Mermaid swimlanes.
+{%- endcomment -%}
+{%- assign names = context.nodes | map: "node" -%}
+{%- assign lanes = context.nodes | map: "lane" | uniq -%}
+swimlane-beta {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- for lane in lanes %}
+    subgraph l{{ forloop.index0 }}["{{ lane | mermaid_text }}"]
+    {%- assign nodes = context.nodes | where: "lane", lane -%}
+    {%- for node in nodes %}
+    {%- case node.kind -%}
+      {%- when "start", "end" %}{% assign open = "([" %}{% assign close = "])" -%}
+      {%- when "decision" %}{% assign open = "{" %}{% assign close = "}" -%}
+      {%- when "data" %}{% assign open = "[/" %}{% assign close = "/]" -%}
+      {%- else %}{% assign open = "[" %}{% assign close = "]" -%}
+    {%- endcase %}
+        {{ node.node | alias: "n", names }}{{ open }}"{{ node.label | default: node.node | mermaid_text }}"{{ close }}
+    {%- endfor %}
+    end
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "n", names }} -->{% if row.label %}|"{{ row.label | mermaid_text }}"|{% endif %} {{ row.target | alias: "n", names }}
+{%- endfor %}

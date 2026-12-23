@@ -27,9 +27,13 @@ import Testing
         for (id, engines) in RecipeBookTests.graphRecipes {
             let directed = projector.catalog.specimen(id)?.parameters.schema["properties"]?["direction"] != nil
             for engine in engines {
-                let down = try await source(id, engine)
-                #expect(!down.contains { $0.contains("{{") || $0.contains("{%") })
-                if directed { #expect(try await source(id, engine, parameters: #"{"direction": "right"}"#) != down, "\(id) \(engine)") }
+                let standard = try await source(id, engine)
+                #expect(!standard.contains { $0.contains("{{") || $0.contains("{%") })
+                guard directed else { continue }
+                let sources = [try await source(id, engine, parameters: #"{"direction": "right"}"#),
+                               try await source(id, engine, parameters: #"{"direction": "down"}"#)]
+                // One of the two is the default.
+                #expect(sources[0] != sources[1] && sources.contains(standard), "\(id) \(engine)")
             }
         }
     }
@@ -64,6 +68,53 @@ import Testing
         #expect(try await source("work-breakdown", "plantuml", data: shuffled) == ["@startwbs", "* R", "** First", "*** a", "** B", "*** b", "@endwbs"])
     }
 
+    @Test func partsAreDrawnInsideWhatHoldsThem() async throws {
+        let rows = #"[{"node": "R"}, {"node": "A", "parent": "R"}, {"node": "a", "parent": "A"}, {"node": "b", "parent": "R"}]"#
+        #expect(try await source("packed-containment", "graphviz", data: rows) == [
+            "graph {", "layout=osage", "pack=12", "node [shape=box, style=rounded]", "subgraph cluster_0 {", #"label="R""#,
+            "subgraph cluster_1 {", #"label="A""#, #""a" [label="a"]"#, "}", #""b" [label="b"]"#, "}", "}",
+        ])
+        let nodes = #"[{"node": "A", "kind": "node"}, {"node": "B", "parent": "A", "kind": "node"}, {"node": "b", "parent": "B", "kind": "artifact"}, {"node": "C", "kind": "cloud"}]"#
+        #expect(try await source("deployment-topology", "plantuml", data: nodes, context: "{}") == [
+            "@startuml", #"node "A" as n0 {"#, #"node "B" as n1 {"#, #"artifact "b" as n2"#, "}", "}", #"cloud "C" as n3"#, "@enduml",
+        ])
+    }
+
+    @Test func fieldsFollowOneAnother() async throws {
+        let rows = #"[{"field": "a", "bits": 4}, {"field": "b", "bits": 1}, {"field": "c", "bits": 11}]"#
+        #expect(try await source("packet-layout", "mermaid", data: rows, parameters: #"{"bitsPerRow": 16}"#) == [
+            #"%%{init: {"packet": {"bitsPerRow": 16}}}%%"#, "packet-beta", #"0-3: "a""#, #"4-4: "b""#, #"5-15: "c""#,
+        ])
+        #expect(try await source("packet-layout", "plantuml", data: rows).suffix(5) == ["0-3: a", "4-4: b", "5-15: c", "}", "@endpacketdiag"])
+    }
+
+    @Test func aNetworkHasADirectionOnlyIfDeclared() async throws {
+        let link = #"[{"source": "A", "target": "B", "label": "x"}]"#
+        for id in ["force-network", "circular-network"] {
+            let plain = try await source(id, "graphviz", data: link, context: "{}")
+            #expect(plain.first == "graph {" && plain.contains(#""A" -- "B" [label="x"]"#))
+            let directed = try await source(id, "graphviz", data: link, context: #"{"directed": true}"#)
+            #expect(directed.first == "digraph {" && directed.contains(#""A" -> "B" [label="x"]"#))
+        }
+        let nodes = #""nodes": [{"node": "A", "group": "G"}, {"node": "B"}]"#
+        #expect(try await source("clustered-network", "mermaid", data: link, context: "{\(nodes)}").last == #"n0 ---|"x"| n1"#)
+        #expect(try await source("clustered-network", "mermaid", data: link, context: "{\(nodes), \"directed\": true}").last == #"n0 -->|"x"| n1"#)
+    }
+
+    @Test func levelsKeepTheirOrder() async throws {
+        let context = #"{"levels": ["top", "low"], "nodes": [{"node": "A", "level": "low"}, {"node": "B", "level": "top"}]}"#
+        let lines = try await source("rank-constrained-network", "graphviz", data: #"[{"source": "A", "target": "B"}]"#, context: context)
+        #expect(lines.contains("level0 -> level1") && lines.contains(#"level0 [label="top"]"#))
+        let hidden = try await source("rank-constrained-network", "graphviz", parameters: #"{"showLevels": false}"#)
+        #expect(!hidden.contains { $0.contains("Grandparents") })
+    }
+
+    @Test func columnsWithoutCardsStay() async throws {
+        let lines = try await source("kanban-workflow", "mermaid")
+        #expect(lines.contains(#"c1["Research"]"#))
+        #expect(lines.contains(#"k2["Ferry captains"]@{ assigned: "Mia", ticket: "POD-6", priority: "High" }"#))
+    }
+
     // MARK: Text
 
     @Test func namesAreNeverSyntax() {
@@ -73,6 +124,9 @@ import Testing
         #expect(GraphFilters.plantUML(#"a "b" \n **c**"#) == "a <U+0022>b<U+0022> <U+005C>n <U+002A><U+002A>c<U+002A><U+002A> ")
         #expect(GraphFilters.plantUML("snake_case, well-known: 1/2 [x]") == "snake_case, well-known: 1/2 [x]")
         #expect(GraphFilters.plantUML("__a__ /' b\r\n@enduml") == "<U+005F><U+005F>a<U+005F><U+005F> <U+002F>' b\\n<U+0040>enduml")
+        #expect(GraphFilters.plantUML("100 %, $5, %n and $x") == "100 %, $5, <U+0025>n and <U+0024>x")
+        #expect(GraphFilters.c4("a \"b\" & c") == "a \u{201D}b\u{201D} & c")
+        #expect(GraphFilters.c4("#1; &amp;\n<b>") == "#\u{200B}1; &\u{200B}amp;<br/><\u{200B}b>")
         #expect(GraphFilters.dot("a \"b\" \\n &amp;\nc") == #""a \"b\" \\n &amp;amp;\nc""#)
     }
 

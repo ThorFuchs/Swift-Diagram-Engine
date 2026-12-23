@@ -6,7 +6,7 @@ import Liquid
 /// in the data are free text; these filters keep them from being read as
 /// syntax.
 enum GraphFilters {
-    static let all = [mermaidText, plantUMLText, dotString, alias, endpoints, outline]
+    static let all = [mermaidText, c4Text, plantUMLText, dotString, alias, endpoints, outline]
 
     // MARK: Text
 
@@ -30,6 +30,24 @@ enum GraphFilters {
         }
     }
 
+    /// `mermaid_c4_text`: text on a shape of a Mermaid C4 diagram, which shows
+    /// entities as they are written. A straight quotation mark would end the
+    /// text and becomes `”`; an invisible space splits what would be read as an
+    /// entity, a tag or a directive.
+    static let c4Text = LiquidFilter("mermaid_c4_text") { value, _, _ in
+        .string(c4(plain(value)))
+    }
+
+    static func c4(_ text: String) -> String {
+        encode(text, newline: "<br/>", entity: { $0 == 0x22 ? "\u{201D}" : "\(Character(Unicode.Scalar($0)!))\u{200B}" }) { scalar, _, next in
+            switch scalar {
+            case "\"": true
+            case "#", "&", "<", "\\", "%": next != nil && next != " "
+            default: false
+            }
+        }
+    }
+
     /// `plantuml_text`: text in PlantUML. Characters of its markup become
     /// `<U+XXXX>`, line breaks `\n`.
     static let plantUMLText = LiquidFilter("plantuml_text") { value, _, _ in
@@ -39,7 +57,9 @@ enum GraphFilters {
     static func plantUML(_ text: String) -> String {
         let encoded = encode(text, newline: "\\n", entity: { "<U+" + String(format: "%04X", $0) + ">" }) { scalar, previous, next in
             switch scalar {
-            case "\"", "\\", "<", ">", "{", "}", "|", "*", "~", "%", "$": true
+            case "\"", "\\", "<", ">", "{", "}", "|", "*", "~": true
+            // A function or a variable of the preprocessor.
+            case "%", "$": next?.properties.isAlphabetic == true || next == "_"
             case "&": next != " "
             case "/": previous == "/" || next == "/" || next == "'" || previous == nil
             case "_", "-", "=", "[", "]": previous == scalar || next == scalar || previous == nil

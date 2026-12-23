@@ -16,6 +16,14 @@ bivariate-region-choropleth	a	dimension	ordinal
 bivariate-region-choropleth	b	dimension	ordinal		
 bivariate-region-choropleth	geometry	geometry			
 bivariate-region-choropleth	region	dimension	nominal		
+c4-container	label	dimension	nominal		
+c4-container	source	dimension	nominal		
+c4-container	target	dimension	nominal		
+c4-container	technology	dimension	nominal		
+c4-system-context	label	dimension	nominal		
+c4-system-context	source	dimension	nominal		
+c4-system-context	target	dimension	nominal		
+c4-system-context	technology	dimension	nominal		
 calendar.day-card	date	dimension	temporal		
 calendar.day-card	end	dimension	temporal		
 calendar.day-card	mark	dimension	nominal		
@@ -66,12 +74,18 @@ category-range-comparison	value	measure	quantitative	unit
 centered-streamgraph	series	dimension	nominal		
 centered-streamgraph	value	measure	quantitative	unit	
 centered-streamgraph	x	dimension	quantitative		
+circular-network	label	dimension	nominal		
+circular-network	source	dimension	nominal		
+circular-network	target	dimension	nominal		
 cluster-dendrogram	child	dimension	nominal		
 cluster-dendrogram	parent	dimension	nominal		
 cluster-dendrogram	x1	layout	quantitative		
 cluster-dendrogram	x2	layout	quantitative		
 cluster-dendrogram	y1	layout	quantitative		
 cluster-dendrogram	y2	layout	quantitative		
+clustered-network	label	dimension	nominal		
+clustered-network	source	dimension	nominal		
+clustered-network	target	dimension	nominal		
 color-contrast-matrix	color	color			
 color-contrast-matrix	name	dimension	nominal		
 color-contrast-matrix	use	dimension	nominal		
@@ -109,6 +123,9 @@ color-tone-scale	index	dimension	ordinal
 color-tone-scale	name	dimension	nominal		
 color-vision-preview	color	color			
 color-vision-preview	name	dimension	nominal		
+component-interface	component	dimension	nominal		
+component-interface	interface	dimension	nominal		
+component-interface	role	dimension	nominal		
 concentric-ring-composition	category	dimension	nominal		
 concentric-ring-composition	ring	dimension	nominal		
 concentric-ring-composition	value	measure	quantitative	unit	
@@ -135,6 +152,10 @@ cumulative-sum-line	delta	measure	quantitative	unit
 cumulative-sum-line	step	dimension	ordinal		
 delaunay-neighborhood	x	dimension	quantitative	xUnit	
 delaunay-neighborhood	y	dimension	quantitative	yUnit	
+deployment-topology	kind	dimension	nominal		
+deployment-topology	label	dimension	nominal		
+deployment-topology	node	dimension	nominal		
+deployment-topology	parent	dimension	nominal		
 difference-area	actual	measure	quantitative	unit	
 difference-area	reference	measure	quantitative	unit	
 difference-area	x	dimension	quantitative		
@@ -167,6 +188,9 @@ entity-relationship	key	dimension	nominal
 entity-relationship	type	dimension	nominal		
 folded-horizon-series	value	measure	quantitative	unit	
 folded-horizon-series	x	dimension	quantitative		
+force-network	label	dimension	nominal		
+force-network	source	dimension	nominal		
+force-network	target	dimension	nominal		
 frequency-sequence-logo	fraction	measure	quantitative		
 frequency-sequence-logo	position	dimension	ordinal		
 frequency-sequence-logo	symbol	dimension	nominal		alphabet
@@ -258,8 +282,16 @@ indented-tree	row	layout	ordinal
 interval-timeline	end	dimension	temporal		
 interval-timeline	label	dimension	nominal		
 interval-timeline	start	dimension	temporal		
+ishikawa-cause-effect	label	dimension	nominal		
+ishikawa-cause-effect	node	dimension	nominal		
+ishikawa-cause-effect	parent	dimension	nominal		
 isotype-unit	category	dimension	nominal		
 isotype-unit	position	layout	ordinal		
+kanban-workflow	assignee	dimension	nominal		
+kanban-workflow	card	dimension	nominal		
+kanban-workflow	column	dimension	nominal		columns
+kanban-workflow	priority	dimension	nominal		
+kanban-workflow	ticket	dimension	nominal		
 line-with-band	center	measure	quantitative	unit	
 line-with-band	lower	measure	quantitative	unit	
 line-with-band	upper	measure	quantitative	unit	
@@ -275,11 +307,17 @@ marimekko	y2	layout	quantitative
 mindmap	label	dimension	nominal		
 mindmap	node	dimension	nominal		
 mindmap	parent	dimension	nominal		
+network-topology	address	dimension	nominal		
+network-topology	host	dimension	nominal		
+network-topology	network	dimension	nominal		
 numeric-line	x	dimension	quantitative	xUnit	
 numeric-line	y	measure	quantitative	yUnit	
 numeric-multiseries-line	series	dimension	nominal		seriesOrder
 numeric-multiseries-line	x	dimension	quantitative	xUnit	
 numeric-multiseries-line	y	measure	quantitative	yUnit	
+object-instance	attribute	dimension	nominal		
+object-instance	object	dimension	nominal		
+object-instance	value	dimension	nominal		
 ohlc-candlestick	close	measure	quantitative	unit	
 ohlc-candlestick	high	measure	quantitative	unit	
 ohlc-candlestick	low	measure	quantitative	unit	
@@ -309,6 +347,11 @@ overlapping-frequency-histogram	count	measure	quantitative
 overlapping-frequency-histogram	group	dimension	nominal		
 overlapping-frequency-histogram	hi	dimension	quantitative	unit	
 overlapping-frequency-histogram	lo	dimension	quantitative	unit	
+packed-containment	label	dimension	nominal		
+packed-containment	node	dimension	nominal		
+packed-containment	parent	dimension	nominal		
+packet-layout	bits	measure	quantitative		
+packet-layout	field	dimension	nominal		
 paired-displacement-arrows	id	dimension	nominal		
 paired-displacement-arrows	x1	measure	quantitative	xUnit	
 paired-displacement-arrows	x2	measure	quantitative	xUnit	
@@ -400,6 +443,12 @@ quantile-quantile	y	measure	quantitative	unit
 radar-profile	axis	dimension	ordinal		
 radar-profile	series	dimension	nominal		
 radar-profile	value	measure	quantitative		
+radial-network	label	dimension	nominal		
+radial-network	source	dimension	nominal		
+radial-network	target	dimension	nominal		
+radial-node-tree	label	dimension	nominal		
+radial-node-tree	node	dimension	nominal		
+radial-node-tree	parent	dimension	nominal		
 radial-part-to-whole	category	dimension	nominal		
 radial-part-to-whole	value	measure	quantitative	unit	
 radial-rose-area	category	dimension	nominal		
@@ -416,6 +465,9 @@ raincloud-distribution	x	dimension	quantitative	unit
 rank-bump-series	entity	dimension	nominal		
 rank-bump-series	rank	measure	ordinal		
 rank-bump-series	stage	dimension	ordinal		
+rank-constrained-network	label	dimension	nominal		
+rank-constrained-network	source	dimension	nominal		
+rank-constrained-network	target	dimension	nominal		
 rank-ribbon	lower	measure	quantitative	unit	
 rank-ribbon	series	dimension	nominal		
 rank-ribbon	upper	measure	quantitative	unit	
@@ -441,6 +493,11 @@ relative-index-line	x	dimension	quantitative
 renko-price-chart	brick	dimension	ordinal		
 renko-price-chart	close	measure	quantitative	unit	
 renko-price-chart	open	measure	quantitative	unit	
+requirement-traceability	kind	dimension	nominal		
+requirement-traceability	requirement	dimension	nominal		
+requirement-traceability	risk	dimension	nominal		
+requirement-traceability	text	dimension	nominal		
+requirement-traceability	verification	dimension	nominal		
 residual-over-time	fitted	measure	quantitative	unit	
 residual-over-time	observed	measure	quantitative	unit	
 residual-over-time	x	dimension	quantitative		
@@ -506,6 +563,9 @@ stem-and-leaf	stem	dimension	ordinal
 stratified-regression	group	dimension	nominal		
 stratified-regression	x	measure	quantitative	xUnit	
 stratified-regression	y	measure	quantitative	yUnit	
+swimlane-process	label	dimension	nominal		
+swimlane-process	source	dimension	nominal		
+swimlane-process	target	dimension	nominal		
 target-bullet	actual	measure	quantitative	unit	
 target-bullet	capacity	measure	quantitative	unit	
 target-bullet	category	dimension	nominal		
@@ -536,6 +596,13 @@ upset-intersections	count	measure	quantitative	unit
 upset-intersections	included	dimension	nominal		
 upset-intersections	intersection	dimension	nominal		
 upset-intersections	set	dimension	nominal		
+use-case	kind	dimension	nominal		
+use-case	source	dimension	nominal		
+use-case	target	dimension	nominal		
+user-journey	actors	dimension	nominal		
+user-journey	score	measure	quantitative		
+user-journey	section	dimension	nominal		
+user-journey	step	dimension	nominal		
 variable-width-density-histogram	hi	dimension	quantitative	unit	
 variable-width-density-histogram	lo	dimension	quantitative	unit	
 variable-width-density-histogram	mass	measure	quantitative		
