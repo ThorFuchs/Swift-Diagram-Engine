@@ -28,7 +28,7 @@ SITE is the output of Scripts/Docs/site.py. The checks:
               category and segment names. The specification holds every value.
   leaks       no page names the build machine's checkout paths.
   external    with --external: every https link of the pages answers. Links to a
-              file of the documented commit are looked up in --source instead.
+              path of the documented commit are looked up in --source instead.
 
 Exit status 1 lists every problem; 0 prints a summary.
 
@@ -337,8 +337,8 @@ class Checker:
         for url in sorted(self.external):
             if self.args.source and url.startswith(own):
                 file = urllib.parse.unquote(url[len(own):])
-                if not os.path.isfile(os.path.join(self.args.source, file)):
-                    self.fail('external', f'{url}: no such file in the documented commit')
+                if not os.path.exists(os.path.join(self.args.source, file)):
+                    self.fail('external', f'{url}: no such path in the documented commit')
                 self.count('links into the documented commit')
                 continue
             status = None
