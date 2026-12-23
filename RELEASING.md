@@ -1,10 +1,12 @@
 # Releasing
 
-1. Every engine is required as a released version with a minor-compatible
-   range (`.upToNextMinor`), because the engines are pre-1.0. A versioned
-   package can't depend on a branch or a revision.
-2. Moving to an engine's next minor version is a change here: update
-   `Package.swift`, run the tests, and release a new version of this package.
+1. Every package is required as a released version up to its next major
+   version (`from:`). A versioned package can't depend on a branch or a
+   revision.
+2. A new minor or patch release of an engine reaches clients without a change
+   here. Raise the lower bound in `Package.swift` when this package needs
+   something from the newer release. A new major version is a change here:
+   update the range, run the tests, and release a new version of this package.
 3. Move the entries under the unreleased heading in `CHANGELOG.md` to the new
    version with its date (`## 1.2.3 — 2026-12-22`), set `VERSION`, and update `version` and `date-released` in `CITATION.cff`.
 4. Merge to `main` with CI green. The *Release* workflow then creates the tag

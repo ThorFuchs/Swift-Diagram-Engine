@@ -310,15 +310,25 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   Observed on Linux: 24 selection tests, 12 sources (2 profiles × 3 recipes ×
   2 themes) from one dataset; macOS draws them in CI (Dataset client step).
 
+- Swift-Liquid 4 and Swift-JSON 2 (issue 17). `DiagramProjection` hands Liquid
+  the encoded bytes (`LiquidValue(parsing:)`). Two number rules apply in
+  sequence and stay separate. The catalogue's `JSONValue` stores a Double, so
+  `9007199254740993` and `0.10000000000000000001` round there, and
+  `ExactProjectionInput` reports the field before anything is projected. The
+  Liquid parser then reads a number without fraction or exponent as `Int64`
+  and refuses a larger one with its JSON Pointer; there is no global fallback
+  to the nearest Double. Every dependency range is open up to the next major
+  version.
+
 ## Shared contract decisions needed
 
 - **Exact payload value** (Swift-DiagramKit / Swift-DesignTokens owners, and
-  Swift-Liquid for numbers past `Int`): whether the catalogue and projection
+  Swift-Liquid for numbers past `Int64`): whether the catalogue and projection
   move to Swift-JSON's `JSON` here, and how a recipe writes an exact number
   (lexeme pass-through in `to_json`, or a Liquid number type). The engine can
   adopt Swift-JSON locally without a cross-repository change; Liquid's
-  `LiquidValue(json:)` turns integers outside `Int` and all decimals into
-  Double.
+  `LiquidValue(parsing:)` refuses integers outside `Int64` and turns all
+  decimals into Double.
 - **Capabilities in the contract** (Swift-DiagramKit): `BackendCapability`
   and the unavailable/invalid distinction live in `DiagramRuntime` today
   because `DiagramError.unsupportedLanguage` cannot say why.

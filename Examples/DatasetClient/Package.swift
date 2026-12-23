@@ -9,7 +9,7 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18), .visionOS(.v2)],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", .upToNextMinor(from: "1.14.0")),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
     ],
     targets: [
         .executableTarget(name: "DatasetClient", dependencies: [

@@ -7,6 +7,7 @@ import DiagramProjection
 import DiagramRuntime
 import Diagrams
 import Foundation
+import PDFKit
 import Testing
 
 private let projectorResult = Result { try Projector.bundled() }
@@ -59,6 +60,32 @@ struct RecipeRenderingTests {
             #expect(svg.uppercased().contains(projection.style.palette[0]), "\(id) \(engine) \(theme): token colour drawn")
         }
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
+    }
+
+    /// A label that starts left of the drawing loses its first letters in the
+    /// PDF, though the SVG still holds its text.
+    @Test func plotDrawsLongRowLabelsInFull() async throws {
+        let labels = ["München", "Hamburg", "Mecklenburg-Vorpommern"]
+        let projector = try projectorResult.get()
+        let heatmap = try #require(projector.catalog.specimen("categorical-heatmap"))
+        let bar = try #require(projector.catalog.specimen("horizontal-ranked-bar"))
+        let inputs = [
+            ProjectionInput(selector: heatmap.selector,
+                            data: .array(labels.map { .object(["row": .string($0), "column": .string("Q"), "value": .number(4)]) }),
+                            context: heatmap.example.context, parameters: nil, theme: ["theme": "editorial"]),
+            ProjectionInput(selector: bar.selector,
+                            data: .array(labels.map { .object(["category": .string($0), "value": .number(4)]) }),
+                            context: .object(["unit": .string("h"), "categoryOrder": .array(labels.map(JSONValue.string))]),
+                            parameters: nil, theme: ["theme": "editorial"]),
+        ]
+        let runtime = DiagramRuntime.standard()
+        for input in inputs {
+            let projection = try await projector.project(input, engine: "plot")
+            guard case .available = runtime.availability(of: projection.request.language) else { return }
+            let artwork = try await runtime.render(projection.request)
+            let text = PDFDocument(data: artwork.pdf)?.page(at: 0)?.string ?? ""
+            for label in labels { #expect(text.contains(label), "\(input.selector): \(label) is cut off") }
+        }
     }
 }
 #endif
