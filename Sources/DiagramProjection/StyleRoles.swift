@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import ColorKit
 import DiagramCatalog
+import Diagrams
 import Foundation
 
 /// The resolved style a recipe sees as `style`: the shared roles of
@@ -50,6 +51,26 @@ public struct StyleRoles: Hashable, Sendable, Codable {
         fontWeight = label.fontWeight
         palette = bindings.categoricalPalette(in: theme).map(Self.hex)
         isDark = Self.luminance(backgroundColor) < 0.5
+    }
+
+    /// The roles as a recipe reads them, with two values made from them for
+    /// engines whose source wins over the document style. They are what the
+    /// adapters fill in themselves when a source leaves them out.
+    func recipeValue() throws -> JSONValue {
+        guard case .object(var roles) = try JSONValue(data: JSONEncoder().encode(self)) else {
+            throw ProjectionError.missingStyleRole("style")
+        }
+        roles["gridColor"] = .string(gridColor)
+        roles["fontStack"] = .string("\"\(fontFamily)\", system-ui, sans-serif")
+        return .object(roles)
+    }
+
+    /// Faint grid lines: 35 % of ``stroke`` on the background.
+    var gridColor: String {
+        guard let line = DiagramColor(hex: stroke), let paper = DiagramColor(hex: background) else { return stroke }
+        func channel(_ a: UInt8, _ b: UInt8) -> UInt8 { UInt8((Double(b) + (Double(a) - Double(b)) * 0.35).rounded()) }
+        return DiagramColor(red: channel(line.red, paper.red), green: channel(line.green, paper.green),
+                            blue: channel(line.blue, paper.blue)).hex
     }
 
     static func hex(_ color: RGBColor) -> String {

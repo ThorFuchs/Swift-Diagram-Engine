@@ -82,15 +82,24 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
 
     /// The runtime the gallery draws with.
     ///
-    /// It is the standard composition with one change: the gallery's advanced
+    /// It is the standard composition with two changes. The gallery's advanced
     /// and showcase Mermaid examples set their own theme with `%%{init}%%` or
-    /// front matter, so Mermaid lets the source choose its theme here.
+    /// front matter, so Mermaid lets the source choose its theme here. The
+    /// Vega-Lite showcases set colours for light paper in `config`, so there
+    /// the gallery's theme replaces them and they stay legible in every theme.
     public static let runtime: DiagramRuntime = {
         let registrations = DiagramRegistry.standardRegistrations.map { registration in
             #if canImport(Mermaid)
             if registration.descriptor.language == .mermaid {
                 return DiagramRegistry.Registration(descriptor: MermaidDiagramEngine.descriptor) {
                     MermaidDiagramEngine(lockTheme: false)
+                }
+            }
+            #endif
+            #if canImport(VegaLite)
+            if registration.descriptor.language == .vegaLite {
+                return DiagramRegistry.Registration(descriptor: VegaLiteDiagramEngine.descriptor) {
+                    VegaLiteDiagramEngine(lockTheme: true)
                 }
             }
             #endif

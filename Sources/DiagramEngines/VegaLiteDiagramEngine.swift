@@ -21,9 +21,17 @@ public final class VegaLiteDiagramEngine: DiagramEngine {
 
     /// The renderer that draws.
     public let renderer: VegaLiteRenderer
+    /// Whether the request's document style replaces what the specification
+    /// sets in its top-level `config` and `background`. By default the
+    /// specification wins and the style fills in the rest.
+    ///
+    /// A request without a style draws in the theme of its appearance, which
+    /// always replaces those settings.
+    public let lockTheme: Bool
 
-    public init(renderer: VegaLiteRenderer = .shared) {
+    public init(renderer: VegaLiteRenderer = .shared, lockTheme: Bool = false) {
         self.renderer = renderer
+        self.lockTheme = lockTheme
     }
 
     /// Vega-Lite specifications size themselves, so `DiagramRequest.chartSize` is ignored.
@@ -37,7 +45,8 @@ public final class VegaLiteDiagramEngine: DiagramEngine {
             palette: style.palette.map(\.hex), background: style.background?.hex, text: style.ink?.hex,
             axis: style.lineColor?.hex,
             grid: style.lineColor.map { DiagramStyle.mix($0, into: paper, amount: 0.35).hex })
-        return VegaLiteOptions(theme: .custom(colors), fontFamily: style.cssFontFamily, idPrefix: request.idPrefix)
+        return VegaLiteOptions(theme: .custom(colors), fontFamily: style.cssFontFamily,
+                               lockTheme: lockTheme, idPrefix: request.idPrefix)
     }
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {

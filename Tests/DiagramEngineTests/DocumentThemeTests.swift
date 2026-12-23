@@ -115,8 +115,7 @@ struct DocumentThemeTests {
         Evidence.record("themed mermaid \(theme)", artwork)
     }
 
-    /// What a node or an axis sets itself wins over the document style. Vega-Lite's top-level `config` does not:
-    /// the adapter draws with the renderer's locked theme.
+    /// What the source sets itself wins over the document style, which fills in the rest.
     @Test func sourceOverridesWin() async throws {
         let runtime = DiagramRuntime.standard()
         let flowchart = Self.flowchart + "  style B fill:#AA0011,color:#FFFFFF\n"
@@ -128,6 +127,26 @@ struct DocumentThemeTests {
                                                   theme: ["theme": "midnight"])
         let vega = try #require(try await runtime.render(request).svg)
         #expect(Self.shows(DiagramColor(red: 0xAA, green: 0x00, blue: 0x11), in: vega))
+    }
+
+    /// Colours in a specification's top-level `config` and its `background` win; the style fills in the rest,
+    /// unless the host locks the theme.
+    @Test func vegaLiteConfigWinsOverTheStyle() async throws {
+        let chart = ##"{"background": "#FFF7E6", "data": {"values": [{"a": "A", "b": 28}]}, "mark": "bar", "encoding": {"x": {"field": "a", "type": "nominal"}, "y": {"field": "b", "type": "quantitative"}}, "config": {"axis": {"labelColor": "#AA0011"}, "bar": {"color": "#0055AA"}}}"##
+        let request = try projector.themedRequest(DiagramRequest(language: .vegaLite, source: chart),
+                                                  theme: ["theme": "midnight"])
+        let own = [DiagramColor(red: 0xFF, green: 0xF7, blue: 0xE6), DiagramColor(red: 0xAA, green: 0x00, blue: 0x11),
+                   DiagramColor(red: 0x00, green: 0x55, blue: 0xAA)]
+        let style = try #require(request.style)
+
+        let svg = try #require(try await DiagramRuntime.standard().render(request).svg)
+        for color in own { #expect(Self.shows(color, in: svg), "\(color)") }
+        #expect(Self.shows(try #require(style.ink), in: svg), "axis titles, which the config leaves open")
+        #expect(!Self.shows(try #require(style.background), in: svg))
+
+        let locked = try #require(try await VegaLiteDiagramEngine(lockTheme: true).render(request).svg)
+        #expect(!Self.shows(own[0], in: locked) && !Self.shows(own[1], in: locked))
+        #expect(Self.shows(try #require(style.background), in: locked))
     }
     #endif
 
