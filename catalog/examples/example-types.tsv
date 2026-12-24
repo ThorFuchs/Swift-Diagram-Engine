@@ -1216,6 +1216,9 @@ charts	fields/planar-route-paths.chart.json	fields/planar-path/planar-route-path
 charts	fields/group-convex-hull.chart.json	fields/tessellation/group-convex-hull	
 charts	fields/tile-grid-map.chart.json	fields/tile-map/tile-grid-map	
 charts	fields/vector-field.chart.json	fields/vector-field/vector-field	
+charts	keyed-measures/bounded-value-gauge.chart.json	keyed-measures/gauge/bounded-value-gauge	
+charts	keyed-measures/concentric-progress-rings.chart.json	keyed-measures/gauge/concentric-progress-rings	
+charts	trees/radial-hierarchy.chart.json	trees/hierarchy-layout/radial-hierarchy	
 trees	orchestra-indented.graph.json	trees/tree/indented-tree	
 trees	project-folder.graph.json	trees/tree/indented-tree	
 trees	orchestra-tidy.graph.json	trees/tree/tidy-tree	

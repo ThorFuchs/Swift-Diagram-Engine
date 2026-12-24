@@ -19,6 +19,7 @@ import Foundation
 /// | `lineColor`         | `stroke`                               |
 /// | `accent`            | the palette's first color              |
 /// | `palette`           | `palette`, at most 16 colors           |
+/// | `parts`: node, edge, group | `nodeFill`, `nodeRadius` and shades of `labelColor` and the accent, only when the theme shapes nodes |
 ///
 /// Recipes keep the original CSS pixels. Convert only the document style,
 /// then validate in points. Omit unsupported values without losing other roles.
@@ -38,6 +39,39 @@ extension DiagramStyle {
             accent: colors.first,
             palette: Self.paletteSizes.contains(palette.count) ? palette : []
         )
+        addNodeParts(roles)
+    }
+
+    /// The boxes and lines of a profile that shapes nodes. Without one the engines keep their own.
+    ///
+    /// Mermaid, PlantUML and Graphviz draw more with the border of a node than its outline: the rows of a table,
+    /// stick figures, the lines of a tree. So a profile without borders gets a fine one here, between the fill
+    /// and the accent. ``borderlessNodes(_:)`` takes it away for engines that can do without.
+    private mutating func addNodeParts(_ roles: StyleRoles) {
+        guard let radius = roles.nodeRadius, let width = roles.nodeBorderWidth, let fill = roles.nodeFill.flatMap(DiagramColor.init(hex:)),
+              let paper = background, let ink, let accent else { return }
+        let hairline = Self.pointsPerCSSPixel
+        parts[.node] = DiagramPartStyle(ink: ink, fill: fill, lineColor: width > 0 ? accent : Self.blend(accent, into: fill, 0.5),
+                                        lineWidth: width > 0 ? width * Self.pointsPerCSSPixel : hairline,
+                                        radius: radius * Self.pointsPerCSSPixel)
+        // The theme's line colour is that of grid lines. A connection has to be seen.
+        parts[.edge] = DiagramPartStyle(lineColor: Self.blend(ink, into: paper, 0.5))
+        parts[.group] = DiagramPartStyle(ink: ink, fill: Self.blend(ink, into: paper, 0.04), lineColor: Self.blend(ink, into: paper, 0.2),
+                                         lineWidth: hairline, radius: radius * Self.pointsPerCSSPixel)
+    }
+
+    /// The style with the border that `roles` gives to nodes, also none.
+    func borderlessNodes(_ roles: StyleRoles) -> DiagramStyle {
+        guard roles.nodeBorderWidth == 0 else { return self }
+        var style = self
+        style.parts[.node]?.lineWidth = 0
+        style.parts[.node]?.lineColor = nil
+        return style
+    }
+
+    private static func blend(_ color: DiagramColor, into ground: DiagramColor, _ amount: Double) -> DiagramColor {
+        func channel(_ a: UInt8, _ b: UInt8) -> UInt8 { UInt8((Double(b) + (Double(a) - Double(b)) * amount).rounded()) }
+        return DiagramColor(red: channel(color.red, ground.red), green: channel(color.green, ground.green), blue: channel(color.blue, ground.blue))
     }
 
     private static func isValid(family: String) -> Bool {
@@ -53,6 +87,6 @@ extension Projector {
     /// - Throws: ``ProjectionError/missingStyleRole(_:)`` when the theme does
     ///   not define a role.
     public func documentStyle(theme: [String: String] = [:]) throws -> DiagramStyle {
-        DiagramStyle(roles: try StyleRoles(theme: resolver.resolve(context: theme), bindings: bindings))
+        DiagramStyle(roles: try roles(theme: theme))
     }
 }

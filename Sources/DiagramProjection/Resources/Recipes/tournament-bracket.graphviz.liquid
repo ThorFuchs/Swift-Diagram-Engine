@@ -12,8 +12,8 @@ digraph {
     {%- assign first = row["first"] %}
     m{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
         <TR><TD BORDER="0">{{ row.match | escape }}{% if row.score %} · {{ row.score | escape }}{% endif %}</TD></TR>
-        <TR><TD ALIGN="LEFT">{% if first == nil %}…{% elsif first == row.winner %}<B>{{ first | escape }}</B>{% else %}{{ first | escape }}{% endif %}</TD></TR>
-        <TR><TD ALIGN="LEFT">{% if row.second == nil %}…{% elsif row.second == row.winner %}<B>{{ row.second | escape }}</B>{% else %}{{ row.second | escape }}{% endif %}</TD></TR>
+        <TR><TD ALIGN="LEFT"{% if style.nodeFill %} BGCOLOR="{{ style.nodeFill }}"{% endif %}>{% if first == nil %}…{% elsif first == row.winner %}<B>{{ first | escape }}</B>{% else %}{{ first | escape }}{% endif %}</TD></TR>
+        <TR><TD ALIGN="LEFT"{% if style.nodeFill %} BGCOLOR="{{ style.nodeFill }}"{% endif %}>{% if row.second == nil %}…{% elsif row.second == row.winner %}<B>{{ row.second | escape }}</B>{% else %}{{ row.second | escape }}{% endif %}</TD></TR>
     </TABLE>>]
 {%- endfor %}
 {%- for row in data %}

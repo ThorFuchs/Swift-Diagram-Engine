@@ -97,6 +97,14 @@ public struct GraphGraphicsSource: Sendable {
         }
         var style = GraphStyle(ink: color(given?.ink, base.nodeLabel), paper: given?.background.map { color($0, base.nodeFill) },
                                rule: color(given?.lineColor, base.edge), accent: color(given?.accent, base.nodeStroke))
+        if let node = given?.part(.node) {
+            style.nodeFill = color(node.fill, style.nodeFill)
+            style.nodeStroke = color(node.lineColor, style.nodeStroke)
+            style.nodeLabel = color(node.ink, style.nodeLabel)
+            if let width = node.lineWidth { style.nodeBorderWidth = width }
+            if let radius = node.radius { style.cornerRadius = radius }
+            style.edge = color(given?.part(.edge).lineColor, style.edge)
+        }
         style.font = .init(name: given?.fontFamily, size: given?.fontSize ?? base.font.size)
         if layout == .indentedTree {
             style.nodeAlignment = .leading

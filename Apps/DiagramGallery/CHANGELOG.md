@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Themes draw in the rounded look. *Rounded* or *Classic* next to the theme
+  switches all engines, on the pages, in the menu and for your own data.
 - A second entrance: the switch at the top of the sidebar chooses between the
   engines and the diagram types. Models open to their families; a family lists
   its types with the examples of every engine. All 1,222 examples are in both.

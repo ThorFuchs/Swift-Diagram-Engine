@@ -116,6 +116,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each place has the class of the nearest sample; no class was averaged."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Sampled field; explicitly indexed records"
    },
@@ -174,6 +177,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All samples measure the same thing in the declared units.",
+     "Places without a sample are left out, not filled in."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Sampled field; explicitly indexed records"
    },
@@ -241,6 +248,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values come from the function named in functionIdentity.",
+     "The step is small enough for the shape, and jumps of the function are stated."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Sampled field; explicitly indexed records"
    },
@@ -362,6 +373,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both axes have the same scale, so distances compare.",
+     "The reader knows that a hull also covers places without a sample and is no confidence region."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Sampled field; explicitly indexed records"
    },
@@ -473,6 +488,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both components have the declared unit.",
+     "Both axes have the same scale, so directions are true."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Sampled field; explicitly indexed records"
    },
@@ -596,6 +615,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All regions use the same statistic with the same denominator.",
+     "The tiles are a schematic arrangement, not a map of distances."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Place-associated List<Record>"
    },
@@ -1532,6 +1555,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The links have no direction, or the direction is told elsewhere."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Graph (prepared edge records)"
    },
@@ -1593,6 +1619,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The places come from a layout and measure nothing."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Graph (prepared edge records)"
    },
@@ -1652,6 +1681,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "A weight of 0 means that there is no link, not that it is unknown."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Graph with prepared adjacency matrix"
    },
@@ -1718,6 +1750,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both ends of an arrow are the same thing under the two conditions named in pairMeaning.",
+     "Both ends use the same units."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record> of explicitly paired endpoints"
    },
@@ -1786,6 +1822,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The series are disjoint parts of one total.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -1850,6 +1890,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "A null means that nothing was observed.",
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -1908,6 +1952,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit, and zero means none.",
+     "The areas aren't read as parts of a total."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -1967,6 +2015,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The thickness is either a quantity or a constant width, and the text says which."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2025,6 +2076,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The series are disjoint parts of one total.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2093,6 +2148,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The series are disjoint and together make up the whole at each place."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2207,6 +2265,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit, and zero means none.",
+     "The area isn't read as a total unless that is defined."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -2270,6 +2332,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The order is that of the observations, as named in orderMeaning.",
+     "Every observation uses the declared units."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2328,6 +2394,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both values of a row are in the same unit and belong to the same place.",
+     "It is stated what the reference is."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2392,6 +2462,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "bandMeaning says what the band is and how it was estimated.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2462,6 +2536,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All prices are quoted in the declared unit.",
+     "The sessions are in the order of time."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2520,6 +2598,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The bricks were built from the named price by the named reversal rule.",
+     "The reader knows that a brick stands for no fixed time."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2648,6 +2730,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "No base value was zero before the series was divided by it.",
+     "A ratio to the base makes sense for this measure."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2710,6 +2796,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All changes are in the declared unit.",
+     "The initial total belongs to the moment before the first step."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2767,6 +2857,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Places without an observation have a row with null, so that the line breaks there."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -2828,6 +2921,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit.",
+     "A straight line between two observations is a fair reading."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -2890,6 +2987,11 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "x means the same for every series.",
+     "All values are in the declared unit.",
+     "Places missing in one series are told to the reader."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -2953,6 +3055,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Observed and fitted value of a row belong together and share the unit.",
+     "model names the model and whether it has seen these observations."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3011,6 +3117,11 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "A season means the same in every period.",
+     "All values are in the declared unit.",
+     "Periods without a row were not observed; they aren't zero."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3075,6 +3186,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "referenceMethod says where the reference comes from.",
+     "Both values of a row are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3138,6 +3253,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Rank 1 means the same at every stage.",
+     "The distance between ranks isn't read as a difference in value."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3196,6 +3315,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both stages were measured the same way, in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3259,6 +3381,11 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "A value of 0 was measured; it doesn't stand for a missing one.",
+     "The frames are in their order.",
+     "The app that shows the frames respects reduced motion."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3383,6 +3510,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All signals were sampled together and have the declared unit.",
+     "The reader knows that the lanes are spread apart and may overlap."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3471,6 +3602,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All days belong to the declared calendar and time zone."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3529,6 +3663,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All distances are measured along the same route from the same origin.",
+     "Transfers and directions are told in a text where they matter."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3587,6 +3725,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All days belong to the declared calendar and time zone.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3646,6 +3788,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The steps are in the intended order.",
+     "All steps are in the same unit, and none counts twice."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Ordered List<Record>"
    },
@@ -3714,6 +3860,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit.",
+     "Being above or below zero has a meaning for this measure."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -3771,6 +3921,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit.",
+     "The components are disjoint on each side of zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -3889,6 +4043,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit, and zero means none.",
+     "Equal values may stay in the order of the data."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -3952,6 +4110,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The components are disjoint and in the declared unit.",
+     "Each category is a whole that its components fill."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4015,6 +4177,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The components are disjoint and fill each category.",
+     "The reader knows that the categories may differ in size."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4072,6 +4238,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The periods are in the order of time.",
+     "The reader knows that equal widths may stand for unequal durations."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4130,6 +4300,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The groups aren't read as parts of a total.",
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4188,6 +4362,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both sides count the same kind of thing at the same time."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4308,6 +4485,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The segments are disjoint and fill each category.",
+     "The total of each category is told next to the shares."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -4369,6 +4550,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -4430,6 +4614,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Equal observations were made separately; none is a copy.",
+     "Nothing missing was replaced by a value."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -4489,6 +4677,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Actual value, target and capacity of a category have the same unit.",
+     "All categories share that unit when they share an axis."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4610,6 +4802,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The categories are disjoint and fill each ring.",
+     "The reader knows that a larger ring doesn't stand for a larger total."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4668,6 +4864,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The categories are disjoint and make up one whole.",
+     "Categories with the value 0 are told in a text, because they aren't visible."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -4941,6 +5141,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All curves were estimated the same way, as named in method.",
+     "There were enough observations for each curve."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5076,6 +5280,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All curves were estimated the same way, as named in estimator.",
+     "The curves don't hide each other where they are compared."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5190,6 +5398,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Bearings count clockwise from north.",
+     "A sector without a row wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -5247,6 +5459,11 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Bearings count clockwise from north.",
+     "All magnitudes share the declared unit, and zero means none.",
+     "missingPolicy says whether bearings are missing."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -5305,6 +5522,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Before and after were measured the same way, in the declared unit."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -5361,6 +5581,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit.",
+     "Each value was summarized before, and the text says how."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -5419,6 +5643,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All measures of a category are in the declared unit.",
+     "The reader knows that the range is that of the measures, not an uncertainty."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5501,6 +5729,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Equal observations were made separately; none is a copy.",
+     "The chosen summary suits the distribution."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "List<Record>"
    },
@@ -5570,6 +5802,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5632,6 +5867,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each row is one observation.",
+     "The categories appear in their intended order."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5691,6 +5930,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "intervalMeaning says what the interval is, such as a 95% confidence interval.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5755,6 +5998,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -5833,6 +6080,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "periodMeaning and slotMeaning describe the rows correctly, in the declared calendar and time zone.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6103,6 +6354,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each row is one observation.",
+     "The reader knows that equal values lie on each other."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6160,6 +6415,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All fractions refer to the same population."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6222,6 +6480,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each row is one observation.",
+     "Groups are compared by shares, not by counts."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -6287,6 +6549,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The groups have the same number of observations, or the text says how many."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6403,6 +6668,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All groups count a value on an edge into the same bin.",
+     "The fractions refer to the group they stand in."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6459,6 +6728,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each row is one observation, and none is missing."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -6519,6 +6791,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each observation was counted for one component only."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6577,6 +6852,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The bins cover all observations."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6638,6 +6916,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All widths are shares of one total.",
+     "The components are disjoint and fill each group."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6696,6 +6978,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "estimator and referenceModel name the bandwidth and the parameters used.",
+     "x is standardized the same way for both curves."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -6754,6 +7040,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both rates come from the same population with the same labels.",
+     "Ties and missing scores were treated as the text says."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -6818,6 +7108,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "normalization says from which range each axis was scaled, and which end is better."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6876,6 +7169,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6935,6 +7231,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both quantiles are in the same unit, so that the line of equality has a meaning."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -6993,6 +7292,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "normalization says what 0 and 1 mean on each axis.",
+     "A higher value means the same kind of thing on every axis."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -7177,6 +7480,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All deviations are measured from the named reference, in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -7240,6 +7546,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All observations use the declared units.",
+     "The groups have no order."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -7369,6 +7679,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All magnitudes are in the declared unit.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -7432,6 +7746,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All sizes are in the declared unit.",
+     "Observations with the size 0 are told in a text, because they aren't visible."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -7490,6 +7808,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Both thresholds are documented, with the side to which a value on them belongs.",
+     "The quadrants aren't read as causes."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -7548,6 +7870,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "A cell without a row had no observation, or the text says otherwise."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -7604,6 +7929,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each row is one observation; equal rows were observed separately.",
+     "All values of an axis are in its declared unit."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "sourceShape": "List<Record>"
    },
@@ -7738,6 +8067,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The seats of each group match its true allocation.",
+     "The reader knows that the order isn't a ranking or the real seating."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "List<Record>"
    },
@@ -7907,6 +8240,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The three parts are all there is, in the denominator named in the context."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
    },
@@ -8016,6 +8352,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each symbol stands for the amount named in unitPerGlyph."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -8083,6 +8422,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Each dot stands for one observation."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -8146,6 +8488,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "allocation and rounding say how the shares became whole cells."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
    },
@@ -8209,6 +8554,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The positive units belong to the total of the same group.",
+     "The reader knows that the places of the dots measure nothing."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "List<Record>"
    },
@@ -8269,6 +8618,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All values are in the declared unit.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Tensor with explicitly indexed records"
    },
@@ -8337,6 +8690,10 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All coefficients use the named estimator and treatment of missing data.",
+     "Coefficients that aren't defined are left out and told in a text."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Square rank-2 Tensor with dimension labels"
    },
@@ -8394,6 +8751,11 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The periods are in the order of time.",
+     "Zero stands for the named reference.",
+     "Missing periods are told in a text."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Rank-1 Tensor with ordered axis"
    },
@@ -8456,6 +8818,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The reader knows that the circle of a parent is larger than the sum of its children."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "Tree with positive weights plus prepared circle geometry"
    },
@@ -8547,6 +8912,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All weights are in the declared unit."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "Tree plus prepared interval-per-node records"
    },
@@ -8610,6 +8978,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "All weights are in the declared unit."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "sourceShape": "Tree with positive leaf weights plus prepared hierarchy rectangle records"
    },
@@ -8695,6 +9066,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "The length of a branch isn't read as a distance unless branchMeaning says so."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Tree (prepared node records)"
    },
@@ -8755,6 +9129,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "Everything stands below the right parent."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Tree (prepared node records)"
    },
@@ -8811,6 +9188,9 @@
     "recipeStatus": "not-authored"
    },
    "input": {
+    "judgements": [
+     "A delimiter that belongs to a name was replaced before the paths were written."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "Tree (prepared node records)"
    },
@@ -8864,6 +9244,9 @@
     "recipeStatus": "authored"
    },
    "input": {
+    "judgements": [
+     "The file with this hash is the typeface that is meant."
+    ],
     "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
     "sourceShape": "Record<font, glyph>"
    },
@@ -8903,6 +9286,9 @@
     "recipeStatus": "authored"
    },
    "input": {
+    "judgements": [
+     "The file with this hash is the typeface that is meant."
+    ],
     "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
     "sourceShape": "Record<font, scalars>"
    },

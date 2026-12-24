@@ -12,7 +12,7 @@ stroke colour (the rule role, distinct from the background) to the first palette
   "autosize": {"type": "fit", "contains": "padding"},
   "background": {{ style.background | to_json }},
   "data": {"values": {{ data | to_json }}},
-  "mark": {"type": "rect", "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.strokeWidth }}},
+  "mark": {"type": "rect", "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.separator }}},
   "encoding": {
     "x": {"field": "column", "type": "nominal", "sort": {{ columns | to_json }}, "title": null,
           "axis": {"labelAngle": 0, "orient": "top"}},

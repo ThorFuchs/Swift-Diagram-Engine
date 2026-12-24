@@ -55,6 +55,7 @@ derives it from the recipes, the gallery's examples and
 | `catalog/typography-w1/`, `catalog/portfolio/` | overlays: type design, composition, engines added since |
 | [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog) | the contracts: schemas, rules, roles and an example per type |
 | `catalog/specimens/` | the drafts of the first census, kept as they were recorded; only their origin and engine notes are read |
+| `catalog/judgements/` | the conditions of a contract that no rule here can check |
 | `catalog/examples/` | which type each gallery example shows |
 | `catalog/realizations/` | what engines draw from a contract as it is, and what packages without a release draw |
 

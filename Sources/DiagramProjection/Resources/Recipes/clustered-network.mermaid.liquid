@@ -8,13 +8,13 @@ flowchart {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
     subgraph g{{ forloop.index0 }}["{{ group | mermaid_text }}"]
     {%- assign nodes = context.nodes | where: "group", group -%}
     {%- for node in nodes %}
-        {{ node.node | alias: "n", names }}["{{ node.label | default: node.node | mermaid_text }}"]
+        {{ node.node | alias: "n", names }}{% if style.nodeFill %}({% else %}[{% endif %}"{{ node.label | default: node.node | mermaid_text }}"{% if style.nodeFill %}){% else %}]{% endif %}
     {%- endfor %}
     end
 {%- endfor %}
 {%- for node in context.nodes %}
     {%- unless node.group %}
-    {{ node.node | alias: "n", names }}["{{ node.label | default: node.node | mermaid_text }}"]
+    {{ node.node | alias: "n", names }}{% if style.nodeFill %}({% else %}[{% endif %}"{{ node.label | default: node.node | mermaid_text }}"{% if style.nodeFill %}){% else %}]{% endif %}
     {%- endunless %}
 {%- endfor %}
 {%- for row in data %}

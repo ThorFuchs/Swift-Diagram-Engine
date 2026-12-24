@@ -43,6 +43,11 @@ public struct GalleryCommands: Commands {
                         }
                         .keyboardShortcut(KeyEquivalent(Character(String(min(index + 1, 9)))), modifiers: [.command, .option])
                     }
+                    if let projections = model?.projections {
+                        Divider()
+                        ShapePicker(projections: projections)
+                            .pickerStyle(.inline)
+                    }
                 }
                 Divider()
                 // ⌘1 to ⌘9 go to the first nine engines; the rest have no shortcut.

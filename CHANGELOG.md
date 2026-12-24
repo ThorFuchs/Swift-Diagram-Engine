@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **A new default look.** Themes now draw with rounded marks, small gaps, light
+  gradients, softly filled nodes and the system colours that Apple publishes. The
+  values come from the profile `diagram-rounded-v1` of Swift-Styles, for charts of
+  Swift-Chart-Graphics, ECharts, Vega-Lite, AntV G2 and Observable Plot and for
+  nodes of Swift-Graph-Graphics, Mermaid, PlantUML and Graphviz. The old look
+  stays: `Projector.bundled(profile: .v1)`, `"profile": "diagram-v1"` next to the
+  theme, or `--profile diagram-v1`. It now names Source Sans 3, the font of that
+  profile, instead of Liberation Sans. [Both looks and their limits](Docs/Looks.md).
+- `StyleRoles` has the shape of marks and nodes, `Projector.roles(theme:)` reads
+  the roles of a theme, and `ProjectionError` has the new case `unknownProfile`.
+  A `switch` over all cases needs it.
+- Swift-Chart-Graphics from 0.3.0, Swift-Graph-Graphics from 0.2.0 and Swift-Styles
+  from 0.2.1. On macOS the package links the pack with Inter, about 18 MB.
 - 22 more diagram types take data: grammars and regular expressions as railroad
   tracks, event models, data records, architectures, component networks, networks
   with kinds of links, process chains, gauges, progress rings, tiles, tables with
@@ -33,6 +46,16 @@
   circles, traffic lights or text), `responsibility-assignment-matrix` (RACI) and
   `process-cycle` with ECharts, and `sensitivity-tornado` with Vega-Lite. The
   catalogue has 352 types; their contracts are those of Swift-Diagram-Catalog.
+- The data of all 352 diagram types is checked beyond its schema. The last 104,
+  among them heatmaps, scatterplots, lines, areas, histograms and trees, stated
+  their conditions only as text. A finding names the row and says what to do, for
+  example about a second value for one cell, an x that goes back, bins with a gap
+  or a node outside its parent. Data that breaks a condition is no longer
+  projected. Stacked and part-to-whole types ask whether the values add up, as
+  stacked columns did before.
+- `Specimen.Input.judgements` lists what no program can check, as sentences for
+  the person who has the data, such as "The series are disjoint parts of one
+  total."
 - An overlay of the catalogue can add families and profiles to a model of the
   frozen X06 classification. The files of X06 stay unchanged.
 - Swift-Temporal-Graphics 0.3.0.

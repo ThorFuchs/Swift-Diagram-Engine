@@ -31,7 +31,7 @@ extension Projector {
     /// - Throws: ``ProjectionError/missingStyleRole(_:)`` when the theme does
     ///   not define a role.
     public func themedRequest(_ request: DiagramRequest, theme: [String: String]) throws -> DiagramRequest {
-        let roles = try StyleRoles(theme: resolver.resolve(context: theme), bindings: bindings)
+        let roles = try roles(theme: theme)
         return ThemedSource.request(request, roles: roles, themeName: theme["theme"])
     }
 }
@@ -85,13 +85,15 @@ public enum ThemedSource {
         var themed = request
         themed.appearance = roles.isDark ? .dark : .light
         themed.style = DiagramStyle(roles: roles)
+        if request.language == graph { themed.style = themed.style?.borderlessNodes(roles) }
         if reach == .source {
             switch request.language {
             case observablePlot: themed.source = plotSource(request.source, roles: roles) ?? request.source
-            case temporal, swiftCharts: themed.source = namedThemeSource(request.source, language: request.language, themeName: themeName) ?? request.source
+            case temporal, swiftCharts: themed.source = namedThemeSource(request.source, language: request.language, roles: roles, themeName: themeName) ?? request.source
             default: break
             }
         }
+        themed.source = MarkShaping.source(themed.source, language: request.language, roles: roles) ?? themed.source
         return themed
     }
 
@@ -131,19 +133,22 @@ public enum ThemedSource {
         insertTheme(themeName, among: temporalThemes, into: source)
     }
 
-    private static func insertTheme(_ themeName: String?, among themes: Set<String>, into source: String) -> String? {
-        guard let themeName, themes.contains(themeName),
-              let members = TopLevelObject(source), members.values["theme"] == nil,
-              let text = fragment([("theme", themeName)]) else { return nil }
+    private static func insertTheme(_ themeName: String?, among themes: Set<String>, profile: String? = nil, into source: String) -> String? {
+        guard let members = TopLevelObject(source) else { return nil }
+        var new: [(String, Any)] = []
+        if let themeName, themes.contains(themeName), members.values["theme"] == nil { new.append(("theme", themeName)) }
+        if let profile, members.values["profile"] == nil { new.append(("profile", profile)) }
+        guard !new.isEmpty, let text = fragment(new) else { return nil }
         return insert([(source.index(after: members.open), members.values.isEmpty ? text : text + ", ")], into: source)
     }
 
     /// The source of a backend that draws themes by name, with `theme` set
-    /// where the source sets none and the backend knows it. Nil when nothing changes.
-    static func namedThemeSource(_ source: String, language: DiagramLanguage, themeName: String?) -> String? {
+    /// where the source sets none and the backend knows it. Native charts also
+    /// take the `profile`. Nil when nothing changes.
+    static func namedThemeSource(_ source: String, language: DiagramLanguage, roles: StyleRoles, themeName: String?) -> String? {
         switch language {
         case temporal: temporalSource(source, themeName: themeName)
-        case swiftCharts: insertTheme(themeName, among: chartThemes, into: source)
+        case swiftCharts: insertTheme(themeName, among: chartThemes, profile: roles.profile, into: source)
         default: nil
         }
     }

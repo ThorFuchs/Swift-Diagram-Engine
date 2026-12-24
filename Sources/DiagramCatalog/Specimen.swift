@@ -34,6 +34,11 @@ public struct Specimen: Codable, Sendable, Identifiable {
         /// JSON Schema for explicit context such as units and sampling policy.
         public var contextSchema: JSONValue?
         public var constraints: [String]
+        /// The part of the constraints that no program can check, as
+        /// sentences for the person who has the data, such as "The series
+        /// are disjoint parts of one total." Nil where the constraints
+        /// haven't been sorted yet.
+        public var judgements: [String]?
         public var qualification: String?
         public var derivationBoundary: String?
         /// What each data field means, sorted by name.

@@ -43,6 +43,8 @@ CONTRACT = {
     "parameters": {"schema", "options", "presentation"},
     "example": {"data", "context", "parameters"},
 }
+# The conditions that SemanticRules can't check (README there).
+JUDGEMENTS = ROOT / "catalog/judgements/judgements.tsv"
 RECORDED = [SPECIMENS, ROOT / "catalog/typography-w1/specimens"]
 
 # Which type each gallery example shows, and what draws a type.
@@ -311,6 +313,7 @@ def build_specimens(taxonomy: dict) -> dict:
             record["selector"] = candidates[0]
             record["sourcePath"] = path.relative_to(ROOT).as_posix()
             specimens.append(record)
+    add_judgements(specimens)
     return {"source": "catalog/specimens", "specimens": specimens}
 
 
@@ -415,6 +418,20 @@ def coverage_page(taxonomy: dict, specimens: dict, engines: dict, realized: dict
                 body.append(f"| {profile['name']}<br>`{selector}` | {'yes' if selector in contracts else ''} | " + " | ".join(cells) + " |")
     lines.append("| **All** | " + " | ".join(f"**{n}**" for n in totals) + " |")
     return "\n".join(lines + body) + "\n"
+
+
+def add_judgements(specimens: list[dict]) -> None:
+    judgements: dict[str, list[str]] = {}
+    for row in tsv(JUDGEMENTS):
+        listed = judgements.setdefault(row["specimen"], [])
+        if not row["statement"] or row["statement"] in listed:
+            raise SystemExit(f"judgements.tsv: {row['specimen']}: empty or repeated statement")
+        listed.append(row["statement"])
+    for record in specimens:
+        if record["id"] in judgements:
+            record["input"]["judgements"] = judgements.pop(record["id"])
+    if judgements:
+        raise SystemExit(f"judgements.tsv: unknown specimens {sorted(judgements)}")
 
 
 def dump(value) -> str:

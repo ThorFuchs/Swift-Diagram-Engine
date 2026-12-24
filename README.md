@@ -21,6 +21,7 @@ typed diagnostic that keeps the request.
 - [ADR 0001: two diagram inputs, one rendering contract](Docs/Architecture.md)
 - [Contributor brief](AGENTS.md)
 - [As-built architecture](Docs/AsBuilt.md)
+- [The rounded and the classic look](Docs/Looks.md)
 
 The four products of [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams)
 0.3 moved here with their history (from `8a766534`). The renderers stay

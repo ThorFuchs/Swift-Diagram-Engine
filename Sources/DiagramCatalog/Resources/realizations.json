@@ -6086,6 +6086,21 @@
    "type": "fields/vector-field/vector-field"
   },
   {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/bounded-value-gauge.chart.json",
+   "type": "keyed-measures/gauge/bounded-value-gauge"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/concentric-progress-rings.chart.json",
+   "type": "keyed-measures/gauge/concentric-progress-rings"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/trees/radial-hierarchy.chart.json",
+   "type": "trees/hierarchy-layout/radial-hierarchy"
+  },
+  {
    "engine": "graph-graphics",
    "path": "trees/orchestra-indented.graph.json",
    "type": "trees/tree/indented-tree"
@@ -6599,6 +6614,12 @@
    "type": "keyed-measures/gauge/bounded-value-gauge"
   },
   {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "native",
+   "type": "keyed-measures/gauge/bounded-value-gauge"
+  },
+  {
    "engine": "vega-lite",
    "examples": 1,
    "route": "example",
@@ -6614,6 +6635,12 @@
    "engine": "antv-g2",
    "examples": 1,
    "route": "example",
+   "type": "keyed-measures/gauge/concentric-progress-rings"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "native",
    "type": "keyed-measures/gauge/concentric-progress-rings"
   },
   {
@@ -8768,6 +8795,12 @@
    "engine": "antv-g2",
    "examples": 2,
    "route": "example",
+   "type": "trees/hierarchy-layout/radial-hierarchy"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "native",
    "type": "trees/hierarchy-layout/radial-hierarchy"
   },
   {

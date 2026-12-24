@@ -1,0 +1,58 @@
+{
+ "selector": "trees/hierarchy-layout/radial-hierarchy",
+ "context": {
+  "rootSentinel": "-",
+  "weightUnit": "visits"
+ },
+ "data": [
+  {
+   "depth": 0,
+   "node": "All",
+   "parent": "-",
+   "weight": 20
+  },
+  {
+   "depth": 1,
+   "node": "Search",
+   "parent": "All",
+   "weight": 9
+  },
+  {
+   "depth": 1,
+   "node": "Library",
+   "parent": "All",
+   "weight": 7
+  },
+  {
+   "depth": 1,
+   "node": "Share",
+   "parent": "All",
+   "weight": 4
+  },
+  {
+   "depth": 2,
+   "node": "Text",
+   "parent": "Search",
+   "weight": 5
+  },
+  {
+   "depth": 2,
+   "node": "Image",
+   "parent": "Search",
+   "weight": 4
+  },
+  {
+   "depth": 2,
+   "node": "Books",
+   "parent": "Library",
+   "weight": 4
+  },
+  {
+   "depth": 2,
+   "node": "Maps",
+   "parent": "Library",
+   "weight": 3
+  }
+ ],
+ "parameters": {}
+}

@@ -187,7 +187,7 @@ func draw(selection path: String, source: String, tooling: String, output: Strin
                                engines: engines)
     }
     let themes = try selection.themes.map { name in
-        let roles = try StyleRoles(theme: projector.resolver.resolve(context: ["theme": name]), bindings: projector.bindings)
+        let roles = try projector.roles(theme: ["theme": name])
         return Manifest.Theme(name: name, background: roles.background, dark: roles.isDark)
     }
     try write(Manifest(platform: DiagramPlatform.current.rawValue, specimens: projector.catalog.specimens.count,

@@ -6,7 +6,7 @@ trees/containment-layout/packed-containment → Graphviz osage. A part with part
 graph {
     layout=osage
     pack=12
-    node [shape=box, style=rounded]
+    node [shape=box{% unless style.nodeFill %}, style=rounded{% endunless %}]
 {%- for row in rows %}
     {%- for level in (row.depth..open) %}{% unless forloop.last %}
     }{% endunless %}{% endfor -%}

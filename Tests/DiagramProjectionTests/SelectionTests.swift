@@ -204,22 +204,10 @@ enum SalesFixture {
         #expect(g.suitability == .suitable && s.suitability == .suitable, "\(g.violations)")
     }
 
-    @Test func everySpecimenIsEvaluatedAndOnlyTypesWithRulesAreFullyChecked() throws {
+    @Test func everySpecimenIsEvaluatedAndChecked() throws {
         let selection = projector.select(try SalesFixture.dataset())
         #expect(selection.candidates.count == projector.catalog.specimens.count)
-        // The two columns, the histogram, the colour and calendar types, graphs, maps, samples, cards, typefaces and prepared charts.
-        let native = projector.catalog.specimens
-            .filter { ["color-graphics", "temporal-graphics", "composition-graphics"].contains($0.implementation.engine) }.map(\.id)
-        #expect(native.count == 25 + 29 + 23)
-        let charts = projector.catalog.specimens.filter { $0.implementation.engine == "chart-graphics" }.map(\.id)
-        #expect(charts.count == 28)
-        // The first two typography contracts have constraints without a rule.
-        let faces = RecipeBookTests.typographyRecipes.keys.filter { !["typography.geometry.glyph-anatomy", "typography.repertoire.glyph-grid"].contains($0) }
-        #expect(faces.count == 23)
-        let checked = selection.candidates.filter { $0.coverage == .checked }.map(\.specimen)
-        #expect(Set(checked) == Set(native + charts + RecipeBookTests.graphRecipes.keys + RecipeBookTests.assessmentRecipes.keys + RecipeBookTests.mapRecipes.keys
-            + RecipeBookTests.referenceRecipes.keys
-            + RecipeBookTests.sampleRecipes.keys + faces + ["grouped-column", "prebinned-frequency", "stacked-absolute-column"]))
+        #expect(selection.candidates.filter { $0.coverage != .checked }.map(\.specimen) == [])
         // Suitable candidates come first.
         let ranks = selection.candidates.map { [.suitable: 0, .needsInformation: 1, .unsuitable: 2][$0.suitability]! }
         #expect(ranks == ranks.sorted())

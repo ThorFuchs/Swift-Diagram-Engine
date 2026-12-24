@@ -108,6 +108,11 @@ struct StyleDetail: View {
             ToolbarItem(placement: .primaryAction) {
                 ThemePicker(model: model)
             }
+            ToolbarItem(placement: .primaryAction) {
+                ShapePicker(projections: model.projections)
+                    .pickerStyle(.segmented)
+                    .disabled(model.look == nil)
+            }
         }
     }
 
@@ -141,6 +146,19 @@ struct ThemePicker: View {
     }
 }
 
+/// Rounded marks with small gaps and light gradients, or the classic look with square corners.
+struct ShapePicker: View {
+    @Bindable var projections: ProjectionShowcase
+
+    var body: some View {
+        Picker("Look", selection: $projections.isClassic.animation(.smooth)) {
+            Text("Rounded").tag(false)
+            Text("Classic").tag(true)
+        }
+        .help("The look of every theme: rounded corners, small gaps and light gradients, or square corners and flat colours")
+    }
+}
+
 /// The theme as a compact toolbar menu, for pages that draw one engine.
 struct ThemeMenu: View {
     @Bindable var model: GalleryModel
@@ -155,6 +173,10 @@ struct ThemeMenu: View {
                 }
             }
             .pickerStyle(.inline)
+            Divider()
+            ShapePicker(projections: model.projections)
+                .pickerStyle(.inline)
+                .disabled(model.look == nil)
             Divider()
             Text("\(engine.title): \(engine.themeReach.title)")
         }

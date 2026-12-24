@@ -9,6 +9,7 @@ internal import JSON
 struct SpecimenRecord: Decodable {
     struct Input: Decodable {
         var sourceShape: String
+        var judgements: [String]?
         var qualification: String?
     }
     struct Parameters: Decodable {
@@ -55,7 +56,7 @@ extension Specimen {
                                  recommendWhen: semantics.recommendWhen, avoidWhen: semantics.avoidWhen),
             input: Input(sourceShape: record.input.sourceShape, dataSchema: try JSONValue(contract.dataSchema),
                          contextSchema: try contract.contextSchema.map { try JSONValue($0) }, constraints: contract.constraints,
-                         qualification: record.input.qualification, derivationBoundary: contract.derivationBoundary, roles: roles),
+                         judgements: record.input.judgements, qualification: record.input.qualification, derivationBoundary: contract.derivationBoundary, roles: roles),
             parameters: Parameters(schema: try JSONValue(contract.parameterSchema), semantics: record.parameters.semantics,
                                    options: contract.options, presentation: contract.presentation),
             binding: Binding(primaryModel: record.binding.primaryModel, domainPolicy: record.binding.domainPolicy,

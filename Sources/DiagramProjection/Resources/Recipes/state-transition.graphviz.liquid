@@ -4,8 +4,8 @@ graphs/state-machine/state-transition → Graphviz dot. A final state has a doub
 {%- assign names = data | endpoints -%}
 digraph {
     rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
-    node [shape=box, style=rounded]
-    initial [shape=point, width=0.15, label=""]
+    node [shape=box{% unless style.nodeFill %}, style=rounded{% endunless %}]
+    initial [shape=point, width=0.15, label=""{% if style.nodeFill %}, color="{{ style.labelColor }}", fillcolor="{{ style.labelColor }}"{% endif %}]
 {%- for name in names %}
     s{{ forloop.index0 }} [label={{ name | dot_string }}{% if context.final contains name %}, peripheries=2{% endif %}]
 {%- endfor %}
