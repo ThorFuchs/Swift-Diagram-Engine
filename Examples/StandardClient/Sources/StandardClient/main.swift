@@ -7,10 +7,12 @@ import Diagrams
 import Foundation
 
 /// Both reference paths through one runtime. Writes the artwork to the
-/// directory given as the first argument and prints one line per step.
+/// directory given as the first argument and prints one line per step. Engine
+/// names after it limit the catalogue path to those engines.
 @MainActor
 func run() async throws {
     let output = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? ".")
+    let wanted = Set(CommandLine.arguments.dropFirst(2))
     let runtime = DiagramRuntime.standard()
     func save(_ name: String, _ artwork: DiagramArtwork) throws {
         try artwork.pdf.write(to: output.appendingPathComponent("\(name).pdf"))
@@ -46,7 +48,7 @@ func run() async throws {
     // 3. The grouped-column specimen through catalogue, projection and the same runtime.
     let selector = ProfileSelector("keyed-measures/bar/grouped-column")!
     let specimen = projector.catalog.specimens(for: selector).first!
-    for engine in projector.engines(for: selector) {
+    for engine in projector.engines(for: selector) where wanted.isEmpty || wanted.contains(engine) {
         for theme in ["editorial", "midnight"] {
             let input = ProjectionInput(selector: selector, data: specimen.example.data, context: specimen.example.context,
                                         parameters: specimen.example.parameters, theme: ["theme": theme])

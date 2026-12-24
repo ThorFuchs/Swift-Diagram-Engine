@@ -45573,32 +45573,32 @@
     "data": [
      {
       "signal": "Button",
-      "state": "Released",
+      "state": "Off",
       "time": 0
      },
      {
       "signal": "Button",
-      "state": "Pressed",
+      "state": "On",
       "time": 5
      },
      {
       "signal": "Button",
-      "state": "Released",
+      "state": "Off",
       "time": 7
      },
      {
       "signal": "Chime",
-      "state": "Silent",
+      "state": "Off",
       "time": 0
      },
      {
       "signal": "Chime",
-      "state": "Ringing",
+      "state": "On",
       "time": 5
      },
      {
       "signal": "Chime",
-      "state": "Silent",
+      "state": "Off",
       "time": 12
      },
      {

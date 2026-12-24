@@ -118,6 +118,11 @@ func verify(_ projection: Projection, rows: JSONValue, context: JSONValue, stack
         guard source["data"]?["values"] == rows else { throw ClientError("\(name): rows changed") }
     case "plot":
         guard source["data"]?["rows"] == rows else { throw ClientError("\(name): rows changed") }
+    case "chart-graphics":
+        // The engine reads the catalogue's contract itself: payload as given, view by selector.
+        guard source["data"] == rows else { throw ClientError("\(name): rows changed") }
+        guard source["context"] == context else { throw ClientError("\(name): context changed") }
+        guard source["selector"]?.stringValue?.contains("/stacked") == stacked else { throw ClientError("\(name): stacking") }
     default:
         throw ClientError("\(name): no check for this engine")
     }

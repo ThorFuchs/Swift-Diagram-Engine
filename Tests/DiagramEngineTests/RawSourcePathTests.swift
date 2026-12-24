@@ -116,7 +116,8 @@ struct RawSourcePathTests {
         let artwork = try await runtime.render(DiagramRequest(language: map, source: Samples.raw["map"]!))
         #expect(artwork.width == 480 && artwork.height == 480, "frame of the document")
         #expect(!artwork.pdf.isEmpty && artwork.svg != nil)
-        #expect(artwork.engineVersion.hasPrefix("swift-cartography-0.4.0+natural-earth"))
+        // Any release that Package.swift accepts, with the data it drew.
+        #expect(artwork.engineVersion.hasPrefix("swift-cartography-") && artwork.engineVersion.contains("+natural-earth"))
         Evidence.record("raw map", artwork)
         let world = #"{"schemaVersion": 1, "preset": {"id": "S02", "version": 1}}"#
         let sized = try await runtime.render(DiagramRequest(language: map, source: world,

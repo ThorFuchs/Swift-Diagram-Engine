@@ -3,7 +3,8 @@
 # clients: stored design tokens (CatalogClient) and both reference paths in
 # both themes (StandardClient). Text, SVG and PNG (drawn from the PDF) must be
 # equal byte for byte, except for the IDs that an SVG makes from its source and
-# the number of specimens, which may grow.
+# the number of specimens, which may grow. An engine that joined after the
+# baseline has nothing to compare with, so both sides draw the baseline's engines.
 #
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
@@ -12,13 +13,16 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 
+# The engines that drew the grouped column in 0.5.0.
+engines=(echarts plot vega-lite)
+
 clients() { # package root, output folder
     local bin
     mkdir -p "$2/artwork"
     (cd "$1/Examples/CatalogClient" && swift run -c release CatalogClient) > "$2/catalog.txt"
     (cd "$1/Examples/StandardClient" && swift build -c release >&2)
     bin=$(cd "$1/Examples/StandardClient" && swift build -c release --show-bin-path)
-    "$bin/StandardClient" "$2/artwork" > "$2/standard.txt"
+    "$bin/StandardClient" "$2/artwork" "${engines[@]}" > "$2/standard.txt"
     cp "$1/Examples/StandardClient/Package.resolved" "$2/"
 }
 
@@ -71,7 +75,7 @@ candidate)
     exit $status
     ;;
 *)
-    sed -n '2,11s/^# \{0,1\}//p' "$0"
+    sed -n '2,12s/^# \{0,1\}//p' "$0"
     exit 2
     ;;
 esac

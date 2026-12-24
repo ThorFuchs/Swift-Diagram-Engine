@@ -97,14 +97,14 @@ extension DiagramError {
 /// Quantitative charts through Swift-Chart-Graphics: Swift Charts and SwiftUI,
 /// drawn into a PDF page with embedded fonts. There is no SVG.
 ///
-/// The chart has the request's ``DiagramRequest/chartSize`` in points, else
+/// The chart has the request's `DiagramRequest.chartSize` in points, else
 /// 640 × 400. Fonts and colours come from `diagram-v1` in Swift-Styles, chosen
-/// by the source's `theme`; ``DiagramRequest/style`` is only validated.
+/// by the source's `theme`; `DiagramRequest.style` is only validated.
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
     nonisolated static let rendererVersion = "3"
-    /// The size of a chart without ``DiagramRequest/chartSize``, in points.
+    /// The size of a chart without `DiagramRequest.chartSize`, in points.
     public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
 
     /// Swift Charts is part of the system and its layout differs between releases, so the system version belongs to the artwork's version.
