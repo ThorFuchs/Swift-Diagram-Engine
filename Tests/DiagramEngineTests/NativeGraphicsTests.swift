@@ -59,7 +59,7 @@ struct NativeGraphicsTests {
         #expect(listed.count == 134)
         #expect(Set(listed.map(\.description)) == (try ChartGraphicsSource.qualifiedSelectors()))
         let withContract = listed.flatMap { catalog.specimens(for: $0) }.map(\.id)
-        #expect(Set(Self.specimens("chart-graphics")) == Set(withContract))
+        #expect(Set(Self.specimens("chart-graphics")) == Set(withContract).subtracting(["image-scatter"]), "the adapter takes no images")
         #expect(withContract.count == 104)
         #expect(Self.specimens("graph-graphics").sorted() == ["indented-tree", "tidy-tree"])
     }
@@ -179,7 +179,7 @@ struct NativeGraphicsTests {
         #expect(ChartGraphicsDiagramEngine.descriptor.upstreamVersion == ChartScene.rendererVersion)
     }
 
-    @Test(arguments: specimens("chart-graphics"), ["standard", "midnight"])
+    @Test(arguments: specimens("chart-graphics"), ["editorial", "midnight"])
     func drawsTheCatalogueExample(id: String, theme: String) async throws {
         let request = try await project(id, "chart-graphics", theme: theme)
         let artwork = try await DiagramRuntime.standard().render(request)

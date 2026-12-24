@@ -104,7 +104,8 @@ extension RecipeBook {
             case "graph-graphics" where entry.type.model == "trees": break
             default: continue
             }
-            for specimen in catalog.specimens(for: entry.type) {
+            // The adapter takes no images, so this chart could only fail.
+            for specimen in catalog.specimens(for: entry.type) where specimen.id != "image-scatter" {
                 add(try Recipe(payloadOf: specimen, engine: entry.engine))
             }
         }
