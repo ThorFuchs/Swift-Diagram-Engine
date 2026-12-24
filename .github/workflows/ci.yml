@@ -21,6 +21,10 @@ on:
       - 'Scripts/CI/docs.sh'
       - '.github/workflows/docs-site.yml'
   workflow_dispatch:
+    inputs:
+      catalogue:
+        description: Branch of Swift-Diagram-Catalog to test with, instead of the resolved version
+        default: ""
 
 permissions:
   contents: read
@@ -55,6 +59,13 @@ jobs:
           swift package show-dependencies --format json > evidence-out/dependencies.json
           cp Package.resolved evidence-out/Package.resolved
           python3 Scripts/CI/check-package-graph.py < evidence-out/dependencies.json | tee evidence-out/packages.txt
+      - name: Another branch of the catalogue
+        if: inputs.catalogue != ''
+        env:
+          CATALOGUE: ${{ inputs.catalogue }}
+        run: |
+          git clone --depth 1 --branch "$CATALOGUE" https://github.com/ThorFuchs/Swift-Diagram-Catalog.git "$RUNNER_TEMP/Swift-Diagram-Catalog"
+          swift package edit Swift-Diagram-Catalog --path "$RUNNER_TEMP/Swift-Diagram-Catalog"
       - name: Test macOS
         run: swift test 2>&1 | tee evidence-out/test-macos.log
       - name: CLI
@@ -199,6 +210,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Another branch of the catalogue
+        if: inputs.catalogue != ''
+        env:
+          CATALOGUE: ${{ inputs.catalogue }}
+        run: |
+          git clone --depth 1 --branch "$CATALOGUE" https://github.com/ThorFuchs/Swift-Diagram-Catalog.git "$RUNNER_TEMP/Swift-Diagram-Catalog"
+          swift package edit Swift-Diagram-Catalog --path "$RUNNER_TEMP/Swift-Diagram-Catalog"
       - run: swift build
       - name: Draw every example and every projection through the engine
         run: swift test
