@@ -102,8 +102,9 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.3.0"),
+        // Composition 0.5.0 and Temporal 0.4.0 are the first versions with the rounded look.
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
@@ -130,6 +131,8 @@ let package = Package(
                 .product(name: "Plot", package: "Swift-Plot", condition: .when(platforms: [.macOS, .iOS])),
                 // Native Swift on CoreGraphics: widget markup and R0 composition requests.
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics",
+                         condition: .when(platforms: apple)),
+                .product(name: "CompositionTokens", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
                 // CoreText and CryptoKit: calendars and clocks on macOS and iOS (the package declares no visionOS).
                 .product(name: "TemporalDiagrams", package: "Swift-Temporal-Graphics",

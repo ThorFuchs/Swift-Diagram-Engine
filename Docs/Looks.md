@@ -37,6 +37,8 @@ In a diagram document, `style` takes the same two members. The command line has
 | Swift-Graph-Graphics | – | – | no | filled, without a border |
 | ECharts, Vega-Lite, AntV G2 | yes | yes | yes | – |
 | Observable Plot | yes | yes | no | – |
+| Widgets and compositions | yes | yes | yes | – |
+| Calendars and clocks | yes | – | no | – |
 | Mermaid | flowcharts and blocks | – | no | filled, with a fine border |
 | PlantUML, Graphviz | yes | – | no | filled, with a fine border |
 
@@ -49,8 +51,13 @@ In a diagram document, `style` takes the same two members. The command line has
   Mermaid has no setting for them. Its C4, packet, architecture and event model
   diagrams, and nwdiag, Gantt, Archimate and regular expressions in PlantUML,
   have fixed colours.
-- Calendars, maps, compositions, and drawings of colours and typefaces have
-  their own themes and look the same in both.
+- Calendars and clocks take the themes `rounded` and `rounded-midnight` of
+  Swift-Temporal-Graphics. A document that names a `theme` keeps it.
+- Widgets and compositions draw rounded when the request has a style of the
+  rounded profile. On visionOS they stay classic, because the pack with Inter is
+  linked for macOS and iOS only.
+- Maps, and drawings of colours and typefaces, have their own themes and look the
+  same in both.
 
 ## Contrast
 
@@ -60,6 +67,6 @@ look, or labels on the marks, where the colour alone has to tell series apart.
 
 ## Fonts
 
-Native charts draw Inter, and on macOS the package links the pack that holds it
+Native charts, calendars and compositions draw Inter, and on macOS the package links the pack that holds it
 (`FontPackSans` of Swift-Fonts, about 18 MB). The web engines name Inter in their
 SVG. In their PDF, macOS draws the system font instead.

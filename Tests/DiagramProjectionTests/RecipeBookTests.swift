@@ -316,12 +316,12 @@ private let shared = Result { try Projector.bundled() }
         #expect(light.coverage == .checked)
     }
 
-    /// Calendars draw the document's theme by its name.
+    /// Calendars draw a theme of their own by its name: the rounded ones, since that is the default look.
     @Test(arguments: nativeRecipes["temporal-graphics"]!)
     func calendarsTakeTheThemeByName(specimen: String) async throws {
         for theme in ["editorial", "midnight"] {
             let (projection, document) = try await project(specimen, "temporal-graphics", theme: theme)
-            #expect(document["theme"]?.stringValue == theme)
+            #expect(document["theme"]?.stringValue == (theme == "midnight" ? "rounded-midnight" : "rounded"))
             #expect(document["profile"]?.stringValue == specimen)
             #expect(document["period"] == projector.catalog.specimen(specimen)?.example.context?["period"])
             #expect(projection.request.appearance == (theme == "midnight" ? .dark : .light))

@@ -103,6 +103,19 @@ private let shared = Result { try Projector.bundled(profile: .v1) }
         #expect(try json(try #require(ThemedSource.temporalSource("{}", themeName: "editorial")))["theme"] as? String == "editorial")
     }
 
+    /// The classic profile keeps the calendar themes of the same name; the rounded one has its own.
+    @Test func temporalDrawsRoundedInTheRoundedProfile() throws {
+        let request = DiagramRequest(language: DiagramLanguage(id: "temporal")!, source: #"{"profile": "calendar.month-grid", "period": "2026-12"}"#)
+        let own = DiagramRequest(language: DiagramLanguage(id: "temporal")!, source: #"{"theme": "botanical"}"#)
+        let projector = try Projector.bundled()
+        for (theme, rounded) in [("editorial", "rounded"), ("midnight", "rounded-midnight")] {
+            #expect(try json(projector.themedRequest(request, theme: ["theme": theme]).source)["theme"] as? String == rounded)
+            let classic = try projector.themedRequest(request, theme: ["theme": theme, "profile": "diagram-v1"])
+            #expect(try json(classic.source)["theme"] as? String == theme)
+            #expect(try projector.themedRequest(own, theme: ["theme": theme]).source == own.source)
+        }
+    }
+
     @Test func requestsTakeTheThemesAppearanceAndStyle() {
         let plot = DiagramRequest(language: DiagramLanguage(id: "observable-plot")!, source: #"{"marks": []}"#)
         let themed = ThemedSource.request(plot, roles: roles, themeName: "midnight")

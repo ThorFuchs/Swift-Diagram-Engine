@@ -90,7 +90,7 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
     /// the gallery's theme replaces them and they stay legible in every theme.
     /// Some Composition examples name a picture, which a host has to hand over.
     public static let runtime: DiagramRuntime = {
-        let composition = CompositionDiagramEngine.registrations(options: CompositionAssets.options)
+        let composition = CompositionLookEngine.registrations(options: CompositionAssets.options)
         let registrations = DiagramRegistry.standardRegistrations.map { registration in
             if let own = composition.first(where: { $0.descriptor.language == registration.descriptor.language }) {
                 return own
