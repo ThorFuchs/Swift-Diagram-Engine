@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-24
 
 - `DiagramDocument`: one diagram as a versioned JSON document that separates the
   data (columns, dimensions, measures, units, rows), the projection (diagram
@@ -34,8 +34,7 @@
   others. `Catalog.checkSemantics` takes the view's parameters for rules that
   relate settings to the data. `DataRole.Kind` has a new case `color`.
 - A histogram draws from supplied bins with Vega-Lite, ECharts and Observable
-  Plot (`prebinned-frequency`), so 36 types draw from a document. The bars stand
-  between the edges of their bins on a numeric axis. Bins that overlap, leave a
+  Plot (`prebinned-frequency`). The bars stand between the edges of their bins on a numeric axis. Bins that overlap, leave a
   gap or differ in width are refused, because their counts don't compare.
 - Recipes can turn `#RRGGBB` into components with the `srgb` filter.
 - Seven types of order and structure take data: control flow, state transition,
@@ -91,7 +90,8 @@
 - 28 types that only Swift-Chart-Graphics draws have a contract now, among them
   prepared box plots and violins, forest plots, mean and forecast bands, faceted
   charts, funnels, radial seasonal bars, a seat grid, positioned networks and
-  routes, and tile grid maps. Every rule the charts have is checked before.
+  routes, and tile grid maps. Their rules are
+  checked before a projection.
 - `Specimen.selector` may name a profile whose id differs from the specimen's:
   `group-interval-estimate` and `direction-bin-rose` are the second placements of
   `point-interval-estimate` and `directional-frequency-rose`.
