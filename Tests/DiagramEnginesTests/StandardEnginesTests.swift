@@ -216,5 +216,27 @@ struct StandardEnginesTests {
                                      style: DiagramStyle(fontFamily: "Evil\"; font"))
         await #expect(throws: DiagramError.self) { _ = try await registry.render(request) }
     }
+
+    /// A composition and a calendar draw rounded in the rounded profile, and as before in the
+    /// classic one and without a theme.
+    #if os(macOS) || os(iOS)
+    @Test func compositionsAndCalendarsFollowTheProfile() async throws {
+        let registry = DiagramRegistry.standard(), projector = try Projector.bundled()
+        for language in [DiagramLanguage.composition, DiagramLanguage(id: "temporal")!] {
+            let raw = DiagramRequest(language: language, source: try #require(Self.samples[language]))
+            func svg(_ request: DiagramRequest) async throws -> String { try #require(try await registry.render(request).svg) }
+            func themed(_ theme: String, _ profile: String) throws -> DiagramRequest {
+                try projector.themedRequest(raw, theme: ["theme": theme, "profile": profile])
+            }
+            let plain = try await svg(raw)
+            let classic = try await svg(themed("editorial", "diagram-v1"))
+            let rounded = try await svg(themed("editorial", "diagram-rounded-v1"))
+            let midnight = try await svg(themed("midnight", "diagram-rounded-v1"))
+            #expect(classic == plain, "\(language.id)")
+            #expect(rounded != classic && midnight != rounded, "\(language.id)")
+            if language == .composition { #expect(rounded.contains("Inter") && !classic.contains("Inter")) }
+        }
+    }
+    #endif
 }
 #endif

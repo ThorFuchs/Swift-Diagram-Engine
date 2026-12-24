@@ -57,7 +57,7 @@ extension DiagramRegistry {
             BackendCapability(
                 language: language("temporal"), displayName: "Temporal graphics", package: "Swift-Temporal-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
-                limitations: ["Text is drawn as glyph outlines of pinned Noto fonts, not as SVG text.",
+                limitations: ["Text is drawn as glyph outlines of pinned fonts, not as SVG text.",
                               "Locales en_US, en_GB, de_DE and fr_FR.",
                               "A size set in the document wins over the request's chart size; too small is a parse error.",
                               "The SVG has no IDs; the request's ID prefix is only validated."]),

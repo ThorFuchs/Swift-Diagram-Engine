@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import DesignTokens
 import Diagrams
 import Foundation
 
@@ -13,8 +14,9 @@ public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
     /// the source: Observable Plot gets `style` and a colour range, temporal
     /// graphics get their `theme`.
     case source
-    /// Only the theme's light or dark appearance reaches the backend:
-    /// composition requests and widget markup draw with their own tokens.
+    /// The theme's light or dark appearance and its profile, rounded or
+    /// classic, reach the backend: composition requests and widget markup draw
+    /// both with their own tokens.
     case appearance
     /// The backend draws the same in every theme: colour specimens never
     /// restyle their swatches.
@@ -49,7 +51,8 @@ extension Projector {
 /// backend reports its own error.
 public enum ThemedSource {
     /// The themes Swift-Temporal-Graphics draws (its `ThemeName`).
-    public static let temporalThemes: Set<String> = ["editorial", "modernist", "botanical", "midnight", "monochrome"]
+    public static let temporalThemes: Set<String> = ["editorial", "modernist", "botanical", "midnight", "monochrome",
+                                                     "rounded", "rounded-midnight"]
 
     static let observablePlot = DiagramLanguage(id: "observable-plot")!
     static let temporal = DiagramLanguage(id: "temporal")!
@@ -146,10 +149,12 @@ public enum ThemedSource {
 
     /// The source of a backend that draws themes by name, with `theme` set
     /// where the source sets none and the backend knows it. Native charts also
-    /// take the `profile`. Nil when nothing changes.
+    /// take the `profile`; calendars have a theme of their own for the rounded
+    /// one. Nil when nothing changes.
     static func namedThemeSource(_ source: String, language: DiagramLanguage, roles: StyleRoles, themeName: String?) -> String? {
         switch language {
-        case temporal: temporalSource(source, themeName: themeName)
+        case temporal: temporalSource(source, themeName: roles.profile == DiagramProfile.rounded.rawValue
+            ? (roles.isDark ? "rounded-midnight" : "rounded") : themeName)
         case swiftCharts: insertTheme(themeName, among: chartThemes, profile: roles.profile, into: source)
         default: nil
         }

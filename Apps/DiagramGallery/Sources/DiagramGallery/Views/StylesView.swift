@@ -120,7 +120,7 @@ struct StyleDetail: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("One theme for every engine", systemImage: "paintbrush.pointed")
                 .font(.title2.weight(.semibold))
-            Text("Choose a theme and the engine turns its design tokens into fonts, ink, lines, background and a palette. Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 apply it as a document style, the engine writes it into Plot and temporal sources, and composition takes its light or dark look, in this page and everywhere else in the gallery.")
+            Text("Choose a theme and the engine turns its design tokens into fonts, ink, lines, background and a palette. Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts and G2 apply it as a document style, the engine writes it into Plot and temporal sources, and composition draws the matching look of its own, in this page and everywhere else in the gallery.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
