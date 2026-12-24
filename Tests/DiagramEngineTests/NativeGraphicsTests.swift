@@ -59,7 +59,8 @@ struct NativeGraphicsTests {
         let catalog = projector.catalog
         let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
         // The adapter takes no images, so the catalogue doesn't list the image scatter.
-        #expect(drawn.count == 133)
+        // The gauges and the sunburst draw their gallery examples; their contracts have other columns.
+        #expect(drawn.count == 136)
         let images = "multivariate-observations/scatter/image-scatter"
         let listed = Set(drawn.map(\.type.description))
         #expect(!listed.contains(images))
