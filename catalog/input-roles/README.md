@@ -1,6 +1,6 @@
 # Input roles and parameter sections
 
-These two tables say what the parts of a specimen's input mean. The specimens
+These tables say what the parts of a specimen's input mean. The specimens
 define *which* fields and parameters exist; the tables add what a schema can't
 say. `tools/build_swift_resources.py` joins them into `specimens.json` and
 fails when a field or parameter is missing here or no longer exists.
@@ -25,3 +25,14 @@ specimen that uses it:
 | `section` | `projection` changes what is computed, selected or stated about the data; `presentation` changes only the drawing |
 | `name` | the name in a diagram document, such as `legend` for `showLegend` |
 | `reason` | why it belongs there |
+
+`judgements.tsv` has one row per condition that no program can check, such as
+whether the parts of a total are disjoint:
+
+| Column | Meaning |
+| --- | --- |
+| `statement` | a sentence that the person who has the data can confirm |
+
+Everything else in a specimen's `constraints` is a rule in `SemanticRules`. A
+specimen without rows here has rules too; its conditions haven't been sorted
+into the two kinds yet.

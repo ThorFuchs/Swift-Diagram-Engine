@@ -744,6 +744,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides discrete samples and explicit class assignment policy.",
+    "judgements": [
+     "Each place has the class of the nearest sample; no class was averaged."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -966,6 +969,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies sampled scalar field, not user expressions.",
+    "judgements": [
+     "All samples measure the same thing in the declared units.",
+     "Places without a sample are left out, not filled in."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -1207,6 +1214,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies function samples; source examples are model and sampled-function inspiration, not a native function-curve API.",
+    "judgements": [
+     "All values come from the function named in functionIdentity.",
+     "The step is small enough for the shape, and jumps of the function are stated."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -1648,6 +1659,10 @@
      "type": "array"
     },
     "derivationBoundary": "Explicit convex hull construction within groups.",
+    "judgements": [
+     "Both axes have the same scale, so distances compare.",
+     "The reader knows that a hull also covers places without a sample and is no confidence region."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -2108,6 +2123,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Both components have the declared unit.",
+     "Both axes have the same scale, so directions are true."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -2918,6 +2937,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides tile layout and joined statistic.",
+    "judgements": [
+     "All regions use the same statistic with the same denominator.",
+     "The tiles are a schematic arrangement, not a map of distances."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -10338,6 +10361,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller defines node order; independent illustrative arc samples, no graph layout.",
+    "judgements": [
+     "The links have no direction, or the direction is told elsewhere."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -10568,6 +10594,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides referentially validated graph and prepared layout; isolated nodes not represented in this edge-only draft.",
+    "judgements": [
+     "The places come from a layout and measure nothing."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -10803,6 +10832,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller maps validated graph edges to complete node-pair matrix; explicit zero is no edge.",
+    "judgements": [
+     "A weight of 0 means that there is no link, not that it is unknown."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -11030,6 +11062,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Both ends of an arrow are the same thing under the two conditions named in pairMeaning.",
+     "Both ends use the same units."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -11267,6 +11303,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The series are disjoint parts of one total.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -11470,6 +11510,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "A null means that nothing was observed.",
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -11675,6 +11719,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit, and zero means none.",
+     "The areas aren't read as parts of a total."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -11887,6 +11935,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes ordered ribbon boundaries and crossing policy.",
+    "judgements": [
+     "The thickness is either a quantity or a constant width, and the text says which."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -12097,6 +12148,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The series are disjoint parts of one total.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -12308,6 +12363,9 @@
      "type": "array"
     },
     "derivationBoundary": "Normalization is explicit and local per coordinate.",
+    "judgements": [
+     "The series are disjoint and together make up the whole at each place."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -12936,6 +12994,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit, and zero means none.",
+     "The area isn't read as a total unless that is defined."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -13162,6 +13224,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The order is that of the observations, as named in orderMeaning.",
+     "Every observation uses the declared units."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -13357,6 +13423,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Both values of a row are in the same unit and belong to the same place.",
+     "It is stated what the reference is."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -13573,6 +13643,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller prepares center and bounds; no hidden rolling or confidence calculation.",
+    "judgements": [
+     "bandMeaning says what the band is and how it was estimated.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -13813,6 +13887,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All prices are quoted in the declared unit.",
+     "The sessions are in the order of time."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -14048,6 +14126,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes brick sequence under explicit threshold and reversal model; no trading recommendation or real market data.",
+    "judgements": [
+     "The bricks were built from the named price by the named reversal rule.",
+     "The reader knows that a brick stands for no fixed time."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -14699,6 +14781,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes ratios with explicit baseline; percent change is index minus one.",
+    "judgements": [
+     "No base value was zero before the series was divided by it.",
+     "A ratio to the base makes sense for this measure."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -14901,6 +14987,10 @@
      "type": "array"
     },
     "derivationBoundary": "Explicit cumulative sum from initial value zero for this fixture.",
+    "judgements": [
+     "All changes are in the declared unit.",
+     "The initial total belongs to the moment before the first step."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -15091,6 +15181,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Places without an observation have a row with null, so that the line breaks there."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -15288,6 +15381,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit.",
+     "A straight line between two observations is a fair reading."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -15529,6 +15626,11 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "x means the same for every series.",
+     "All values are in the declared unit.",
+     "Places missing in one series are told to the reader."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -15746,6 +15848,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides normalized role data.",
+    "judgements": [
+     "Observed and fitted value of a row belong together and share the unit.",
+     "model names the model and whether it has seen these observations."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -15969,6 +16075,11 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides normalized role data.",
+    "judgements": [
+     "A season means the same in every period.",
+     "All values are in the declared unit.",
+     "Periods without a row were not observed; they aren't zero."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -16168,6 +16279,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies target/trend including moving window policy if applicable.",
+    "judgements": [
+     "referenceMethod says where the reference comes from.",
+     "Both values of a row are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -16408,6 +16523,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes ranks under declared tie and missing policy.",
+    "judgements": [
+     "Rank 1 means the same at every stage.",
+     "The distance between ranks isn't read as a difference in value."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -16615,6 +16734,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Both stages were measured the same way, in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -16854,6 +16976,11 @@
      "type": "array"
     },
     "derivationBoundary": "Host frame selection and optional animation; Plot renders individual static frames.",
+    "judgements": [
+     "A value of 0 was measured; it doesn't stand for a missing one.",
+     "The frames are in their order.",
+     "The app that shows the frames respects reduced motion."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -17438,6 +17565,10 @@
      "type": "array"
     },
     "derivationBoundary": "Host supplies ordered aligned measurements and common display offset; no density estimator.",
+    "judgements": [
+     "All signals were sampled together and have the declared unit.",
+     "The reader knows that the lanes are spread apart and may overlap."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -17672,6 +17803,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All days belong to the declared calendar and time zone."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -17897,6 +18031,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All distances are measured along the same route from the same origin.",
+     "Transfers and directions are told in a text where they matter."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -18103,6 +18241,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All days belong to the declared calendar and time zone.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -18314,6 +18456,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller prepares verified running totals and step roles. Source waterfall is adjacent D3; independent Plot interval-bar composition, not native waterfall API.",
+    "judgements": [
+     "The steps are in the intended order.",
+     "All steps are in the same unit, and none counts twice."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -18532,6 +18678,10 @@
      "type": "array"
     },
     "derivationBoundary": "None; signed deviation is established input, not calculated from comparison values.",
+    "judgements": [
+     "All values are in the declared unit.",
+     "Being above or below zero has a meaning for this measure."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -18734,6 +18884,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit.",
+     "The components are disjoint on each side of zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -19181,6 +19335,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit, and zero means none.",
+     "Equal values may stay in the order of the data."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -19400,6 +19558,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The components are disjoint and in the declared unit.",
+     "Each category is a whole that its components fill."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -19601,6 +19763,10 @@
      "type": "array"
     },
     "derivationBoundary": "Explicit per-category normalization; no implicit missing part.",
+    "judgements": [
+     "The components are disjoint and fill each category.",
+     "The reader knows that the categories may differ in size."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -19800,6 +19966,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The periods are in the order of time.",
+     "The reader knows that equal widths may stand for unequal durations."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -19995,6 +20165,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The groups aren't read as parts of a total.",
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -20216,6 +20390,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Both sides count the same kind of thing at the same time."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -20695,6 +20872,10 @@
      "type": "array"
     },
     "derivationBoundary": "Normalization is a declared, distinct semantic derivation; not performed implicitly by catalog.",
+    "judgements": [
+     "The segments are disjoint and fill each category.",
+     "The total of each category is told next to the shares."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -20911,6 +21092,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -21178,6 +21362,10 @@
      "type": "array"
     },
     "derivationBoundary": "Explicit sample summarization requested; no statistical convention is silently adopted; Rhoe prepared-summary profile remains separate.",
+    "judgements": [
+     "Equal observations were made separately; none is a copy.",
+     "Nothing missing was replaced by a value."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -21376,6 +21564,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Actual value, target and capacity of a category have the same unit.",
+     "All categories share that unit when they share an axis."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -21976,6 +22168,10 @@
      "type": "array"
     },
     "derivationBoundary": "Explicit per-whole normalization and independent annular sector geometry, not built-in Plot mark.",
+    "judgements": [
+     "The categories are disjoint and fill each ring.",
+     "The reader knows that a larger ring doesn't stand for a larger total."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -22172,6 +22368,10 @@
      "type": "array"
     },
     "derivationBoundary": "Independent planar polygon sector composition built from numeric shares. Plot has no native pie/donut mark; runtime/geometry approximation pending.",
+    "judgements": [
+     "The categories are disjoint and make up one whole.",
+     "Categories with the value 0 are told in a text, because they aren't visible."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -23768,6 +23968,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies estimated density curves with method, bandwidth and normalization.",
+    "judgements": [
+     "All curves were estimated the same way, as named in method.",
+     "There were enough observations for each curve."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -24742,6 +24946,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides comparable density curves; this independent sketch uses separated facets before overlap qualification.",
+    "judgements": [
+     "All curves were estimated the same way, as named in estimator.",
+     "The curves don't hide each other where they are compared."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -25290,6 +25498,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller bins bearings; independently authored planar sector geometry; compass labels and area qualification pending.",
+    "judgements": [
+     "Bearings count clockwise from north.",
+     "A sector without a row wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -25480,6 +25692,11 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies comparable directional magnitudes; explicit polar projection and compass guides pending.",
+    "judgements": [
+     "Bearings count clockwise from north.",
+     "All magnitudes share the declared unit, and zero means none.",
+     "missingPolicy says whether bearings are missing."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -25673,6 +25890,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides normalized role data.",
+    "judgements": [
+     "Before and after were measured the same way, in the declared unit."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -25865,6 +26085,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit.",
+     "Each value was summarized before, and the text says how."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -26070,6 +26294,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All measures of a category are in the declared unit.",
+     "The reader knows that the range is that of the measures, not an uncertainty."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -26313,6 +26541,10 @@
      "type": "array"
     },
     "derivationBoundary": "Plot group reducer; raw sample records supplied.",
+    "judgements": [
+     "Equal observations were made separately; none is a copy.",
+     "The chosen summary suits the distribution."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -26507,6 +26739,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -26697,6 +26932,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Each row is one observation.",
+     "The categories appear in their intended order."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -26903,6 +27142,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides estimate and bounds plus estimator semantics.",
+    "judgements": [
+     "intervalMeaning says what the interval is, such as a 95% confidence interval.",
+     "All values are in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -27119,6 +27362,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -27367,6 +27614,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "periodMeaning and slotMeaning describe the rows correctly, in the declared calendar and time zone.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -30558,6 +30809,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Each row is one observation.",
+     "The reader knows that equal values lie on each other."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -30745,6 +31000,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes ECDF or cumulative bin counts; boundary conventions must be explicit.",
+    "judgements": [
+     "All fractions refer to the same population."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -30950,6 +31208,10 @@
      "type": "array"
     },
     "derivationBoundary": "Raw samples; illustrative derivation only; efficient tied-rank implementation and endpoint support pending.",
+    "judgements": [
+     "Each row is one observation.",
+     "Groups are compared by shares, not by counts."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -31153,6 +31415,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies aligned bin counts.",
+    "judgements": [
+     "The groups have the same number of observations, or the text says how many."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -31585,6 +31850,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller produces normalized masses using common bin definitions.",
+    "judgements": [
+     "All groups count a value on an edge into the same bin.",
+     "The fractions refer to the group they stand in."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -31807,6 +32076,9 @@
      "type": "array"
     },
     "derivationBoundary": "Explicit bin-count derivation requested; domain, edge inclusion, and count semantics require qualification before runtime.",
+    "judgements": [
+     "Each row is one observation, and none is missing."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -32021,6 +32293,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies aligned counts; no implicit bins.",
+    "judgements": [
+     "Each observation was counted for one component only."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -32224,6 +32499,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller specifies bins and mass; density conversion explicit.",
+    "judgements": [
+     "The bins cover all observations."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -32464,6 +32742,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller derives cumulative shares and conditional partitions.",
+    "judgements": [
+     "All widths are shares of one total.",
+     "The components are disjoint and fill each group."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -32699,6 +32981,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies comparable sampled densities and fit parameters; no implicit fitting.",
+    "judgements": [
+     "estimator and referenceModel name the bandwidth and the parameters used.",
+     "x is standardized the same way for both curves."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -32913,6 +33199,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller derives ROC points; adjacent source exposes rate computation, not a native Plot chart.",
+    "judgements": [
+     "Both rates come from the same population with the same labels.",
+     "Ties and missing scores were treated as the text says."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -33131,6 +33421,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller normalizes and expands multivariate records into axis-indexed values.",
+    "judgements": [
+     "normalization says from which range each axis was scaled, and which end is better."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -33338,6 +33631,9 @@
      "type": "array"
     },
     "derivationBoundary": "Independent equal-angle planar sector geometry; physical area is approximated by polygon sampling.",
+    "judgements": [
+     "All values are in the declared unit, and zero means none."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -33535,6 +33831,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes matched quantiles including the estimator and probabilities.",
+    "judgements": [
+     "Both quantiles are in the same unit, so that the line of equality has a meaning."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -33755,6 +34054,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies normalized values and axis order; illustrative 3-axis coordinate construction only.",
+    "judgements": [
+     "normalization says what 0 and 1 mean on each axis.",
+     "A higher value means the same kind of thing on every axis."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -34693,6 +34996,9 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All deviations are measured from the named reference, in the declared unit."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -34907,6 +35213,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All observations use the declared units.",
+     "The groups have no order."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -35418,6 +35728,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All magnitudes are in the declared unit.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -35635,6 +35949,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All sizes are in the declared unit.",
+     "Observations with the size 0 are told in a text, because they aren't visible."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -35867,6 +36185,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Both thresholds are documented, with the side to which a value on them belongs.",
+     "The quadrants aren't read as causes."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -36095,6 +36417,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller prepares rectangular bins, centres and counts; area scale qualification pending.",
+    "judgements": [
+     "A cell without a row had no observation, or the text says otherwise."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -36291,6 +36616,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "Each row is one observation; equal rows were observed separately.",
+     "All values of an axis are in its declared unit."
+    ],
     "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
     "roles": [
      {
@@ -37274,6 +37603,10 @@
      "type": "array"
     },
     "derivationBoundary": "Host allocates counts to unique prepared seats; Plot renders equal-sized dots.",
+    "judgements": [
+     "The seats of each group match its true allocation.",
+     "The reader knows that the order isn't a ranking or the real seating."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -38200,6 +38533,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller validates simplex membership; independent Cartesian barycentric geometry. Vertex labels and ternary grid need runtime qualification.",
+    "judgements": [
+     "The three parts are all there is, in the denominator named in the context."
+    ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "roles": [
      {
@@ -38892,6 +39228,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller expands counts to unit slots under an explicit rounding policy.",
+    "judgements": [
+     "Each symbol stands for the amount named in unitPerGlyph."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -39086,6 +39425,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller derives bins and stack positions; no hidden count or binning.",
+    "judgements": [
+     "Each dot stands for one observation."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -39294,6 +39636,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller allocates discrete equal units with explicit grid-size and rounding policy.",
+    "judgements": [
+     "allocation and rounding say how the shares became whole cells."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -39510,6 +39855,10 @@
      "type": "array"
     },
     "derivationBoundary": "Host supplies validated count/subset and bounded accessible dot placement; no random quantitative encoding.",
+    "judgements": [
+     "The positive units belong to the total of the same group.",
+     "The reader knows that the places of the dots measure nothing."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -39736,6 +40085,10 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "All values are in the declared unit.",
+     "A missing cell wasn't observed; it isn't zero."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -39971,6 +40324,10 @@
      "type": "array"
     },
     "derivationBoundary": "Caller computes coefficients under declared estimator and missing-data policy.",
+    "judgements": [
+     "All coefficients use the named estimator and treatment of missing data.",
+     "Coefficients that aren't defined are left out and told in a text."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -40163,6 +40520,11 @@
      "type": "array"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The periods are in the order of time.",
+     "Zero stands for the named reference.",
+     "Missing periods are told in a text."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -40414,6 +40776,9 @@
      "type": "array"
     },
     "derivationBoundary": "External tree circle layout owns radii and positions. On resize regenerate prepared geometry; Plot renders identity radius.",
+    "judgements": [
+     "The reader knows that the circle of a parent is larger than the sum of its children."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -40718,6 +41083,9 @@
      "type": "array"
     },
     "derivationBoundary": "Host hierarchy partition yields normalized intervals and depth; Plot renders depth bands.",
+    "judgements": [
+     "All weights are in the declared unit."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -41019,6 +41387,9 @@
      "type": "array"
     },
     "derivationBoundary": "Validated tree and weights -> external treemap layout -> normalized rectangles. Plot does not compute D3 hierarchy layout.",
+    "judgements": [
+     "All weights are in the declared unit."
+    ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
     "roles": [
      {
@@ -41303,6 +41674,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller provides aligned, validated cluster layout; no clustering inferred.",
+    "judgements": [
+     "The length of a branch isn't read as a distance unless branchMeaning says so."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -41551,6 +41925,9 @@
      "type": "array"
     },
     "derivationBoundary": "Caller supplies validated preorder and depth.",
+    "judgements": [
+     "Everything stands below the right parent."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -41752,6 +42129,9 @@
      "type": "array"
     },
     "derivationBoundary": "Path normalization and tree validation belong to caller; Plot tree layout explicit.",
+    "judgements": [
+     "A delimiter that belongs to a name was replaced before the paths were written."
+    ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "roles": [
      {
@@ -41917,6 +42297,9 @@
      "type": "object"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The file with this hash is the typeface that is meant."
+    ],
     "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
     "roles": [
      {
@@ -42126,6 +42509,9 @@
      "title": "typography.repertoire.glyph-grid data"
     },
     "derivationBoundary": "none",
+    "judgements": [
+     "The file with this hash is the typeface that is meant."
+    ],
     "qualification": "Schemas copied verbatim from Swift-Typography-Graphics 9e182a5 (see catalog/typography-w1/source-lock.json).",
     "roles": [
      {

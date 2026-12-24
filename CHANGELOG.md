@@ -33,6 +33,16 @@
   circles, traffic lights or text), `responsibility-assignment-matrix` (RACI) and
   `process-cycle` with ECharts, and `sensitivity-tornado` with Vega-Lite. The
   catalogue has 352 types; their contracts are those of Swift-Diagram-Catalog.
+- The data of all 352 diagram types is checked beyond its schema. The last 104,
+  among them heatmaps, scatterplots, lines, areas, histograms and trees, stated
+  their conditions only as text. A finding names the row and says what to do, for
+  example about a second value for one cell, an x that goes back, bins with a gap
+  or a node outside its parent. Data that breaks a condition is no longer
+  projected. Stacked and part-to-whole types ask whether the values add up, as
+  stacked columns did before.
+- `Specimen.Input.judgements` lists what no program can check, as sentences for
+  the person who has the data, such as "The series are disjoint parts of one
+  total."
 - An overlay of the catalogue can add families and profiles to a model of the
   frozen X06 classification. The files of X06 stay unchanged.
 - Swift-Temporal-Graphics 0.3.0.

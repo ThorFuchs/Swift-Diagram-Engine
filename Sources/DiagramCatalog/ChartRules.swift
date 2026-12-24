@@ -60,8 +60,8 @@ extension SemanticRules {
         }
     }
 
-    private static func chartFinding(_ kind: SemanticDiagnostic.Kind, _ path: String, related: [String] = [],
-                                     _ message: String, _ suggestion: String) -> SemanticDiagnostic {
+    static func chartFinding(_ kind: SemanticDiagnostic.Kind, _ path: String, related: [String] = [],
+                             _ message: String, _ suggestion: String) -> SemanticDiagnostic {
         SemanticDiagnostic(kind: kind, severity: .violation, path: path, related: related, message: message, suggestion: suggestion)
     }
 
@@ -72,7 +72,7 @@ extension SemanticRules {
     // MARK: Keys and orders
 
     /// Rows whose `fields`, texts or numbers, are those of an earlier row.
-    private static func once(_ rows: [JSONValue], by fields: [String], at path: String = "data") -> [SemanticDiagnostic] {
+    static func once(_ rows: [JSONValue], by fields: [String], at path: String = "data") -> [SemanticDiagnostic] {
         var first: [[String]: Int] = [:]
         return rows.enumerated().compactMap { index, row in
             let key = fields.compactMap { row[$0].map(words) }
@@ -84,7 +84,7 @@ extension SemanticRules {
         }
     }
 
-    private static func undeclared(_ rows: [JSONValue], _ field: String, in context: JSONValue?, _ list: String) -> [SemanticDiagnostic] {
+    static func undeclared(_ rows: [JSONValue], _ field: String, in context: JSONValue?, _ list: String) -> [SemanticDiagnostic] {
         let known = Set(context?[list]?.arrayValue?.compactMap(\.stringValue) ?? [])
         var told: Set<String> = []
         return rows.enumerated().compactMap { index, row in
@@ -94,7 +94,7 @@ extension SemanticRules {
     }
 
     /// `field` grows from row to row, for each name in `key` on its own.
-    private static func rising(_ rows: [JSONValue], _ field: String, within key: String? = nil, least: Int = 1) -> [SemanticDiagnostic] {
+    static func rising(_ rows: [JSONValue], _ field: String, within key: String? = nil, least: Int = 1) -> [SemanticDiagnostic] {
         var last: [String: (index: Int, value: Double, count: Int)] = [:]
         var names: [String] = []
         var found: [SemanticDiagnostic] = []
@@ -115,7 +115,7 @@ extension SemanticRules {
     }
 
     /// The values of `fields` don't fall within one row.
-    private static func ascending(_ rows: [JSONValue], _ fields: [String]) -> [SemanticDiagnostic] {
+    static func ascending(_ rows: [JSONValue], _ fields: [String]) -> [SemanticDiagnostic] {
         rows.enumerated().flatMap { index, row in
             zip(fields, fields.dropFirst()).compactMap { lower, upper in
                 guard let low = row[lower]?.numberValue, let high = row[upper]?.numberValue, low > high else { return nil }
@@ -125,7 +125,7 @@ extension SemanticRules {
         }
     }
 
-    private static func positive(_ rows: [JSONValue], _ fields: [String]) -> [SemanticDiagnostic] {
+    static func positive(_ rows: [JSONValue], _ fields: [String]) -> [SemanticDiagnostic] {
         let values = rows.flatMap { row in fields.compactMap { row[$0]?.numberValue } }
         guard !values.isEmpty, values.allSatisfy({ $0 == 0 }) else { return [] }
         return [chartFinding(.contradiction, "data", "Every \(fields.joined(separator: " and ")) is 0, so there is nothing to draw.", "Supply a value above zero, or say so in a text.")]
@@ -165,11 +165,11 @@ extension SemanticRules {
         return found
     }
 
-    private static func groupedBins(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+    static func groupedBins(_ rows: [JSONValue], by group: String = "group") -> [SemanticDiagnostic] {
         var names: [String] = []
         var groups: [String: [(index: Int, lower: Double, upper: Double)]] = [:]
         for (index, row) in rows.enumerated() {
-            guard let name = row["group"]?.stringValue, let lower = row["lo"]?.numberValue, let upper = row["hi"]?.numberValue else { continue }
+            guard let name = row[group]?.stringValue, let lower = row["lo"]?.numberValue, let upper = row["hi"]?.numberValue else { continue }
             if groups[name] == nil { names.append(name) }
             groups[name, default: []].append((index, lower, upper))
         }

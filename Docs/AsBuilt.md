@@ -327,7 +327,8 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   categories and segments from the declared order, and for the stack
   non-negative components and confirmed additivity. Additivity is a fact the
   caller states; the context schema stays closed. Nothing is summed and no
-  zero is inserted. Specimens without rules report `schemaOnly`.
+  zero is inserted. Every specimen has rules; `Specimen.Input.judgements` lists
+  what only the person who has the data can confirm.
   `Projection.defaultedParameters` names the parameters taken from the
   schema defaults. The ECharts grouped recipe sets `min: 0` only when no
   value is negative. The CLI gains `select`, and `project --data` no longer

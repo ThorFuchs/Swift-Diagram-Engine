@@ -27,7 +27,8 @@ extension SemanticRules {
         case "repertoire.emoji-atlas":
             guard let sha = data["font"]?["sha256"]?.stringValue, sha != openMoji else { return [] }
             return [contradiction(at: "data.font.sha256", "This is not the file of OpenMoji Color 17.", "Give the face \(openMoji).")]
-        case "repertoire.coverage-matrix":
+        // What these need, the font file decides.
+        case "repertoire.coverage-matrix", "repertoire.glyph-grid", "geometry.glyph-anatomy":
             return []
         case "shaping.numeral-styles":
             let found = words(data["sample"], at: "data.sample", bytes: 96)
