@@ -3,7 +3,8 @@ import Diagrams
 import Testing
 @testable import DiagramCatalog
 
-private let bundled = Result { try Catalog.bundled() }
+/// Read once: every case of a test has a suite value of its own.
+let bundled = Result { try Catalog.bundled() }
 
 @Suite struct CatalogTests {
     let catalog: Catalog
@@ -30,7 +31,7 @@ private let bundled = Result { try Catalog.bundled() }
         #expect(catalog.selectors.count == 307 + 2 + 52, "348 semantic + 13 auxiliary placements")
 
         #expect(catalog.engines.count == 10 + 1 + 3)
-        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28)
+        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22)
     }
 
     @Test func typographySpecimensAreTheirProfiles() throws {

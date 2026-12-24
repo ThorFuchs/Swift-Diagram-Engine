@@ -1,0 +1,137 @@
+schemaVersion: 0.1.0
+id: weighted-packed-containment
+group: trees
+family: hierarchy-layout
+name: Weighted Packed Containment
+status: draft
+semantics:
+  purpose: Show what is in what, with circles as large as their value.
+  relations:
+  - One row is one circle.
+  - The area of a circle without circles in it is in proportion to its value; the others are as large
+    as they have to be.
+  recommendWhen:
+  - Groups and the few large things in them matter.
+  avoidWhen:
+  - Values are compared exactly; use bars.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 300
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - node
+      properties:
+        node:
+          type: string
+          description: The name of the part.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        parent:
+          type: string
+          description: What it is in; the outermost ones are in nothing.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        value:
+          type: number
+          description: How much it is.
+          exclusiveMinimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    properties:
+      unit:
+        type: string
+        description: The unit of the values.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - Every part has a name of its own, and its parent is a part.
+  - A part without parts of its own has a value, and the others have none.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Outer height in points.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showValues:
+        type: boolean
+        description: Write the value below the name.
+        default: false
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: trees
+  domainPolicy: closed
+  normalizedWire: List<Record<node, parent, value>>
+  requiredRoles:
+  - node
+  reason: A tree with additive leaves.
+  status: proposed-not-admitted
+implementation:
+  engine: plot
+  apiVersion: 0.1.1
+  recipeGroupCandidate: weighted-packed-containment
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - node: Europe
+  - node: Berlin
+    parent: Europe
+    value: 3.9
+  - node: Madrid
+    parent: Europe
+    value: 3.4
+  - node: Rome
+    parent: Europe
+    value: 2.8
+  - node: Vienna
+    parent: Europe
+    value: 2.0
+  - node: Asia
+  - node: Osaka
+    parent: Asia
+    value: 2.7
+  - node: Seoul
+    parent: Asia
+    value: 9.4
+  - node: Hanoi
+    parent: Asia
+    value: 8.4
+  - node: Africa
+  - node: Nairobi
+    parent: Africa
+    value: 4.4
+  - node: Accra
+    parent: Africa
+    value: 2.3
+  - node: Tunis
+    parent: Africa
+    value: 0.6
+  context:
+    unit: million people
+  parameters: {}
+  notes:
+  - Rounded, illustrative values.

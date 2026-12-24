@@ -16,6 +16,7 @@ confidenceLevel	projection	confidenceLevel	The level changes the computed interv
 criterion	projection	criterion	The criterion decides which pairs pass.
 curve	projection	curve	States which values hold between the points.
 curveOverlap	presentation	curveOverlap	Changes the drawing, not what is read from the data.
+decimals	presentation	decimals	Changes how numbers are written, not the numbers.
 direction	presentation	direction	Changes the drawing, not what is read from the data.
 dotRadius	presentation	dotRadius	Changes the drawing, not what is read from the data.
 emSize	presentation	emSize	Changes the drawing, not what is read from the data.
@@ -55,6 +56,7 @@ radius	presentation	radius	Changes the drawing, not what is read from the data.
 region	projection	region	Selects the pixels that are counted.
 sampleCount	projection	sampleCount	The number of samples decides which colours are computed.
 samplePositions	projection	samplePositions	The positions decide which colours are computed.
+shape	presentation	shape	Changes the drawing, not what is read from the data.
 showBaseline	presentation	baseline	Changes the drawing, not what is read from the data.
 showCapacity	presentation	capacity	Changes the drawing, not what is read from the data.
 showCellLabels	presentation	cellLabels	Changes the drawing, not what is read from the data.
@@ -69,6 +71,7 @@ showLevels	presentation	showLevels	Changes the drawing, not what is read from th
 showMarginalTotals	presentation	marginalTotals	Changes the drawing, not what is read from the data.
 showMarkers	presentation	markers	Changes the drawing, not what is read from the data.
 showObservedMarkers	presentation	observedMarkers	Changes the drawing, not what is read from the data.
+showOwner	presentation	showOwner	Changes the drawing, not what is read from the data.
 showPairs	presentation	pairs	Changes the drawing, not what is read from the data.
 showPopulation	presentation	population	Changes the drawing, not what is read from the data.
 showRange	presentation	range	Changes the drawing, not what is read from the data.

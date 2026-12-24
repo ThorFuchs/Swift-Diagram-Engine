@@ -27,7 +27,9 @@ import Testing
     }
 
     @Test func everyExampleProjectsInBothThemesWithEveryRow() async throws {
-        let derived: Set = ["raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets", "upset-intersections", "prepared-sankey"]
+        let derived: Set = ["raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets", "upset-intersections", "prepared-sankey",
+                            "bounded-value-gauge", "chord-flow", "concentric-progress-rings", "consistent-hash-ring", "hierarchical-index-table", "liquid-fill-gauge",
+                            "planar-region-map", "proportional-tile-composition", "radial-hierarchy", "weighted-packed-containment", "weighted-schematic-routes"]
         for (id, engines) in RecipeBookTests.sampleRecipes {
             let light = try await plot(id, engine: engines[0])
             #expect(try await light != plot(id, theme: "midnight", engine: engines[0]), "\(id)")

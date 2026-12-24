@@ -6583,7 +6583,7 @@
   {
    "engine": "echarts",
    "examples": 7,
-   "route": "example",
+   "route": "recipe",
    "type": "keyed-measures/gauge/bounded-value-gauge"
   },
   {
@@ -6601,7 +6601,7 @@
   {
    "engine": "echarts",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "keyed-measures/gauge/concentric-progress-rings"
   },
   {
@@ -6613,7 +6613,7 @@
   {
    "engine": "antv-g2",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "keyed-measures/gauge/liquid-fill-gauge"
   },
   {
@@ -6675,6 +6675,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+  },
+  {
+   "engine": "echarts",
+   "examples": 0,
+   "route": "recipe",
+   "type": "keyed-measures/tile-composition/proportional-tile-composition"
   },
   {
    "engine": "chart-graphics",
@@ -6861,6 +6867,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "sample-populations/directional/directional-frequency-rose"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/distribution-association/regression-with-marginals"
   },
   {
    "engine": "vega-lite",
@@ -8423,6 +8435,12 @@
    "type": "indexed-grids/heatmap-records/temporal-heatmap"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-grids/indexed-table/hierarchical-index-table"
+  },
+  {
    "engine": "echarts",
    "examples": 1,
    "route": "example",
@@ -8431,7 +8449,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-grids/indexed-table/typed-data-table"
   },
   {
@@ -8551,8 +8569,14 @@
   {
    "engine": "mermaid",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/event-model/event-model"
+  },
+  {
+   "engine": "echarts",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/hash-ring/consistent-hash-ring"
   },
   {
    "engine": "graphviz",
@@ -8587,7 +8611,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/railroad/railroad-grammar"
   },
   {
@@ -8599,7 +8623,7 @@
   {
    "engine": "plantuml",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "role-structured/railroad/railroad-regex"
   },
   {
@@ -8625,6 +8649,12 @@
    "examples": 3,
    "route": "recipe",
    "type": "role-structured/venn/venn-membership-regions"
+  },
+  {
+   "engine": "mermaid",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/venn/venn-weighted-overlap"
   },
   {
    "engine": "mermaid",
@@ -8701,7 +8731,7 @@
   {
    "engine": "echarts",
    "examples": 5,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/hierarchy-layout/radial-hierarchy"
   },
   {
@@ -8709,6 +8739,12 @@
    "examples": 2,
    "route": "example",
    "type": "trees/hierarchy-layout/radial-hierarchy"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
   },
   {
    "engine": "mermaid",
@@ -8731,7 +8767,7 @@
   {
    "engine": "plantuml",
    "examples": 7,
-   "route": "example",
+   "route": "recipe",
    "type": "trees/structured-data-tree/structured-data-inspection"
   },
   {
@@ -8827,7 +8863,7 @@
   {
    "engine": "mermaid",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/architecture/architecture-topology"
   },
   {
@@ -8881,7 +8917,7 @@
   {
    "engine": "plantuml",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/component-diagram/typed-component-network"
   },
   {
@@ -8917,7 +8953,7 @@
   {
    "engine": "echarts",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/flow-network/chord-flow"
   },
   {
@@ -9055,7 +9091,7 @@
   {
    "engine": "graphviz",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/network/styled-network"
   },
   {
@@ -9087,6 +9123,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "graphs/schematic-route/positioned-routes"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/schematic-route/weighted-schematic-routes"
   },
   {
    "engine": "echarts",
@@ -9195,6 +9237,18 @@
    "examples": 3,
    "route": "recipe",
    "type": "graphs/workflow/control-flow"
+  },
+  {
+   "engine": "mermaid",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/process-chain"
+  },
+  {
+   "engine": "graphviz",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/process-chain"
   },
   {
    "engine": "mermaid",
@@ -9447,6 +9501,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "fields/planar-path/planar-route-paths"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "fields/planar-region/planar-region-map"
   },
   {
    "engine": "vega-lite",

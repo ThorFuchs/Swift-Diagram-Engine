@@ -8,7 +8,7 @@ import Testing
     let catalog: Catalog
 
     init() throws {
-        catalog = try Catalog.bundled()
+        catalog = try bundled.get()
     }
 
     static let interval = #"{"interval":"confidence","level":0.9,"reference":0,"unit":"m"}"#

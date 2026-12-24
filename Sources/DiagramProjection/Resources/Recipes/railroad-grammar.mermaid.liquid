@@ -1,0 +1,25 @@
+{%- comment -%}
+role-structured/railroad/railroad-grammar → Mermaid railroad diagram.
+Every part is a call around its own parts; a sequence of one part is that part.
+{%- endcomment -%}
+railroad-beta
+{%- assign rows = data | walk -%}
+{%- for row in rows -%}
+    {%- if row.visit == "enter" -%}
+        {%- unless row.first or row.kind == "rule" %}, {% endunless -%}
+        {%- case row.kind -%}
+          {%- when "rule" %}
+    {{ row.text }} = sequence(
+          {%- when "sequence", "choice" -%}{{ row.kind }}(
+          {%- when "terminal" -%}terminal("{{ row.text | mermaid_text }}"
+          {%- when "reference" -%}nonterminal("{{ row.text | mermaid_text }}"
+          {%- else -%}{{ row.kind }}(sequence(
+        {%- endcase -%}
+    {%- else -%}
+        {%- case row.kind -%}
+          {%- when "rule" -%});
+          {%- when "optional", "zeroOrMore", "oneOrMore" -%}))
+          {%- else -%})
+        {%- endcase -%}
+    {%- endif -%}
+{%- endfor %}

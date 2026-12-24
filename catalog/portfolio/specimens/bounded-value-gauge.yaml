@@ -1,0 +1,124 @@
+schemaVersion: 0.1.0
+id: bounded-value-gauge
+group: keyed-measures
+family: gauge
+name: Bounded Value Gauge
+status: draft
+semantics:
+  purpose: Show one value within the range it can have.
+  relations:
+  - The one row is the value.
+  - Without zones, the scale is filled up to the value.
+  recommendWhen:
+  - One current value matters, such as a pressure.
+  avoidWhen:
+  - Values are compared; use bars.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - label
+      - value
+      properties:
+        label:
+          type: string
+          description: What is measured.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        value:
+          type: number
+          description: The value.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - minimum
+    - maximum
+    - unit
+    properties:
+      minimum:
+        type: number
+        description: Where the scale starts.
+      maximum:
+        type: number
+        description: Where the scale ends.
+      unit:
+        type: string
+        description: The unit of the value and the scale.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+      zones:
+        type: array
+        description: Zones of the scale, one after another from the start.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - upTo
+          properties:
+            upTo:
+              type: number
+              description: Where the zone ends; the next one starts there.
+        minItems: 1
+        maxItems: 6
+  constraints:
+  - The scale ends above its start, and the value is on it.
+  - Zones end one after another on the scale, the last one at its end.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Outer height in points.
+        minimum: 1
+        maximum: 8192
+        default: 360
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: keyed-measures
+  domainPolicy: closed
+  normalizedWire: List<Record<label, value>>
+  requiredRoles:
+  - label
+  - value
+  reason: One value and its range.
+  status: proposed-not-admitted
+implementation:
+  engine: echarts
+  apiVersion: 0.3.0
+  recipeGroupCandidate: bounded-value-gauge
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - label: Boiler pressure
+    value: 1.8
+  context:
+    minimum: 0
+    maximum: 4
+    unit: bar
+    zones:
+    - upTo: 1
+    - upTo: 2.5
+    - upTo: 4
+  parameters: {}
+  notes:
+  - Illustrative reading.

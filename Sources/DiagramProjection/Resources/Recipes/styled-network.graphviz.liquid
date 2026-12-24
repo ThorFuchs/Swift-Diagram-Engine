@@ -1,0 +1,36 @@
+{%- comment -%}
+graphs/network/styled-network → Graphviz dot.
+The legend is a table of its own below the network.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- assign kinds = context.kinds | map: "kind" -%}
+{%- assign link = "->" -%}
+{%- if context.directed == false %}{% assign link = "--" %}{% endif -%}
+{% if context.directed == false %}graph{% else %}digraph{% endif %} {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=ellipse]
+{%- for name in names %}
+    {%- assign node = context.nodes | where: "node", name | first %}
+    {{ name | alias: "n", names }} [label={{ name | dot_string }}{% if node.shape %}, shape={{ node.shape }}{% endif %}]
+{%- endfor %}
+{%- for row in data %}
+    {%- assign kind = context.kinds | where: "kind", row.kind | first -%}
+    {%- for name in kinds %}{% if name == row.kind %}{% assign place = forloop.index0 | modulo: style.palette.size %}{% endif %}{% endfor %}
+    {{ row.source | alias: "n", names }} {{ link }} {{ row.target | alias: "n", names }} [style={{ kind.line }}, color="{{ style.palette[place] }}"]
+{%- endfor %}
+{%- if parameters.showLegend %}
+    labelloc=b
+    label=<<TABLE BORDER="0" CELLSPACING="4"><TR>
+    {%- for kind in context.kinds -%}
+        {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+        {%- case kind.line -%}
+          {%- when "solid" %}{% assign mark = "———" -%}
+          {%- when "dashed" %}{% assign mark = "– – –" -%}
+          {%- when "dotted" %}{% assign mark = "·····" -%}
+          {%- else %}{% assign mark = "━━━" -%}
+        {%- endcase -%}
+        <TD><FONT COLOR="{{ style.palette[place] }}">{{ mark }}</FONT> {{ kind.kind | escape }}</TD>
+    {%- endfor -%}
+    </TR></TABLE>>
+{%- endif %}
+}

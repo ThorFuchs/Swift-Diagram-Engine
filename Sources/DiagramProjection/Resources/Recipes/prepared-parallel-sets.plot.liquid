@@ -82,7 +82,7 @@ one, the bands follow the order of the first stage. A band is as wide at every s
   "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}},
   "caption": {% capture text %}Width of a band: {{ context.weightUnit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
   "marks": [
-    {"mark": "areaY", "data": {{ bands }}, "options": {"x": "stage", "y1": "lower", "y2": "upper", "z": "path", "fill": "origin", "fillOpacity": 0.55, "curve": "bump-x", "stroke": {{ style.background | to_json }}, "strokeWidth": 0.5}},
+    {"mark": "areaY", "data": {{ bands }}, "options": {"x": "stage", "y1": "lower", "y2": "upper", "z": "path", "fill": {"value": "origin", "scale": "color"}, "fillOpacity": 0.55, "curve": "bump-x", "stroke": {{ style.background | to_json }}, "strokeWidth": 0.5}},
     {"mark": "rect", "data": {{ bars }}, "options": {"x1": "from", "x2": "to", "y1": "lower", "y2": "upper", "fill": {{ style.labelColor | to_json }}}},
     {"mark": "text", "data": {{ bars }}, "options": {"filter": "inner", "x": "to", "y": "middle", "text": "label", "textAnchor": "start", "dx": 6, "lineWidth": {{ across | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},
     {"mark": "text", "data": {{ bars }}, "options": {"filter": "outer", "x": "from", "y": "middle", "text": "label", "textAnchor": "end", "dx": -6, "lineWidth": {{ across | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},

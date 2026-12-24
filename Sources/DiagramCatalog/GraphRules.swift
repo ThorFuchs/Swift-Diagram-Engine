@@ -34,7 +34,7 @@ extension SemanticRules {
         var first: [[String?]: Int] = [:]
         var found: [SemanticDiagnostic] = []
         for (index, row) in rows.enumerated() {
-            let key = fields.map { row[$0]?.stringValue }
+            let key = fields.map { row[$0]?.stringValue ?? row[$0]?.numberValue.map { format($0 + 0) } }
             guard key[0] != nil else { continue }
             if let earlier = first[key] {
                 found.append(SemanticDiagnostic(

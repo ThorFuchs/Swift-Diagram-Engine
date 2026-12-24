@@ -145,7 +145,9 @@ public enum SemanticRules {
             ?? mapFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
             ?? sampleFindings(specimen.id, rows: data.arrayValue ?? [], context: context, parameters: parameters)
             ?? flowFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
-            ?? chartFindings(specimen.id, rows: data.arrayValue ?? [], context: context) {
+            ?? chartFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
+            ?? notationFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
+            ?? gaugeFindings(specimen.id, rows: data.arrayValue ?? [], context: context) {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }
         guard let rule = grid(for: specimen) else {

@@ -8,7 +8,7 @@ import Testing
     let catalog: Catalog
 
     init() throws {
-        catalog = try Catalog.bundled()
+        catalog = try bundled.get()
     }
 
     static let grid = #"{"x":0,"y":0,"value":1},{"x":1,"y":0,"value":2},{"x":0,"y":1,"value":3}"#

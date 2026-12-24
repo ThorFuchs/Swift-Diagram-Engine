@@ -8,7 +8,7 @@ import Testing
     let catalog: Catalog
 
     init() throws {
-        catalog = try Catalog.bundled()
+        catalog = try bundled.get()
     }
 
     func findings(_ id: String, _ data: JSONValue, _ context: String = "") throws -> [SemanticDiagnostic] {

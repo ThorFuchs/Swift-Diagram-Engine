@@ -8,7 +8,7 @@ import Testing
     let catalog: Catalog
 
     init() throws {
-        catalog = try Catalog.bundled()
+        catalog = try bundled.get()
     }
 
     func check(_ edges: [(Double, Double)]) throws -> SemanticCheck {

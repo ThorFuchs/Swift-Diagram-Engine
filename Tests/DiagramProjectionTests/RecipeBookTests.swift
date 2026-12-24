@@ -91,6 +91,15 @@ private let shared = Result { try Projector.bundled() }
         "venn-membership-regions": ["mermaid"],
         "wardley-map": ["mermaid"],
         "work-breakdown": ["plantuml"],
+        "architecture-topology": ["mermaid"],
+        "event-model": ["mermaid"],
+        "process-chain": ["graphviz", "mermaid"],
+        "railroad-grammar": ["mermaid"],
+        "railroad-regex": ["plantuml"],
+        "structured-data-inspection": ["plantuml"],
+        "styled-network": ["graphviz"],
+        "typed-component-network": ["plantuml"],
+        "venn-weighted-overlap": ["mermaid"],
     ]
 
     /// Maps, drawn by Observable Plot; Cartography adds coasts and borders.
@@ -111,7 +120,7 @@ private let shared = Result { try Projector.bundled() }
         "region-choropleth": ["plot"],
     ]
 
-    /// Observations, samples, sets and flows.
+    /// Observations, samples, sets, flows, gauges, tables and plans.
     static let sampleRecipes: [String: [String]] = [
         "beeswarm": ["plot"],
         "bivariate-density-contours": ["plot"],
@@ -135,6 +144,19 @@ private let shared = Result { try Projector.bundled() }
         "stratified-regression": ["plot"],
         "weighted-density-contours": ["plot"],
         "wiggle-streamgraph": ["plot"],
+        "bounded-value-gauge": ["echarts"],
+        "chord-flow": ["echarts"],
+        "concentric-progress-rings": ["echarts"],
+        "consistent-hash-ring": ["echarts"],
+        "hierarchical-index-table": ["plot"],
+        "liquid-fill-gauge": ["antv-g2"],
+        "planar-region-map": ["plot"],
+        "proportional-tile-composition": ["echarts"],
+        "radial-hierarchy": ["echarts"],
+        "regression-with-marginals": ["plot"],
+        "typed-data-table": ["plot"],
+        "weighted-packed-containment": ["plot"],
+        "weighted-schematic-routes": ["plot"],
     ]
 
     static var cases: [(String, String)] {

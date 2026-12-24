@@ -9,7 +9,7 @@ import Testing
     let catalog: Catalog
 
     init() throws {
-        catalog = try Catalog.bundled()
+        catalog = try bundled.get()
     }
 
     func kinds(_ id: String, _ data: String?, context: String? = nil, parameters: String? = nil) throws -> [Kind] {

@@ -59,9 +59,9 @@ One line per route through its points in their order. Plot joins them along grea
     {%- if context.outlines %}
     {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
     {%- endif %}
-    {"mark": "line", "data": {{ points | to_json }}, "options": {"x": "lon", "y": "lat", "z": "route", "stroke": "route", "strokeWidth": 2.5}},
+    {"mark": "line", "data": {{ points | to_json }}, "options": {"x": "lon", "y": "lat", "z": "route", "stroke": {"value": "route", "scale": "color"}, "strokeWidth": 2.5}},
     {%- if parameters.showWaypoints %}
-    {"mark": "dot", "data": {{ points | to_json }}, "options": {"x": "lon", "y": "lat", "r": 3.5, "fill": {{ style.background | to_json }}, "stroke": "route", "strokeWidth": 2}},
+    {"mark": "dot", "data": {{ points | to_json }}, "options": {"x": "lon", "y": "lat", "r": 3.5, "fill": {{ style.background | to_json }}, "stroke": {"value": "route", "scale": "color"}, "strokeWidth": 2}},
     {%- endif %}
     {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
   ]

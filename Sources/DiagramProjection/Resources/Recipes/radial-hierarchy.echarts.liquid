@@ -1,0 +1,33 @@
+{%- comment -%}
+trees/hierarchy-layout/radial-hierarchy → ECharts 6 option.
+Nested slices from the top, clockwise in the order of the rows. A slice too narrow for its name stays without one.
+{%- endcomment -%}
+{%- assign rows = data | walk -%}
+{%- assign levels = data | outline | map: "depth" | sort | last | plus: 1 -%}
+{%- assign ring = parameters.width | at_most: parameters.height | times: 0.43 | divided_by: levels | minus: 2 | at_least: 12 | round -%}
+{%- assign place = -1 -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "title": {"text": {{ context.unit | to_json }}, "left": 12, "bottom": 6, "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": 11, "fontWeight": "normal", "width": {{ parameters.width | minus: 24 | at_least: 1 }}, "overflow": "truncate", "ellipsis": "…"}},
+  "series": [
+    {
+      "type": "sunburst", "radius": ["8%", "94%"], "center": ["50%", "50%"], "sort": null, "nodeClick": false, "startAngle": 90,
+      "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": 2},
+      "label": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "textBorderColor": {{ style.background | to_json }}, "textBorderWidth": 3, "show": {% if ring < 40 %}false{% else %}true{% endif %}, "minAngle": 9, "overflow": "truncate", "ellipsis": "…", "width": {{ ring }}},
+      "data": [
+      {%- for row in rows -%}
+        {%- if row.visit == "enter" -%}
+          {%- unless row.first %}, {% endunless -%}
+          {%- unless row.parent %}{% assign place = place | plus: 1 | modulo: style.palette.size %}{% endunless -%}
+          {"name": {{ row.node | to_json }}, "itemStyle": {"color": {{ style.palette[place] | to_json }}}{% if row.value %}, "value": {{ row.value }}{% else %}, "children": [{% endif %}
+        {%- else -%}
+          {% unless row.value %}]{% endunless %}}
+        {%- endif -%}
+      {%- endfor -%}
+      ]
+    }
+  ]
+}

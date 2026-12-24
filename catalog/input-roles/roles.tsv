@@ -6,6 +6,11 @@ arc-network	a	layout	ordinal
 arc-network	b	layout	ordinal		
 arc-network	source	dimension	nominal		
 arc-network	target	dimension	nominal		
+architecture-topology	arrow	dimension	nominal		
+architecture-topology	source	dimension	nominal		
+architecture-topology	sourceSide	dimension	nominal		
+architecture-topology	target	dimension	nominal		
+architecture-topology	targetSide	dimension	nominal		
 barcode-distribution	group	dimension	nominal		
 barcode-distribution	value	measure	quantitative	unit	
 beeswarm	group	dimension	nominal		
@@ -26,6 +31,8 @@ block-layout	shape	dimension	nominal
 block-layout	span	layout	quantitative		
 bounded-observation-zones	x	dimension	quantitative		
 bounded-observation-zones	y	measure	quantitative		
+bounded-value-gauge	label	dimension	nominal		
+bounded-value-gauge	value	measure	quantitative	unit	
 c4-container	label	dimension	nominal		
 c4-container	source	dimension	nominal		
 c4-container	target	dimension	nominal		
@@ -90,6 +97,9 @@ category-range-comparison	value	measure	quantitative	unit
 centered-streamgraph	series	dimension	nominal		
 centered-streamgraph	value	measure	quantitative	unit	
 centered-streamgraph	x	dimension	quantitative		
+chord-flow	source	dimension	nominal		
+chord-flow	target	dimension	nominal		
+chord-flow	value	measure	quantitative	unit	
 circular-network	label	dimension	nominal		
 circular-network	source	dimension	nominal		
 circular-network	target	dimension	nominal		
@@ -146,6 +156,9 @@ commit-history	tag	dimension	nominal
 component-interface	component	dimension	nominal		
 component-interface	interface	dimension	nominal		
 component-interface	role	dimension	nominal		
+concentric-progress-rings	category	dimension	nominal		
+concentric-progress-rings	maximum	measure	quantitative		
+concentric-progress-rings	value	measure	quantitative		
 concentric-ring-composition	category	dimension	nominal		
 concentric-ring-composition	ring	dimension	nominal		
 concentric-ring-composition	value	measure	quantitative	unit	
@@ -154,6 +167,8 @@ connected-scatter	x	measure	quantitative	xUnit
 connected-scatter	y	measure	quantitative	yUnit	
 consecutive-period-change	period	dimension	ordinal		
 consecutive-period-change	value	measure	quantitative	unit	
+consistent-hash-ring	key	dimension	nominal		
+consistent-hash-ring	position	dimension	quantitative		
 continuous-grid-heatmap	value	measure	quantitative	valueUnit	
 continuous-grid-heatmap	x1	dimension	quantitative	xUnit	
 continuous-grid-heatmap	x2	dimension	quantitative	xUnit	
@@ -219,6 +234,11 @@ entity-relationship	type	dimension	nominal
 entity-relationship-chen	attribute	dimension	nominal		
 entity-relationship-chen	kind	dimension	nominal		
 entity-relationship-chen	owner	dimension	nominal		
+event-model	after	dimension	nominal		
+event-model	kind	dimension	nominal		
+event-model	name	dimension	nominal		
+event-model	step	dimension	ordinal		
+event-model	stream	dimension	nominal		
 faceted-area-series	panel	dimension	nominal		
 faceted-area-series	x	dimension	quantitative		
 faceted-area-series	y	measure	quantitative	unit	
@@ -321,6 +341,11 @@ hexbin-count	x	measure	quantitative	xUnit
 hexbin-count	y	measure	quantitative	yUnit	
 hexbin-size	x	measure	quantitative	xUnit	
 hexbin-size	y	measure	quantitative	yUnit	
+hierarchical-index-table	column	dimension	nominal		
+hierarchical-index-table	columnGroup	dimension	nominal		
+hierarchical-index-table	row	dimension	nominal		
+hierarchical-index-table	rowGroup	dimension	nominal		
+hierarchical-index-table	value	measure	quantitative	unit	
 horizontal-ranked-bar	category	dimension	nominal		categoryOrder
 horizontal-ranked-bar	value	measure	quantitative	unit	
 horizontal-stacked-composition	category	dimension	nominal		
@@ -367,6 +392,8 @@ linked-data-structure	field	dimension	nominal
 linked-data-structure	node	dimension	nominal		
 linked-data-structure	target	dimension	nominal		
 linked-data-structure	value	dimension	nominal		
+liquid-fill-gauge	label	dimension	nominal		
+liquid-fill-gauge	value	measure	quantitative	unit	
 lollipop-comparison	category	dimension	nominal		
 lollipop-comparison	value	measure	quantitative	unit	
 marimekko	component	dimension	nominal		
@@ -445,6 +472,8 @@ parallel-coordinate-profile	entity	dimension	nominal
 parallel-coordinate-profile	normalized	measure	quantitative		
 pictorial-magnitude-bar	category	dimension	nominal		
 pictorial-magnitude-bar	value	measure	quantitative	unit	
+planar-region-map	region	dimension	nominal		
+planar-region-map	value	measure	quantitative	unit	
 planar-route-paths	route	dimension	nominal		
 planar-route-paths	sequence	dimension	ordinal		
 planar-route-paths	x	geometry	quantitative		
@@ -514,6 +543,9 @@ prepared-treemap	x0	layout	quantitative
 prepared-treemap	x1	layout	quantitative		
 prepared-treemap	y0	layout	quantitative		
 prepared-treemap	y1	layout	quantitative		
+process-chain	after	dimension	nominal		
+process-chain	owner	dimension	nominal		
+process-chain	step	dimension	nominal		
 projected-voronoi-map	lat	geometry	quantitative		
 projected-voronoi-map	lon	geometry	quantitative		
 projected-voronoi-map	site	dimension	nominal		
@@ -524,6 +556,8 @@ proportional-symbol-map	label	dimension	nominal
 proportional-symbol-map	lat	geometry	quantitative		
 proportional-symbol-map	lon	geometry	quantitative		
 proportional-symbol-map	magnitude	measure	quantitative	unit	
+proportional-tile-composition	category	dimension	nominal		
+proportional-tile-composition	value	measure	quantitative	unit	
 quadrant-reference-scatter	group	dimension	nominal		
 quadrant-reference-scatter	x	measure	quantitative	xUnit	
 quadrant-reference-scatter	y	measure	quantitative	yUnit	
@@ -533,6 +567,9 @@ quantile-quantile	y	measure	quantitative	unit
 radar-profile	axis	dimension	ordinal		
 radar-profile	series	dimension	nominal		
 radar-profile	value	measure	quantitative		
+radial-hierarchy	node	dimension	nominal		
+radial-hierarchy	parent	dimension	nominal		
+radial-hierarchy	value	measure	quantitative	unit	
 radial-network	label	dimension	nominal		
 radial-network	source	dimension	nominal		
 radial-network	target	dimension	nominal		
@@ -546,6 +583,12 @@ radial-rose-area	sector	dimension	ordinal
 radial-rose-area	value	measure	quantitative	unit	
 radial-seasonal-bars	phase	dimension	ordinal		
 radial-seasonal-bars	value	measure	quantitative	unit	
+railroad-grammar	kind	dimension	nominal		
+railroad-grammar	node	dimension	nominal		
+railroad-grammar	parent	dimension	nominal		
+railroad-grammar	text	dimension	nominal		
+railroad-regex	name	dimension	nominal		
+railroad-regex	pattern	dimension	nominal		
 raincloud-distribution	group	dimension	nominal		
 raincloud-distribution	value	measure	quantitative	unit	
 rank-bump-series	entity	dimension	nominal		
@@ -574,6 +617,8 @@ region-choropleth	region	dimension	nominal
 region-choropleth	value	measure	quantitative	unit	
 regression-interval-scatter	x	measure	quantitative	xUnit	
 regression-interval-scatter	y	measure	quantitative	yUnit	
+regression-with-marginals	x	measure	quantitative	xUnit	
+regression-with-marginals	y	measure	quantitative	yUnit	
 relative-frequency-histogram	fraction	measure	quantitative		
 relative-frequency-histogram	group	dimension	nominal		
 relative-frequency-histogram	hi	dimension	quantitative	unit	
@@ -667,6 +712,14 @@ stem-and-leaf	stem	dimension	ordinal
 stratified-regression	group	dimension	nominal		
 stratified-regression	x	measure	quantitative	xUnit	
 stratified-regression	y	measure	quantitative	yUnit	
+structured-data-inspection	key	dimension	nominal		
+structured-data-inspection	kind	dimension	nominal		
+structured-data-inspection	node	dimension	nominal		
+structured-data-inspection	parent	dimension	nominal		
+structured-data-inspection	value	measure	nominal		
+styled-network	kind	dimension	nominal		kinds
+styled-network	source	dimension	nominal		
+styled-network	target	dimension	nominal		
 swimlane-process	label	dimension	nominal		
 swimlane-process	source	dimension	nominal		
 swimlane-process	target	dimension	nominal		
@@ -698,6 +751,11 @@ tournament-bracket	next	dimension	nominal
 tournament-bracket	score	dimension	nominal		
 tournament-bracket	second	dimension	nominal		
 tournament-bracket	winner	dimension	nominal		
+typed-component-network	label	dimension	nominal		
+typed-component-network	source	dimension	nominal		
+typed-component-network	target	dimension	nominal		
+typed-component-network	type	dimension	nominal		
+typed-data-table	cells	measure	nominal		
 typography.geometry.glyph-anatomy	font	asset			
 typography.geometry.glyph-anatomy	glyph	dimension	nominal		
 typography.repertoire.glyph-grid	font	asset			
@@ -730,6 +788,8 @@ vector-field	y	dimension	quantitative	yUnit
 venn-membership-regions	label	dimension	nominal		
 venn-membership-regions	sets	dimension	nominal		
 venn-membership-regions	size	measure	quantitative		
+venn-weighted-overlap	sets	dimension	nominal		
+venn-weighted-overlap	size	measure	quantitative	unit	
 vertical-category-column	category	dimension	nominal		categoryOrder
 vertical-category-column	value	measure	quantitative	unit	
 violin-density	density	measure	quantitative		
@@ -753,6 +813,13 @@ weighted-adjacency-matrix	weight	measure	quantitative	unit
 weighted-density-contours	weight	measure	quantitative	weightUnit	
 weighted-density-contours	x	measure	quantitative	xUnit	
 weighted-density-contours	y	measure	quantitative	yUnit	
+weighted-packed-containment	node	dimension	nominal		
+weighted-packed-containment	parent	dimension	nominal		
+weighted-packed-containment	value	measure	quantitative	unit	
+weighted-schematic-routes	route	dimension	nominal		
+weighted-schematic-routes	source	dimension	nominal		
+weighted-schematic-routes	target	dimension	nominal		
+weighted-schematic-routes	value	measure	quantitative	unit	
 weighted-series-path	weight	measure	quantitative		
 weighted-series-path	x	dimension	quantitative		
 weighted-series-path	y	measure	quantitative		

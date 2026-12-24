@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- 22 more diagram types take data: grammars and regular expressions as railroad
+  tracks, event models, data records, architectures, component networks, networks
+  with kinds of links, process chains, gauges, progress rings, tiles, tables with
+  typed or nested columns, hash rings, weighted Venn diagrams, sunbursts, packed
+  circles, chords, weighted routes, plans with regions, and a regression with its
+  marginal distributions. `liquid-fill-gauge` is the first recipe for AntV G2.
+- Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
+  drawn by Observable Plot in that colour instead of its colour in the legend.
+- Fixed: rows that repeat a number as their key, such as a letter twice at one
+  position of a sequence logo, are reported.
+- Recipes have the filters `walk`, `bins`, `decimals` and `pack`.
+
 ## 0.8.0 — 2026-12-24
 
 - Mermaid, PlantUML and Graphviz read `DiagramStyle.parts` of DiagramKit 0.3.3:

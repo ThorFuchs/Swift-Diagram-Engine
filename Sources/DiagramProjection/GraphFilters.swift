@@ -6,7 +6,7 @@ import Liquid
 /// in the data are free text; these filters keep them from being read as
 /// syntax.
 enum GraphFilters {
-    static let all = [mermaidText, c4Text, plantUMLText, dotString, alias, endpoints, outline]
+    static let all = [mermaidText, c4Text, plantUMLText, dotString, alias, endpoints, outline, walk]
 
     // MARK: Text
 
@@ -150,6 +150,29 @@ enum GraphFilters {
         while let (row, depth) = pending.popLast() {
             out.append(.object(LiquidObject(row.entries + [LiquidObject.Entry("depth", .integer(Int64(depth)))])))
             pending += (name(row["node"]).flatMap { children[$0] } ?? []).reversed().map { ($0, depth + 1) }
+        }
+        return .array(out)
+    }
+
+    /// `nodes | walk`: the rows of a tree as a notation with brackets writes
+    /// them. Every row comes twice, before its children with the `visit`
+    /// `enter` and after them with `leave`; `first` tells that no sibling came
+    /// before. Rows without a parent are at the top, siblings keep their order.
+    static let walk = LiquidFilter("walk") { value, _, _ in
+        func name(_ value: LiquidValue?) -> String? {
+            if case .string(let text)? = value { text } else { nil }
+        }
+        let children = Dictionary(grouping: rows(value), by: { name($0["parent"]) })
+        var out: [LiquidValue] = []
+        func visit(_ row: LiquidObject, _ step: String, first: Bool) {
+            out.append(.object(LiquidObject(row.entries + [LiquidObject.Entry("visit", .string(step)), LiquidObject.Entry("first", .bool(first))])))
+        }
+        var pending = (children[nil] ?? []).enumerated().reversed().map { ($1, $0 == 0, false) }
+        while let (row, first, seen) = pending.popLast() {
+            visit(row, seen ? "leave" : "enter", first: first)
+            if seen { continue }
+            pending.append((row, first, true))
+            pending += (name(row["node"]).flatMap { children[$0] } ?? []).enumerated().reversed().map { ($1, $0 == 0, false) }
         }
         return .array(out)
     }

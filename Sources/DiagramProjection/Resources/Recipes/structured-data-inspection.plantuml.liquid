@@ -1,0 +1,21 @@
+{%- comment -%}
+trees/structured-data-tree/structured-data-inspection → PlantUML JSON data.
+{%- endcomment -%}
+@startjson
+{% assign rows = data | walk -%}
+{%- for row in rows -%}
+    {%- if row.visit == "enter" -%}
+        {%- unless row.first %}, {% endunless -%}
+        {%- if row.key %}{{ row.key | plantuml_text | to_json }}: {% endif -%}
+        {%- case row.kind -%}
+          {%- when "object" -%}{
+          {%- when "list" -%}[
+          {%- else -%}
+            {%- assign quote = row.value | to_json | slice: 0 -%}
+            {%- if quote == '"' %}{{ row.value | plantuml_text | to_json }}{% else %}{{ row.value | to_json }}{% endif -%}
+        {%- endcase -%}
+    {%- elsif row.kind == "object" -%}}
+    {%- elsif row.kind == "list" -%}]
+    {%- endif -%}
+{%- endfor %}
+@endjson

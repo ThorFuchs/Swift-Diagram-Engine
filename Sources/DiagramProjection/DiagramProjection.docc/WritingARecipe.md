@@ -47,6 +47,7 @@ a name may hold any character:
 | `alias: "n", names` | a short id such as `n3` for the name at that place in `names` |
 | `endpoints` | every `source` and `target` of the rows once |
 | `outline` | the rows of a tree, each before its children, with its `depth` |
+| `walk` | the rows of a tree twice, before (`visit` is `enter`) and after (`leave`) their children |
 
 A recipe for a map works on rows with `lon` and `lat`, with edges, or with a
 GeoJSON `geometry`:
@@ -64,6 +65,11 @@ GeoJSON `geometry`:
 A list of numbers has two filters: `density: from, to, bandwidth` gives the rows `x` and
 `density` of a Gaussian estimate, and `quantile: share` the value below which that share lies.
 `letter: x0, x1, y0, y1` outlines a capital letter as a GeoJSON geometry that fills this box.
+`bins: 12` counts a list of numbers in about twelve bins with round borders, and `decimals: 2` writes a number with a
+comma between thousands. `pack: width, height` places the rows of a tree as circles in circles.
+
+In a Plot recipe, write a categorical colour as `{"value": "group", "scale": "color"}`. Plot takes a
+plain `"group"` for literal colours when every name is one, such as `Red` and `Blue`.
 
 In JSON sources, pass every value through `to_json`. It quotes and escapes, so a label with a
 quotation mark cannot break the source.

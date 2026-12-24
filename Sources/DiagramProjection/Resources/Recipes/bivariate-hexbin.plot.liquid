@@ -39,6 +39,19 @@ Hexagons whose area is the number of observations and whose colour is the most f
   {%- endif -%}
 {%- endfor -%}
 {%- assign legendHeight = legendRows | times: 33 | plus: 5 -%}
+{%- comment -%} Binning loses the scale of a colour, so that a class named Red would be drawn in red; the rows carry their colour. {%- endcomment -%}
+{%- capture rows -%}
+[{%- for row in data -%}
+  {%- for name in names -%}
+    {%- if name == row.class -%}
+      {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+      {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+      {"x": {{ row.x }}, "y": {{ row.y }}, "class": {{ row.class | to_json }}, "color": {{ style.palette[place] | mix: style.labelColor, share | to_json }}}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless forloop.last %}, {% endunless -%}
+{%- endfor -%}]
+{%- endcapture -%}
 {
   "width": {{ parameters.width }},
   "height": {% if parameters.showLegend %}{{ parameters.height | minus: legendHeight | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
@@ -50,6 +63,6 @@ Hexagons whose area is the number of observations and whose colour is the most f
   "r": {"range": [0, {{ parameters.binWidth | divided_by: 2.0 }}]},
   "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
   "marks": [
-    {"mark": "dot", "data": {{ data | to_json }}, "transform": {"hexbin": {"r": "count", "fill": "mode"}}, "options": {"x": "x", "y": "y", "binWidth": {{ parameters.binWidth }}, "fill": "class", "symbol": "hexagon", "stroke": {{ style.background | to_json }}}}
+    {"mark": "dot", "data": {{ rows }}, "transform": {"hexbin": {"r": "count", "fill": "mode"}}, "options": {"x": "x", "y": "y", "binWidth": {{ parameters.binWidth }}, "fill": "color", "symbol": "hexagon", "stroke": {{ style.background | to_json }}}}
   ]
 }

@@ -1,0 +1,73 @@
+{%- comment -%}
+graphs/schematic-route/weighted-schematic-routes → Observable Plot (Swift-Plot specification).
+Sections as straight lines between the stops, the widest 16 px; the wide ones lie below. One unit is as long to the right as
+upwards.
+{%- endcomment -%}
+{%- assign names = data | map: "route" | uniq -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture colors -%}
+[{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share | to_json }}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- comment -%} Swift-Plot wraps the legend at the width, 33 pt per row; 0.6 em per character. {%- endcomment -%}
+{%- assign legendRows = 1 -%}
+{%- assign used = 0 -%}
+{%- for name in names -%}
+  {%- assign item = name | size | times: style.fontSize | times: 0.6 | plus: 30 -%}
+  {%- assign used = used | plus: item -%}
+  {%- if used > parameters.width and forloop.first == false -%}
+    {%- assign legendRows = legendRows | plus: 1 -%}
+    {%- assign used = item -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign legendHeight = legendRows | times: 33 | plus: 5 -%}
+{%- assign xs = context.stops | map: "x" | sort -%}
+{%- assign ys = context.stops | map: "y" | sort -%}
+{%- comment -%} One unit is as long to the right as upwards; the drawing stands in the middle. {%- endcomment -%}
+{%- assign x0 = xs | first -%}
+{%- assign x1 = xs | last -%}
+{%- assign y0 = ys | first -%}
+{%- assign y1 = ys | last -%}
+{%- assign cut = 0 -%}
+{%- if parameters.showLegend %}{% assign cut = legendHeight %}{% endif -%}
+{%- assign cut = cut | plus: 20 -%}
+{%- assign room = parameters.width | minus: 96 | at_least: 1 -%}
+{%- assign rise = parameters.height | minus: cut | minus: 96 | at_least: 1 -%}
+{%- assign tall = y1 | minus: y0 | times: 1.0 | divided_by: rise -%}
+{%- assign unit = x1 | minus: x0 | times: 1.0 | divided_by: room | at_least: tall -%}
+{%- if unit == 0 %}{% assign unit = 1 %}{% endif -%}
+{%- assign xMiddle = x0 | plus: x1 | divided_by: 2.0 -%}
+{%- assign yMiddle = y0 | plus: y1 | divided_by: 2.0 -%}
+{%- assign xHalf = parameters.width | times: unit | divided_by: 2.0 -%}
+{%- assign yHalf = parameters.height | minus: cut | times: unit | divided_by: 2.0 -%}
+{%- assign most = data | map: "value" | sort | last -%}
+{%- assign sections = data | sort: "value" | reverse -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: cut | at_least: 1 }},
+  "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [{{ xMiddle | minus: xHalf }}, {{ xMiddle | plus: xHalf }}]},
+  "y": {"axis": null, "domain": [{{ yMiddle | minus: yHalf }}, {{ yMiddle | plus: yHalf }}]},
+  "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
+  "caption": {% capture text %}Width of a section: {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {%- for row in sections %}
+    {%- assign from = context.stops | where: "stop", row.source | first %}
+    {%- assign to = context.stops | where: "stop", row.target | first %}
+    {"mark": "link", "data": [{"route": {{ row.route | to_json }}}], "options": {"x1": {{ from.x }}, "y1": {{ from.y }}, "x2": {{ to.x }}, "y2": {{ to.y }}, "stroke": {"value": "route", "scale": "color"}, "strokeWidth": {{ row.value | times: 16.0 | divided_by: most | at_least: 1 | round: 2 }}, "strokeLinecap": "round"}},
+    {%- endfor %}
+    {"mark": "dot", "data": {{ context.stops | to_json }}, "options": {"x": "x", "y": "y", "r": 5, "fill": {{ style.background | to_json }}, "stroke": {{ style.labelColor | to_json }}, "strokeWidth": 2}},
+    {%- if parameters.showValues %}
+    {"mark": "text", "data": [{% for row in data %}{% assign from = context.stops | where: "stop", row.source | first %}{% assign to = context.stops | where: "stop", row.target | first %}{"x": {{ from.x | plus: to.x | divided_by: 2.0 }}, "y": {{ from.y | plus: to.y | divided_by: 2.0 }}, "text": {{ row.value | decimals | to_json }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"x": "x", "y": "y", "text": "text", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},
+    {%- endif %}
+    {"mark": "text", "data": {{ context.stops | to_json }}, "options": {"x": "x", "y": "y", "text": "stop", "dy": -18, "fontWeight": 600, "lineWidth": 10, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}}
+  ]
+}

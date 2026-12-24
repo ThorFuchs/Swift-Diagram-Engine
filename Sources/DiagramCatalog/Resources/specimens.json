@@ -42275,6 +42275,333 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, sourceSide, target, targetSide, arrow>>",
+    "primaryModel": "graphs",
+    "reason": "Links between services with their groups.",
+    "requiredRoles": [
+     "source",
+     "sourceSide",
+     "target",
+     "targetSide"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "groups": [
+      {
+       "group": "Photo service",
+       "icon": "cloud"
+      },
+      {
+       "group": "Storage",
+       "icon": "disk"
+      }
+     ],
+     "services": [
+      {
+       "icon": "internet",
+       "service": "Browser"
+      },
+      {
+       "group": "Photo service",
+       "icon": "server",
+       "service": "Gateway"
+      },
+      {
+       "group": "Photo service",
+       "icon": "server",
+       "service": "Upload"
+      },
+      {
+       "group": "Photo service",
+       "icon": "server",
+       "service": "Search"
+      },
+      {
+       "group": "Storage",
+       "icon": "disk",
+       "service": "Photos"
+      },
+      {
+       "group": "Storage",
+       "icon": "database",
+       "service": "Index"
+      }
+     ]
+    },
+    "data": [
+     {
+      "source": "Browser",
+      "sourceSide": "right",
+      "target": "Gateway",
+      "targetSide": "left"
+     },
+     {
+      "source": "Gateway",
+      "sourceSide": "right",
+      "target": "Upload",
+      "targetSide": "left"
+     },
+     {
+      "source": "Upload",
+      "sourceSide": "right",
+      "target": "Photos",
+      "targetSide": "left"
+     },
+     {
+      "source": "Upload",
+      "sourceSide": "bottom",
+      "target": "Search",
+      "targetSide": "top"
+     },
+     {
+      "arrow": "none",
+      "source": "Photos",
+      "sourceSide": "bottom",
+      "target": "Index",
+      "targetSide": "top"
+     }
+    ],
+    "notes": [
+     "Illustrative photo service."
+    ],
+    "parameters": {}
+   },
+   "family": "architecture",
+   "group": "graphs",
+   "id": "architecture-topology",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "architecture-topology",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A service and a group occur once.",
+     "Both ends of a connection are listed services, and they differ.",
+     "Every named group is listed and is not in itself.",
+     "A group has a service or another group."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "groups": {
+       "description": "The groups; one can be in another.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "group": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "icon": {
+          "description": "What it is.",
+          "enum": [
+           "cloud",
+           "database",
+           "disk",
+           "internet",
+           "server"
+          ],
+          "type": "string"
+         },
+         "parent": {
+          "description": "The group it is in.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "group"
+        ],
+        "type": "object"
+       },
+       "maxItems": 50,
+       "minItems": 1,
+       "type": "array"
+      },
+      "services": {
+       "description": "The services in any order.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "group": {
+          "description": "The group it is in.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "icon": {
+          "description": "What it is.",
+          "enum": [
+           "cloud",
+           "database",
+           "disk",
+           "internet",
+           "server"
+          ],
+          "type": "string"
+         },
+         "service": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "service"
+        ],
+        "type": "object"
+       },
+       "maxItems": 200,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "services"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "arrow": {
+        "description": "Where arrows are drawn; without it, at the end.",
+        "enum": [
+         "none",
+         "end",
+         "both"
+        ],
+        "type": "string"
+       },
+       "source": {
+        "description": "The service where the connection starts.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "sourceSide": {
+        "description": "The side it leaves from.",
+        "enum": [
+         "left",
+         "right",
+         "top",
+         "bottom"
+        ],
+        "type": "string"
+       },
+       "target": {
+        "description": "The service where it ends.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "targetSide": {
+        "description": "The side it arrives at.",
+        "enum": [
+         "left",
+         "right",
+         "top",
+         "bottom"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "sourceSide",
+       "target",
+       "targetSide"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "arrow",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sourceSide",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "targetSide",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Architecture Topology",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/architecture/architecture-topology",
+   "semantics": {
+    "avoidWhen": [
+     "Only the order of the steps matters; use a sequence."
+    ],
+    "purpose": "Show the services of a system, their groups and which side they are connected on.",
+    "recommendWhen": [
+     "The parts of a system and their boundaries matter."
+    ],
+    "relations": [
+     "One row is one connection.",
+     "The sides decide where services stand: what is connected on the right stands to the right."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/architecture-topology.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<block, label?, span?, gap?, shape?>>",
     "primaryModel": "graphs",
@@ -42691,6 +43018,198 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/bounded-observation-zones.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<label, value>>",
+    "primaryModel": "keyed-measures",
+    "reason": "One value and its range.",
+    "requiredRoles": [
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "maximum": 4,
+     "minimum": 0,
+     "unit": "bar",
+     "zones": [
+      {
+       "upTo": 1
+      },
+      {
+       "upTo": 2.5
+      },
+      {
+       "upTo": 4
+      }
+     ]
+    },
+    "data": [
+     {
+      "label": "Boiler pressure",
+      "value": 1.8
+     }
+    ],
+    "notes": [
+     "Illustrative reading."
+    ],
+    "parameters": {}
+   },
+   "family": "gauge",
+   "group": "keyed-measures",
+   "id": "bounded-value-gauge",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "bounded-value-gauge",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The scale ends above its start, and the value is on it.",
+     "Zones end one after another on the scale, the last one at its end."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "maximum": {
+       "description": "Where the scale ends.",
+       "type": "number"
+      },
+      "minimum": {
+       "description": "Where the scale starts.",
+       "type": "number"
+      },
+      "unit": {
+       "description": "The unit of the value and the scale.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "zones": {
+       "description": "Zones of the scale, one after another from the start.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "upTo": {
+          "description": "Where the zone ends; the next one starts there.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "upTo"
+        ],
+        "type": "object"
+       },
+       "maxItems": 6,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "minimum",
+      "maximum",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "What is measured.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The value.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Bounded Value Gauge",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "keyed-measures/gauge/bounded-value-gauge",
+   "semantics": {
+    "avoidWhen": [
+     "Values are compared; use bars."
+    ],
+    "purpose": "Show one value within the range it can have.",
+    "recommendWhen": [
+     "One current value matters, such as a pressure."
+    ],
+    "relations": [
+     "The one row is the value.",
+     "Without zones, the scale is filled up to the value."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/bounded-value-gauge.yaml",
    "status": "draft"
   },
   {
@@ -45803,6 +46322,219 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/calendar.year.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, value>>",
+    "primaryModel": "graphs",
+    "reason": "Weighted links between peers.",
+    "requiredRoles": [
+     "source",
+     "target",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "unit": "seed packets swapped"
+    },
+    "data": [
+     {
+      "source": "North",
+      "target": "East",
+      "value": 12
+     },
+     {
+      "source": "East",
+      "target": "North",
+      "value": 8
+     },
+     {
+      "source": "East",
+      "target": "South",
+      "value": 7
+     },
+     {
+      "source": "South",
+      "target": "West",
+      "value": 10
+     },
+     {
+      "source": "West",
+      "target": "North",
+      "value": 5
+     },
+     {
+      "source": "West",
+      "target": "South",
+      "value": 6
+     },
+     {
+      "source": "North",
+      "target": "South",
+      "value": 4
+     },
+     {
+      "source": "Centre",
+      "target": "North",
+      "value": 9
+     },
+     {
+      "source": "East",
+      "target": "Centre",
+      "value": 6
+     }
+    ],
+    "notes": [
+     "Illustrative gardens."
+    ],
+    "parameters": {}
+   },
+   "family": "flow-network",
+   "group": "graphs",
+   "id": "chord-flow",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "chord-flow",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A flow from one member to another has one row.",
+     "A flow joins two different members."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "source": {
+        "description": "Where it comes from.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "target": {
+        "description": "Where it goes.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "How much flows.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 500,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Chord Flow",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "values": "showValues",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showValues": {
+       "default": false,
+       "description": "Write how much a member gives and takes together.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/flow-network/chord-flow",
+   "semantics": {
+    "avoidWhen": [
+     "Flows run in one direction through stages; use a Sankey diagram."
+    ],
+    "purpose": "Show what flows between the members of a group, with all of them around a circle.",
+    "recommendWhen": [
+     "Everyone exchanges with everyone."
+    ],
+    "relations": [
+     "One row is one flow; the way back is another one.",
+     "A band is as wide as its value and has the colour of where it comes from."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/chord-flow.yaml",
    "status": "draft"
   },
   {
@@ -49376,6 +50108,168 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<category, value, maximum>>",
+    "primaryModel": "keyed-measures",
+    "reason": "Values with their own bounds.",
+    "requiredRoles": [
+     "category",
+     "value",
+     "maximum"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "category": "Steps",
+      "maximum": 10000,
+      "value": 7400
+     },
+     {
+      "category": "Water",
+      "maximum": 2,
+      "value": 1.5
+     },
+     {
+      "category": "Reading",
+      "maximum": 45,
+      "value": 20
+     }
+    ],
+    "notes": [
+     "Illustrative day."
+    ],
+    "parameters": {}
+   },
+   "family": "gauge",
+   "group": "keyed-measures",
+   "id": "concentric-progress-rings",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "concentric-progress-rings",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A category has one row.",
+     "No value is above its maximum."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "category": {
+        "description": "The goal.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "maximum": {
+        "description": "The goal in the same unit.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       "value": {
+        "description": "What is reached.",
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "category",
+       "value",
+       "maximum"
+      ],
+      "type": "object"
+     },
+     "maxItems": 8,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing divides each value by its maximum.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "maximum",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Concentric Progress Rings",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "keyed-measures/gauge/concentric-progress-rings",
+   "semantics": {
+    "avoidWhen": [
+     "Amounts are compared; use bars."
+    ],
+    "purpose": "Show how far several goals are reached, each on a ring of its own.",
+    "recommendWhen": [
+     "A few goals are followed together."
+    ],
+    "relations": [
+     "One row is one ring, the first one outside.",
+     "The length of a ring is the value as a share of its own maximum, so units can differ."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/concentric-progress-rings.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "ordered-numeric",
     "normalizedWire": "List<Record<period, value>>",
     "primaryModel": "indexed-series",
@@ -49530,6 +50424,232 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/consecutive-period-change.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<key, position>>",
+    "primaryModel": "role-structured",
+    "reason": "Keys and nodes on a cycle.",
+    "requiredRoles": [
+     "key",
+     "position"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "nodes": [
+      {
+       "node": "Node A",
+       "position": 60
+      },
+      {
+       "node": "Node B",
+       "position": 160
+      },
+      {
+       "node": "Node C",
+       "position": 235
+      },
+      {
+       "node": "Node A",
+       "position": 310
+      }
+     ],
+     "size": 360
+    },
+    "data": [
+     {
+      "key": "photo-17",
+      "position": 20
+     },
+     {
+      "key": "photo-42",
+      "position": 95
+     },
+     {
+      "key": "user-3",
+      "position": 130
+     },
+     {
+      "key": "user-8",
+      "position": 205
+     },
+     {
+      "key": "order-51",
+      "position": 250
+     },
+     {
+      "key": "order-77",
+      "position": 300
+     },
+     {
+      "key": "session-9",
+      "position": 345
+     }
+    ],
+    "notes": [
+     "Illustrative store of files."
+    ],
+    "parameters": {}
+   },
+   "family": "hash-ring",
+   "group": "role-structured",
+   "id": "consistent-hash-ring",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "consistent-hash-ring",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every position is below the size of the ring.",
+     "No two nodes stand in the same place.",
+     "A key occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "nodes": {
+       "description": "The nodes on the ring. A node can stand in several places.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "node": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "position": {
+          "description": "Its place on the ring.",
+          "minimum": 0,
+          "type": "number"
+         }
+        },
+        "required": [
+         "node",
+         "position"
+        ],
+        "type": "object"
+       },
+       "maxItems": 60,
+       "minItems": 1,
+       "type": "array"
+      },
+      "size": {
+       "description": "How many places the ring has; behind the last one comes 0.",
+       "exclusiveMinimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "size",
+      "nodes"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "key": {
+        "description": "The key.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "position": {
+        "description": "Its hash, a place on the ring.",
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "key",
+       "position"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing finds the node of each key.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "key",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Consistent Hash Ring",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names of the keys.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/hash-ring/consistent-hash-ring",
+   "semantics": {
+    "avoidWhen": [
+     "Only the number of keys per node matters; use bars."
+    ],
+    "purpose": "Show which node of a ring is responsible for which keys.",
+    "recommendWhen": [
+     "It is explained what moves when a node comes or goes."
+    ],
+    "relations": [
+     "One row is one key.",
+     "A key belongs to the next node clockwise, or to the node in its own place; an arc has the colour of the node it belongs to."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/consistent-hash-ring.yaml",
    "status": "draft"
   },
   {
@@ -51465,6 +52585,238 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/entity-relationship.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<step, kind, name, stream, after>>",
+    "primaryModel": "role-structured",
+    "reason": "Steps with their kind and what leads to them.",
+    "requiredRoles": [
+     "step",
+     "kind",
+     "name"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "kind": "screen",
+      "name": "BookingForm",
+      "step": 1,
+      "stream": "Guest"
+     },
+     {
+      "after": [
+       1
+      ],
+      "kind": "command",
+      "name": "ReserveTable",
+      "step": 2
+     },
+     {
+      "after": [
+       2
+      ],
+      "kind": "event",
+      "name": "TableReserved",
+      "step": 3,
+      "stream": "Booking"
+     },
+     {
+      "after": [
+       3
+      ],
+      "kind": "readModel",
+      "name": "TonightsBookings",
+      "step": 4
+     },
+     {
+      "after": [
+       4
+      ],
+      "kind": "screen",
+      "name": "HostStand",
+      "step": 5,
+      "stream": "Staff"
+     },
+     {
+      "after": [
+       5
+      ],
+      "kind": "command",
+      "name": "SeatGuests",
+      "step": 6
+     },
+     {
+      "after": [
+       6
+      ],
+      "kind": "event",
+      "name": "GuestsSeated",
+      "step": 7,
+      "stream": "Seating"
+     },
+     {
+      "after": [
+       7
+      ],
+      "kind": "readModel",
+      "name": "FreeTables",
+      "step": 8
+     }
+    ],
+    "notes": [
+     "Illustrative restaurant."
+    ],
+    "parameters": {}
+   },
+   "family": "event-model",
+   "group": "role-structured",
+   "id": "event-model",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "event-model",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A step has a number of its own, and the numbers rise.",
+     "A step follows only earlier ones.",
+     "A command follows a screen or a processor, an event a command, a view an event, a screen or a processor a view, and a processor also an event, where the steps before are named."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "after": {
+        "description": "The numbers of the steps that lead to it; without them, the step before.",
+        "items": {
+         "maximum": 999,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+       },
+       "kind": {
+        "description": "What the step is.",
+        "enum": [
+         "screen",
+         "command",
+         "event",
+         "readModel",
+         "processor"
+        ],
+        "type": "string"
+       },
+       "name": {
+        "description": "The name of the screen, command, event or view, written as one word such as `TableReserved`.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "type": "string"
+       },
+       "step": {
+        "description": "The number of the step.",
+        "maximum": 999,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "stream": {
+        "description": "The part it belongs to, written as one word: whose screen, or which stream of events.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "step",
+       "kind",
+       "name"
+      ],
+      "type": "object"
+     },
+     "maxItems": 999,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "after",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "stream",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Event Model",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/event-model/event-model",
+   "semantics": {
+    "avoidWhen": [
+     "Only the messages between parts matter; use a sequence."
+    ],
+    "purpose": "Show which command causes which event and who reads the result.",
+    "recommendWhen": [
+     "A system is planned along its events."
+    ],
+    "relations": [
+     "One row is one step in time.",
+     "Screens and processors stand above, commands and views in the middle and events below."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/event-model.yaml",
    "status": "draft"
   },
   {
@@ -53446,6 +54798,344 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<rowGroup, row, columnGroup, column, value>>",
+    "primaryModel": "indexed-grids",
+    "reason": "Values with nested row and column keys.",
+    "requiredRoles": [
+     "rowGroup",
+     "row",
+     "columnGroup",
+     "column",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "corner": "Region",
+     "unit": "pieces sold"
+    },
+    "data": [
+     {
+      "column": "Spring",
+      "columnGroup": "2024",
+      "row": "Bicycles",
+      "rowGroup": "North",
+      "value": 12
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2024",
+      "row": "Bicycles",
+      "rowGroup": "North",
+      "value": 18
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2025",
+      "row": "Bicycles",
+      "rowGroup": "North",
+      "value": 14
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2025",
+      "row": "Bicycles",
+      "rowGroup": "North",
+      "value": 21
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2024",
+      "row": "Helmets",
+      "rowGroup": "North",
+      "value": 30
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2024",
+      "row": "Helmets",
+      "rowGroup": "North",
+      "value": 41
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2025",
+      "row": "Helmets",
+      "rowGroup": "North",
+      "value": 35
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2025",
+      "row": "Helmets",
+      "rowGroup": "North",
+      "value": 44
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2024",
+      "row": "Bicycles",
+      "rowGroup": "South",
+      "value": 9
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2024",
+      "row": "Bicycles",
+      "rowGroup": "South",
+      "value": 15
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2025",
+      "row": "Bicycles",
+      "rowGroup": "South",
+      "value": 11
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2024",
+      "row": "Helmets",
+      "rowGroup": "South",
+      "value": 22
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2024",
+      "row": "Helmets",
+      "rowGroup": "South",
+      "value": 28
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2025",
+      "row": "Helmets",
+      "rowGroup": "South",
+      "value": 25
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2025",
+      "row": "Helmets",
+      "rowGroup": "South",
+      "value": 37
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2024",
+      "row": "Locks",
+      "rowGroup": "South",
+      "value": 8
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2024",
+      "row": "Locks",
+      "rowGroup": "South",
+      "value": 7
+     },
+     {
+      "column": "Spring",
+      "columnGroup": "2025",
+      "row": "Locks",
+      "rowGroup": "South",
+      "value": 12
+     },
+     {
+      "column": "Summer",
+      "columnGroup": "2025",
+      "row": "Locks",
+      "rowGroup": "South",
+      "value": 10
+     }
+    ],
+    "notes": [
+     "Illustrative shop."
+    ],
+    "parameters": {}
+   },
+   "family": "indexed-table",
+   "group": "indexed-grids",
+   "id": "hierarchical-index-table",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "hierarchical-index-table",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A cell has one row of data."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "corner": {
+       "description": "What the groups of the rows are, written in the corner.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "column": {
+        "description": "The column in its group.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "columnGroup": {
+        "description": "The group of the column.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "row": {
+        "description": "The row in its group.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "rowGroup": {
+        "description": "The group of the row.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The value.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "rowGroup",
+       "row",
+       "columnGroup",
+       "column",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1200,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "columnGroup",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "rowGroup",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Hierarchical Index Table",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "decimals": "decimals",
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "decimals": {
+       "description": "Digits after the point; without it, a number is written as it is.",
+       "maximum": 6,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-grids/indexed-table/hierarchical-index-table",
+   "semantics": {
+    "avoidWhen": [
+     "A pattern is to be seen; use a heatmap."
+    ],
+    "purpose": "Compare values across nested rows and columns.",
+    "recommendWhen": [
+     "Values are looked up by two nested keys."
+    ],
+    "relations": [
+     "One row of data is one cell; cells without one stay empty.",
+     "Groups, rows and columns stand in order of appearance."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/hierarchical-index-table.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "regular-grid",
     "normalizedWire": "Record<pixels>",
     "primaryModel": "color-design",
@@ -54433,6 +56123,176 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/linked-data-structure.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<label, value>>",
+    "primaryModel": "keyed-measures",
+    "reason": "One value and its maximum.",
+    "requiredRoles": [
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "maximum": 1000,
+     "unit": "litres"
+    },
+    "data": [
+     {
+      "label": "Rain tank",
+      "value": 640
+     }
+    ],
+    "notes": [
+     "Illustrative garden."
+    ],
+    "parameters": {}
+   },
+   "family": "gauge",
+   "group": "keyed-measures",
+   "id": "liquid-fill-gauge",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "antv-g2",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "liquid-fill-gauge",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The value is not above the maximum."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "maximum": {
+       "description": "What fits in.",
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "unit": {
+       "description": "The unit of both.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "maximum",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "What is filled.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "What is in it.",
+        "minimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing divides the value by the maximum.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Liquid Fill Gauge",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "shape": "shape",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "shape": {
+       "default": "circle",
+       "description": "What is filled.",
+       "enum": [
+        "circle",
+        "diamond",
+        "pin",
+        "rect",
+        "triangle"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "keyed-measures/gauge/liquid-fill-gauge",
+   "semantics": {
+    "avoidWhen": [
+     "The exact amount matters; use a bar."
+    ],
+    "purpose": "Show how full something is.",
+    "recommendWhen": [
+     "A tank, a budget or a battery fills or empties."
+    ],
+    "relations": [
+     "The one row is the value.",
+     "The level is the value as a share of the maximum."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/liquid-fill-gauge.yaml",
    "status": "draft"
   },
   {
@@ -56314,6 +58174,386 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<region, value>>",
+    "primaryModel": "fields",
+    "reason": "Values of regions with their outlines.",
+    "requiredRoles": [
+     "region",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "regions": [
+      {
+       "parts": [
+        [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          6.0,
+          0.0
+         ],
+         [
+          6.0,
+          2.0
+         ],
+         [
+          8.0,
+          2.0
+         ],
+         [
+          8.0,
+          3.0
+         ],
+         [
+          0.0,
+          3.0
+         ]
+        ]
+       ],
+       "region": "Hall"
+      },
+      {
+       "parts": [
+        [
+         [
+          6.0,
+          0.0
+         ],
+         [
+          10.0,
+          0.0
+         ],
+         [
+          10.0,
+          3.0
+         ],
+         [
+          8.0,
+          3.0
+         ],
+         [
+          8.0,
+          2.0
+         ],
+         [
+          6.0,
+          2.0
+         ]
+        ]
+       ],
+       "region": "Kitchen"
+      },
+      {
+       "parts": [
+        [
+         [
+          0.0,
+          3.0
+         ],
+         [
+          5.0,
+          3.0
+         ],
+         [
+          5.0,
+          7.0
+         ],
+         [
+          0.0,
+          7.0
+         ]
+        ]
+       ],
+       "region": "Studio"
+      },
+      {
+       "parts": [
+        [
+         [
+          5.0,
+          3.0
+         ],
+         [
+          10.0,
+          3.0
+         ],
+         [
+          10.0,
+          5.0
+         ],
+         [
+          5.0,
+          5.0
+         ]
+        ]
+       ],
+       "region": "Library"
+      },
+      {
+       "parts": [
+        [
+         [
+          5.0,
+          5.0
+         ],
+         [
+          10.0,
+          5.0
+         ],
+         [
+          10.0,
+          7.0
+         ],
+         [
+          5.0,
+          7.0
+         ]
+        ]
+       ],
+       "region": "Office"
+      },
+      {
+       "parts": [
+        [
+         [
+          10.0,
+          1.0
+         ],
+         [
+          13.0,
+          1.0
+         ],
+         [
+          13.0,
+          6.0
+         ],
+         [
+          10.0,
+          6.0
+         ]
+        ]
+       ],
+       "region": "Garden"
+      }
+     ],
+     "unit": "visits a week"
+    },
+    "data": [
+     {
+      "region": "Hall",
+      "value": 38
+     },
+     {
+      "region": "Kitchen",
+      "value": 21
+     },
+     {
+      "region": "Studio",
+      "value": 54
+     },
+     {
+      "region": "Library",
+      "value": 47
+     },
+     {
+      "region": "Office",
+      "value": 29
+     }
+    ],
+    "notes": [
+     "Illustrative community house."
+    ],
+    "parameters": {}
+   },
+   "family": "planar-region",
+   "group": "fields",
+   "id": "planar-region-map",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "planar-region-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A region of the plan occurs once, and so does a row for it.",
+     "Every row names a region of the plan.",
+     "The corners of a part enclose an area."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "regions": {
+       "description": "The regions of the plan. A later one covers the earlier ones.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "parts": {
+          "description": "The parts of the region.",
+          "items": {
+           "description": "The outline of a part: its corners in order, without repeating the first.",
+           "items": {
+            "description": "A corner: x to the right, y upwards.",
+            "items": {
+             "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+           },
+           "maxItems": 2000,
+           "minItems": 3,
+           "type": "array"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "type": "array"
+         },
+         "region": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "region",
+         "parts"
+        ],
+        "type": "object"
+       },
+       "maxItems": 500,
+       "minItems": 1,
+       "type": "array"
+      },
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "regions",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "region": {
+        "description": "The region.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "Its value.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "region",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 500,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Planar Region Map",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "legend": "showLegend",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names of the regions.",
+       "type": "boolean"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Explain the colours above the drawing.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "fields/planar-region/planar-region-map",
+   "semantics": {
+    "avoidWhen": [
+     "Regions lie on the earth; use a map."
+    ],
+    "purpose": "Show named regions of a plan, coloured by their value.",
+    "recommendWhen": [
+     "Places on a plan matter, such as rooms or seats."
+    ],
+    "relations": [
+     "One row is the value of one region.",
+     "Regions without a value are grey."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/planar-region-map.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<route, sequence, x, y>>",
     "primaryModel": "fields",
@@ -57366,6 +59606,595 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<step, after, owner>>",
+    "primaryModel": "graphs",
+    "reason": "Steps with the steps before them.",
+    "requiredRoles": [
+     "step"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "owner": "Office",
+      "step": "Collect wishes"
+     },
+     {
+      "after": [
+       "Collect wishes"
+      ],
+      "owner": "Office",
+      "step": "Choose a place"
+     },
+     {
+      "after": [
+       "Collect wishes"
+      ],
+      "owner": "Mira",
+      "step": "Ask the band"
+     },
+     {
+      "after": [
+       "Choose a place",
+       "Ask the band"
+      ],
+      "owner": "Office",
+      "step": "Send invitations"
+     },
+     {
+      "after": [
+       "Send invitations"
+      ],
+      "owner": "Tom",
+      "step": "Order food"
+     },
+     {
+      "after": [
+       "Choose a place"
+      ],
+      "owner": "Lena",
+      "step": "Decorate"
+     },
+     {
+      "after": [
+       "Order food",
+       "Decorate"
+      ],
+      "step": "Party"
+     }
+    ],
+    "notes": [
+     "Illustrative summer party."
+    ],
+    "parameters": {
+     "direction": "right"
+    }
+   },
+   "family": "workflow",
+   "group": "graphs",
+   "id": "process-chain",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "graphviz",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "process-chain",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A step occurs once.",
+     "Every step to wait for is a step of the rows.",
+     "No step waits for itself, also not through others."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "after": {
+        "description": "The steps that have to be finished first; the first steps have none.",
+        "items": {
+         "maxLength": 200,
+         "minLength": 1,
+         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+         "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+       },
+       "owner": {
+        "description": "Who does it.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "step": {
+        "description": "The step.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "step"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "after",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "owner",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Process Chain",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction",
+     "showOwner": "showOwner"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Where the drawing runs to.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      },
+      "showOwner": {
+       "default": true,
+       "description": "Write who does it below a step.",
+       "type": "boolean"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/workflow/process-chain",
+   "semantics": {
+    "avoidWhen": [
+     "There are decisions or loops; use a control flow."
+    ],
+    "purpose": "Show which steps of a process wait for which others.",
+    "recommendWhen": [
+     "Steps depend on each other."
+    ],
+    "relations": [
+     "One row is one step.",
+     "An arrow leads from a step to those that wait for it."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/process-chain.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<category, value>>",
+    "primaryModel": "keyed-measures",
+    "reason": "Additive parts of one whole.",
+    "requiredRoles": [
+     "category",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "unit": "Euro a month"
+    },
+    "data": [
+     {
+      "category": "Rent",
+      "value": 980
+     },
+     {
+      "category": "Food",
+      "value": 420
+     },
+     {
+      "category": "Travel",
+      "value": 260
+     },
+     {
+      "category": "Insurance",
+      "value": 180
+     },
+     {
+      "category": "Clothes",
+      "value": 90
+     },
+     {
+      "category": "Books",
+      "value": 70
+     }
+    ],
+    "notes": [
+     "Illustrative household."
+    ],
+    "parameters": {}
+   },
+   "family": "tile-composition",
+   "group": "keyed-measures",
+   "id": "proportional-tile-composition",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "proportional-tile-composition",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A category has one row."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "category": {
+        "description": "The part.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "How much it is.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "category",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 100,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Proportional Tile Composition",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "values": "showValues",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showValues": {
+       "default": true,
+       "description": "Write the value below the name.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "keyed-measures/tile-composition/proportional-tile-composition",
+   "semantics": {
+    "avoidWhen": [
+     "Small differences matter; use bars."
+    ],
+    "purpose": "Show the parts of a whole as tiles whose area is their share.",
+    "recommendWhen": [
+     "A whole has many parts of different size."
+    ],
+    "relations": [
+     "One row is one tile.",
+     "The tiles fill the drawing; their area is in proportion to the value."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/proportional-tile-composition.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<node, parent, value>>",
+    "primaryModel": "trees",
+    "reason": "A tree with additive leaves.",
+    "requiredRoles": [
+     "node"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "unit": "books lent"
+    },
+    "data": [
+     {
+      "node": "Fiction"
+     },
+     {
+      "node": "Crime",
+      "parent": "Fiction",
+      "value": 34
+     },
+     {
+      "node": "Fantasy",
+      "parent": "Fiction",
+      "value": 28
+     },
+     {
+      "node": "Poetry",
+      "parent": "Fiction",
+      "value": 9
+     },
+     {
+      "node": "Knowledge"
+     },
+     {
+      "node": "History",
+      "parent": "Knowledge",
+      "value": 22
+     },
+     {
+      "node": "Nature",
+      "parent": "Knowledge"
+     },
+     {
+      "node": "Birds",
+      "parent": "Nature",
+      "value": 8
+     },
+     {
+      "node": "Trees",
+      "parent": "Nature",
+      "value": 11
+     },
+     {
+      "node": "Children"
+     },
+     {
+      "node": "Picture books",
+      "parent": "Children",
+      "value": 26
+     },
+     {
+      "node": "Comics",
+      "parent": "Children",
+      "value": 17
+     }
+    ],
+    "notes": [
+     "Illustrative library."
+    ],
+    "parameters": {}
+   },
+   "family": "hierarchy-layout",
+   "group": "trees",
+   "id": "radial-hierarchy",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "radial-hierarchy",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every part has a name of its own, and its parent is a part.",
+     "A part without parts of its own has a value, and the others have none."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "node": {
+        "description": "The name of the part.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The part it belongs to; the parts of the inner ring have none.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "How much it is.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "node"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing adds up the parts.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Radial Hierarchy",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/hierarchy-layout/radial-hierarchy",
+   "semantics": {
+    "avoidWhen": [
+     "Small differences matter; use a tree of bars."
+    ],
+    "purpose": "Show how a whole divides into parts and those into smaller ones, as rings.",
+    "recommendWhen": [
+     "Shares on several levels matter."
+    ],
+    "relations": [
+     "One row is one part.",
+     "An angle is in proportion to the value; a part that has parts is as large as they are together."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/radial-hierarchy.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, label?>>",
     "primaryModel": "graphs",
     "reason": "Links around a declared centre.",
@@ -57911,6 +60740,393 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/radial-seasonal-bars.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<node, parent, kind, text>>",
+    "primaryModel": "role-structured",
+    "reason": "A tree of the parts of rules.",
+    "requiredRoles": [
+     "node",
+     "kind"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "kind": "rule",
+      "node": "quantity",
+      "text": "quantity"
+     },
+     {
+      "kind": "reference",
+      "node": "q1",
+      "parent": "quantity",
+      "text": "number"
+     },
+     {
+      "kind": "optional",
+      "node": "q2",
+      "parent": "quantity"
+     },
+     {
+      "kind": "reference",
+      "node": "q3",
+      "parent": "q2",
+      "text": "unit"
+     },
+     {
+      "kind": "reference",
+      "node": "q4",
+      "parent": "quantity",
+      "text": "ingredient"
+     },
+     {
+      "kind": "rule",
+      "node": "number",
+      "text": "number"
+     },
+     {
+      "kind": "choice",
+      "node": "n1",
+      "parent": "number"
+     },
+     {
+      "kind": "oneOrMore",
+      "node": "n2",
+      "parent": "n1"
+     },
+     {
+      "kind": "reference",
+      "node": "n3",
+      "parent": "n2",
+      "text": "digit"
+     },
+     {
+      "kind": "sequence",
+      "node": "n4",
+      "parent": "n1"
+     },
+     {
+      "kind": "reference",
+      "node": "n5",
+      "parent": "n4",
+      "text": "digit"
+     },
+     {
+      "kind": "terminal",
+      "node": "n6",
+      "parent": "n4",
+      "text": "/"
+     },
+     {
+      "kind": "reference",
+      "node": "n7",
+      "parent": "n4",
+      "text": "digit"
+     },
+     {
+      "kind": "rule",
+      "node": "unit",
+      "text": "unit"
+     },
+     {
+      "kind": "choice",
+      "node": "u1",
+      "parent": "unit"
+     },
+     {
+      "kind": "terminal",
+      "node": "u2",
+      "parent": "u1",
+      "text": "g"
+     },
+     {
+      "kind": "terminal",
+      "node": "u3",
+      "parent": "u1",
+      "text": "ml"
+     },
+     {
+      "kind": "terminal",
+      "node": "u4",
+      "parent": "u1",
+      "text": "cup"
+     }
+    ],
+    "notes": [
+     "Illustrative grammar of quantities in a recipe."
+    ],
+    "parameters": {}
+   },
+   "family": "railroad",
+   "group": "role-structured",
+   "id": "railroad-grammar",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "railroad-grammar",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every part has a name of its own, and its parent is a part.",
+     "A rule has no parent, and everything else has one.",
+     "A rule has a name of its own that starts with a letter and has only letters, digits, `-` and `_`.",
+     "A terminal and a reference have a text and no parts; the others have at least one part and, except for rules, no text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "description": "What the part is.",
+        "enum": [
+         "rule",
+         "sequence",
+         "choice",
+         "optional",
+         "zeroOrMore",
+         "oneOrMore",
+         "terminal",
+         "reference"
+        ],
+        "type": "string"
+       },
+       "node": {
+        "description": "A name for the part, only used by `parent`.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The part it belongs to; a rule has none.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "text": {
+        "description": "The name of a rule or of a reference, or the characters of a terminal.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "node",
+       "kind"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Railroad Grammar",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/railroad/railroad-grammar",
+   "semantics": {
+    "avoidWhen": [
+     "Only examples matter; show them."
+    ],
+    "purpose": "Show what a language allows as tracks that can be followed.",
+    "recommendWhen": [
+     "A notation or a file format is explained."
+    ],
+    "relations": [
+     "One row is one part of a rule.",
+     "The parts of a rule, a sequence, an option or a repetition follow each other in the order of the rows; those of a choice are alternatives."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/railroad-grammar.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<pattern, name>>",
+    "primaryModel": "role-structured",
+    "reason": "Ordered pieces of one expression.",
+    "requiredRoles": [
+     "pattern"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "name": "airline",
+      "pattern": "[A-Z]{2}"
+     },
+     {
+      "name": "flight",
+      "pattern": "\\d{3,4}"
+     },
+     {
+      "pattern": "-"
+     },
+     {
+      "name": "date",
+      "pattern": "\\d{2}[A-Z]{3}"
+     },
+     {
+      "pattern": "(/[FJWY])?"
+     }
+    ],
+    "notes": [
+     "Illustrative booking reference."
+    ],
+    "parameters": {}
+   },
+   "family": "railroad",
+   "group": "role-structured",
+   "id": "railroad-regex",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "railroad-regex",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The brackets and parentheses of a piece are closed in it.",
+     "A piece uses characters, classes, groups, alternatives and repetitions, but neither back references nor look-around.",
+     "A name occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "description": "What the piece stands for; it becomes a named group.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "type": "string"
+       },
+       "pattern": {
+        "description": "A piece of the expression, such as `[A-Z]{2}`.",
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "pattern"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "pattern",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Railroad Regular Expression",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/railroad/railroad-regex",
+   "semantics": {
+    "avoidWhen": [
+     "The pattern is short enough to be read."
+    ],
+    "purpose": "Show what a regular expression matches as tracks that can be followed.",
+    "recommendWhen": [
+     "A pattern is explained to someone who does not read it."
+    ],
+    "relations": [
+     "One row is one piece; the pieces follow each other in the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/railroad-regex.yaml",
    "status": "draft"
   },
   {
@@ -58675,6 +61891,357 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/record-port-network.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<x, y>>",
+    "primaryModel": "sample-populations",
+    "reason": "Paired observations.",
+    "requiredRoles": [
+     "x",
+     "y"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "xUnit": "Length (cm)",
+     "yUnit": "Width (cm)"
+    },
+    "data": [
+     {
+      "x": 23.0,
+      "y": 17.9
+     },
+     {
+      "x": 43.0,
+      "y": 26.0
+     },
+     {
+      "x": 22.0,
+      "y": 15.9
+     },
+     {
+      "x": 38.3,
+      "y": 28.6
+     },
+     {
+      "x": 23.1,
+      "y": 12.6
+     },
+     {
+      "x": 40.4,
+      "y": 27.7
+     },
+     {
+      "x": 47.8,
+      "y": 33.4
+     },
+     {
+      "x": 33.1,
+      "y": 21.3
+     },
+     {
+      "x": 57.1,
+      "y": 34.5
+     },
+     {
+      "x": 26.9,
+      "y": 15.2
+     },
+     {
+      "x": 34.9,
+      "y": 23.7
+     },
+     {
+      "x": 30.9,
+      "y": 20.8
+     },
+     {
+      "x": 36.5,
+      "y": 26.3
+     },
+     {
+      "x": 43.9,
+      "y": 28.8
+     },
+     {
+      "x": 17.9,
+      "y": 16.1
+     },
+     {
+      "x": 21.2,
+      "y": 15.1
+     },
+     {
+      "x": 20.7,
+      "y": 15.4
+     },
+     {
+      "x": 27.0,
+      "y": 19.5
+     },
+     {
+      "x": 63.7,
+      "y": 38.9
+     },
+     {
+      "x": 41.6,
+      "y": 22.6
+     },
+     {
+      "x": 31.4,
+      "y": 23.4
+     },
+     {
+      "x": 33.2,
+      "y": 23.4
+     },
+     {
+      "x": 34.9,
+      "y": 20.0
+     },
+     {
+      "x": 39.1,
+      "y": 22.9
+     },
+     {
+      "x": 50.8,
+      "y": 30.3
+     },
+     {
+      "x": 40.2,
+      "y": 26.1
+     },
+     {
+      "x": 42.6,
+      "y": 25.5
+     },
+     {
+      "x": 43.0,
+      "y": 27.3
+     },
+     {
+      "x": 45.4,
+      "y": 31.0
+     },
+     {
+      "x": 35.3,
+      "y": 20.9
+     },
+     {
+      "x": 40.9,
+      "y": 28.0
+     },
+     {
+      "x": 48.8,
+      "y": 29.6
+     },
+     {
+      "x": 39.0,
+      "y": 27.1
+     },
+     {
+      "x": 36.5,
+      "y": 24.7
+     },
+     {
+      "x": 35.6,
+      "y": 21.7
+     },
+     {
+      "x": 24.9,
+      "y": 16.4
+     },
+     {
+      "x": 39.3,
+      "y": 30.5
+     },
+     {
+      "x": 42.8,
+      "y": 30.9
+     },
+     {
+      "x": 41.0,
+      "y": 28.8
+     },
+     {
+      "x": 35.7,
+      "y": 26.1
+     },
+     {
+      "x": 50.0,
+      "y": 30.5
+     },
+     {
+      "x": 27.8,
+      "y": 25.6
+     },
+     {
+      "x": 36.2,
+      "y": 27.0
+     },
+     {
+      "x": 41.9,
+      "y": 23.4
+     },
+     {
+      "x": 55.9,
+      "y": 40.4
+     },
+     {
+      "x": 35.6,
+      "y": 26.0
+     },
+     {
+      "x": 35.1,
+      "y": 20.5
+     },
+     {
+      "x": 33.0,
+      "y": 23.3
+     }
+    ],
+    "notes": [
+     "Illustrative leaves."
+    ],
+    "parameters": {}
+   },
+   "family": "distribution-association",
+   "group": "sample-populations",
+   "id": "regression-with-marginals",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "regression-with-marginals",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "There are at least two different values of x."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "xUnit": {
+       "description": "The name and unit of x.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "yUnit": {
+       "description": "The name and unit of y.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "xUnit",
+      "yUnit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "x": {
+        "description": "The first measure.",
+        "type": "number"
+       },
+       "y": {
+        "description": "The second measure.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "x",
+       "y"
+      ],
+      "type": "object"
+     },
+     "maxItems": 5000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing fits the line and counts the bins.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+     },
+     {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Regression with Marginals",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "grid": {
+       "default": true,
+       "description": "Draw lines at the borders of the bins.",
+       "type": "boolean"
+      },
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "sample-populations/distribution-association/regression-with-marginals",
+   "semantics": {
+    "avoidWhen": [
+     "Only the relation matters; use a scatter with a regression."
+    ],
+    "purpose": "Show how two measures go together and how each of them is spread.",
+    "recommendWhen": [
+     "A relation and both distributions matter."
+    ],
+    "relations": [
+     "One row is one observation.",
+     "The line is the least squares fit of y on x.",
+     "The bars above and beside count the observations in equally wide bins."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/regression-with-marginals.yaml",
    "status": "draft"
   },
   {
@@ -60462,6 +64029,522 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<node, parent, kind, key, value>>",
+    "primaryModel": "trees",
+    "reason": "A tree of fields, lists and values.",
+    "requiredRoles": [
+     "node",
+     "kind"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "kind": "object",
+      "node": "book"
+     },
+     {
+      "key": "title",
+      "kind": "value",
+      "node": "title",
+      "parent": "book",
+      "value": "The Long Way Home"
+     },
+     {
+      "key": "year",
+      "kind": "value",
+      "node": "year",
+      "parent": "book",
+      "value": 2021
+     },
+     {
+      "key": "available",
+      "kind": "value",
+      "node": "available",
+      "parent": "book",
+      "value": true
+     },
+     {
+      "key": "author",
+      "kind": "object",
+      "node": "author",
+      "parent": "book"
+     },
+     {
+      "key": "name",
+      "kind": "value",
+      "node": "name",
+      "parent": "author",
+      "value": "Mira Sand"
+     },
+     {
+      "key": "born",
+      "kind": "value",
+      "node": "born",
+      "parent": "author",
+      "value": 1984
+     },
+     {
+      "key": "tags",
+      "kind": "list",
+      "node": "tags",
+      "parent": "book"
+     },
+     {
+      "kind": "value",
+      "node": "t1",
+      "parent": "tags",
+      "value": "travel"
+     },
+     {
+      "kind": "value",
+      "node": "t2",
+      "parent": "tags",
+      "value": "family"
+     }
+    ],
+    "notes": [
+     "Illustrative book record."
+    ],
+    "parameters": {}
+   },
+   "family": "structured-data-tree",
+   "group": "trees",
+   "id": "structured-data-inspection",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "structured-data-inspection",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every part has a name of its own, and its parent is a part.",
+     "One part has no parent: the whole, which is an object or a list.",
+     "A value has a value and no parts; objects and lists have no value.",
+     "The parts of an object have keys that differ; those of a list have none."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "key": {
+        "description": "The field of the object it stands for.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "kind": {
+        "description": "What the part is.",
+        "enum": [
+         "object",
+         "list",
+         "value"
+        ],
+        "type": "string"
+       },
+       "node": {
+        "description": "A name for the part, only used by `parent`.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The object or list it belongs to; the whole has none.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The value.",
+        "maxLength": 200,
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "node",
+       "kind"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "key",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Structured Data Inspection",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/structured-data-tree/structured-data-inspection",
+   "semantics": {
+    "avoidWhen": [
+     "Many records of one shape are compared; use a table."
+    ],
+    "purpose": "Show the fields, lists and values of a data record.",
+    "recommendWhen": [
+     "The structure of a message or a file is explained."
+    ],
+    "relations": [
+     "One row is one part of the record.",
+     "Parts stand in the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/structured-data-inspection.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, kind>>",
+    "primaryModel": "graphs",
+    "reason": "Links between nodes, each of one kind.",
+    "requiredRoles": [
+     "source",
+     "target",
+     "kind"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "directed": false,
+     "kinds": [
+      {
+       "kind": "Ferry",
+       "line": "dashed"
+      },
+      {
+       "kind": "Bridge",
+       "line": "bold"
+      },
+      {
+       "kind": "Rowing boat",
+       "line": "dotted"
+      }
+     ],
+     "nodes": [
+      {
+       "node": "Harbour",
+       "shape": "box"
+      },
+      {
+       "node": "Lighthouse",
+       "shape": "diamond"
+      }
+     ]
+    },
+    "data": [
+     {
+      "kind": "Ferry",
+      "source": "Harbour",
+      "target": "Lighthouse"
+     },
+     {
+      "kind": "Ferry",
+      "source": "Harbour",
+      "target": "North Isle"
+     },
+     {
+      "kind": "Rowing boat",
+      "source": "North Isle",
+      "target": "Lighthouse"
+     },
+     {
+      "kind": "Bridge",
+      "source": "Harbour",
+      "target": "Market"
+     },
+     {
+      "kind": "Bridge",
+      "source": "Market",
+      "target": "Old Town"
+     },
+     {
+      "kind": "Rowing boat",
+      "source": "Old Town",
+      "target": "South Isle"
+     },
+     {
+      "kind": "Ferry",
+      "source": "Market",
+      "target": "South Isle"
+     }
+    ],
+    "notes": [
+     "Illustrative islands."
+    ],
+    "parameters": {}
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "styled-network",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "graphviz",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "styled-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every kind of a link is declared, and a kind occurs once.",
+     "A listed node occurs once and is an end of a link."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "directed": {
+       "description": "Whether links have a direction; without it, they have one.",
+       "type": "boolean"
+      },
+      "kinds": {
+       "description": "The kinds of links with their lines.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "The name of the kind.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "line": {
+          "description": "How its links are drawn.",
+          "enum": [
+           "solid",
+           "dashed",
+           "dotted",
+           "bold"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "kind",
+         "line"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "minItems": 1,
+       "type": "array"
+      },
+      "nodes": {
+       "description": "Nodes with a shape of their own; the others are ellipses.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "node": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "shape": {
+          "description": "How the node is drawn.",
+          "enum": [
+           "box",
+           "circle",
+           "cylinder",
+           "diamond",
+           "ellipse",
+           "hexagon",
+           "note"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "node",
+         "shape"
+        ],
+        "type": "object"
+       },
+       "maxItems": 500,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "kinds"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "description": "The kind of the link.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "source": {
+        "description": "Where the link starts.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "target": {
+        "description": "Where it ends.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "kind"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "order": "kinds",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Styled Network",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction",
+     "legend": "showLegend"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Where the drawing runs to.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Explain the lines below the drawing.",
+       "type": "boolean"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/styled-network",
+   "semantics": {
+    "avoidWhen": [
+     "There is one kind of link; use a plain network."
+    ],
+    "purpose": "Tell the kinds of links in a network apart by their lines.",
+    "recommendWhen": [
+     "Links mean different things."
+    ],
+    "relations": [
+     "One row is one link.",
+     "A kind has a colour and a line; both are explained below the drawing."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/styled-network.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, label?>>",
     "primaryModel": "graphs",
@@ -61332,6 +65415,540 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/tournament-bracket.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, type, label>>",
+    "primaryModel": "graphs",
+    "reason": "Links between typed components.",
+    "requiredRoles": [
+     "source",
+     "target",
+     "type"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "components": [
+      {
+       "component": "Visitor",
+       "type": "actor"
+      },
+      {
+       "component": "Shop",
+       "package": "Web",
+       "type": "component"
+      },
+      {
+       "component": "Orders",
+       "package": "Core",
+       "type": "component"
+      },
+      {
+       "component": "Stock",
+       "package": "Core",
+       "type": "component"
+      },
+      {
+       "component": "Goods",
+       "package": "Core",
+       "type": "database"
+      },
+      {
+       "component": "Mail queue",
+       "package": "Mail",
+       "type": "queue"
+      },
+      {
+       "component": "Mailer",
+       "package": "Mail",
+       "type": "component"
+      },
+      {
+       "component": "Templates",
+       "package": "Mail",
+       "type": "folder"
+      }
+     ]
+    },
+    "data": [
+     {
+      "source": "Visitor",
+      "target": "Shop",
+      "type": "call"
+     },
+     {
+      "label": "order",
+      "source": "Shop",
+      "target": "Orders",
+      "type": "data"
+     },
+     {
+      "label": "reserve",
+      "source": "Orders",
+      "target": "Stock",
+      "type": "call"
+     },
+     {
+      "label": "receipt",
+      "source": "Orders",
+      "target": "Mail queue",
+      "type": "data"
+     },
+     {
+      "source": "Mail queue",
+      "target": "Mailer",
+      "type": "data"
+     },
+     {
+      "source": "Mailer",
+      "target": "Templates",
+      "type": "dependency"
+     },
+     {
+      "source": "Stock",
+      "target": "Goods",
+      "type": "link"
+     }
+    ],
+    "notes": [
+     "Illustrative web shop."
+    ],
+    "parameters": {}
+   },
+   "family": "component-diagram",
+   "group": "graphs",
+   "id": "typed-component-network",
+   "implementation": {
+    "apiVersion": "0.2.0",
+    "engine": "plantuml",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typed-component-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A component occurs once.",
+     "Both ends of a connector are listed components.",
+     "A connector joins two different components."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "components": {
+       "description": "The components in the order in which they are declared.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "component": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "package": {
+          "description": "The package around it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "type": {
+          "description": "What it is.",
+          "enum": [
+           "actor",
+           "cloud",
+           "component",
+           "database",
+           "file",
+           "folder",
+           "interface",
+           "node",
+           "queue",
+           "storage"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "component",
+         "type"
+        ],
+        "type": "object"
+       },
+       "maxItems": 300,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "components"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "What is written on it.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "source": {
+        "description": "The component where the connector starts.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The component where it ends.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "type": {
+        "description": "What the connector means: a call, a dependency, data, or a plain link.",
+        "enum": [
+         "call",
+         "dependency",
+         "data",
+         "link"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "type"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "type",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Typed Component Network",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "down",
+       "description": "Where the drawing runs to.",
+       "enum": [
+        "down",
+        "right"
+       ],
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/component-diagram/typed-component-network",
+   "semantics": {
+    "avoidWhen": [
+     "The interfaces matter; use a component diagram with interfaces."
+    ],
+    "purpose": "Show what kinds of parts a system has and how they depend on each other.",
+    "recommendWhen": [
+     "Kinds of parts matter, such as queues and databases."
+    ],
+    "relations": [
+     "One row is one connector.",
+     "A call is a full line, a dependency a dashed one and data a thick one, each with an arrow; a link has none."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typed-component-network.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<cells>>",
+    "primaryModel": "indexed-grids",
+    "reason": "Records with typed fields.",
+    "requiredRoles": [
+     "cells"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "columns": [
+      {
+       "name": "Item",
+       "type": "text"
+      },
+      {
+       "decimals": 2,
+       "name": "Kilograms",
+       "type": "number"
+      },
+      {
+       "decimals": 2,
+       "name": "Euro",
+       "type": "number"
+      },
+      {
+       "decimals": 1,
+       "name": "Change",
+       "type": "percent"
+      },
+      {
+       "name": "In stock",
+       "type": "flag"
+      }
+     ]
+    },
+    "data": [
+     {
+      "cells": [
+       "Apples",
+       1.8,
+       3.49,
+       0.12,
+       true
+      ]
+     },
+     {
+      "cells": [
+       "Bread",
+       0.75,
+       4.2,
+       -0.03,
+       true
+      ]
+     },
+     {
+      "cells": [
+       "Coffee",
+       0.5,
+       12.99,
+       0.271,
+       false
+      ]
+     },
+     {
+      "cells": [
+       "Olive oil",
+       1,
+       9.5,
+       null,
+       true
+      ]
+     },
+     {
+      "cells": [
+       "Rice",
+       2.25,
+       3.1,
+       0,
+       false
+      ]
+     }
+    ],
+    "notes": [
+     "Illustrative prices."
+    ],
+    "parameters": {}
+   },
+   "family": "indexed-table",
+   "group": "indexed-grids",
+   "id": "typed-data-table",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typed-data-table",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A column occurs once.",
+     "A row has a cell for each column.",
+     "A cell is what its column holds: text, a number, or true or false; a percentage is a share, so 0.25 is 25 %."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "description": "The columns from left to right.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "decimals": {
+          "description": "Digits after the point; without it, a number is written as it is.",
+          "maximum": 6,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "name": {
+          "description": "The heading.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "type": {
+          "description": "What the column holds.",
+          "enum": [
+           "text",
+           "number",
+           "percent",
+           "flag"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "type"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "columns"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "cells": {
+        "description": "The cells of the row, one for each column; null is an empty cell.",
+        "items": {
+         "maxLength": 200,
+         "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+         ]
+        },
+        "maxItems": 12,
+        "minItems": 1,
+        "type": "array"
+       }
+      },
+      "required": [
+       "cells"
+      ],
+      "type": "object"
+     },
+     "maxItems": 60,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing rounds numbers to the declared digits.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "cells",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Typed Data Table",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-grids/indexed-table/typed-data-table",
+   "semantics": {
+    "avoidWhen": [
+     "A pattern is to be seen; use a heatmap or lines."
+    ],
+    "purpose": "Show records as a table in which every column is written as what it is.",
+    "recommendWhen": [
+     "Exact values are looked up."
+    ],
+    "relations": [
+     "One row is one line of the table.",
+     "Numbers stand to the right, so that their digits can be compared."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typed-data-table.yaml",
    "status": "draft"
   },
   {
@@ -62263,6 +66880,190 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<sets, size>>",
+    "primaryModel": "role-structured",
+    "reason": "Sizes of sets and of what they share.",
+    "requiredRoles": [
+     "sets",
+     "size"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "unit": "guests"
+    },
+    "data": [
+     {
+      "sets": [
+       "Tea"
+      ],
+      "size": 120
+     },
+     {
+      "sets": [
+       "Coffee"
+      ],
+      "size": 160
+     },
+     {
+      "sets": [
+       "Cocoa"
+      ],
+      "size": 60
+     },
+     {
+      "sets": [
+       "Tea",
+       "Coffee"
+      ],
+      "size": 45
+     },
+     {
+      "sets": [
+       "Coffee",
+       "Cocoa"
+      ],
+      "size": 25
+     },
+     {
+      "sets": [
+       "Tea",
+       "Cocoa"
+      ],
+      "size": 20
+     },
+     {
+      "sets": [
+       "Tea",
+       "Coffee",
+       "Cocoa"
+      ],
+      "size": 10
+     }
+    ],
+    "notes": [
+     "Illustrative café."
+    ],
+    "parameters": {}
+   },
+   "family": "venn",
+   "group": "role-structured",
+   "id": "venn-weighted-overlap",
+   "implementation": {
+    "apiVersion": "0.4.3",
+    "engine": "mermaid",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "venn-weighted-overlap",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Two or three rows name a single set.",
+     "Each combination of sets appears once and names sets of the rows.",
+     "Three sets overlap only where every two of them do.",
+     "No overlap is larger than what contains it."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "unit": {
+       "description": "What is counted.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "sets": {
+        "description": "One set, or the sets that share the region.",
+        "items": {
+         "maxLength": 200,
+         "minLength": 1,
+         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+         "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+       },
+       "size": {
+        "description": "How much is in it. For a set, all of it; for an overlap, everything the sets share.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "sets",
+       "size"
+      ],
+      "type": "object"
+     },
+     "maxItems": 7,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "sets",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "size",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Venn Weighted Overlap",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/venn/venn-weighted-overlap",
+   "semantics": {
+    "avoidWhen": [
+     "There are more than three sets; use a matrix."
+    ],
+    "purpose": "Show how much two or three sets have in common.",
+    "recommendWhen": [
+     "The size of an overlap matters."
+    ],
+    "relations": [
+     "One row is one region: a set, or what the named sets share.",
+     "The size of a circle and an overlap follows its value, as closely as circles can; the numbers are exact."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/venn-weighted-overlap.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "ordered-numeric",
     "normalizedWire": "List<Record<group, x, density>>",
     "primaryModel": "sample-populations",
@@ -62958,6 +67759,536 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/wardley-map.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<node, parent, value>>",
+    "primaryModel": "trees",
+    "reason": "A tree with additive leaves.",
+    "requiredRoles": [
+     "node"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "unit": "million people"
+    },
+    "data": [
+     {
+      "node": "Europe"
+     },
+     {
+      "node": "Berlin",
+      "parent": "Europe",
+      "value": 3.9
+     },
+     {
+      "node": "Madrid",
+      "parent": "Europe",
+      "value": 3.4
+     },
+     {
+      "node": "Rome",
+      "parent": "Europe",
+      "value": 2.8
+     },
+     {
+      "node": "Vienna",
+      "parent": "Europe",
+      "value": 2.0
+     },
+     {
+      "node": "Asia"
+     },
+     {
+      "node": "Osaka",
+      "parent": "Asia",
+      "value": 2.7
+     },
+     {
+      "node": "Seoul",
+      "parent": "Asia",
+      "value": 9.4
+     },
+     {
+      "node": "Hanoi",
+      "parent": "Asia",
+      "value": 8.4
+     },
+     {
+      "node": "Africa"
+     },
+     {
+      "node": "Nairobi",
+      "parent": "Africa",
+      "value": 4.4
+     },
+     {
+      "node": "Accra",
+      "parent": "Africa",
+      "value": 2.3
+     },
+     {
+      "node": "Tunis",
+      "parent": "Africa",
+      "value": 0.6
+     }
+    ],
+    "notes": [
+     "Rounded, illustrative values."
+    ],
+    "parameters": {}
+   },
+   "family": "hierarchy-layout",
+   "group": "trees",
+   "id": "weighted-packed-containment",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "weighted-packed-containment",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every part has a name of its own, and its parent is a part.",
+     "A part without parts of its own has a value, and the others have none."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "node": {
+        "description": "The name of the part.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "What it is in; the outermost ones are in nothing.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "How much it is.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "node"
+      ],
+      "type": "object"
+     },
+     "maxItems": 300,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Weighted Packed Containment",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "values": "showValues",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showValues": {
+       "default": false,
+       "description": "Write the value below the name.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/hierarchy-layout/weighted-packed-containment",
+   "semantics": {
+    "avoidWhen": [
+     "Values are compared exactly; use bars."
+    ],
+    "purpose": "Show what is in what, with circles as large as their value.",
+    "recommendWhen": [
+     "Groups and the few large things in them matter."
+    ],
+    "relations": [
+     "One row is one circle.",
+     "The area of a circle without circles in it is in proportion to its value; the others are as large as they have to be."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/weighted-packed-containment.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, route, value>>",
+    "primaryModel": "graphs",
+    "reason": "Weighted sections between placed stops.",
+    "requiredRoles": [
+     "source",
+     "target",
+     "route",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "stops": [
+      {
+       "stop": "Harbour",
+       "x": 0,
+       "y": 1
+      },
+      {
+       "stop": "Market",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "stop": "Station",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "stop": "Hospital",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "stop": "Hill",
+       "x": 4,
+       "y": 2
+      },
+      {
+       "stop": "Museum",
+       "x": 1,
+       "y": 2
+      },
+      {
+       "stop": "Park",
+       "x": 3,
+       "y": 0
+      },
+      {
+       "stop": "Zoo",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "unit": "passengers a day"
+    },
+    "data": [
+     {
+      "route": "Red",
+      "source": "Harbour",
+      "target": "Market",
+      "value": 8200
+     },
+     {
+      "route": "Red",
+      "source": "Market",
+      "target": "Station",
+      "value": 12400
+     },
+     {
+      "route": "Red",
+      "source": "Station",
+      "target": "Hospital",
+      "value": 9100
+     },
+     {
+      "route": "Red",
+      "source": "Hospital",
+      "target": "Hill",
+      "value": 3600
+     },
+     {
+      "route": "Blue",
+      "source": "Museum",
+      "target": "Station",
+      "value": 5400
+     },
+     {
+      "route": "Blue",
+      "source": "Station",
+      "target": "Park",
+      "value": 7300
+     },
+     {
+      "route": "Blue",
+      "source": "Park",
+      "target": "Zoo",
+      "value": 2500
+     }
+    ],
+    "notes": [
+     "Illustrative tram network."
+    ],
+    "parameters": {}
+   },
+   "family": "schematic-route",
+   "group": "graphs",
+   "id": "weighted-schematic-routes",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "weighted-schematic-routes",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A stop occurs once, and no two stand in the same place.",
+     "Both ends of a section are listed stops, and they differ.",
+     "Two stops are joined by one section, in either direction."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "stops": {
+       "description": "The stops with their places in the schematic; y points up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "stop": {
+          "description": "The name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "x": {
+          "description": "To the right.",
+          "type": "number"
+         },
+         "y": {
+          "description": "Upwards.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "stop",
+         "x",
+         "y"
+        ],
+        "type": "object"
+       },
+       "maxItems": 200,
+       "minItems": 2,
+       "type": "array"
+      },
+      "unit": {
+       "description": "The unit of the values.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "stops",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "route": {
+        "description": "The line it belongs to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "source": {
+        "description": "The stop where the section starts.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "target": {
+        "description": "The stop where it ends.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "How much it carries.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "route",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 500,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Weighted Schematic Routes",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "values": "showValues",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Explain the colours above the drawing.",
+       "type": "boolean"
+      },
+      "showValues": {
+       "default": false,
+       "description": "Write the value beside a section.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/schematic-route/weighted-schematic-routes",
+   "semantics": {
+    "avoidWhen": [
+     "Distances matter; use a map."
+    ],
+    "purpose": "Show on a schematic network which sections carry how much.",
+    "recommendWhen": [
+     "The load of a network matters, not its true geography."
+    ],
+    "relations": [
+     "One row is one section.",
+     "A section is as wide as its value; its colour is that of its line."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/weighted-schematic-routes.yaml",
    "status": "draft"
   },
   {

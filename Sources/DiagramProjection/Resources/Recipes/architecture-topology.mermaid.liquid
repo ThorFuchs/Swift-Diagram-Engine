@@ -1,0 +1,25 @@
+{%- comment -%}
+graphs/architecture/architecture-topology → Mermaid architecture diagram.
+{%- endcomment -%}
+{%- assign services = context.services | map: "service" -%}
+{%- assign groups = context.groups | map: "group" -%}
+architecture-beta
+{%- comment -%} A group stands before what is in it. {%- endcomment -%}
+{%- assign listed = "" | split: "" -%}
+{%- for round in context.groups -%}
+    {%- for row in context.groups -%}
+        {%- unless listed contains row.group -%}
+            {%- if row.parent == nil or listed contains row.parent %}
+    group g{{ forloop.index0 }}({{ row.icon | default: "cloud" }})["{{ row.group | mermaid_text }}"]{% if row.parent %} in {{ row.parent | alias: "g", groups }}{% endif %}
+                {%- assign one = context.groups | where: "group", row.group | map: "group" -%}
+                {%- assign listed = listed | concat: one -%}
+            {%- endif -%}
+        {%- endunless -%}
+    {%- endfor -%}
+{%- endfor %}
+{%- for row in context.services %}
+    service s{{ forloop.index0 }}({{ row.icon | default: "server" }})["{{ row.service | mermaid_text }}"]{% if row.group %} in {{ row.group | alias: "g", groups }}{% endif %}
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "s", services }}:{{ row.sourceSide | slice: 0 | upcase }} {% if row.arrow == "both" %}<{% endif %}--{% if row.arrow != "none" %}>{% endif %} {{ row.targetSide | slice: 0 | upcase }}:{{ row.target | alias: "s", services }}
+{%- endfor %}
