@@ -1,0 +1,25 @@
+{%- comment -%}
+geography/map/geographic-locator-inset → Swift-Cartography.
+The countries and their neighbours; the globe takes a quarter of the smaller side.
+The map has its own light colours, whatever the theme.
+{%- endcomment -%}
+{%- if context.window %}{% assign view = context.window | geo_window %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "preset": {"id": "S11", "version": 1},
+  "subject": {"kind": "features", "refs": [{% for row in data %}{{ row.country | geo_country | to_json }}{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+  "focus": {"mode": "highlight"},
+{%- if context.window %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ view.west }}, "south": {{ view.south }}, "east": {{ view.east }}, "north": {{ view.north }}, "longitudeMode": "{% if view.crosses %}crossesAntimeridian{% elsif view.west == -180 and view.east == 180 %}allLongitudes{% else %}normal{% endif %}"}},
+{%- else %}
+  "extent": {"kind": "fitSubject"},
+{%- endif %}
+  "projection": {"kind": "automatic", "goal": "equalArea"},
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "countries", "source": {"kind": "catalog", "role": "countries"}, "portrayal": "area", "legend": {"mode": "hidden"}}{% if parameters.showPlaces %},
+    {"id": "places", "source": {"kind": "catalog", "role": "populatedPlaces"}, "portrayal": "point", "legend": {"mode": "hidden"}}{% endif %}
+  ],
+  "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}", "locale": {{ parameters.locale | to_json }}},
+  "decorations": [{"kind": "water"}, {"kind": "locatorInset", "corner": {{ parameters.corner | to_json }}, "diameter": {{ parameters.width | at_most: parameters.height | divided_by: 4.0 | at_most: 160 }}}]
+}

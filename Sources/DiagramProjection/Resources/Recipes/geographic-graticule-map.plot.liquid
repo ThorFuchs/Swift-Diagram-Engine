@@ -1,0 +1,37 @@
+{%- comment -%}
+geography/map/geographic-graticule-map → Observable Plot (Swift-Plot specification).
+The named lines in the first palette colour; a name stands above its line, or beside a meridian.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign aside = -160 -%}
+{%- assign up = 45 -%}
+{%- assign projection = parameters.projection -%}
+{%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+{%- if projection == "orthographic" %}{% assign aside = -60 %}{% endif -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [0, {% if projection == "orthographic" %}-20{% else %}0{% endif %}], "inset": 4, "domain": {"type": "Sphere"}},
+  "marks": [
+    {"mark": "graticule", "options": {"step": {{ parameters.step }}, "stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 1}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {"mark": "geo", "data": [
+      {%- for row in data -%}
+        {"type": "LineString", "coordinates": [{% if row.axis == "parallel" %}{% for step in (0..90) %}[{{ step | times: 4 | minus: 180 }}, {{ row.degrees }}]{% unless forloop.last %}, {% endunless %}{% endfor %}{% else %}{% for step in (0..45) %}[{{ row.degrees }}, {{ step | times: 4 | minus: 90 }}]{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}]}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"stroke": {{ accent | to_json }}, "strokeWidth": 1.5}}{% if parameters.showLabels %},
+    {"mark": "text", "data": [
+      {%- for row in data -%}
+        {"lon": {% if row.axis == "parallel" %}{{ aside }}{% else %}{{ row.degrees }}{% endif %}, "lat": {% if row.axis == "parallel" %}{{ row.degrees }}{% else %}{{ up }}{% endif %}, "label": {{ row.label | to_json }}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"x": "lon", "y": "lat", "text": "label", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "textAnchor": "start", "lineAnchor": "bottom", "dx": 4, "dy": -3, "lineWidth": 16, "textOverflow": "ellipsis"}}{% endif %},
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

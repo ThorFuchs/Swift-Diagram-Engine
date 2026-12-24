@@ -214,7 +214,7 @@ enum SalesFixture {
         let charts = projector.catalog.specimens.filter { $0.implementation.engine == "chart-graphics" }.map(\.id)
         #expect(charts.count == 28)
         let checked = selection.candidates.filter { $0.coverage == .checked }.map(\.specimen)
-        #expect(Set(checked) == Set(native + charts + RecipeBookTests.graphRecipes.keys + RecipeBookTests.mapRecipes.keys
+        #expect(Set(checked) == Set(native + charts + RecipeBookTests.graphRecipes.keys + RecipeBookTests.mapRecipes.keys + RecipeBookTests.referenceRecipes.keys
             + RecipeBookTests.sampleRecipes.keys + ["grouped-column", "prebinned-frequency", "stacked-absolute-column"]))
         // Suitable candidates come first.
         let ranks = selection.candidates.map { [.suitable: 0, .needsInformation: 1, .unsuitable: 2][$0.suitability]! }

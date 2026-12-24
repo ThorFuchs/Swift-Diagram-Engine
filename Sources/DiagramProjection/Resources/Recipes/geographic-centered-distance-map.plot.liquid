@@ -1,0 +1,80 @@
+{%- comment -%}
+geography/map/geographic-centered-distance-map → Observable Plot (Swift-Plot specification).
+An azimuthal equidistant projection turned to the centre, so a ring is a circle. Lines run from the centre to each place,
+and its name stands on the far side of it.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign places = data | geo_distances: context.center, context.unit -%}
+{%- assign far = places | map: "distance" | sort | last | at_least: 1 -%}
+{%- assign ring = context.rings | last -%}
+{%- if ring %}{% assign far = far | at_least: ring %}{% endif -%}
+{%- assign far = far | times: 1.08 -%}
+{%- comment -%} The distances of the rings stand in the widest gap between the directions of two places. {%- endcomment -%}
+{%- assign sides = "east,west" | split: "," -%}
+{%- assign bearings = places | map: "bearing" | sort -%}
+{%- assign last = bearings | last | minus: 360 -%}
+{%- assign widest = 0 -%}
+{%- assign aside = 36 -%}
+{%- for bearing in bearings -%}
+  {%- assign gap = bearing | minus: last -%}
+  {%- if gap > widest -%}
+    {%- assign widest = gap -%}
+    {%- assign aside = gap | divided_by: 2.0 | plus: last | plus: 360 | divided_by: 5.0 | round | modulo: 72 -%}
+  {%- endif -%}
+  {%- assign last = bearing -%}
+{%- endfor -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": "azimuthal-equidistant", "rotate": [{{ 0 | minus: context.center.lon }}, {{ 0 | minus: context.center.lat }}],
+                 "domain": {"type": "MultiPoint", "coordinates": {{ context.center | geo_circle: far, context.unit | to_json }}}},
+  "marks": [
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {%- if context.rings %}
+    {"mark": "geo", "data": [
+      {%- for ring in context.rings -%}
+        {"type": "LineString", "coordinates": {{ context.center | geo_circle: ring, context.unit | to_json }}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"stroke": {{ shore | to_json }}, "strokeDasharray": "3,3"}},
+    {"mark": "text", "data": [
+      {%- for ring in context.rings -%}
+        {%- assign circle = context.center | geo_circle: ring, context.unit -%}
+        {"lon": {{ circle[aside][0] }}, "lat": {{ circle[aside][1] }}, "label": {{ ring | decimals | append: " " | append: context.unit | to_json }}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"x": "lon", "y": "lat", "text": "label", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},
+    {%- endif %}
+    {"mark": "geo", "data": [
+      {%- for place in places -%}
+        {"type": "LineString", "coordinates": [[{{ context.center.lon }}, {{ context.center.lat }}], [{{ place.lon }}, {{ place.lat }}]]}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"stroke": {{ accent | to_json }}, "strokeOpacity": 0.45}},
+    {"mark": "dot", "data": {{ places | to_json }}, "options": {"x": "lon", "y": "lat", "r": 4, "fill": {{ accent | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1}},
+    {%- if parameters.showLabels or parameters.showDistances %}
+    {%- for side in sides %}
+    {%- assign started = false %}
+    {"mark": "text", "data": [
+      {%- for place in places -%}
+        {%- assign half = "west" -%}
+        {%- if place.bearing < 180 %}{% assign half = "east" %}{% endif -%}
+        {%- if half == side -%}
+        {%- capture distance %}{{ place.distance | round | decimals }} {{ context.unit }}{% endcapture -%}
+        {%- capture text %}{% if parameters.showLabels %}{{ place.label }}{% if parameters.showDistances %} · {% endif %}{% endif %}{% if parameters.showDistances %}{{ distance }}{% endif %}{% endcapture -%}
+        {%- if started %}, {% endif -%}
+        {%- assign started = true -%}
+        {"lon": {{ place.lon }}, "lat": {{ place.lat }}, "label": {{ text | to_json }}}
+        {%- endif -%}
+      {%- endfor -%}
+     ], "options": {"x": "lon", "y": "lat", "text": "label", "textAnchor": "{% if side == "east" %}start{% else %}end{% endif %}", "dx": {% if side == "east" %}8{% else %}-8{% endif %}, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 18, "textOverflow": "ellipsis"}},
+    {%- endfor %}
+    {%- endif %}
+    {"mark": "dot", "data": [{{ context.center | to_json }}], "options": {"x": "lon", "y": "lat", "r": 5, "fill": {{ style.labelColor | to_json }}}},
+    {"mark": "text", "data": [{{ context.center | to_json }}], "options": {"x": "lon", "y": "lat", "text": "label", "lineAnchor": "bottom", "dy": -8, "fontWeight": "bold", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16, "textOverflow": "ellipsis"}}
+  ]
+}

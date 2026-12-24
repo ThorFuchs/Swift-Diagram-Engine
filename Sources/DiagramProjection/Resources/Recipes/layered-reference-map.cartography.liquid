@@ -1,0 +1,52 @@
+{%- comment -%}
+geography/map/layered-reference-map → Swift-Cartography.
+One layer per row, the first one at the bottom. The legend explains lines and points; an area needs no swatch of its own.
+The map has its own light colours, whatever the theme.
+{%- endcomment -%}
+{%- assign view = context.window | geo_window -%}
+{%- comment -%} The legend is wide enough for the letters that fit into a third of the map. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 18 | floor | at_least: 4 -%}
+{
+  "schemaVersion": 1,
+  "preset": {"id": "S11", "version": 1},
+  "subject": {"kind": "world"},
+{%- if view.world and parameters.projection == "orthographic" %}
+  "extent": {"kind": "twinHemispheres"},
+{%- elsif view.world %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ view.west }}, "south": {{ view.south }}, "east": {{ view.east }}, "north": {{ view.north }}, "longitudeMode": "{% if view.crosses %}crossesAntimeridian{% elsif view.west == -180 and view.east == 180 %}allLongitudes{% else %}normal{% endif %}"}},
+{%- endif %}
+{%- case parameters.projection %}
+{%- when "orthographic" %}
+  "projection": {% if view.world %}{"kind": "automatic", "goal": "globe"}{% else %}{"kind": "orthographic", "center": [{{ view.lon }}, {{ view.lat }}]}{% endif %},
+{%- when "equirectangular" %}
+  "projection": {"kind": "equirectangular", "centralMeridian": {{ view.lon }}},
+{%- else %}
+  {%- if view.wide %}
+  "projection": {"kind": "equalEarth", "centralMeridian": {{ view.lon }}},
+  {%- else %}
+  "projection": {"kind": "azimuthalEqualArea", "center": [{{ view.lon }}, {{ view.lat }}]},
+  {%- endif %}
+{%- endcase %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {%- for row in data %}
+    {%- case row.layer %}
+    {%- when "land" %}{% assign role = "land" %}{% assign kind = "area" %}
+    {%- when "countries" %}{% assign role = "countries" %}{% assign kind = "area" %}
+    {%- when "lakes" %}{% assign role = "lakes" %}{% assign kind = "area" %}
+    {%- when "boundaries" %}{% assign role = "boundaries" %}{% assign kind = "line" %}
+    {%- when "coastlines" %}{% assign role = "coastlines" %}{% assign kind = "line" %}
+    {%- when "rivers" %}{% assign role = "rivers" %}{% assign kind = "line" %}
+    {%- when "peaks" %}{% assign role = "elevationPoints" %}{% assign kind = "point" %}
+    {%- when "airports" %}{% assign role = "airports" %}{% assign kind = "point" %}
+    {%- when "ports" %}{% assign role = "ports" %}{% assign kind = "point" %}
+    {%- else %}{% assign role = "populatedPlaces" %}{% assign kind = "point" %}
+    {%- endcase %}
+    {"id": {{ row.layer | to_json }}, "source": {"kind": "catalog", "role": "{{ role }}"}, "portrayal": "{{ kind }}"{% if row.layer == "capitals" %}, "filter": {"op": "capitalStatus", "values": ["national"]}{% endif %}, "legend": {"mode": "label", "label": {{ row.label | truncate: letters, "…" | to_json }}}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}", "locale": {{ parameters.locale | to_json }}},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if view.wide %}30{% else %}10{% endif %}, "latitudeStep": {% if view.wide %}30{% else %}10{% endif %}}{% if parameters.showLegend %}, {"kind": "legend", "corner": "bottomLeft"}{% endif %}{% if view.world %}, {"kind": "sphereOutline"}{% endif %}]
+}

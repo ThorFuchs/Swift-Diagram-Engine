@@ -54598,6 +54598,1476 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<label, lon, lat>>",
+    "primaryModel": "geography",
+    "reason": "Places around one centre.",
+    "requiredRoles": [
+     "label",
+     "lon",
+     "lat"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "center": {
+      "label": "Zurich",
+      "lat": 47.37,
+      "lon": 8.54
+     },
+     "coordinateSystem": "WGS84",
+     "rings": [
+      500,
+      1000,
+      1500,
+      2000
+     ],
+     "unit": "km"
+    },
+    "data": [
+     {
+      "label": "Oslo",
+      "lat": 59.91,
+      "lon": 10.75
+     },
+     {
+      "label": "Dublin",
+      "lat": 53.35,
+      "lon": -6.26
+     },
+     {
+      "label": "Rome",
+      "lat": 41.9,
+      "lon": 12.5
+     },
+     {
+      "label": "Athens",
+      "lat": 37.98,
+      "lon": 23.73
+     },
+     {
+      "label": "Kyiv",
+      "lat": 50.45,
+      "lon": 30.52
+     },
+     {
+      "label": "Lisbon",
+      "lat": 38.72,
+      "lon": -9.14
+     }
+    ],
+    "notes": [
+     "Real places; no coasts are supplied."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "geographic-centered-distance-map",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-centered-distance-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "No place is at the centre.",
+     "Rings become larger and stay on the earth.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "center": {
+       "additionalProperties": false,
+       "description": "The place from which distances are measured.",
+       "properties": {
+        "label": {
+         "description": "The place in the middle.",
+         "maxLength": 200,
+         "minLength": 1,
+         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+         "type": "string"
+        },
+        "lat": {
+         "description": "Its latitude.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "lon": {
+         "description": "Its longitude.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "lon",
+        "lat"
+       ],
+       "type": "object"
+      },
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
+       "type": "string"
+      },
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      },
+      "rings": {
+       "description": "Distances with a ring around the centre.",
+       "items": {
+        "description": "A distance.",
+        "exclusiveMinimum": 0,
+        "maximum": 20015,
+        "type": "number"
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "type": "array"
+      },
+      "unit": {
+       "description": "The unit of the distances: kilometres, miles or nautical miles.",
+       "enum": [
+        "km",
+        "mi",
+        "nmi"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "coordinateSystem",
+      "center",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The place.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "lat": {
+        "description": "Its latitude in degrees.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "lon": {
+        "description": "Its longitude in degrees.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       }
+      },
+      "required": [
+       "label",
+       "lon",
+       "lat"
+      ],
+      "type": "object"
+     },
+     "maxItems": 200,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing computes distances on a sphere with the mean radius of the earth, 6371 km; they differ from the ellipsoid by up to half a percent.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Distance-Centred Map",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "showDistances": "showDistances",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showDistances": {
+       "default": true,
+       "description": "Write the distances behind the names.",
+       "type": "boolean"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names next to the places.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/geographic-centered-distance-map",
+   "semantics": {
+    "avoidWhen": [
+     "Distances between all places matter; use a table."
+    ],
+    "purpose": "Show how far places are from one centre, with distance and direction true to scale.",
+    "recommendWhen": [
+     "Everything is seen from one place, such as an airport."
+    ],
+    "relations": [
+     "One row is one place.",
+     "Distances and directions are true from the centre only, not between two other places."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/geographic-centered-distance-map.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<axis, degrees, label>>",
+    "primaryModel": "geography",
+    "reason": "Lines with an axis and a position.",
+    "requiredRoles": [
+     "axis",
+     "degrees",
+     "label"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "axis": "parallel",
+      "degrees": 66.56,
+      "label": "Arctic Circle"
+     },
+     {
+      "axis": "parallel",
+      "degrees": 23.44,
+      "label": "Tropic of Cancer"
+     },
+     {
+      "axis": "parallel",
+      "degrees": 0,
+      "label": "Equator"
+     },
+     {
+      "axis": "parallel",
+      "degrees": -23.44,
+      "label": "Tropic of Capricorn"
+     },
+     {
+      "axis": "parallel",
+      "degrees": -66.56,
+      "label": "Antarctic Circle"
+     },
+     {
+      "axis": "meridian",
+      "degrees": 0,
+      "label": "Prime meridian"
+     }
+    ],
+    "notes": [
+     "The circles are those of the year 2026, rounded."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "geographic-graticule-map",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-graticule-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A line occurs once; 180 and -180 degrees are the same meridian.",
+     "A parallel lies between the poles.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "axis": {
+        "description": "A parallel runs around the earth at one latitude, a meridian from pole to pole.",
+        "enum": [
+         "parallel",
+         "meridian"
+        ],
+        "type": "string"
+       },
+       "degrees": {
+        "description": "Its latitude or longitude in degrees; south and west are negative.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       },
+       "label": {
+        "description": "Its name.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "axis",
+       "degrees",
+       "label"
+      ],
+      "type": "object"
+     },
+     "maxItems": 36,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing computes the lines from their degrees. The coasts are those of Natural Earth, or the supplied outlines where the engine has none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "axis",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "geometry",
+      "name": "degrees",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Graticule Map",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "step": "step",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names on the lines.",
+       "type": "boolean"
+      },
+      "step": {
+       "default": 30,
+       "description": "The distance between two lines of the grid, in degrees.",
+       "enum": [
+        10,
+        15,
+        20,
+        30,
+        45
+       ],
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/geographic-graticule-map",
+   "semantics": {
+    "avoidWhen": [
+     "Places matter more than the grid; use a map of places."
+    ],
+    "purpose": "Show the grid of longitude and latitude with named parallels and meridians.",
+    "recommendWhen": [
+     "Coordinates or projections are explained."
+    ],
+    "relations": [
+     "One row is one line with a name.",
+     "The thin lines of the grid are as many degrees apart as the parameter says."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/geographic-graticule-map.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<west, south, east, north>>",
+    "primaryModel": "geography",
+    "reason": "The recipe names layers of Natural Earth; no shapes are supplied.",
+    "requiredRoles": [
+     "west",
+     "south",
+     "east",
+     "north"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "east": 180,
+      "north": 90,
+      "south": -90,
+      "west": -180
+     }
+    ],
+    "notes": [
+     "A window onto Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "geographic-land-outline",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-land-outline",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "east": {
+        "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       },
+       "north": {
+        "description": "Its northern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "south": {
+        "description": "Its southern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "west": {
+        "description": "Its western edge, in degrees.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       }
+      },
+      "required": [
+       "west",
+       "south",
+       "east",
+       "north"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Land Outline",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/geographic-land-outline",
+   "semantics": {
+    "avoidWhen": [
+     "Places have to be found; use a political or physical map."
+    ],
+    "purpose": "Show land and sea with the coasts and nothing else.",
+    "recommendWhen": [
+     "The shape of the land is the message, or something is drawn on it later."
+    ],
+    "relations": [
+     "The one row is the window, in degrees of longitude and latitude on WGS 84.",
+     "It has no names, borders or values."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/geographic-land-outline.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<country>>",
+    "primaryModel": "geography",
+    "reason": "Countries by their code.",
+    "requiredRoles": [
+     "country"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "country": "JP"
+     }
+    ],
+    "notes": [
+     "Countries of Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "geographic-locator-inset",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-locator-inset",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every code is a country of Natural Earth, and it occurs once.",
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "window": {
+       "additionalProperties": false,
+       "description": "The part of the earth that is shown. Without it, the map picks one that fits.",
+       "properties": {
+        "east": {
+         "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        "north": {
+         "description": "Its northern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "south": {
+         "description": "Its southern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "west": {
+         "description": "Its western edge, in degrees.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "country": {
+        "description": "The country as its two-letter code of ISO 3166-1, such as DE; Kosovo is XK.",
+        "pattern": "^[A-Z]{2}$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "country"
+      ],
+      "type": "object"
+     },
+     "maxItems": 60,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the countries.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "country",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Map with Locator Inset",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "corner": "corner",
+     "height": "height",
+     "labels": "showLabels",
+     "locale": "locale",
+     "showPlaces": "showPlaces",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "corner": {
+       "default": "bottomRight",
+       "description": "Where the small globe stands.",
+       "enum": [
+        "topLeft",
+        "topRight",
+        "bottomLeft",
+        "bottomRight"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language of the names, as a language tag. A name that is missing in it stays in its original form.",
+       "enum": [
+        "ar",
+        "bn",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names where there is room.",
+       "type": "boolean"
+      },
+      "showPlaces": {
+       "default": true,
+       "description": "Mark the larger cities.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/geographic-locator-inset",
+   "semantics": {
+    "avoidWhen": [
+     "Only the position matters, or the countries lie far apart; use a locator map."
+    ],
+    "purpose": "Show countries with their neighbours, and a small globe that says where they are.",
+    "recommendWhen": [
+     "A map of a less known place needs its position."
+    ],
+    "relations": [
+     "One row is one country with all its parts, islands and overseas ones too.",
+     "The small globe shows the same countries."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/geographic-locator-inset.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<country>>",
+    "primaryModel": "geography",
+    "reason": "Countries by their code.",
+    "requiredRoles": [
+     "country"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "country": "KE"
+     }
+    ],
+    "notes": [
+     "Countries of Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "geographic-locator-map",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-locator-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every code is a country of Natural Earth, and it occurs once.",
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "window": {
+       "additionalProperties": false,
+       "description": "The part of the earth that is shown. Without it, the map picks one that fits.",
+       "properties": {
+        "east": {
+         "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        "north": {
+         "description": "Its northern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "south": {
+         "description": "Its southern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "west": {
+         "description": "Its western edge, in degrees.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "country": {
+        "description": "The country as its two-letter code of ISO 3166-1, such as DE; Kosovo is XK.",
+        "pattern": "^[A-Z]{2}$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "country"
+      ],
+      "type": "object"
+     },
+     "maxItems": 60,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the countries.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "country",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Locator Map",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "locale": "locale",
+     "showCapitals": "showCapitals",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language of the names, as a language tag. A name that is missing in it stays in its original form.",
+       "enum": [
+        "ar",
+        "bn",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+       ],
+       "type": "string"
+      },
+      "projection": {
+       "default": "orthographic",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showCapitals": {
+       "default": true,
+       "description": "Mark the capitals. This also shows countries that are too small to be seen.",
+       "type": "boolean"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names where there is room.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/geographic-locator-map",
+   "semantics": {
+    "avoidWhen": [
+     "The country itself matters; use its outline or a map with an inset."
+    ],
+    "purpose": "Show where countries are on the earth.",
+    "recommendWhen": [
+     "Readers ask where a country is."
+    ],
+    "relations": [
+     "One row is one country with all its parts, islands and overseas ones too.",
+     "The countries of the rows stand out; the others are context.",
+     "The globe shows one half of the earth; countries on opposite sides need another projection."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/geographic-locator-map.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<country>>",
+    "primaryModel": "geography",
+    "reason": "Countries by their code.",
+    "requiredRoles": [
+     "country"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "country": "IT"
+     }
+    ],
+    "notes": [
+     "Countries of Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "geographic-place-outline",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-place-outline",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every code is a country of Natural Earth, and it occurs once.",
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "window": {
+       "additionalProperties": false,
+       "description": "The part of the earth that is shown. Without it, the map picks one that fits.",
+       "properties": {
+        "east": {
+         "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        "north": {
+         "description": "Its northern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "south": {
+         "description": "Its southern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "west": {
+         "description": "Its western edge, in degrees.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "country": {
+        "description": "The country as its two-letter code of ISO 3166-1, such as DE; Kosovo is XK.",
+        "pattern": "^[A-Z]{2}$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "country"
+      ],
+      "type": "object"
+     },
+     "maxItems": 60,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the countries.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "country",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Country Outline",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/geographic-place-outline",
+   "semantics": {
+    "avoidWhen": [
+     "Its place on the earth matters; use a locator map."
+    ],
+    "purpose": "Show the outline of one or more countries alone.",
+    "recommendWhen": [
+     "A country is recognised by its shape."
+    ],
+    "relations": [
+     "One row is one country with all its parts, islands and overseas ones too.",
+     "A country far from its parts is drawn small; a window leaves the far parts out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/geographic-place-outline.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<groupID, estimate, lower, upper>>",
     "primaryModel": "sample-populations",
@@ -55132,6 +56602,186 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/hierarchical-index-table.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<west, south, east, north>>",
+    "primaryModel": "geography",
+    "reason": "The recipe names layers of Natural Earth; no shapes are supplied.",
+    "requiredRoles": [
+     "west",
+     "south",
+     "east",
+     "north"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "east": -66,
+      "north": 50,
+      "south": 24,
+      "west": -100
+     }
+    ],
+    "notes": [
+     "A window onto Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "hydrographic-reference-map",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "hydrographic-reference-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "east": {
+        "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       },
+       "north": {
+        "description": "Its northern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "south": {
+        "description": "Its southern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "west": {
+        "description": "Its western edge, in degrees.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       }
+      },
+      "required": [
+       "west",
+       "south",
+       "east",
+       "north"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Hydrographic Reference Map",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/hydrographic-reference-map",
+   "semantics": {
+    "avoidWhen": [
+     "The amount of water matters; use a map of routes with values."
+    ],
+    "purpose": "Show rivers and lakes on the land.",
+    "recommendWhen": [
+     "The course of rivers and the place of lakes matter."
+    ],
+    "relations": [
+     "The one row is the window, in degrees of longitude and latitude on WGS 84.",
+     "The width of a river says nothing about how much water it carries.",
+     "Rivers and lakes have no names on the map."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/hydrographic-reference-map.yaml",
    "status": "draft"
   },
   {
@@ -55950,6 +57600,278 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/kanban-workflow.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<layer, label>>",
+    "primaryModel": "geography",
+    "reason": "Rows are layers; their order is the order of drawing.",
+    "requiredRoles": [
+     "layer",
+     "label"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "window": {
+      "east": 18,
+      "north": 55.5,
+      "south": 45,
+      "west": 5
+     }
+    },
+    "data": [
+     {
+      "label": "Countries",
+      "layer": "countries"
+     },
+     {
+      "label": "Lakes",
+      "layer": "lakes"
+     },
+     {
+      "label": "Rivers",
+      "layer": "rivers"
+     },
+     {
+      "label": "Cities",
+      "layer": "places"
+     },
+     {
+      "label": "Airports",
+      "layer": "airports"
+     }
+    ],
+    "notes": [
+     "A window onto Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "layered-reference-map",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "layered-reference-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A layer occurs once.",
+     "Land and countries come before every layer they would cover, and land comes before countries.",
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "window": {
+       "additionalProperties": false,
+       "description": "The part of the earth that is shown.",
+       "properties": {
+        "east": {
+         "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        "north": {
+         "description": "Its northern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "south": {
+         "description": "Its southern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "west": {
+         "description": "Its western edge, in degrees.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "window"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "Its name in the legend.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "layer": {
+        "description": "The kind of geography.",
+        "enum": [
+         "land",
+         "countries",
+         "boundaries",
+         "coastlines",
+         "lakes",
+         "rivers",
+         "places",
+         "capitals",
+         "peaks",
+         "airports",
+         "ports"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "layer",
+       "label"
+      ],
+      "type": "object"
+     },
+     "maxItems": 11,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "layer",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Layered Reference Map",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "legend": "showLegend",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language of the names, as a language tag. A name that is missing in it stays in its original form.",
+       "enum": [
+        "ar",
+        "bn",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+       ],
+       "type": "string"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names where there is room.",
+       "type": "boolean"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Explain the layers in a corner.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/layered-reference-map",
+   "semantics": {
+    "avoidWhen": [
+     "A usual choice will do; use a political or physical map."
+    ],
+    "purpose": "Show chosen layers of geography in one window, in a chosen order.",
+    "recommendWhen": [
+     "A reference map needs its own choice of layers."
+    ],
+    "relations": [
+     "One row is one layer; the first one lies at the bottom.",
+     "Shapes and names are those of Natural Earth."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/layered-reference-map.yaml",
    "status": "draft"
   },
   {
@@ -58012,6 +59934,225 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<west, south, east, north>>",
+    "primaryModel": "geography",
+    "reason": "The recipe names layers of Natural Earth; no shapes are supplied.",
+    "requiredRoles": [
+     "west",
+     "south",
+     "east",
+     "north"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "east": 108,
+      "north": 48,
+      "south": 18,
+      "west": 62
+     }
+    ],
+    "notes": [
+     "A window onto Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "physical-reference-map",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "physical-reference-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "east": {
+        "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       },
+       "north": {
+        "description": "Its northern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "south": {
+        "description": "Its southern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "west": {
+        "description": "Its western edge, in degrees.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       }
+      },
+      "required": [
+       "west",
+       "south",
+       "east",
+       "north"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Physical Reference Map",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language of the names, as a language tag. A name that is missing in it stays in its original form.",
+       "enum": [
+        "ar",
+        "bn",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+       ],
+       "type": "string"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names where there is room.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/physical-reference-map",
+   "semantics": {
+    "avoidWhen": [
+     "The form of the ground matters; use a map of heights with a grid."
+    ],
+    "purpose": "Show land, water and named peaks with their height.",
+    "recommendWhen": [
+     "Readers look up rivers, lakes and mountains."
+    ],
+    "relations": [
+     "The one row is the window, in degrees of longitude and latitude on WGS 84.",
+     "Heights belong to single peaks; the map has no relief between them."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/physical-reference-map.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<category, value>>",
     "primaryModel": "keyed-measures",
@@ -58943,6 +61084,232 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/polar-position-scatter.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<west, south, east, north>>",
+    "primaryModel": "geography",
+    "reason": "The recipe names layers of Natural Earth; no shapes are supplied.",
+    "requiredRoles": [
+     "west",
+     "south",
+     "east",
+     "north"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "east": 30,
+      "north": 60,
+      "south": 35,
+      "west": -11
+     }
+    ],
+    "notes": [
+     "A window onto Natural Earth."
+    ],
+    "parameters": {}
+   },
+   "family": "map",
+   "group": "geography",
+   "id": "political-reference-map",
+   "implementation": {
+    "apiVersion": "0.4.0",
+    "engine": "cartography",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "political-reference-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The southern edge is below the northern one, and the western and the eastern edge differ."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "east": {
+        "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       },
+       "north": {
+        "description": "Its northern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "south": {
+        "description": "Its southern edge.",
+        "maximum": 90,
+        "minimum": -90,
+        "type": "number"
+       },
+       "west": {
+        "description": "Its western edge, in degrees.",
+        "maximum": 180,
+        "minimum": -180,
+        "type": "number"
+       }
+      },
+      "required": [
+       "west",
+       "south",
+       "east",
+       "north"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Political Reference Map",
+   "parameters": {
+    "options": [
+     "projection"
+    ],
+    "presentation": {
+     "height": "height",
+     "labels": "showLabels",
+     "locale": "locale",
+     "showCapitals": "showCapitals",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 440,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language of the names, as a language tag. A name that is missing in it stays in its original form.",
+       "enum": [
+        "ar",
+        "bn",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "zh-Hans",
+        "zh-Hant"
+       ],
+       "type": "string"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showCapitals": {
+       "default": true,
+       "description": "Mark the capitals.",
+       "type": "boolean"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names where there is room.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/map/political-reference-map",
+   "semantics": {
+    "avoidWhen": [
+     "Countries have values; use a choropleth map."
+    ],
+    "purpose": "Show countries with their borders and names.",
+    "recommendWhen": [
+     "Readers look up where a country is and what is next to it."
+    ],
+    "relations": [
+     "The one row is the window, in degrees of longitude and latitude on WGS 84.",
+     "Colours only tell neighbours apart; they are no ranking and no group.",
+     "Borders are the de facto ones of Natural Earth."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/political-reference-map.yaml",
    "status": "draft"
   },
   {

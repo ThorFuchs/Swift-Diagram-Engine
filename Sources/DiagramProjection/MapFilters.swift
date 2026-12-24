@@ -6,7 +6,7 @@ import Liquid
 /// Filters for recipes that draw maps. They work on rows with `lon` and `lat`,
 /// with `west`, `south`, `east` and `north`, or with a GeoJSON `geometry`.
 enum MapFilters {
-    static let all = [frame, features, boxes, cells, extent, mix, sqrt]
+    static let all = [frame, window, features, boxes, cells, extent, distances, circle, country, mix, sqrt]
 
     private static func json(_ value: LiquidValue) throws -> JSONValue {
         try JSONValue(json: JSONFilter.encode(value))
@@ -69,6 +69,27 @@ enum MapFilters {
                 return (west, east, south, north)
             }
         }
+    }
+
+    /// `geo_window`: a window with `west`, `south`, `east` and `north` as it
+    /// is, with the same answers as `geo_frame`. Its western edge is larger
+    /// than its eastern one if it crosses the 180th meridian. `world` says
+    /// that it leaves nothing out. A cap around a pole is centred on the pole;
+    /// any other window ends just before it, because its edge there would be a
+    /// single point.
+    static let window = LiquidFilter("geo_window") { value, _, _ in
+        let row = try json(value)
+        guard let west = row["west"]?.numberValue, let east = row["east"]?.numberValue,
+              var south = row["south"]?.numberValue, var north = row["north"]?.numberValue else { return .null }
+        let span = east > west ? east - west : east - west + 360
+        let world = span == 360 && south == -90 && north == 90
+        let pole: Double? = span < 360 ? nil : north == 90 && south >= 0 ? 90 : south == -90 && north <= 0 ? -90 : nil
+        if !world, pole == nil { (south, north) = (max(south, -89.9), min(north, 89.9)) }
+        return try liquid(.object([
+            "west": .number(west), "east": .number(east), "south": .number(south), "north": .number(north),
+            "lon": .number(wrapped(west + span / 2)), "lat": .number(pole ?? rounded((south + north) / 2)),
+            "wide": .bool(pole == nil && (span > 180 || north - south > 150)), "crosses": .bool(west > east), "world": .bool(world),
+        ]))
     }
 
     // MARK: Shapes
@@ -163,6 +184,80 @@ enum MapFilters {
         let lons = places.map(\.lon), lats = places.map(\.lat)
         guard let west = lons.min(), let east = lons.max(), let south = lats.min(), let north = lats.max() else { return .null }
         return try liquid(box(west: west, south: south, east: east, north: north))
+    }
+
+    // MARK: Distances
+
+    /// The mean radius of the earth in the units of a contract.
+    static func radius(_ unit: String?) -> Double {
+        let kilometres = 6371.0088
+        return switch unit {
+        case "mi": kilometres / 1.609344
+        case "nmi": kilometres / 1.852
+        default: kilometres
+        }
+    }
+
+    /// `geo_distances: center, unit`: gives rows with `lon` and `lat` their
+    /// `distance` from the centre along the surface of a sphere, in `km`, `mi`
+    /// or `nmi`, and their `bearing` at the centre, clockwise from the north.
+    /// The distance differs from the ellipsoid by at most about half a percent.
+    static let distances = LiquidFilter("geo_distances") { value, arguments, _ in
+        let rows = try json(value).arrayValue ?? []
+        guard arguments.count == 2, let center = place(try json(arguments[0])) else { return value }
+        let radius = radius(try json(arguments[1]).stringValue)
+        return try liquid(.array(rows.map { row in
+            guard var fields = row.objectValue, let place = place(row) else { return row }
+            fields["distance"] = .number((angle(center, place) * radius * 10).rounded() / 10)
+            fields["bearing"] = .number(bearing(center, place))
+            return .object(fields)
+        }))
+    }
+
+    /// `geo_circle: distance, unit`: the positions at that distance around the
+    /// centre, clockwise from the north, the first one repeated at the end.
+    static let circle = LiquidFilter("geo_circle") { value, arguments, _ in
+        guard arguments.count == 2, let center = place(try json(value)), let distance = try json(arguments[0]).numberValue else { return value }
+        let angle = min(distance / radius(try json(arguments[1]).stringValue), .pi)
+        let (lon, lat) = (center.lon * .pi / 180, center.lat * .pi / 180)
+        return try liquid(.array((0...72).map { step in
+            let bearing = Double(step % 72) * 5 * .pi / 180
+            let sine = sin(lat) * cos(angle) + cos(lat) * sin(angle) * cos(bearing)
+            let north = asin(min(max(sine, -1), 1))
+            let east = lon + atan2(sin(bearing) * sin(angle) * cos(lat), cos(angle) - sin(lat) * sine)
+            return .array([.number(wrapped(east * 180 / .pi)), .number(rounded(north * 180 / .pi))])
+        }))
+    }
+
+    private static func place(_ row: JSONValue) -> (lon: Double, lat: Double)? {
+        guard let lon = row["lon"]?.numberValue, let lat = row["lat"]?.numberValue else { return nil }
+        return (lon, lat)
+    }
+
+    /// The angle between two places, seen from the middle of the earth.
+    private static func angle(_ a: (lon: Double, lat: Double), _ b: (lon: Double, lat: Double)) -> Double {
+        let (from, to) = (a.lat * .pi / 180, b.lat * .pi / 180)
+        let across = sin((b.lon - a.lon) * .pi / 360), up = sin((to - from) / 2)
+        return 2 * asin(min((up * up + cos(from) * cos(to) * across * across).squareRoot(), 1))
+    }
+
+    /// The direction in which the shortest way to a place starts, below 360.
+    private static func bearing(_ a: (lon: Double, lat: Double), _ b: (lon: Double, lat: Double)) -> Double {
+        let (from, to, turn) = (a.lat * .pi / 180, b.lat * .pi / 180, (b.lon - a.lon) * .pi / 180)
+        let degrees = atan2(sin(turn) * cos(to), cos(from) * sin(to) - sin(from) * cos(to) * cos(turn)) * 180 / .pi
+        return (degrees * 10).rounded() / 10 + (degrees < -0.05 ? 360 : 0)
+    }
+
+    // MARK: Countries
+
+    /// `geo_country`: the reference to a country of Swift-Cartography for an
+    /// ISO 3166-1 alpha-2 code. Natural Earth has no such code for a few.
+    static let country = LiquidFilter("geo_country") { value, _, _ in
+        guard case .string(let code) = value else { return value }
+        let own = ["FR": "FRA", "NO": "NOR", "TW": "TWN", "XK": "KOS"][code]
+        return try liquid(.object([
+            "kind": .string("admin0"), "namespace": .string(own == nil ? "iso3166-1:alpha2" : "naturalEarth:adm0A3"), "value": .string(own ?? code),
+        ]))
     }
 
     // MARK: Colours

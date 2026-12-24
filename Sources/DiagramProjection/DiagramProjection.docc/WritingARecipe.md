@@ -55,6 +55,10 @@ GeoJSON `geometry`:
 | Filter | Use |
 | --- | --- |
 | `geo_frame` | the part of the globe the rows cover: edges, centre, `corners`, `wide`, `crosses` |
+| `geo_window` | the same for one window as it is, and `world` if it leaves nothing out |
+| `geo_country` | the reference to a country in Swift-Cartography from its two-letter ISO code |
+| `geo_distances: center, unit` | adds the `distance` and `bearing` from a centre to rows with `lon` and `lat` |
+| `geo_circle: distance, unit` | the positions of a circle around a centre |
 | `geo_features` | the rows as a GeoJSON feature collection, with every ring in the right direction |
 | `geo_boxes` | adds a `geometry` to rows with `west`, `south`, `east` and `north` |
 | `geo_cells: grid` | adds edges and centre to rows with `column` and `row` |

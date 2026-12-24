@@ -1,0 +1,196 @@
+schemaVersion: 0.1.0
+id: layered-reference-map
+group: geography
+family: map
+name: Layered Reference Map
+status: draft
+semantics:
+  purpose: Show chosen layers of geography in one window, in a chosen order.
+  relations:
+  - One row is one layer; the first one lies at the bottom.
+  - Shapes and names are those of Natural Earth.
+  recommendWhen:
+  - A reference map needs its own choice of layers.
+  avoidWhen:
+  - A usual choice will do; use a political or physical map.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 11
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - layer
+      - label
+      properties:
+        layer:
+          type: string
+          description: The kind of geography.
+          enum:
+          - land
+          - countries
+          - boundaries
+          - coastlines
+          - lakes
+          - rivers
+          - places
+          - capitals
+          - peaks
+          - airports
+          - ports
+        label:
+          type: string
+          description: Its name in the legend.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - window
+    properties:
+      window:
+        type: object
+        additionalProperties: false
+        required:
+        - west
+        - south
+        - east
+        - north
+        properties:
+          west:
+            type: number
+            description: Its western edge, in degrees.
+            minimum: -180
+            maximum: 180
+          south:
+            type: number
+            description: Its southern edge.
+            minimum: -90
+            maximum: 90
+          east:
+            type: number
+            description: Its eastern edge. It is smaller than the western one if the window crosses the
+              180th meridian.
+            minimum: -180
+            maximum: 180
+          north:
+            type: number
+            description: Its northern edge.
+            minimum: -90
+            maximum: 90
+        description: The part of the earth that is shown.
+  constraints:
+  - A layer occurs once.
+  - Land and countries come before every layer they would cover, and land comes before countries.
+  - The southern edge is below the northern one, and the western and the eastern edge differ.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: Shapes and names come from Natural Earth, which the map engine contains; the caller
+    names the part of the earth.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Outer height in points.
+        minimum: 1
+        maximum: 8192
+        default: 440
+      projection:
+        type: string
+        description: 'How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal
+          one around a window), a plain grid of degrees, or a view of the globe.'
+        enum:
+        - equal-area
+        - equirectangular
+        - orthographic
+        default: equal-area
+      showLabels:
+        type: boolean
+        description: Write the names where there is room.
+        default: true
+      showLegend:
+        type: boolean
+        description: Explain the layers in a corner.
+        default: true
+      locale:
+        type: string
+        description: The language of the names, as a language tag. A name that is missing in it stays
+          in its original form.
+        enum:
+        - ar
+        - bn
+        - de
+        - el
+        - en
+        - es
+        - fa
+        - fr
+        - he
+        - hi
+        - hu
+        - id
+        - it
+        - ja
+        - ko
+        - nl
+        - pl
+        - pt
+        - ru
+        - sv
+        - tr
+        - uk
+        - ur
+        - vi
+        - zh-Hans
+        - zh-Hant
+        default: en
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: geography
+  domainPolicy: finite-order
+  normalizedWire: List<Record<layer, label>>
+  requiredRoles:
+  - layer
+  - label
+  reason: Rows are layers; their order is the order of drawing.
+  status: proposed-not-admitted
+implementation:
+  engine: cartography
+  apiVersion: 0.4.0
+  recipeGroupCandidate: layered-reference-map
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - layer: countries
+    label: Countries
+  - layer: lakes
+    label: Lakes
+  - layer: rivers
+    label: Rivers
+  - layer: places
+    label: Cities
+  - layer: airports
+    label: Airports
+  context:
+    window:
+      west: 5
+      south: 45
+      east: 18
+      north: 55.5
+  parameters: {}
+  notes:
+  - A window onto Natural Earth.

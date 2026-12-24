@@ -103,6 +103,20 @@ private let shared = Result { try Projector.bundled() }
     ]
 
     /// Maps, drawn by Observable Plot; Cartography adds coasts and borders.
+    /// Maps of Natural Earth's shapes; only a few parameters are the same.
+    static let referenceRecipes: [String: [String]] = [
+        "geographic-centered-distance-map": ["plot"],
+        "geographic-graticule-map": ["cartography", "plot"],
+        "geographic-land-outline": ["cartography"],
+        "geographic-locator-inset": ["cartography"],
+        "geographic-locator-map": ["cartography"],
+        "geographic-place-outline": ["cartography"],
+        "hydrographic-reference-map": ["cartography"],
+        "layered-reference-map": ["cartography"],
+        "physical-reference-map": ["cartography"],
+        "political-reference-map": ["cartography"],
+    ]
+
     static let mapRecipes: [String: [String]] = [
         "bivariate-region-choropleth": ["plot"],
         "geographic-bounding-boxes": ["plot"],
@@ -182,7 +196,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.referenceRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }

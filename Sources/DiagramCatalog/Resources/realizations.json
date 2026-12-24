@@ -9336,8 +9336,14 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/map/geographic-centered-distance-map"
+  },
+  {
+   "engine": "plot",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/map/geographic-graticule-map"
   },
   {
@@ -9349,7 +9355,7 @@
   {
    "engine": "cartography",
    "examples": 5,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-graticule-map"
   },
   {
@@ -9361,25 +9367,25 @@
   {
    "engine": "cartography",
    "examples": 5,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-land-outline"
   },
   {
    "engine": "cartography",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-locator-inset"
   },
   {
    "engine": "cartography",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-locator-map"
   },
   {
    "engine": "cartography",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-place-outline"
   },
   {
@@ -9414,20 +9420,26 @@
   },
   {
    "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/map/hydrographic-reference-map"
+  },
+  {
+   "engine": "cartography",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/layered-reference-map"
   },
   {
    "engine": "cartography",
    "examples": 2,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/physical-reference-map"
   },
   {
    "engine": "cartography",
    "examples": 9,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/political-reference-map"
   },
   {

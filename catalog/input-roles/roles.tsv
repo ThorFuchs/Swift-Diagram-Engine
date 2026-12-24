@@ -282,8 +282,14 @@ geographic-bounding-boxes	north	geometry	quantitative
 geographic-bounding-boxes	place	dimension	nominal		
 geographic-bounding-boxes	south	geometry	quantitative		
 geographic-bounding-boxes	west	geometry	quantitative		
+geographic-centered-distance-map	label	dimension	nominal		
+geographic-centered-distance-map	lat	geometry	quantitative		
+geographic-centered-distance-map	lon	geometry	quantitative		
 geographic-density-contours	lat	geometry	quantitative		
 geographic-density-contours	lon	geometry	quantitative		
+geographic-graticule-map	axis	dimension	nominal		
+geographic-graticule-map	degrees	geometry	quantitative		
+geographic-graticule-map	label	dimension	nominal		
 geographic-grid-contours	column	dimension	ordinal		
 geographic-grid-contours	row	dimension	ordinal		
 geographic-grid-contours	value	measure	quantitative	unit	
@@ -292,6 +298,13 @@ geographic-grid-raster	row	dimension	ordinal
 geographic-grid-raster	value	measure	quantitative	unit	
 geographic-hexbin	lat	geometry	quantitative		
 geographic-hexbin	lon	geometry	quantitative		
+geographic-land-outline	east	geometry	quantitative		
+geographic-land-outline	north	geometry	quantitative		
+geographic-land-outline	south	geometry	quantitative		
+geographic-land-outline	west	geometry	quantitative		
+geographic-locator-inset	country	dimension	nominal		
+geographic-locator-map	country	dimension	nominal		
+geographic-place-outline	country	dimension	nominal		
 geographic-point-map	label	dimension	nominal		
 geographic-point-map	lat	geometry	quantitative		
 geographic-point-map	lon	geometry	quantitative		
@@ -354,6 +367,10 @@ horizontal-stacked-composition	value	measure	quantitative	unit
 horizontal-stacked-proportion	category	dimension	nominal		
 horizontal-stacked-proportion	component	dimension	nominal		
 horizontal-stacked-proportion	value	measure	quantitative	unit	
+hydrographic-reference-map	east	geometry	quantitative		
+hydrographic-reference-map	north	geometry	quantitative		
+hydrographic-reference-map	south	geometry	quantitative		
+hydrographic-reference-map	west	geometry	quantitative		
 hypothetical-outcome-swarm	frame	dimension	ordinal		
 hypothetical-outcome-swarm	value	measure	quantitative	unit	
 image-beeswarm	glyph	asset			
@@ -384,6 +401,8 @@ kanban-workflow	card	dimension	nominal
 kanban-workflow	column	dimension	nominal		columns
 kanban-workflow	priority	dimension	nominal		
 kanban-workflow	ticket	dimension	nominal		
+layered-reference-map	label	dimension	nominal		
+layered-reference-map	layer	dimension	nominal		
 line-with-band	center	measure	quantitative	unit	
 line-with-band	lower	measure	quantitative	unit	
 line-with-band	upper	measure	quantitative	unit	
@@ -470,6 +489,10 @@ paired-displacement-arrows	y2	measure	quantitative	yUnit
 parallel-coordinate-profile	axis	dimension	ordinal		
 parallel-coordinate-profile	entity	dimension	nominal		
 parallel-coordinate-profile	normalized	measure	quantitative		
+physical-reference-map	east	geometry	quantitative		
+physical-reference-map	north	geometry	quantitative		
+physical-reference-map	south	geometry	quantitative		
+physical-reference-map	west	geometry	quantitative		
 pictorial-magnitude-bar	category	dimension	nominal		
 pictorial-magnitude-bar	value	measure	quantitative	unit	
 planar-region-map	region	dimension	nominal		
@@ -487,6 +510,10 @@ point-interval-estimate	lower	measure	quantitative	unit
 point-interval-estimate	upper	measure	quantitative	unit	
 polar-position-scatter	angle	dimension	quantitative		
 polar-position-scatter	radius	measure	quantitative		
+political-reference-map	east	geometry	quantitative		
+political-reference-map	north	geometry	quantitative		
+political-reference-map	south	geometry	quantitative		
+political-reference-map	west	geometry	quantitative		
 population-pyramid	count	measure	quantitative	unit	
 population-pyramid	side	dimension	nominal		
 population-pyramid	stratum	dimension	ordinal		

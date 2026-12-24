@@ -24,7 +24,7 @@ import Testing
 
     @Test func theExamplesFollowTheirRules() throws {
         let maps = catalog.specimens.filter { $0.group == "geography" && $0.id != "grid-choropleth" }
-        #expect(maps.count == 14)
+        #expect(maps.count == 24)
         for map in maps {
             let check = catalog.checkSemantics(data: map.example.data, context: map.example.context, parameters: map.example.parameters, for: map)
             #expect(check.coverage == .checked && check.violations.isEmpty, "\(map.id): \(check.violations)")
@@ -104,5 +104,30 @@ import Testing
         let start = clock.now
         #expect(try findings("region-choropleth", .array([.object(["region": .string("A"), "value": .number(1), "geometry": geometry])])).isEmpty)
         #expect(clock.now - start < .seconds(30))
+    }
+
+    // MARK: Reference maps
+
+    static let window = #""window":{"west":0,"south":0,"east":9,"north":9}"#
+    static let references: [(String, String, String, [Kind])] = [
+        ("political-reference-map", #"[{"west":170,"south":-30,"east":-170,"north":10}]"#, "", []),
+        ("political-reference-map", #"[{"west":-180,"south":-90,"east":180,"north":90}]"#, "", []),
+        ("physical-reference-map", #"[{"west":5,"south":10,"east":5,"north":10}]"#, "", [.contradiction, .contradiction]),
+        ("geographic-land-outline", #"[{"west":180,"south":0,"east":-180,"north":10}]"#, "", [.contradiction]),
+        ("hydrographic-reference-map", #"[{"west":0,"south":20,"east":5,"north":10}]"#, "", [.contradiction]),
+        ("layered-reference-map", #"[{"layer":"land","label":"L"},{"layer":"countries","label":"C"},{"layer":"rivers","label":"R"}]"#, window, []),
+        ("layered-reference-map", #"[{"layer":"rivers","label":"R"},{"layer":"land","label":"L"},{"layer":"rivers","label":"R"}]"#, window, [.duplicateKey, .contradiction]),
+        ("layered-reference-map", #"[{"layer":"countries","label":"C"},{"layer":"land","label":"L"}]"#, #""window":{"west":0,"south":9,"east":9,"north":0}"#, [.contradiction, .contradiction]),
+        ("geographic-locator-map", #"[{"country":"FR"},{"country":"XK"},{"country":"TW"}]"#, "", []),
+        ("geographic-place-outline", #"[{"country":"DE"},{"country":"DE"},{"country":"ZZ"}]"#, "", [.duplicateKey, .unknownReference]),
+        ("geographic-locator-inset", #"[{"country":"GP"}]"#, #""window":{"west":3,"south":0,"east":3,"north":9}"#, [.unknownReference, .contradiction]),
+        ("geographic-graticule-map", #"[{"axis":"parallel","degrees":0,"label":"E"},{"axis":"meridian","degrees":0,"label":"G"}]"#, "", []),
+        ("geographic-graticule-map", #"[{"axis":"meridian","degrees":180,"label":"A"},{"axis":"meridian","degrees":-180,"label":"B"},{"axis":"parallel","degrees":90,"label":"P"}]"#, "", [.duplicateKey, .outsideDomain]),
+        ("geographic-centered-distance-map", #"[{"label":"A","lon":1,"lat":2}]"#, #""center":{"label":"C","lon":0,"lat":0},"unit":"mi","rings":[100,12437]"#, []),
+        ("geographic-centered-distance-map", #"[{"label":"A","lon":7,"lat":90}]"#, #""center":{"label":"C","lon":0,"lat":90},"unit":"nmi","rings":[500,500,12437]"#, [.contradiction, .outOfOrder, .outsideDomain]),
+    ]
+
+    @Test(arguments: references) func aReferenceMapIsChecked(_ id: String, _ data: String, _ context: String, _ kinds: [Kind]) throws {
+        #expect(try findings(id, JSONValue(json: data), context).map(\.kind) == kinds, "\(id) \(data)")
     }
 }
