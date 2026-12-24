@@ -1,0 +1,160 @@
+schemaVersion: 0.1.0
+id: typography.comparison.face-grid
+group: type-design
+family: type-comparison
+name: Face Grid
+status: draft
+semantics:
+  purpose: Compare the cuts of one family.
+  relations:
+  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
+    a missing character.
+  - All faces belong to one family.
+  recommendWhen:
+  - The weights and styles of a family are shown.
+  avoidWhen:
+  - Several families are compared; use a family grid.
+input:
+  sourceShape: Record<fonts, sample>
+  dataSchema:
+    type: object
+    properties:
+      fonts:
+        description: The exact faces, in the order of the drawing.
+        type: array
+        items:
+          type: object
+          properties:
+            ref:
+              description: The name of the face in the font library.
+              type: string
+              minLength: 1
+              maxLength: 120
+            sha256:
+              description: The SHA-256 of the font file.
+              type: string
+              pattern: ^[0-9a-f]{64}$
+            faceIndex:
+              description: The place of the face in the file, counted from 0.
+              type: integer
+              minimum: 0
+              maximum: 65535
+          required:
+          - ref
+          - sha256
+          - faceIndex
+          additionalProperties: false
+        minItems: 2
+        maxItems: 8
+        uniqueItems: true
+      sample:
+        description: The words that are set.
+        oneOf:
+        - type: object
+          properties:
+            kind:
+              description: Whether the words are given, or named by a preset.
+              const: text
+            value:
+              description: The value.
+              type: string
+              minLength: 1
+              maxLength: 512
+            language:
+              description: The language as a BCP 47 tag.
+              type: string
+              pattern: ^[A-Za-z0-9-]{1,32}$
+            script:
+              description: The script.
+              enum:
+              - Latn
+              - Grek
+          required:
+          - kind
+          - value
+          additionalProperties: false
+        - type: object
+          properties:
+            kind:
+              description: Whether the words are given, or named by a preset.
+              const: preset
+            value:
+              description: The value.
+              enum:
+              - sample.pangram.en
+              - sample.pangram.de
+              - sample.mixed-case
+              - sample.confusables
+              - sample.financial
+              - sample.greek
+              - sample.math-inline
+              - sample.kerning
+            language:
+              description: The language as a BCP 47 tag.
+              type: string
+              pattern: ^[A-Za-z0-9-]{1,32}$
+            script:
+              description: The script.
+              enum:
+              - Latn
+              - Grek
+          required:
+          - kind
+          - value
+          additionalProperties: false
+    required:
+    - fonts
+    - sample
+    additionalProperties: false
+  constraints:
+  - The words have Latin or Greek characters, numbers and signs, at most 512 bytes.
+  qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
+    The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
+  derivationBoundary: The drawing takes outlines, widths and heights from the face.
+parameters:
+  schema:
+    type: object
+    properties:
+      emSize:
+        description: The size of the letters in points.
+        type: number
+        minimum: 16
+        maximum: 512
+    required: []
+    additionalProperties: false
+  semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
+    the choice of the engine; the theme does not reach this drawing.
+binding:
+  primaryModel: type-design
+  domainPolicy: declared-domain
+  normalizedWire: Record<fonts, sample>
+  requiredRoles:
+  - fonts
+  - sample
+  reason: An exact face and what is set in it.
+  status: proposed-not-admitted
+implementation:
+  engine: typography-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: typography.comparison.face-grid
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+    fonts:
+    - ref: sans.source
+      sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
+      faceIndex: 0
+    - ref: sans.source
+      sha256: 430b9f0eb1170be0981706d14b6cf87122efba9d86c373bbdf69daf276421462
+      faceIndex: 0
+    - ref: sans.source
+      sha256: 7776ddb9f3eb58683e59f28d558d8896b768c2d0c80799fb3f1c56c54dfd98c9
+      faceIndex: 0
+    sample:
+      kind: text
+      value: Slow boats at dusk
+  parameters:
+    emSize: 56
+  notes:
+  - The bundled fonts draw it.

@@ -75507,6 +75507,5261 @@
   },
   {
    "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<fonts, sample>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "fonts",
+     "sample"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "fonts": [
+      {
+       "faceIndex": 0,
+       "ref": "sans.source",
+       "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      {
+       "faceIndex": 0,
+       "ref": "sans.source",
+       "sha256": "430b9f0eb1170be0981706d14b6cf87122efba9d86c373bbdf69daf276421462"
+      },
+      {
+       "faceIndex": 0,
+       "ref": "sans.source",
+       "sha256": "7776ddb9f3eb58683e59f28d558d8896b768c2d0c80799fb3f1c56c54dfd98c9"
+      }
+     ],
+     "sample": {
+      "kind": "text",
+      "value": "Slow boats at dusk"
+     }
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 56
+    }
+   },
+   "family": "type-comparison",
+   "group": "type-design",
+   "id": "typography.comparison.face-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.comparison.face-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "fonts": {
+       "description": "The exact faces, in the order of the drawing.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "faceIndex": {
+          "description": "The place of the face in the file, counted from 0.",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "ref": {
+          "description": "The name of the face in the font library.",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+         },
+         "sha256": {
+          "description": "The SHA-256 of the font file.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "ref",
+         "sha256",
+         "faceIndex"
+        ],
+        "type": "object"
+       },
+       "maxItems": 8,
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      }
+     },
+     "required": [
+      "fonts",
+      "sample"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<fonts, sample>"
+   },
+   "name": "Face Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-comparison/typography.comparison.face-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Several families are compared; use a family grid."
+    ],
+    "purpose": "Compare the cuts of one family.",
+    "recommendWhen": [
+     "The weights and styles of a family are shown."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "All faces belong to one family."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.comparison.face-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<fonts, scalars, sample>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "fonts"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "fonts": [
+      {
+       "faceIndex": 0,
+       "ref": "sans.source",
+       "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      {
+       "faceIndex": 0,
+       "ref": "mono.default",
+       "sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
+      }
+     ],
+     "scalars": [
+      "U+0041",
+      "U+0061",
+      "U+0067",
+      "U+0069",
+      "U+0030"
+     ]
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 72,
+     "showCodepoints": true
+    }
+   },
+   "family": "type-comparison",
+   "group": "type-design",
+   "id": "typography.comparison.family-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.comparison.family-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes.",
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "anyOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "fonts": {
+         "description": "The exact faces, in the order of the drawing.",
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+           },
+           "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+           },
+           "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+           }
+          },
+          "required": [
+           "ref",
+           "sha256",
+           "faceIndex"
+          ],
+          "type": "object"
+         },
+         "maxItems": 8,
+         "minItems": 2,
+         "type": "array",
+         "uniqueItems": true
+        },
+        "scalars": {
+         "description": "The characters as Unicode code points, such as U+0041.",
+         "items": {
+          "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+          "type": "string"
+         },
+         "maxItems": 16,
+         "minItems": 1,
+         "type": "array",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "fonts",
+        "scalars"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "fonts": {
+         "description": "The exact faces, in the order of the drawing.",
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+           },
+           "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+           },
+           "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+           }
+          },
+          "required": [
+           "ref",
+           "sha256",
+           "faceIndex"
+          ],
+          "type": "object"
+         },
+         "maxItems": 8,
+         "minItems": 2,
+         "type": "array",
+         "uniqueItems": true
+        },
+        "sample": {
+         "description": "The words that are set.",
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "text",
+             "description": "Whether the words are given, or named by a preset."
+            },
+            "language": {
+             "description": "The language as a BCP 47 tag.",
+             "pattern": "^[A-Za-z0-9-]{1,32}$",
+             "type": "string"
+            },
+            "script": {
+             "description": "The script.",
+             "enum": [
+              "Latn",
+              "Grek"
+             ]
+            },
+            "value": {
+             "description": "The value.",
+             "maxLength": 512,
+             "minLength": 1,
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "preset",
+             "description": "Whether the words are given, or named by a preset."
+            },
+            "language": {
+             "description": "The language as a BCP 47 tag.",
+             "pattern": "^[A-Za-z0-9-]{1,32}$",
+             "type": "string"
+            },
+            "script": {
+             "description": "The script.",
+             "enum": [
+              "Latn",
+              "Grek"
+             ]
+            },
+            "value": {
+             "description": "The value.",
+             "enum": [
+              "sample.pangram.en",
+              "sample.pangram.de",
+              "sample.mixed-case",
+              "sample.confusables",
+              "sample.financial",
+              "sample.greek",
+              "sample.math-inline",
+              "sample.kerning"
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          }
+         ]
+        }
+       },
+       "required": [
+        "fonts",
+        "sample"
+       ],
+       "type": "object"
+      }
+     ]
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "scalars",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<fonts, scalars, sample>"
+   },
+   "name": "Family Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "emSize": "emSize"
+    },
+    "schema": {
+     "anyOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "emSize": {
+         "description": "The size of the letters in points.",
+         "maximum": 512,
+         "minimum": 16,
+         "type": "number"
+        },
+        "showCodepoints": {
+         "description": "Write the code points.",
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "emSize": {
+         "description": "The size of the letters in points.",
+         "maximum": 512,
+         "minimum": 16,
+         "type": "number"
+        }
+       },
+       "required": [],
+       "type": "object"
+      }
+     ]
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-comparison/typography.comparison.family-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Only the cuts of one family differ; use a face grid."
+    ],
+    "purpose": "Compare families by the same letters or words.",
+    "recommendWhen": [
+     "A family is chosen among several."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Every face has the same size."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.comparison.family-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<fonts, sample, superfamily>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "fonts",
+     "sample",
+     "superfamily"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "fonts": [
+      {
+       "faceIndex": 0,
+       "ref": "serif.plex",
+       "sha256": "e882efa9c41949a528ac2369079ec5ef050c1c996bbd0bacce3c3326d44cf80d"
+      },
+      {
+       "faceIndex": 0,
+       "ref": "mono.plex",
+       "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+      }
+     ],
+     "sample": {
+      "kind": "text",
+      "value": "Read, write, run"
+     },
+     "superfamily": "IBM Plex"
+    },
+    "notes": [
+     "The bundled fonts have no such family; the app registers its faces."
+    ],
+    "parameters": {
+     "emSize": 56
+    }
+   },
+   "family": "type-comparison",
+   "group": "type-design",
+   "id": "typography.comparison.superfamily",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.comparison.superfamily",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "fonts": {
+       "description": "The exact faces, in the order of the drawing.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "faceIndex": {
+          "description": "The place of the face in the file, counted from 0.",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "ref": {
+          "description": "The name of the face in the font library.",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+         },
+         "sha256": {
+          "description": "The SHA-256 of the font file.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "ref",
+         "sha256",
+         "faceIndex"
+        ],
+        "type": "object"
+       },
+       "maxItems": 8,
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "superfamily": {
+       "description": "The name that the faces share.",
+       "maxLength": 120,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "fonts",
+      "sample",
+      "superfamily"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "superfamily",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<fonts, sample, superfamily>"
+   },
+   "name": "Superfamily",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-comparison/typography.comparison.superfamily",
+   "semantics": {
+    "avoidWhen": [
+     "The families are unrelated; use a family grid."
+    ],
+    "purpose": "Show families that were drawn to go together.",
+    "recommendWhen": [
+     "Text needs a serif and a monospace that match."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The caller says that the faces belong together; the drawing does not check it."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.comparison.superfamily.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<roles>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "roles"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "roles": [
+      {
+       "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "7776ddb9f3eb58683e59f28d558d8896b768c2d0c80799fb3f1c56c54dfd98c9"
+       },
+       "lineHeight": 48,
+       "role": "Title",
+       "sample": {
+        "kind": "text",
+        "value": "Harbour walk"
+       },
+       "size": 40
+      },
+      {
+       "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+       },
+       "lineHeight": 30,
+       "role": "Body",
+       "sample": {
+        "kind": "text",
+        "value": "Start at the old lighthouse and keep the water on your left."
+       },
+       "size": 20
+      },
+      {
+       "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+       },
+       "lineHeight": 22,
+       "role": "Caption",
+       "sample": {
+        "kind": "text",
+        "value": "About 4 km, one hour"
+       },
+       "size": 16
+      }
+     ]
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {}
+   },
+   "family": "type-comparison",
+   "group": "type-design",
+   "id": "typography.comparison.type-scale",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.comparison.type-scale",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A role occurs once.",
+     "A line is at least as high as its letters.",
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "roles": {
+       "description": "The roles of the text, such as title and body, with their face, size and words.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "font": {
+          "additionalProperties": false,
+          "description": null,
+          "properties": {
+           "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+           },
+           "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+           },
+           "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+           }
+          },
+          "required": [
+           "ref",
+           "sha256",
+           "faceIndex"
+          ],
+          "type": "object"
+         },
+         "lineHeight": {
+          "description": "The distance of the lines in points.",
+          "maximum": 1024,
+          "minimum": 16,
+          "type": "number"
+         },
+         "role": {
+          "description": "The name of the role.",
+          "maxLength": 60,
+          "minLength": 1,
+          "type": "string"
+         },
+         "sample": {
+          "description": null,
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "const": "text",
+              "description": "Whether the words are given, or named by a preset."
+             },
+             "language": {
+              "description": "The language as a BCP 47 tag.",
+              "pattern": "^[A-Za-z0-9-]{1,32}$",
+              "type": "string"
+             },
+             "script": {
+              "description": "The script.",
+              "enum": [
+               "Latn",
+               "Grek"
+              ]
+             },
+             "value": {
+              "description": "The value.",
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+             }
+            },
+            "required": [
+             "kind",
+             "value"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "const": "preset",
+              "description": "Whether the words are given, or named by a preset."
+             },
+             "language": {
+              "description": "The language as a BCP 47 tag.",
+              "pattern": "^[A-Za-z0-9-]{1,32}$",
+              "type": "string"
+             },
+             "script": {
+              "description": "The script.",
+              "enum": [
+               "Latn",
+               "Grek"
+              ]
+             },
+             "value": {
+              "description": "The value.",
+              "enum": [
+               "sample.pangram.en",
+               "sample.pangram.de",
+               "sample.mixed-case",
+               "sample.confusables",
+               "sample.financial",
+               "sample.greek",
+               "sample.math-inline",
+               "sample.kerning"
+              ]
+             }
+            },
+            "required": [
+             "kind",
+             "value"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "size": {
+          "description": "The size in points.",
+          "maximum": 512,
+          "minimum": 16,
+          "type": "number"
+         }
+        },
+        "required": [
+         "role",
+         "font",
+         "size",
+         "sample"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": false
+      }
+     },
+     "required": [
+      "roles"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "roles",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
+    "sourceShape": "Record<roles>"
+   },
+   "name": "Type Scale",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-comparison/typography.comparison.type-scale",
+   "semantics": {
+    "avoidWhen": [
+     "One face is judged at many sizes; use a waterfall."
+    ],
+    "purpose": "Show the roles of text with their face and size.",
+    "recommendWhen": [
+     "A design defines title, body and caption."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.comparison.type-scale.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample, sizes>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "sizes"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "sample": {
+      "kind": "text",
+      "value": "Low tide at half past six"
+     },
+     "sizes": [
+      16,
+      20,
+      24,
+      32,
+      40,
+      48
+     ]
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {}
+   },
+   "family": "type-comparison",
+   "group": "type-design",
+   "id": "typography.comparison.waterfall",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.comparison.waterfall",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes.",
+     "Every size is larger than the one before."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "sizes": {
+       "description": "The sizes in points, from small to large.",
+       "items": {
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+       },
+       "maxItems": 12,
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font",
+      "sizes"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "sizes",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "Record<font, sample, sizes>"
+   },
+   "name": "Waterfall",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-comparison/typography.comparison.waterfall",
+   "semantics": {
+    "avoidWhen": [
+     "Roles of text are defined; use a type scale."
+    ],
+    "purpose": "Show the same words in growing sizes.",
+    "recommendWhen": [
+     "The smallest readable size is looked for."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Without words, the drawing sets an English pangram."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.comparison.waterfall.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, samples>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "samples"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "samples": [
+      {
+       "kind": "text",
+       "value": "AV"
+      },
+      {
+       "kind": "text",
+       "value": "To"
+      },
+      {
+       "kind": "text",
+       "value": "Ty"
+      }
+     ]
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 78
+    }
+   },
+   "family": "glyph-geometry",
+   "group": "type-design",
+   "id": "typography.geometry.kerning-pairs",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.geometry.kerning-pairs",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every sample is given in words and has two characters, without spaces and combining marks.",
+     "A sample occurs once in a language and script."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "samples": {
+       "description": "The words that are set, one group for each.",
+       "items": {
+        "oneOf": [
+         {
+          "additionalProperties": false,
+          "properties": {
+           "kind": {
+            "const": "text",
+            "description": "Whether the words are given, or named by a preset."
+           },
+           "language": {
+            "description": "The language as a BCP 47 tag.",
+            "pattern": "^[A-Za-z0-9-]{1,32}$",
+            "type": "string"
+           },
+           "script": {
+            "description": "The script.",
+            "enum": [
+             "Latn",
+             "Grek"
+            ]
+           },
+           "value": {
+            "description": "The value.",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+           }
+          },
+          "required": [
+           "kind",
+           "value"
+          ],
+          "type": "object"
+         },
+         {
+          "additionalProperties": false,
+          "properties": {
+           "kind": {
+            "const": "preset",
+            "description": "Whether the words are given, or named by a preset."
+           },
+           "language": {
+            "description": "The language as a BCP 47 tag.",
+            "pattern": "^[A-Za-z0-9-]{1,32}$",
+            "type": "string"
+           },
+           "script": {
+            "description": "The script.",
+            "enum": [
+             "Latn",
+             "Grek"
+            ]
+           },
+           "value": {
+            "description": "The value.",
+            "enum": [
+             "sample.pangram.en",
+             "sample.pangram.de",
+             "sample.mixed-case",
+             "sample.confusables",
+             "sample.financial",
+             "sample.greek",
+             "sample.math-inline",
+             "sample.kerning"
+            ]
+           }
+          },
+          "required": [
+           "kind",
+           "value"
+          ],
+          "type": "object"
+         }
+        ]
+       },
+       "maxItems": 6,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font",
+      "samples"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "samples",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, samples>"
+   },
+   "name": "Kerning Pairs",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-geometry/typography.geometry.kerning-pairs",
+   "semantics": {
+    "avoidWhen": [
+     "The width of single letters matters; use the spacing."
+    ],
+    "purpose": "Show pairs of letters with and without kerning.",
+    "recommendWhen": [
+     "The distance of certain pairs is judged."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.geometry.kerning-pairs.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, glyph>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "glyph"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "glyph": "U+0061"
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 300,
+     "showHandles": true
+    }
+   },
+   "family": "glyph-geometry",
+   "group": "type-design",
+   "id": "typography.geometry.outline-points",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.geometry.outline-points",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "glyph": {
+       "description": "The character as a Unicode code point, such as U+0067.",
+       "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "font",
+      "glyph"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "glyph",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, glyph>"
+   },
+   "name": "Outline Points",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize",
+     "showHandles": "showHandles"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "showHandles": {
+       "description": "Draw the handles of the curves.",
+       "type": "boolean"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-geometry/typography.geometry.outline-points",
+   "semantics": {
+    "avoidWhen": [
+     "The measures of a letter matter; use the glyph anatomy."
+    ],
+    "purpose": "Show the points and curves of one letter.",
+    "recommendWhen": [
+     "The construction of a letter is explained."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.geometry.outline-points.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<fonts, glyph>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "fonts",
+     "glyph"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "fonts": [
+      {
+       "faceIndex": 0,
+       "ref": "sans.source",
+       "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      {
+       "faceIndex": 0,
+       "ref": "mono.default",
+       "sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
+      }
+     ],
+     "glyph": "U+006E"
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 260,
+     "normalization": "x-height"
+    }
+   },
+   "family": "glyph-geometry",
+   "group": "type-design",
+   "id": "typography.geometry.proportions",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.geometry.proportions",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "fonts": {
+       "description": "The exact faces, in the order of the drawing.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "faceIndex": {
+          "description": "The place of the face in the file, counted from 0.",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "ref": {
+          "description": "The name of the face in the font library.",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+         },
+         "sha256": {
+          "description": "The SHA-256 of the font file.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "ref",
+         "sha256",
+         "faceIndex"
+        ],
+        "type": "object"
+       },
+       "maxItems": 8,
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "glyph": {
+       "description": "The character as a Unicode code point, such as U+0067.",
+       "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "fonts",
+      "glyph"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "glyph",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<fonts, glyph>"
+   },
+   "name": "Proportions",
+   "parameters": {
+    "options": [
+     "normalization"
+    ],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "normalization": {
+       "description": "What the faces have in common: the em, or the height of the ink, the capitals or the small letters.",
+       "enum": [
+        "equal-em",
+        "ink-height",
+        "cap-height",
+        "x-height"
+       ]
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-geometry/typography.geometry.proportions",
+   "semantics": {
+    "avoidWhen": [
+     "Words are compared; use a family grid."
+    ],
+    "purpose": "Lay one letter of several faces over each other.",
+    "recommendWhen": [
+     "Faces are compared by height and width."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.geometry.proportions.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, scalars>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "scalars"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "scalars": [
+      "U+006E",
+      "U+006F"
+     ]
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 150
+    }
+   },
+   "family": "glyph-geometry",
+   "group": "type-design",
+   "id": "typography.geometry.spacing",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.geometry.spacing",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "scalars": {
+       "description": "The characters as Unicode code points, such as U+0041.",
+       "items": {
+        "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+        "type": "string"
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font",
+      "scalars"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "scalars",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, scalars>"
+   },
+   "name": "Spacing",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-geometry/typography.geometry.spacing",
+   "semantics": {
+    "avoidWhen": [
+     "Pairs of letters matter; use kerning pairs."
+    ],
+    "purpose": "Show the width of letters and the room at their sides.",
+    "recommendWhen": [
+     "The rhythm of a face is explained."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.geometry.spacing.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, scalars>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     }
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "columns": 13,
+     "emSize": 48,
+     "showCodepoints": false
+    }
+   },
+   "family": "type-identity",
+   "group": "type-design",
+   "id": "typography.identity.alphabet",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.identity.alphabet",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "scalars": {
+       "description": "The characters as Unicode code points, such as U+0041.",
+       "items": {
+        "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+        "type": "string"
+       },
+       "maxItems": 128,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "scalars",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, scalars>"
+   },
+   "name": "Alphabet",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "columns": "columns",
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "description": "How many stand next to each other.",
+       "maximum": 16,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "showCodepoints": {
+       "description": "Write the code points.",
+       "type": "boolean"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-identity/typography.identity.alphabet",
+   "semantics": {
+    "avoidWhen": [
+     "Only a few letters matter; use a glyph grid."
+    ],
+    "purpose": "Show the letters of one face.",
+    "recommendWhen": [
+     "Readers judge the letters of a face."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Without characters, the drawing shows A to Z and a to z."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.identity.alphabet.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, scalars, sample>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "sample": {
+      "kind": "text",
+      "value": "Harbour & Quay"
+     }
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 96
+    }
+   },
+   "family": "type-identity",
+   "group": "type-design",
+   "id": "typography.identity.font-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.identity.font-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes.",
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "anyOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "font": {
+         "additionalProperties": false,
+         "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+         "properties": {
+          "faceIndex": {
+           "description": "The place of the face in the file, counted from 0.",
+           "maximum": 65535,
+           "minimum": 0,
+           "type": "integer"
+          },
+          "ref": {
+           "description": "The name of the face in the font library.",
+           "maxLength": 120,
+           "minLength": 1,
+           "type": "string"
+          },
+          "sha256": {
+           "description": "The SHA-256 of the font file.",
+           "pattern": "^[0-9a-f]{64}$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+         ],
+         "type": "object"
+        },
+        "scalars": {
+         "description": "The characters as Unicode code points, such as U+0041.",
+         "items": {
+          "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+          "type": "string"
+         },
+         "maxItems": 128,
+         "minItems": 1,
+         "type": "array",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "font"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "font": {
+         "additionalProperties": false,
+         "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+         "properties": {
+          "faceIndex": {
+           "description": "The place of the face in the file, counted from 0.",
+           "maximum": 65535,
+           "minimum": 0,
+           "type": "integer"
+          },
+          "ref": {
+           "description": "The name of the face in the font library.",
+           "maxLength": 120,
+           "minLength": 1,
+           "type": "string"
+          },
+          "sha256": {
+           "description": "The SHA-256 of the font file.",
+           "pattern": "^[0-9a-f]{64}$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+         ],
+         "type": "object"
+        },
+        "sample": {
+         "description": "The words that are set.",
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "text",
+             "description": "Whether the words are given, or named by a preset."
+            },
+            "language": {
+             "description": "The language as a BCP 47 tag.",
+             "pattern": "^[A-Za-z0-9-]{1,32}$",
+             "type": "string"
+            },
+            "script": {
+             "description": "The script.",
+             "enum": [
+              "Latn",
+              "Grek"
+             ]
+            },
+            "value": {
+             "description": "The value.",
+             "maxLength": 512,
+             "minLength": 1,
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "preset",
+             "description": "Whether the words are given, or named by a preset."
+            },
+            "language": {
+             "description": "The language as a BCP 47 tag.",
+             "pattern": "^[A-Za-z0-9-]{1,32}$",
+             "type": "string"
+            },
+            "script": {
+             "description": "The script.",
+             "enum": [
+              "Latn",
+              "Grek"
+             ]
+            },
+            "value": {
+             "description": "The value.",
+             "enum": [
+              "sample.pangram.en",
+              "sample.pangram.de",
+              "sample.mixed-case",
+              "sample.confusables",
+              "sample.financial",
+              "sample.greek",
+              "sample.math-inline",
+              "sample.kerning"
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          }
+         ]
+        }
+       },
+       "required": [
+        "font",
+        "sample"
+       ],
+       "type": "object"
+      }
+     ]
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "scalars",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, scalars, sample>"
+   },
+   "name": "Font Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "columns": "columns",
+     "emSize": "emSize"
+    },
+    "schema": {
+     "anyOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "columns": {
+         "description": "How many stand next to each other.",
+         "maximum": 16,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "emSize": {
+         "description": "The size of the letters in points.",
+         "maximum": 512,
+         "minimum": 16,
+         "type": "number"
+        },
+        "showCodepoints": {
+         "description": "Write the code points.",
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "emSize": {
+         "description": "The size of the letters in points.",
+         "maximum": 512,
+         "minimum": 16,
+         "type": "number"
+        }
+       },
+       "required": [],
+       "type": "object"
+      }
+     ]
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-identity/typography.identity.font-card",
+   "semantics": {
+    "avoidWhen": [
+     "Faces are compared; use a family grid."
+    ],
+    "purpose": "Introduce one face with a few large letters or words.",
+    "recommendWhen": [
+     "One face is presented."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.identity.font-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, scalars>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     }
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "columns": 5,
+     "emSize": 72,
+     "showCodepoints": false
+    }
+   },
+   "family": "type-identity",
+   "group": "type-design",
+   "id": "typography.identity.numerals",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.identity.numerals",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A code point is written with four to six digits, without needless zeros, and names a character."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "scalars": {
+       "description": "The characters as Unicode code points, such as U+0041.",
+       "items": {
+        "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+        "type": "string"
+       },
+       "maxItems": 128,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "scalars",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, scalars>"
+   },
+   "name": "Numerals",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "columns": "columns",
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "description": "How many stand next to each other.",
+       "maximum": 16,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "showCodepoints": {
+       "description": "Write the code points.",
+       "type": "boolean"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-identity/typography.identity.numerals",
+   "semantics": {
+    "avoidWhen": [
+     "Styles of figures are compared; use numeral styles."
+    ],
+    "purpose": "Show the figures of one face.",
+    "recommendWhen": [
+     "Figures decide the choice of a face."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Without characters, the drawing shows 0 to 9."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.identity.numerals.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "sample": {
+      "kind": "preset",
+      "value": "sample.pangram.en"
+     }
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 40
+    }
+   },
+   "family": "type-identity",
+   "group": "type-design",
+   "id": "typography.identity.pangram",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.identity.pangram",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 512 bytes."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      }
+     },
+     "required": [
+      "font"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, sample>"
+   },
+   "name": "Pangram",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/type-identity/typography.identity.pangram",
+   "semantics": {
+    "avoidWhen": [
+     "Single letters matter; use the alphabet."
+    ],
+    "purpose": "Show a sentence that holds every letter.",
+    "recommendWhen": [
+     "A face is judged in running words."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Without words, the drawing sets an English pangram."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.identity.pangram.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<fonts, blocks, unicodeVersion>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "fonts",
+     "blocks",
+     "unicodeVersion"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "blocks": [
+      "basic-latin",
+      "latin-1-supplement",
+      "latin-extended-a",
+      "greek-and-coptic",
+      "currency-symbols",
+      "box-drawing"
+     ],
+     "fonts": [
+      {
+       "faceIndex": 0,
+       "ref": "sans.source",
+       "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      {
+       "faceIndex": 0,
+       "ref": "mono.default",
+       "sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
+      }
+     ],
+     "unicodeVersion": "15.0.0"
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {}
+   },
+   "family": "glyph-repertoire",
+   "group": "type-design",
+   "id": "typography.repertoire.coverage-matrix",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.repertoire.coverage-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "blocks": {
+       "description": "The blocks of Unicode, one column for each.",
+       "items": {
+        "enum": [
+         "basic-latin",
+         "latin-1-supplement",
+         "latin-extended-a",
+         "latin-extended-b",
+         "combining-diacritical-marks",
+         "greek-and-coptic",
+         "latin-extended-additional",
+         "greek-extended",
+         "general-punctuation",
+         "superscripts-and-subscripts",
+         "currency-symbols",
+         "letterlike-symbols",
+         "number-forms",
+         "arrows",
+         "mathematical-operators",
+         "miscellaneous-technical",
+         "box-drawing",
+         "block-elements",
+         "geometric-shapes",
+         "miscellaneous-symbols",
+         "dingbats",
+         "supplemental-arrows-a",
+         "supplemental-mathematical-operators",
+         "geometric-shapes-extended"
+        ]
+       },
+       "maxItems": 24,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "fonts": {
+       "description": "The exact faces, in the order of the drawing.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "faceIndex": {
+          "description": "The place of the face in the file, counted from 0.",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "ref": {
+          "description": "The name of the face in the font library.",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+         },
+         "sha256": {
+          "description": "The SHA-256 of the font file.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "ref",
+         "sha256",
+         "faceIndex"
+        ],
+        "type": "object"
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "unicodeVersion": {
+       "const": "15.0.0",
+       "description": "The version of Unicode that lists the characters."
+      }
+     },
+     "required": [
+      "fonts",
+      "blocks",
+      "unicodeVersion"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "blocks",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "unicodeVersion",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<fonts, blocks, unicodeVersion>"
+   },
+   "name": "Coverage Matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {},
+    "schema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "Single characters matter; use a Unicode block."
+    ],
+    "purpose": "Compare how many characters of each block several faces have.",
+    "recommendWhen": [
+     "A face is chosen by the languages it can write."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The drawing counts the characters that a face has."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.repertoire.coverage-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, emojiGroup, emojiVersion>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "emojiGroup",
+     "emojiVersion"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "emojiGroup": "food-drink",
+     "emojiVersion": "17.0.0",
+     "font": {
+      "faceIndex": 0,
+      "ref": "emoji.editorial",
+      "sha256": "8376fee074649ece235faba0d157d851f3d93632f0540ad1165feba1aba9ba37"
+     }
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "columns": 6,
+     "emSize": 56,
+     "page": 1,
+     "pageSize": 18
+    }
+   },
+   "family": "glyph-repertoire",
+   "group": "type-design",
+   "id": "typography.repertoire.emoji-atlas",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.repertoire.emoji-atlas",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The face is OpenMoji Color 17, the only one with a list of its emoji."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "emojiGroup": {
+       "description": "The group of emoji.",
+       "enum": [
+        "smileys-emotion",
+        "people-body",
+        "animals-nature",
+        "food-drink",
+        "travel-places",
+        "activities",
+        "objects",
+        "symbols",
+        "flags"
+       ]
+      },
+      "emojiVersion": {
+       "const": "17.0.0",
+       "description": "The version of the emoji list."
+      },
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "font",
+      "emojiGroup",
+      "emojiVersion"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "emojiGroup",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "emojiVersion",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     }
+    ],
+    "sourceShape": "Record<font, emojiGroup, emojiVersion>"
+   },
+   "name": "Emoji Atlas",
+   "parameters": {
+    "options": [
+     "page"
+    ],
+    "presentation": {
+     "codepoints": "showCodepoints",
+     "columns": "columns",
+     "emSize": "emSize",
+     "pageSize": "pageSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "description": "How many stand next to each other.",
+       "maximum": 8,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "page": {
+       "description": "Which page is shown, counted from 1.",
+       "maximum": 5000,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "pageSize": {
+       "description": "How many emoji a page has.",
+       "maximum": 32,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showCodepoints": {
+       "description": "Write the code points.",
+       "type": "boolean"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-repertoire/typography.repertoire.emoji-atlas",
+   "semantics": {
+    "avoidWhen": [
+     "Letters are shown; use a glyph grid."
+    ],
+    "purpose": "Show the emoji of one group.",
+    "recommendWhen": [
+     "An emoji font is looked through."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "How many pages a group has is known to the list of emoji, not to these data."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.repertoire.emoji-atlas.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, block, unicodeVersion>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "block",
+     "unicodeVersion"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "block": "greek-and-coptic",
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "unicodeVersion": "15.0.0"
+    },
+    "notes": [
+     "The bundled fonts draw it."
+    ],
+    "parameters": {
+     "emSize": 36,
+     "page": 1,
+     "rowsPerPage": 9
+    }
+   },
+   "family": "glyph-repertoire",
+   "group": "type-design",
+   "id": "typography.repertoire.unicode-block",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.repertoire.unicode-block",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The page exists in the block, with the rows of a page that the parameters set."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "block": {
+       "description": "The block of Unicode.",
+       "enum": [
+        "basic-latin",
+        "latin-1-supplement",
+        "latin-extended-a",
+        "latin-extended-b",
+        "combining-diacritical-marks",
+        "greek-and-coptic",
+        "latin-extended-additional",
+        "greek-extended",
+        "general-punctuation",
+        "superscripts-and-subscripts",
+        "currency-symbols",
+        "letterlike-symbols",
+        "number-forms",
+        "arrows",
+        "mathematical-operators",
+        "miscellaneous-technical",
+        "box-drawing",
+        "block-elements",
+        "geometric-shapes",
+        "miscellaneous-symbols",
+        "dingbats",
+        "supplemental-arrows-a",
+        "supplemental-mathematical-operators",
+        "geometric-shapes-extended"
+       ]
+      },
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "unicodeVersion": {
+       "const": "15.0.0",
+       "description": "The version of Unicode that lists the characters."
+      }
+     },
+     "required": [
+      "font",
+      "block",
+      "unicodeVersion"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "block",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "unicodeVersion",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, block, unicodeVersion>"
+   },
+   "name": "Unicode Block",
+   "parameters": {
+    "options": [
+     "page",
+     "rowsPerPage"
+    ],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      },
+      "page": {
+       "description": "Which page is shown, counted from 1.",
+       "maximum": 256,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "rowsPerPage": {
+       "description": "How many rows of 16 characters a page has.",
+       "maximum": 16,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/glyph-repertoire/typography.repertoire.unicode-block",
+   "semantics": {
+    "avoidWhen": [
+     "Many blocks are checked; use a coverage matrix."
+    ],
+    "purpose": "Show which characters of a block of Unicode a face has.",
+    "recommendWhen": [
+     "The coverage of one block is checked."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Characters that the face lacks are marked, not replaced."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.repertoire.unicode-block.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, samples>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "samples"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "samples": [
+      {
+       "kind": "text",
+       "value": "m̂q̇k̃"
+      },
+      {
+       "kind": "text",
+       "value": "ä́ố"
+      }
+     ]
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 96
+    }
+   },
+   "family": "text-shaping",
+   "group": "type-design",
+   "id": "typography.shaping.diacritics",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.shaping.diacritics",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+     "Every sample has a combining mark, such as U+0301.",
+     "A sample occurs once in a language and script."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "samples": {
+       "description": "The words that are set, one group for each.",
+       "items": {
+        "oneOf": [
+         {
+          "additionalProperties": false,
+          "properties": {
+           "kind": {
+            "const": "text",
+            "description": "Whether the words are given, or named by a preset."
+           },
+           "language": {
+            "description": "The language as a BCP 47 tag.",
+            "pattern": "^[A-Za-z0-9-]{1,32}$",
+            "type": "string"
+           },
+           "script": {
+            "description": "The script.",
+            "enum": [
+             "Latn",
+             "Grek"
+            ]
+           },
+           "value": {
+            "description": "The value.",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+           }
+          },
+          "required": [
+           "kind",
+           "value"
+          ],
+          "type": "object"
+         },
+         {
+          "additionalProperties": false,
+          "properties": {
+           "kind": {
+            "const": "preset",
+            "description": "Whether the words are given, or named by a preset."
+           },
+           "language": {
+            "description": "The language as a BCP 47 tag.",
+            "pattern": "^[A-Za-z0-9-]{1,32}$",
+            "type": "string"
+           },
+           "script": {
+            "description": "The script.",
+            "enum": [
+             "Latn",
+             "Grek"
+            ]
+           },
+           "value": {
+            "description": "The value.",
+            "enum": [
+             "sample.pangram.en",
+             "sample.pangram.de",
+             "sample.mixed-case",
+             "sample.confusables",
+             "sample.financial",
+             "sample.greek",
+             "sample.math-inline",
+             "sample.kerning"
+            ]
+           }
+          },
+          "required": [
+           "kind",
+           "value"
+          ],
+          "type": "object"
+         }
+        ]
+       },
+       "maxItems": 6,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font",
+      "samples"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "samples",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, samples>"
+   },
+   "name": "Diacritics",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/text-shaping/typography.shaping.diacritics",
+   "semantics": {
+    "avoidWhen": [
+     "Marks are not combined; use a glyph grid."
+    ],
+    "purpose": "Show how marks sit on their letters.",
+    "recommendWhen": [
+     "A face has to write many languages well."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The drawing sets each sample with and without the positions of the marks."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.shaping.diacritics.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample, trials>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "sample",
+     "trials"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "sample": {
+      "kind": "text",
+      "value": "Small Caps 1/2"
+     },
+     "trials": [
+      {
+       "features": [],
+       "label": "Plain"
+      },
+      {
+       "features": [
+        {
+         "tag": "smcp",
+         "value": 1
+        }
+       ],
+       "label": "Small capitals"
+      },
+      {
+       "features": [
+        {
+         "tag": "frac",
+         "value": 1
+        }
+       ],
+       "label": "Fractions"
+      }
+     ]
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 64
+    }
+   },
+   "family": "text-shaping",
+   "group": "type-design",
+   "id": "typography.shaping.feature-proof",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.shaping.feature-proof",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+     "Every setting has its own name and its own features.",
+     "A setting names a feature once."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "trials": {
+       "description": "The settings to compare; each has a name and features.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "features": {
+          "description": "The OpenType features that are set.",
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "tag": {
+             "description": "The tag of four characters.",
+             "pattern": "^[A-Za-z0-9]{4}$",
+             "type": "string"
+            },
+            "value": {
+             "description": "The value.",
+             "maximum": 65535,
+             "minimum": 0,
+             "type": "integer"
+            }
+           },
+           "required": [
+            "tag",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 12,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+         },
+         "label": {
+          "description": "The name of the setting.",
+          "maxLength": 60,
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "features"
+        ],
+        "type": "object"
+       },
+       "maxItems": 6,
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": false
+      }
+     },
+     "required": [
+      "font",
+      "sample",
+      "trials"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "trials",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, sample, trials>"
+   },
+   "name": "Feature Proof",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/text-shaping/typography.shaping.feature-proof",
+   "semantics": {
+    "avoidWhen": [
+     "Only ligatures or figures matter; use their own types."
+    ],
+    "purpose": "Compare settings of OpenType features with the same words.",
+    "recommendWhen": [
+     "The features of a face are tried out."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.shaping.feature-proof.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, samples>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "samples"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "samples": [
+      {
+       "kind": "text",
+       "value": "office"
+      },
+      {
+       "kind": "text",
+       "value": "fifty rafts"
+      }
+     ]
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 78
+    }
+   },
+   "family": "text-shaping",
+   "group": "type-design",
+   "id": "typography.shaping.ligatures",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.shaping.ligatures",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+     "A sample occurs once in a language and script."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "samples": {
+       "description": "The words that are set, one group for each.",
+       "items": {
+        "oneOf": [
+         {
+          "additionalProperties": false,
+          "properties": {
+           "kind": {
+            "const": "text",
+            "description": "Whether the words are given, or named by a preset."
+           },
+           "language": {
+            "description": "The language as a BCP 47 tag.",
+            "pattern": "^[A-Za-z0-9-]{1,32}$",
+            "type": "string"
+           },
+           "script": {
+            "description": "The script.",
+            "enum": [
+             "Latn",
+             "Grek"
+            ]
+           },
+           "value": {
+            "description": "The value.",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+           }
+          },
+          "required": [
+           "kind",
+           "value"
+          ],
+          "type": "object"
+         },
+         {
+          "additionalProperties": false,
+          "properties": {
+           "kind": {
+            "const": "preset",
+            "description": "Whether the words are given, or named by a preset."
+           },
+           "language": {
+            "description": "The language as a BCP 47 tag.",
+            "pattern": "^[A-Za-z0-9-]{1,32}$",
+            "type": "string"
+           },
+           "script": {
+            "description": "The script.",
+            "enum": [
+             "Latn",
+             "Grek"
+            ]
+           },
+           "value": {
+            "description": "The value.",
+            "enum": [
+             "sample.pangram.en",
+             "sample.pangram.de",
+             "sample.mixed-case",
+             "sample.confusables",
+             "sample.financial",
+             "sample.greek",
+             "sample.math-inline",
+             "sample.kerning"
+            ]
+           }
+          },
+          "required": [
+           "kind",
+           "value"
+          ],
+          "type": "object"
+         }
+        ]
+       },
+       "maxItems": 6,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "font",
+      "samples"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "samples",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, samples>"
+   },
+   "name": "Ligatures",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/text-shaping/typography.shaping.ligatures",
+   "semantics": {
+    "avoidWhen": [
+     "Any other feature matters; use a feature proof."
+    ],
+    "purpose": "Show words with and without ligatures.",
+    "recommendWhen": [
+     "The ligatures of a face are judged."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The drawing sets each sample without, with standard and with discretionary ligatures."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.shaping.ligatures.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+     },
+     "sample": {
+      "kind": "text",
+      "value": "1908 · 2476"
+     }
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 64
+    }
+   },
+   "family": "text-shaping",
+   "group": "type-design",
+   "id": "typography.shaping.numeral-styles",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.shaping.numeral-styles",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+     "The words have a figure from 0 to 9."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      }
+     },
+     "required": [
+      "font"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, sample>"
+   },
+   "name": "Numeral Styles",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/text-shaping/typography.shaping.numeral-styles",
+   "semantics": {
+    "avoidWhen": [
+     "A face has one style only; use the numerals."
+    ],
+    "purpose": "Show the figures as lining, old-style, tabular and proportional.",
+    "recommendWhen": [
+     "Figures of a table or a text are chosen."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "Without words, the drawing sets 0 to 9."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.shaping.numeral-styles.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample, x, y, fixed>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "sample",
+     "x",
+     "y"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.roboto",
+      "sha256": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134"
+     },
+     "sample": {
+      "kind": "text",
+      "value": "Tides"
+     },
+     "x": {
+      "tag": "wdth",
+      "values": [
+       75,
+       87.5,
+       100
+      ]
+     },
+     "y": {
+      "tag": "wght",
+      "values": [
+       300,
+       500,
+       800
+      ]
+     }
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 56
+    }
+   },
+   "family": "font-variation",
+   "group": "type-design",
+   "id": "typography.variation.axis-matrix",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.variation.axis-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+     "An axis is either changed or fixed, and named once.",
+     "A value is exact in 32 bits, such as 0.5 but not 0.1."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "fixed": {
+       "description": "Axes that keep one value; the others keep their default.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "tag": {
+          "description": "The tag of four characters.",
+          "pattern": "^[ -~]{4}$",
+          "type": "string"
+         },
+         "value": {
+          "description": "The value.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "tag",
+         "value"
+        ],
+        "type": "object"
+       },
+       "maxItems": 16,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "x": {
+       "additionalProperties": false,
+       "description": "The axis that changes, and its values.",
+       "properties": {
+        "tag": {
+         "description": "The tag of four characters.",
+         "pattern": "^[ -~]{4}$",
+         "type": "string"
+        },
+        "values": {
+         "description": "The values, in the order of the drawing.",
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 5,
+         "minItems": 2,
+         "type": "array",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "tag",
+        "values"
+       ],
+       "type": "object"
+      },
+      "y": {
+       "additionalProperties": false,
+       "description": "The axis that changes from row to row, and its values.",
+       "properties": {
+        "tag": {
+         "description": "The tag of four characters.",
+         "pattern": "^[ -~]{4}$",
+         "type": "string"
+        },
+        "values": {
+         "description": "The values, in the order of the drawing.",
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 5,
+         "minItems": 2,
+         "type": "array",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "tag",
+        "values"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "font",
+      "sample",
+      "x",
+      "y"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "fixed",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "Record<font, sample, x, y, fixed>"
+   },
+   "name": "Axis Matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/font-variation/typography.variation.axis-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "One axis matters; use an axis strip."
+    ],
+    "purpose": "Show two axes of a variable face against each other.",
+    "recommendWhen": [
+     "Weight and width are chosen together."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The values lie in the range of the axis; the face knows it."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.variation.axis-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample, x, fixed>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "sample",
+     "x"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9"
+     },
+     "sample": {
+      "kind": "text",
+      "value": "Tides"
+     },
+     "x": {
+      "tag": "wght",
+      "values": [
+       200,
+       400,
+       600,
+       900
+      ]
+     }
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 64
+    }
+   },
+   "family": "font-variation",
+   "group": "type-design",
+   "id": "typography.variation.axis-strip",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.variation.axis-strip",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+     "An axis is either changed or fixed, and named once.",
+     "A value is exact in 32 bits, such as 0.5 but not 0.1."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "fixed": {
+       "description": "Axes that keep one value; the others keep their default.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "tag": {
+          "description": "The tag of four characters.",
+          "pattern": "^[ -~]{4}$",
+          "type": "string"
+         },
+         "value": {
+          "description": "The value.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "tag",
+         "value"
+        ],
+        "type": "object"
+       },
+       "maxItems": 16,
+       "minItems": 0,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "x": {
+       "additionalProperties": false,
+       "description": "The axis that changes, and its values.",
+       "properties": {
+        "tag": {
+         "description": "The tag of four characters.",
+         "pattern": "^[ -~]{4}$",
+         "type": "string"
+        },
+        "values": {
+         "description": "The values, in the order of the drawing.",
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 8,
+         "minItems": 2,
+         "type": "array",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "tag",
+        "values"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "font",
+      "sample",
+      "x"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "fixed",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "Record<font, sample, x, fixed>"
+   },
+   "name": "Axis Strip",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/font-variation/typography.variation.axis-strip",
+   "semantics": {
+    "avoidWhen": [
+     "Two axes act together; use an axis matrix."
+    ],
+    "purpose": "Show one axis of a variable face in steps.",
+    "recommendWhen": [
+     "The range of a weight or width is shown."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The values lie in the range of the axis; the face knows it."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.variation.axis-strip.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "Record<font, sample, instances>",
+    "primaryModel": "type-design",
+    "reason": "An exact face and what is set in it.",
+    "requiredRoles": [
+     "font",
+     "sample"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "data": {
+     "font": {
+      "faceIndex": 0,
+      "ref": "sans.source",
+      "sha256": "042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9"
+     },
+     "instances": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "sample": {
+      "kind": "text",
+      "value": "Slow boats"
+     }
+    },
+    "notes": [
+     "The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography do not offer this yet."
+    ],
+    "parameters": {
+     "emSize": 56
+    }
+   },
+   "family": "font-variation",
+   "group": "type-design",
+   "id": "typography.variation.named-instances",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "typography-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "typography.variation.named-instances",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The words have Latin or Greek characters, numbers and signs, at most 96 bytes."
+    ],
+    "dataSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "font": {
+       "additionalProperties": false,
+       "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+       "properties": {
+        "faceIndex": {
+         "description": "The place of the face in the file, counted from 0.",
+         "maximum": 65535,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "ref": {
+         "description": "The name of the face in the font library.",
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the font file.",
+         "pattern": "^[0-9a-f]{64}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "ref",
+        "sha256",
+        "faceIndex"
+       ],
+       "type": "object"
+      },
+      "instances": {
+       "description": "Which named instances are shown, counted from 0; all without it.",
+       "items": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "maxItems": 32,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "sample": {
+       "description": "The words that are set.",
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "text",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "maxLength": 512,
+           "minLength": 1,
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "preset",
+           "description": "Whether the words are given, or named by a preset."
+          },
+          "language": {
+           "description": "The language as a BCP 47 tag.",
+           "pattern": "^[A-Za-z0-9-]{1,32}$",
+           "type": "string"
+          },
+          "script": {
+           "description": "The script.",
+           "enum": [
+            "Latn",
+            "Grek"
+           ]
+          },
+          "value": {
+           "description": "The value.",
+           "enum": [
+            "sample.pangram.en",
+            "sample.pangram.de",
+            "sample.mixed-case",
+            "sample.confusables",
+            "sample.financial",
+            "sample.greek",
+            "sample.math-inline",
+            "sample.kerning"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       ]
+      }
+     },
+     "required": [
+      "font",
+      "sample"
+     ],
+     "type": "object"
+    },
+    "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+    "qualification": "The schema and every listed constraint are checked before a projection (SemanticRules). The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.",
+    "roles": [
+     {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "instances",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "Record<font, sample, instances>"
+   },
+   "name": "Named Instances",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "emSize": "emSize"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "emSize": {
+       "description": "The size of the letters in points.",
+       "maximum": 512,
+       "minimum": 16,
+       "type": "number"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "semantics": "Passed through unchanged as the properties of the request. A parameter that is left out keeps the choice of the engine; the theme does not reach this drawing."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "type-design/font-variation/typography.variation.named-instances",
+   "semantics": {
+    "avoidWhen": [
+     "Free values matter; use an axis strip."
+    ],
+    "purpose": "Show the instances that a variable face names.",
+    "recommendWhen": [
+     "The cuts within a variable face are listed."
+    ],
+    "relations": [
+     "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+     "The names come from the face."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/typography.variation.named-instances.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<class, member, section?, type?, parameters?, visibility?>>",
     "primaryModel": "graphs",

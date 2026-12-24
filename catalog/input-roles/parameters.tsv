@@ -54,12 +54,14 @@ minimumAlpha	projection	minimumAlpha	Selects the pixels that are counted.
 mutedWeekdays	presentation	mutedWeekdays	Changes the drawing, not what is read from the data.
 neutralPolicy	presentation	neutralPolicy	Changes the drawing, not what is read from the data.
 nodeRadius	presentation	nodeRadius	Changes the drawing, not what is read from the data.
+normalization	projection	normalization	Decides which measure of the faces is made equal.
 nullLabel	presentation	nullLabel	Changes the drawing, not what is read from the data.
 numberFormat	presentation	numberFormat	Changes the drawing, not what is read from the data.
 numbered	presentation	numbered	Changes the drawing, not what is read from the data.
 opacity	presentation	opacity	Changes the drawing, not what is read from the data.
 order	projection	order	The ranking is a statement about the data.
 orientation	presentation	orientation	Changes the drawing, not what is read from the data.
+page	projection	page	Chooses the characters that are shown.
 pageSize	presentation	pageSize	Changes the drawing, not what is read from the data.
 panelLabels	presentation	panelLabels	Changes the drawing, not what is read from the data.
 pointRadius	presentation	pointRadius	Changes the drawing, not what is read from the data.
@@ -67,6 +69,7 @@ projection	projection	projection	The map projection changes distances, areas and
 radialPolicy	projection	radialPolicy	Decides whether the distance from the centre is read as saturation.
 radius	presentation	radius	Changes the drawing, not what is read from the data.
 region	projection	region	Selects the pixels that are counted.
+rowsPerPage	projection	rowsPerPage	Chooses the characters that are shown.
 sampleCount	projection	sampleCount	The number of samples decides which colours are computed.
 samplePositions	projection	samplePositions	The positions decide which colours are computed.
 shape	presentation	shape	Changes the drawing, not what is read from the data.
@@ -82,6 +85,7 @@ showEndpointDots	presentation	endpointDots	Changes the drawing, not what is read
 showFilledContours	presentation	filledContours	Changes the drawing, not what is read from the data.
 showFraction	projection	showFraction	The drawing computes something more, or something else, from the values.
 showGrid	presentation	grid	Changes the drawing, not what is read from the data.
+showHandles	presentation	showHandles	Changes the drawing, not what is read from the data.
 showHueGuide	presentation	hueGuide	Changes the drawing, not what is read from the data.
 showLabels	presentation	labels	Changes the drawing, not what is read from the data.
 showLast	presentation	showLast	Changes the drawing, not what is read from the data.

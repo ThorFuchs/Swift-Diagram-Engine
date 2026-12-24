@@ -31,8 +31,31 @@ private let shared = Result { try Projector.bundled() }
 
     /// Typography specimen requests, tested raw vs projected in TypographyGalleryTests.
     static let typographyRecipes: [String: [String]] = [
+        "typography.comparison.face-grid": ["typography-graphics"],
+        "typography.comparison.family-grid": ["typography-graphics"],
+        "typography.comparison.superfamily": ["typography-graphics"],
+        "typography.comparison.type-scale": ["typography-graphics"],
+        "typography.comparison.waterfall": ["typography-graphics"],
         "typography.geometry.glyph-anatomy": ["typography-graphics"],
+        "typography.geometry.kerning-pairs": ["typography-graphics"],
+        "typography.geometry.outline-points": ["typography-graphics"],
+        "typography.geometry.proportions": ["typography-graphics"],
+        "typography.geometry.spacing": ["typography-graphics"],
+        "typography.identity.alphabet": ["typography-graphics"],
+        "typography.identity.font-card": ["typography-graphics"],
+        "typography.identity.numerals": ["typography-graphics"],
+        "typography.identity.pangram": ["typography-graphics"],
+        "typography.repertoire.coverage-matrix": ["typography-graphics"],
+        "typography.repertoire.emoji-atlas": ["typography-graphics"],
         "typography.repertoire.glyph-grid": ["typography-graphics"],
+        "typography.repertoire.unicode-block": ["typography-graphics"],
+        "typography.shaping.diacritics": ["typography-graphics"],
+        "typography.shaping.feature-proof": ["typography-graphics"],
+        "typography.shaping.ligatures": ["typography-graphics"],
+        "typography.shaping.numeral-styles": ["typography-graphics"],
+        "typography.variation.axis-matrix": ["typography-graphics"],
+        "typography.variation.axis-strip": ["typography-graphics"],
+        "typography.variation.named-instances": ["typography-graphics"],
     ]
 
     /// Colours, calendars and cards, drawn by native engines with their own layout.

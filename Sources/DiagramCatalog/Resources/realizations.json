@@ -9913,20 +9913,26 @@
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/glyph-geometry/typography.geometry.outline-points"
   },
   {
    "engine": "typography-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/glyph-geometry/typography.geometry.proportions"
   },
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/glyph-geometry/typography.geometry.spacing"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/glyph-geometry/typography.geometry.kerning-pairs"
   },
   {
    "engine": "typography-graphics",
@@ -9937,62 +9943,116 @@
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/glyph-repertoire/typography.repertoire.unicode-block"
   },
   {
    "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/glyph-repertoire/typography.repertoire.emoji-atlas"
+  },
+  {
+   "engine": "typography-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
   },
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-identity/typography.identity.font-card"
   },
   {
    "engine": "typography-graphics",
    "examples": 5,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-identity/typography.identity.alphabet"
   },
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-identity/typography.identity.pangram"
   },
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-identity/typography.identity.numerals"
   },
   {
    "engine": "typography-graphics",
    "examples": 4,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-comparison/typography.comparison.family-grid"
   },
   {
    "engine": "typography-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-comparison/typography.comparison.face-grid"
   },
   {
    "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/type-comparison/typography.comparison.superfamily"
+  },
+  {
+   "engine": "typography-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-comparison/typography.comparison.waterfall"
   },
   {
    "engine": "typography-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "type-design/type-comparison/typography.comparison.type-scale"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/text-shaping/typography.shaping.ligatures"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/text-shaping/typography.shaping.numeral-styles"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/text-shaping/typography.shaping.diacritics"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/text-shaping/typography.shaping.feature-proof"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/font-variation/typography.variation.axis-strip"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/font-variation/typography.variation.axis-matrix"
+  },
+  {
+   "engine": "typography-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "type-design/font-variation/typography.variation.named-instances"
   },
   {
    "engine": "composition-graphics",

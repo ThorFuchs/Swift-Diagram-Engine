@@ -1,0 +1,138 @@
+schemaVersion: 0.1.0
+id: typography.repertoire.unicode-block
+group: type-design
+family: glyph-repertoire
+name: Unicode Block
+status: draft
+semantics:
+  purpose: Show which characters of a block of Unicode a face has.
+  relations:
+  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
+    a missing character.
+  - Characters that the face lacks are marked, not replaced.
+  recommendWhen:
+  - The coverage of one block is checked.
+  avoidWhen:
+  - Many blocks are checked; use a coverage matrix.
+input:
+  sourceShape: Record<font, block, unicodeVersion>
+  dataSchema:
+    type: object
+    properties:
+      font:
+        description: 'The exact face: its name in the font library, the SHA-256 of its file, and its place
+          in the file.'
+        type: object
+        properties:
+          ref:
+            description: The name of the face in the font library.
+            type: string
+            minLength: 1
+            maxLength: 120
+          sha256:
+            description: The SHA-256 of the font file.
+            type: string
+            pattern: ^[0-9a-f]{64}$
+          faceIndex:
+            description: The place of the face in the file, counted from 0.
+            type: integer
+            minimum: 0
+            maximum: 65535
+        required:
+        - ref
+        - sha256
+        - faceIndex
+        additionalProperties: false
+      block:
+        description: The block of Unicode.
+        enum:
+        - basic-latin
+        - latin-1-supplement
+        - latin-extended-a
+        - latin-extended-b
+        - combining-diacritical-marks
+        - greek-and-coptic
+        - latin-extended-additional
+        - greek-extended
+        - general-punctuation
+        - superscripts-and-subscripts
+        - currency-symbols
+        - letterlike-symbols
+        - number-forms
+        - arrows
+        - mathematical-operators
+        - miscellaneous-technical
+        - box-drawing
+        - block-elements
+        - geometric-shapes
+        - miscellaneous-symbols
+        - dingbats
+        - supplemental-arrows-a
+        - supplemental-mathematical-operators
+        - geometric-shapes-extended
+      unicodeVersion:
+        description: The version of Unicode that lists the characters.
+        const: 15.0.0
+    required:
+    - font
+    - block
+    - unicodeVersion
+    additionalProperties: false
+  constraints:
+  - The page exists in the block, with the rows of a page that the parameters set.
+  qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
+    The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
+  derivationBoundary: The drawing takes outlines, widths and heights from the face.
+parameters:
+  schema:
+    type: object
+    properties:
+      emSize:
+        description: The size of the letters in points.
+        type: number
+        minimum: 16
+        maximum: 512
+      page:
+        description: Which page is shown, counted from 1.
+        type: integer
+        minimum: 1
+        maximum: 256
+      rowsPerPage:
+        description: How many rows of 16 characters a page has.
+        type: integer
+        minimum: 1
+        maximum: 16
+    required: []
+    additionalProperties: false
+  semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
+    the choice of the engine; the theme does not reach this drawing.
+binding:
+  primaryModel: type-design
+  domainPolicy: declared-domain
+  normalizedWire: Record<font, block, unicodeVersion>
+  requiredRoles:
+  - font
+  - block
+  - unicodeVersion
+  reason: An exact face and what is set in it.
+  status: proposed-not-admitted
+implementation:
+  engine: typography-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: typography.repertoire.unicode-block
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+    font:
+      ref: sans.source
+      sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
+      faceIndex: 0
+    block: greek-and-coptic
+    unicodeVersion: 15.0.0
+  parameters:
+    emSize: 36
+    page: 1
+    rowsPerPage: 9
+  notes:
+  - The bundled fonts draw it.

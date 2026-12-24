@@ -193,6 +193,36 @@ struct RecipeRenderingTests {
         Evidence.record("recipe \(name) \(theme)", artwork)
     }
 
+    /// The bundled faces draw characters and plain words. The other types need
+    /// snapshots or faces that the app hands over; the standard registry has none.
+    nonisolated static let preparedFaces: Set<String> = [
+        "typography.comparison.superfamily", "typography.geometry.kerning-pairs", "typography.repertoire.emoji-atlas",
+        "typography.shaping.diacritics", "typography.shaping.feature-proof", "typography.shaping.ligatures", "typography.shaping.numeral-styles",
+        "typography.variation.axis-matrix", "typography.variation.axis-strip", "typography.variation.named-instances",
+    ]
+    nonisolated static var typefaceCases: [String] {
+        ((try? RecipeBook.bundled())?.recipes ?? []).filter { $0.engine == "typography-graphics" }.map(\.specimen)
+    }
+
+    @Test(arguments: typefaceCases)
+    func rendersEveryTypeOfTheBundledFaces(id: String) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let projection = try await projector.project(DiagramDocument(example: specimen), engine: "typography-graphics")
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS, "\(id) draws on macOS and iOS")
+            return
+        }
+        guard !Self.preparedFaces.contains(id) else {
+            await #expect(throws: (any Error).self) { try await runtime.render(projection.request) }
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 40 && artwork.height > 40, "\(id)")
+        Evidence.record("recipe \(id)", artwork)
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test func plotDrawsLongRowLabelsInFull() async throws {

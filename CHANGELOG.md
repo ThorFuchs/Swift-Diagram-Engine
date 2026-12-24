@@ -17,6 +17,11 @@
   layouts. They are the first recipes for Swift-Composition-Graphics, which
   follows the light or dark appearance of the theme. The app hands over the
   pictures of figures.
+- 23 drawings of typefaces take data: font cards, alphabets, pangrams, numerals,
+  comparisons of faces and families, waterfalls, type scales, Unicode blocks,
+  coverage, outlines, proportions, spacing, kerning, OpenType features, variable
+  axes, named instances and emoji. The data name the exact font file. Nine of them
+  need font data that the app prepares; their contracts say which.
 - Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
   drawn by Observable Plot in that colour instead of its colour in the legend.
 - Fixed: rows that repeat a number as their key, such as a letter twice at one

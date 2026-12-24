@@ -1,0 +1,196 @@
+schemaVersion: 0.1.0
+id: typography.comparison.type-scale
+group: type-design
+family: type-comparison
+name: Type Scale
+status: draft
+semantics:
+  purpose: Show the roles of text with their face and size.
+  relations:
+  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
+    a missing character.
+  recommendWhen:
+  - A design defines title, body and caption.
+  avoidWhen:
+  - One face is judged at many sizes; use a waterfall.
+input:
+  sourceShape: Record<roles>
+  dataSchema:
+    type: object
+    properties:
+      roles:
+        description: The roles of the text, such as title and body, with their face, size and words.
+        type: array
+        items:
+          type: object
+          properties:
+            role:
+              description: The name of the role.
+              type: string
+              minLength: 1
+              maxLength: 60
+            font:
+              description: null
+              type: object
+              properties:
+                ref:
+                  description: The name of the face in the font library.
+                  type: string
+                  minLength: 1
+                  maxLength: 120
+                sha256:
+                  description: The SHA-256 of the font file.
+                  type: string
+                  pattern: ^[0-9a-f]{64}$
+                faceIndex:
+                  description: The place of the face in the file, counted from 0.
+                  type: integer
+                  minimum: 0
+                  maximum: 65535
+              required:
+              - ref
+              - sha256
+              - faceIndex
+              additionalProperties: false
+            size:
+              description: The size in points.
+              type: number
+              minimum: 16
+              maximum: 512
+            sample:
+              description: null
+              oneOf:
+              - type: object
+                properties:
+                  kind:
+                    description: Whether the words are given, or named by a preset.
+                    const: text
+                  value:
+                    description: The value.
+                    type: string
+                    minLength: 1
+                    maxLength: 512
+                  language:
+                    description: The language as a BCP 47 tag.
+                    type: string
+                    pattern: ^[A-Za-z0-9-]{1,32}$
+                  script:
+                    description: The script.
+                    enum:
+                    - Latn
+                    - Grek
+                required:
+                - kind
+                - value
+                additionalProperties: false
+              - type: object
+                properties:
+                  kind:
+                    description: Whether the words are given, or named by a preset.
+                    const: preset
+                  value:
+                    description: The value.
+                    enum:
+                    - sample.pangram.en
+                    - sample.pangram.de
+                    - sample.mixed-case
+                    - sample.confusables
+                    - sample.financial
+                    - sample.greek
+                    - sample.math-inline
+                    - sample.kerning
+                  language:
+                    description: The language as a BCP 47 tag.
+                    type: string
+                    pattern: ^[A-Za-z0-9-]{1,32}$
+                  script:
+                    description: The script.
+                    enum:
+                    - Latn
+                    - Grek
+                required:
+                - kind
+                - value
+                additionalProperties: false
+            lineHeight:
+              description: The distance of the lines in points.
+              type: number
+              minimum: 16
+              maximum: 1024
+          required:
+          - role
+          - font
+          - size
+          - sample
+          additionalProperties: false
+        minItems: 1
+        maxItems: 12
+        uniqueItems: false
+    required:
+    - roles
+    additionalProperties: false
+  constraints:
+  - A role occurs once.
+  - A line is at least as high as its letters.
+  - The words have Latin or Greek characters, numbers and signs, at most 512 bytes.
+  qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
+    The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
+  derivationBoundary: The drawing takes outlines, widths and heights from the face.
+parameters:
+  schema:
+    type: object
+    properties: {}
+    required: []
+    additionalProperties: false
+  semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
+    the choice of the engine; the theme does not reach this drawing.
+binding:
+  primaryModel: type-design
+  domainPolicy: declared-domain
+  normalizedWire: Record<roles>
+  requiredRoles:
+  - roles
+  reason: An exact face and what is set in it.
+  status: proposed-not-admitted
+implementation:
+  engine: typography-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: typography.comparison.type-scale
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+    roles:
+    - role: Title
+      font:
+        ref: sans.source
+        sha256: 7776ddb9f3eb58683e59f28d558d8896b768c2d0c80799fb3f1c56c54dfd98c9
+        faceIndex: 0
+      size: 40
+      lineHeight: 48
+      sample:
+        kind: text
+        value: Harbour walk
+    - role: Body
+      font:
+        ref: sans.source
+        sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
+        faceIndex: 0
+      size: 20
+      lineHeight: 30
+      sample:
+        kind: text
+        value: Start at the old lighthouse and keep the water on your left.
+    - role: Caption
+      font:
+        ref: sans.source
+        sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
+        faceIndex: 0
+      size: 16
+      lineHeight: 22
+      sample:
+        kind: text
+        value: About 4 km, one hour
+  parameters: {}
+  notes:
+  - The bundled fonts draw it.

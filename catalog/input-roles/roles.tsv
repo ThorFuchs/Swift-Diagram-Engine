@@ -902,11 +902,70 @@ typed-component-network	source	dimension	nominal
 typed-component-network	target	dimension	nominal		
 typed-component-network	type	dimension	nominal		
 typed-data-table	cells	measure	nominal		
+typography.comparison.face-grid	fonts	asset			
+typography.comparison.face-grid	sample	dimension	nominal		
+typography.comparison.family-grid	fonts	asset			
+typography.comparison.family-grid	sample	dimension	nominal		
+typography.comparison.family-grid	scalars	dimension	nominal		
+typography.comparison.superfamily	fonts	asset			
+typography.comparison.superfamily	sample	dimension	nominal		
+typography.comparison.superfamily	superfamily	dimension	nominal		
+typography.comparison.type-scale	roles	dimension	ordinal		
+typography.comparison.waterfall	font	asset			
+typography.comparison.waterfall	sample	dimension	nominal		
+typography.comparison.waterfall	sizes	layout	quantitative		
 typography.geometry.glyph-anatomy	font	asset			
 typography.geometry.glyph-anatomy	glyph	dimension	nominal		
+typography.geometry.kerning-pairs	font	asset			
+typography.geometry.kerning-pairs	samples	dimension	nominal		
+typography.geometry.outline-points	font	asset			
+typography.geometry.outline-points	glyph	dimension	nominal		
+typography.geometry.proportions	fonts	asset			
+typography.geometry.proportions	glyph	dimension	nominal		
+typography.geometry.spacing	font	asset			
+typography.geometry.spacing	scalars	dimension	nominal		
+typography.identity.alphabet	font	asset			
+typography.identity.alphabet	scalars	dimension	nominal		
+typography.identity.font-card	font	asset			
+typography.identity.font-card	sample	dimension	nominal		
+typography.identity.font-card	scalars	dimension	nominal		
+typography.identity.numerals	font	asset			
+typography.identity.numerals	scalars	dimension	nominal		
+typography.identity.pangram	font	asset			
+typography.identity.pangram	sample	dimension	nominal		
+typography.repertoire.coverage-matrix	blocks	dimension	nominal		
+typography.repertoire.coverage-matrix	fonts	asset			
+typography.repertoire.coverage-matrix	unicodeVersion	dimension	nominal		
+typography.repertoire.emoji-atlas	emojiGroup	dimension	nominal		
+typography.repertoire.emoji-atlas	emojiVersion	dimension	nominal		
+typography.repertoire.emoji-atlas	font	asset			
 typography.repertoire.glyph-grid	font	asset			
 typography.repertoire.glyph-grid	probe	dimension	nominal		
 typography.repertoire.glyph-grid	scalars	dimension	nominal		
+typography.repertoire.unicode-block	block	dimension	nominal		
+typography.repertoire.unicode-block	font	asset			
+typography.repertoire.unicode-block	unicodeVersion	dimension	nominal		
+typography.shaping.diacritics	font	asset			
+typography.shaping.diacritics	samples	dimension	nominal		
+typography.shaping.feature-proof	font	asset			
+typography.shaping.feature-proof	sample	dimension	nominal		
+typography.shaping.feature-proof	trials	dimension	nominal		
+typography.shaping.ligatures	font	asset			
+typography.shaping.ligatures	samples	dimension	nominal		
+typography.shaping.numeral-styles	font	asset			
+typography.shaping.numeral-styles	sample	dimension	nominal		
+typography.variation.axis-matrix	fixed	dimension	quantitative		
+typography.variation.axis-matrix	font	asset			
+typography.variation.axis-matrix	sample	dimension	nominal		
+typography.variation.axis-matrix	x	dimension	quantitative		
+typography.variation.axis-matrix	y	dimension	quantitative		
+typography.variation.axis-strip	fixed	dimension	quantitative		
+typography.variation.axis-strip	font	asset			
+typography.variation.axis-strip	sample	dimension	nominal		
+typography.variation.axis-strip	x	dimension	quantitative		
+typography.variation.named-instances	font	asset			
+typography.variation.named-instances	instances	dimension	nominal		
+typography.variation.named-instances	sample	dimension	nominal		
 uml-class	class	dimension	nominal		
 uml-class	member	dimension	nominal		
 uml-class	parameters	dimension	nominal		

@@ -151,6 +151,7 @@ public enum SemanticRules {
             ?? notationFindings(id, rows: rows, context: context)
             ?? gaugeFindings(id, rows: rows, context: context)
         found = found ?? compositionFindings(id, rows: rows, context: context, parameters: parameters)
+            ?? typographyFindings(id, data: data, parameters: parameters)
         if let found {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }
