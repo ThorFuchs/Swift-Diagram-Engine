@@ -74,7 +74,8 @@ extension DiagramStyle {
         graph["bgcolor"] = "\"\(background?.hex ?? "transparent")\""
         if let color = accent ?? lineColor { node["color"] = "\"\(color.hex)\"" }
         if let lineColor { edge["color"] = "\"\(lineColor.hex)\"" }
-        guard !text.isEmpty || accent != nil || lineColor != nil || background != nil,
+        if !parts.isEmpty { addGraphvizParts(graph: &graph, node: &node, edge: &edge, source: source) }
+        guard !text.isEmpty || !parts.isEmpty || accent != nil || lineColor != nil || background != nil,
               let brace = Self.graphBodyStart(in: source) else { return nil }
         func list(_ attributes: [String: String]) -> String {
             attributes.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: ", ")
@@ -131,9 +132,10 @@ extension DiagramStyle {
 
     // MARK: PlantUML
 
-    /// `skinparam` lines inserted right after the `@start…` line. Later
-    /// `skinparam` lines and styles of the source win. Nil when the style sets
-    /// nothing PlantUML uses or the source has no `@start` line.
+    /// `skinparam` lines inserted right after the `@start…` line, followed by a
+    /// `<style>` block for the parts. Later `skinparam` lines and styles of the
+    /// source win. Nil when the style sets nothing PlantUML uses or the source
+    /// has no `@start` line.
     func plantUMLInjection(for source: String) -> StyleInjection? {
         var lines: [String] = []
         if let fontFamily { lines.append("skinparam defaultFontName \(fontFamily)") }
@@ -153,12 +155,15 @@ extension DiagramStyle {
                 lines.append("skinparam \(element)BorderColor \(accent.opaqueHex)")
             }
         }
-        guard !lines.isEmpty else { return nil }
+        guard !lines.isEmpty || !parts.isEmpty else { return nil }
         // The end of the first line that starts with @start.
         var offset = 0
         for line in source.split(separator: "\n", omittingEmptySubsequences: false) {
             let length = line.utf16.count
-            if line.trimmingCharacters(in: .whitespaces).hasPrefix("@start") {
+            let start = line.trimmingCharacters(in: .whitespaces)
+            if start.hasPrefix("@start") {
+                lines += plantUMLPartLines(start: start, source: source)
+                guard !lines.isEmpty else { return nil }
                 let position = StyleInjection.position(of: offset + length, in: source)
                 // Insert before the line break, so the new lines follow it.
                 return StyleInjection(utf16Offset: offset + length, text: "\n" + lines.joined(separator: "\n"),
