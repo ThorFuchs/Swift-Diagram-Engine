@@ -1,0 +1,177 @@
+schemaVersion: 0.1.0
+id: composition.freeform
+group: composition
+family: authored-composition
+name: Freeform Composition
+status: draft
+semantics:
+  purpose: Build a drawing of your own from boxes, text and shapes.
+  relations:
+  - One row is one part; parts of the same parent follow in the order of the rows.
+  recommendWhen:
+  - No other type fits.
+  avoidWhen:
+  - The facts have a shape of their own; use the type for it.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 500
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - node
+      - kind
+      properties:
+        node:
+          type: string
+          description: The id of the part.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        parent:
+          type: string
+          description: The part it lies in.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        kind:
+          type: string
+          description: What the part is. Rows, columns and grids hold other parts.
+          enum:
+          - row
+          - column
+          - grid
+          - text
+          - divider
+          - spacer
+          - rectangle
+          - ellipse
+        text:
+          type: string
+          description: The words of a text.
+          minLength: 1
+          maxLength: 2000
+          pattern: \S
+        heading:
+          type: boolean
+          description: Whether the text is a heading.
+        columns:
+          type: integer
+          description: How many parts of a grid stand next to each other.
+          minimum: 1
+          maximum: 12
+        length:
+          type: number
+          description: The space between the parts of a row, column or grid, the length of a divider,
+            or the room that a spacer keeps free.
+          minimum: 0
+          maximum: 4096
+        width:
+          type: number
+          description: The width of a rectangle or an ellipse.
+          exclusiveMinimum: 0
+          maximum: 4096
+        height:
+          type: number
+          description: Its height.
+          exclusiveMinimum: 0
+          maximum: 4096
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties: {}
+  constraints:
+  - Every id occurs once.
+  - One part has no parent; the others name one, without going in circles.
+  - Only rows, columns and grids hold parts, and at least one.
+  - A text has its words, a grid its columns, a divider and a spacer a length, and a rectangle and an
+    ellipse a width and a height.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points. The height follows from the content.
+        minimum: 200
+        maximum: 4096
+        default: 320
+      variant:
+        type: string
+        description: How the card stands out from the page.
+        enum:
+        - plain
+        - outlined
+        - filled
+        default: outlined
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: composition
+  domainPolicy: finite-order
+  normalizedWire: List<Record<node, parent, kind, text, heading, columns, length, width, height>>
+  requiredRoles:
+  - node
+  - kind
+  reason: A tree of parts.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: composition.freeform
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - node: page
+    kind: column
+    length: 12
+  - node: title
+    parent: page
+    kind: text
+    text: Two ways to the archive
+    heading: true
+  - node: ways
+    parent: page
+    kind: row
+    length: 24
+  - node: a
+    parent: ways
+    kind: column
+    length: 6
+  - node: a1
+    parent: a
+    kind: rectangle
+    width: 120
+    height: 48
+  - node: a2
+    parent: a
+    kind: text
+    text: Through the reading room
+  - node: b
+    parent: ways
+    kind: column
+    length: 6
+  - node: b1
+    parent: b
+    kind: ellipse
+    width: 120
+    height: 48
+  - node: b2
+    parent: b
+    kind: text
+    text: Through the courtyard
+  - node: line
+    parent: page
+    kind: divider
+    length: 264
+  context: {}
+  parameters: {}
+  notes:
+  - Illustrative facts.

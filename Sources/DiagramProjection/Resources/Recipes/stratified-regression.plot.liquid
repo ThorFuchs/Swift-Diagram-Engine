@@ -49,7 +49,7 @@ Every observation as a dot in the colour of its group, with a least squares line
   "y": {"domain": [{{ y0 }}, {{ y1 }}], "label": {{ context.yUnit | to_json }}{% if yFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
   "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
   "marks": [
-    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "r": 3, "fill": "group"}}{% if parameters.showRegression %},
-    {"mark": "linearRegressionY", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "ci": 0, "stroke": "group", "strokeWidth": 2}}{% endif %}
+    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "r": 3, "fill": {"value": "group", "scale": "color"}}}{% if parameters.showRegression %},
+    {"mark": "linearRegressionY", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "ci": 0, "stroke": {"value": "group", "scale": "color"}, "strokeWidth": 2}}{% endif %}
   ]
 }

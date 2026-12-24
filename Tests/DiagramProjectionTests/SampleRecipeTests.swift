@@ -27,7 +27,9 @@ import Testing
     }
 
     @Test func everyExampleProjectsInBothThemesWithEveryRow() async throws {
-        let derived: Set = ["raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets", "upset-intersections", "prepared-sankey"]
+        let derived: Set = ["raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets", "upset-intersections", "prepared-sankey",
+                            "bounded-value-gauge", "chord-flow", "concentric-progress-rings", "consistent-hash-ring", "hierarchical-index-table", "liquid-fill-gauge",
+                            "planar-region-map", "proportional-tile-composition", "radial-hierarchy", "weighted-packed-containment", "weighted-schematic-routes"]
         for (id, engines) in RecipeBookTests.sampleRecipes {
             let light = try await plot(id, engine: engines[0])
             #expect(try await light != plot(id, theme: "midnight", engine: engines[0]), "\(id)")
@@ -45,6 +47,16 @@ import Testing
                 #expect(try await plot(id, engine: engines[0]) != plot(id, parameters: #"{"\#(name)":\#(!standard)}"#, engine: engines[0]), "\(id) \(name)")
             }
         }
+    }
+
+    /// A picture travels in the document, so no drawing loads anything.
+    @Test func everyRowCarriesItsPicture() async throws {
+        let context = #"{"xUnit":"m","yUnit":"m","pictures":[{"picture":"a","image":"data:image/png;base64,AAAAAAAAAAAAAAAAAAAA"},{"picture":"b","image":"data:image/png;base64,BBBBBBBBBBBBBBBBBBBB"}]}"#
+        let source = try await plot("image-scatter", data: #"[{"x":1,"y":2,"asset":"b"},{"x":3,"y":-4,"asset":"a"},{"x":1,"y":2,"asset":"b"}]"#, context: context)
+        let rows = try #require(marks(source, "image").first?["data"]?.arrayValue)
+        #expect(rows.map { $0["image"]?.stringValue?.suffix(4) } == ["BBBB", "AAAA", "BBBB"])
+        #expect(rows.map { $0["y"]?.numberValue } == [2, -4, 2])
+        await #expect(throws: (any Error).self) { try await plot("image-scatter", context: #"{"xUnit":"m","yUnit":"m","pictures":[{"picture":"boat","image":"https://example.com/picture-of-a-boat.png"}]}"#) }
     }
 
     @Test func leavesStandInOrderAndEmptyStemsStay() async throws {

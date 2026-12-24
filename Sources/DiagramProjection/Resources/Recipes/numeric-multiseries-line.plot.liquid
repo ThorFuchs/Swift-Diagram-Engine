@@ -16,6 +16,6 @@ requested outer height minus one legend row.
             "legend": {{ parameters.showLegend }}},
   "data": {"rows": {{ data | sort: "x" | to_json }}},
   "marks": [
-    {"mark": "lineY", "data": "rows", "options": {"x": "x", "y": "y", "stroke": "series", "strokeWidth": 2}}
+    {"mark": "lineY", "data": "rows", "options": {"x": "x", "y": "y", "stroke": {"value": "series", "scale": "color"}, "strokeWidth": 2}}
   ]
 }

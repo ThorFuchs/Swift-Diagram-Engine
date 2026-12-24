@@ -1,0 +1,14 @@
+{%- comment -%}
+role-structured/event-model/event-model → Mermaid event model.
+{%- endcomment -%}
+eventmodeling
+{%- for row in data %}
+    {%- case row.kind -%}
+      {%- when "screen" %}{% assign kind = "ui" -%}
+      {%- when "command" %}{% assign kind = "cmd" -%}
+      {%- when "event" %}{% assign kind = "evt" -%}
+      {%- when "readModel" %}{% assign kind = "rmo" -%}
+      {%- else %}{% assign kind = "pcr" -%}
+    {%- endcase %}
+    tf {{ row.step }} {{ kind }} {% if row.stream %}{{ row.stream }}.{% endif %}{{ row.name }}{% for step in row.after %} ->> {{ step }}{% endfor %}
+{%- endfor %}

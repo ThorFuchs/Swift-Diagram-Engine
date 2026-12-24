@@ -1,0 +1,25 @@
+{%- comment -%}
+keyed-measures/gauge/liquid-fill-gauge → AntV G2 liquid mark.
+{%- endcomment -%}
+{%- assign row = data | first -%}
+{
+  "type": "liquid",
+  "width": {{ parameters.width }}, "height": {{ parameters.height }},
+  "theme": {"view": {"viewFill": {{ style.background | to_json }}}},
+  "title": {
+    "title": {{ row.label | to_json }},
+    "subtitle": {% capture amount %}{{ row.value | decimals }} of {{ context.maximum | decimals }} {{ context.unit }}{% endcapture %}{{ amount | to_json }},
+    "align": "center",
+    "style": {"titleFill": {{ style.labelColor | to_json }}, "titleFontFamily": {{ style.fontFamily | to_json }}, "titleFontSize": {{ style.fontSize | plus: 2 }},
+              "subtitleFill": {{ style.labelColor | to_json }}, "subtitleFontFamily": {{ style.fontFamily | to_json }}, "subtitleFontSize": {{ style.fontSize }}}
+  },
+  "data": {{ row.value | times: 1.0 | divided_by: context.maximum }},
+  "style": {
+    "shape": {{ parameters.shape | to_json }},
+    "fill": {{ style.palette[0] | to_json }}, "stroke": {{ style.palette[0] | to_json }},
+    "outlineBorder": 3, "outlineDistance": 0, "waveLength": 160,
+    "contentText": {{ row.value | times: 100.0 | divided_by: context.maximum | round | append: " %" | to_json }},
+    "contentFill": {{ style.labelColor | to_json }}, "contentStroke": {{ style.background | to_json }}, "contentLineWidth": 4,
+    "contentFontFamily": {{ style.fontFamily | to_json }}, "contentFontSize": {{ style.fontSize | times: 2.4 }}, "contentFontWeight": "bold"
+  }
+}

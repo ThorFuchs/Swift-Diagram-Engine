@@ -71,7 +71,8 @@ extension DiagramRegistry {
                 language: language("typography"), displayName: "Typography", package: "Swift-Typography-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: false, sourceFormat: .json,
                 limitations: ["Glyph outlines come from exact Swift-Fonts faces (reference, SHA-256, face index); no font fallback.",
-                              "The native provider draws scalar profiles (glyph anatomy, glyph grid, family grid, font card, alphabet, numerals).",
+                              "The native provider draws characters, plain words and Unicode blocks of the bundled faces.",
+                              "Kerning pairs, ligatures, numeral styles, diacritics, feature proofs, variable axes, named instances and emoji need prepared snapshots; the standard registration has none.",
                               "Drawn for a light background; the request's document style and chart size are not used.",
                               "Not on Linux: an artwork needs a PDF, and the package draws only SVG there (`TypographyDiagramEngine.drawing(for:options:)`)."]),
             BackendCapability(

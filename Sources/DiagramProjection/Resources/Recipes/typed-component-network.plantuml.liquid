@@ -1,0 +1,32 @@
+{%- comment -%}
+graphs/component-diagram/typed-component-network → PlantUML component diagram.
+{%- endcomment -%}
+{%- assign names = context.components | map: "component" -%}
+{%- assign packages = context.components | map: "package" | compact | uniq -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+{%- for package in packages %}
+package "{{ package | plantuml_text }}" {
+    {%- assign rows = context.components | where: "package", package -%}
+    {%- for row in rows %}
+    {{ row.type }} "{{ row.component | plantuml_text }}" as {{ row.component | alias: "c", names }}
+    {%- endfor %}
+}
+{%- endfor %}
+{%- for row in context.components %}
+    {%- unless row.package %}
+{{ row.type }} "{{ row.component | plantuml_text }}" as c{{ forloop.index0 }}
+    {%- endunless %}
+{%- endfor %}
+{%- for row in data %}
+    {%- case row.type -%}
+      {%- when "call" %}{% assign line = "-->" -%}
+      {%- when "dependency" %}{% assign line = "..>" -%}
+      {%- when "data" %}{% assign line = "-[bold]->" -%}
+      {%- else %}{% assign line = "--" -%}
+    {%- endcase %}
+{{ row.source | alias: "c", names }} {{ line }} {{ row.target | alias: "c", names }}{% if row.label %} : "{{ row.label | plantuml_text }}"{% endif %}
+{%- endfor %}
+@enduml

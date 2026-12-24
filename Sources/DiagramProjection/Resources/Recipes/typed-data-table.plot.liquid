@@ -1,0 +1,60 @@
+{%- comment -%}
+indexed-grids/indexed-table/typed-data-table → Observable Plot (Swift-Plot specification).
+A plane of points with the cells as text. A column is as wide as its longest cell; together they fill the width.
+{%- endcomment -%}
+{%- assign lines = data.size | plus: 1 -%}
+{%- comment -%} Rows share the height; where they get low, the writing shrinks with them. {%- endcomment -%}
+{%- assign tall = parameters.height | minus: 16.0 | divided_by: lines | at_most: 30 -%}
+{%- assign size = tall | times: 0.62 | at_most: style.fontSize | round: 2 -%}
+{%- assign widths = "" | split: "" -%}
+{%- for column in context.columns -%}
+  {%- assign at = forloop.index0 -%}
+  {%- assign longest = column.name | size | at_least: 4 -%}
+  {%- for row in data -%}
+    {%- assign cell = row.cells[at] -%}
+    {%- capture text -%}
+      {%- if cell == nil %}{% elsif column.type == "number" %}{{ cell | decimals: column.decimals }}{% elsif column.type == "percent" %}{{ cell | times: 100.0 | round: 9 | decimals: column.decimals }} %{% elsif column.type == "flag" %}{% if cell %}✓{% else %}–{% endif %}{% else %}{{ cell }}{% endif -%}
+    {%- endcapture -%}
+    {%- assign longest = text | size | at_least: longest -%}
+  {%- endfor -%}
+  {%- assign longest = longest | plus: 3 | at_most: 40 -%}
+  {%- assign one = longest | append: "" | split: "," -%}
+  {%- assign widths = widths | concat: one -%}
+{%- endfor -%}
+{%- assign sum = 0 -%}
+{%- for width in widths %}{% assign sum = width | plus: 0 | plus: sum %}{% endfor -%}
+{%- assign unit = parameters.width | minus: 16.0 | divided_by: sum -%}
+{%- comment -%} A cut number would be a wrong one, so the writing gets smaller instead. {%- endcomment -%}
+{%- assign size = unit | divided_by: 0.6 | at_most: size | round: 2 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0, {{ parameters.width }}]},
+  "y": {"axis": null, "domain": [{{ parameters.height }}, 0]},
+  "marks": [
+    {"mark": "ruleY", "data": [{% for row in data %}{{ forloop.index | times: tall | plus: 8 }}{% unless forloop.last %}, {% endunless %}{% endfor %}], "options": {"x1": 8, "x2": {{ parameters.width | minus: 8 }}, "stroke": {{ style.gridColor | to_json }}}},
+    {"mark": "ruleY", "data": [{{ tall | plus: 8 }}], "options": {"x1": 8, "x2": {{ parameters.width | minus: 8 }}, "stroke": {{ style.labelColor | to_json }}, "strokeWidth": {{ style.strokeWidth }}}},
+    {%- assign x = 8.0 -%}
+    {%- for column in context.columns %}
+    {%- assign wide = widths[forloop.index0] | plus: 0 | times: unit -%}
+    {%- assign edge = x | plus: 8 -%}
+    {%- assign anchor = "start" -%}
+    {%- if column.type == "number" or column.type == "percent" %}{% assign edge = x | plus: wide | minus: 8 %}{% assign anchor = "end" %}{% elsif column.type == "flag" %}{% assign edge = wide | divided_by: 2 | plus: x %}{% assign anchor = "middle" %}{% endif %}
+    {%- capture look -%}"x": {{ edge }}, "text": "text", "textAnchor": "{{ anchor }}", "fontSize": {{ size }}, "lineWidth": {{ wide | minus: 12 | at_least: 4 | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}{%- endcapture %}
+    {"mark": "text", "data": [{"text": {{ column.name | to_json }}}], "options": {"y": {{ tall | times: 0.5 | plus: 8 }}, "fontWeight": 600, {{ look }}}},
+    {"mark": "text", "data": [
+      {%- for row in data -%}
+        {%- assign cell = row.cells[forloop.parentloop.index0] -%}
+        {%- capture text -%}
+          {%- if cell == nil %}{% elsif column.type == "number" %}{{ cell | decimals: column.decimals }}{% elsif column.type == "percent" %}{{ cell | times: 100.0 | round: 9 | decimals: column.decimals }} %{% elsif column.type == "flag" %}{% if cell %}✓{% else %}–{% endif %}{% else %}{{ cell }}{% endif -%}
+        {%- endcapture -%}
+        {"y": {{ forloop.index | plus: 0.5 | times: tall | plus: 8 }}, "text": {{ text | to_json }}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+    ], "options": {"y": "y", {{ look }}}}{% unless forloop.last %},{% endunless %}
+    {%- assign x = x | plus: wide -%}
+    {%- endfor %}
+  ]
+}

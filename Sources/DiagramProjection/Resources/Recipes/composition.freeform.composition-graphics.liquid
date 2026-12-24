@@ -1,0 +1,30 @@
+{%- comment -%}
+composition/authored-composition/composition.freeform → Swift-Composition-Graphics.
+The tree of the rows as nested parts. Other shapes and free positions have no rows of their own.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign rows = data | walk -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.freeform",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {},
+  "input":
+{%- for row in rows -%}
+  {%- if row.visit == "leave" -%}
+    {%- case row.kind %}{% when "row", "column", "grid" %}]}{% endcase -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- unless row.first %},{% endunless %} {"kind": {{ row.kind | to_json }}
+  {%- case row.kind -%}
+    {%- when "row", "column", "grid" -%}
+      {%- if row.kind == "grid" %}, "columns": {{ row.columns }}{% endif -%}
+      {%- if row.length != nil %}, "gap": {{ row.length }}{% endif %}, "children": [
+    {%- when "text" %}, "value": {{ row.text | to_json }}{% if row.heading %}, "role": "heading"{% endif %}}
+    {%- when "divider" %}, "length": {{ row.length }}}
+    {%- when "spacer" %}, "size": {{ row.length }}}
+    {%- else %}, "width": {{ row.width }}, "height": {{ row.height }}}
+  {%- endcase -%}
+{%- endfor %}
+}

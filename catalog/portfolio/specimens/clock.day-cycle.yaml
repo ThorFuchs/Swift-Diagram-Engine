@@ -1,0 +1,125 @@
+schemaVersion: 0.1.0
+id: clock.day-cycle
+group: civil-temporal-structure
+family: clock-cycle
+name: Day Cycle
+status: draft
+semantics:
+  purpose: Show the course of a day on a dial of 24 hours.
+  relations:
+  - Midnight is at the top; a span may run through it.
+  - What does not fit the size is an error; nothing is shortened or left out.
+  recommendWhen:
+  - A day repeats, such as sleep and work.
+  avoidWhen:
+  - Entries have dates; use a day agenda.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 12
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - start
+      properties:
+        start:
+          type: string
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+          description: When it begins, or the time of a mark.
+        end:
+          type: string
+          pattern: ^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$
+          description: When it ends; an earlier time is on the next day. A mark has none.
+        label:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+          description: What it is.
+        tone:
+          type: string
+          description: One of three colours; accent if left out.
+          enum:
+          - accent
+          - warm
+          - secondary
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties:
+      title:
+        type: string
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+        description: The headline.
+  constraints:
+  - 'All rows are of one kind: spans with an end, or marks without one.'
+  - A span has a length, and no two spans overlap.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every date and time; the drawing converts and computes none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer width in points. Without width and height the calendar takes the size that
+          suits it.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer height in points.
+      locale:
+        type: string
+        enum:
+        - en_US
+        - en_GB
+        - de_DE
+        - fr_FR
+        description: Language and customs of names and week start.
+        default: en_GB
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: civil-temporal-structure
+  domainPolicy: civil-calendar
+  normalizedWire: List<Record<start, end, label, tone>>
+  requiredRoles:
+  - start
+  reason: Days and hours of a declared period; the rows say what is on them.
+  status: proposed-not-admitted
+implementation:
+  engine: temporal-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: clock.day-cycle
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - start: '22:30'
+    end: 06:30
+    label: Sleep
+    tone: secondary
+  - start: 09:00
+    end: '12:30'
+    label: Work
+  - start: '13:30'
+    end: '17:00'
+    label: Work
+  - start: '18:00'
+    end: '19:30'
+    label: Dinner
+    tone: warm
+  context:
+    title: A day in winter
+  parameters: {}
+  notes:
+  - Illustrative entries.

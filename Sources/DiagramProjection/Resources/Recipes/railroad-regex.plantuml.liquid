@@ -1,0 +1,8 @@
+{%- comment -%}
+role-structured/railroad/railroad-regex → PlantUML regular expression.
+The empty header leaves room for names above the drawing, which PlantUML does not measure.
+{%- endcomment -%}
+@startregex
+header <U+00A0>
+{% for row in data %}{% if row.name %}(?<{{ row.name }}>{{ row.pattern }}){% else %}{% if row.pattern contains "|" %}(?:{{ row.pattern }}){% else %}{{ row.pattern }}{% endif %}{% endif %}{% endfor %}
+@endregex

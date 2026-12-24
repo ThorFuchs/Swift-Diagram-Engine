@@ -131,7 +131,7 @@ public struct Projector: Sendable {
         ]
         var source: String
         do {
-            let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter] + GraphFilters.all + MapFilters.all + SampleFilters.all, strictFilters: true)
+            let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter] + GraphFilters.all + MapFilters.all + SampleFilters.all + LayoutFilters.all, strictFilters: true)
             source = try await liquid.render(recipe.template, context: context)
         } catch {
             throw ProjectionError.template(String(describing: error))

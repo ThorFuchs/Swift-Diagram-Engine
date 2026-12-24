@@ -1,0 +1,112 @@
+schemaVersion: 0.1.0
+id: typography.geometry.proportions
+group: type-design
+family: glyph-geometry
+name: Proportions
+status: draft
+semantics:
+  purpose: Lay one letter of several faces over each other.
+  relations:
+  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
+    a missing character.
+  recommendWhen:
+  - Faces are compared by height and width.
+  avoidWhen:
+  - Words are compared; use a family grid.
+input:
+  sourceShape: Record<fonts, glyph>
+  dataSchema:
+    type: object
+    properties:
+      fonts:
+        description: The exact faces, in the order of the drawing.
+        type: array
+        items:
+          type: object
+          properties:
+            ref:
+              description: The name of the face in the font library.
+              type: string
+              minLength: 1
+              maxLength: 120
+            sha256:
+              description: The SHA-256 of the font file.
+              type: string
+              pattern: ^[0-9a-f]{64}$
+            faceIndex:
+              description: The place of the face in the file, counted from 0.
+              type: integer
+              minimum: 0
+              maximum: 65535
+          required:
+          - ref
+          - sha256
+          - faceIndex
+          additionalProperties: false
+        minItems: 2
+        maxItems: 8
+        uniqueItems: true
+      glyph:
+        description: The character as a Unicode code point, such as U+0067.
+        type: string
+        pattern: ^U\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$
+    required:
+    - fonts
+    - glyph
+    additionalProperties: false
+  constraints:
+  - A code point is written with four to six digits, without needless zeros, and names a character.
+  qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
+    The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
+  derivationBoundary: The drawing takes outlines, widths and heights from the face.
+parameters:
+  schema:
+    type: object
+    properties:
+      emSize:
+        description: The size of the letters in points.
+        type: number
+        minimum: 16
+        maximum: 512
+      normalization:
+        description: 'What the faces have in common: the em, or the height of the ink, the capitals or
+          the small letters.'
+        enum:
+        - equal-em
+        - ink-height
+        - cap-height
+        - x-height
+    required: []
+    additionalProperties: false
+  semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
+    the choice of the engine; the theme does not reach this drawing.
+binding:
+  primaryModel: type-design
+  domainPolicy: declared-domain
+  normalizedWire: Record<fonts, glyph>
+  requiredRoles:
+  - fonts
+  - glyph
+  reason: An exact face and what is set in it.
+  status: proposed-not-admitted
+implementation:
+  engine: typography-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: typography.geometry.proportions
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+    fonts:
+    - ref: sans.source
+      sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
+      faceIndex: 0
+    - ref: mono.default
+      sha256: 7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1
+      faceIndex: 0
+    glyph: U+006E
+  parameters:
+    emSize: 260
+    normalization: x-height
+  notes:
+  - The bundled fonts draw it.

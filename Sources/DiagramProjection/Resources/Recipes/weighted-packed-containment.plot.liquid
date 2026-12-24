@@ -1,0 +1,39 @@
+{%- comment -%}
+trees/hierarchy-layout/weighted-packed-containment → Observable Plot (Swift-Plot specification).
+Circles in circles; the filter `pack` places them. A name stands in its circle where it fits, the name of a group at its top.
+{%- endcomment -%}
+{%- assign plane = parameters.height | minus: 24 | at_least: 1 -%}
+{%- assign circles = data | pack: parameters.width, plane -%}
+{%- assign tops = circles | where: "depth", 0 | map: "node" -%}
+{%- assign comma = "" -%}
+{%- capture shapes -%}
+[{%- for circle in circles -%}
+  {%- for name in tops %}{% if name == circle.root %}{% assign place = forloop.index0 | modulo: style.palette.size %}{% endif %}{% endfor -%}
+  {%- if circle.leaf %}{% assign share = 0.6 %}{% else %}{% assign share = circle.depth | times: 0.08 | plus: 0.12 | at_most: 0.36 %}{% endif -%}
+  {{ comma }}{"node": {{ circle.node | to_json }}, "x": {{ circle.x }}, "y": {{ circle.y }}, "r": {{ circle.r | minus: 1 | at_least: 0.5 }}, "fill": {{ style.background | mix: style.palette[place], share | to_json }}}{% assign comma = ", " %}
+{%- endfor -%}]
+{%- endcapture -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0, {{ parameters.width }}]},
+  "y": {"axis": null, "domain": [{{ parameters.height }}, 0]},
+  "r": {"type": "identity"},
+  "color": {"type": "identity"},
+  "marks": [
+    {"mark": "dot", "data": {{ shapes }}, "options": {"x": "x", "y": "y", "r": "r", "fill": "fill", "sort": null}},
+    {%- for circle in circles -%}
+      {%- assign em = circle.r | times: 1.9 | divided_by: style.fontSize | round: 2 -%}
+      {%- if circle.leaf and em >= 2 %}
+    {"mark": "text", "data": [{"text": {% capture text %}{{ circle.node }}{% if parameters.showValues %}
+{{ circle.value | decimals }}{% endif %}{% endcapture %}{{ text | to_json }}}], "options": {"x": {{ circle.x }}, "y": {{ circle.y }}, "text": "text", "lineWidth": {{ em }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}}},
+      {%- elsif circle.leaf == false and em >= 5 %}
+    {"mark": "text", "data": [{"text": {{ circle.node | to_json }}}], "options": {"x": {{ circle.x }}, "y": {{ circle.y | minus: circle.r }}, "dy": 10, "text": "text", "fontWeight": 600, "lineWidth": {{ em }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},
+      {%- endif -%}
+    {%- endfor %}
+    {"mark": "text", "data": [{"text": {{ context.unit | to_json }}}], "options": {"frameAnchor": "bottom-left", "dx": 12, "dy": -8, "text": "text", "lineWidth": {{ parameters.width | minus: 24 | divided_by: 11 | at_least: 1 }}, "textOverflow": "ellipsis", "fontSize": 11, "fill": {{ style.labelColor | to_json }}}}
+  ]
+}

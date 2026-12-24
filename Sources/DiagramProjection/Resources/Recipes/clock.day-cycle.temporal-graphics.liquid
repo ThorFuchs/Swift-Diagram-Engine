@@ -1,0 +1,24 @@
+{%- comment -%}
+civil-temporal-structure/clock-cycle/clock.day-cycle → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "clock.day-cycle",
+  {%- if data.first.end %}
+  "spans": [
+    {%- for row in data %}
+    {"start": {{ row.start | to_json }}, "end": {{ row.end | to_json }}{% if row.label %}, "label": {{ row.label | to_json }}{% endif %}{% if row.tone %}, "tone": {{ row.tone | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  {%- else %}
+  "marks": [
+    {%- for row in data %}
+    {"time": {{ row.start | to_json }}{% if row.label %}, "label": {{ row.label | to_json }}{% endif %}{% if row.tone %}, "tone": {{ row.tone | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  {%- endif %}
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  "locale": {{ parameters.locale | to_json }}
+}

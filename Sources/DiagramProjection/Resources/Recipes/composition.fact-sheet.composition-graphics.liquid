@@ -1,0 +1,14 @@
+{%- comment -%}
+composition/record/composition.fact-sheet → Swift-Composition-Graphics.
+One block per group.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign groups = data | map: "group" | uniq -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.fact-sheet",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"columns": {{ parameters.columns | to_json }}, "nullLabel": {{ parameters.nullLabel | to_json }}},
+  "input": {"title": {{ context.title | to_json }}, "groups": [{% for group in groups %}{% assign facts = data | where: "group", group %}{"id": "group-{{ forloop.index0 }}", "heading": {{ group | to_json }}, "fields": [{% for row in facts %}{"key": "field-{{ forloop.index0 }}", "label": {{ row.label | to_json }}, "value": {{ row.value | to_json }}{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %}, {% endunless %}{% endfor %}]}
+}

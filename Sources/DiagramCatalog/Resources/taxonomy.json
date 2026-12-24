@@ -289,6 +289,26 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "vega-lite"
+       ],
+       "contract": "catalog/portfolio/specimens/sensitivity-tornado.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "sensitivity-tornado",
+       "name": "Sensitivity tornado",
+       "parameters": null,
+       "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline.",
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one record per factor. Records are sorted by the distance between the two outcomes, widest first.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "factor + lowInput + highInput + outcomeAtLow + outcomeAtHigh",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
       }
      ],
      "purpose": "Compare quantitative magnitudes across discrete categories.",
@@ -3608,6 +3628,36 @@
      ],
      "purpose": "Reveal structure or correlation in an indexed matrix.",
      "qualification": "Shape, axis labels and missing policy; distinguish correlation coefficient from arbitrary value."
+    },
+    {
+     "contextualIntent": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
+     "id": "assessment-matrix",
+     "name": "Assessment matrix",
+     "origin": "portfolio-2026-12",
+     "profiles": [
+      {
+       "candidateEngines": [
+        "echarts"
+       ],
+       "contract": "catalog/portfolio/specimens/criteria-rating-matrix.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "criteria-rating-matrix",
+       "name": "Criteria rating matrix",
+       "parameters": null,
+       "purpose": "Compare options by their rating on several criteria, all on one ordered scale.",
+       "realizationEvidence": "recipe",
+       "requiredChecks": "At most one rating per pair of item and criterion. itemOrder, criterionOrder and ratingScale list every item, criterion and rating of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "item + criterion + rating",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      }
+     ],
+     "purpose": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
+     "qualification": "Ratings are judgements on one declared, ordered scale; nothing is added or averaged."
     }
    ],
    "id": "indexed-grids",
@@ -4028,6 +4078,36 @@
      ],
      "purpose": "Expose component value-chain dependencies and evolutionary position.",
      "qualification": "Anchor, components, dependency direction and evolution scale; not generic scatter."
+    },
+    {
+     "contextualIntent": "Expose which roles take which declared part in each task.",
+     "id": "responsibility",
+     "name": "Responsibility assignment",
+     "origin": "portfolio-2026-12",
+     "profiles": [
+      {
+       "candidateEngines": [
+        "echarts"
+       ],
+       "contract": "catalog/portfolio/specimens/responsibility-assignment-matrix.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "responsibility-assignment-matrix",
+       "name": "Responsibility assignment matrix",
+       "parameters": null,
+       "purpose": "Show who is responsible, accountable, consulted and informed for each task.",
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one role is accountable for each task in taskOrder. At least one role is responsible for each task in taskOrder. A role has one assignment per task, except that it can be both responsible and accountable, as two records. taskOrder and roleOrder list every task and role of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "task + role + assignment",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      }
+     ],
+     "purpose": "Expose which roles take which declared part in each task.",
+     "qualification": "The kinds of involvement are fixed and have one meaning each."
     }
    ],
    "id": "role-structured",
@@ -5363,6 +5443,26 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "echarts"
+       ],
+       "contract": "catalog/portfolio/specimens/process-cycle.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "process-cycle",
+       "name": "Process cycle",
+       "parameters": null,
+       "purpose": "Show steps that follow each other and start over after the last one.",
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one record per step. stepOrder lists exactly the steps of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "step + transition",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }

@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/comparison/composition.comparison-card → Swift-Composition-Graphics.
+Both numbers have the same weight.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.comparison-card",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"numberFormat": {{ parameters.numberFormat | to_json }}, "locale": {{ parameters.locale | to_json }}, "orientation": {{ parameters.orientation | to_json }}, "showDifference": {{ parameters.showDifference | to_json }}},
+  "input": {"left": {"title": {{ data[0].title | to_json }}, "value": {{ data[0].value }}{% if context.unit != nil %}, "unit": {{ context.unit | to_json }}{% endif %}}, "right": {"title": {{ data[1].title | to_json }}, "value": {{ data[1].value }}{% if context.unit != nil %}, "unit": {{ context.unit | to_json }}{% endif %}}}
+}

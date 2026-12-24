@@ -1,0 +1,134 @@
+schemaVersion: 0.1.0
+id: chord-flow
+group: graphs
+family: flow-network
+name: Chord Flow
+status: draft
+semantics:
+  purpose: Show what flows between the members of a group, with all of them around a circle.
+  relations:
+  - One row is one flow; the way back is another one.
+  - A band is as wide as its value and has the colour of where it comes from.
+  recommendWhen:
+  - Everyone exchanges with everyone.
+  avoidWhen:
+  - Flows run in one direction through stages; use a Sankey diagram.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 500
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - source
+      - target
+      - value
+      properties:
+        source:
+          type: string
+          description: Where it comes from.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        target:
+          type: string
+          description: Where it goes.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        value:
+          type: number
+          description: How much flows.
+          exclusiveMinimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    properties:
+      unit:
+        type: string
+        description: The unit of the values.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - A flow from one member to another has one row.
+  - A flow joins two different members.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Outer height in points.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showValues:
+        type: boolean
+        description: Write how much a member gives and takes together.
+        default: false
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<source, target, value>>
+  requiredRoles:
+  - source
+  - target
+  - value
+  reason: Weighted links between peers.
+  status: proposed-not-admitted
+implementation:
+  engine: echarts
+  apiVersion: 0.3.0
+  recipeGroupCandidate: chord-flow
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - source: North
+    target: East
+    value: 12
+  - source: East
+    target: North
+    value: 8
+  - source: East
+    target: South
+    value: 7
+  - source: South
+    target: West
+    value: 10
+  - source: West
+    target: North
+    value: 5
+  - source: West
+    target: South
+    value: 6
+  - source: North
+    target: South
+    value: 4
+  - source: Centre
+    target: North
+    value: 9
+  - source: East
+    target: Centre
+    value: 6
+  context:
+    unit: seed packets swapped
+  parameters: {}
+  notes:
+  - Illustrative gardens.

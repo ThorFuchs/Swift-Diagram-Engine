@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/collection/composition.metric-strip → Swift-Composition-Graphics.
+One line that never wraps.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.metric-strip",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"numberFormat": {{ parameters.numberFormat | to_json }}, "locale": {{ parameters.locale | to_json }}, "orientation": {{ parameters.orientation | to_json }}, "gap": {{ parameters.gap | to_json }}},
+  "input": {"metrics": [{% for row in data %}{"title": {{ row.title | to_json }}, "value": {{ row.value }}{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}
+}

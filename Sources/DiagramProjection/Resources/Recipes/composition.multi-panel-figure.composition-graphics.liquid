@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/multi-figure/composition.multi-panel-figure → Swift-Composition-Graphics.
+Letters in the order of the rows.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.multi-panel-figure",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"columns": {{ parameters.columns | to_json }}, "gap": {{ parameters.gap | to_json }}, "panelLabels": {{ parameters.panelLabels | to_json }}},
+  "input": {"panels": [{% for row in data %}{"id": "panel-{{ forloop.index0 }}", "content": {"kind": "component", "request": {% case row.card %}{% when "metric" %}{"profile": "composition.scalar-card", "input": {"title": {{ row.title | to_json }}, "value": {{ row.value }}{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}, "parameters": {"numberFormat": {{ parameters.numberFormat | to_json }}, "locale": {{ parameters.locale | to_json }}}}{% when "trend" %}{"profile": "composition.trend-card", "input": {"title": {{ row.title | to_json }}, "observations": [{% for point in row.points %}{"label": {{ point.label | to_json }}, "value": {{ point.value }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}, "parameters": {"locale": {{ parameters.locale | to_json }}}}{% when "status" %}{"profile": "composition.status-card", "input": {"title": {{ row.title | to_json }}, "status": {{ row.status | to_json }}, "statusLabel": {{ row.text | to_json }}}, "parameters": {"indicator": "dot"}}{% else %}{"profile": "composition.definition-card", "input": {"term": {{ row.title | to_json }}, "definition": {{ row.text | to_json }}}, "parameters": {}}{% endcase %}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.title != nil %}, "title": {{ context.title | to_json }}{% endif %}{% if context.caption != nil %}, "caption": {{ context.caption | to_json }}{% endif %}}
+}

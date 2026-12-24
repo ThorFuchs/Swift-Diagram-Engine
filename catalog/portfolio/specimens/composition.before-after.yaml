@@ -1,0 +1,226 @@
+schemaVersion: 0.1.0
+id: composition.before-after
+group: composition
+family: comparison
+name: Before and After
+status: draft
+semantics:
+  purpose: Show one thing before and after a change.
+  relations:
+  - One row is one card.
+  - The change is stated; the drawing does not look for it.
+  recommendWhen:
+  - The effect of one change is shown.
+  avoidWhen:
+  - The time between matters; use a line.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    maxItems: 24
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - moment
+      - card
+      - title
+      properties:
+        moment:
+          type: string
+          description: Whether the card shows the time before or after the change.
+          enum:
+          - before
+          - after
+        card:
+          type: string
+          description: 'What the card shows: a number, a trend, a state or a note.'
+          enum:
+          - metric
+          - trend
+          - status
+          - note
+        title:
+          type: string
+          description: Its heading.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        value:
+          type: number
+          description: The number of a metric.
+        points:
+          type: array
+          description: The values of a trend, in order.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - label
+            - value
+            properties:
+              label:
+                type: string
+                description: The moment.
+                minLength: 1
+                maxLength: 200
+                pattern: ^[^\r\n]*\S[^\r\n]*$
+              value:
+                type: number
+                description: The value.
+          minItems: 2
+          maxItems: 512
+        unit:
+          type: string
+          description: The unit, written behind the number.
+          minLength: 1
+          maxLength: 40
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        status:
+          type: string
+          description: The kind of state, which decides the colour.
+          enum:
+          - neutral
+          - success
+          - warning
+          - error
+          - info
+          - pending
+          - unavailable
+        text:
+          type: string
+          description: The state in words, or the text of a note.
+          minLength: 1
+          maxLength: 2000
+          pattern: \S
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - subject
+    - beforeLabel
+    - afterLabel
+    properties:
+      subject:
+        type: string
+        description: What changed.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+      beforeLabel:
+        type: string
+        description: The time before in words.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+      afterLabel:
+        type: string
+        description: The time after in words.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - There is at least one card before and one after the change.
+  - A metric has a value, a trend has points, a status has a status and a text, and a note has a text;
+    none has more, except for the unit of a number.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points. The height follows from the content.
+        minimum: 200
+        maximum: 4096
+        default: 560
+      variant:
+        type: string
+        description: How the card stands out from the page.
+        enum:
+        - plain
+        - outlined
+        - filled
+        default: outlined
+      numberFormat:
+        type: string
+        description: How numbers are written; percent takes the value as a share of one.
+        enum:
+        - decimal
+        - integer
+        - percent
+        - compact
+        - scientific
+        default: decimal
+      locale:
+        type: string
+        description: The language whose separators and words the numbers use.
+        enum:
+        - en
+        - de
+        - fr
+        - es
+        - it
+        - nl
+        - pt
+        default: en
+      orientation:
+        type: string
+        description: Whether the parts stand next to each other or above each other.
+        enum:
+        - horizontal
+        - vertical
+        default: horizontal
+      gap:
+        type: integer
+        description: The space between the parts in points.
+        minimum: 0
+        maximum: 64
+        default: 12
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: composition
+  domainPolicy: closed
+  normalizedWire: List<Record<moment, card, title, value, points, unit, status, text>>
+  requiredRoles:
+  - moment
+  - card
+  - title
+  reason: Few facts, written as they are.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: composition.before-after
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - moment: before
+    card: metric
+    title: Waiting time in minutes
+    value: 26
+  - moment: before
+    card: status
+    title: Queue
+    status: error
+    text: Reaches the street
+  - moment: after
+    card: metric
+    title: Waiting time in minutes
+    value: 9
+  - moment: after
+    card: status
+    title: Queue
+    status: success
+    text: Stays inside
+  context:
+    subject: Second ticket counter
+    beforeLabel: March
+    afterLabel: April
+  parameters: {}
+  notes:
+  - Illustrative facts.

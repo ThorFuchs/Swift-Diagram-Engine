@@ -36,9 +36,107 @@ extension SemanticRules {
                 return mapFinding(.outsideDomain, "data[\(index)].lat", "\(format(lat)) degrees is beyond the edge of a Mercator map.",
                                   "Leave the point out, or show it on a map of the pole.")
             } + outlines
+        case "geographic-land-outline", "political-reference-map", "physical-reference-map", "hydrographic-reference-map":
+            return rows.first.map { window($0, at: "data[0]") } ?? []
+        case "layered-reference-map":
+            return repeats(rows, by: ["layer"]) + covered(rows) + (context?["window"].map { window($0, at: "context.window") } ?? [])
+        case "geographic-place-outline", "geographic-locator-map", "geographic-locator-inset":
+            return repeats(rows, by: ["country"]) + unknownCountries(rows) + (context?["window"].map { window($0, at: "context.window") } ?? [])
+        case "geographic-graticule-map":
+            return lines(rows) + outlines
+        case "geographic-centered-distance-map":
+            return centred(rows, context) + outlines
         default:
             return nil
         }
+    }
+
+    // MARK: Reference maps
+
+    /// Unlike a box, a window may cross the 180th meridian.
+    private static func window(_ window: JSONValue, at path: String) -> [SemanticDiagnostic] {
+        var found: [SemanticDiagnostic] = []
+        if let west = window["west"]?.numberValue, let east = window["east"]?.numberValue, west == east || (west == 180 && east == -180) {
+            found.append(mapFinding(.contradiction, "\(path).east", "The window has no width: both edges are at \(format(west)) degrees.",
+                                    "Correct the edges. The whole earth reaches from -180 to 180."))
+        }
+        if let south = window["south"]?.numberValue, let north = window["north"]?.numberValue, south >= north {
+            found.append(mapFinding(.contradiction, "\(path).north", "The northern edge \(format(north)) is not north of the southern edge \(format(south)).", "Correct the edges."))
+        }
+        return found
+    }
+
+    private static func covered(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        var below: Int?
+        return rows.enumerated().compactMap { index, row in
+            guard let layer = row["layer"]?.stringValue else { return nil }
+            defer { if layer != "land" { below = below ?? index } }
+            guard let first = below, layer == "land" || layer == "countries" else { return nil }
+            // Rows of countries that repeat are reported as repeated.
+            guard let name = rows[first]["layer"]?.stringValue, name != layer else { return nil }
+            return mapFinding(.contradiction, "data[\(index)].layer", related: ["data[\(first)]"], "The layer \(layer) covers \(name), which lies below it.",
+                              "Put \(layer) before \(name).")
+        }
+    }
+
+    /// The codes of ISO 3166-1 for which Natural Earth has a country, and XK.
+    /// The others are parts of a country there, such as GP of FR.
+    private static let countries: Set<String> = Set("""
+        AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BR BS BT BW BY BZ CA CD CF CG CH
+        CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GG GH GL GM GN
+        GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB
+        LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP
+        NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV
+        SX SY SZ TC TD TF TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE ZA ZM ZW
+        """.split(whereSeparator: \.isWhitespace).map(String.init))
+
+    private static func unknownCountries(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        rows.enumerated().compactMap { index, row in
+            guard let code = row["country"]?.stringValue, !countries.contains(code) else { return nil }
+            return mapFinding(.unknownReference, "data[\(index)].country", "Natural Earth has no country with the code \(code).",
+                              "Use the two letters of ISO 3166-1, or the country that this place belongs to.")
+        }
+    }
+
+    private static func lines(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        struct Line: Hashable { var axis: String, degrees: Double }
+        var first: [Line: Int] = [:]
+        return rows.enumerated().compactMap { index, row in
+            guard let axis = row["axis"]?.stringValue, let degrees = row["degrees"]?.numberValue else { return nil }
+            if axis == "parallel", abs(degrees) >= 90 {
+                return mapFinding(.outsideDomain, "data[\(index)].degrees", "There is no parallel at \(format(degrees)) degrees.", "A latitude lies between -90 and 90; the poles are points.")
+            }
+            let line = Line(axis: axis, degrees: axis == "meridian" && degrees == -180 ? 180 : degrees)
+            guard let earlier = first[line] else { first[line] = index; return nil }
+            return mapFinding(.duplicateKey, "data[\(index)]", related: ["data[\(earlier)]"], "The \(axis) at \(format(degrees)) degrees occurs twice.", "Keep one of the two rows.")
+        }
+    }
+
+    private static func centred(_ rows: [JSONValue], _ context: JSONValue?) -> [SemanticDiagnostic] {
+        var found: [SemanticDiagnostic] = []
+        if let center = context?["center"].flatMap(place) {
+            found += rows.enumerated().compactMap { index, row in
+                guard place(row) == center else { return nil }
+                return mapFinding(.contradiction, "data[\(index)]", related: ["context.center"], "The place is the centre itself.", "Leave it out; the centre is always drawn.")
+            }
+        }
+        // Half the way around the earth, in the unit of the rings.
+        let farthest = switch context?["unit"]?.stringValue {
+        case "mi": 12437.0
+        case "nmi": 10807.0
+        default: 20015.0
+        }
+        let rings = context?["rings"]?.arrayValue?.map(\.numberValue) ?? []
+        for (index, ring) in rings.enumerated() {
+            guard let ring else { continue }
+            if ring > farthest {
+                found.append(mapFinding(.outsideDomain, "context.rings[\(index)]", "Nothing on the earth is \(format(ring)) away; the farthest point is at \(format(farthest)).", "Correct the distance or the unit."))
+            }
+            if index > 0, let inner = rings[index - 1], ring <= inner {
+                found.append(mapFinding(.outOfOrder, "context.rings[\(index)]", related: ["context.rings[\(index - 1)]"], "The ring at \(format(ring)) is not outside the one at \(format(inner)).", "List the rings from the inside out."))
+            }
+        }
+        return found
     }
 
     private struct Place: Hashable {

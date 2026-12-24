@@ -96,7 +96,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),

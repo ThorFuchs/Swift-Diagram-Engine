@@ -1,0 +1,24 @@
+{%- comment -%}
+geography/map/geographic-place-outline → Swift-Cartography.
+Only the countries of the rows, as large as fits, in the first palette colour.
+The map has its own light colours, whatever the theme.
+{%- endcomment -%}
+{%- if context.window %}{% assign view = context.window | geo_window %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "preset": {"id": "S11", "version": 1},
+  "subject": {"kind": "features", "refs": [{% for row in data %}{{ row.country | geo_country | to_json }}{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+  "focus": {"mode": "isolate"},
+{%- if context.window %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ view.west }}, "south": {{ view.south }}, "east": {{ view.east }}, "north": {{ view.north }}, "longitudeMode": "{% if view.crosses %}crossesAntimeridian{% elsif view.west == -180 and view.east == 180 %}allLongitudes{% else %}normal{% endif %}"}},
+{%- else %}
+  "extent": {"kind": "fitSubject"},
+{%- endif %}
+  "projection": {"kind": "automatic", "goal": "equalArea"},
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "country", "source": {"kind": "catalog", "role": "countries"}, "portrayal": "area", "selection": "subjectOnly", "style": {"fill": {{ style.palette[0] | to_json }}, "stroke": "#FFFFFF", "strokeWidth": 0.75}, "legend": {"mode": "hidden"}}
+  ],
+  "labels": {"mode": "off"},
+  "decorations": []
+}

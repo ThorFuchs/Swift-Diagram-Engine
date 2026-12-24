@@ -35,9 +35,29 @@ extension SemanticRules {
             return distances(context) + onePlace(rows) + triangle(rows)
         case "planar-voronoi":
             return distances(context) + repeats(rows, by: ["site"]) + onePlace(rows)
+        case "image-scatter":
+            return pictures(rows, named: "asset", context)
+        case "image-beeswarm":
+            return pictures(rows, named: "glyph", context)
         default:
             return nil
         }
+    }
+
+    /// The characters that all pictures of a drawing may take, each counted as
+    /// often as it is drawn. Observable Plot takes sources of 4 million.
+    static let maximumPictureCharacters = 3_000_000
+
+    /// Every row names a listed picture, and the drawing stays small enough.
+    private static func pictures(_ rows: [JSONValue], named field: String, _ context: JSONValue?) -> [SemanticDiagnostic] {
+        let listed = context?["pictures"]?.arrayValue ?? []
+        let sizes = Dictionary(listed.map { ($0["picture"]?.stringValue ?? "", $0["image"]?.stringValue?.utf8.count ?? 0) }) { first, _ in first }
+        let found = repeats(listed, by: ["picture"], at: "context.pictures")
+            + unlisted(rows, field, in: listed.compactMap { $0["picture"]?.stringValue }, at: "context.pictures")
+        let total = rows.reduce(0) { $0 + (sizes[$1[field]?.stringValue ?? ""] ?? 0) }
+        guard total > maximumPictureCharacters else { return found }
+        return found + [contradiction(at: "context.pictures", "The pictures take \(total) characters together.",
+                                      "Use smaller files, or fewer rows, for at most \(maximumPictureCharacters).")]
     }
 
     private struct Point: Hashable {

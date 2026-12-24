@@ -47,6 +47,7 @@ a name may hold any character:
 | `alias: "n", names` | a short id such as `n3` for the name at that place in `names` |
 | `endpoints` | every `source` and `target` of the rows once |
 | `outline` | the rows of a tree, each before its children, with its `depth` |
+| `walk` | the rows of a tree twice, before (`visit` is `enter`) and after (`leave`) their children |
 
 A recipe for a map works on rows with `lon` and `lat`, with edges, or with a
 GeoJSON `geometry`:
@@ -54,6 +55,10 @@ GeoJSON `geometry`:
 | Filter | Use |
 | --- | --- |
 | `geo_frame` | the part of the globe the rows cover: edges, centre, `corners`, `wide`, `crosses` |
+| `geo_window` | the same for one window as it is, and `world` if it leaves nothing out |
+| `geo_country` | the reference to a country in Swift-Cartography from its two-letter ISO code |
+| `geo_distances: center, unit` | adds the `distance` and `bearing` from a centre to rows with `lon` and `lat` |
+| `geo_circle: distance, unit` | the positions of a circle around a centre |
 | `geo_features` | the rows as a GeoJSON feature collection, with every ring in the right direction |
 | `geo_boxes` | adds a `geometry` to rows with `west`, `south`, `east` and `north` |
 | `geo_cells: grid` | adds edges and centre to rows with `column` and `row` |
@@ -64,6 +69,11 @@ GeoJSON `geometry`:
 A list of numbers has two filters: `density: from, to, bandwidth` gives the rows `x` and
 `density` of a Gaussian estimate, and `quantile: share` the value below which that share lies.
 `letter: x0, x1, y0, y1` outlines a capital letter as a GeoJSON geometry that fills this box.
+`bins: 12` counts a list of numbers in about twelve bins with round borders, and `decimals: 2` writes a number with a
+comma between thousands. `pack: width, height` places the rows of a tree as circles in circles.
+
+In a Plot recipe, write a categorical colour as `{"value": "group", "scale": "color"}`. Plot takes a
+plain `"group"` for literal colours when every name is one, such as `Red` and `Blue`.
 
 In JSON sources, pass every value through `to_json`. It quotes and escapes, so a label with a
 quotation mark cannot break the source.

@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/multi-figure/composition.figure-grid → Swift-Composition-Graphics.
+The app gives the drawings to the engine under the same ids.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.figure-grid",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"columns": {{ parameters.columns | to_json }}, "gap": {{ parameters.gap | to_json }}},
+  "input": {"figures": [{% for row in data %}{"id": "figure-{{ forloop.index0 }}", "asset": {"assetID": {{ row.picture | to_json }}, "kind": "graphic", "alt": {{ row.text | to_json }}}{% if row.caption != nil %}, "caption": {{ row.caption | to_json }}{% endif %}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.title != nil %}, "title": {{ context.title | to_json }}{% endif %}}
+}

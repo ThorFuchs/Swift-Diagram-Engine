@@ -1,0 +1,145 @@
+schemaVersion: 0.1.0
+id: consistent-hash-ring
+group: role-structured
+family: hash-ring
+name: Consistent Hash Ring
+status: draft
+semantics:
+  purpose: Show which node of a ring is responsible for which keys.
+  relations:
+  - One row is one key.
+  - A key belongs to the next node clockwise, or to the node in its own place; an arc has the colour of
+    the node it belongs to.
+  recommendWhen:
+  - It is explained what moves when a node comes or goes.
+  avoidWhen:
+  - Only the number of keys per node matters; use bars.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 300
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - position
+      properties:
+        key:
+          type: string
+          description: The key.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        position:
+          type: number
+          description: Its hash, a place on the ring.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - size
+    - nodes
+    properties:
+      size:
+        type: number
+        description: How many places the ring has; behind the last one comes 0.
+        exclusiveMinimum: 0
+      nodes:
+        type: array
+        description: The nodes on the ring. A node can stand in several places.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - node
+          - position
+          properties:
+            node:
+              type: string
+              description: The name.
+              minLength: 1
+              maxLength: 200
+              pattern: ^[^\r\n]*\S[^\r\n]*$
+            position:
+              type: number
+              description: Its place on the ring.
+              minimum: 0
+        minItems: 1
+        maxItems: 60
+  constraints:
+  - Every position is below the size of the ring.
+  - No two nodes stand in the same place.
+  - A key occurs once.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The drawing finds the node of each key.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Outer height in points.
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showLabels:
+        type: boolean
+        description: Write the names of the keys.
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: closed
+  normalizedWire: List<Record<key, position>>
+  requiredRoles:
+  - key
+  - position
+  reason: Keys and nodes on a cycle.
+  status: proposed-not-admitted
+implementation:
+  engine: echarts
+  apiVersion: 0.3.0
+  recipeGroupCandidate: consistent-hash-ring
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - key: photo-17
+    position: 20
+  - key: photo-42
+    position: 95
+  - key: user-3
+    position: 130
+  - key: user-8
+    position: 205
+  - key: order-51
+    position: 250
+  - key: order-77
+    position: 300
+  - key: session-9
+    position: 345
+  context:
+    size: 360
+    nodes:
+    - node: Node A
+      position: 60
+    - node: Node B
+      position: 160
+    - node: Node C
+      position: 235
+    - node: Node A
+      position: 310
+  parameters: {}
+  notes:
+  - Illustrative store of files.

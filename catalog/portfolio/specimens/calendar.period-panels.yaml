@@ -1,0 +1,150 @@
+schemaVersion: 0.1.0
+id: calendar.period-panels
+group: civil-temporal-structure
+family: calendar-period-grid
+name: Period Panels
+status: draft
+semantics:
+  purpose: Show a few weeks, months, quarters or years as large cells with text.
+  relations:
+  - Units follow each other without a gap; the way they are written says which they are.
+  - What does not fit the size is an error; nothing is shortened or left out.
+  recommendWhen:
+  - A plan has a few lines for each quarter.
+  avoidWhen:
+  - Tasks have a length; use a Gantt chart.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 0
+    maxItems: 4096
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - unit
+      properties:
+        unit:
+          type: string
+          pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$
+          description: The week, month, quarter or year, or the first one of a range, written like the
+            period.
+        end:
+          type: string
+          pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$
+          description: The last one of a highlighted range.
+        mark:
+          type: string
+          description: A small mark in one of three colours.
+          enum:
+          - accent
+          - warm
+          - secondary
+        text:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+          description: One line of text.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - period
+    properties:
+      period:
+        description: The week, month, quarter or year to show, or the first and the last one, both in
+          one unit.
+        oneOf:
+        - type: string
+          pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$
+        - type: object
+          additionalProperties: false
+          required:
+          - first
+          - last
+          properties:
+            first:
+              type: string
+              pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$
+              description: The first one.
+            last:
+              type: string
+              pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$
+              description: The last one, which counts.
+      title:
+        type: string
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+        description: The headline; without it, the drawing names its period.
+  constraints:
+  - Every row lies in the period, a range with both ends.
+  - A range ends on or after its first unit.
+  - 'All rows are of one kind: highlighted units and ranges, marks, or text.'
+  - A unit has at most 3 marks.
+  - A unit has at most 4 lines of text.
+  - The period and all rows have one unit.
+  - At most 12 units, the last not before the first.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every date and time; the drawing converts and computes none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer width in points. Without width and height the calendar takes the size that
+          suits it.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer height in points.
+      locale:
+        type: string
+        enum:
+        - en_US
+        - en_GB
+        - de_DE
+        - fr_FR
+        description: Language and customs of names and week start.
+        default: en_GB
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: civil-temporal-structure
+  domainPolicy: civil-calendar
+  normalizedWire: List<Record<unit, end, mark, text>>
+  requiredRoles:
+  - unit
+  reason: Days and hours of a declared period; the rows say what is on them.
+  status: proposed-not-admitted
+implementation:
+  engine: temporal-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: calendar.period-panels
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - unit: 2026-Q1
+    text: Collect the material
+  - unit: 2026-Q1
+    text: Open the archive
+  - unit: 2026-Q2
+    text: Write the first draft
+  - unit: 2026-Q3
+    text: Review with the museum
+  - unit: 2026-Q4
+    text: Print and publish
+  context:
+    period:
+      first: 2026-Q1
+      last: 2026-Q4
+  parameters: {}
+  notes:
+  - Illustrative entries.

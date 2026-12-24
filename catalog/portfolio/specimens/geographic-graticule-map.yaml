@@ -1,0 +1,212 @@
+schemaVersion: 0.1.0
+id: geographic-graticule-map
+group: geography
+family: map
+name: Graticule Map
+status: draft
+semantics:
+  purpose: Show the grid of longitude and latitude with named parallels and meridians.
+  relations:
+  - One row is one line with a name.
+  - The thin lines of the grid are as many degrees apart as the parameter says.
+  recommendWhen:
+  - Coordinates or projections are explained.
+  avoidWhen:
+  - Places matter more than the grid; use a map of places.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 36
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - axis
+      - degrees
+      - label
+      properties:
+        axis:
+          type: string
+          description: A parallel runs around the earth at one latitude, a meridian from pole to pole.
+          enum:
+          - parallel
+          - meridian
+        degrees:
+          type: number
+          description: Its latitude or longitude in degrees; south and west are negative.
+          minimum: -180
+          maximum: 180
+        label:
+          type: string
+          description: Its name.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties:
+      outlines:
+        description: Land or borders drawn below the data. Supply them; nothing is looked up.
+        type: array
+        minItems: 1
+        maxItems: 512
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - geometry
+          properties:
+            place:
+              description: What the shape is.
+              type: string
+              minLength: 1
+            geometry:
+              description: 'The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands.
+                Each polygon lists its outer ring first, then its holes.'
+              oneOf:
+              - type: object
+                additionalProperties: false
+                required:
+                - type
+                - coordinates
+                properties:
+                  type:
+                    const: Polygon
+                  coordinates:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: array
+                      minItems: 4
+                      items:
+                        type: array
+                        prefixItems:
+                        - type: number
+                          minimum: -180
+                          maximum: 180
+                        - type: number
+                          minimum: -90
+                          maximum: 90
+                        minItems: 2
+                        maxItems: 2
+              - type: object
+                additionalProperties: false
+                required:
+                - type
+                - coordinates
+                properties:
+                  type:
+                    const: MultiPolygon
+                  coordinates:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: array
+                      minItems: 1
+                      items:
+                        type: array
+                        minItems: 4
+                        items:
+                          type: array
+                          prefixItems:
+                          - type: number
+                            minimum: -180
+                            maximum: 180
+                          - type: number
+                            minimum: -90
+                            maximum: 90
+                          minItems: 2
+                          maxItems: 2
+  constraints:
+  - A line occurs once; 180 and -180 degrees are the same meridian.
+  - A parallel lies between the poles.
+  - Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th
+    meridian.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The drawing computes the lines from their degrees. The coasts are those of Natural
+    Earth, or the supplied outlines where the engine has none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points.
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        type: integer
+        description: Outer height in points.
+        minimum: 1
+        maximum: 8192
+        default: 440
+      projection:
+        type: string
+        description: 'How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal
+          one around a window), a plain grid of degrees, or a view of the globe.'
+        enum:
+        - equal-area
+        - equirectangular
+        - orthographic
+        default: equal-area
+      step:
+        type: integer
+        description: The distance between two lines of the grid, in degrees.
+        enum:
+        - 10
+        - 15
+        - 20
+        - 30
+        - 45
+        default: 30
+      showLabels:
+        type: boolean
+        description: Write the names on the lines.
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: geography
+  domainPolicy: closed
+  normalizedWire: List<Record<axis, degrees, label>>
+  requiredRoles:
+  - axis
+  - degrees
+  - label
+  reason: Lines with an axis and a position.
+  status: proposed-not-admitted
+implementation:
+  engine: cartography
+  apiVersion: 0.4.0
+  recipeGroupCandidate: geographic-graticule-map
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - axis: parallel
+    degrees: 66.56
+    label: Arctic Circle
+  - axis: parallel
+    degrees: 23.44
+    label: Tropic of Cancer
+  - axis: parallel
+    degrees: 0
+    label: Equator
+  - axis: parallel
+    degrees: -23.44
+    label: Tropic of Capricorn
+  - axis: parallel
+    degrees: -66.56
+    label: Antarctic Circle
+  - axis: meridian
+    degrees: 0
+    label: Prime meridian
+  context: {}
+  parameters: {}
+  notes:
+  - The circles are those of the year 2026, rounded.

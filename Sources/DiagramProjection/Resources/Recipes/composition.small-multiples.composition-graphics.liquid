@@ -1,0 +1,14 @@
+{%- comment -%}
+composition/multi-figure/composition.small-multiples → Swift-Composition-Graphics.
+One line without axes per panel, all on one scale.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign panels = data | map: "panel" | uniq -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.small-multiples",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"columns": {{ parameters.columns | to_json }}, "gap": {{ parameters.gap | to_json }}, "lineMode": {{ parameters.lineMode | to_json }}},
+  "input": {"panelProfile": "composition.trend-card", "domain": {"minimum": {{ context.minimum }}, "maximum": {{ context.maximum }}}, "panels": [{% for panel in panels %}{% assign own = data | where: "panel", panel %}{"id": "panel-{{ forloop.index0 }}", "data": {"title": {{ panel | to_json }}, "observations": [{% for point in own %}{"label": {{ point.label | to_json }}, "value": {{ point.value }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.unit != nil %}, "unit": {{ context.unit | to_json }}{% endif %}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.title != nil %}, "title": {{ context.title | to_json }}{% endif %}}
+}

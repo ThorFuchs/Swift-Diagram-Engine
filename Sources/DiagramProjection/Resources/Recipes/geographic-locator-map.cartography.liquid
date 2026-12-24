@@ -1,0 +1,45 @@
+{%- comment -%}
+geography/map/geographic-locator-map → Swift-Cartography.
+The globe turned to the countries, the whole earth, or the window if there is one. The countries have the first palette
+colour; their capitals also show the ones that are too small for an area.
+The map has its own light colours, whatever the theme.
+{%- endcomment -%}
+{%- if context.window %}{% assign view = context.window | geo_window %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "preset": {"id": "S11", "version": 1},
+  "subject": {"kind": "features", "refs": [{% for row in data %}{{ row.country | geo_country | to_json }}{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+  "focus": {"mode": "none"},
+{%- if context.window == nil %}
+  "extent": {"kind": "world"},
+  "projection": {% case parameters.projection %}{% when "orthographic" %}{"kind": "automatic", "goal": "globe"}{% when "equirectangular" %}{"kind": "equirectangular", "centralMeridian": 0}{% else %}{"kind": "equalEarth", "centralMeridian": 0}{% endcase %},
+{%- else %}
+  {%- if view.world and parameters.projection == "orthographic" %}
+  "extent": {"kind": "twinHemispheres"},
+{%- elsif view.world %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ view.west }}, "south": {{ view.south }}, "east": {{ view.east }}, "north": {{ view.north }}, "longitudeMode": "{% if view.crosses %}crossesAntimeridian{% elsif view.west == -180 and view.east == 180 %}allLongitudes{% else %}normal{% endif %}"}},
+{%- endif %}
+{%- case parameters.projection %}
+{%- when "orthographic" %}
+  "projection": {% if view.world %}{"kind": "automatic", "goal": "globe"}{% else %}{"kind": "orthographic", "center": [{{ view.lon }}, {{ view.lat }}]}{% endif %},
+{%- when "equirectangular" %}
+  "projection": {"kind": "equirectangular", "centralMeridian": {{ view.lon }}},
+{%- else %}
+  {%- if view.wide %}
+  "projection": {"kind": "equalEarth", "centralMeridian": {{ view.lon }}},
+  {%- else %}
+  "projection": {"kind": "azimuthalEqualArea", "center": [{{ view.lon }}, {{ view.lat }}]},
+  {%- endif %}
+{%- endcase %}
+{%- endif %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "countries", "source": {"kind": "catalog", "role": "countries"}, "portrayal": "area", "labels": {"mode": "off"}, "legend": {"mode": "hidden"}},
+    {"id": "own", "source": {"kind": "catalog", "role": "countries"}, "portrayal": "area", "selection": "subjectOnly", "style": {"fill": {{ style.palette[0] | to_json }}, "stroke": "#FFFFFF", "strokeWidth": 0.5}, "legend": {"mode": "hidden"}}{% if parameters.showCapitals %},
+    {"id": "capitals", "source": {"kind": "catalog", "role": "populatedPlaces"}, "portrayal": "point", "requirement": "optional", "filter": {"op": "and", "terms": [{"op": "capitalStatus", "values": ["national"]}, {% if data.size == 1 %}{"op": "adminWithin", "ref": {{ data[0].country | geo_country | to_json }}}{% else %}{"op": "or", "terms": [{% for row in data %}{"op": "adminWithin", "ref": {{ row.country | geo_country | to_json }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% endif %}]}, "legend": {"mode": "hidden"}}{% endif %}
+  ],
+  "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}", "locale": {{ parameters.locale | to_json }}},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": 30, "latitudeStep": 30}{% unless context.window %}, {"kind": "sphereOutline"}{% endunless %}]
+}

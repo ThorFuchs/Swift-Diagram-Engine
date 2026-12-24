@@ -1,0 +1,45 @@
+{%- comment -%}
+sample-populations/distribution-association/regression-with-marginals → Observable Plot (Swift-Plot specification).
+One plane: the observations with their least squares line, and beyond them the bars of both histograms. The axes start and
+end at the borders of the bins, so a tick is a border.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign across = data | map: "x" | bins: 12 -%}
+{%- assign up = data | map: "y" | bins: 10 -%}
+{%- assign x0 = across | first | map: "lower" | first -%}
+{%- assign x1 = across | last | map: "upper" | first -%}
+{%- assign y0 = up | first | map: "lower" | first -%}
+{%- assign y1 = up | last | map: "upper" | first -%}
+{%- assign xSpan = x1 | minus: x0 | times: 1.0 -%}
+{%- assign ySpan = y1 | minus: y0 | times: 1.0 -%}
+{%- assign xFrom = xSpan | times: 0.03 | plus: x1 -%}
+{%- assign yFrom = ySpan | times: 0.04 | plus: y1 -%}
+{%- assign xMost = across | map: "count" | sort | last -%}
+{%- assign yMost = up | map: "count" | sort | last -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 28, "marginBottom": 44, "marginLeft": 56, "marginRight": 12,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [{{ x0 }}, {{ xSpan | times: 0.25 | plus: x1 }}]},
+  "y": {"axis": null, "domain": [{{ y0 }}, {{ ySpan | times: 0.3 | plus: y1 }}]},
+  "marks": [
+    {%- if parameters.grid %}
+    {"mark": "ruleX", "data": {{ across | map: "lower" | to_json }}, "options": {"y1": {{ y0 }}, "y2": {{ y1 }}, "stroke": {{ style.gridColor | to_json }}}},
+    {"mark": "ruleY", "data": {{ up | map: "lower" | to_json }}, "options": {"x1": {{ x0 }}, "x2": {{ x1 }}, "stroke": {{ style.gridColor | to_json }}}},
+    {%- endif %}
+    {"mark": "rect", "data": [{% for bin in across %}{"lower": {{ bin.lower }}, "upper": {{ bin.upper }}, "top": {{ bin.count | times: ySpan | times: 0.26 | divided_by: xMost | plus: yFrom }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"x1": "lower", "x2": "upper", "y1": {{ yFrom }}, "y2": "top", "inset": 0.5, "fill": {{ accent | to_json }}, "fillOpacity": 0.55}},
+    {"mark": "rect", "data": [{% for bin in up %}{"lower": {{ bin.lower }}, "upper": {{ bin.upper }}, "end": {{ bin.count | times: xSpan | times: 0.22 | divided_by: yMost | plus: xFrom }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"y1": "lower", "y2": "upper", "x1": {{ xFrom }}, "x2": "end", "inset": 0.5, "fill": {{ accent | to_json }}, "fillOpacity": 0.55}},
+    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "r": 3, "fill": {{ style.labelColor | to_json }}, "fillOpacity": 0.7}},
+    {"mark": "linearRegressionY", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "ci": 0, "stroke": {{ accent | to_json }}, "strokeWidth": 2}},
+    {"mark": "text", "data": [{% for bin in across %}{%- assign rest = forloop.index0 | modulo: 2 -%}{"at": {{ bin.lower }}, "text": {% if rest == 0 %}{{ bin.lower | decimals | to_json }}{% else %}""{% endif %}}, {% endfor %}{"at": {{ x1 }}, "text": ""}],
+     "options": {"x": "at", "y": {{ y0 }}, "text": "text", "lineAnchor": "top", "dy": 6, "fill": {{ style.labelColor | to_json }}}},
+    {"mark": "text", "data": [{% for bin in up %}{%- assign rest = forloop.index0 | modulo: 2 -%}{"at": {{ bin.lower }}, "text": {% if rest == 0 %}{{ bin.lower | decimals | to_json }}{% else %}""{% endif %}}, {% endfor %}{"at": {{ y1 }}, "text": ""}],
+     "options": {"y": "at", "x": {{ x0 }}, "text": "text", "textAnchor": "end", "dx": -6, "fill": {{ style.labelColor | to_json }}}},
+    {"mark": "text", "data": [{"text": {{ context.xUnit | to_json }}}], "options": {"x": {{ x1 }}, "y": {{ y0 }}, "text": "text", "textAnchor": "end", "lineAnchor": "top", "dy": 24, "lineWidth": {{ parameters.width | times: 0.6 | divided_by: style.fontSize }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}}},
+    {"mark": "text", "data": [{"text": {{ context.yUnit | to_json }}}], "options": {"frameAnchor": "top-left", "dy": -16, "dx": -48, "text": "text", "textAnchor": "start", "lineWidth": {{ parameters.width | times: 0.8 | divided_by: style.fontSize }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}}}
+  ]
+}

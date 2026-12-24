@@ -17,7 +17,7 @@ requested outer height minus one legend row; a legend that wraps to more rows ma
             "legend": {{ parameters.showLegend }}},
   "data": {"rows": {{ data | to_json }}},
   "marks": [
-    {"mark": "barY", "data": "rows", "options": {"fx": "category", "x": "segment", "y": "value", "fill": "segment"}},
+    {"mark": "barY", "data": "rows", "options": {"fx": "category", "x": "segment", "y": "value", "fill": {"value": "segment", "scale": "color"}}},
     {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
   ]
 }

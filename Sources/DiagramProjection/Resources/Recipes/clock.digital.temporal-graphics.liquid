@@ -1,0 +1,12 @@
+{%- comment -%}
+civil-temporal-structure/clock-face/clock.digital → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "clock.digital",
+  "time": {{ data.first.time | to_json }},
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  "locale": {{ parameters.locale | to_json }}
+}

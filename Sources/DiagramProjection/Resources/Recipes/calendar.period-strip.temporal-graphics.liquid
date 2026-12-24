@@ -1,0 +1,33 @@
+{%- comment -%}
+civil-temporal-structure/calendar-period-strip/calendar.period-strip → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{%- comment -%} Days are written with ten characters; every other unit with fewer. {%- endcomment -%}
+{%- assign length = data.first.unit | size -%}
+{%- assign day = false -%}{%- if length == 10 -%}{%- assign day = true -%}{%- endif -%}
+{
+  "profile": "calendar.period-strip",
+  "period": {{ context.period | to_json }},
+  {%- if data.first.mark %}
+  "annotations": {
+    {%- assign keys = data | map: "unit" | uniq -%}
+    {%- for key in keys -%}
+    {{ key | to_json }}: {{ data | where: "unit", key | map: "mark" | to_json }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  },
+  {%- elsif data.size > 0 %}
+  {%- assign ranges = data | where: "end" %}
+  "highlight": {
+    {% if day %}"days"{% else %}"units"{% endif %}: [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- unless row.end -%}{{ separator }}{{ row.unit | to_json }}{%- assign separator = ", " -%}{%- endunless -%}{%- endfor -%}
+    ],
+    "ranges": [{%- for row in ranges -%}[{{ row.unit | to_json }}, {{ row.end | to_json }}]{% unless forloop.last %}, {% endunless %}{%- endfor -%}]
+  },
+  {%- endif %}
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  "mutedWeekdays": {{ parameters.mutedWeekdays | to_json }},
+  "locale": {{ parameters.locale | to_json }}
+}

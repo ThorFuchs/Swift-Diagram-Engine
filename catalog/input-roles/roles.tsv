@@ -6,6 +6,21 @@ arc-network	a	layout	ordinal
 arc-network	b	layout	ordinal		
 arc-network	source	dimension	nominal		
 arc-network	target	dimension	nominal		
+architecture-topology	arrow	dimension	nominal		
+architecture-topology	source	dimension	nominal		
+architecture-topology	sourceSide	dimension	nominal		
+architecture-topology	target	dimension	nominal		
+architecture-topology	targetSide	dimension	nominal		
+astronomy.annual-track-matrix	date	dimension	temporal		
+astronomy.annual-track-matrix	label	dimension	nominal		
+astronomy.annual-track-matrix	sign	dimension	nominal		
+astronomy.annual-track-matrix	time	dimension	nominal		
+astronomy.annual-track-matrix	track	dimension	nominal		
+astronomy.month-event-agenda	date	dimension	temporal		
+astronomy.month-event-agenda	label	dimension	nominal		
+astronomy.month-event-agenda	sign	dimension	nominal		
+astronomy.month-event-agenda	time	dimension	nominal		
+astronomy.month-event-agenda	track	dimension	nominal		
 barcode-distribution	group	dimension	nominal		
 barcode-distribution	value	measure	quantitative	unit	
 beeswarm	group	dimension	nominal		
@@ -26,6 +41,8 @@ block-layout	shape	dimension	nominal
 block-layout	span	layout	quantitative		
 bounded-observation-zones	x	dimension	quantitative		
 bounded-observation-zones	y	measure	quantitative		
+bounded-value-gauge	label	dimension	nominal		
+bounded-value-gauge	value	measure	quantitative	unit	
 c4-container	label	dimension	nominal		
 c4-container	source	dimension	nominal		
 c4-container	target	dimension	nominal		
@@ -40,6 +57,20 @@ c4-system-context	label	dimension	nominal
 c4-system-context	source	dimension	nominal		
 c4-system-context	target	dimension	nominal		
 c4-system-context	technology	dimension	nominal		
+calendar.agenda-list	date	dimension	temporal		
+calendar.agenda-list	end	dimension	temporal		
+calendar.agenda-list	note	dimension	nominal		
+calendar.agenda-list	start	dimension	temporal		
+calendar.agenda-list	title	dimension	nominal		
+calendar.agenda-list	tone	dimension	nominal		
+calendar.continuous-week-grid	date	dimension	temporal		
+calendar.continuous-week-grid	end	dimension	temporal		
+calendar.continuous-week-grid	mark	dimension	nominal		
+calendar.day-agenda	end	dimension	temporal		
+calendar.day-agenda	note	dimension	nominal		
+calendar.day-agenda	start	dimension	temporal		
+calendar.day-agenda	title	dimension	nominal		
+calendar.day-agenda	tone	dimension	nominal		
 calendar.day-card	date	dimension	temporal		
 calendar.day-card	end	dimension	temporal		
 calendar.day-card	mark	dimension	nominal		
@@ -47,9 +78,16 @@ calendar.day-folio	date	dimension	temporal
 calendar.day-folio	end	dimension	temporal		
 calendar.day-folio	mark	dimension	nominal		
 calendar.day-folio	text	dimension	nominal		
+calendar.day-hour-grid	end	dimension	ordinal		
+calendar.day-hour-grid	hour	dimension	ordinal		
+calendar.day-hour-grid	mark	dimension	nominal		
+calendar.day-hour-grid	text	dimension	nominal		
 calendar.half-year	date	dimension	temporal		
 calendar.half-year	end	dimension	temporal		
 calendar.half-year	mark	dimension	nominal		
+calendar.layered-year-wheel	date	dimension	temporal		
+calendar.layered-year-wheel	end	dimension	temporal		
+calendar.layered-year-wheel	mark	dimension	nominal		
 calendar.month-folio	date	dimension	temporal		
 calendar.month-folio	end	dimension	temporal		
 calendar.month-folio	mark	dimension	nominal		
@@ -57,22 +95,68 @@ calendar.month-folio	text	dimension	nominal
 calendar.month-grid	date	dimension	temporal		
 calendar.month-grid	end	dimension	temporal		
 calendar.month-grid	mark	dimension	nominal		
+calendar.month-list	date	dimension	temporal		
+calendar.month-list	end	dimension	temporal		
+calendar.month-list	mark	dimension	nominal		
+calendar.month-list	text	dimension	nominal		
+calendar.multi-day-agenda	date	dimension	temporal		
+calendar.multi-day-agenda	end	dimension	temporal		
+calendar.multi-day-agenda	note	dimension	nominal		
+calendar.multi-day-agenda	start	dimension	temporal		
+calendar.multi-day-agenda	title	dimension	nominal		
+calendar.multi-day-agenda	tone	dimension	nominal		
 calendar.multi-month	date	dimension	temporal		
 calendar.multi-month	end	dimension	temporal		
 calendar.multi-month	mark	dimension	nominal		
+calendar.multi-year	date	dimension	temporal		
+calendar.multi-year	end	dimension	temporal		
+calendar.multi-year	mark	dimension	nominal		
+calendar.period-grid	end	dimension	temporal		
+calendar.period-grid	mark	dimension	nominal		
+calendar.period-grid	unit	dimension	temporal		
+calendar.period-panels	end	dimension	temporal		
+calendar.period-panels	mark	dimension	nominal		
+calendar.period-panels	text	dimension	nominal		
+calendar.period-panels	unit	dimension	temporal		
+calendar.period-strip	end	dimension	temporal		
+calendar.period-strip	mark	dimension	nominal		
+calendar.period-strip	unit	dimension	temporal		
 calendar.quarter	date	dimension	temporal		
 calendar.quarter	end	dimension	temporal		
 calendar.quarter	mark	dimension	nominal		
+calendar.radial-week	date	dimension	temporal		
+calendar.radial-week	end	dimension	temporal		
+calendar.radial-week	mark	dimension	nominal		
+calendar.radial-year	date	dimension	temporal		
+calendar.radial-year	end	dimension	temporal		
+calendar.radial-year	mark	dimension	nominal		
 calendar.week-grid	date	dimension	temporal		
 calendar.week-grid	end	dimension	temporal		
 calendar.week-grid	mark	dimension	nominal		
 calendar.week-grid	text	dimension	nominal		
+calendar.week-hour-matrix	end	dimension	ordinal		
+calendar.week-hour-matrix	hour	dimension	ordinal		
+calendar.week-hour-matrix	mark	dimension	nominal		
+calendar.week-hour-matrix	text	dimension	nominal		
+calendar.week-hour-matrix	weekday	dimension	nominal		
 calendar.week-strip	date	dimension	temporal		
 calendar.week-strip	end	dimension	temporal		
 calendar.week-strip	mark	dimension	nominal		
+calendar.week-timetable	end	dimension	temporal		
+calendar.week-timetable	note	dimension	nominal		
+calendar.week-timetable	start	dimension	temporal		
+calendar.week-timetable	title	dimension	nominal		
+calendar.week-timetable	tone	dimension	nominal		
+calendar.week-timetable	weekday	dimension	nominal		
 calendar.year	date	dimension	temporal		
 calendar.year	end	dimension	temporal		
 calendar.year	mark	dimension	nominal		
+calendar.year-day-matrix	date	dimension	temporal		
+calendar.year-day-matrix	end	dimension	temporal		
+calendar.year-day-matrix	mark	dimension	nominal		
+calendar.year-week-grid	date	dimension	temporal		
+calendar.year-week-grid	end	dimension	temporal		
+calendar.year-week-grid	mark	dimension	nominal		
 categorical-field-raster	class	dimension	nominal		
 categorical-field-raster	x	dimension	quantitative	xUnit	
 categorical-field-raster	y	dimension	quantitative	yUnit	
@@ -90,9 +174,21 @@ category-range-comparison	value	measure	quantitative	unit
 centered-streamgraph	series	dimension	nominal		
 centered-streamgraph	value	measure	quantitative	unit	
 centered-streamgraph	x	dimension	quantitative		
+chord-flow	source	dimension	nominal		
+chord-flow	target	dimension	nominal		
+chord-flow	value	measure	quantitative	unit	
 circular-network	label	dimension	nominal		
 circular-network	source	dimension	nominal		
 circular-network	target	dimension	nominal		
+clock.analog	time	dimension	temporal		
+clock.day-cycle	end	dimension	temporal		
+clock.day-cycle	label	dimension	nominal		
+clock.day-cycle	start	dimension	temporal		
+clock.day-cycle	tone	dimension	nominal		
+clock.digital	time	dimension	temporal		
+clock.world	note	dimension	nominal		
+clock.world	place	dimension	nominal		
+clock.world	time	dimension	temporal		
 cluster-dendrogram	child	dimension	nominal		
 cluster-dendrogram	parent	dimension	nominal		
 cluster-dendrogram	x1	layout	quantitative		
@@ -146,6 +242,128 @@ commit-history	tag	dimension	nominal
 component-interface	component	dimension	nominal		
 component-interface	interface	dimension	nominal		
 component-interface	role	dimension	nominal		
+composition.before-after	card	dimension	nominal		
+composition.before-after	moment	dimension	nominal		
+composition.before-after	points	measure	quantitative		
+composition.before-after	status	dimension	nominal		
+composition.before-after	text	dimension	nominal		
+composition.before-after	title	dimension	nominal		
+composition.before-after	unit	dimension	nominal		
+composition.before-after	value	measure	quantitative		
+composition.callout-card	meaning	dimension	nominal		
+composition.callout-card	message	dimension	nominal		
+composition.callout-card	title	dimension	nominal		
+composition.card-collection	card	dimension	nominal		
+composition.card-collection	points	measure	quantitative		
+composition.card-collection	status	dimension	nominal		
+composition.card-collection	text	dimension	nominal		
+composition.card-collection	title	dimension	nominal		
+composition.card-collection	unit	dimension	nominal		
+composition.card-collection	value	measure	quantitative		
+composition.checklist-card	label	dimension	nominal		
+composition.checklist-card	state	dimension	nominal		
+composition.comparison-card	title	dimension	nominal		
+composition.comparison-card	value	measure	quantitative	unit	
+composition.dashboard-board	card	dimension	nominal		
+composition.dashboard-board	points	measure	quantitative		
+composition.dashboard-board	section	dimension	nominal		
+composition.dashboard-board	status	dimension	nominal		
+composition.dashboard-board	text	dimension	nominal		
+composition.dashboard-board	title	dimension	nominal		
+composition.dashboard-board	unit	dimension	nominal		
+composition.dashboard-board	value	measure	quantitative		
+composition.definition-card	context	dimension	nominal		
+composition.definition-card	definition	dimension	nominal		
+composition.definition-card	term	dimension	nominal		
+composition.delta-card	baseline	measure	quantitative	unit	
+composition.delta-card	title	dimension	nominal		
+composition.delta-card	value	measure	quantitative	unit	
+composition.executive-summary	title	dimension	nominal		
+composition.executive-summary	unit	dimension	nominal		
+composition.executive-summary	value	measure	quantitative		
+composition.explanatory-figure	term	dimension	nominal		
+composition.explanatory-figure	text	dimension	nominal		
+composition.fact-board	group	dimension	nominal		
+composition.fact-board	label	dimension	nominal		
+composition.fact-board	unit	dimension	nominal		
+composition.fact-board	value	dimension	nominal		
+composition.fact-sheet	group	dimension	nominal		
+composition.fact-sheet	label	dimension	nominal		
+composition.fact-sheet	unit	dimension	nominal		
+composition.fact-sheet	value	dimension	nominal		
+composition.figure-card	caption	dimension	nominal		
+composition.figure-card	credit	dimension	nominal		
+composition.figure-card	kind	dimension	nominal		
+composition.figure-card	picture	asset			
+composition.figure-card	text	dimension	nominal		
+composition.figure-grid	caption	dimension	nominal		
+composition.figure-grid	picture	asset			
+composition.figure-grid	text	dimension	nominal		
+composition.freeform	columns	layout	ordinal		
+composition.freeform	heading	dimension	nominal		
+composition.freeform	height	layout	quantitative		
+composition.freeform	kind	dimension	nominal		
+composition.freeform	length	layout	quantitative		
+composition.freeform	node	dimension	nominal		
+composition.freeform	parent	dimension	nominal		
+composition.freeform	text	dimension	nominal		
+composition.freeform	width	layout	quantitative		
+composition.key-value-card	label	dimension	nominal		
+composition.key-value-card	unit	dimension	nominal		
+composition.key-value-card	value	dimension	nominal		
+composition.metric-grid	title	dimension	nominal		
+composition.metric-grid	unit	dimension	nominal		
+composition.metric-grid	value	measure	quantitative		
+composition.metric-strip	title	dimension	nominal		
+composition.metric-strip	unit	dimension	nominal		
+composition.metric-strip	value	measure	quantitative		
+composition.multi-panel-figure	card	dimension	nominal		
+composition.multi-panel-figure	points	measure	quantitative		
+composition.multi-panel-figure	status	dimension	nominal		
+composition.multi-panel-figure	text	dimension	nominal		
+composition.multi-panel-figure	title	dimension	nominal		
+composition.multi-panel-figure	unit	dimension	nominal		
+composition.multi-panel-figure	value	measure	quantitative		
+composition.profile-sheet	label	dimension	nominal		
+composition.profile-sheet	unit	dimension	nominal		
+composition.profile-sheet	value	dimension	nominal		
+composition.progress-card	title	dimension	nominal		
+composition.progress-card	value	measure	quantitative	unit	
+composition.quotation-card	attribution	dimension	nominal		
+composition.quotation-card	quote	dimension	nominal		
+composition.quotation-card	source	dimension	nominal		
+composition.range-card	lower	measure	quantitative	unit	
+composition.range-card	reference	measure	quantitative	unit	
+composition.range-card	title	dimension	nominal		
+composition.range-card	upper	measure	quantitative	unit	
+composition.scalar-card	title	dimension	nominal		
+composition.scalar-card	unit	dimension	nominal		
+composition.scalar-card	value	measure	quantitative		
+composition.scorecard	actual	measure	quantitative		
+composition.scorecard	direction	dimension	nominal		
+composition.scorecard	target	measure	quantitative		
+composition.scorecard	title	dimension	nominal		
+composition.scorecard	unit	dimension	nominal		
+composition.side-by-side	card	dimension	nominal		
+composition.side-by-side	panel	dimension	nominal		
+composition.side-by-side	points	measure	quantitative		
+composition.side-by-side	status	dimension	nominal		
+composition.side-by-side	text	dimension	nominal		
+composition.side-by-side	title	dimension	nominal		
+composition.side-by-side	unit	dimension	nominal		
+composition.side-by-side	value	measure	quantitative		
+composition.small-multiples	label	dimension	ordinal		
+composition.small-multiples	panel	dimension	nominal		
+composition.small-multiples	value	measure	quantitative	unit	
+composition.status-card	detail	dimension	nominal		
+composition.status-card	label	dimension	nominal		
+composition.status-card	status	dimension	nominal		
+composition.status-card	title	dimension	nominal		
+composition.trend-card	label	dimension	ordinal		
+composition.trend-card	value	measure	quantitative	unit	
+concentric-progress-rings	category	dimension	nominal		
+concentric-progress-rings	maximum	measure	quantitative		
+concentric-progress-rings	value	measure	quantitative		
 concentric-ring-composition	category	dimension	nominal		
 concentric-ring-composition	ring	dimension	nominal		
 concentric-ring-composition	value	measure	quantitative	unit	
@@ -154,6 +372,8 @@ connected-scatter	x	measure	quantitative	xUnit
 connected-scatter	y	measure	quantitative	yUnit	
 consecutive-period-change	period	dimension	ordinal		
 consecutive-period-change	value	measure	quantitative	unit	
+consistent-hash-ring	key	dimension	nominal		
+consistent-hash-ring	position	dimension	quantitative		
 continuous-grid-heatmap	value	measure	quantitative	valueUnit	
 continuous-grid-heatmap	x1	dimension	quantitative	xUnit	
 continuous-grid-heatmap	x2	dimension	quantitative	xUnit	
@@ -168,6 +388,9 @@ correlation-matrix	row	dimension	nominal
 count-proportion-unit-strip	group	dimension	nominal		
 count-proportion-unit-strip	positive	measure	quantitative	unit	
 count-proportion-unit-strip	total	measure	quantitative	unit	
+criteria-rating-matrix	criterion	dimension	nominal		criterionOrder
+criteria-rating-matrix	item	dimension	nominal		itemOrder
+criteria-rating-matrix	rating	measure	ordinal		ratingScale
 cumulative-distribution	fraction	measure	quantitative		
 cumulative-distribution	threshold	dimension	quantitative	unit	
 cumulative-sum-line	delta	measure	quantitative	unit	
@@ -219,6 +442,11 @@ entity-relationship	type	dimension	nominal
 entity-relationship-chen	attribute	dimension	nominal		
 entity-relationship-chen	kind	dimension	nominal		
 entity-relationship-chen	owner	dimension	nominal		
+event-model	after	dimension	nominal		
+event-model	kind	dimension	nominal		
+event-model	name	dimension	nominal		
+event-model	step	dimension	ordinal		
+event-model	stream	dimension	nominal		
 faceted-area-series	panel	dimension	nominal		
 faceted-area-series	x	dimension	quantitative		
 faceted-area-series	y	measure	quantitative	unit	
@@ -262,8 +490,14 @@ geographic-bounding-boxes	north	geometry	quantitative
 geographic-bounding-boxes	place	dimension	nominal		
 geographic-bounding-boxes	south	geometry	quantitative		
 geographic-bounding-boxes	west	geometry	quantitative		
+geographic-centered-distance-map	label	dimension	nominal		
+geographic-centered-distance-map	lat	geometry	quantitative		
+geographic-centered-distance-map	lon	geometry	quantitative		
 geographic-density-contours	lat	geometry	quantitative		
 geographic-density-contours	lon	geometry	quantitative		
+geographic-graticule-map	axis	dimension	nominal		
+geographic-graticule-map	degrees	geometry	quantitative		
+geographic-graticule-map	label	dimension	nominal		
 geographic-grid-contours	column	dimension	ordinal		
 geographic-grid-contours	row	dimension	ordinal		
 geographic-grid-contours	value	measure	quantitative	unit	
@@ -272,6 +506,13 @@ geographic-grid-raster	row	dimension	ordinal
 geographic-grid-raster	value	measure	quantitative	unit	
 geographic-hexbin	lat	geometry	quantitative		
 geographic-hexbin	lon	geometry	quantitative		
+geographic-land-outline	east	geometry	quantitative		
+geographic-land-outline	north	geometry	quantitative		
+geographic-land-outline	south	geometry	quantitative		
+geographic-land-outline	west	geometry	quantitative		
+geographic-locator-inset	country	dimension	nominal		
+geographic-locator-map	country	dimension	nominal		
+geographic-place-outline	country	dimension	nominal		
 geographic-point-map	label	dimension	nominal		
 geographic-point-map	lat	geometry	quantitative		
 geographic-point-map	lon	geometry	quantitative		
@@ -321,6 +562,11 @@ hexbin-count	x	measure	quantitative	xUnit
 hexbin-count	y	measure	quantitative	yUnit	
 hexbin-size	x	measure	quantitative	xUnit	
 hexbin-size	y	measure	quantitative	yUnit	
+hierarchical-index-table	column	dimension	nominal		
+hierarchical-index-table	columnGroup	dimension	nominal		
+hierarchical-index-table	row	dimension	nominal		
+hierarchical-index-table	rowGroup	dimension	nominal		
+hierarchical-index-table	value	measure	quantitative	unit	
 horizontal-ranked-bar	category	dimension	nominal		categoryOrder
 horizontal-ranked-bar	value	measure	quantitative	unit	
 horizontal-stacked-composition	category	dimension	nominal		
@@ -329,6 +575,10 @@ horizontal-stacked-composition	value	measure	quantitative	unit
 horizontal-stacked-proportion	category	dimension	nominal		
 horizontal-stacked-proportion	component	dimension	nominal		
 horizontal-stacked-proportion	value	measure	quantitative	unit	
+hydrographic-reference-map	east	geometry	quantitative		
+hydrographic-reference-map	north	geometry	quantitative		
+hydrographic-reference-map	south	geometry	quantitative		
+hydrographic-reference-map	west	geometry	quantitative		
 hypothetical-outcome-swarm	frame	dimension	ordinal		
 hypothetical-outcome-swarm	value	measure	quantitative	unit	
 image-beeswarm	glyph	asset			
@@ -359,6 +609,8 @@ kanban-workflow	card	dimension	nominal
 kanban-workflow	column	dimension	nominal		columns
 kanban-workflow	priority	dimension	nominal		
 kanban-workflow	ticket	dimension	nominal		
+layered-reference-map	label	dimension	nominal		
+layered-reference-map	layer	dimension	nominal		
 line-with-band	center	measure	quantitative	unit	
 line-with-band	lower	measure	quantitative	unit	
 line-with-band	upper	measure	quantitative	unit	
@@ -367,6 +619,8 @@ linked-data-structure	field	dimension	nominal
 linked-data-structure	node	dimension	nominal		
 linked-data-structure	target	dimension	nominal		
 linked-data-structure	value	dimension	nominal		
+liquid-fill-gauge	label	dimension	nominal		
+liquid-fill-gauge	value	measure	quantitative	unit	
 lollipop-comparison	category	dimension	nominal		
 lollipop-comparison	value	measure	quantitative	unit	
 marimekko	component	dimension	nominal		
@@ -443,8 +697,14 @@ paired-displacement-arrows	y2	measure	quantitative	yUnit
 parallel-coordinate-profile	axis	dimension	ordinal		
 parallel-coordinate-profile	entity	dimension	nominal		
 parallel-coordinate-profile	normalized	measure	quantitative		
+physical-reference-map	east	geometry	quantitative		
+physical-reference-map	north	geometry	quantitative		
+physical-reference-map	south	geometry	quantitative		
+physical-reference-map	west	geometry	quantitative		
 pictorial-magnitude-bar	category	dimension	nominal		
 pictorial-magnitude-bar	value	measure	quantitative	unit	
+planar-region-map	region	dimension	nominal		
+planar-region-map	value	measure	quantitative	unit	
 planar-route-paths	route	dimension	nominal		
 planar-route-paths	sequence	dimension	ordinal		
 planar-route-paths	x	geometry	quantitative		
@@ -458,6 +718,10 @@ point-interval-estimate	lower	measure	quantitative	unit
 point-interval-estimate	upper	measure	quantitative	unit	
 polar-position-scatter	angle	dimension	quantitative		
 polar-position-scatter	radius	measure	quantitative		
+political-reference-map	east	geometry	quantitative		
+political-reference-map	north	geometry	quantitative		
+political-reference-map	south	geometry	quantitative		
+political-reference-map	west	geometry	quantitative		
 population-pyramid	count	measure	quantitative	unit	
 population-pyramid	side	dimension	nominal		
 population-pyramid	stratum	dimension	ordinal		
@@ -514,6 +778,11 @@ prepared-treemap	x0	layout	quantitative
 prepared-treemap	x1	layout	quantitative		
 prepared-treemap	y0	layout	quantitative		
 prepared-treemap	y1	layout	quantitative		
+process-chain	after	dimension	nominal		
+process-chain	owner	dimension	nominal		
+process-chain	step	dimension	nominal		
+process-cycle	step	dimension	nominal		stepOrder
+process-cycle	transition	dimension	nominal		
 projected-voronoi-map	lat	geometry	quantitative		
 projected-voronoi-map	lon	geometry	quantitative		
 projected-voronoi-map	site	dimension	nominal		
@@ -524,6 +793,8 @@ proportional-symbol-map	label	dimension	nominal
 proportional-symbol-map	lat	geometry	quantitative		
 proportional-symbol-map	lon	geometry	quantitative		
 proportional-symbol-map	magnitude	measure	quantitative	unit	
+proportional-tile-composition	category	dimension	nominal		
+proportional-tile-composition	value	measure	quantitative	unit	
 quadrant-reference-scatter	group	dimension	nominal		
 quadrant-reference-scatter	x	measure	quantitative	xUnit	
 quadrant-reference-scatter	y	measure	quantitative	yUnit	
@@ -533,6 +804,9 @@ quantile-quantile	y	measure	quantitative	unit
 radar-profile	axis	dimension	ordinal		
 radar-profile	series	dimension	nominal		
 radar-profile	value	measure	quantitative		
+radial-hierarchy	node	dimension	nominal		
+radial-hierarchy	parent	dimension	nominal		
+radial-hierarchy	value	measure	quantitative	unit	
 radial-network	label	dimension	nominal		
 radial-network	source	dimension	nominal		
 radial-network	target	dimension	nominal		
@@ -546,6 +820,12 @@ radial-rose-area	sector	dimension	ordinal
 radial-rose-area	value	measure	quantitative	unit	
 radial-seasonal-bars	phase	dimension	ordinal		
 radial-seasonal-bars	value	measure	quantitative	unit	
+railroad-grammar	kind	dimension	nominal		
+railroad-grammar	node	dimension	nominal		
+railroad-grammar	parent	dimension	nominal		
+railroad-grammar	text	dimension	nominal		
+railroad-regex	name	dimension	nominal		
+railroad-regex	pattern	dimension	nominal		
 raincloud-distribution	group	dimension	nominal		
 raincloud-distribution	value	measure	quantitative	unit	
 rank-bump-series	entity	dimension	nominal		
@@ -574,6 +854,8 @@ region-choropleth	region	dimension	nominal
 region-choropleth	value	measure	quantitative	unit	
 regression-interval-scatter	x	measure	quantitative	xUnit	
 regression-interval-scatter	y	measure	quantitative	yUnit	
+regression-with-marginals	x	measure	quantitative	xUnit	
+regression-with-marginals	y	measure	quantitative	yUnit	
 relative-frequency-histogram	fraction	measure	quantitative		
 relative-frequency-histogram	group	dimension	nominal		
 relative-frequency-histogram	hi	dimension	quantitative	unit	
@@ -596,6 +878,9 @@ requirement-traceability	verification	dimension	nominal
 residual-over-time	fitted	measure	quantitative	unit	
 residual-over-time	observed	measure	quantitative	unit	
 residual-over-time	x	dimension	quantitative		
+responsibility-assignment-matrix	assignment	dimension	nominal		
+responsibility-assignment-matrix	role	dimension	nominal		roleOrder
+responsibility-assignment-matrix	task	dimension	nominal		taskOrder
 ridgeline-density	density	measure	quantitative	densityUnit	
 ridgeline-density	group	dimension	nominal		
 ridgeline-density	x	dimension	quantitative	xUnit	
@@ -623,6 +908,11 @@ seasonal-cycle-plot	value	measure	quantitative	unit
 seat-grid	column	layout	ordinal		
 seat-grid	row	layout	ordinal		
 seat-grid	state	dimension	nominal		
+sensitivity-tornado	factor	dimension	nominal		
+sensitivity-tornado	highInput	dimension	nominal		
+sensitivity-tornado	lowInput	dimension	nominal		
+sensitivity-tornado	outcomeAtHigh	measure	quantitative	unit	
+sensitivity-tornado	outcomeAtLow	measure	quantitative	unit	
 sequence-interaction	kind	dimension	nominal		
 sequence-interaction	source	dimension	nominal		
 sequence-interaction	target	dimension	nominal		
@@ -667,6 +957,14 @@ stem-and-leaf	stem	dimension	ordinal
 stratified-regression	group	dimension	nominal		
 stratified-regression	x	measure	quantitative	xUnit	
 stratified-regression	y	measure	quantitative	yUnit	
+structured-data-inspection	key	dimension	nominal		
+structured-data-inspection	kind	dimension	nominal		
+structured-data-inspection	node	dimension	nominal		
+structured-data-inspection	parent	dimension	nominal		
+structured-data-inspection	value	measure	nominal		
+styled-network	kind	dimension	nominal		kinds
+styled-network	source	dimension	nominal		
+styled-network	target	dimension	nominal		
 swimlane-process	label	dimension	nominal		
 swimlane-process	source	dimension	nominal		
 swimlane-process	target	dimension	nominal		
@@ -698,11 +996,75 @@ tournament-bracket	next	dimension	nominal
 tournament-bracket	score	dimension	nominal		
 tournament-bracket	second	dimension	nominal		
 tournament-bracket	winner	dimension	nominal		
+typed-component-network	label	dimension	nominal		
+typed-component-network	source	dimension	nominal		
+typed-component-network	target	dimension	nominal		
+typed-component-network	type	dimension	nominal		
+typed-data-table	cells	measure	nominal		
+typography.comparison.face-grid	fonts	asset			
+typography.comparison.face-grid	sample	dimension	nominal		
+typography.comparison.family-grid	fonts	asset			
+typography.comparison.family-grid	sample	dimension	nominal		
+typography.comparison.family-grid	scalars	dimension	nominal		
+typography.comparison.superfamily	fonts	asset			
+typography.comparison.superfamily	sample	dimension	nominal		
+typography.comparison.superfamily	superfamily	dimension	nominal		
+typography.comparison.type-scale	roles	dimension	ordinal		
+typography.comparison.waterfall	font	asset			
+typography.comparison.waterfall	sample	dimension	nominal		
+typography.comparison.waterfall	sizes	layout	quantitative		
 typography.geometry.glyph-anatomy	font	asset			
 typography.geometry.glyph-anatomy	glyph	dimension	nominal		
+typography.geometry.kerning-pairs	font	asset			
+typography.geometry.kerning-pairs	samples	dimension	nominal		
+typography.geometry.outline-points	font	asset			
+typography.geometry.outline-points	glyph	dimension	nominal		
+typography.geometry.proportions	fonts	asset			
+typography.geometry.proportions	glyph	dimension	nominal		
+typography.geometry.spacing	font	asset			
+typography.geometry.spacing	scalars	dimension	nominal		
+typography.identity.alphabet	font	asset			
+typography.identity.alphabet	scalars	dimension	nominal		
+typography.identity.font-card	font	asset			
+typography.identity.font-card	sample	dimension	nominal		
+typography.identity.font-card	scalars	dimension	nominal		
+typography.identity.numerals	font	asset			
+typography.identity.numerals	scalars	dimension	nominal		
+typography.identity.pangram	font	asset			
+typography.identity.pangram	sample	dimension	nominal		
+typography.repertoire.coverage-matrix	blocks	dimension	nominal		
+typography.repertoire.coverage-matrix	fonts	asset			
+typography.repertoire.coverage-matrix	unicodeVersion	dimension	nominal		
+typography.repertoire.emoji-atlas	emojiGroup	dimension	nominal		
+typography.repertoire.emoji-atlas	emojiVersion	dimension	nominal		
+typography.repertoire.emoji-atlas	font	asset			
 typography.repertoire.glyph-grid	font	asset			
 typography.repertoire.glyph-grid	probe	dimension	nominal		
 typography.repertoire.glyph-grid	scalars	dimension	nominal		
+typography.repertoire.unicode-block	block	dimension	nominal		
+typography.repertoire.unicode-block	font	asset			
+typography.repertoire.unicode-block	unicodeVersion	dimension	nominal		
+typography.shaping.diacritics	font	asset			
+typography.shaping.diacritics	samples	dimension	nominal		
+typography.shaping.feature-proof	font	asset			
+typography.shaping.feature-proof	sample	dimension	nominal		
+typography.shaping.feature-proof	trials	dimension	nominal		
+typography.shaping.ligatures	font	asset			
+typography.shaping.ligatures	samples	dimension	nominal		
+typography.shaping.numeral-styles	font	asset			
+typography.shaping.numeral-styles	sample	dimension	nominal		
+typography.variation.axis-matrix	fixed	dimension	quantitative		
+typography.variation.axis-matrix	font	asset			
+typography.variation.axis-matrix	sample	dimension	nominal		
+typography.variation.axis-matrix	x	dimension	quantitative		
+typography.variation.axis-matrix	y	dimension	quantitative		
+typography.variation.axis-strip	fixed	dimension	quantitative		
+typography.variation.axis-strip	font	asset			
+typography.variation.axis-strip	sample	dimension	nominal		
+typography.variation.axis-strip	x	dimension	quantitative		
+typography.variation.named-instances	font	asset			
+typography.variation.named-instances	instances	dimension	nominal		
+typography.variation.named-instances	sample	dimension	nominal		
 uml-class	class	dimension	nominal		
 uml-class	member	dimension	nominal		
 uml-class	parameters	dimension	nominal		
@@ -730,6 +1092,8 @@ vector-field	y	dimension	quantitative	yUnit
 venn-membership-regions	label	dimension	nominal		
 venn-membership-regions	sets	dimension	nominal		
 venn-membership-regions	size	measure	quantitative		
+venn-weighted-overlap	sets	dimension	nominal		
+venn-weighted-overlap	size	measure	quantitative	unit	
 vertical-category-column	category	dimension	nominal		categoryOrder
 vertical-category-column	value	measure	quantitative	unit	
 violin-density	density	measure	quantitative		
@@ -753,6 +1117,13 @@ weighted-adjacency-matrix	weight	measure	quantitative	unit
 weighted-density-contours	weight	measure	quantitative	weightUnit	
 weighted-density-contours	x	measure	quantitative	xUnit	
 weighted-density-contours	y	measure	quantitative	yUnit	
+weighted-packed-containment	node	dimension	nominal		
+weighted-packed-containment	parent	dimension	nominal		
+weighted-packed-containment	value	measure	quantitative	unit	
+weighted-schematic-routes	route	dimension	nominal		
+weighted-schematic-routes	source	dimension	nominal		
+weighted-schematic-routes	target	dimension	nominal		
+weighted-schematic-routes	value	measure	quantitative	unit	
 weighted-series-path	weight	measure	quantitative		
 weighted-series-path	x	dimension	quantitative		
 weighted-series-path	y	measure	quantitative		

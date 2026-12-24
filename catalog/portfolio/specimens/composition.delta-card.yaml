@@ -1,0 +1,145 @@
+schemaVersion: 0.1.0
+id: composition.delta-card
+group: composition
+family: scalar
+name: Delta Card
+status: draft
+semantics:
+  purpose: Show one number and how it differs from an earlier one.
+  relations:
+  - The one row holds the number and its baseline in the same unit.
+  recommendWhen:
+  - A change matters as much as the number.
+  avoidWhen:
+  - More than two moments count; use a trend card.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - value
+      - baseline
+      properties:
+        title:
+          type: string
+          description: What the number says.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        value:
+          type: number
+          description: The number now.
+        baseline:
+          type: number
+          description: The number it is compared with.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - baselineLabel
+    properties:
+      baselineLabel:
+        type: string
+        description: What the comparison is, such as last week.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+      unit:
+        type: string
+        description: The unit, written behind the number.
+        minLength: 1
+        maxLength: 40
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - A relative difference needs a baseline above zero.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The drawing subtracts the baseline, and divides by it for a relative difference.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points. The height follows from the content.
+        minimum: 200
+        maximum: 4096
+        default: 320
+      variant:
+        type: string
+        description: How the card stands out from the page.
+        enum:
+        - plain
+        - outlined
+        - filled
+        default: outlined
+      numberFormat:
+        type: string
+        description: How numbers are written; percent takes the value as a share of one.
+        enum:
+        - decimal
+        - integer
+        - percent
+        - compact
+        - scientific
+        default: decimal
+      locale:
+        type: string
+        description: The language whose separators and words the numbers use.
+        enum:
+        - en
+        - de
+        - fr
+        - es
+        - it
+        - nl
+        - pt
+        default: en
+      deltaMode:
+        type: string
+        description: Whether the difference is a number or a share of the baseline.
+        enum:
+        - absolute
+        - relative
+        default: relative
+      desirability:
+        type: string
+        description: Which direction is good, for the colour.
+        enum:
+        - higher
+        - lower
+        - neutral
+        default: neutral
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: composition
+  domainPolicy: closed
+  normalizedWire: List<Record<title, value, baseline>>
+  requiredRoles:
+  - title
+  - value
+  - baseline
+  reason: Few facts, written as they are.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: composition.delta-card
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - title: Visitors
+    value: 12840
+    baseline: 11200
+  context:
+    baselineLabel: last week
+  parameters: {}
+  notes:
+  - Illustrative facts.

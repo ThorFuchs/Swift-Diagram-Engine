@@ -1,5 +1,48 @@
 # Changelog
 
+## Unreleased
+
+- 22 more diagram types take data: grammars and regular expressions as railroad
+  tracks, event models, data records, architectures, component networks, networks
+  with kinds of links, process chains, gauges, progress rings, tiles, tables with
+  typed or nested columns, hash rings, weighted Venn diagrams, sunbursts, packed
+  circles, chords, weighted routes, plans with regions, and a regression with its
+  marginal distributions. `liquid-fill-gauge` is the first recipe for AntV G2.
+- 10 reference maps take data: land outlines, political, physical, hydrographic
+  and layered maps of a window, outlines and locators of countries by their ISO
+  code, named parallels and meridians, and distances from a centre.
+- 29 cards, boards and compositions take data: single numbers with a baseline,
+  goal, range or course, comparisons, facts, states, quotations and remarks,
+  figures, collections of cards, dashboards, small multiples and freeform
+  layouts. They are the first recipes for Swift-Composition-Graphics, which
+  follows the light or dark appearance of the theme. The app hands over the
+  pictures of figures.
+- 23 drawings of typefaces take data: font cards, alphabets, pangrams, numerals,
+  comparisons of faces and families, waterfalls, type scales, Unicode blocks,
+  coverage, outlines, proportions, spacing, kerning, OpenType features, variable
+  axes, named instances and emoji. The data name the exact font file. Nine of them
+  need font data that the app prepares; their contracts say which.
+- `image-scatter` and `image-beeswarm` take data. Their pictures are part of the
+  document, as PNG, JPEG or WebP files in base64; an address is refused.
+- The last 23 calendars and clocks take data: weeks across months and years,
+  years as matrices and wheels, periods with marks or text, hours of a day or a
+  week, agendas, timetables, clocks, and astronomical calendars. Every one of the
+  352 diagram types now has a JSON definition and draws from it.
+- Four new diagram types, each with a contract, checked rules and a recipe:
+  `criteria-rating-matrix` (options rated on criteria in named steps, as filled
+  circles, traffic lights or text), `responsibility-assignment-matrix` (RACI) and
+  `process-cycle` with ECharts, and `sensitivity-tornado` with Vega-Lite. The
+  catalogue has 352 types; their contracts are those of Swift-Diagram-Catalog.
+- An overlay of the catalogue can add families and profiles to a model of the
+  frozen X06 classification. The files of X06 stay unchanged.
+- Swift-Temporal-Graphics 0.3.0.
+- Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
+  drawn by Observable Plot in that colour instead of its colour in the legend.
+- Fixed: rows that repeat a number as their key, such as a letter twice at one
+  position of a sequence logo, are reported.
+- Recipes have the filters `walk`, `bins`, `decimals`, `pack`, `geo_window`,
+  `geo_country`, `geo_distances` and `geo_circle`.
+
 ## 0.8.0 — 2026-12-24
 
 - Mermaid, PlantUML and Graphviz read `DiagramStyle.parts` of DiagramKit 0.3.3:

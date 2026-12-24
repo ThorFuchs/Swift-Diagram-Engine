@@ -1,0 +1,147 @@
+schemaVersion: 0.1.0
+id: event-model
+group: role-structured
+family: event-model
+name: Event Model
+status: draft
+semantics:
+  purpose: Show which command causes which event and who reads the result.
+  relations:
+  - One row is one step in time.
+  - Screens and processors stand above, commands and views in the middle and events below.
+  recommendWhen:
+  - A system is planned along its events.
+  avoidWhen:
+  - Only the messages between parts matter; use a sequence.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 999
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - step
+      - kind
+      - name
+      properties:
+        step:
+          type: integer
+          description: The number of the step.
+          minimum: 1
+          maximum: 999
+        kind:
+          type: string
+          description: What the step is.
+          enum:
+          - screen
+          - command
+          - event
+          - readModel
+          - processor
+        name:
+          type: string
+          description: The name of the screen, command, event or view, written as one word such as `TableReserved`.
+          minLength: 1
+          maxLength: 60
+          pattern: ^[A-Za-z_][A-Za-z0-9_]*$
+        stream:
+          type: string
+          description: 'The part it belongs to, written as one word: whose screen, or which stream of
+            events.'
+          minLength: 1
+          maxLength: 60
+          pattern: ^[A-Za-z_][A-Za-z0-9_]*$
+        after:
+          type: array
+          description: The numbers of the steps that lead to it; without them, the step before.
+          items:
+            type: integer
+            minimum: 1
+            maximum: 999
+          minItems: 1
+          uniqueItems: true
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties: {}
+  constraints:
+  - A step has a number of its own, and the numbers rise.
+  - A step follows only earlier ones.
+  - A command follows a screen or a processor, an event a command, a view an event, a screen or a processor
+    a view, and a processor also an event, where the steps before are named.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: finite-order
+  normalizedWire: List<Record<step, kind, name, stream, after>>
+  requiredRoles:
+  - step
+  - kind
+  - name
+  reason: Steps with their kind and what leads to them.
+  status: proposed-not-admitted
+implementation:
+  engine: mermaid
+  apiVersion: 0.4.3
+  recipeGroupCandidate: event-model
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - step: 1
+    kind: screen
+    name: BookingForm
+    stream: Guest
+  - step: 2
+    kind: command
+    name: ReserveTable
+    after:
+    - 1
+  - step: 3
+    kind: event
+    name: TableReserved
+    stream: Booking
+    after:
+    - 2
+  - step: 4
+    kind: readModel
+    name: TonightsBookings
+    after:
+    - 3
+  - step: 5
+    kind: screen
+    name: HostStand
+    stream: Staff
+    after:
+    - 4
+  - step: 6
+    kind: command
+    name: SeatGuests
+    after:
+    - 5
+  - step: 7
+    kind: event
+    name: GuestsSeated
+    stream: Seating
+    after:
+    - 6
+  - step: 8
+    kind: readModel
+    name: FreeTables
+    after:
+    - 7
+  context: {}
+  parameters: {}
+  notes:
+  - Illustrative restaurant.

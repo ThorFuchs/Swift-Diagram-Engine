@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramCatalog
 import Foundation
+import Liquid
 import Testing
 @testable import DiagramProjection
 
@@ -143,5 +144,88 @@ import Testing
         let data = #"[{"region":"A","value":4,"geometry":{"type":"Polygon","coordinates":[[[0,0],[0,2],[2,2],[0,0]]]}}]"#
         #expect(try await map("region-choropleth", data: data)["color"]?["domain"]?.arrayValue?.compactMap(\.numberValue) == [2, 6])
         #expect(try await map("region-choropleth")["color"]?["domain"] == nil)
+    }
+
+    // MARK: Reference maps
+
+    private func filtered(_ value: String, _ expression: String, center: String = "null") async throws -> JSONValue {
+        let liquid = try LiquidEngine(filters: [JSONFilter.filter] + MapFilters.all, strictFilters: true)
+        let values: LiquidObject = ["value": try Projector.liquid(JSONValue(json: value)), "center": try Projector.liquid(JSONValue(json: center))]
+        return try JSONValue(json: try await liquid.render(LiquidTemplate("{{ value | \(expression) | to_json }}"), context: values))
+    }
+
+    @Test(arguments: [
+        // A window keeps its edges, and may cross the 180th meridian.
+        (#"{"west":170,"south":-30,"east":-150,"north":10}"#, #"{"west":170,"south":-30,"east":-150,"north":10,"lon":-170,"lat":-10,"wide":false,"crosses":true,"world":false}"#),
+        (#"{"west":-180,"south":-90,"east":180,"north":90}"#, #"{"west":-180,"south":-90,"east":180,"north":90,"lon":0,"lat":0,"wide":true,"crosses":false,"world":true}"#),
+        // A cap has the pole in its middle; elsewhere, an edge at a pole would be a point.
+        (#"{"west":-180,"south":60,"east":180,"north":90}"#, #"{"west":-180,"south":60,"east":180,"north":90,"lon":0,"lat":90,"wide":false,"crosses":false,"world":false}"#),
+        (#"{"west":-20,"south":-90,"east":170,"north":-50}"#, #"{"west":-20,"south":-89.9,"east":170,"north":-50,"lon":75,"lat":-69.95,"wide":true,"crosses":false,"world":false}"#),
+    ]) func aWindowIsShownAsItIs(_ window: String, _ expected: String) async throws {
+        #expect(try await filtered(window, "geo_window") == JSONValue(json: expected))
+    }
+
+    @Test func distancesAndDirectionsStartAtTheCentre() async throws {
+        let quarter = try await filtered(#"[{"lon":90,"lat":0},{"lon":0,"lat":-90},{"lon":-90,"lat":0},{"lon":180,"lat":0}]"#, "geo_distances: center, 'km'", center: #"{"lon":0,"lat":0}"#).arrayValue ?? []
+        #expect(quarter.compactMap { $0["distance"]?.numberValue } == [10007.6, 10007.6, 10007.6, 20015.1])
+        #expect(quarter.prefix(3).compactMap { $0["bearing"]?.numberValue } == [90, 180, 270])
+        // Zurich to Oslo: 1,402 km, 757 nautical miles.
+        for (unit, distance) in [("km", 1402.0), ("nmi", 757.0), ("mi", 871.0)] {
+            let oslo = try await filtered(#"[{"lon":10.75,"lat":59.91}]"#, "geo_distances: center, '\(unit)'", center: #"{"lon":8.54,"lat":47.37}"#).arrayValue?[0]
+            #expect(oslo?["distance"]?.numberValue?.rounded() == distance)
+        }
+        let ring = try await filtered(#"{"lon":175,"lat":-37}"#, "geo_circle: 3000, 'km'")
+        let places = (ring.arrayValue ?? []).map { "{\"lon\":\($0.arrayValue![0].numberValue!),\"lat\":\($0.arrayValue![1].numberValue!)}" }
+        #expect(places.count == 73 && places.first == places.last)
+        let back = try await filtered("[\(places.joined(separator: ","))]", "geo_distances: center, 'km'", center: #"{"lon":175,"lat":-37}"#).arrayValue ?? []
+        #expect(back.allSatisfy { abs($0["distance"]!.numberValue! - 3000) < 0.2 })
+        #expect(zip(back.dropLast(), 0...).allSatisfy { abs($0["bearing"]!.numberValue! - Double($1) * 5) < 0.2 })
+    }
+
+    /// Natural Earth has no ISO code for France, Norway, Taiwan and Kosovo.
+    @Test func aCountryIsFoundByItsCode() async throws {
+        let refs = try await map("geographic-place-outline", "cartography", data: #"[{"country":"DE"},{"country":"FR"}]"#)["subject"]?["refs"]
+        #expect(try refs == JSONValue(json: #"[{"kind":"admin0","namespace":"iso3166-1:alpha2","value":"DE"},{"kind":"admin0","namespace":"naturalEarth:adm0A3","value":"FRA"}]"#))
+    }
+
+    @Test func everyReferenceMapProjectsWithEveryChoice() async throws {
+        for (id, engines) in RecipeBookTests.referenceRecipes {
+            let parameters = projector.catalog.specimen(id)?.parameters.schema["properties"]?.objectValue ?? [:]
+            for engine in engines {
+                let plain = try await map(id, engine)
+                for (name, schema) in parameters where name != "width" && name != "height" {
+                    let choices = schema["enum"]?.arrayValue ?? [.bool(true), .bool(false)]
+                    var drawn: Set<JSONValue> = [plain]
+                    for choice in choices {
+                        drawn.insert(try await map(id, engine, parameters: "{\"\(name)\":\(try JSONFilter.encode(Projector.liquid(choice)))}"))
+                    }
+                    #expect(drawn.count == choices.count, "\(id) \(engine) \(name)")
+                }
+            }
+        }
+    }
+
+    @Test func aWindowDecidesHowTheMapIsProjected() async throws {
+        func projection(_ window: String, _ choice: String = "equal-area") async throws -> (String?, String?) {
+            let source = try await map("political-reference-map", "cartography", data: "[\(window)]", parameters: #"{"projection":"\#(choice)"}"#)
+            return (source["extent"]?["kind"]?.stringValue, source["projection"]?["kind"]?.stringValue)
+        }
+        let world = #"{"west":-180,"south":-90,"east":180,"north":90}"#
+        #expect(try await projection(world) == ("world", "equalEarth"))
+        #expect(try await projection(world, "orthographic") == ("twinHemispheres", "automatic"))
+        #expect(try await projection(#"{"west":-180,"south":60,"east":180,"north":90}"#) == ("bounds", "azimuthalEqualArea"))
+        let pacific = try await map("geographic-land-outline", "cartography", data: #"[{"west":170,"south":-30,"east":-150,"north":10}]"#)
+        #expect(pacific["extent"]?["bounds"]?["longitudeMode"]?.stringValue == "crossesAntimeridian")
+    }
+
+    /// Lines that cross the centre would run through the names.
+    @Test func namesStandOnTheFarSideOfTheirPlace() async throws {
+        let data = #"[{"label":"East","lon":5,"lat":0},{"label":"West","lon":-5,"lat":0},{"label":"More east","lon":9,"lat":1}]"#
+        let context = #"{"coordinateSystem":"WGS84","center":{"label":"Centre","lon":0,"lat":0},"unit":"km"}"#
+        let source = try await map("geographic-centered-distance-map", data: data, context: context, parameters: #"{"showDistances":false}"#)
+        let names = marks(source, "text").map { ($0["options"]?["textAnchor"]?.stringValue, $0["data"]?.arrayValue?.compactMap { $0["label"]?.stringValue }) }
+        #expect(names.count == 3)
+        #expect(names[0].0 == "start" && names[0].1 == ["East", "More east"])
+        #expect(names[1].0 == "end" && names[1].1 == ["West"])
     }
 }

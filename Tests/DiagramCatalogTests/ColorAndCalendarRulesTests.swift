@@ -9,7 +9,7 @@ import Testing
     let catalog: Catalog
 
     init() throws {
-        catalog = try Catalog.bundled()
+        catalog = try bundled.get()
     }
 
     func kinds(_ id: String, _ data: String?, context: String? = nil, parameters: String? = nil) throws -> [Kind] {
@@ -25,7 +25,7 @@ import Testing
 
     @Test func theExamplesFollowTheirRules() throws {
         let checked = catalog.specimens.filter { ["color-graphics", "temporal-graphics"].contains($0.implementation.engine) }
-        #expect(checked.count == 25)
+        #expect(checked.count == 25 + 23)
         for specimen in checked { #expect(try kinds(specimen.id, nil) == [], "\(specimen.id)") }
     }
 

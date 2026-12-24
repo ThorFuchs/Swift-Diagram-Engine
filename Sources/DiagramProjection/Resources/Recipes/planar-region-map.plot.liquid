@@ -1,0 +1,61 @@
+{%- comment -%}
+fields/planar-region/planar-region-map → Observable Plot (Swift-Plot specification).
+Regions as outlines in their own plane; one unit is as long to the right as upwards. A name stands in the middle of the first
+part.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign x0 = context.regions[0].parts[0][0][0] -%}
+{%- assign x1 = x0 -%}
+{%- assign y0 = context.regions[0].parts[0][0][1] -%}
+{%- assign y1 = y0 -%}
+{%- for region in context.regions -%}
+  {%- for part in region.parts -%}
+    {%- for corner in part -%}
+      {%- assign x0 = x0 | at_most: corner[0] -%}
+      {%- assign x1 = x1 | at_least: corner[0] -%}
+      {%- assign y0 = y0 | at_most: corner[1] -%}
+      {%- assign y1 = y1 | at_least: corner[1] -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- comment -%} One unit is as long to the right as upwards; the drawing stands in the middle. {%- endcomment -%}
+{%- assign cut = 0 -%}
+{%- if parameters.showLegend %}{% assign cut = 55 %}{% endif -%}
+{%- assign room = parameters.width | minus: 32 | at_least: 1 -%}
+{%- assign rise = parameters.height | minus: cut | minus: 32 | at_least: 1 -%}
+{%- assign tall = y1 | minus: y0 | times: 1.0 | divided_by: rise -%}
+{%- assign unit = x1 | minus: x0 | times: 1.0 | divided_by: room | at_least: tall -%}
+{%- if unit == 0 %}{% assign unit = 1 %}{% endif -%}
+{%- assign xMiddle = x0 | plus: x1 | divided_by: 2.0 -%}
+{%- assign yMiddle = y0 | plus: y1 | divided_by: 2.0 -%}
+{%- assign xHalf = parameters.width | times: unit | divided_by: 2.0 -%}
+{%- assign yHalf = parameters.height | minus: cut | times: unit | divided_by: 2.0 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 55 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [{{ xMiddle | minus: xHalf }}, {{ xMiddle | plus: xHalf }}]},
+  "y": {"axis": null, "domain": [{{ yMiddle | minus: yHalf }}, {{ yMiddle | plus: yHalf }}]},
+  "color": {"type": "linear", {% assign values = data | map: "value" | sort %}{% assign least = values | first %}{% if least == values.last %}{% assign reach = least | abs | divided_by: 2.0 | at_least: 1 %}"domain": [{{ least | minus: reach }}, {{ least | plus: reach }}], {% endif %}"marginLeft": 16, "marginRight": 16, "width": 272, "range": [{{ style.background | mix: accent, 0.2 | to_json }}, {{ accent | to_json }}], "label": {{ context.unit | to_json }}, "legend": {{ parameters.showLegend }}},
+  "marks": [
+    {%- capture shapes -%}[
+      {%- for region in context.regions -%}
+        {%- assign row = data | where: "region", region.region | first -%}
+        {"type": "Feature", "value": {% if row %}{{ row.value }}{% else %}null{% endif %}, "empty": {% if row %}false{% else %}true{% endif %}, "geometry": {"type": "MultiPolygon", "coordinates": [{% for part in region.parts %}[[{% for corner in part %}{{ corner | to_json }}, {% endfor %}{{ part[0] | to_json }}]]{% unless forloop.last %}, {% endunless %}{% endfor %}]}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ]{%- endcapture %}
+    {"mark": "geo", "data": {{ shapes }}, "options": {"filter": "empty", "fill": {{ style.background | mix: style.labelColor, 0.12 | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 2}},
+    {"mark": "geo", "data": {{ shapes }}, "options": {"fill": "value", "stroke": {{ style.background | to_json }}, "strokeWidth": 2}}{% if parameters.showLabels %},
+    {"mark": "text", "data": [
+      {%- for region in context.regions -%}
+        {%- assign left = region.parts[0][0][0] -%}{%- assign right = left -%}{%- assign low = region.parts[0][0][1] -%}{%- assign high = low -%}
+        {%- for corner in region.parts[0] -%}
+          {%- assign left = left | at_most: corner[0] -%}{%- assign right = right | at_least: corner[0] -%}{%- assign low = low | at_most: corner[1] -%}{%- assign high = high | at_least: corner[1] -%}
+        {%- endfor -%}
+        {"x": {{ left | plus: right | divided_by: 2.0 }}, "y": {{ low | plus: high | divided_by: 2.0 }}, "text": {{ region.region | to_json }}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"x": "x", "y": "y", "text": "text", "lineWidth": 12, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}}{% endif %}
+  ]
+}

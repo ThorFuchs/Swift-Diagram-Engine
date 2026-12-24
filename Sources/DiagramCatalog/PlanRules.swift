@@ -43,7 +43,7 @@ extension SemanticRules {
                 }
         case "wardley-map":
             return map(rows) + joined(links, to: names(rows, "component"), what: "a part of the rows")
-        case "venn-membership-regions":
+        case "venn-membership-regions", "venn-weighted-overlap":
             return regions(rows)
         case "tournament-bracket":
             return bracket(rows)

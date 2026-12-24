@@ -1,0 +1,65 @@
+{%- comment -%}
+role-structured/hash-ring/consistent-hash-ring → ECharts 6 option.
+The ring starts at the top and runs clockwise. Its arcs are the slices of a ring chart that starts at the last node.
+{%- endcomment -%}
+{%- assign nodes = context.nodes | sort: "position" -%}
+{%- assign names = context.nodes | map: "node" | uniq -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture list -%}
+{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share }}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign colors = list | split: "," -%}
+{%- assign start = nodes | last | map: "position" | first -%}
+{%- assign beside = parameters.width | at_most: parameters.height | times: -0.39 -%}
+{%- assign beside = parameters.width | divided_by: 2 | plus: beside | minus: 14 | at_least: 12 | round -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "polar": {"radius": "82.5%", "center": ["50%", "50%"]},
+  "angleAxis": {"type": "value", "min": 0, "max": {{ context.size }}, "startAngle": 90, "clockwise": true, "show": false},
+  "radiusAxis": {"type": "value", "min": 0, "max": 1.25, "show": false},
+  "series": [
+    {
+      "type": "pie", "radius": ["62%", "70%"], "center": ["50%", "50%"], "startAngle": {{ start | times: 360.0 | divided_by: context.size | times: -1 | plus: 90 }}, "clockwise": true, "silent": true,
+      "label": {"show": false}, "labelLine": {"show": false}, "itemStyle": {"borderWidth": 0},
+      "data": [
+      {%- assign before = start | minus: context.size -%}
+      {%- for node in nodes -%}
+        {%- for name in names %}{% if name == node.node %}{% assign color = colors[forloop.index0] %}{% endif %}{% endfor -%}
+        {"value": {{ node.position | minus: before }}, "itemStyle": {"color": {{ color | to_json }}}}{% unless forloop.last %}, {% endunless %}
+        {%- assign before = node.position -%}
+      {%- endfor -%}
+      ]
+    },
+    {
+      "type": "scatter", "coordinateSystem": "polar", "symbolSize": 18, "z": 5,
+      "label": {"show": true, "formatter": "{b}", "distance": 8, "fontWeight": "bold", "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "textBorderColor": {{ style.background | to_json }}, "textBorderWidth": 3, "width": {{ parameters.width | divided_by: 5 }}, "overflow": "truncate", "ellipsis": "…"},
+      "data": [
+      {%- for node in nodes -%}
+        {%- for name in names %}{% if name == node.node %}{% assign color = colors[forloop.index0] %}{% endif %}{% endfor -%}
+        {%- assign part = node.position | times: 8.0 | divided_by: context.size -%}
+        {"name": {{ node.node | to_json }}, "value": [1, {{ node.position }}], "label": {"position": {% if part < 1 or part > 7 %}"bottom"{% elsif part > 3 and part < 5 %}"top"{% elsif part <= 3 %}"left"{% else %}"right"{% endif %}}, "itemStyle": {"opacity": 1, "color": {{ color | to_json }}, "borderColor": {{ style.background | to_json }}, "borderWidth": 3}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+      ]
+    },
+    {
+      "type": "scatter", "coordinateSystem": "polar", "symbolSize": 8, "z": 4, "labelLayout": {"hideOverlap": true},
+      "label": {"show": {{ parameters.showLabels }}, "formatter": "{b}", "distance": 5, "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "width": {{ beside }}, "overflow": "truncate", "ellipsis": "…"},
+      "data": [
+      {%- for row in data -%}
+        {%- assign owner = nodes | first -%}
+        {%- for node in nodes %}{% if node.position >= row.position %}{% assign owner = node %}{% break %}{% endif %}{% endfor -%}
+        {%- for name in names %}{% if name == owner.node %}{% assign color = colors[forloop.index0] %}{% endif %}{% endfor -%}
+        {%- assign half = row.position | times: 2 -%}
+        {"name": {{ row.key | to_json }}, "value": [1.17, {{ row.position }}], "label": {"position": {% if half < context.size %}"right"{% else %}"left"{% endif %}}, "itemStyle": {"opacity": 1, "color": {{ color | to_json }}}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+      ]
+    }
+  ]
+}

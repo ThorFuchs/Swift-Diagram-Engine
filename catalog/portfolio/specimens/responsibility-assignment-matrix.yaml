@@ -1,0 +1,157 @@
+schemaVersion: 0.1.0
+id: responsibility-assignment-matrix
+group: role-structured
+family: responsibility
+name: Responsibility assignment matrix
+status: draft
+semantics:
+  purpose: Show who is responsible, accountable, consulted and informed for each task.
+  relations:
+  - A cell is the part one role takes in one task; a missing one means that it takes none.
+  recommendWhen:
+  - Several roles share a set of tasks and it has to be clear who decides.
+  avoidWhen:
+  - The order of the tasks or the handovers matter more than the involvement.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    items:
+      additionalProperties: false
+      properties:
+        assignment:
+          description: responsible does the work, accountable answers for it, consulted is asked before, informed
+            is told after.
+          enum:
+          - responsible
+          - accountable
+          - consulted
+          - informed
+          type: string
+        role:
+          description: A role, team or function.
+          minLength: 1
+          type: string
+        task:
+          description: What has to be done.
+          minLength: 1
+          type: string
+      required:
+      - task
+      - role
+      - assignment
+      type: object
+    minItems: 1
+    type: array
+  contextSchema:
+    additionalProperties: false
+    properties:
+      roleOrder:
+        description: Roles in the order of the columns.
+        items:
+          minLength: 1
+          type: string
+        minItems: 1
+        type: array
+        uniqueItems: true
+      taskOrder:
+        description: Tasks in the order of the rows.
+        items:
+          minLength: 1
+          type: string
+        minItems: 1
+        type: array
+        uniqueItems: true
+    required:
+    - taskOrder
+    - roleOrder
+    type: object
+  constraints:
+  - Exactly one role is accountable for each task in taskOrder.
+  - At least one role is responsible for each task in taskOrder.
+  - A role has one assignment per task, except that it can be both responsible and accountable, as two records.
+  - taskOrder and roleOrder list every task and role of the rows.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: None; the assignments are agreed beforehand.
+parameters:
+  schema:
+    additionalProperties: false
+    properties:
+      height:
+        default: 360
+        description: Outer height in pixels.
+        maximum: 8192
+        minimum: 1
+        type: integer
+      showLegend:
+        default: true
+        description: Display what the letters stand for.
+        type: boolean
+      width:
+        default: 640
+        description: Outer width in pixels.
+        maximum: 8192
+        minimum: 1
+        type: integer
+    type: object
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: finite-order
+  normalizedWire: List<Record<task, role, assignment>>
+  requiredRoles:
+  - task
+  - role
+  - assignment
+  reason: Four fixed kinds of involvement between task and role.
+  status: proposed-not-admitted
+implementation:
+  engine: echarts
+  apiVersion: 0.3.1
+  recipeGroupCandidate: responsibility-assignment-matrix
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - task: Choose the venue
+    role: Organizer
+    assignment: responsible
+  - task: Choose the venue
+    role: Board
+    assignment: accountable
+  - task: Choose the venue
+    role: Speakers
+    assignment: informed
+  - task: Invite speakers
+    role: Organizer
+    assignment: responsible
+  - task: Invite speakers
+    role: Organizer
+    assignment: accountable
+  - task: Invite speakers
+    role: Board
+    assignment: consulted
+  - task: Publish the programme
+    role: Press office
+    assignment: responsible
+  - task: Publish the programme
+    role: Organizer
+    assignment: accountable
+  - task: Publish the programme
+    role: Speakers
+    assignment: consulted
+  - task: Publish the programme
+    role: Board
+    assignment: informed
+  context:
+    taskOrder:
+    - Choose the venue
+    - Invite speakers
+    - Publish the programme
+    roleOrder:
+    - Organizer
+    - Board
+    - Press office
+    - Speakers
+  parameters: {}
+  notes:
+  - Illustrative values.

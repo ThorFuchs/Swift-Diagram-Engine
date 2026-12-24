@@ -1,0 +1,133 @@
+schemaVersion: 0.1.0
+id: typography.repertoire.emoji-atlas
+group: type-design
+family: glyph-repertoire
+name: Emoji Atlas
+status: draft
+semantics:
+  purpose: Show the emoji of one group.
+  relations:
+  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
+    a missing character.
+  - How many pages a group has is known to the list of emoji, not to these data.
+  recommendWhen:
+  - An emoji font is looked through.
+  avoidWhen:
+  - Letters are shown; use a glyph grid.
+input:
+  sourceShape: Record<font, emojiGroup, emojiVersion>
+  dataSchema:
+    type: object
+    properties:
+      font:
+        description: 'The exact face: its name in the font library, the SHA-256 of its file, and its place
+          in the file.'
+        type: object
+        properties:
+          ref:
+            description: The name of the face in the font library.
+            type: string
+            minLength: 1
+            maxLength: 120
+          sha256:
+            description: The SHA-256 of the font file.
+            type: string
+            pattern: ^[0-9a-f]{64}$
+          faceIndex:
+            description: The place of the face in the file, counted from 0.
+            type: integer
+            minimum: 0
+            maximum: 65535
+        required:
+        - ref
+        - sha256
+        - faceIndex
+        additionalProperties: false
+      emojiGroup:
+        description: The group of emoji.
+        enum:
+        - smileys-emotion
+        - people-body
+        - animals-nature
+        - food-drink
+        - travel-places
+        - activities
+        - objects
+        - symbols
+        - flags
+      emojiVersion:
+        description: The version of the emoji list.
+        const: 17.0.0
+    required:
+    - font
+    - emojiGroup
+    - emojiVersion
+    additionalProperties: false
+  constraints:
+  - The face is OpenMoji Color 17, the only one with a list of its emoji.
+  qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
+    The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
+  derivationBoundary: The drawing takes outlines, widths and heights from the face.
+parameters:
+  schema:
+    type: object
+    properties:
+      emSize:
+        description: The size of the letters in points.
+        type: number
+        minimum: 16
+        maximum: 512
+      page:
+        description: Which page is shown, counted from 1.
+        type: integer
+        minimum: 1
+        maximum: 5000
+      pageSize:
+        description: How many emoji a page has.
+        type: integer
+        minimum: 1
+        maximum: 32
+      columns:
+        description: How many stand next to each other.
+        type: integer
+        minimum: 1
+        maximum: 8
+      showCodepoints:
+        description: Write the code points.
+        type: boolean
+    required: []
+    additionalProperties: false
+  semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
+    the choice of the engine; the theme does not reach this drawing.
+binding:
+  primaryModel: type-design
+  domainPolicy: declared-domain
+  normalizedWire: Record<font, emojiGroup, emojiVersion>
+  requiredRoles:
+  - font
+  - emojiGroup
+  - emojiVersion
+  reason: An exact face and what is set in it.
+  status: proposed-not-admitted
+implementation:
+  engine: typography-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: typography.repertoire.emoji-atlas
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+    font:
+      ref: emoji.editorial
+      sha256: 8376fee074649ece235faba0d157d851f3d93632f0540ad1165feba1aba9ba37
+      faceIndex: 0
+    emojiGroup: food-drink
+    emojiVersion: 17.0.0
+  parameters:
+    emSize: 56
+    columns: 6
+    pageSize: 18
+    page: 1
+  notes:
+  - The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography
+    do not offer this yet.

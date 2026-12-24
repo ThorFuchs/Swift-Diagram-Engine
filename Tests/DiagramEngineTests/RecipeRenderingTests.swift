@@ -108,7 +108,9 @@ struct RecipeRenderingTests {
     nonisolated static var mapCases: [String] {
         let catalog = try? Catalog.bundled()
         let book = (try? RecipeBook.bundled())?.recipes ?? []
-        return book.filter { catalog?.specimen($0.specimen)?.group == "geography" }.map { "\($0.specimen) \($0.engine)" }
+        return book.filter { recipe in
+            catalog?.specimen(recipe.specimen).map { $0.group == "geography" && $0.parameters.schema["properties"]?["extent"] != nil } ?? false
+        }.map { "\($0.specimen) \($0.engine)" }
     }
 
     /// Maps at their requested size, around the data and for the whole world.
@@ -134,7 +136,7 @@ struct RecipeRenderingTests {
     }
 
     nonisolated static let sampleCases = [
-        "beeswarm", "bivariate-density-contours", "bivariate-hexbin", "delaunay-neighborhood",
+        "beeswarm", "bivariate-density-contours", "bivariate-hexbin", "delaunay-neighborhood", "image-beeswarm", "image-scatter",
         "folded-horizon-series", "grouped-hexbin-overlap", "hexbin-count", "hexbin-size",
         "hypothetical-outcome-swarm", "planar-voronoi", "regression-interval-scatter", "sampled-contours",
         "stem-and-leaf", "stratified-regression", "weighted-density-contours", "wiggle-streamgraph",
@@ -157,6 +159,91 @@ struct RecipeRenderingTests {
         let artwork = try await runtime.render(projection.request)
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.svg != nil)
         #expect(artwork.width == 640 && artwork.height == 360, "\(id): requested outer size")
+        Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
+    }
+
+    /// Every recipe without a test of its own above: charts, networks, tables,
+    /// reference maps, cards and boards.
+    nonisolated static var otherCases: [String] {
+        let book = (try? RecipeBook.bundled())?.recipes ?? []
+        let tested = Set(cases.map { "\($0.0) \($0.1)" } + graphCases + mapCases)
+        let specimens = Set(nativeCases + sampleCases + assessments + ["grouped-column"])
+        return book.filter { $0.engine != "typography-graphics" && !specimens.contains($0.specimen) }
+            .map { "\($0.specimen) \($0.engine)" }.filter { !tested.contains($0) }
+    }
+
+    @Test(arguments: otherCases, ["editorial", "midnight"])
+    func rendersEveryOtherType(name: String, theme: String) async throws {
+        let parts = name.split(separator: " ").map(String.init)
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(parts[0]))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: parts[1])
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS, "\(parts[1]) draws on macOS and iOS")
+            return
+        }
+        // The app hands these pictures over; the standard registry has none.
+        guard !["composition.figure-card", "composition.figure-grid"].contains(specimen.id) else {
+            await #expect(throws: (any Error).self) { try await runtime.render(projection.request) }
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 40 && artwork.height > 40, "\(name)")
+        Evidence.record("recipe \(name) \(theme)", artwork)
+    }
+
+    /// The bundled faces draw characters and plain words. The other types need
+    /// snapshots or faces that the app hands over; the standard registry has none.
+    nonisolated static let preparedFaces: Set<String> = [
+        "typography.comparison.superfamily", "typography.geometry.kerning-pairs", "typography.repertoire.emoji-atlas",
+        "typography.shaping.diacritics", "typography.shaping.feature-proof", "typography.shaping.ligatures", "typography.shaping.numeral-styles",
+        "typography.variation.axis-matrix", "typography.variation.axis-strip", "typography.variation.named-instances",
+    ]
+    nonisolated static var typefaceCases: [String] {
+        ((try? RecipeBook.bundled())?.recipes ?? []).filter { $0.engine == "typography-graphics" }.map(\.specimen)
+    }
+
+    @Test(arguments: typefaceCases)
+    func rendersEveryTypeOfTheBundledFaces(id: String) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let projection = try await projector.project(DiagramDocument(example: specimen), engine: "typography-graphics")
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS, "\(id) draws on macOS and iOS")
+            return
+        }
+        guard !Self.preparedFaces.contains(id) else {
+            await #expect(throws: (any Error).self) { try await runtime.render(projection.request) }
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 40 && artwork.height > 40, "\(id)")
+        Evidence.record("recipe \(id)", artwork)
+    }
+
+    nonisolated static let assessments = ["criteria-rating-matrix", "process-cycle", "responsibility-assignment-matrix", "sensitivity-tornado"]
+
+    /// Ratings, responsibilities, cycles and sensitivities, at their requested size.
+    @Test(arguments: assessments, ["editorial", "midnight"])
+    func rendersAssessments(id: String, theme: String) async throws {
+        let engine = id == "sensitivity-tornado" ? "vega-lite" : "echarts"
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: engine)
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            Issue.record("\(engine) draws on every Apple platform")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        let svg = try #require(artwork.svg)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
+        #expect(artwork.width == 640 && artwork.height == 360, "\(id): requested outer size")
+        let words = ["criteria-rating-matrix": ["Travel time", "Coach", "mostly"], "process-cycle": ["Condensation", "rivers reach the sea"],
+                     "responsibility-assignment-matrix": ["Press office", "Invite speakers", "Accountable"], "sensitivity-tornado": ["Unit cost", "45 EUR", "High assumption"]]
+        for word in words[id] ?? [] { #expect(svg.contains(word), "\(id): \(word)") }
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
     }
 

@@ -1,0 +1,100 @@
+{%- comment -%}
+indexed-grids/indexed-table/hierarchical-index-table → Observable Plot (Swift-Plot specification).
+A plane of points with the cells as text. A group is written once, beside its first row and above its first column.
+{%- endcomment -%}
+{%- assign rowGroups = data | map: "rowGroup" | uniq -%}
+{%- assign columnGroups = data | map: "columnGroup" | uniq -%}
+{%- assign lines = 3 -%}
+{%- for group in rowGroups -%}
+  {%- assign count = data | where: "rowGroup", group | map: "row" | uniq | size -%}
+  {%- assign lines = lines | plus: count -%}
+{%- endfor -%}
+{%- assign columns = 0 -%}
+{%- for group in columnGroups -%}
+  {%- assign count = data | where: "columnGroup", group | map: "column" | uniq | size -%}
+  {%- assign columns = columns | plus: count -%}
+{%- endfor -%}
+{%- comment -%} Rows share the height; where they get low, the writing shrinks with them. {%- endcomment -%}
+{%- assign tall = parameters.height | minus: 16.0 | divided_by: lines | at_most: 30 -%}
+{%- assign size = tall | times: 0.62 | at_most: style.fontSize | round: 2 -%}
+{%- assign most = 0 -%}
+{%- for name in rowGroups %}{% assign most = name | size | at_least: most %}{% endfor -%}
+{%- assign limit = parameters.width | times: 0.22 -%}
+{%- assign first = most | times: size | times: 0.62 | plus: 16 | at_least: 48 | at_most: limit -%}
+{%- assign names = data | map: "row" | uniq -%}
+{%- assign most = 0 -%}
+{%- for name in names %}{% assign most = name | size | at_least: most %}{% endfor -%}
+{%- assign second = most | times: size | times: 0.62 | plus: 16 | at_least: 48 | at_most: limit -%}
+{%- assign left = first | plus: second | plus: 8 -%}
+{%- assign wide = parameters.width | minus: left | minus: 8.0 | divided_by: columns -%}
+{%- assign right = parameters.width | minus: 8 -%}
+{%- comment -%} A cut number would be a wrong one, so the writing gets smaller instead. {%- endcomment -%}
+{%- assign most = 1 -%}
+{%- for row in data %}{% assign most = row.value | decimals: parameters.decimals | size | at_least: most %}{% endfor -%}
+{%- assign size = wide | minus: 8 | at_least: 1 | divided_by: most | divided_by: 0.6 | at_most: size | round: 2 -%}
+{%- assign comma = "" -%}
+{%- capture columnHeads -%}
+[{%- assign at = 0 -%}
+{%- for group in columnGroups -%}
+  {%- assign names = data | where: "columnGroup", group | map: "column" | uniq -%}
+  {{ comma }}{"group": true, "column": false, "line": {{ tall | plus: 8 }}, "x": {{ names.size | divided_by: 2.0 | plus: at | times: wide | plus: left }}, "from": {{ at | times: wide | plus: left | plus: 6 }}, "to": {{ at | plus: names.size | times: wide | plus: left | minus: 2 }}, "y": {{ tall | times: 0.5 | plus: 8 }}, "text": {{ group | to_json }}}{% assign comma = ", " %}
+  {%- for name in names -%}
+    {%- assign at = at | plus: 1 -%}
+    {{ comma }}{"group": false, "column": true, "x": {{ at | times: wide | plus: left | minus: 6 }}, "y": {{ tall | times: 1.5 | plus: 8 }}, "text": {{ name | to_json }}}
+  {%- endfor -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign line = 2 -%}
+{%- assign commas = "" -%}
+{%- assign commaCells = "" -%}
+{%- capture rowHeads %}{% endcapture -%}
+{%- capture cells %}{% endcapture -%}
+{%- capture borders %}{% endcapture -%}
+{%- for group in rowGroups -%}
+  {%- assign inside = data | where: "rowGroup", group -%}
+  {%- assign names = inside | map: "row" | uniq -%}
+  {%- capture borders %}{{ borders }}{{ commas }}{{ line | times: tall | plus: 8 }}{% endcapture -%}
+  {%- capture rowHeads %}{{ rowHeads }}{{ commas }}{"group": true, "row": false, "x": 12, "y": {{ line | plus: 0.5 | times: tall | plus: 8 }}, "text": {{ group | to_json }}}{% endcapture -%}
+  {%- assign commas = ", " -%}
+  {%- for name in names -%}
+    {%- assign y = line | plus: 0.5 | times: tall | plus: 8 -%}
+    {%- capture rowHeads %}{{ rowHeads }}, {"group": false, "row": true, "x": {{ first | plus: 12 }}, "y": {{ y }}, "text": {{ name | to_json }}}{% endcapture -%}
+    {%- assign own = inside | where: "row", name -%}
+    {%- assign at = 0 -%}
+    {%- for columnGroup in columnGroups -%}
+      {%- assign heads = data | where: "columnGroup", columnGroup | map: "column" | uniq -%}
+      {%- assign part = own | where: "columnGroup", columnGroup -%}
+      {%- for head in heads -%}
+        {%- assign at = at | plus: 1 -%}
+        {%- assign cell = part | where: "column", head | first -%}
+        {%- if cell -%}
+          {%- capture cells %}{{ cells }}{{ commaCells }}{"x": {{ at | times: wide | plus: left | minus: 6 }}, "y": {{ y }}, "text": {{ cell.value | decimals: parameters.decimals | to_json }}}{% endcapture -%}
+          {%- assign commaCells = ", " -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- assign line = line | plus: 1 -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign ink = style.labelColor | to_json -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0, {{ parameters.width }}]},
+  "y": {"axis": null, "domain": [{{ parameters.height }}, 0]},
+  "marks": [
+    {"mark": "ruleY", "data": [{{ borders }}], "options": {"x1": 8, "x2": {{ right }}, "stroke": {{ style.gridColor | to_json }}}},
+    {"mark": "ruleY", "data": [{{ tall | times: 2 | plus: 8 }}, {{ line | times: tall | plus: 8 }}], "options": {"x1": 8, "x2": {{ right }}, "stroke": {{ ink }}, "strokeWidth": {{ style.strokeWidth }}}},
+    {"mark": "ruleY", "data": {{ columnHeads }}, "options": {"filter": "group", "y": "line", "x1": "from", "x2": "to", "stroke": {{ style.stroke | to_json }}}},
+    {"mark": "text", "data": {{ columnHeads }}, "options": {"filter": "group", "x": "x", "y": "y", "text": "text", "fontWeight": 600, "fontSize": {{ size }}, "lineWidth": {{ wide | minus: 8 | at_least: 4 | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ ink }}}},
+    {"mark": "text", "data": {{ columnHeads }}, "options": {"filter": "column", "x": "x", "y": "y", "text": "text", "textAnchor": "end", "fontSize": {{ size }}, "lineWidth": {{ wide | minus: 8 | at_least: 4 | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ ink }}}},{% if context.corner %}
+    {"mark": "text", "data": [{{ context.corner | to_json }}], "options": {"x": 12, "y": {{ tall | times: 1.5 | plus: 8 }}, "textAnchor": "start", "fontSize": {{ size }}, "lineWidth": {{ first | minus: 8 | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ ink }}}},{% endif %}
+    {"mark": "text", "data": [{{ rowHeads }}], "options": {"filter": "group", "x": "x", "y": "y", "text": "text", "textAnchor": "start", "fontWeight": 600, "fontSize": {{ size }}, "lineWidth": {{ first | minus: 8 | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ ink }}}},
+    {"mark": "text", "data": [{{ rowHeads }}], "options": {"filter": "row", "x": "x", "y": "y", "text": "text", "textAnchor": "start", "fontSize": {{ size }}, "lineWidth": {{ second | minus: 8 | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ ink }}}},
+    {"mark": "text", "data": [{{ cells }}], "options": {"x": "x", "y": "y", "text": "text", "textAnchor": "end", "fontSize": {{ size }}, "fill": {{ ink }}}},
+    {"mark": "text", "data": [{{ context.unit | to_json }}], "options": {"x": {{ right }}, "y": {{ line | plus: 0.5 | times: tall | plus: 8 }}, "textAnchor": "end", "fontSize": {{ size | times: 0.9 }}, "lineWidth": {{ right | divided_by: size | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ ink }}}}
+  ]
+}

@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/series/composition.trend-card → Swift-Composition-Graphics.
+A line without axes.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.trend-card",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"locale": {{ parameters.locale | to_json }}, "showLast": {{ parameters.showLast | to_json }}, "lineMode": {{ parameters.lineMode | to_json }}},
+  "input": {"title": {{ context.title | to_json }}, "observations": [{% for point in data %}{"label": {{ point.label | to_json }}, "value": {{ point.value }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.unit != nil %}, "unit": {{ context.unit | to_json }}{% endif %}}
+}

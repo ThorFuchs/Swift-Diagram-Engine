@@ -1,0 +1,58 @@
+{%- comment -%}
+civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "calendar.week-hour-matrix",
+  "period": {{ context.period | to_json }},
+  {%- if data.first.mark %}
+  "annotations": {
+    {%- assign separator = "" -%}
+    {%- assign weekdays = "monday,tuesday,wednesday,thursday,friday,saturday,sunday" | split: "," -%}
+    {%- for weekday in weekdays -%}
+    {%- assign mine = data | where: "weekday", weekday -%}
+    {%- for hour in (0..23) -%}
+    {%- assign cell = mine | where: "hour", hour -%}
+    {%- if cell.size > 0 -%}
+    {{ separator }}"{{ weekday }} {% if hour < 10 %}0{% endif %}{{ hour }}": {{ cell | map: "mark" | to_json }}
+    {%- assign separator = ", " -%}
+    {%- endif -%}
+    {%- endfor -%}
+    {%- endfor -%}
+  },
+  {%- elsif data.first.text %}
+  "content": {
+    {%- assign separator = "" -%}
+    {%- assign weekdays = "monday,tuesday,wednesday,thursday,friday,saturday,sunday" | split: "," -%}
+    {%- for weekday in weekdays -%}
+    {%- assign mine = data | where: "weekday", weekday -%}
+    {%- for hour in (0..23) -%}
+    {%- assign cell = mine | where: "hour", hour -%}
+    {%- if cell.size > 0 -%}
+    {{ separator }}"{{ weekday }} {% if hour < 10 %}0{% endif %}{{ hour }}": {{ cell | map: "text" | to_json }}
+    {%- assign separator = ", " -%}
+    {%- endif -%}
+    {%- endfor -%}
+    {%- endfor -%}
+  },
+  {%- elsif data.size > 0 %}
+  "highlight": {
+    "hours": [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- unless row.end -%}{{ separator }}"{{ row.weekday }} {% if row.hour < 10 %}0{% endif %}{{ row.hour }}"{%- assign separator = ", " -%}{%- endunless -%}{%- endfor -%}
+    ],
+    "ranges": [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- if row.end -%}{{ separator }}["{{ row.weekday }} {% if row.hour < 10 %}0{% endif %}{{ row.hour }}", "{{ row.weekday }} {% if row.end < 10 %}0{% endif %}{{ row.end }}"]{%- assign separator = ", " -%}{%- endif -%}{%- endfor -%}
+    ]
+  },
+  {%- endif %}
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  {%- if parameters.firstWeekday %}
+  "firstWeekday": {{ parameters.firstWeekday | to_json }},
+  {%- endif %}
+  "mutedWeekdays": {{ parameters.mutedWeekdays | to_json }},
+  "locale": {{ parameters.locale | to_json }}
+}

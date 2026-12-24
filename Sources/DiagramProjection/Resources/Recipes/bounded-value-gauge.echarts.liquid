@@ -1,0 +1,34 @@
+{%- comment -%}
+keyed-measures/gauge/bounded-value-gauge → ECharts 6 option.
+A pointer on a scale. Zones take the colours of the palette in order; without zones, the arc is filled to the value.
+{%- endcomment -%}
+{%- assign row = data | first -%}
+{%- assign range = context.maximum | minus: context.minimum | times: 1.0 -%}
+{%- assign large = style.fontSize | times: 1.8 -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "series": [
+    {
+      "type": "gauge", "min": {{ context.minimum }}, "max": {{ context.maximum }}, "splitNumber": 5,
+      "radius": "88%", "center": ["50%", "56%"],
+      "axisLine": {"lineStyle": {"width": 14, "color": [
+        {%- for zone in context.zones -%}
+          {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+          [{% if forloop.last %}1{% else %}{{ zone.upTo | minus: context.minimum | divided_by: range }}{% endif %}, {{ style.palette[place] | to_json }}]{% unless forloop.last %}, {% endunless %}
+        {%- else -%}[1, {{ style.gridColor | to_json }}]{%- endfor -%}
+      ]}},
+      "progress": {"show": {% if context.zones %}false{% else %}true{% endif %}, "width": 14, "itemStyle": {"color": {{ style.palette[0] | to_json }}}},
+      "axisTick": {"distance": 4, "length": 4, "lineStyle": {"color": {{ style.stroke | to_json }}}},
+      "splitLine": {"distance": 4, "length": 9, "lineStyle": {"color": {{ style.stroke | to_json }}, "width": {{ style.strokeWidth }}}},
+      "axisLabel": {"distance": 18, "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+      "pointer": {"width": 5, "length": "62%", "itemStyle": {"color": {{ style.labelColor | to_json }}}},
+      "anchor": {"show": true, "size": 12, "itemStyle": {"color": {{ style.labelColor | to_json }}, "borderWidth": 0}},
+      "title": {"offsetCenter": [0, "78%"], "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "width": {{ parameters.width | minus: 24 | at_least: 1 }}, "overflow": "truncate", "ellipsis": "…"},
+      "detail": {"offsetCenter": [0, "48%"], "color": {{ style.labelColor | to_json }}, "fontSize": {{ parameters.height | divided_by: 13.0 | at_most: large }}, "fontWeight": "bold", "width": {{ parameters.width | at_most: parameters.height | times: 0.5 }}, "overflow": "truncate", "ellipsis": "…", "formatter": {{ row.value | decimals | append: " " | append: context.unit | to_json }}},
+      "data": [{"value": {{ row.value }}, "name": {{ row.label | to_json }}}]
+    }
+  ]
+}

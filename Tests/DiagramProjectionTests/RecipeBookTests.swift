@@ -31,19 +31,60 @@ private let shared = Result { try Projector.bundled() }
 
     /// Typography specimen requests, tested raw vs projected in TypographyGalleryTests.
     static let typographyRecipes: [String: [String]] = [
+        "typography.comparison.face-grid": ["typography-graphics"],
+        "typography.comparison.family-grid": ["typography-graphics"],
+        "typography.comparison.superfamily": ["typography-graphics"],
+        "typography.comparison.type-scale": ["typography-graphics"],
+        "typography.comparison.waterfall": ["typography-graphics"],
         "typography.geometry.glyph-anatomy": ["typography-graphics"],
+        "typography.geometry.kerning-pairs": ["typography-graphics"],
+        "typography.geometry.outline-points": ["typography-graphics"],
+        "typography.geometry.proportions": ["typography-graphics"],
+        "typography.geometry.spacing": ["typography-graphics"],
+        "typography.identity.alphabet": ["typography-graphics"],
+        "typography.identity.font-card": ["typography-graphics"],
+        "typography.identity.numerals": ["typography-graphics"],
+        "typography.identity.pangram": ["typography-graphics"],
+        "typography.repertoire.coverage-matrix": ["typography-graphics"],
+        "typography.repertoire.emoji-atlas": ["typography-graphics"],
         "typography.repertoire.glyph-grid": ["typography-graphics"],
+        "typography.repertoire.unicode-block": ["typography-graphics"],
+        "typography.shaping.diacritics": ["typography-graphics"],
+        "typography.shaping.feature-proof": ["typography-graphics"],
+        "typography.shaping.ligatures": ["typography-graphics"],
+        "typography.shaping.numeral-styles": ["typography-graphics"],
+        "typography.variation.axis-matrix": ["typography-graphics"],
+        "typography.variation.axis-strip": ["typography-graphics"],
+        "typography.variation.named-instances": ["typography-graphics"],
     ]
 
-    /// Colours and calendars, drawn by native engines with their own layout.
+    /// Colours, calendars and cards, drawn by native engines with their own layout.
     static let nativeRecipes: [String: [String]] = [
         "color-graphics": ["color-contrast-matrix", "color-gradient-bar", "color-gradient-samples", "color-hue-spectrum",
                            "color-hue-wheel", "color-palette", "color-proportion-strip", "color-role-board", "color-swatch",
                            "color-table", "color-theme-matrix", "color-tone-scale", "color-vision-preview", "direct-color-grid",
                            "image-palette"],
-        "temporal-graphics": ["calendar.day-card", "calendar.day-folio", "calendar.half-year", "calendar.month-folio",
-                              "calendar.month-grid", "calendar.multi-month", "calendar.quarter", "calendar.week-grid",
-                              "calendar.week-strip", "calendar.year"],
+        "temporal-graphics": ["astronomy.annual-track-matrix", "astronomy.month-event-agenda",
+                              "calendar.agenda-list", "calendar.continuous-week-grid", "calendar.day-agenda",
+                              "calendar.day-card", "calendar.day-folio", "calendar.day-hour-grid",
+                              "calendar.half-year", "calendar.layered-year-wheel", "calendar.month-folio",
+                              "calendar.month-grid", "calendar.month-list", "calendar.multi-day-agenda",
+                              "calendar.multi-month", "calendar.multi-year", "calendar.period-grid",
+                              "calendar.period-panels", "calendar.period-strip", "calendar.quarter",
+                              "calendar.radial-week", "calendar.radial-year", "calendar.week-grid",
+                              "calendar.week-hour-matrix", "calendar.week-strip", "calendar.week-timetable",
+                              "calendar.year", "calendar.year-day-matrix", "calendar.year-week-grid", "clock.analog",
+                              "clock.day-cycle", "clock.digital", "clock.world"],
+        "composition-graphics": ["composition.before-after", "composition.callout-card", "composition.card-collection",
+                                 "composition.checklist-card", "composition.comparison-card", "composition.dashboard-board",
+                                 "composition.definition-card", "composition.delta-card", "composition.executive-summary",
+                                 "composition.explanatory-figure", "composition.fact-board", "composition.fact-sheet",
+                                 "composition.figure-card", "composition.figure-grid", "composition.freeform",
+                                 "composition.key-value-card", "composition.metric-grid", "composition.metric-strip",
+                                 "composition.multi-panel-figure", "composition.profile-sheet", "composition.progress-card",
+                                 "composition.quotation-card", "composition.range-card", "composition.scalar-card",
+                                 "composition.scorecard", "composition.side-by-side", "composition.small-multiples",
+                                 "composition.status-card", "composition.trend-card"],
     ]
 
     /// Order and structure, written in the diagram languages.
@@ -91,9 +132,32 @@ private let shared = Result { try Projector.bundled() }
         "venn-membership-regions": ["mermaid"],
         "wardley-map": ["mermaid"],
         "work-breakdown": ["plantuml"],
+        "architecture-topology": ["mermaid"],
+        "event-model": ["mermaid"],
+        "process-chain": ["graphviz", "mermaid"],
+        "railroad-grammar": ["mermaid"],
+        "railroad-regex": ["plantuml"],
+        "structured-data-inspection": ["plantuml"],
+        "styled-network": ["graphviz"],
+        "typed-component-network": ["plantuml"],
+        "venn-weighted-overlap": ["mermaid"],
     ]
 
     /// Maps, drawn by Observable Plot; Cartography adds coasts and borders.
+    /// Maps of Natural Earth's shapes; only a few parameters are the same.
+    static let referenceRecipes: [String: [String]] = [
+        "geographic-centered-distance-map": ["plot"],
+        "geographic-graticule-map": ["cartography", "plot"],
+        "geographic-land-outline": ["cartography"],
+        "geographic-locator-inset": ["cartography"],
+        "geographic-locator-map": ["cartography"],
+        "geographic-place-outline": ["cartography"],
+        "hydrographic-reference-map": ["cartography"],
+        "layered-reference-map": ["cartography"],
+        "physical-reference-map": ["cartography"],
+        "political-reference-map": ["cartography"],
+    ]
+
     static let mapRecipes: [String: [String]] = [
         "bivariate-region-choropleth": ["plot"],
         "geographic-bounding-boxes": ["plot"],
@@ -111,9 +175,11 @@ private let shared = Result { try Projector.bundled() }
         "region-choropleth": ["plot"],
     ]
 
-    /// Observations, samples, sets and flows.
+    /// Observations, samples, sets, flows, gauges, tables and plans.
     static let sampleRecipes: [String: [String]] = [
         "beeswarm": ["plot"],
+        "image-beeswarm": ["plot"],
+        "image-scatter": ["plot"],
         "bivariate-density-contours": ["plot"],
         "bivariate-hexbin": ["plot"],
         "delaunay-neighborhood": ["plot"],
@@ -135,6 +201,27 @@ private let shared = Result { try Projector.bundled() }
         "stratified-regression": ["plot"],
         "weighted-density-contours": ["plot"],
         "wiggle-streamgraph": ["plot"],
+        "bounded-value-gauge": ["echarts"],
+        "chord-flow": ["echarts"],
+        "concentric-progress-rings": ["echarts"],
+        "consistent-hash-ring": ["echarts"],
+        "hierarchical-index-table": ["plot"],
+        "liquid-fill-gauge": ["antv-g2"],
+        "planar-region-map": ["plot"],
+        "proportional-tile-composition": ["echarts"],
+        "radial-hierarchy": ["echarts"],
+        "regression-with-marginals": ["plot"],
+        "typed-data-table": ["plot"],
+        "weighted-packed-containment": ["plot"],
+        "weighted-schematic-routes": ["plot"],
+    ]
+
+    /// Ratings, responsibilities, cycles and sensitivities.
+    static let assessmentRecipes: [String: [String]] = [
+        "criteria-rating-matrix": ["echarts"],
+        "process-cycle": ["echarts"],
+        "responsibility-assignment-matrix": ["echarts"],
+        "sensitivity-tornado": ["vega-lite"],
     ]
 
     static var cases: [(String, String)] {
@@ -160,7 +247,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.referenceRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }.merging(Self.assessmentRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }
@@ -256,6 +343,28 @@ private let shared = Result { try Projector.bundled() }
         #expect(text["annotations"] == nil)
         let empty = try await source("[]")
         for member in ["highlight", "annotations", "content"] { #expect(empty[member] == nil, "\(member)") }
+    }
+
+    @Test func hoursAndEntriesFollowTheirPeriod() async throws {
+        func source(_ specimen: String, _ rows: String, _ context: String) async throws -> JSONValue {
+            try await project(specimen, "temporal-graphics", data: JSONValue(json: rows), context: JSONValue(json: context)).1
+        }
+        let hours = try await source("calendar.day-hour-grid", #"[{"hour": 9, "end": 11}, {"hour": 0}]"#, #"{"period": "nominal"}"#)
+        #expect(hours["highlight"] == (try JSONValue(json: #"{"hours": ["00"], "ranges": [["09", "11"]]}"#)))
+        let week = try await source("calendar.week-hour-matrix", #"[{"weekday": "friday", "hour": 0, "mark": "warm"}, {"weekday": "monday", "hour": 13, "mark": "accent"}, {"weekday": "friday", "hour": 0, "mark": "accent"}]"#, #"{"period": "nominal"}"#)
+        #expect(week["annotations"] == (try JSONValue(json: #"{"friday 00": ["warm", "accent"], "monday 13": ["accent"]}"#)))
+        for (period, unit) in [("2026-12-16", "days"), ("2026-W51", "units"), ("2026", "units")] {
+            let strip = try await source("calendar.period-strip", #"[{"unit": "\#(period)"}]"#, #"{"period": "\#(period)"}"#)
+            #expect(strip["highlight"]?[unit] == .array([.string(period)]), "\(period)")
+        }
+        // In a list of one day the entries name none.
+        let entry = #"[{"date": "2026-12-16", "title": "A"}]"#
+        let one = try await source("calendar.agenda-list", entry, #"{"period": "2026-12-16"}"#)
+        #expect(one["entries"] == (try JSONValue(json: #"[{"title": "A"}]"#)))
+        let more = try await source("calendar.agenda-list", entry, #"{"period": {"first": "2026-12-16", "last": "2026-12-17"}}"#)
+        #expect(more["entries"] == (try JSONValue(json: #"[{"day": "2026-12-16", "title": "A"}]"#)))
+        let marks = try await source("clock.day-cycle", #"[{"start": "06:12", "label": "Sunrise"}]"#, "{}")
+        #expect(marks["marks"] == (try JSONValue(json: #"[{"time": "06:12", "label": "Sunrise"}]"#)) && marks["spans"] == nil)
     }
 
     @Test func coloursKeepEveryBit() {

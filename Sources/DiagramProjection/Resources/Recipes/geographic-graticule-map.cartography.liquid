@@ -1,0 +1,41 @@
+{%- comment -%}
+geography/map/geographic-graticule-map → Swift-Cartography.
+The named lines are paths in a colour of their own; a name stands above its line, or beside a meridian.
+The map has its own light colours, whatever the theme.
+{%- endcomment -%}
+{%- assign aside = -140 -%}
+{%- assign up = 45 -%}
+{%- if parameters.projection == "orthographic" %}{% assign aside = -45 %}{% endif -%}
+{%- comment -%} The engine writes a name to the right of its place, so the place is seven points above the line. {%- endcomment -%}
+{%- assign wide = parameters.width | divided_by: 350.0 -%}
+{%- assign lift = parameters.height | divided_by: 175.0 | at_most: wide -%}
+{%- assign lift = 7 | divided_by: lift -%}
+{
+  "schemaVersion": 1,
+  "preset": {"id": "S11", "version": 1},
+  "subject": {"kind": "world"},
+{%- case parameters.projection %}
+{%- when "orthographic" %}
+  "extent": {"kind": "hemisphere", "center": [0, 20]},
+  "projection": {"kind": "orthographic", "center": [0, 20]},
+{%- when "equirectangular" %}
+  "extent": {"kind": "world"},
+  "projection": {"kind": "equirectangular", "centralMeridian": 0},
+{%- else %}
+  "extent": {"kind": "world"},
+  "projection": {"kind": "equalEarth", "centralMeridian": 0},
+{%- endcase %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "lines", "source": {"kind": "input", "id": "lines"}, "portrayal": "line", "style": {"stroke": "#8A1F2D", "strokeWidth": 1.5}, "legend": {"mode": "hidden"}}{% if parameters.showLabels %},
+    {"id": "names", "source": {"kind": "input", "id": "names"}, "portrayal": "point", "style": {"fill": "none", "stroke": "none"}, "legend": {"mode": "hidden"}}{% endif %}
+  ],
+  "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}", "density": "high"},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {{ parameters.step }}, "latitudeStep": {{ parameters.step }}}, {"kind": "sphereOutline"}],
+  "inputs": {
+    "lines": [{% for row in data %}{"id": "line-{{ forloop.index0 }}", "geometry": {"type": "path", "edge": "greatCircle", "coordinates": [{% if row.axis == "parallel" %}{% for step in (0..90) %}[{{ step | times: 4 | minus: 180 }}, {{ row.degrees }}]{% unless forloop.last %}, {% endunless %}{% endfor %}{% else %}{% for step in (0..45) %}[{{ row.degrees }}, {{ step | times: 4 | minus: 90 }}]{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}]}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if parameters.showLabels %},
+    "names": [{% for row in data %}{"id": "name-{{ forloop.index0 }}", "geometry": {"type": "point", "coordinate": {% if row.axis == "parallel" %}[{{ aside }}, {{ row.degrees | plus: lift | at_most: 89 }}]{% else %}[{{ row.degrees }}, {{ up }}]{% endif %}}, "label": {{ row.label | to_json }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}
+  }
+}

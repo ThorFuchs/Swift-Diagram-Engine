@@ -1,0 +1,18 @@
+{%- comment -%}
+graphs/workflow/process-chain → Graphviz dot.
+{%- endcomment -%}
+digraph {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=box, style=rounded]
+{%- assign names = data | map: "step" %}
+{%- for row in data %}
+    {%- capture label %}{{ row.step }}{% if parameters.showOwner and row.owner %}
+({{ row.owner }}){% endif %}{% endcapture %}
+    n{{ forloop.index0 }} [label={{ label | dot_string }}]
+{%- endfor %}
+{%- for row in data %}
+    {%- for before in row.after %}
+    {{ before | alias: "n", names }} -> {{ row.step | alias: "n", names }}
+    {%- endfor %}
+{%- endfor %}
+}

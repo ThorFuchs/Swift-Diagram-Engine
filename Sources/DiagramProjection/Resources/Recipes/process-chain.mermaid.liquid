@@ -1,0 +1,13 @@
+{%- comment -%}
+graphs/workflow/process-chain → Mermaid flowchart. Steps get short ids; their names are labels.
+{%- endcomment -%}
+{%- assign names = data | map: "step" -%}
+flowchart {% if parameters.direction == "right" %}LR{% else %}TD{% endif %}
+{%- for row in data %}
+    n{{ forloop.index0 }}["{{ row.step | mermaid_text }}{% if parameters.showOwner and row.owner %}<br/>({{ row.owner | mermaid_text }}){% endif %}"]
+{%- endfor %}
+{%- for row in data %}
+    {%- for before in row.after %}
+    {{ before | alias: "n", names }} --> {{ row.step | alias: "n", names }}
+    {%- endfor %}
+{%- endfor %}
