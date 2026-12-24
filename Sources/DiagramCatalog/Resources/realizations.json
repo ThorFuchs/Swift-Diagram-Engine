@@ -6175,7 +6175,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "keyed-measures/bar/faceted-category-column"
   },
   {
@@ -6289,7 +6289,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "keyed-measures/bar/pictorial-magnitude-bar"
   },
   {
@@ -6643,7 +6643,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "keyed-measures/polar-area/directional-frequency-rose"
   },
   {
@@ -6757,19 +6757,19 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "sample-populations/box/prepared-boxplot"
   },
   {
    "engine": "plot",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/density/beeswarm"
   },
   {
    "engine": "plot",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/density/bivariate-density-contours"
   },
   {
@@ -6795,6 +6795,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "sample-populations/density/overlapping-density-curves"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/density/raincloud-distribution"
   },
   {
    "engine": "plot",
@@ -6829,8 +6835,14 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "sample-populations/density/violin-density"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/density/weighted-density-contours"
   },
   {
    "engine": "echarts",
@@ -6901,7 +6913,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "sample-populations/estimate-interval/forest-effect-interval"
   },
   {
@@ -6913,7 +6925,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "sample-populations/estimate-interval/mean-error-band"
   },
   {
@@ -6925,19 +6937,31 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "sample-populations/estimate-interval/point-interval-estimate"
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/hexbin/bivariate-hexbin"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/hexbin/grouped-hexbin-overlap"
+  },
+  {
+   "engine": "plot",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/hexbin/hexbin-count"
   },
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/hexbin/hexbin-size"
   },
   {
@@ -7051,7 +7075,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "sample-populations/histogram/repeated-histograms"
   },
   {
@@ -7153,8 +7177,14 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/stem-and-leaf/stem-and-leaf"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm"
   },
   {
    "engine": "plot",
@@ -7231,7 +7261,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "multivariate-observations/regression/regression-interval-scatter"
   },
   {
@@ -7255,7 +7285,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "multivariate-observations/regression/stratified-regression"
   },
   {
@@ -7267,7 +7297,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "multivariate-observations/scatter/bounded-observation-zones"
   },
   {
@@ -7303,7 +7333,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "multivariate-observations/scatter/faceted-scatter"
   },
   {
@@ -7339,7 +7369,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "multivariate-observations/scatter/polar-position-scatter"
   },
   {
@@ -7423,7 +7453,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "multivariate-observations/scatter/text-scatter"
   },
   {
@@ -7463,6 +7493,12 @@
    "type": "multivariate-observations/scatter/xy-scatter"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "multivariate-observations/scatter-matrix/scatterplot-matrix"
+  },
+  {
    "engine": "vega-lite",
    "examples": 1,
    "route": "example",
@@ -7543,7 +7579,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/area/faceted-area-series"
   },
   {
@@ -7621,7 +7657,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/area/wiggle-streamgraph"
   },
   {
@@ -7669,7 +7705,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/bar/consecutive-period-change"
   },
   {
@@ -7687,7 +7723,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/bar/radial-seasonal-bars"
   },
   {
@@ -7747,7 +7783,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/difference/forecast-interval-bands"
   },
   {
@@ -7765,7 +7801,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/difference/interval-range-series"
   },
   {
@@ -7843,7 +7879,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/funnel/ordered-stage-funnel"
   },
   {
@@ -7861,13 +7897,13 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/funnel/stage-funnel-comparison"
   },
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/horizon/folded-horizon-series"
   },
   {
@@ -7921,7 +7957,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/line/faceted-series"
   },
   {
@@ -8083,7 +8119,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-series/line/weighted-series-path"
   },
   {
@@ -8151,6 +8187,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-series/rank-frames/ranked-bar-sequence"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/sequence-logo/frequency-sequence-logo"
   },
   {
    "engine": "chart-graphics",
@@ -8419,7 +8461,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-grids/matrix-of-views/matrix-of-views"
   },
   {
@@ -8461,7 +8503,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "indexed-grids/seat-grid/seat-grid"
   },
   {
@@ -8493,6 +8535,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/categorical-flow/prepared-parallel-sets"
   },
   {
    "engine": "mermaid",
@@ -8565,6 +8613,12 @@
    "examples": 6,
    "route": "recipe",
    "type": "role-structured/sequence/sequence-interaction"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/set-intersections/upset-intersections"
   },
   {
    "engine": "mermaid",
@@ -8875,7 +8929,7 @@
   {
    "engine": "echarts",
    "examples": 5,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/flow-network/prepared-sankey"
   },
   {
@@ -8977,7 +9031,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "graphs/network/positioned-network"
   },
   {
@@ -9031,7 +9085,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "graphs/schematic-route/positioned-routes"
   },
   {
@@ -9155,6 +9209,12 @@
    "type": "graphs/workflow/swimlane-process"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/choropleth/bivariate-region-choropleth"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
@@ -9163,7 +9223,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/choropleth/region-choropleth"
   },
   {
@@ -9174,9 +9234,51 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-density/geographic-density-contours"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-density/geographic-hexbin"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-extent/geographic-bounding-boxes"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-field/geographic-grid-contours"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-field/geographic-grid-raster"
+  },
+  {
+   "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/geo-tessellation/projected-voronoi-map"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-vector/geographic-valued-route"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-vector/geographic-vector-arrows"
   },
   {
    "engine": "plot",
@@ -9227,15 +9329,21 @@
    "type": "geography/map/geographic-place-outline"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/map/geographic-point-map"
+  },
+  {
    "engine": "cartography",
    "examples": 5,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-point-map"
   },
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/map/geographic-route-line"
   },
   {
@@ -9247,7 +9355,7 @@
   {
    "engine": "cartography",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-route-line"
   },
   {
@@ -9271,13 +9379,13 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/symbol-map/geographic-spike-map"
   },
   {
    "engine": "plot",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/symbol-map/proportional-symbol-map"
   },
   {
@@ -9289,7 +9397,7 @@
   {
    "engine": "plot",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "fields/contour/sampled-contours"
   },
   {
@@ -9337,7 +9445,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "fields/planar-path/planar-route-paths"
   },
   {
@@ -9355,7 +9463,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "fields/tessellation/delaunay-neighborhood"
   },
   {
@@ -9373,7 +9481,7 @@
   {
    "engine": "plot",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "fields/tessellation/planar-voronoi"
   },
   {
@@ -9397,7 +9505,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "fields/tile-map/tile-grid-map"
   },
   {

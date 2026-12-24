@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-24
 
 - Mermaid, PlantUML and Graphviz read `DiagramStyle.parts` of DiagramKit 0.3.3:
   fonts, colors, lines and corners for nodes, edges, edge labels, groups, notes,
@@ -13,7 +13,7 @@
   (theme). It names no engine; `Projector.project(_:engine:)` draws the same
   document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
   The existing inputs stay valid and draw the same.
-- The catalogue says what every data field and parameter of its 213 specimens
+- The catalogue says what every data field and parameter of its 241 specimens
   means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
   `Specimen.Parameters.options` and `presentation`.
 - `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
@@ -39,8 +39,7 @@
   others. `Catalog.checkSemantics` takes the view's parameters for rules that
   relate settings to the data. `DataRole.Kind` has a new case `color`.
 - A histogram draws from supplied bins with Vega-Lite, ECharts and Observable
-  Plot (`prebinned-frequency`), so 36 types draw from a document. The bars stand
-  between the edges of their bins on a numeric axis. Bins that overlap, leave a
+  Plot (`prebinned-frequency`). The bars stand between the edges of their bins on a numeric axis. Bins that overlap, leave a
   gap or differ in width are refused, because their counts don't compare.
 - Recipes can turn `#RRGGBB` into components with the `srgb` filter.
 - Seven types of order and structure take data: control flow, state transition,
@@ -60,12 +59,47 @@
 - Recipes for text languages have the filters `mermaid_text`, `mermaid_c4_text`,
   `plantuml_text` and `dot_string`, which keep names from being read as syntax, and `alias`,
   `endpoints` and `outline` for ids, links and trees.
+- Fourteen maps take data (16 recipes): regions coloured by one value or by two
+  classes, points, routes, routes with values, spikes, circles, arrows, density
+  contours, hexagons, boxes, grids as cells or contours, and nearest-site areas.
+  Observable Plot draws all of them; Swift-Cartography draws points and routes
+  over Natural Earth's coasts and borders. Shapes come as GeoJSON on WGS 84 and
+  `context.outlines` adds land below the data: nothing is looked up. A map frames
+  its data, also across the 180th meridian, or shows the world, in an equal-area,
+  equirectangular or orthographic projection.
+- The rules of maps are checked: rings that are open, cross themselves or cross
+  the 180th meridian, holes outside their shape, missing cells of a grid, route
+  points that repeat or lie opposite each other, and others.
+- Sixteen statistical types take data, drawn by Observable Plot: beeswarm, two
+  density contours, four hexbins, stem and leaf, hypothetical outcomes, two
+  regressions, streamgraph, horizon chart, sampled contours, Delaunay neighbours
+  and Voronoi areas. Their rules are checked too: a line needs two values of x, a
+  stream every layer at every x, folds have to reach the largest deviation, and
+  distances need one unit for x and y.
+- Six types that need a layout of their own take plain data: Sankey diagrams (drawn
+  by ECharts), parallel sets, UpSet matrices, rainclouds, scatterplot matrices and
+  sequence logos. They no longer ask for prepared coordinates, densities or
+  quartiles. New rules: a flow has no way back and is conserved in the middle, a
+  path keeps its weight, combinations are complete and distinct, and the shares at
+  a position add up to one.
+- Recipes have the filters `density`, `quantile` and `letter`, which outlines a
+  capital letter to fill a box.
+- Recipes for maps have the filters `geo_frame`, `geo_features`, `geo_boxes`,
+  `geo_cells`, `geo_extent`, `mix` and `sqrt`.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 - Swift-Chart-Graphics 0.1 (`swift-charts`, 133 chart types) and
   Swift-Graph-Graphics 0.1 (`graph`: indented, tidy and radial trees, mind maps)
-  are linked on macOS and iOS. 105 of the charts and all four trees draw from a
-  document, so 175 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
-  takes exactly that version.
+  are linked on macOS and iOS. All of these charts and trees draw from a document;
+  with the maps and the statistical types, 239 types do. Swift-Styles 0.1.1 is
+  required: Swift-Chart-Graphics takes exactly that version.
+- 28 types that only Swift-Chart-Graphics draws have a contract now, among them
+  prepared box plots and violins, forest plots, mean and forecast bands, faceted
+  charts, funnels, radial seasonal bars, a seat grid, positioned networks and
+  routes, and tile grid maps. Their rules are
+  checked before a projection.
+- `Specimen.selector` may name a profile whose id differs from the specimen's:
+  `group-interval-estimate` and `direction-bin-rose` are the second placements of
+  `point-interval-estimate` and `directional-frequency-rose`.
 
 ## 0.7.0 — 2026-12-23
 

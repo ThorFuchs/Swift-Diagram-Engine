@@ -1,0 +1,56 @@
+{%- comment -%}
+geography/symbol-map/geographic-spike-map → Observable Plot (Swift-Plot specification).
+One spike per place, as long as its value; the longest has a fifth of the height. The names stand below.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign projection = parameters.projection -%}
+{%- assign lon = frame.lon -%}
+{%- assign lat = 0 -%}
+{%- if projection == "orthographic" -%}
+  {%- comment -%} A hair off, because a cell whose corner is a pole exactly on the horizon would fill the globe. {%- endcomment -%}
+  {%- assign lat = frame.lat | plus: 0.001 -%}
+{%- elsif projection == "equal-area" and world == false -%}
+  {%- assign projection = "azimuthal-equal-area" -%}
+  {%- assign lat = frame.lat -%}
+{%- else -%}
+  {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+  {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- endif -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 20 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], {% comment %} Room for spikes that reach above the northernmost place. {% endcomment -%}
+  {%- assign longest = data | map: "value" | sort | last | at_least: 0.000001 -%}
+  {%- assign rise = frame.north | minus: frame.south -%}
+  {%- assign above = 4 -%}
+  {%- for row in data -%}
+    {%- assign below = frame.north | minus: row.lat | divided_by: rise | times: parameters.height | times: 0.7 -%}
+    {%- assign reach = row.value | times: 0.2 | divided_by: longest | times: parameters.height | minus: below | round -%}
+    {%- assign above = above | at_least: reach -%}
+  {%- endfor -%}
+  "inset": 4, "insetTop": {{ above }}, "insetBottom": 16,
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  "length": {"type": "linear", "domain": [0, {{ data | map: "value" | sort | last | at_least: 0.000001 }}], "range": [0, {{ parameters.height | divided_by: 5 }}]},
+  {% if parameters.showLegend %}"caption": {% capture text %}Longest spike: {{ data | map: "value" | sort | last }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},{% endif %}
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {"mark": "spike", "data": {{ data | sort: "lat" | reverse | to_json }}, "options": {"x": "lon", "y": "lat", "length": "value", "stroke": {{ accent | to_json }}, "strokeWidth": 1.5, "fill": {{ accent | to_json }}, "fillOpacity": 0.3}},
+    {%- if parameters.showLabels %}
+    {"mark": "text", "data": {{ data | where: "label" | to_json }}, "options": {"x": "lon", "y": "lat", "text": "label", "lineAnchor": "top", "dy": 5, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16}},
+    {%- endif %}
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

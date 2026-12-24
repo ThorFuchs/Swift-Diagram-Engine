@@ -1,0 +1,112 @@
+schemaVersion: 0.1.0
+id: polar-position-scatter
+group: multivariate-observations
+family: scatter
+name: Polar Position Scatter
+status: draft
+semantics:
+  purpose: Show observations by direction and distance from a centre.
+  relations:
+  - One row is one observation.
+  - The distance from the centre is the radius, not its area.
+  recommendWhen:
+  - Direction and distance were observed.
+  avoidWhen:
+  - The angle is only a category.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - angle
+      - radius
+      properties:
+        angle:
+          type: number
+          description: The direction in degrees.
+          minimum: 0
+          exclusiveMaximum: 360
+        radius:
+          type: number
+          description: The distance from the centre.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - zero
+    - direction
+    properties:
+      zero:
+        type: string
+        description: Where the angle 0 points.
+        enum:
+        - north
+        - east
+        - south
+        - west
+      direction:
+        type: string
+        description: In which direction the angles grow.
+        enum:
+        - clockwise
+        - counterclockwise
+  constraints: []
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: multivariate-observations
+  domainPolicy: cyclic
+  normalizedWire: List<Record<angle, radius>>
+  requiredRoles:
+  - angle
+  - radius
+  reason: A direction and a distance.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: polar-position-scatter
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - angle: 12
+    radius: 3.1
+  - angle: 38
+    radius: 4.4
+  - angle: 51
+    radius: 5.2
+  - angle: 64
+    radius: 4.9
+  - angle: 77
+    radius: 6.3
+  - angle: 83
+    radius: 5.8
+  - angle: 118
+    radius: 2.7
+  - angle: 196
+    radius: 3.6
+  - angle: 243
+    radius: 1.9
+  - angle: 301
+    radius: 2.2
+  - angle: 334
+    radius: 2.9
+  context:
+    zero: north
+    direction: clockwise
+  parameters: {}
+  notes:
+  - Illustrative finds around a well, in metres.

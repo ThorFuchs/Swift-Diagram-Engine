@@ -1,0 +1,108 @@
+schemaVersion: 0.1.0
+id: ordered-stage-funnel
+group: indexed-series
+family: funnel
+name: Ordered Stage Funnel
+status: draft
+semantics:
+  purpose: Show how much is left at each stage of a process.
+  relations:
+  - One row is one stage.
+  - The width of a stage is its value; no rate is computed.
+  recommendWhen:
+  - Every stage is a part of the one before.
+  avoidWhen:
+  - The stages have no order; use columns.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - stage
+      - value
+      properties:
+        stage:
+          type: string
+          description: The stage.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        value:
+          type: number
+          description: How much reaches it.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - order
+    - unit
+    properties:
+      order:
+        type: array
+        description: The stages from first to last.
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+      unit:
+        type: string
+        description: What is measured, with its unit.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - A stage occurs once.
+  - Every stage is in the declared order, and every declared stage has a row.
+  - At least one value is above zero.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: finite-order
+  normalizedWire: List<Record<stage, value>>
+  requiredRoles:
+  - stage
+  - value
+  reason: A measure keyed by ordered stages.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: ordered-stage-funnel
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - stage: Visited
+    value: 1200
+  - stage: Tried
+    value: 640
+  - stage: Ordered
+    value: 210
+  - stage: Came back
+    value: 95
+  context:
+    order:
+    - Visited
+    - Tried
+    - Ordered
+    - Came back
+    unit: people
+  parameters: {}
+  notes:
+  - Illustrative values.

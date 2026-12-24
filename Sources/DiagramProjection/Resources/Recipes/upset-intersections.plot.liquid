@@ -1,0 +1,87 @@
+{%- comment -%}
+role-structured/set-intersections/upset-intersections → Observable Plot (Swift-Plot specification).
+Counts as bars above a matrix of sets and combinations, in one plane of points: a column is one combination, a filled dot a
+set it belongs to. The sets stand in order of appearance; beside the names, a bar gives the size of a set.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign sets = data | map: "set" | uniq -%}
+{%- assign columns = data | where: "set", sets.first -%}
+{%- if parameters.sortByCount %}{% assign columns = columns | reverse | sort: "count" | reverse %}{% endif -%}
+{%- assign highest = data | map: "count" | sort | last | at_least: 1 | times: 1.0 -%}
+{%- assign plane = parameters.height | minus: 20 | at_least: 1 -%}
+{%- assign longest = 0 -%}
+{%- for set in sets -%}
+  {%- assign longest = set | size | at_least: longest -%}
+{%- endfor -%}
+{%- assign third = parameters.width | divided_by: 3 -%}
+{%- assign names = longest | times: style.fontSize | times: 0.62 | plus: 20 | ceil | at_most: third -%}
+{%- assign panel = 0 -%}
+{%- if parameters.showMarginalTotals %}{% assign panel = parameters.width | divided_by: 6 | at_most: 100 %}{% endif -%}
+{%- assign left = names | plus: panel -%}
+{%- assign wide = parameters.width | minus: left | minus: 12.0 | divided_by: columns.size | at_most: 56 -%}
+{%- assign tall = plane | times: 0.5 | divided_by: sets.size | at_most: 28 -%}
+{%- assign matrix = sets.size | times: tall -%}
+{%- assign matrix = plane | minus: 4 | minus: matrix -%}
+{%- assign floor = matrix | minus: 8 -%}
+{%- assign rise = floor | minus: 20 | at_least: 1 -%}
+{%- assign radius = wide | at_most: tall | divided_by: 2 | minus: 1.5 | at_least: 0.5 | at_most: parameters.dotRadius -%}
+{%- assign fits = highest | round | append: "" | size | times: style.fontSize | times: 0.62 -%}
+{%- assign em = names | minus: 14.0 | divided_by: style.fontSize | round: 2 -%}
+{%- assign comma = "" -%}
+{%- capture bars -%}
+[{%- for column in columns -%}
+  {%- assign x = forloop.index0 | plus: 0.5 | times: wide | plus: left -%}
+  {%- assign half = wide | times: 0.36 -%}
+  {{ comma }}{"x": {{ x }}, "from": {{ x | minus: half }}, "to": {{ x | plus: half }}, "top": {{ column.count | divided_by: highest | times: rise | times: -1 | plus: floor }}, "count": {{ column.count }}}{% assign comma = ", " %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign comma = "" -%}
+{%- capture dots -%}
+[{%- for column in columns -%}
+  {%- assign x = forloop.index0 | plus: 0.5 | times: wide | plus: left -%}
+  {%- assign own = data | where: "intersection", column.intersection -%}
+  {%- for set in sets -%}
+    {%- assign row = own | where: "set", set | first -%}
+    {{ comma }}{"x": {{ x }}, "y": {{ forloop.index0 | plus: 0.5 | times: tall | plus: matrix }}, "column": {{ forloop.parentloop.index0 }}, "in": {% if row.included == 1 %}true, "out": false{% else %}false, "out": true{% endif %}}{% assign comma = ", " %}
+  {%- endfor -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign largest = 1.0 -%}
+{%- for set in sets -%}
+  {%- assign size = data | where: "set", set | where: "included", 1 | map: "count" | sum -%}
+  {%- assign largest = size | at_least: largest -%}
+{%- endfor -%}
+{%- assign comma = "" -%}
+{%- capture lines -%}
+[{%- for set in sets -%}
+  {%- assign size = data | where: "set", set | where: "included", 1 | map: "count" | sum -%}
+  {%- assign y = forloop.index0 | plus: 0.5 | times: tall | plus: matrix -%}
+  {%- assign half = tall | times: 0.3 -%}
+  {%- assign edge = panel | minus: 4 -%}
+  {%- assign length = panel | minus: 44 | at_least: 4 | times: size | divided_by: largest -%}
+  {{ comma }}{"set": {{ set | to_json }}, "y": {{ y }}, "upper": {{ y | minus: half }}, "lower": {{ y | plus: half }}, "to": {{ edge }}, "from": {{ edge | minus: length }}, "size": {{ size }}, "name": {{ left | minus: 10 }}}{% assign comma = ", " %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: 20 | at_least: 1 }},
+  "marginTop": 0, "marginBottom": 0, "marginLeft": 0, "marginRight": 0,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0, {{ parameters.width }}]},
+  "y": {"axis": null, "domain": [{{ plane }}, 0]},
+  "caption": {% capture text %}Bars: {{ context.unit }}, from {{ context.universe }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "rect", "data": {{ bars }}, "options": {"x1": "from", "x2": "to", "y1": "top", "y2": {{ floor }}, "fill": {{ accent | to_json }}}},{% if fits < wide %}
+    {"mark": "text", "data": {{ bars }}, "options": {"x": "x", "y": "top", "text": "count", "lineAnchor": "bottom", "dy": -4, "fill": {{ style.labelColor | to_json }}}},{% endif %}
+    {"mark": "ruleY", "data": [{{ floor }}], "options": {"x1": {{ left }}, "x2": {{ columns.size | times: wide | plus: left }}, "stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}},
+    {"mark": "dot", "data": {{ dots }}, "options": {"filter": "out", "x": "x", "y": "y", "r": {{ radius }}, "fill": {{ style.background | mix: style.labelColor, 0.18 | to_json }}}},
+    {"mark": "line", "data": {{ dots }}, "options": {"filter": "in", "x": "x", "y": "y", "z": "column", "stroke": {{ accent | to_json }}, "strokeWidth": 2}},
+    {"mark": "dot", "data": {{ dots }}, "options": {"filter": "in", "x": "x", "y": "y", "r": {{ radius }}, "fill": {{ accent | to_json }}}},{% if parameters.showMarginalTotals %}
+    {"mark": "rect", "data": {{ lines }}, "options": {"x1": "from", "x2": "to", "y1": "upper", "y2": "lower", "fill": {{ style.labelColor | to_json }}, "fillOpacity": 0.45}},
+    {"mark": "text", "data": {{ lines }}, "options": {"x": "from", "y": "y", "text": "size", "textAnchor": "end", "dx": -4, "fill": {{ style.labelColor | to_json }}}},{% endif %}
+    {"mark": "text", "data": {{ lines }}, "options": {"x": "name", "y": "y", "text": "set", "textAnchor": "end", "lineWidth": {{ em }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}}}
+  ]
+}

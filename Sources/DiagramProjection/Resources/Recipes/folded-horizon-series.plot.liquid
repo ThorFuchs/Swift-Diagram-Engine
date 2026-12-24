@@ -1,0 +1,42 @@
+{%- comment -%}
+indexed-series/horizon/folded-horizon-series → Observable Plot (Swift-Plot specification).
+Each fold draws the whole curve, shifted down by the folds below it and cut off at the frame, so the edges are exact
+between the values too. Deviations below the reference point up in the second palette colour.
+{%- endcomment -%}
+{%- assign values = data | map: "value" | sort -%}
+{%- assign low = values | first | abs -%}
+{%- assign reach = values | last | abs | at_least: low | at_least: 0.000001 -%}
+{%- assign fold = reach | divided_by: 1.0 | divided_by: parameters.bandCount -%}
+{%- if parameters.bandWidth %}{% assign fold = parameters.bandWidth %}{% endif -%}
+{%- assign rows = data | sort: "x" -%}
+{%- assign places = rows | map: "x" -%}
+{%- comment -%} Few places get a tick each; whole numbers such as years get no thousands separator. {%- endcomment -%}
+{%- assign whole = true -%}
+{%- for place in places -%}
+  {%- assign floor = place | floor -%}
+  {%- if floor != place %}{% assign whole = false %}{% endif -%}
+{%- endfor -%}
+{%- assign positive = style.palette[0] -%}
+{%- assign negative = style.palette[1] | default: style.labelColor -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 58 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 8, "marginBottom": 40, "marginLeft": 24, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"label": {{ context.xUnit | to_json }}{% if whole %}, "tickFormat": "d"{% endif %}{% if places.size <= 12 %}, "ticks": {{ places | to_json }}{% endif %}},
+  "y": {"axis": null, "domain": [0, {{ fold }}]},
+  {% if parameters.showLegend %}"caption": {% capture text %}One fold: {{ fold | round: 3 }} {{ context.unit }}. Zero: {{ context.reference }}.{% endcapture %}{{ text | truncate: letters, "…" | to_json }},{% endif %}
+  "color": {"type": "categorical", "domain": ["above", "below"], "range": [{{ positive | to_json }}, {{ negative | to_json }}], "legend": {{ parameters.showLegend }}},
+  "marks": [
+    {%- for band in (1..parameters.bandCount) %}
+    {%- assign share = band | times: 1.0 | divided_by: parameters.bandCount -%}
+    {%- assign below = band | minus: 1 | times: fold %}
+    {"mark": "areaY", "data": [{% for row in rows %}{"x": {{ row.x }}, "y": {{ row.value | minus: below }}}{% unless forloop.last %}, {% endunless %}{% endfor %}], "options": {"x": "x", "y": "y", "clip": true, "fill": {{ style.background | mix: positive, share | to_json }}}},
+    {"mark": "areaY", "data": [{% for row in rows %}{"x": {{ row.x }}, "y": {{ 0 | minus: row.value | minus: below }}}{% unless forloop.last %}, {% endunless %}{% endfor %}], "options": {"x": "x", "y": "y", "clip": true, "fill": {{ style.background | mix: negative, share | to_json }}}},
+    {%- endfor %}
+    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}

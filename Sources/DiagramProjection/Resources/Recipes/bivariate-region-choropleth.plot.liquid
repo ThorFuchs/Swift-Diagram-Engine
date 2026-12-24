@@ -1,0 +1,70 @@
+{%- comment -%}
+geography/choropleth/bivariate-region-choropleth → Observable Plot (Swift-Plot specification).
+Four colours: the first two palette colours for one high class each, their mix, darker or lighter than both,
+for two, and a neutral one for none. The legend names both classes of every colour.
+{%- endcomment -%}
+{%- assign legend = parameters.showLegend -%}
+{%- assign first = style.palette[0] -%}
+{%- assign second = style.palette[1] | default: style.labelColor -%}
+{%- assign both = first | mix: second, 0.5 | mix: style.labelColor, 0.45 -%}
+{%- assign none = style.background | mix: style.labelColor, 0.12 -%}
+{%- assign separator = "" -%}
+{%- capture a0 %}{{ context.classA.name }} {{ context.classA.low }}{% endcapture -%}
+{%- capture a1 %}{{ context.classA.name }} {{ context.classA.high }}{% endcapture -%}
+{%- capture b0 %}{{ context.classB.name }} {{ context.classB.low }}{% endcapture -%}
+{%- capture b1 %}{{ context.classB.name }} {{ context.classB.high }}{% endcapture -%}
+{%- capture names %}{{ a0 }} · {{ b0 }}{{ separator }}{{ a0 }} · {{ b1 }}{{ separator }}{{ a1 }} · {{ b0 }}{{ separator }}{{ a1 }} · {{ b1 }}{% endcapture -%}
+{%- assign names = names | split: separator -%}
+{%- capture colors %}[{{ none | to_json }}, {{ second | to_json }}, {{ first | to_json }}, {{ both | to_json }}]{% endcapture -%}
+{%- capture classes -%}
+[{%- for row in data -%}{%- assign class = row.a | times: 2 | plus: row.b -%}{{ names[class] | to_json }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}]
+{%- endcapture -%}
+{%- assign shapes = data | geo_features -%}
+{%- comment -%} Swift-Plot wraps the legend at the width, 33 pt per row; 0.6 em per character. {%- endcomment -%}
+{%- assign legendRows = 1 -%}
+{%- assign used = 0 -%}
+{%- for name in names -%}
+  {%- assign item = name | size | times: style.fontSize | times: 0.6 | plus: 30 -%}
+  {%- assign used = used | plus: item -%}
+  {%- if used > parameters.width and forloop.first == false -%}
+    {%- assign legendRows = legendRows | plus: 1 -%}
+    {%- assign used = item -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign legendHeight = legendRows | times: 33 | plus: 5 -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign projection = parameters.projection -%}
+{%- assign lon = frame.lon -%}
+{%- assign lat = 0 -%}
+{%- if projection == "orthographic" -%}
+  {%- comment -%} A hair off, because a cell whose corner is a pole exactly on the horizon would fill the globe. {%- endcomment -%}
+  {%- assign lat = frame.lat | plus: 0.001 -%}
+{%- elsif projection == "equal-area" and world == false -%}
+  {%- assign projection = "azimuthal-equal-area" -%}
+  {%- assign lat = frame.lat -%}
+{%- else -%}
+  {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+  {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- endif -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if legend %}{{ parameters.height | minus: legendHeight | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], "inset": 4,
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ legend }}},
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {"mark": "geo", "data": {{ shapes | to_json }}, "options": {"fill": {{ classes }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1.5}},
+    {%- if parameters.showLabels %}
+    {"mark": "text", "data": {{ shapes.features | to_json }}, "transform": {"geoCentroid": {}}, "options": {"text": {{ data | map: "region" | to_json }}, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16}},
+    {%- endif %}
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

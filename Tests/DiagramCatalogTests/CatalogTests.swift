@@ -30,7 +30,7 @@ private let bundled = Result { try Catalog.bundled() }
         #expect(catalog.selectors.count == 307 + 2 + 52, "348 semantic + 13 auxiliary placements")
 
         #expect(catalog.engines.count == 10 + 1 + 3)
-        #expect(catalog.specimens.count == 143 + 2 + 25 + 43)
+        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28)
     }
 
     @Test func typographySpecimensAreTheirProfiles() throws {
@@ -111,7 +111,9 @@ private let bundled = Result { try Catalog.bundled() }
         for specimen in catalog.specimens {
             #expect(catalog.profile(specimen.selector) != nil, "\(specimen.id) → \(specimen.selector)")
             #expect(specimen.selector.model == specimen.binding.primaryModel, "\(specimen.id)")
-            #expect(specimen.selector.profile == specimen.id)
+            // The second placement of a profile id has a specimen id of its own.
+            let own = ["direction-bin-rose": "directional-frequency-rose", "group-interval-estimate": "point-interval-estimate"]
+            #expect(specimen.selector.profile == (own[specimen.id] ?? specimen.id))
         }
     }
 

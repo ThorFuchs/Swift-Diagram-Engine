@@ -48,6 +48,23 @@ a name may hold any character:
 | `endpoints` | every `source` and `target` of the rows once |
 | `outline` | the rows of a tree, each before its children, with its `depth` |
 
+A recipe for a map works on rows with `lon` and `lat`, with edges, or with a
+GeoJSON `geometry`:
+
+| Filter | Use |
+| --- | --- |
+| `geo_frame` | the part of the globe the rows cover: edges, centre, `corners`, `wide`, `crosses` |
+| `geo_features` | the rows as a GeoJSON feature collection, with every ring in the right direction |
+| `geo_boxes` | adds a `geometry` to rows with `west`, `south`, `east` and `north` |
+| `geo_cells: grid` | adds edges and centre to rows with `column` and `row` |
+| `geo_extent` | the box around the places |
+
+`mix: color, share` blends two colours, and `sqrt` turns an area into a radius.
+
+A list of numbers has two filters: `density: from, to, bandwidth` gives the rows `x` and
+`density` of a Gaussian estimate, and `quantile: share` the value below which that share lies.
+`letter: x0, x1, y0, y1` outlines a capital letter as a GeoJSON geometry that fills this box.
+
 In JSON sources, pass every value through `to_json`. It quotes and escapes, so a label with a
 quotation mark cannot break the source.
 

@@ -1,0 +1,121 @@
+schemaVersion: 0.1.0
+id: radial-seasonal-bars
+group: indexed-series
+family: bar
+name: Radial Seasonal Bars
+status: draft
+semantics:
+  purpose: Compare the phases of a cycle around a circle.
+  relations:
+  - One row is one phase.
+  - The length of a bar from the inner circle is the value.
+  - A phase without a row stays empty; it is not zero.
+  recommendWhen:
+  - The phases repeat, such as months or hours.
+  avoidWhen:
+  - Values are compared exactly; use columns.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 366
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - phase
+      - value
+      properties:
+        phase:
+          type: integer
+          description: The phase, such as the month.
+          minimum: -1000000000
+          maximum: 1000000000
+        value:
+          type: number
+          description: The value of the phase.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - cycle
+    - firstPhase
+    - unit
+    properties:
+      cycle:
+        type: integer
+        description: How many phases the cycle has.
+        minimum: 2
+        maximum: 366
+      firstPhase:
+        type: integer
+        description: The number of the first phase, drawn at the top.
+        minimum: -1000000000
+        maximum: 1000000000
+      unit:
+        type: string
+        description: What is measured, with its unit.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - A phase occurs once.
+  - Every phase lies within the declared cycle.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: cyclic
+  normalizedWire: List<Record<phase, value>>
+  requiredRoles:
+  - phase
+  - value
+  reason: A measure keyed by the phase of a cycle.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: radial-seasonal-bars
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - phase: 1
+    value: 42
+  - phase: 2
+    value: 38
+  - phase: 3
+    value: 44
+  - phase: 4
+    value: 48
+  - phase: 5
+    value: 66
+  - phase: 6
+    value: 74
+  - phase: 7
+    value: 80
+  - phase: 8
+    value: 72
+  - phase: 9
+    value: 53
+  - phase: 10
+    value: 50
+  - phase: 11
+    value: 49
+  - phase: 12
+    value: 47
+  context:
+    cycle: 12
+    firstPhase: 1
+    unit: mm of rain
+  parameters: {}
+  notes:
+  - Illustrative values.

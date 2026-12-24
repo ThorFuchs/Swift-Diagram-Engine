@@ -49,6 +49,13 @@ import Testing
         ])
     }
 
+    /// Without the field `first`, Liquid would write the row's first pair.
+    @Test func anOpenMatchHasNoSides() async throws {
+        let lines = try await source("tournament-bracket", "graphviz", data: #"[{"match": "Final"}, {"match": "Semi", "second": "B", "next": "Final"}]"#, context: "{}")
+        #expect(lines.filter { $0.contains("ALIGN") } == ["…", "…", "…", "B"].map { #"<TR><TD ALIGN="LEFT">\#($0)</TD></TR>"# })
+        #expect(try await source("tournament-bracket", "graphviz").contains(#"<TR><TD ALIGN="LEFT"><B>Otters</B></TD></TR>"#))
+    }
+
     @Test func aTransitionShowsTriggerConditionAndEffect() async throws {
         let lines = try await source("state-transition", "plantuml")
         #expect(lines.contains("s1 --> s2 : approve [two reviewers] / notify authors"))

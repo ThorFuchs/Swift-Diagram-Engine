@@ -1,0 +1,55 @@
+{%- comment -%}
+sample-populations/hexbin/grouped-hexbin-overlap → Observable Plot (Swift-Plot specification).
+Outlined hexagons per group whose area is the number of its observations; groups in order of appearance.
+{%- endcomment -%}
+{%- assign all = data | map: "x" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign all = data | map: "y" | sort -%}
+{%- assign y0 = all | first -%}
+{%- assign y1 = all | last -%}
+{%- assign pad = y1 | minus: y0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign y0 = y0 | minus: pad -%}
+{%- assign y1 = y1 | plus: pad -%}
+{%- assign yFar = y0 | abs | at_least: y1 -%}
+{%- assign names = data | map: "group" | uniq -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture colors -%}
+[{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share | to_json }}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- comment -%} Swift-Plot wraps the legend at the width, 33 pt per row; 0.6 em per character. {%- endcomment -%}
+{%- assign legendRows = 1 -%}
+{%- assign used = 0 -%}
+{%- for name in names -%}
+  {%- assign item = name | size | times: style.fontSize | times: 0.6 | plus: 30 -%}
+  {%- assign used = used | plus: item -%}
+  {%- if used > parameters.width and forloop.first == false -%}
+    {%- assign legendRows = legendRows | plus: 1 -%}
+    {%- assign used = item -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign legendHeight = legendRows | times: 33 | plus: 5 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: legendHeight | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.xUnit | to_json }}{% if xFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "y": {"domain": [{{ y0 }}, {{ y1 }}], "label": {{ context.yUnit | to_json }}{% if yFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "r": {"range": [0, {{ parameters.binWidth | divided_by: 2.0 }}]},
+  "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
+  "marks": [
+    {"mark": "dot", "data": {{ data | to_json }}, "transform": {"hexbin": {"r": "count"}}, "options": {"x": "x", "y": "y", "binWidth": {{ parameters.binWidth }}, "z": "group", "stroke": "group", "fill": "group", "fillOpacity": 0.15, "strokeWidth": 2, "symbol": "hexagon"}}
+  ]
+}

@@ -1,0 +1,251 @@
+id: geographic-bounding-boxes
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        place:
+          description: Bound identity
+          type: string
+          minLength: 1
+        west:
+          description: Minimum longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        south:
+          description: Minimum latitude
+          type: number
+          minimum: -90
+          maximum: 90
+        east:
+          description: Maximum longitude
+          type: number
+          minimum: -180
+          maximum: 180
+        north:
+          description: Maximum latitude
+          type: number
+          minimum: -90
+          maximum: 90
+      required:
+      - place
+      - west
+      - south
+      - east
+      - north
+  constraints:
+  - Each place appears once.
+  - West is less than east and south less than north; a box across the 180th meridian is given as two
+    places.
+  - Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th
+    meridian.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies places, shapes and values; no map data is looked up.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      coordinateSystem:
+        description: Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.
+        type: string
+        enum:
+        - WGS84
+      outlines:
+        description: Land or borders drawn below the data. Supply them; nothing is looked up.
+        type: array
+        minItems: 1
+        maxItems: 512
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - geometry
+          properties:
+            place:
+              description: What the shape is.
+              type: string
+              minLength: 1
+            geometry:
+              description: 'The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands.
+                Each polygon lists its outer ring first, then its holes.'
+              oneOf:
+              - type: object
+                additionalProperties: false
+                required:
+                - type
+                - coordinates
+                properties:
+                  type:
+                    const: Polygon
+                  coordinates:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: array
+                      minItems: 4
+                      items:
+                        type: array
+                        prefixItems:
+                        - type: number
+                          minimum: -180
+                          maximum: 180
+                        - type: number
+                          minimum: -90
+                          maximum: 90
+                        minItems: 2
+                        maxItems: 2
+              - type: object
+                additionalProperties: false
+                required:
+                - type
+                - coordinates
+                properties:
+                  type:
+                    const: MultiPolygon
+                  coordinates:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: array
+                      minItems: 1
+                      items:
+                        type: array
+                        minItems: 4
+                        items:
+                          type: array
+                          prefixItems:
+                          - type: number
+                            minimum: -180
+                            maximum: 180
+                          - type: number
+                            minimum: -90
+                            maximum: 90
+                          minItems: 2
+                          maxItems: 2
+    required:
+    - coordinateSystem
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+        description: Outer width in points.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 440
+        description: Outer height in points.
+      projection:
+        description: 'How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal
+          one around the data), a plain grid of degrees, or a view of the globe.'
+        type: string
+        enum:
+        - equal-area
+        - equirectangular
+        - orthographic
+        default: equal-area
+      extent:
+        description: Show the surroundings of the data, or the whole world.
+        type: string
+        enum:
+        - data
+        - world
+        default: data
+      showLabels:
+        description: Write the names above the boxes.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  data:
+  - place: Whale survey
+    west: -19.2
+    south: 65.9
+    east: -16.0
+    north: 67.0
+  - place: Glacier survey
+    west: -18.4
+    south: 63.8
+    east: -15.2
+    north: 64.8
+  - place: Bird survey
+    west: -24.8
+    south: 65.3
+    east: -21.6
+    north: 66.6
+  context:
+    coordinateSystem: WGS84
+    outlines:
+    - place: Iceland, simplified
+      geometry:
+        type: Polygon
+        coordinates:
+        - - - -24.3
+            - 65.6
+          - - -23.2
+            - 66.3
+          - - -22.4
+            - 66.4
+          - - -21.4
+            - 65.9
+          - - -21.6
+            - 65.4
+          - - -20.3
+            - 65.7
+          - - -20.2
+            - 66.1
+          - - -19.0
+            - 66.05
+          - - -18.3
+            - 66.1
+          - - -17.0
+            - 66.15
+          - - -16.2
+            - 66.5
+          - - -14.9
+            - 66.3
+          - - -14.6
+            - 65.7
+          - - -13.6
+            - 65.1
+          - - -14.6
+            - 64.4
+          - - -16.4
+            - 63.9
+          - - -18.0
+            - 63.5
+          - - -19.1
+            - 63.4
+          - - -20.3
+            - 63.6
+          - - -21.4
+            - 63.9
+          - - -22.6
+            - 63.85
+          - - -21.9
+            - 64.4
+          - - -23.8
+            - 64.8
+          - - -22.2
+            - 65.1
+          - - -22.4
+            - 65.5
+          - - -24.3
+            - 65.6
+  parameters: {}
+  plotCode: Plot.plot({projection:"equirectangular",marks:[Plot.sphere(),Plot.rect(data,{x1:"west",x2:"east",y1:"south",y2:"north",stroke:"place",fillOpacity:0,tip:true})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values; the outline is simplified.

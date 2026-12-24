@@ -24,6 +24,8 @@ block-layout	gap	layout	quantitative
 block-layout	label	dimension	nominal		
 block-layout	shape	dimension	nominal		
 block-layout	span	layout	quantitative		
+bounded-observation-zones	x	dimension	quantitative		
+bounded-observation-zones	y	measure	quantitative		
 c4-container	label	dimension	nominal		
 c4-container	source	dimension	nominal		
 c4-container	target	dimension	nominal		
@@ -150,6 +152,8 @@ concentric-ring-composition	value	measure	quantitative	unit
 connected-scatter	order	dimension	ordinal		
 connected-scatter	x	measure	quantitative	xUnit	
 connected-scatter	y	measure	quantitative	yUnit	
+consecutive-period-change	period	dimension	ordinal		
+consecutive-period-change	value	measure	quantitative	unit	
 continuous-grid-heatmap	value	measure	quantitative	valueUnit	
 continuous-grid-heatmap	x1	dimension	quantitative	xUnit	
 continuous-grid-heatmap	x2	dimension	quantitative	xUnit	
@@ -183,6 +187,9 @@ direct-color-grid	color	color
 direct-color-grid	column	dimension	nominal		columnOrder
 direct-color-grid	name	dimension	nominal		
 direct-color-grid	row	dimension	nominal		rowOrder
+direction-bin-rose	endDeg	dimension	quantitative		
+direction-bin-rose	startDeg	dimension	quantitative		
+direction-bin-rose	weight	measure	quantitative	unit	
 directional-frequency-rose	bearing	dimension	quantitative		
 directional-frequency-rose	count	measure	quantitative	weightUnit	
 directional-line-profile	bearing	dimension	quantitative		
@@ -212,11 +219,31 @@ entity-relationship	type	dimension	nominal
 entity-relationship-chen	attribute	dimension	nominal		
 entity-relationship-chen	kind	dimension	nominal		
 entity-relationship-chen	owner	dimension	nominal		
+faceted-area-series	panel	dimension	nominal		
+faceted-area-series	x	dimension	quantitative		
+faceted-area-series	y	measure	quantitative	unit	
+faceted-category-column	category	dimension	nominal		
+faceted-category-column	panel	dimension	nominal		
+faceted-category-column	value	measure	quantitative	unit	
+faceted-scatter	panel	dimension	nominal		panels
+faceted-scatter	x	dimension	quantitative		
+faceted-scatter	y	measure	quantitative		
+faceted-series	panel	dimension	nominal		
+faceted-series	x	dimension	quantitative		
+faceted-series	y	measure	quantitative	unit	
 folded-horizon-series	value	measure	quantitative	unit	
-folded-horizon-series	x	dimension	quantitative		
+folded-horizon-series	x	dimension	quantitative	xUnit	
 force-network	label	dimension	nominal		
 force-network	source	dimension	nominal		
 force-network	target	dimension	nominal		
+forecast-interval-bands	estimate	measure	quantitative	unit	
+forecast-interval-bands	lower	measure	quantitative	unit	
+forecast-interval-bands	upper	measure	quantitative	unit	
+forecast-interval-bands	x	dimension	quantitative		
+forest-effect-interval	estimate	measure	quantitative	unit	
+forest-effect-interval	groupID	dimension	nominal		
+forest-effect-interval	lower	measure	quantitative	unit	
+forest-effect-interval	upper	measure	quantitative	unit	
 frequency-sequence-logo	fraction	measure	quantitative		
 frequency-sequence-logo	position	dimension	ordinal		
 frequency-sequence-logo	symbol	dimension	nominal		alphabet
@@ -252,6 +279,7 @@ geographic-route-line	lat	geometry	quantitative
 geographic-route-line	lon	geometry	quantitative		
 geographic-route-line	order	dimension	ordinal		
 geographic-route-line	route	dimension	nominal		
+geographic-spike-map	label	dimension	nominal		
 geographic-spike-map	lat	geometry	quantitative		
 geographic-spike-map	lon	geometry	quantitative		
 geographic-spike-map	value	measure	quantitative	unit	
@@ -271,6 +299,10 @@ grid-choropleth	value	measure	quantitative	unit
 group-convex-hull	group	dimension	nominal		
 group-convex-hull	x	dimension	quantitative	xUnit	
 group-convex-hull	y	dimension	quantitative	yUnit	
+group-interval-estimate	estimate	measure	quantitative	unit	
+group-interval-estimate	groupID	dimension	nominal		
+group-interval-estimate	lower	measure	quantitative	unit	
+group-interval-estimate	upper	measure	quantitative	unit	
 grouped-column	category	dimension	nominal		categoryOrder
 grouped-column	segment	dimension	nominal		segmentOrder
 grouped-column	value	measure	quantitative	unit	
@@ -287,8 +319,8 @@ grouped-strip-with-summary	sample	dimension	nominal
 grouped-strip-with-summary	value	measure	quantitative	unit	
 hexbin-count	x	measure	quantitative	xUnit	
 hexbin-count	y	measure	quantitative	yUnit	
-hexbin-size	x	measure	quantitative	unit	
-hexbin-size	y	measure	quantitative	unit	
+hexbin-size	x	measure	quantitative	xUnit	
+hexbin-size	y	measure	quantitative	yUnit	
 horizontal-ranked-bar	category	dimension	nominal		categoryOrder
 horizontal-ranked-bar	value	measure	quantitative	unit	
 horizontal-stacked-composition	category	dimension	nominal		
@@ -311,6 +343,9 @@ indented-tree	label	dimension	nominal
 indented-tree	node	dimension	nominal		
 indented-tree	parent	dimension	nominal		
 indented-tree	row	layout	ordinal		
+interval-range-series	lower	measure	quantitative	unit	
+interval-range-series	upper	measure	quantitative	unit	
+interval-range-series	x	dimension	quantitative		
 interval-timeline	end	dimension	temporal		
 interval-timeline	label	dimension	nominal		
 interval-timeline	start	dimension	temporal		
@@ -340,6 +375,13 @@ marimekko	x1	layout	quantitative
 marimekko	x2	layout	quantitative		
 marimekko	y1	layout	quantitative		
 marimekko	y2	layout	quantitative		
+matrix-of-views	column	dimension	nominal		
+matrix-of-views	row	dimension	nominal		
+matrix-of-views	values	measure	quantitative		
+mean-error-band	estimate	measure	quantitative	unit	
+mean-error-band	lower	measure	quantitative	unit	
+mean-error-band	upper	measure	quantitative	unit	
+mean-error-band	x	dimension	quantitative		
 mindmap	label	dimension	nominal		
 mindmap	node	dimension	nominal		
 mindmap	parent	dimension	nominal		
@@ -366,6 +408,8 @@ ordered-signal-ridgeline	amplitude	measure	quantitative	amplitudeUnit
 ordered-signal-ridgeline	lane	dimension	ordinal		
 ordered-signal-ridgeline	position	dimension	quantitative	positionUnit	
 ordered-signal-ridgeline	profile	dimension	nominal		
+ordered-stage-funnel	stage	dimension	ordinal		order
+ordered-stage-funnel	value	measure	quantitative	unit	
 ordinal-bubble-matrix	column	dimension	nominal		
 ordinal-bubble-matrix	magnitude	measure	quantitative	unit	
 ordinal-bubble-matrix	row	dimension	nominal		
@@ -399,6 +443,12 @@ paired-displacement-arrows	y2	measure	quantitative	yUnit
 parallel-coordinate-profile	axis	dimension	ordinal		
 parallel-coordinate-profile	entity	dimension	nominal		
 parallel-coordinate-profile	normalized	measure	quantitative		
+pictorial-magnitude-bar	category	dimension	nominal		
+pictorial-magnitude-bar	value	measure	quantitative	unit	
+planar-route-paths	route	dimension	nominal		
+planar-route-paths	sequence	dimension	ordinal		
+planar-route-paths	x	geometry	quantitative		
+planar-route-paths	y	geometry	quantitative		
 planar-voronoi	site	dimension	nominal		
 planar-voronoi	x	dimension	quantitative	xUnit	
 planar-voronoi	y	dimension	quantitative	yUnit	
@@ -406,12 +456,26 @@ point-interval-estimate	category	dimension	nominal
 point-interval-estimate	estimate	measure	quantitative	unit	
 point-interval-estimate	lower	measure	quantitative	unit	
 point-interval-estimate	upper	measure	quantitative	unit	
+polar-position-scatter	angle	dimension	quantitative		
+polar-position-scatter	radius	measure	quantitative		
 population-pyramid	count	measure	quantitative	unit	
 population-pyramid	side	dimension	nominal		
 population-pyramid	stratum	dimension	ordinal		
+positioned-network	source	dimension	nominal		
+positioned-network	target	dimension	nominal		
+positioned-routes	route	dimension	nominal		
+positioned-routes	sequence	dimension	ordinal		
+positioned-routes	x	geometry	quantitative		
+positioned-routes	y	geometry	quantitative		
 prebinned-frequency	count	measure	quantitative		
 prebinned-frequency	lower	dimension	quantitative	unit	
 prebinned-frequency	upper	dimension	quantitative	unit	
+prepared-boxplot	group	dimension	nominal		
+prepared-boxplot	high	measure	quantitative	unit	
+prepared-boxplot	low	measure	quantitative	unit	
+prepared-boxplot	median	measure	quantitative	unit	
+prepared-boxplot	q1	measure	quantitative	unit	
+prepared-boxplot	q3	measure	quantitative	unit	
 prepared-circle-packing	depth	dimension	ordinal		
 prepared-circle-packing	node	dimension	nominal		
 prepared-circle-packing	parent	dimension	nominal		
@@ -432,26 +496,12 @@ prepared-icicle	weight	measure	quantitative	weightUnit
 prepared-icicle	x0	layout	quantitative		
 prepared-icicle	x1	layout	quantitative		
 prepared-parallel-sets	category	dimension	nominal		
-prepared-parallel-sets	lower	layout	quantitative		
 prepared-parallel-sets	path	dimension	nominal		
-prepared-parallel-sets	stage	dimension	ordinal		
-prepared-parallel-sets	upper	layout	quantitative		
+prepared-parallel-sets	stage	dimension	ordinal		stageOrder
 prepared-parallel-sets	weight	measure	quantitative	weightUnit	
-prepared-sankey	edge	dimension	nominal		
-prepared-sankey	kind	dimension	nominal		
-prepared-sankey	lower	layout	quantitative		
-prepared-sankey	node	dimension	nominal		
-prepared-sankey	point	layout	ordinal		
-prepared-sankey	role	dimension	nominal		
 prepared-sankey	source	dimension	nominal		
 prepared-sankey	target	dimension	nominal		
-prepared-sankey	upper	layout	quantitative		
 prepared-sankey	weight	measure	quantitative	unit	
-prepared-sankey	x	layout	quantitative		
-prepared-sankey	x0	layout	quantitative		
-prepared-sankey	x1	layout	quantitative		
-prepared-sankey	y0	layout	quantitative		
-prepared-sankey	y1	layout	quantitative		
 prepared-semicircular-seat-map	group	dimension	nominal		
 prepared-semicircular-seat-map	seat	dimension	nominal		
 prepared-semicircular-seat-map	x	layout	quantitative		
@@ -470,6 +520,7 @@ projected-voronoi-map	site	dimension	nominal
 proportional-area-bubble	size	measure	quantitative	sizeUnit	
 proportional-area-bubble	x	measure	quantitative	xUnit	
 proportional-area-bubble	y	measure	quantitative	yUnit	
+proportional-symbol-map	label	dimension	nominal		
 proportional-symbol-map	lat	geometry	quantitative		
 proportional-symbol-map	lon	geometry	quantitative		
 proportional-symbol-map	magnitude	measure	quantitative	unit	
@@ -493,14 +544,10 @@ radial-part-to-whole	value	measure	quantitative	unit
 radial-rose-area	category	dimension	nominal		
 radial-rose-area	sector	dimension	ordinal		
 radial-rose-area	value	measure	quantitative	unit	
-raincloud-distribution	density	measure	quantitative		
-raincloud-distribution	id	dimension	nominal		
-raincloud-distribution	kind	dimension	nominal		
-raincloud-distribution	median	measure	quantitative	unit	
-raincloud-distribution	q1	measure	quantitative	unit	
-raincloud-distribution	q3	measure	quantitative	unit	
+radial-seasonal-bars	phase	dimension	ordinal		
+radial-seasonal-bars	value	measure	quantitative	unit	
+raincloud-distribution	group	dimension	nominal		
 raincloud-distribution	value	measure	quantitative	unit	
-raincloud-distribution	x	dimension	quantitative	unit	
 rank-bump-series	entity	dimension	nominal		
 rank-bump-series	rank	measure	ordinal		
 rank-bump-series	stage	dimension	ordinal		
@@ -537,6 +584,10 @@ relative-index-line	x	dimension	quantitative
 renko-price-chart	brick	dimension	ordinal		
 renko-price-chart	close	measure	quantitative	unit	
 renko-price-chart	open	measure	quantitative	unit	
+repeated-histograms	count	measure	quantitative		
+repeated-histograms	group	dimension	nominal		
+repeated-histograms	hi	dimension	quantitative		
+repeated-histograms	lo	dimension	quantitative		
 requirement-traceability	kind	dimension	nominal		
 requirement-traceability	requirement	dimension	nominal		
 requirement-traceability	risk	dimension	nominal		
@@ -569,6 +620,9 @@ scatterplot-matrix	value	measure	quantitative
 seasonal-cycle-plot	period	dimension	ordinal		
 seasonal-cycle-plot	season	dimension	ordinal		
 seasonal-cycle-plot	value	measure	quantitative	unit	
+seat-grid	column	layout	ordinal		
+seat-grid	row	layout	ordinal		
+seat-grid	state	dimension	nominal		
 sequence-interaction	kind	dimension	nominal		
 sequence-interaction	source	dimension	nominal		
 sequence-interaction	target	dimension	nominal		
@@ -597,6 +651,9 @@ stacked-proportion-area	x	dimension	quantitative
 stacked-proportion-column	category	dimension	nominal		categoryOrder
 stacked-proportion-column	segment	dimension	nominal		segmentOrder
 stacked-proportion-column	value	measure	quantitative	unit	
+stage-funnel-comparison	stage	dimension	ordinal		order
+stage-funnel-comparison	target	measure	quantitative	unit	
+stage-funnel-comparison	value	measure	quantitative	unit	
 state-timing-traces	signal	dimension	nominal		
 state-timing-traces	state	dimension	nominal		
 state-timing-traces	time	dimension	quantitative		
@@ -627,7 +684,14 @@ ternary-composition	a	measure	quantitative
 ternary-composition	b	measure	quantitative		
 ternary-composition	c	measure	quantitative		
 ternary-composition	id	dimension	nominal		
+text-scatter	label	dimension	nominal		
+text-scatter	x	dimension	quantitative		
+text-scatter	y	measure	quantitative		
 tidy-tree	path	dimension	nominal		
+tile-grid-map	column	layout	ordinal		
+tile-grid-map	region	dimension	nominal		
+tile-grid-map	row	layout	ordinal		
+tile-grid-map	value	measure	quantitative	unit	
 tournament-bracket	first	dimension	nominal		
 tournament-bracket	match	dimension	nominal		
 tournament-bracket	next	dimension	nominal		
@@ -668,6 +732,9 @@ venn-membership-regions	sets	dimension	nominal
 venn-membership-regions	size	measure	quantitative		
 vertical-category-column	category	dimension	nominal		categoryOrder
 vertical-category-column	value	measure	quantitative	unit	
+violin-density	density	measure	quantitative		
+violin-density	group	dimension	nominal		
+violin-density	x	dimension	quantitative		
 waffle-composition	column	layout	ordinal		
 waffle-composition	component	dimension	nominal		
 waffle-composition	row	layout	ordinal		
@@ -686,6 +753,9 @@ weighted-adjacency-matrix	weight	measure	quantitative	unit
 weighted-density-contours	weight	measure	quantitative	weightUnit	
 weighted-density-contours	x	measure	quantitative	xUnit	
 weighted-density-contours	y	measure	quantitative	yUnit	
+weighted-series-path	weight	measure	quantitative		
+weighted-series-path	x	dimension	quantitative		
+weighted-series-path	y	measure	quantitative		
 wiggle-streamgraph	series	dimension	nominal		seriesOrder
 wiggle-streamgraph	x	dimension	quantitative	xUnit	
 wiggle-streamgraph	y	measure	quantitative	yUnit	

@@ -1,0 +1,42 @@
+{%- comment -%}
+graphs/flow-network/prepared-sankey → ECharts 5 option.
+Nodes in order of appearance, first the sources; ECharts lays them out. A band has the colour of its source. Names stand
+beside their node, for the last ones to the left, so that none leaves the drawing.
+{%- endcomment -%}
+{%- assign targets = data | map: "target" -%}
+{%- assign sources = data | map: "source" -%}
+{%- assign names = sources | concat: targets | uniq -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "title": {"text": {{ context.unit | to_json }}, "left": 12, "bottom": 6, "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": 11, "fontWeight": "normal", "width": {{ parameters.width | minus: 24 | at_least: 1 }}, "overflow": "truncate"}},
+  "series": [
+    {
+      "type": "sankey",
+      "left": 12, "right": 12, "top": 16, "bottom": 32,
+      "nodeWidth": 14, "nodeGap": {{ parameters.height | divided_by: 24 | at_most: 16 | at_least: 2 }}, "draggable": false,
+      "itemStyle": {"borderWidth": 0},
+      "lineStyle": {"color": "source", "opacity": 0.4, "curveness": 0.5},
+      "label": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "textBorderColor": {{ style.background | to_json }}, "textBorderWidth": 3,
+                "width": {{ parameters.width | divided_by: 4 | minus: 16 | at_least: 24 }}, "overflow": "truncate"},
+      "data": [
+      {%- for name in names -%}
+        {%- assign out = data | where: "source", name | map: "weight" | sum -%}
+        {%- assign amount = data | where: "target", name | map: "weight" | sum | at_least: out | round: 9 -%}
+        {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+        {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+        {"name": {{ name | to_json }}, "itemStyle": {"color": {{ style.palette[place] | mix: style.labelColor, share | to_json }}},
+         "label": {"position": {% if out == 0 %}"left"{% else %}"right"{% endif %}, "formatter": "{b}{% if parameters.showValues %} {{ amount }}{% endif %}"}}{% unless forloop.last %},
+        {% endunless %}
+      {%- endfor -%}
+      ],
+      "links": [
+      {%- for row in data -%}
+        {"source": {{ row.source | to_json }}, "target": {{ row.target | to_json }}, "value": {{ row.weight }}}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+      ]
+    }
+  ]
+}

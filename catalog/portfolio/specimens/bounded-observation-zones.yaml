@@ -1,0 +1,107 @@
+schemaVersion: 0.1.0
+id: bounded-observation-zones
+group: multivariate-observations
+family: scatter
+name: Bounded Observation Zone
+status: draft
+semantics:
+  purpose: Show which observations lie inside a rectangle of allowed values.
+  relations:
+  - One row is one observation.
+  - An observation on the edge is inside; those outside stay visible.
+  recommendWhen:
+  - Two measures have limits.
+  avoidWhen:
+  - There are no limits; use a scatterplot.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - y
+      properties:
+        x:
+          type: number
+          description: The horizontal position.
+        y:
+          type: number
+          description: The vertical position.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - zone
+    properties:
+      zone:
+        type: array
+        description: The zone as [least x, least y, largest x, largest y].
+        minItems: 4
+        maxItems: 4
+        items:
+          type: number
+  constraints:
+  - The zone ends to the right of and above where it starts.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: multivariate-observations
+  domainPolicy: open
+  normalizedWire: List<Record<x, y>>
+  requiredRoles:
+  - x
+  - y
+  reason: Paired measures and one zone.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: bounded-observation-zones
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - x: 19.5
+    y: 44
+  - x: 20.4
+    y: 48
+  - x: 21.0
+    y: 52
+  - x: 21.8
+    y: 47
+  - x: 22.4
+    y: 55
+  - x: 23.1
+    y: 58
+  - x: 20.1
+    y: 63
+  - x: 24.6
+    y: 51
+  - x: 25.2
+    y: 66
+  - x: 18.4
+    y: 39
+  - x: 21.6
+    y: 41
+  - x: 22.9
+    y: 49
+  context:
+    zone:
+    - 20
+    - 40
+    - 24
+    - 60
+  parameters: {}
+  notes:
+  - Illustrative temperatures and humidities of a museum.

@@ -1,0 +1,126 @@
+id: prepared-sankey
+input:
+  sourceShape: Directed weighted acyclic graph with independently prepared node rectangles and ribbon
+    endpoints; mixed closed-role records for rendering.
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        source:
+          description: Where the flow comes from.
+          type: string
+          minLength: 1
+        target:
+          description: Where it goes.
+          type: string
+          minLength: 1
+        weight:
+          description: How much flows.
+          type: number
+          exclusiveMinimum: 0
+      required:
+      - source
+      - target
+      - weight
+  constraints:
+  - Each pair of source and target appears once.
+  - No flow leads back to where it came from.
+  - What flows into a node in the middle flows out of it.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: What flows, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showValues:
+        description: Write the amount beside the name of a node.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Expose the distribution, joining and branching of a measurable directed flow through a network.
+  relations:
+  - One row is one flow.
+  - The width of a band is its amount.
+  - The place of a node comes from the layout and has no meaning.
+  recommendWhen:
+  - Weighted edges represent a common measurable flow.
+  - The topology is a directed acyclic graph and internal balances can be declared.
+  avoidWhen:
+  - Only unweighted connectivity is known.
+  - Full individual category paths are the data authority; consider Parallel Sets.
+  - Flows are cyclic, incomparable or unbalanced without an explicit loss/gain model.
+example:
+  data:
+  - source: Coal
+    target: Power station
+    weight: 30
+  - source: Gas
+    target: Power station
+    weight: 22
+  - source: Gas
+    target: Boilers
+    weight: 26
+  - source: Wind
+    target: Grid
+    weight: 18
+  - source: Sun
+    target: Grid
+    weight: 9
+  - source: Power station
+    target: Grid
+    weight: 24
+  - source: Power station
+    target: Waste heat
+    weight: 28
+  - source: Grid
+    target: Homes
+    weight: 21
+  - source: Grid
+    target: Industry
+    weight: 30
+  - source: Boilers
+    target: Homes
+    weight: 23
+  - source: Boilers
+    target: Waste heat
+    weight: 3
+  context:
+    unit: energy in TWh
+  parameters: {}
+  plotCode: "const nodes = data.filter(d=>d.kind===\"node\");\nconst edges = data.filter(d=>d.kind===\"\
+    ribbon\").sort((a,b)=>a.edge.localeCompare(b.edge)||a.point-b.point);\nPlot.plot({width:620,height:340,x:{axis:null,domain:[-.04,1.04]},y:{axis:null,domain:[-.4,7.4]},color:{legend:true},marks:[\n\
+    \  Plot.areaY(edges,{x:\"x\",y1:\"lower\",y2:\"upper\",z:\"edge\",fill:\"source\",curve:\"bump-x\"\
+    ,fillOpacity:.45}),\n  Plot.rect(nodes,{x1:\"x0\",x2:\"x1\",y1:\"y0\",y2:\"y1\",fill:\"node\",stroke:\"\
+    white\"}),\n  Plot.text(nodes,{x:d=>(d.x0+d.x1)/2,y:d=>(d.y0+d.y1)/2,text:\"node\",fill:\"white\"\
+    ,fontWeight:\"bold\"})\n]});"
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

@@ -93,6 +93,50 @@ private let shared = Result { try Projector.bundled() }
         "work-breakdown": ["plantuml"],
     ]
 
+    /// Maps, drawn by Observable Plot; Cartography adds coasts and borders.
+    static let mapRecipes: [String: [String]] = [
+        "bivariate-region-choropleth": ["plot"],
+        "geographic-bounding-boxes": ["plot"],
+        "geographic-density-contours": ["plot"],
+        "geographic-grid-contours": ["plot"],
+        "geographic-grid-raster": ["plot"],
+        "geographic-hexbin": ["plot"],
+        "geographic-point-map": ["cartography", "plot"],
+        "geographic-route-line": ["cartography", "plot"],
+        "geographic-spike-map": ["plot"],
+        "geographic-valued-route": ["plot"],
+        "geographic-vector-arrows": ["plot"],
+        "projected-voronoi-map": ["plot"],
+        "proportional-symbol-map": ["plot"],
+        "region-choropleth": ["plot"],
+    ]
+
+    /// Observations, samples, sets and flows.
+    static let sampleRecipes: [String: [String]] = [
+        "beeswarm": ["plot"],
+        "bivariate-density-contours": ["plot"],
+        "bivariate-hexbin": ["plot"],
+        "delaunay-neighborhood": ["plot"],
+        "folded-horizon-series": ["plot"],
+        "grouped-hexbin-overlap": ["plot"],
+        "hexbin-count": ["plot"],
+        "hexbin-size": ["plot"],
+        "hypothetical-outcome-swarm": ["plot"],
+        "planar-voronoi": ["plot"],
+        "raincloud-distribution": ["plot"],
+        "scatterplot-matrix": ["plot"],
+        "frequency-sequence-logo": ["plot"],
+        "prepared-parallel-sets": ["plot"],
+        "upset-intersections": ["plot"],
+        "prepared-sankey": ["echarts"],
+        "regression-interval-scatter": ["plot"],
+        "sampled-contours": ["plot"],
+        "stem-and-leaf": ["plot"],
+        "stratified-regression": ["plot"],
+        "weighted-density-contours": ["plot"],
+        "wiggle-streamgraph": ["plot"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -116,7 +160,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }

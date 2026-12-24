@@ -1,0 +1,35 @@
+{%- comment -%}
+geography/geo-vector/geographic-vector-arrows → Observable Plot (Swift-Plot specification).
+A Mercator map keeps angles, so an arrow points where its direction does. It is centred on its place; its length is
+its magnitude. A direction that says where something comes from is turned round.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign turn = 0 -%}
+{%- if context.directionConvention == "from" %}{% assign turn = 180 %}{% endif -%}
+{%- capture turns -%}
+[{%- for row in data -%}{{ row.direction | plus: turn | modulo: 360 }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}]
+{%- endcapture -%}
+{%- assign frame = data | geo_frame -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if true %}{{ parameters.height | minus: 20 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": "mercator", "rotate": [{% if parameters.extent == "world" %}0{% else %}{{ 0 | minus: frame.lon }}{% endif %}, 0], "inset": 4,
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  "length": {"type": "linear", "domain": [0, {{ data | map: "magnitude" | sort | last | at_least: 0.000001 }}], "range": [0, {{ parameters.vectorScale | times: 32 }}]},
+  "caption": {% capture text %}Longest arrow: {{ data | map: "magnitude" | sort | last }} {{ context.magnitudeUnit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {"mark": "vector", "data": {{ data | to_json }}, "options": {"x": "lon", "y": "lat", "rotate": {{ turns }}, "length": "magnitude", "anchor": "middle", "stroke": {{ accent | to_json }}, "strokeWidth": 2}},
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

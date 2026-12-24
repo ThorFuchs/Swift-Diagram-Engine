@@ -1,0 +1,332 @@
+id: sampled-contours
+input:
+  sourceShape: Sampled field; explicitly indexed records
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: The horizontal position of the sample.
+          type: number
+        y:
+          description: The vertical position of the sample.
+          type: number
+        value:
+          description: The value there.
+          type: number
+      required:
+      - x
+      - y
+      - value
+  constraints:
+  - 'The samples form a grid: every x occurs with every y, once, and there are at least two of each.'
+  - At least two samples have different values, or there is no contour.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: What x measures, with its unit.
+        type: string
+        minLength: 1
+      yUnit:
+        description: What y measures, with its unit.
+        type: string
+        minLength: 1
+      valueUnit:
+        description: What is sampled, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - valueUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showFilledContours:
+        description: Fill the areas between the lines.
+        type: boolean
+        default: false
+      thresholdCount:
+        description: About how many levels are drawn; the levels are round numbers.
+        type: integer
+        minimum: 1
+        maximum: 64
+        default: 8
+      showLegend:
+        description: Show what the colours mean.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Expose equal-value boundaries of a sampled scalar field.
+  relations:
+  - One row is one sample.
+  - Between the samples, the drawing interpolates linearly.
+  recommendWhen:
+  - Expose equal-value boundaries of a sampled scalar field.
+  avoidWhen:
+  - Samples lack defensible interpolation or discrete categories are intended.
+example:
+  data:
+  - x: 0
+    y: 0
+    value: 40.4
+  - x: 1
+    y: 0
+    value: 42.1
+  - x: 2
+    y: 0
+    value: 45.7
+  - x: 3
+    y: 0
+    value: 47.9
+  - x: 4
+    y: 0
+    value: 45.7
+  - x: 5
+    y: 0
+    value: 42.2
+  - x: 6
+    y: 0
+    value: 40.7
+  - x: 7
+    y: 0
+    value: 40.4
+  - x: 8
+    y: 0
+    value: 40.3
+  - x: 9
+    y: 0
+    value: 40.1
+  - x: 10
+    y: 0
+    value: 40.0
+  - x: 0
+    y: 1
+    value: 41.1
+  - x: 1
+    y: 1
+    value: 45.7
+  - x: 2
+    y: 1
+    value: 55.4
+  - x: 3
+    y: 1
+    value: 61.5
+  - x: 4
+    y: 1
+    value: 55.6
+  - x: 5
+    y: 1
+    value: 46.4
+  - x: 6
+    y: 1
+    value: 42.5
+  - x: 7
+    y: 1
+    value: 42.0
+  - x: 8
+    y: 1
+    value: 41.5
+  - x: 9
+    y: 1
+    value: 40.7
+  - x: 10
+    y: 1
+    value: 40.2
+  - x: 0
+    y: 2
+    value: 41.5
+  - x: 1
+    y: 2
+    value: 47.9
+  - x: 2
+    y: 2
+    value: 61.5
+  - x: 3
+    y: 2
+    value: 70.1
+  - x: 4
+    y: 2
+    value: 62.2
+  - x: 5
+    y: 2
+    value: 50.3
+  - x: 6
+    y: 2
+    value: 46.7
+  - x: 7
+    y: 2
+    value: 46.8
+  - x: 8
+    y: 2
+    value: 45.2
+  - x: 9
+    y: 2
+    value: 42.4
+  - x: 10
+    y: 2
+    value: 40.7
+  - x: 0
+    y: 3
+    value: 41.1
+  - x: 1
+    y: 3
+    value: 45.7
+  - x: 2
+    y: 3
+    value: 55.4
+  - x: 3
+    y: 3
+    value: 61.8
+  - x: 4
+    y: 3
+    value: 56.9
+  - x: 5
+    y: 3
+    value: 50.8
+  - x: 6
+    y: 3
+    value: 52.0
+  - x: 7
+    y: 3
+    value: 54.1
+  - x: 8
+    y: 3
+    value: 50.9
+  - x: 9
+    y: 3
+    value: 45.2
+  - x: 10
+    y: 3
+    value: 41.5
+  - x: 0
+    y: 4
+    value: 40.4
+  - x: 1
+    y: 4
+    value: 42.1
+  - x: 2
+    y: 4
+    value: 45.7
+  - x: 3
+    y: 4
+    value: 48.2
+  - x: 4
+    y: 4
+    value: 47.6
+  - x: 5
+    y: 4
+    value: 48.7
+  - x: 6
+    y: 4
+    value: 54.4
+  - x: 7
+    y: 4
+    value: 58.0
+  - x: 8
+    y: 4
+    value: 54.0
+  - x: 9
+    y: 4
+    value: 46.6
+  - x: 10
+    y: 4
+    value: 41.9
+  - x: 0
+    y: 5
+    value: 40.1
+  - x: 1
+    y: 5
+    value: 40.4
+  - x: 2
+    y: 5
+    value: 41.1
+  - x: 3
+    y: 5
+    value: 41.8
+  - x: 4
+    y: 5
+    value: 42.5
+  - x: 5
+    y: 5
+    value: 45.6
+  - x: 6
+    y: 5
+    value: 51.0
+  - x: 7
+    y: 5
+    value: 54.0
+  - x: 8
+    y: 5
+    value: 50.9
+  - x: 9
+    y: 5
+    value: 45.2
+  - x: 10
+    y: 5
+    value: 41.5
+  - x: 0
+    y: 6
+    value: 40.0
+  - x: 1
+    y: 6
+    value: 40.0
+  - x: 2
+    y: 6
+    value: 40.1
+  - x: 3
+    y: 6
+    value: 40.3
+  - x: 4
+    y: 6
+    value: 40.8
+  - x: 5
+    y: 6
+    value: 42.5
+  - x: 6
+    y: 6
+    value: 45.2
+  - x: 7
+    y: 6
+    value: 46.6
+  - x: 8
+    y: 6
+    value: 45.2
+  - x: 9
+    y: 6
+    value: 42.4
+  - x: 10
+    y: 6
+    value: 40.7
+  context:
+    xUnit: m east
+    yUnit: m north
+    valueUnit: height in cm
+  parameters: {}
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.contour(data,{x:"x",y:"y",value:"value",thresholds:[1,2,3],stroke:"value",fill:"none"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

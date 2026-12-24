@@ -1,0 +1,26 @@
+{%- comment -%}
+fields/contour/sampled-contours → Observable Plot (Swift-Plot specification).
+Plot interpolates linearly between the samples. The lines are coloured by their level; filled, the areas are, with
+lines in the background colour.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign xs = data | map: "x" | sort -%}
+{%- assign ys = data | map: "y" | sort -%}
+{%- comment -%} A thin line needs more contrast than an area. {%- endcomment -%}
+{%- assign lightest = 0.35 -%}
+{%- if parameters.showFilledContours %}{% assign lightest = 0.15 %}{% endif -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 55 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ xs.first }}, {{ xs.last }}], "label": {{ context.xUnit | to_json }}},
+  "y": {"domain": [{{ ys.first }}, {{ ys.last }}], "label": {{ context.yUnit | to_json }}},
+  "color": {"type": "linear", "marginLeft": 16, "marginRight": 16, "width": 272, "range": [{{ style.background | mix: accent, lightest | to_json }}, {{ accent | to_json }}], "label": {{ context.valueUnit | to_json }}, "legend": {{ parameters.showLegend }}},
+  "marks": [
+    {"mark": "contour", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "interpolate": "barycentric", "thresholds": {{ parameters.thresholdCount }},
+     {% if parameters.showFilledContours %}"fill": "value", "stroke": {{ style.background | to_json }}, "strokeWidth": 1{% else %}"stroke": "value", "strokeWidth": 2{% endif %}}},
+    {"mark": "frame", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

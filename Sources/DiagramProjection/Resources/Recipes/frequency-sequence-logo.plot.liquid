@@ -1,0 +1,46 @@
+{%- comment -%}
+indexed-series/sequence-logo/frequency-sequence-logo → Observable Plot (Swift-Plot specification).
+Letters stacked by their share, the most frequent one on top. Each is an outline that fills its box, because the height
+of a letter is its value. Colours follow the order of the alphabet.
+{%- endcomment -%}
+{%- assign names = context.alphabet -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture colors -%}
+[{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share | to_json }}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign positions = data | map: "position" | uniq | sort -%}
+{%- assign step = positions.size | times: 28 | divided_by: parameters.width | plus: 1 -%}
+{%- assign comma = "" -%}
+{%- capture letters -%}
+[{%- for position in positions -%}
+  {%- assign base = 0.0 -%}
+  {%- assign stack = data | where: "position", position | sort: "fraction" -%}
+  {%- for row in stack -%}
+    {%- if row.fraction > 0 -%}
+      {%- assign x0 = position | minus: 0.46 -%}
+      {%- assign x1 = position | plus: 0.46 -%}
+      {%- assign top = base | plus: row.fraction -%}
+      {{ comma }}{"type": "Feature", "symbol": {{ row.symbol | to_json }}, "geometry": {{ row.symbol | letter: x0, x1, base, top | to_json }}}{% assign comma = ", " %}
+      {%- assign base = top -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 24, "marginBottom": 40, "marginLeft": 56, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ positions | first | minus: 0.5 }}, {{ positions | last | plus: 0.5 }}], "ticks": [{% for position in positions %}{% assign rest = forloop.index0 | modulo: step %}{% if rest == 0 %}{% unless forloop.first %}, {% endunless %}{{ position }}{% endif %}{% endfor %}], "tickFormat": "d", "label": {{ context.positionLabel | to_json }}, "labelArrow": "none"},
+  "y": {"domain": [0, 1], "ticks": 5, "tickFormat": ".0%", "label": "share"},
+  "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}},
+  "marks": [
+    {"mark": "geo", "data": {{ letters }}, "options": {"fill": "symbol"}},
+    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}

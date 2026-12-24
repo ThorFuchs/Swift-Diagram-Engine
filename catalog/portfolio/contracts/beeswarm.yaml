@@ -1,0 +1,248 @@
+id: beeswarm
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        value:
+          description: The observed value.
+          type: number
+        group:
+          description: The group it belongs to.
+          type: string
+          minLength: 1
+      required:
+      - value
+      - group
+  constraints: []
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: What is measured, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      radius:
+        description: The radius of a dot, in points.
+        type: number
+        exclusiveMinimum: 0
+        maximum: 64
+        default: 4
+      grid:
+        description: Draw grid lines.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Make individual samples and their local concentration visible without overplotting.
+  relations:
+  - One row is one observation; equal ones count separately.
+  - Dots are moved aside so that none hides another; that shift has no meaning.
+  recommendWhen:
+  - Make individual samples and their local concentration visible without overplotting.
+  avoidWhen:
+  - Precise values on two quantitative axes are required.
+example:
+  data:
+  - group: Tea
+    value: 34.7
+  - group: Tea
+    value: 38.6
+  - group: Tea
+    value: 34.9
+  - group: Tea
+    value: 34.4
+  - group: Tea
+    value: 31.3
+  - group: Tea
+    value: 34.9
+  - group: Tea
+    value: 41.6
+  - group: Tea
+    value: 38.1
+  - group: Tea
+    value: 41.2
+  - group: Tea
+    value: 37.2
+  - group: Tea
+    value: 38.0
+  - group: Tea
+    value: 36.9
+  - group: Tea
+    value: 27.7
+  - group: Tea
+    value: 40.3
+  - group: Tea
+    value: 38.5
+  - group: Tea
+    value: 38.5
+  - group: Tea
+    value: 27.5
+  - group: Tea
+    value: 27.3
+  - group: Tea
+    value: 31.6
+  - group: Tea
+    value: 33.7
+  - group: Tea
+    value: 37.5
+  - group: Tea
+    value: 35.8
+  - group: Tea
+    value: 38.6
+  - group: Tea
+    value: 32.8
+  - group: Tea
+    value: 37.5
+  - group: Tea
+    value: 38.0
+  - group: Tea
+    value: 32.7
+  - group: Tea
+    value: 44.6
+  - group: Coffee
+    value: 48.9
+  - group: Coffee
+    value: 53.4
+  - group: Coffee
+    value: 40.7
+  - group: Coffee
+    value: 39.8
+  - group: Coffee
+    value: 42.6
+  - group: Coffee
+    value: 44.3
+  - group: Coffee
+    value: 49.4
+  - group: Coffee
+    value: 46.7
+  - group: Coffee
+    value: 41.9
+  - group: Coffee
+    value: 38.3
+  - group: Coffee
+    value: 41.4
+  - group: Coffee
+    value: 53.5
+  - group: Coffee
+    value: 39.3
+  - group: Coffee
+    value: 46.7
+  - group: Coffee
+    value: 48.0
+  - group: Coffee
+    value: 34.6
+  - group: Coffee
+    value: 45.3
+  - group: Coffee
+    value: 54.1
+  - group: Coffee
+    value: 30.9
+  - group: Coffee
+    value: 42.7
+  - group: Coffee
+    value: 44.3
+  - group: Coffee
+    value: 39.3
+  - group: Coffee
+    value: 48.5
+  - group: Coffee
+    value: 44.6
+  - group: Coffee
+    value: 34.7
+  - group: Coffee
+    value: 50.8
+  - group: Coffee
+    value: 49.7
+  - group: Coffee
+    value: 51.6
+  - group: Coffee
+    value: 55.1
+  - group: Coffee
+    value: 47.5
+  - group: Coffee
+    value: 45.8
+  - group: Coffee
+    value: 35.9
+  - group: Coffee
+    value: 49.3
+  - group: Coffee
+    value: 40.7
+  - group: Water
+    value: 28.2
+  - group: Water
+    value: 24.9
+  - group: Water
+    value: 26.1
+  - group: Water
+    value: 27.9
+  - group: Water
+    value: 35.2
+  - group: Water
+    value: 21.9
+  - group: Water
+    value: 24.2
+  - group: Water
+    value: 31.0
+  - group: Water
+    value: 35.8
+  - group: Water
+    value: 32.3
+  - group: Water
+    value: 22.4
+  - group: Water
+    value: 19.9
+  - group: Water
+    value: 31.4
+  - group: Water
+    value: 27.1
+  - group: Water
+    value: 25.5
+  - group: Water
+    value: 33.9
+  - group: Water
+    value: 34.4
+  - group: Water
+    value: 30.6
+  - group: Water
+    value: 31.0
+  - group: Water
+    value: 31.7
+  - group: Water
+    value: 36.4
+  - group: Water
+    value: 32.5
+  context:
+    unit: minutes at the table
+  parameters: {}
+  plotCode: 'Plot.plot({marks: [Plot.dot(data,Plot.dodgeY("middle",{x:"value",fy:"group",r:4,fill:"#457b9d"}))]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

@@ -72,7 +72,7 @@ struct RawSourcePathTests {
         let sheet = #"{"profile": "calendar.sheet-month", "period": "2027-03", "locale": "de_DE", "theme": "editorial", "size": {"width": 420, "height": 600}, "sheet": {"preset": "month-compact", "decoration": {"band": {"ratio": "3:1"}}}, "highlight": {"days": ["2027-03-20"]}}"#
         let artwork = try await runtime.render(DiagramRequest(language: temporal, source: sheet))
         #expect(artwork.width == 420 && artwork.height == 600)
-        #expect(artwork.engineVersion.hasPrefix("temporal-graphics-0.2"))
+        #expect(artwork.engineVersion == runtime.registry.descriptor(for: temporal)?.engineVersion)
         Evidence.record("raw temporal sheet", artwork)
         let broken = DiagramRequest(language: temporal, source: #"{"profile": "calendar.sheet-month", "period": "2026-12", "sheet": {"decoration": {"band": {"ratio": "2:1"}}}}"#)
         do {

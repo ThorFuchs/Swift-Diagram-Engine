@@ -1,0 +1,155 @@
+schemaVersion: 0.1.0
+id: repeated-histograms
+group: sample-populations
+family: histogram
+name: Repeated Histograms
+status: draft
+semantics:
+  purpose: Compare the distributions of several groups in panels.
+  relations:
+  - One row is one bin of one group.
+  - All panels share both scales.
+  - A bin without observations has the count 0.
+  recommendWhen:
+  - Groups are compared by shape.
+  avoidWhen:
+  - Groups differ much in size; compare shares or densities.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - group
+      - lo
+      - hi
+      - count
+      properties:
+        group:
+          type: string
+          description: The group; each has a panel.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        lo:
+          type: number
+          description: The lower edge of the bin.
+        hi:
+          type: number
+          description: The upper edge of the bin.
+        count:
+          type: integer
+          description: How many observations lie in it.
+          minimum: 0
+          maximum: 1000000000
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - closure
+    properties:
+      closure:
+        type: string
+        description: Which edge belongs to a bin.
+        enum:
+        - left
+        - right
+  constraints:
+  - The bins of a group follow each other without a gap or an overlap, and all are equally wide.
+  - Every group has the same bins.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: sample-populations
+  domainPolicy: ordered-numeric
+  normalizedWire: List<Record<group, lo, hi, count>>
+  requiredRoles:
+  - group
+  - lo
+  - hi
+  - count
+  reason: Counts of supplied bins for each group.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: repeated-histograms
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - group: Year 1
+    lo: 0
+    hi: 10
+    count: 4
+  - group: Year 1
+    lo: 10
+    hi: 20
+    count: 9
+  - group: Year 1
+    lo: 20
+    hi: 30
+    count: 15
+  - group: Year 1
+    lo: 30
+    hi: 40
+    count: 8
+  - group: Year 1
+    lo: 40
+    hi: 50
+    count: 2
+  - group: Year 2
+    lo: 0
+    hi: 10
+    count: 1
+  - group: Year 2
+    lo: 10
+    hi: 20
+    count: 5
+  - group: Year 2
+    lo: 20
+    hi: 30
+    count: 12
+  - group: Year 2
+    lo: 30
+    hi: 40
+    count: 16
+  - group: Year 2
+    lo: 40
+    hi: 50
+    count: 9
+  - group: Year 3
+    lo: 0
+    hi: 10
+    count: 0
+  - group: Year 3
+    lo: 10
+    hi: 20
+    count: 3
+  - group: Year 3
+    lo: 20
+    hi: 30
+    count: 7
+  - group: Year 3
+    lo: 30
+    hi: 40
+    count: 13
+  - group: Year 3
+    lo: 40
+    hi: 50
+    count: 17
+  context:
+    closure: left
+  parameters: {}
+  notes:
+  - Illustrative values.

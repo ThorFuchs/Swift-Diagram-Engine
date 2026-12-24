@@ -1,0 +1,160 @@
+schemaVersion: 0.1.0
+id: tile-grid-map
+group: fields
+family: tile-map
+name: Tile Grid Map
+status: draft
+semantics:
+  purpose: Compare regions as equal tiles that lie roughly as on a map.
+  relations:
+  - One row is one region.
+  - All tiles are equally large; the places are schematic.
+  recommendWhen:
+  - Small regions would vanish on a map.
+  avoidWhen:
+  - Shapes or distances matter; use a map.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - region
+      - row
+      - column
+      - value
+      properties:
+        region:
+          type: string
+          description: The region, written on its tile; a short name fits best.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        row:
+          type: integer
+          description: The row of the tile, counted from the top.
+          minimum: 1
+          maximum: 999
+        column:
+          type: integer
+          description: The column of the tile, counted from the left.
+          minimum: 1
+          maximum: 999
+        value:
+          type: number
+          description: The value of the region.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    properties:
+      unit:
+        type: string
+        description: What is measured, with its unit.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - A region occurs once.
+  - No two regions are on the same tile.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: fields
+  domainPolicy: regular-grid
+  normalizedWire: List<Record<region, row, column, value>>
+  requiredRoles:
+  - region
+  - row
+  - column
+  - value
+  reason: A measure keyed by region and tile.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: tile-grid-map
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - region: SH
+    row: 1
+    column: 3
+    value: 29
+  - region: HH
+    row: 2
+    column: 3
+    value: 45
+  - region: MV
+    row: 2
+    column: 4
+    value: 23
+  - region: HB
+    row: 2
+    column: 2
+    value: 36
+  - region: NI
+    row: 3
+    column: 2
+    value: 31
+  - region: ST
+    row: 3
+    column: 3
+    value: 20
+  - region: BE
+    row: 3
+    column: 5
+    value: 52
+  - region: BB
+    row: 3
+    column: 4
+    value: 27
+  - region: NW
+    row: 4
+    column: 1
+    value: 40
+  - region: HE
+    row: 4
+    column: 2
+    value: 38
+  - region: TH
+    row: 4
+    column: 3
+    value: 22
+  - region: SN
+    row: 4
+    column: 4
+    value: 26
+  - region: RP
+    row: 5
+    column: 1
+    value: 33
+  - region: SL
+    row: 6
+    column: 1
+    value: 30
+  - region: BW
+    row: 5
+    column: 2
+    value: 41
+  - region: BY
+    row: 5
+    column: 3
+    value: 37
+  context:
+    unit: illustrative share in percent
+  parameters: {}
+  notes:
+  - Illustrative values.

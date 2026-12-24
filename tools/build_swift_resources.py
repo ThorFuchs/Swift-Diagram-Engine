@@ -28,10 +28,12 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # Additive overlays on the frozen X06 baseline, in order. Each may hold
 # taxonomy.yaml (new model groups), profiles.tsv and families.tsv (X06
 # columns), engines.yaml (engine entries, updates of an engine's state and
-# exclusion amendments) and specimens/*.yaml (specimens that carry their own
-# `binding`). `extensions` in taxonomy.yaml adds families and profiles to a
+# exclusion amendments), specimens/*.yaml (specimens that carry their own
+# `binding`) and contracts/*.yaml (parts that replace those of a specimen in
+# SPECIMENS, whose files stay as the X04 census recorded them). `extensions` in taxonomy.yaml adds families and profiles to a
 # model of an earlier overlay, never to one of X06.
 OVERLAYS = [ROOT / "catalog/typography-w1", ROOT / "catalog/portfolio"]
+CONTRACT_PARTS = {"semantics", "input", "parameters", "example"}
 # What the data fields and parameters of every specimen mean (README there).
 INPUT_ROLES = ROOT / "catalog/input-roles"
 KINDS = {"dimension", "measure", "geometry", "layout", "asset", "color"}
@@ -263,10 +265,20 @@ def build_specimens(taxonomy: dict) -> dict:
         }
         record["sourcePath"] = path.relative_to(ROOT).as_posix()
         specimens.append(record)
+    known = {record["id"]: record for record in specimens}
     for overlay in OVERLAYS:
+        for path in sorted((overlay / "contracts").glob("*.yaml")):
+            contract = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
+            record = known.get(contract.pop("id"))
+            if record is None or not contract or not contract.keys() <= CONTRACT_PARTS:
+                raise SystemExit(f"{path}: needs the id of a specimen and some of {sorted(CONTRACT_PARTS)}")
+            record.update(contract)
+            record["sourcePath"] = path.relative_to(ROOT).as_posix()
         for path in sorted((overlay / "specimens").glob("*.yaml")):
             record = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
-            candidates = bare.get(record["id"], [])
+            # A profile id with two placements needs a selector and a specimen id of its own.
+            selector = record.pop("selector", None)
+            candidates = [c for c in bare.get((selector or record["id"]).split("/")[-1], []) if selector in (None, c)]
             if len(candidates) != 1 or "binding" not in record:
                 raise SystemExit(f"{path}: needs one profile placement and its own binding, got {candidates}")
             if any(s["id"] == record["id"] for s in specimens):

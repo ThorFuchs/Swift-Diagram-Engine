@@ -1,0 +1,53 @@
+{%- comment -%}
+geography/symbol-map/proportional-symbol-map → Observable Plot (Swift-Plot specification).
+One circle per place whose area is its magnitude, larger ones below; the largest is a sixteenth of the height in radius.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign largest = data | map: "magnitude" | sort | last | times: 1.0 | at_least: 0.000001 -%}
+{%- assign radius = parameters.height | divided_by: 16.0 -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign projection = parameters.projection -%}
+{%- assign lon = frame.lon -%}
+{%- assign lat = 0 -%}
+{%- if projection == "orthographic" -%}
+  {%- comment -%} A hair off, because a cell whose corner is a pole exactly on the horizon would fill the globe. {%- endcomment -%}
+  {%- assign lat = frame.lat | plus: 0.001 -%}
+{%- elsif projection == "equal-area" and world == false -%}
+  {%- assign projection = "azimuthal-equal-area" -%}
+  {%- assign lat = frame.lat -%}
+{%- else -%}
+  {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+  {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- endif -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 20 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], "inset": {% if world %}4{% else %}{{ radius | ceil }}{% endif %}, "insetBottom": {{ radius | plus: 16 | ceil }},
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  "r": {"type": "sqrt", "domain": [0, {{ largest }}], "range": [0, {{ radius }}]},
+  {% if parameters.showLegend %}"caption": {% capture text %}Largest circle: {{ data | map: "magnitude" | sort | last }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},{% endif %}
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "lon", "y": "lat", "r": "magnitude", "fill": {{ accent | to_json }}, "fillOpacity": {{ parameters.symbolOpacity }}, "stroke": {{ accent | to_json }}, "strokeWidth": 1}},
+    {%- if parameters.showLabels %}
+    {%- for row in data %}
+    {%- if row.label %}
+    {"mark": "text", "data": [{{ row | to_json }}], "options": {"x": "lon", "y": "lat", "text": "label", "lineAnchor": "top", "dy": {{ row.magnitude | times: 1000000 | divided_by: largest | sqrt | divided_by: 1000.0 | times: radius | plus: 4 | round: 1 }}, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16}},
+    {%- endif %}
+    {%- endfor %}
+    {%- endif %}
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

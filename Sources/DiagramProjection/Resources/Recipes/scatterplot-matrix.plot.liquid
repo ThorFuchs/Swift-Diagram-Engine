@@ -1,0 +1,51 @@
+{%- comment -%}
+multivariate-observations/scatter-matrix/scatterplot-matrix → Observable Plot (Swift-Plot specification).
+Every pair of dimensions in a cell of its own; the column gives x, the row y. A dimension runs from its smallest to its
+largest value in all cells, so the places are shares of that range. The diagonal names the dimension and its range.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign names = data | map: "dimension" | uniq -%}
+{%- assign across = parameters.width | minus: 24.0 | divided_by: names.size | divided_by: style.fontSize | times: 0.85 -%}
+{%- comment -%} The rows of all dimensions stand in the same order of observations. {%- endcomment -%}
+{%- assign comma = "" -%}
+{%- capture cells -%}
+[{%- for row in names -%}
+  {%- assign ys = data | where: "dimension", row | sort: "id" | map: "value" -%}
+  {%- assign sorted = ys | sort -%}
+  {%- assign y0 = sorted | first -%}
+  {%- assign ySpan = sorted | last | minus: y0 | times: 1.0 -%}
+  {%- for column in names -%}
+    {%- if column != row -%}
+      {%- assign xs = data | where: "dimension", column | sort: "id" | map: "value" -%}
+      {%- assign sorted = xs | sort -%}
+      {%- assign x0 = sorted | first -%}
+      {%- assign xSpan = sorted | last | minus: x0 | times: 1.0 -%}
+      {%- for x in xs -%}
+        {{ comma }}{"row": {{ row | to_json }}, "column": {{ column | to_json }}, "x": {{ x | minus: x0 | divided_by: xSpan }}, "y": {{ ys[forloop.index0] | minus: y0 | divided_by: ySpan }}}{% assign comma = ", " %}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: 20 | at_least: 1 }},
+  "marginTop": 4, "marginBottom": 4, "marginLeft": 12, "marginRight": 12,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0, 1], "inset": 8},
+  "y": {"axis": null, "domain": [0, 1], "inset": 8},
+  "fx": {"axis": null, "domain": {{ names | to_json }}, "padding": 0.04},
+  "fy": {"axis": null, "domain": {{ names | to_json }}, "padding": 0.04},
+  "caption": {% capture text %}One dot in a cell is one {{ context.observation }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "frame", "options": {"stroke": {{ style.stroke | to_json }}}},
+    {"mark": "dot", "data": {{ cells }}, "options": {"x": "x", "y": "y", "fx": "column", "fy": "row", "r": {{ parameters.radius }}, "fill": {{ accent | to_json }}, "fillOpacity": 0.7}},
+    {"mark": "text", "data": [{% for name in names %}{%- assign sorted = data | where: "dimension", name | map: "value" | sort -%}{"name": {{ name | to_json }}, "range": "{{ sorted | first }} to {{ sorted | last }}"}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"text": "name", "fx": "name", "fy": "name", "frameAnchor": "middle", "lineAnchor": "bottom", "lineWidth": {{ across | round: 2 }}, "fontWeight": 600, "fill": {{ style.labelColor | to_json }}}},
+    {"mark": "text", "data": [{% for name in names %}{%- assign sorted = data | where: "dimension", name | map: "value" | sort -%}{"name": {{ name | to_json }}, "range": "{{ sorted | first }} to {{ sorted | last }}"}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"text": "range", "fx": "name", "fy": "name", "frameAnchor": "middle", "lineAnchor": "top", "dy": 6, "fill": {{ style.labelColor | to_json }}}}
+  ]
+}
