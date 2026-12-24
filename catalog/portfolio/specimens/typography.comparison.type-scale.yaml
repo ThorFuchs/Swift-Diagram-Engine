@@ -30,7 +30,7 @@ input:
               minLength: 1
               maxLength: 60
             font:
-              description: null
+              description: The face of the role.
               type: object
               properties:
                 ref:
@@ -58,7 +58,7 @@ input:
               minimum: 16
               maximum: 512
             sample:
-              description: null
+              description: The words in which the role is shown.
               oneOf:
               - type: object
                 properties:
