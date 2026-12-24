@@ -111,7 +111,7 @@ private let shared = Result { try Projector.bundled() }
         "region-choropleth": ["plot"],
     ]
 
-    /// Observations and samples in a plane, drawn by Observable Plot.
+    /// Observations, samples, sets and flows.
     static let sampleRecipes: [String: [String]] = [
         "beeswarm": ["plot"],
         "bivariate-density-contours": ["plot"],
@@ -123,6 +123,12 @@ private let shared = Result { try Projector.bundled() }
         "hexbin-size": ["plot"],
         "hypothetical-outcome-swarm": ["plot"],
         "planar-voronoi": ["plot"],
+        "raincloud-distribution": ["plot"],
+        "scatterplot-matrix": ["plot"],
+        "frequency-sequence-logo": ["plot"],
+        "prepared-parallel-sets": ["plot"],
+        "upset-intersections": ["plot"],
+        "prepared-sankey": ["echarts"],
         "regression-interval-scatter": ["plot"],
         "sampled-contours": ["plot"],
         "stem-and-leaf": ["plot"],

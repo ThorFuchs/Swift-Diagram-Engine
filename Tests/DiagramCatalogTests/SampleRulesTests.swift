@@ -2,7 +2,7 @@
 import Testing
 @testable import DiagramCatalog
 
-/// What the schemas can't say about observations and samples in a plane.
+/// What the schemas can't say about observations, samples, sets and flows.
 @Suite struct SampleRulesTests {
     typealias Kind = SemanticDiagnostic.Kind
     let catalog: Catalog
@@ -40,6 +40,20 @@ import Testing
         ("delaunay-neighborhood", #"[{"x":0,"y":0},{"x":1,"y":1},{"x":3,"y":0}]"#, #"{"xUnit":"km","yUnit":"h"}"#, nil, [.contradiction]),
         ("planar-voronoi", #"[{"site":"A","x":0,"y":0},{"site":"A","x":1,"y":1}]"#, nil, nil, [.duplicateKey]),
         ("planar-voronoi", #"[{"site":"A","x":0,"y":0},{"site":"B","x":-0.0,"y":0}]"#, nil, nil, [.contradiction]),
+        ("raincloud-distribution", #"[{"group":"A","value":1},{"group":"A","value":1},{"group":"B","value":1},{"group":"B","value":2}]"#, nil, nil, [.contradiction]),
+        ("scatterplot-matrix", #"[{"id":"a","dimension":"P","value":1},{"id":"b","dimension":"P","value":2}]"#, nil, nil, [.contradiction]),
+        ("scatterplot-matrix", #"[{"id":"a","dimension":"P","value":1},{"id":"b","dimension":"P","value":1},{"id":"a","dimension":"Q","value":1}]"#, nil, nil, [.contradiction, .missingPair, .contradiction]),
+        ("prepared-sankey", #"[{"source":"A","target":"B","weight":0.3},{"source":"B","target":"C","weight":0.1},{"source":"B","target":"D","weight":0.2}]"#, nil, nil, []),
+        ("prepared-sankey", #"[{"source":"A","target":"B","weight":3},{"source":"B","target":"C","weight":1}]"#, nil, nil, [.contradiction]),
+        ("prepared-sankey", #"[{"source":"A","target":"B","weight":1},{"source":"B","target":"A","weight":1},{"source":"C","target":"C","weight":1}]"#, nil, nil, [.cycle, .cycle]),
+        ("prepared-sankey", #"[{"source":"A","target":"B","weight":1},{"source":"A","target":"B","weight":1}]"#, nil, nil, [.duplicateKey]),
+        ("prepared-parallel-sets", #"[{"path":"p","stage":"1","category":"A","weight":1},{"path":"p","stage":"2","category":"B","weight":2},{"path":"q","stage":"1","category":"A","weight":1},{"path":"q","stage":"3","category":"B","weight":1}]"#,
+         #"{"weightUnit":"t","stageOrder":["1","2"]}"#, nil, [.unknownReference, .contradiction, .missingPair]),
+        ("upset-intersections", #"[{"intersection":"p","set":"A","included":1,"count":1},{"intersection":"q","set":"A","included":1,"count":1}]"#, nil, nil, [.contradiction]),
+        ("upset-intersections", #"[{"intersection":"p","set":"A","included":1,"count":1},{"intersection":"p","set":"B","included":1,"count":2},{"intersection":"q","set":"A","included":1,"count":1}]"#, nil, nil, [.contradiction, .missingPair]),
+        ("frequency-sequence-logo", #"[{"position":1,"symbol":"A","fraction":0.333},{"position":1,"symbol":"C","fraction":0.333},{"position":1,"symbol":"G","fraction":0.333}]"#, nil, nil, []),
+        ("frequency-sequence-logo", #"[{"position":1,"symbol":"A","fraction":0.9},{"position":2,"symbol":"X","fraction":1},{"position":2,"symbol":"C","fraction":0.1},{"position":4,"symbol":"A","fraction":1}]"#, nil, nil,
+         [.unknownReference, .contradiction, .exceedsWhole, .incompleteRange]),
     ]
 
     @Test(arguments: cases)

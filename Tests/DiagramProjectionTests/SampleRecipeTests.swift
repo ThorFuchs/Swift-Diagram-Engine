@@ -4,7 +4,7 @@ import Foundation
 import Testing
 @testable import DiagramProjection
 
-/// Plot sources of observations and samples in a plane.
+/// Sources of observations, samples, sets and flows.
 @Suite struct SampleRecipeTests {
     let projector: Projector
 
@@ -12,12 +12,12 @@ import Testing
         projector = try Projector.bundled()
     }
 
-    private func plot(_ id: String, data: String? = nil, context: String? = nil, parameters: String = "{}", theme: String = "editorial") async throws -> JSONValue {
+    private func plot(_ id: String, data: String? = nil, context: String? = nil, parameters: String = "{}", theme: String = "editorial", engine: String = "plot") async throws -> JSONValue {
         let specimen = try #require(projector.catalog.specimen(id))
         let input = ProjectionInput(selector: specimen.selector, data: try data.map { try JSONValue(json: $0) } ?? specimen.example.data,
                                     context: try context.map { try JSONValue(json: $0) } ?? specimen.example.context,
                                     parameters: try JSONValue(json: parameters), theme: ["theme": theme])
-        let projection = try await projector.project(input, engine: "plot")
+        let projection = try await projector.project(input, engine: engine)
         #expect(projection.coverage == .checked, "\(id)")
         return try JSONValue(json: projection.request.source)
     }
@@ -27,9 +27,11 @@ import Testing
     }
 
     @Test func everyExampleProjectsInBothThemesWithEveryRow() async throws {
-        for id in RecipeBookTests.sampleRecipes.keys {
-            let light = try await plot(id)
-            #expect(try await light != plot(id, theme: "midnight"), "\(id)")
+        let derived: Set = ["raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets", "upset-intersections", "prepared-sankey"]
+        for (id, engines) in RecipeBookTests.sampleRecipes {
+            let light = try await plot(id, engine: engines[0])
+            #expect(try await light != plot(id, theme: "midnight", engine: engines[0]), "\(id)")
+            if derived.contains(id) { continue }
             let rows = projector.catalog.specimen(id)?.example.data.arrayValue ?? []
             let drawn = light["marks"]?.arrayValue?.compactMap { $0["data"]?.arrayValue?.count }.max() ?? 0
             #expect(drawn == (id == "hypothetical-outcome-swarm" ? rows.count / 4 : rows.count), "\(id)")
@@ -37,10 +39,10 @@ import Testing
     }
 
     @Test func everySwitchChangesTheDrawing() async throws {
-        for id in RecipeBookTests.sampleRecipes.keys {
+        for (id, engines) in RecipeBookTests.sampleRecipes {
             for (name, schema) in projector.catalog.specimen(id)?.parameters.schema["properties"]?.objectValue ?? [:] {
                 guard let standard = schema["default"]?.boolValue else { continue }
-                #expect(try await plot(id) != plot(id, parameters: #"{"\#(name)":\#(!standard)}"#), "\(id) \(name)")
+                #expect(try await plot(id, engine: engines[0]) != plot(id, parameters: #"{"\#(name)":\#(!standard)}"#, engine: engines[0]), "\(id) \(name)")
             }
         }
     }
@@ -92,5 +94,94 @@ import Testing
         let source = try await plot("wiggle-streamgraph", data: "[\(rows.joined(separator: ","))]",
                                     context: #"{"xUnit":"a","yUnit":"b","seriesOrder":[\#(names.map { "\"\($0)\"" }.joined(separator: ","))]}"#)
         #expect(Set(source["color"]?["range"]?.arrayValue ?? []).count == 8)
+    }
+
+    // MARK: Sets and flows
+
+    /// A band is as wide as its weight at every stage, and none covers another.
+    @Test func bandsKeepTheirWeight() async throws {
+        let rows = try #require(projector.catalog.specimen("prepared-parallel-sets")?.example.data.arrayValue)
+        let bands = try #require(marks(try await plot("prepared-parallel-sets"), "areaY").first?["data"]?.arrayValue)
+        #expect(bands.count == rows.count)
+        var weights: [String: Double] = [:]
+        for row in rows { weights[row["path"]?.stringValue ?? ""] = row["weight"]?.numberValue }
+        for stage in 0...2 {
+            var edge = 0.0
+            for band in bands where band["stage"]?.numberValue == Double(stage) {
+                let lower = try #require(band["lower"]?.numberValue), upper = try #require(band["upper"]?.numberValue)
+                let weight = try #require(weights[band["path"]?.stringValue ?? ""])
+                #expect(lower >= edge - 1e-9)
+                #expect(abs(upper - lower - weight) < 1e-9)
+                edge = upper
+            }
+        }
+    }
+
+    @Test func combinationsStandByCountAndTiesInOrder() async throws {
+        let combinations: [(String, Int, Int, Int)] = [("p", 1, 0, 2), ("q", 0, 1, 5), ("r", 1, 1, 2)]
+        var data: [String] = []
+        for (name, a, b, count) in combinations {
+            for (set, included) in [("A", a), ("B", b)] {
+                data.append(#"{"intersection":"\#(name)","set":"\#(set)","included":\#(included),"count":\#(count)}"#)
+            }
+        }
+        let ranked = try await plot("upset-intersections", data: "[\(data.joined(separator: ","))]")
+        let bars = try #require(marks(ranked, "rect").first?["data"]?.arrayValue)
+        #expect(bars.map { $0["count"]?.numberValue } == [5, 2, 2])
+        let dots = try #require(marks(ranked, "dot").first?["data"]?.arrayValue)
+        #expect(dots.map { $0["in"]?.boolValue } == [false, true, true, false, true, true])
+        #expect(marks(ranked, "rect").last?["data"]?.arrayValue?.map { $0["size"]?.numberValue } == [4, 7])
+    }
+
+    /// The outline fills the box of its share, from the bottom to the top.
+    @Test func lettersAreAsHighAsTheirShare() async throws {
+        let source = try await plot("frequency-sequence-logo", data: #"[{"position":1,"symbol":"S","fraction":0.7},{"position":1,"symbol":"B","fraction":0.3},{"position":1,"symbol":"C","fraction":0}]"#,
+                                    context: #"{"alphabet":["B","C","S"],"positionLabel":"position"}"#)
+        let letters = try #require(marks(source, "geo").first?["data"]?.arrayValue)
+        #expect(letters.map { $0["symbol"]?.stringValue } == ["B", "S"])
+        let heights = letters.map { letter in
+            let points = letter["geometry"]?["coordinates"]?.arrayValue?.flatMap { $0.arrayValue?.first?.arrayValue ?? [] } ?? []
+            return points.compactMap { $0.arrayValue?.last?.numberValue }
+        }
+        #expect(abs(heights[0].min()!) < 1e-9 && abs(heights[0].max()! - 0.3) < 1e-9)
+        #expect(abs(heights[1].min()! - 0.3) < 1e-9 && abs(heights[1].max()! - 1) < 1e-9)
+    }
+
+    /// Strokes that turn the other way would cut holes where they overlap.
+    @Test func everyLetterIsDrawnInOneDirection() throws {
+        for scalar in UnicodeScalar("A").value...UnicodeScalar("Z").value {
+            let strokes = try #require(SampleFilters.strokes(String(UnicodeScalar(scalar)!)))
+            let heights = strokes.joined().map(\.y)
+            #expect(abs(heights.min()!) < 1e-9 && abs(heights.max()! - 1) < 1e-9, "\(scalar)")
+            for stroke in strokes {
+                var area = 0.0
+                for (a, b) in zip(stroke, stroke.dropFirst() + stroke.prefix(1)) { area += a.x * b.y - b.x * a.y }
+                #expect(area > 0)
+                #expect(stroke.allSatisfy { (-1e-9...1 + 1e-9).contains($0.x) && (-1e-9...1 + 1e-9).contains($0.y) })
+            }
+        }
+        #expect(SampleFilters.strokes("é") == nil)
+    }
+
+    @Test func aCloudHoldsTheWholeSample() {
+        let values = [1.0, 2, 2, 3, 7]
+        let curve = SampleFilters.density(of: values, from: -10, to: 18, bandwidth: nil)
+        #expect(abs(curve.reduce(0) { $0 + $1.density } * 28 / 120 - 1) < 1e-3)
+        #expect([0, 0.25, 0.5, 0.75, 1].map { SampleFilters.quantile($0, of: values) } == [1, 2, 2, 3, 7])
+        #expect(SampleFilters.quantile(0.5, of: [4, 1]) == 2.5)
+        // The interquartile range is zero, so the standard deviation decides.
+        #expect(SampleFilters.silverman([5, 5, 5, 5, 9]) > 0)
+    }
+
+    @Test func namesReachTheDrawingAsTheyAre() async throws {
+        let name = #"},] "{{ x }}" <b>"#, text = try String(decoding: JSONEncoder().encode(name), as: UTF8.self)
+        let flow = try await plot("prepared-sankey", data: "[{\"source\":\(text),\"target\":\"B\",\"weight\":0.1},{\"source\":\(text),\"target\":\"C\",\"weight\":0.2}]", engine: "echarts")
+        let nodes = try #require(flow["series"]?.arrayValue?.first?["data"]?.arrayValue)
+        #expect(nodes.map { $0["name"]?.stringValue } == [name, "B", "C"])
+        #expect(nodes[0]["label"]?["formatter"]?.stringValue == "{b} 0.3")
+        let matrix = try await plot("scatterplot-matrix", data: "[{\"id\":\"a\",\"dimension\":\(text),\"value\":1},{\"id\":\"b\",\"dimension\":\(text),\"value\":2},{\"id\":\"b\",\"dimension\":\"Q\",\"value\":1},{\"id\":\"a\",\"dimension\":\"Q\",\"value\":5}]")
+        let dots = try #require(marks(matrix, "dot").first?["data"]?.arrayValue)
+        #expect(dots.map { $0["column"]?.stringValue } == ["Q", "Q", name, name])
+        #expect(dots.map { $0["x"]?.numberValue } == [1, 0, 0, 1] && dots.map { $0["y"]?.numberValue } == [0, 1, 1, 0], "rows are joined by observation")
     }
 }

@@ -6798,6 +6798,12 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/density/raincloud-distribution"
+  },
+  {
+   "engine": "plot",
    "examples": 1,
    "route": "example",
    "type": "sample-populations/density/ridgeline-density"
@@ -7485,6 +7491,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "multivariate-observations/scatter/xy-scatter"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "multivariate-observations/scatter-matrix/scatterplot-matrix"
   },
   {
    "engine": "vega-lite",
@@ -8177,6 +8189,12 @@
    "type": "indexed-series/rank-frames/ranked-bar-sequence"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/sequence-logo/frequency-sequence-logo"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
@@ -8519,6 +8537,12 @@
    "type": "indexed-grids/tensor-heatmap/correlation-matrix"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/categorical-flow/prepared-parallel-sets"
+  },
+  {
    "engine": "mermaid",
    "examples": 3,
    "route": "recipe",
@@ -8589,6 +8613,12 @@
    "examples": 6,
    "route": "recipe",
    "type": "role-structured/sequence/sequence-interaction"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/set-intersections/upset-intersections"
   },
   {
    "engine": "mermaid",
@@ -8899,7 +8929,7 @@
   {
    "engine": "echarts",
    "examples": 5,
-   "route": "example",
+   "route": "recipe",
    "type": "graphs/flow-network/prepared-sankey"
   },
   {

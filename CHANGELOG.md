@@ -72,13 +72,21 @@
   and Voronoi areas. Their rules are checked too: a line needs two values of x, a
   stream every layer at every x, folds have to reach the largest deviation, and
   distances need one unit for x and y.
+- Six types that need a layout of their own take plain data: Sankey diagrams (drawn
+  by ECharts), parallel sets, UpSet matrices, rainclouds, scatterplot matrices and
+  sequence logos. They no longer ask for prepared coordinates, densities or
+  quartiles. New rules: a flow has no way back and is conserved in the middle, a
+  path keeps its weight, combinations are complete and distinct, and the shares at
+  a position add up to one.
+- Recipes have the filters `density`, `quantile` and `letter`, which outlines a
+  capital letter to fill a box.
 - Recipes for maps have the filters `geo_frame`, `geo_features`, `geo_boxes`,
   `geo_cells`, `geo_extent`, `mix` and `sqrt`.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 - Swift-Chart-Graphics 0.1 (`swift-charts`, 133 chart types) and
   Swift-Graph-Graphics 0.1 (`graph`: indented, tidy and radial trees, mind maps)
   are linked on macOS and iOS. 105 of the charts and all four trees draw from a
-  document; with the maps and the statistical types, 205 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
+  document; with the maps and the statistical types, 211 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
   takes exactly that version.
 
 ## 0.7.0 — 2026-12-23

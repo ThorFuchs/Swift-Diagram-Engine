@@ -1,0 +1,54 @@
+{%- comment -%}
+sample-populations/density/raincloud-distribution → Observable Plot (Swift-Plot specification).
+One row per group, in order of appearance: the density above, the middle half of the values as a bar with the median, and
+every observation below. The clouds share one scale, so all have the same area. The height of a dot has no meaning.
+{%- endcomment -%}
+{%- assign all = data | map: "value" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.15 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign groups = data | map: "group" | uniq -%}
+{%- comment -%} Plot doesn't measure labels, so the left margin follows the longest one: 0.7 em per character and
+12 px for the tick, at least 40 px and at most half the width. {%- endcomment -%}
+{%- assign longest = 0 -%}
+{%- for label in groups -%}
+  {%- assign longest = label | size | at_least: longest -%}
+{%- endfor -%}
+{%- assign widest = parameters.width | divided_by: 2 | at_least: 40 -%}
+{%- assign marginLeft = longest | times: style.fontSize | times: 0.7 | plus: 12 | ceil | at_least: 40 | at_most: widest -%}
+{%- assign peak = 0 -%}
+{%- for group in groups -%}
+  {%- assign highest = data | where: "group", group | map: "value" | density: x0, x1, parameters.bandwidth | map: "density" | sort | last -%}
+  {%- assign peak = highest | at_least: peak -%}
+{%- endfor -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 8, "marginBottom": 40, "marginRight": 24, "marginLeft": {{ marginLeft }},
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.unit | to_json }}{% if xFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "y": {"axis": null, "domain": [-1, 1]},
+  "fy": {"domain": {{ groups | to_json }}, "label": null, "axis": "left", "padding": 0.05},
+  "marks": [
+    {%- for group in groups %}
+    {%- assign place = forloop.index0 | modulo: style.palette.size %}
+    {%- assign color = style.palette[place] %}
+    {%- assign rows = data | where: "group", group %}
+    {%- assign values = rows | map: "value" %}
+    {%- assign curve = values | density: x0, x1, parameters.bandwidth %}
+    {"mark": "areaY", "data": [{% for step in curve %}{"group": {{ group | to_json }}, "x": {{ step.x }}, "y": {{ step.density | divided_by: peak | times: 0.92 }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"x": "x", "y1": 0, "y2": "y", "fy": "group", "fill": {{ color | to_json }}, "fillOpacity": 0.6}},
+    {"mark": "dot", "data": [{% for value in values %}{"group": {{ group | to_json }}, "value": {{ value }}, "place": {{ forloop.index0 | times: 0.618034 | modulo: 1 | times: -0.5 | minus: 0.45 }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+     "options": {"x": "value", "y": "place", "fy": "group", "r": {{ parameters.radius }}, "fill": {{ color | to_json }}, "fillOpacity": 0.8}},
+    {"mark": "ruleY", "data": [{"group": {{ group | to_json }}, "from": {{ values | quantile: 0.25 }}, "to": {{ values | quantile: 0.75 }}}],
+     "options": {"x1": "from", "x2": "to", "y": -0.2, "fy": "group", "stroke": {{ style.labelColor | to_json }}, "strokeWidth": 5}},
+    {"mark": "dot", "data": [{"group": {{ group | to_json }}, "median": {{ values | quantile: 0.5 }}}],
+     "options": {"x": "median", "y": -0.2, "fy": "group", "r": 5, "fill": {{ style.background | to_json }}, "stroke": {{ style.labelColor | to_json }}, "strokeWidth": 2}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

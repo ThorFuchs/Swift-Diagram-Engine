@@ -61,6 +61,10 @@ GeoJSON `geometry`:
 
 `mix: color, share` blends two colours, and `sqrt` turns an area into a radius.
 
+A list of numbers has two filters: `density: from, to, bandwidth` gives the rows `x` and
+`density` of a Gaussian estimate, and `quantile: share` the value below which that share lies.
+`letter: x0, x1, y0, y1` outlines a capital letter as a GeoJSON geometry that fills this box.
+
 In JSON sources, pass every value through `to_json`. It quotes and escapes, so a label with a
 quotation mark cannot break the source.
 

@@ -13,6 +13,10 @@ extension SemanticRules {
             return spread(rows)
         case "weighted-density-contours":
             return spread(rows.filter { $0["weight"]?.numberValue != 0 })
+        case "raincloud-distribution":
+            return grouped(rows, by: "group").flatMap(varied)
+        case "scatterplot-matrix":
+            return dimensions(rows)
         case "stem-and-leaf":
             return stems(rows)
         case "hypothetical-outcome-swarm":
@@ -68,6 +72,31 @@ extension SemanticRules {
         guard Set(rows.compactMap(point)).count < 2 else { return [] }
         return [sampleFinding(.contradiction, "data", "Fewer than two observations that count are at different places, so there is no density to compare.",
                               "Add observations, or show these as a scatterplot.")]
+    }
+
+    private static func varied(_ name: String, _ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        guard Set(rows.compactMap { $0["value"]?.numberValue }).count < 2 else { return [] }
+        return [sampleFinding(.contradiction, "data", "\(name) has fewer than two different values, so it has no distribution.", "Add observations, or leave it out.")]
+    }
+
+    private static func dimensions(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        var found = repeats(rows, by: ["id", "dimension"])
+        let groups = grouped(rows, by: "dimension")
+        let observations = Set(rows.compactMap { $0["id"]?.stringValue })
+        if groups.count < 2 {
+            found.append(sampleFinding(.contradiction, "data", "There is one dimension, so there is no pair to compare.", "Add a dimension, or show a histogram."))
+        }
+        if observations.count < 2 {
+            found.append(sampleFinding(.contradiction, "data", "There is one observation, so nothing varies.", "Add observations."))
+            return found
+        }
+        for group in groups {
+            if let missing = observations.subtracting(group.rows.compactMap { $0["id"]?.stringValue }).min() {
+                found.append(sampleFinding(.missingPair, "data", "\(missing) has no value for \(group.name).", "Add it, or leave the observation out of all dimensions."))
+            }
+            found += varied(group.name, group.rows)
+        }
+        return found
     }
 
     private static func line(_ rows: [JSONValue], least: Int, name: String?) -> [SemanticDiagnostic] {

@@ -78,9 +78,11 @@ showSampleSites	presentation	sampleSites	Changes the drawing, not what is read f
 showSamples	presentation	samples	Changes the drawing, not what is read from the data.
 showSites	presentation	sites	Changes the drawing, not what is read from the data.
 showStops	presentation	stops	Changes the drawing, not what is read from the data.
+showValues	presentation	values	Changes the drawing, not what is read from the data.
 showWaypoints	presentation	waypoints	Changes the drawing, not what is read from the data.
 showZeroRule	presentation	zeroRule	Changes the drawing, not what is read from the data.
 simulations	projection	simulations	Decides which simulated colours are computed.
+sortByCount	projection	sortByCount	The order of the combinations is part of what is shown.
 strokeOpacity	presentation	strokeOpacity	Changes the drawing, not what is read from the data.
 symbolEncoding	presentation	symbolEncoding	Changes the drawing, not what is read from the data.
 symbolOpacity	presentation	symbolOpacity	Changes the drawing, not what is read from the data.

@@ -1,0 +1,213 @@
+id: prepared-parallel-sets
+input:
+  sourceShape: List<Record> weighted categorical paths plus prepared stage intervals
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        path:
+          description: The combination of categories.
+          type: string
+          minLength: 1
+        stage:
+          description: The stage.
+          type: string
+          minLength: 1
+        category:
+          description: The category of the path at this stage.
+          type: string
+          minLength: 1
+        weight:
+          description: How much takes this path.
+          type: number
+          exclusiveMinimum: 0
+      required:
+      - path
+      - stage
+      - category
+      - weight
+  constraints:
+  - Each path has one category at every stage.
+  - A path has the same weight at every stage.
+  - Every stage is in the declared order.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      weightUnit:
+        description: What the weights count.
+        type: string
+        minLength: 1
+      stageOrder:
+        description: The stages from left to right.
+        type: array
+        minItems: 2
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+    required:
+    - weightUnit
+    - stageOrder
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      showValues:
+        description: Write the total beside the name of a category.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Compare categorical paths through ordered stages with conserved flow width.
+  relations:
+  - One row is one path at one stage.
+  - The width of a band is the weight of its path, the same all the way.
+  - The colour is the category at the first stage.
+  - Neighbouring stages show what occurs together, not a cause.
+  recommendWhen:
+  - Compare categorical paths through ordered stages with conserved flow width.
+  avoidWhen:
+  - A graph with arbitrary links, losses or feedback requires a different flow contract.
+example:
+  data:
+  - path: path 1
+    stage: Home
+    category: Suburb
+    weight: 42
+  - path: path 1
+    stage: Way
+    category: Train
+    weight: 42
+  - path: path 1
+    stage: Destination
+    category: Office
+    weight: 42
+  - path: path 2
+    stage: Home
+    category: Suburb
+    weight: 25
+  - path: path 2
+    stage: Way
+    category: Car
+    weight: 25
+  - path: path 2
+    stage: Destination
+    category: Office
+    weight: 25
+  - path: path 3
+    stage: Home
+    category: Suburb
+    weight: 8
+  - path: path 3
+    stage: Way
+    category: Bike
+    weight: 8
+  - path: path 3
+    stage: Destination
+    category: School
+    weight: 8
+  - path: path 4
+    stage: Home
+    category: City
+    weight: 18
+  - path: path 4
+    stage: Way
+    category: Train
+    weight: 18
+  - path: path 4
+    stage: Destination
+    category: Office
+    weight: 18
+  - path: path 5
+    stage: Home
+    category: City
+    weight: 31
+  - path: path 5
+    stage: Way
+    category: Bike
+    weight: 31
+  - path: path 5
+    stage: Destination
+    category: Office
+    weight: 31
+  - path: path 6
+    stage: Home
+    category: City
+    weight: 22
+  - path: path 6
+    stage: Way
+    category: Bike
+    weight: 22
+  - path: path 6
+    stage: Destination
+    category: School
+    weight: 22
+  - path: path 7
+    stage: Home
+    category: City
+    weight: 27
+  - path: path 7
+    stage: Way
+    category: Walk
+    weight: 27
+  - path: path 7
+    stage: Destination
+    category: School
+    weight: 27
+  - path: path 8
+    stage: Home
+    category: Village
+    weight: 30
+  - path: path 8
+    stage: Way
+    category: Car
+    weight: 30
+  - path: path 8
+    stage: Destination
+    category: Office
+    weight: 30
+  - path: path 9
+    stage: Home
+    category: Village
+    weight: 12
+  - path: path 9
+    stage: Way
+    category: Train
+    weight: 12
+  - path: path 9
+    stage: Destination
+    category: School
+    weight: 12
+  context:
+    weightUnit: commuters
+    stageOrder:
+    - Home
+    - Way
+    - Destination
+  parameters: {}
+  plotCode: 'const ordered=data.slice().sort((a,b)=>a.path.localeCompare(b.path)||a.stage-b.stage);
+
+    Plot.plot({x:{ticks:[0,1,2],label:"Stage"},y:{axis:null},marks:[Plot.areaY(ordered,{x:"stage",y1:"lower",y2:"upper",z:"path",fill:"path",fillOpacity:0.65}),Plot.text(ordered,{x:"stage",y:d=>(d.lower+d.upper)/2,text:"category",fontSize:10})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

@@ -143,7 +143,8 @@ public enum SemanticRules {
             ?? graphFindings(specimen.id, data: data, context: context)
             ?? histogramFindings(specimen.id, data: data)
             ?? mapFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
-            ?? sampleFindings(specimen.id, rows: data.arrayValue ?? [], context: context, parameters: parameters) {
+            ?? sampleFindings(specimen.id, rows: data.arrayValue ?? [], context: context, parameters: parameters)
+            ?? flowFindings(specimen.id, rows: data.arrayValue ?? [], context: context) {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }
         guard let rule = grid(for: specimen) else {

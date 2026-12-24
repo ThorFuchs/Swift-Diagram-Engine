@@ -433,26 +433,12 @@ prepared-icicle	weight	measure	quantitative	weightUnit
 prepared-icicle	x0	layout	quantitative		
 prepared-icicle	x1	layout	quantitative		
 prepared-parallel-sets	category	dimension	nominal		
-prepared-parallel-sets	lower	layout	quantitative		
 prepared-parallel-sets	path	dimension	nominal		
-prepared-parallel-sets	stage	dimension	ordinal		
-prepared-parallel-sets	upper	layout	quantitative		
+prepared-parallel-sets	stage	dimension	ordinal		stageOrder
 prepared-parallel-sets	weight	measure	quantitative	weightUnit	
-prepared-sankey	edge	dimension	nominal		
-prepared-sankey	kind	dimension	nominal		
-prepared-sankey	lower	layout	quantitative		
-prepared-sankey	node	dimension	nominal		
-prepared-sankey	point	layout	ordinal		
-prepared-sankey	role	dimension	nominal		
 prepared-sankey	source	dimension	nominal		
 prepared-sankey	target	dimension	nominal		
-prepared-sankey	upper	layout	quantitative		
 prepared-sankey	weight	measure	quantitative	unit	
-prepared-sankey	x	layout	quantitative		
-prepared-sankey	x0	layout	quantitative		
-prepared-sankey	x1	layout	quantitative		
-prepared-sankey	y0	layout	quantitative		
-prepared-sankey	y1	layout	quantitative		
 prepared-semicircular-seat-map	group	dimension	nominal		
 prepared-semicircular-seat-map	seat	dimension	nominal		
 prepared-semicircular-seat-map	x	layout	quantitative		
@@ -495,14 +481,8 @@ radial-part-to-whole	value	measure	quantitative	unit
 radial-rose-area	category	dimension	nominal		
 radial-rose-area	sector	dimension	ordinal		
 radial-rose-area	value	measure	quantitative	unit	
-raincloud-distribution	density	measure	quantitative		
-raincloud-distribution	id	dimension	nominal		
-raincloud-distribution	kind	dimension	nominal		
-raincloud-distribution	median	measure	quantitative	unit	
-raincloud-distribution	q1	measure	quantitative	unit	
-raincloud-distribution	q3	measure	quantitative	unit	
+raincloud-distribution	group	dimension	nominal		
 raincloud-distribution	value	measure	quantitative	unit	
-raincloud-distribution	x	dimension	quantitative	unit	
 rank-bump-series	entity	dimension	nominal		
 rank-bump-series	rank	measure	ordinal		
 rank-bump-series	stage	dimension	ordinal		

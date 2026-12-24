@@ -1,0 +1,95 @@
+{%- comment -%}
+role-structured/categorical-flow/prepared-parallel-sets → Observable Plot (Swift-Plot specification).
+Paths as bands through ordered stages, in the colour of their first category. Categories stand in order of appearance; inside
+one, the bands follow the order of the first stage. A band is as wide at every stage as its weight.
+{%- endcomment -%}
+{%- assign stages = context.stageOrder -%}
+{%- assign start = data | where: "stage", stages.first -%}
+{%- assign names = start | map: "category" | uniq -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture colors -%}
+[{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share | to_json }}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign total = start | map: "weight" | sum | times: 1.0 -%}
+{%- assign paths = "" | split: "" -%}
+{%- for name in names -%}
+  {%- assign own = start | where: "category", name | map: "path" -%}
+  {%- assign paths = paths | concat: own -%}
+{%- endfor -%}
+{%- assign most = 1 -%}
+{%- for stage in stages -%}
+  {%- assign count = data | where: "stage", stage | map: "category" | uniq | size -%}
+  {%- assign most = count | at_least: most -%}
+{%- endfor -%}
+{%- comment -%} The gaps between categories take a fifth of the height at most. {%- endcomment -%}
+{%- assign gap = total | divided_by: most | times: 0.25 | at_most: total -%}
+{%- assign room = most | minus: 1 | times: gap -%}
+{%- assign last = stages.size | minus: 1 -%}
+{%- assign bar = last | times: 8.0 | divided_by: parameters.width -%}
+{%- assign across = parameters.width | divided_by: last | divided_by: style.fontSize | times: 0.45 -%}
+{%- assign comma = "" -%}
+{%- capture bands -%}
+[{%- for stage in stages -%}
+  {%- assign at = forloop.index0 -%}
+  {%- assign here = data | where: "stage", stage -%}
+  {%- assign categories = here | map: "category" | uniq -%}
+  {%- assign base = most | minus: categories.size | times: gap | divided_by: 2 -%}
+  {%- for category in categories -%}
+    {%- assign inside = here | where: "category", category -%}
+    {%- for path in paths -%}
+      {%- assign row = inside | where: "path", path | first -%}
+      {%- if row -%}
+        {%- assign origin = start | where: "path", path | first -%}
+        {%- assign next = base | plus: row.weight -%}
+        {{ comma }}{"path": {{ path | to_json }}, "stage": {{ at }}, "lower": {{ base }}, "upper": {{ next }}, "origin": {{ origin.category | to_json }}}{% assign comma = ", " %}
+        {%- assign base = next -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign base = base | plus: gap -%}
+  {%- endfor -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign comma = "" -%}
+{%- capture bars -%}
+[{%- for stage in stages -%}
+  {%- assign at = forloop.index0 -%}
+  {%- assign here = data | where: "stage", stage -%}
+  {%- assign categories = here | map: "category" | uniq -%}
+  {%- assign base = most | minus: categories.size | times: gap | divided_by: 2 -%}
+  {%- for category in categories -%}
+    {%- assign amount = here | where: "category", category | map: "weight" | sum | round: 9 -%}
+    {%- assign next = base | plus: amount -%}
+    {%- capture label -%}{{ category }}{% if parameters.showValues %} {{ amount }}{% endif %}{%- endcapture -%}
+    {{ comma }}{"inner": {% if at == last %}false{% else %}true{% endif %}, "outer": {% if at == last %}true{% else %}false{% endif %}, "from": {{ at | minus: bar }}, "to": {{ at | plus: bar }}, "stage": {{ at }}, "lower": {{ base }}, "upper": {{ next }}, "middle": {{ base | plus: next | divided_by: 2.0 }}, "label": {{ label | to_json }}}{% assign comma = ", " %}
+    {%- assign base = next | plus: gap -%}
+  {%- endfor -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: 20 | at_least: 1 }},
+  "marginTop": 28, "marginBottom": 8, "marginLeft": 16, "marginRight": 16,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0, {{ last }}]},
+  "y": {"axis": null, "domain": [{{ total | plus: room }}, 0]},
+  "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}},
+  "caption": {% capture text %}Width of a band: {{ context.weightUnit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "areaY", "data": {{ bands }}, "options": {"x": "stage", "y1": "lower", "y2": "upper", "z": "path", "fill": "origin", "fillOpacity": 0.55, "curve": "bump-x", "stroke": {{ style.background | to_json }}, "strokeWidth": 0.5}},
+    {"mark": "rect", "data": {{ bars }}, "options": {"x1": "from", "x2": "to", "y1": "lower", "y2": "upper", "fill": {{ style.labelColor | to_json }}}},
+    {"mark": "text", "data": {{ bars }}, "options": {"filter": "inner", "x": "to", "y": "middle", "text": "label", "textAnchor": "start", "dx": 6, "lineWidth": {{ across | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},
+    {"mark": "text", "data": {{ bars }}, "options": {"filter": "outer", "x": "from", "y": "middle", "text": "label", "textAnchor": "end", "dx": -6, "lineWidth": {{ across | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}},
+    {%- for stage in stages %}
+    {"mark": "text", "data": [{"at": {{ forloop.index0 }}, "stage": {{ stage | to_json }}}],
+     "options": {"x": "at", "text": "stage", "frameAnchor": "top", "dy": -20, "dx": {% if forloop.first %}-8{% elsif forloop.last %}8{% else %}0{% endif %}, "textAnchor": {% if forloop.first %}"start"{% elsif forloop.last %}"end"{% else %}"middle"{% endif %},
+                 "fontWeight": 600, "lineWidth": {{ across | round: 2 }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

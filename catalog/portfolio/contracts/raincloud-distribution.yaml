@@ -1,0 +1,371 @@
+id: raincloud-distribution
+input:
+  sourceShape: One quantitative sample distribution with prepared density grid and explicit summary; normalized
+    mixed records with separate sample, density and summary roles.
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        group:
+          description: The group it belongs to.
+          type: string
+          minLength: 1
+        value:
+          description: The observed value.
+          type: number
+      required:
+      - group
+      - value
+  constraints:
+  - Every group has at least two different values, or there is no density.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      unit:
+        description: What is measured, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - unit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      bandwidth:
+        description: How far one observation spreads, in units of the value; estimated for each group
+          with the rule of Silverman when left out.
+        type: number
+        exclusiveMinimum: 0
+      radius:
+        description: The radius of a dot, in points.
+        type: number
+        exclusiveMinimum: 0
+        maximum: 64
+        default: 2.5
+      grid:
+        description: Draw grid lines.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Compare a distribution's estimated shape, individual observations and robust summary on a shared
+    measurement axis.
+  relations:
+  - One row is one observation; equal ones count separately.
+  - The cloud is a Gaussian density estimate; all clouds have the same area.
+  - The bar holds the middle half of the observations, the ring is their median.
+  - The height of a dot in the rain has no meaning.
+  recommendWhen:
+  - Sample-level variability and distribution shape both matter.
+  - A distribution summary alone would hide sample observations.
+  avoidWhen:
+  - Only a summary is available and raw observations cannot be established.
+  - Density estimator and bandwidth cannot be stated.
+  - Different measurement populations or units are silently combined.
+example:
+  data:
+  - group: Bus
+    value: 23.4
+  - group: Bus
+    value: 29.8
+  - group: Bus
+    value: 31.3
+  - group: Bus
+    value: 32.3
+  - group: Bus
+    value: 34.6
+  - group: Bus
+    value: 31.9
+  - group: Bus
+    value: 36.8
+  - group: Bus
+    value: 26.8
+  - group: Bus
+    value: 57.1
+  - group: Bus
+    value: 32.4
+  - group: Bus
+    value: 40.1
+  - group: Bus
+    value: 34.6
+  - group: Bus
+    value: 34.1
+  - group: Bus
+    value: 35.2
+  - group: Bus
+    value: 37.3
+  - group: Bus
+    value: 28.9
+  - group: Bus
+    value: 31.1
+  - group: Bus
+    value: 29.3
+  - group: Bus
+    value: 59.6
+  - group: Bus
+    value: 49.7
+  - group: Bus
+    value: 34.5
+  - group: Bus
+    value: 38.1
+  - group: Bus
+    value: 42.2
+  - group: Bus
+    value: 39.7
+  - group: Bus
+    value: 50.1
+  - group: Bus
+    value: 33.9
+  - group: Bus
+    value: 36.2
+  - group: Bus
+    value: 36.6
+  - group: Bus
+    value: 28.0
+  - group: Bus
+    value: 27.7
+  - group: Bus
+    value: 27.6
+  - group: Bus
+    value: 61.2
+  - group: Bus
+    value: 34.1
+  - group: Bus
+    value: 36.3
+  - group: Bus
+    value: 52.8
+  - group: Bus
+    value: 39.8
+  - group: Bus
+    value: 33.7
+  - group: Bus
+    value: 31.4
+  - group: Bus
+    value: 31.0
+  - group: Bus
+    value: 35.7
+  - group: Bus
+    value: 51.4
+  - group: Bus
+    value: 46.0
+  - group: Bus
+    value: 26.3
+  - group: Bus
+    value: 40.1
+  - group: Bus
+    value: 37.5
+  - group: Bike
+    value: 25.8
+  - group: Bike
+    value: 24.4
+  - group: Bike
+    value: 28.9
+  - group: Bike
+    value: 23.4
+  - group: Bike
+    value: 24.5
+  - group: Bike
+    value: 16.3
+  - group: Bike
+    value: 28.9
+  - group: Bike
+    value: 27.7
+  - group: Bike
+    value: 24.1
+  - group: Bike
+    value: 27.3
+  - group: Bike
+    value: 23.2
+  - group: Bike
+    value: 28.5
+  - group: Bike
+    value: 25.0
+  - group: Bike
+    value: 22.7
+  - group: Bike
+    value: 23.5
+  - group: Bike
+    value: 28.9
+  - group: Bike
+    value: 25.3
+  - group: Bike
+    value: 28.4
+  - group: Bike
+    value: 21.2
+  - group: Bike
+    value: 25.7
+  - group: Bike
+    value: 24.5
+  - group: Bike
+    value: 29.3
+  - group: Bike
+    value: 21.6
+  - group: Bike
+    value: 26.2
+  - group: Bike
+    value: 26.7
+  - group: Bike
+    value: 28.3
+  - group: Bike
+    value: 26.9
+  - group: Bike
+    value: 28.6
+  - group: Bike
+    value: 28.8
+  - group: Bike
+    value: 22.6
+  - group: Bike
+    value: 20.9
+  - group: Bike
+    value: 26.7
+  - group: Bike
+    value: 26.2
+  - group: Bike
+    value: 26.8
+  - group: Bike
+    value: 25.8
+  - group: Bike
+    value: 25.6
+  - group: Bike
+    value: 22.5
+  - group: Bike
+    value: 19.7
+  - group: Bike
+    value: 24.1
+  - group: Bike
+    value: 24.0
+  - group: Bike
+    value: 19.2
+  - group: Bike
+    value: 22.6
+  - group: Bike
+    value: 18.1
+  - group: Bike
+    value: 28.0
+  - group: Bike
+    value: 18.3
+  - group: Car
+    value: 37.6
+  - group: Car
+    value: 44.1
+  - group: Car
+    value: 14.9
+  - group: Car
+    value: 32.5
+  - group: Car
+    value: 36.6
+  - group: Car
+    value: 25.7
+  - group: Car
+    value: 22.8
+  - group: Car
+    value: 39.8
+  - group: Car
+    value: 18.8
+  - group: Car
+    value: 19.6
+  - group: Car
+    value: 36.2
+  - group: Car
+    value: 41.1
+  - group: Car
+    value: 25.0
+  - group: Car
+    value: 41.2
+  - group: Car
+    value: 25.7
+  - group: Car
+    value: 47.7
+  - group: Car
+    value: 24.4
+  - group: Car
+    value: 39.0
+  - group: Car
+    value: 16.2
+  - group: Car
+    value: 43.7
+  - group: Car
+    value: 37.5
+  - group: Car
+    value: 25.1
+  - group: Car
+    value: 15.3
+  - group: Car
+    value: 41.1
+  - group: Car
+    value: 43.7
+  - group: Car
+    value: 21.1
+  - group: Car
+    value: 21.6
+  - group: Car
+    value: 24.4
+  - group: Car
+    value: 38.0
+  - group: Car
+    value: 41.1
+  - group: Car
+    value: 39.7
+  - group: Car
+    value: 22.4
+  - group: Car
+    value: 46.3
+  - group: Car
+    value: 23.4
+  - group: Car
+    value: 22.2
+  - group: Car
+    value: 21.3
+  - group: Car
+    value: 28.5
+  - group: Car
+    value: 23.0
+  - group: Car
+    value: 26.7
+  - group: Car
+    value: 23.4
+  - group: Car
+    value: 37.4
+  - group: Car
+    value: 35.7
+  - group: Car
+    value: 42.2
+  - group: Car
+    value: 25.8
+  - group: Car
+    value: 16.5
+  context:
+    unit: way to work in minutes
+  parameters: {}
+  plotCode: "const density=data.filter(d=>d.kind===\"density\").sort((a,b)=>a.x-b.x);\nconst summary=data.filter(d=>d.kind===\"\
+    summary\");\nconst samples=data.filter(d=>d.kind===\"sample\").map((d,i)=>({...d,lane:-.39-.075*(i%2)}));\n\
+    Plot.plot({width:560,height:290,x:{label:\"Measurement\"},y:{axis:null,domain:[-.6,.6]},marks:[\n\
+    \  Plot.ruleY([0],{stroke:\"#aaa\"}),\n  Plot.areaY(density,{x:\"x\",y:\"density\",fill:\"#5b91ae\"\
+    ,fillOpacity:.6}),\n  Plot.line(density,{x:\"x\",y:\"density\",stroke:\"#386a8d\"}),\n  Plot.ruleY(summary,{y:-.22,x1:\"\
+    q1\",x2:\"q3\",strokeWidth:6,stroke:\"#45576c\"}),\n  Plot.dot(summary,{x:\"median\",y:-.22,r:4,fill:\"\
+    white\",stroke:\"#45576c\"}),\n  Plot.dot(samples,{x:\"value\",y:\"lane\",r:4,fill:\"#386a8d\",tip:true}),\n\
+    \  Plot.text([{x:-2,y:.53,label:\"Density (prepared)\"},{x:-2,y:-.22,label:\"IQR\"},{x:-2,y:-.51,label:\"\
+    Samples\"}],{x:\"x\",y:\"y\",text:\"label\",textAnchor:\"start\"})\n]});"
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

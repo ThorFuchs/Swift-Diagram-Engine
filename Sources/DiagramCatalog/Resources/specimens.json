@@ -10005,119 +10005,68 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "conservation": "internal-nodes-balanced",
-     "layout": "prepared-dag",
-     "unit": "synthetic volume units",
-     "widthScale": "one-coordinate-unit-per-flow-unit"
+     "unit": "energy in TWh"
     },
     "data": [
      {
-      "kind": "node",
-      "node": "Supply",
-      "role": "source",
-      "x0": 0,
-      "x1": 0.1,
-      "y0": 0,
-      "y1": 6
+      "source": "Coal",
+      "target": "Power station",
+      "weight": 30
      },
      {
-      "kind": "node",
-      "node": "Hub",
-      "role": "internal",
-      "x0": 0.45,
-      "x1": 0.55,
-      "y0": 0,
-      "y1": 6
+      "source": "Gas",
+      "target": "Power station",
+      "weight": 22
      },
      {
-      "kind": "node",
-      "node": "A",
-      "role": "sink",
-      "x0": 0.9,
-      "x1": 1,
-      "y0": 0,
-      "y1": 4
+      "source": "Gas",
+      "target": "Boilers",
+      "weight": 26
      },
      {
-      "kind": "node",
-      "node": "B",
-      "role": "sink",
-      "x0": 0.9,
-      "x1": 1,
-      "y0": 5,
-      "y1": 7
+      "source": "Wind",
+      "target": "Grid",
+      "weight": 18
      },
      {
-      "edge": "e0",
-      "kind": "ribbon",
-      "lower": 0,
-      "point": 0,
-      "source": "Supply",
-      "target": "Hub",
-      "upper": 6,
-      "weight": 6,
-      "x": 0.1
+      "source": "Sun",
+      "target": "Grid",
+      "weight": 9
      },
      {
-      "edge": "e0",
-      "kind": "ribbon",
-      "lower": 0,
-      "point": 1,
-      "source": "Supply",
-      "target": "Hub",
-      "upper": 6,
-      "weight": 6,
-      "x": 0.45
+      "source": "Power station",
+      "target": "Grid",
+      "weight": 24
      },
      {
-      "edge": "e1",
-      "kind": "ribbon",
-      "lower": 0,
-      "point": 0,
-      "source": "Hub",
-      "target": "A",
-      "upper": 4,
-      "weight": 4,
-      "x": 0.55
+      "source": "Power station",
+      "target": "Waste heat",
+      "weight": 28
      },
      {
-      "edge": "e1",
-      "kind": "ribbon",
-      "lower": 0,
-      "point": 1,
-      "source": "Hub",
-      "target": "A",
-      "upper": 4,
-      "weight": 4,
-      "x": 0.9
+      "source": "Grid",
+      "target": "Homes",
+      "weight": 21
      },
      {
-      "edge": "e2",
-      "kind": "ribbon",
-      "lower": 4,
-      "point": 0,
-      "source": "Hub",
-      "target": "B",
-      "upper": 6,
-      "weight": 2,
-      "x": 0.55
+      "source": "Grid",
+      "target": "Industry",
+      "weight": 30
      },
      {
-      "edge": "e2",
-      "kind": "ribbon",
-      "lower": 5,
-      "point": 1,
-      "source": "Hub",
-      "target": "B",
-      "upper": 7,
-      "weight": 2,
-      "x": 0.9
+      "source": "Boilers",
+      "target": "Homes",
+      "weight": 23
+     },
+     {
+      "source": "Boilers",
+      "target": "Waste heat",
+      "weight": 3
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Original conserved synthetic split graph: 6 = 4 + 2. Layout coordinates authored independently.",
-     "Only endpoint ribbon geometry is supplied; actual curve and width behavior needs runtime qualification."
+     "Illustrative values."
     ],
     "parameters": {},
     "plotCode": "const nodes = data.filter(d=>d.kind===\"node\");\nconst edges = data.filter(d=>d.kind===\"ribbon\").sort((a,b)=>a.edge.localeCompare(b.edge)||a.point-b.point);\nPlot.plot({width:620,height:340,x:{axis:null,domain:[-.04,1.04]},y:{axis:null,domain:[-.4,7.4]},color:{legend:true},marks:[\n  Plot.areaY(edges,{x:\"x\",y1:\"lower\",y2:\"upper\",z:\"edge\",fill:\"source\",curve:\"bump-x\",fillOpacity:.45}),\n  Plot.rect(nodes,{x1:\"x0\",x2:\"x1\",y1:\"y0\",y2:\"y1\",fill:\"node\",stroke:\"white\"}),\n  Plot.text(nodes,{x:d=>(d.x0+d.x1)/2,y:d=>(d.y0+d.y1)/2,text:\"node\",fill:\"white\",fontWeight:\"bold\"})\n]});"
@@ -10134,237 +10083,75 @@
    },
    "input": {
     "constraints": [
-     "Node IDs unique; edge IDs resolve exactly one source and target; no directed cycle in this initial specimen.",
-     "Each edge has exactly two ordered endpoint samples with identical positive weight and endpoint IDs.",
-     "Ribbon endpoint thickness upper-lower equals its edge weight; endpoints lie on the appropriate node sides and within its vertical interval.",
-     "Endpoint intervals at a node do not overlap and account for its total incident weight on that side. Internal incoming and outgoing totals equal; source/sink roles explicit.",
-     "Layout is external. No inferred causal connection, conservation correction, missing edges or loss/gain."
+     "Each pair of source and target appears once.",
+     "No flow leads back to where it came from.",
+     "What flows into a node in the middle flows out of it."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "conservation": {
-       "const": "internal-nodes-balanced",
-       "type": "string"
-      },
-      "layout": {
-       "const": "prepared-dag",
-       "type": "string"
-      },
       "unit": {
+       "description": "What flows, with its unit.",
        "minLength": 1,
-       "type": "string"
-      },
-      "widthScale": {
-       "const": "one-coordinate-unit-per-flow-unit",
        "type": "string"
       }
      },
      "required": [
-      "unit",
-      "layout",
-      "conservation",
-      "widthScale"
+      "unit"
      ],
      "type": "object"
     },
     "dataSchema": {
      "items": {
-      "oneOf": [
-       {
-        "additionalProperties": false,
-        "properties": {
-         "kind": {
-          "const": "node",
-          "type": "string"
-         },
-         "node": {
-          "minLength": 1,
-          "type": "string"
-         },
-         "role": {
-          "enum": [
-           "source",
-           "internal",
-           "sink"
-          ],
-          "type": "string"
-         },
-         "x0": {
-          "type": "number"
-         },
-         "x1": {
-          "type": "number"
-         },
-         "y0": {
-          "type": "number"
-         },
-         "y1": {
-          "type": "number"
-         }
-        },
-        "required": [
-         "kind",
-         "node",
-         "role",
-         "x0",
-         "x1",
-         "y0",
-         "y1"
-        ],
-        "type": "object"
+      "additionalProperties": false,
+      "properties": {
+       "source": {
+        "description": "Where the flow comes from.",
+        "minLength": 1,
+        "type": "string"
        },
-       {
-        "additionalProperties": false,
-        "properties": {
-         "edge": {
-          "minLength": 1,
-          "type": "string"
-         },
-         "kind": {
-          "const": "ribbon",
-          "type": "string"
-         },
-         "lower": {
-          "type": "number"
-         },
-         "point": {
-          "enum": [
-           0,
-           1
-          ],
-          "type": "integer"
-         },
-         "source": {
-          "minLength": 1,
-          "type": "string"
-         },
-         "target": {
-          "minLength": 1,
-          "type": "string"
-         },
-         "upper": {
-          "type": "number"
-         },
-         "weight": {
-          "exclusiveMinimum": 0,
-          "type": "number"
-         },
-         "x": {
-          "type": "number"
-         }
-        },
-        "required": [
-         "kind",
-         "edge",
-         "source",
-         "target",
-         "weight",
-         "point",
-         "x",
-         "lower",
-         "upper"
-        ],
-        "type": "object"
+       "target": {
+        "description": "Where it goes.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "weight": {
+        "description": "How much flows.",
+        "exclusiveMinimum": 0,
+        "type": "number"
        }
-      ]
+      },
+      "required": [
+       "source",
+       "target",
+       "weight"
+      ],
+      "type": "object"
      },
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Graph validation, flow balancing, layout and collision handling are upstream responsibilities (e.g. D3 Sankey adapter). Plot renders prepared geometry only; no native layout claim.",
-    "qualification": "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
-      "name": "edge",
-      "required": false,
-      "scale": "nominal"
-     },
-     {
-      "kind": "dimension",
-      "name": "kind",
-      "required": true,
-      "scale": "nominal"
-     },
-     {
-      "kind": "layout",
-      "name": "lower",
-      "required": false,
-      "scale": "quantitative"
-     },
-     {
-      "kind": "dimension",
-      "name": "node",
-      "required": false,
-      "scale": "nominal"
-     },
-     {
-      "kind": "layout",
-      "name": "point",
-      "required": false,
-      "scale": "ordinal"
-     },
-     {
-      "kind": "dimension",
-      "name": "role",
-      "required": false,
-      "scale": "nominal"
-     },
-     {
-      "kind": "dimension",
       "name": "source",
-      "required": false,
+      "required": true,
       "scale": "nominal"
      },
      {
       "kind": "dimension",
       "name": "target",
-      "required": false,
+      "required": true,
       "scale": "nominal"
-     },
-     {
-      "kind": "layout",
-      "name": "upper",
-      "required": false,
-      "scale": "quantitative"
      },
      {
       "kind": "measure",
       "name": "weight",
-      "required": false,
+      "required": true,
       "scale": "quantitative",
       "unit": "unit"
-     },
-     {
-      "kind": "layout",
-      "name": "x",
-      "required": false,
-      "scale": "quantitative"
-     },
-     {
-      "kind": "layout",
-      "name": "x0",
-      "required": false,
-      "scale": "quantitative"
-     },
-     {
-      "kind": "layout",
-      "name": "x1",
-      "required": false,
-      "scale": "quantitative"
-     },
-     {
-      "kind": "layout",
-      "name": "y0",
-      "required": false,
-      "scale": "quantitative"
-     },
-     {
-      "kind": "layout",
-      "name": "y1",
-      "required": false,
-      "scale": "quantitative"
      }
     ],
     "sourceShape": "Directed weighted acyclic graph with independently prepared node rectangles and ribbon endpoints; mixed closed-role records for rendering."
@@ -10396,26 +10183,35 @@
     "options": [],
     "presentation": {
      "height": "height",
+     "values": "showValues",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "height": {
-       "maximum": 1200,
-       "minimum": 120,
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
        "type": "integer"
       },
+      "showValues": {
+       "default": true,
+       "description": "Write the amount beside the name of a node.",
+       "type": "boolean"
+      },
       "width": {
-       "maximum": 1600,
-       "minimum": 240,
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
        "type": "integer"
       }
      },
-     "required": [],
      "type": "object"
     },
-    "semantics": "Optional dimensions. No visual style changes the semantic relationship."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "graphs/flow-network/prepared-sankey",
@@ -10431,13 +10227,12 @@
      "The topology is a directed acyclic graph and internal balances can be declared."
     ],
     "relations": [
-     "Directed graph incidence",
-     "Edge width proportional to positive edge weight",
-     "Shared flow unit and conservation at internal nodes",
-     "Node position from external layout"
+     "One row is one flow.",
+     "The width of a band is its amount.",
+     "The place of a node comes from the layout and has no meaning."
     ]
    },
-   "sourcePath": "catalog/specimens/graphs/flow-network/prepared-sankey.yaml",
+   "sourcePath": "catalog/portfolio/contracts/prepared-sankey.yaml",
    "status": "draft"
   },
   {
@@ -17185,50 +16980,138 @@
     "codeLanguage": "javascript",
     "context": {
      "alphabet": [
-      "I",
-      "L",
+      "A",
+      "C",
+      "G",
       "T"
      ],
-     "denominator": "observed-symbols-per-position",
-     "gapPolicy": "absent-symbol-is-zero",
-     "indexOrigin": 1
+     "positionLabel": "position in the motif"
     },
     "data": [
      {
-      "fraction": 0.6,
+      "fraction": 0.05,
       "position": 1,
-      "symbol": "I"
+      "symbol": "A"
      },
      {
-      "fraction": 0.4,
+      "fraction": 0.1,
+      "position": 1,
+      "symbol": "C"
+     },
+     {
+      "fraction": 0.1,
+      "position": 1,
+      "symbol": "G"
+     },
+     {
+      "fraction": 0.75,
       "position": 1,
       "symbol": "T"
      },
      {
-      "fraction": 0.2,
+      "fraction": 0.88,
       "position": 2,
-      "symbol": "I"
+      "symbol": "A"
      },
      {
-      "fraction": 0.8,
+      "fraction": 0.02,
       "position": 2,
-      "symbol": "L"
+      "symbol": "C"
+     },
+     {
+      "fraction": 0.1,
+      "position": 2,
+      "symbol": "T"
+     },
+     {
+      "fraction": 0.93,
+      "position": 3,
+      "symbol": "T"
+     },
+     {
+      "fraction": 0.04,
+      "position": 3,
+      "symbol": "C"
+     },
+     {
+      "fraction": 0.03,
+      "position": 3,
+      "symbol": "A"
+     },
+     {
+      "fraction": 0.97,
+      "position": 4,
+      "symbol": "A"
+     },
+     {
+      "fraction": 0.03,
+      "position": 4,
+      "symbol": "T"
+     },
+     {
+      "fraction": 0.62,
+      "position": 5,
+      "symbol": "A"
+     },
+     {
+      "fraction": 0.38,
+      "position": 5,
+      "symbol": "T"
+     },
+     {
+      "fraction": 0.93,
+      "position": 6,
+      "symbol": "A"
+     },
+     {
+      "fraction": 0.05,
+      "position": 6,
+      "symbol": "G"
+     },
+     {
+      "fraction": 0.02,
+      "position": 6,
+      "symbol": "T"
+     },
+     {
+      "fraction": 0.55,
+      "position": 7,
+      "symbol": "A"
      },
      {
       "fraction": 0.4,
-      "position": 3,
-      "symbol": "L"
+      "position": 7,
+      "symbol": "T"
      },
      {
-      "fraction": 0.6,
-      "position": 3,
+      "fraction": 0.05,
+      "position": 7,
+      "symbol": "G"
+     },
+     {
+      "fraction": 0.4,
+      "position": 8,
+      "symbol": "A"
+     },
+     {
+      "fraction": 0.4,
+      "position": 8,
+      "symbol": "G"
+     },
+     {
+      "fraction": 0.12,
+      "position": 8,
+      "symbol": "C"
+     },
+     {
+      "fraction": 0.08,
+      "position": 8,
       "symbol": "T"
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Synthetic alphabet and original geometric glyphs. No external fonts or upstream notebook code.",
-     "Projection fit and exact glyph-height semantics require rendering tests; this sketch is not a Liquid recipe."
+     "Illustrative values in the manner of a TATA box."
     ],
     "parameters": {},
     "plotCode": "// Original fixed-fixture sketch: glyph outlines in a unit square.\nconst outlines = {\n  I: [[0,0],[1,0],[1,.18],[.65,.18],[.65,.82],[1,.82],[1,1],[0,1],[0,.82],[.35,.82],[.35,.18],[0,.18],[0,0]],\n  L: [[0,0],[1,0],[1,.23],[.30,.23],[.30,1],[0,1],[0,0]],\n  T: [[.35,0],[.65,0],[.65,.77],[1,.77],[1,1],[0,1],[0,.77],[.35,.77],[.35,0]]\n};\nconst features = [];\nfor (const position of [...new Set(data.map(d=>d.position))].sort((a,b)=>a-b)) {\n  let base = 0;\n  for (const d of data.filter(d=>d.position===position&&d.fraction>0).sort((a,b)=>a.fraction-b.fraction||a.symbol.localeCompare(b.symbol))) {\n    const ring = outlines[d.symbol].map(([u,v])=>[position-.4+.8*u,base+d.fraction*v]);\n    features.push({type:\"Feature\",properties:{symbol:d.symbol},geometry:{type:\"Polygon\",coordinates:[ring]}});\n    base += d.fraction;\n  }\n}\nconst labels = [{x:1,y:-.09,label:\"1\"},{x:2,y:-.09,label:\"2\"},{x:3,y:-.09,label:\"3\"},{x:.46,y:0,label:\"0%\"},{x:.46,y:1,label:\"100%\"}];\nPlot.plot({width:540,height:270,projection:{type:\"reflect-y\",domain:{type:\"MultiPoint\",coordinates:[[.2,-.18],[3.6,1.1]]}},color:{legend:true},marks:[Plot.geo(features,{fill:d=>d.properties.symbol}),Plot.text(labels,{x:\"x\",y:\"y\",text:\"label\"})]});"
@@ -17245,42 +17128,33 @@
    },
    "input": {
     "constraints": [
-     "Every (position, symbol) pair unique; all symbols belong to the declared alphabet.",
-     "Every position total is one within a declared numeric tolerance; missing symbol means zero, not unknown.",
-     "Positions are contiguous from indexOrigin; alignment and gap policy must be decided before normalization.",
-     "Rendered glyph heights, not areas or arbitrary font sizes, correspond to fractions; zero-height glyphs omitted.",
-     "Information content, alphabet-size correction and background models are not inferred."
+     "A symbol appears once at a position, and it is in the alphabet.",
+     "The fractions at a position add up to one, within half a hundredth.",
+     "No position between the first and the last is missing."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "alphabet": {
+       "description": "The symbols in the order of their colours.",
        "items": {
-        "minLength": 1,
+        "pattern": "^[A-Z]$",
         "type": "string"
        },
-       "minItems": 2,
+       "maxItems": 26,
+       "minItems": 1,
        "type": "array",
        "uniqueItems": true
       },
-      "denominator": {
-       "const": "observed-symbols-per-position",
+      "positionLabel": {
+       "description": "What a position is.",
+       "minLength": 1,
        "type": "string"
-      },
-      "gapPolicy": {
-       "const": "absent-symbol-is-zero",
-       "type": "string"
-      },
-      "indexOrigin": {
-       "minimum": 1,
-       "type": "integer"
       }
      },
      "required": [
       "alphabet",
-      "denominator",
-      "indexOrigin",
-      "gapPolicy"
+      "positionLabel"
      ],
      "type": "object"
     },
@@ -17289,16 +17163,19 @@
       "additionalProperties": false,
       "properties": {
        "fraction": {
+        "description": "Its share of the symbols at this position.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
        },
        "position": {
-        "minimum": 1,
+        "description": "The place in the sequence.",
+        "minimum": 0,
         "type": "integer"
        },
        "symbol": {
-        "minLength": 1,
+        "description": "A capital letter from A to Z.",
+        "pattern": "^[A-Z]$",
         "type": "string"
        }
       },
@@ -17312,8 +17189,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Caller supplies aligned frequencies; a trusted glyph geometry provider must deliver normalized outlines. The fixed illustrative code defines three original block-letter outlines only, not a general font adapter.",
-    "qualification": "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -17369,20 +17246,23 @@
      "additionalProperties": false,
      "properties": {
       "height": {
-       "maximum": 1200,
-       "minimum": 120,
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
        "type": "integer"
       },
       "width": {
-       "maximum": 1600,
-       "minimum": 240,
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
        "type": "integer"
       }
      },
-     "required": [],
      "type": "object"
     },
-    "semantics": "Optional dimensions. No visual style changes the semantic relationship."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "indexed-series/sequence-logo/frequency-sequence-logo",
@@ -17397,13 +17277,13 @@
      "The identity of symbols must remain legible as the quantitative carrier."
     ],
     "relations": [
-     "Explicit ordered position",
-     "Symbol identity carried by glyph outline",
-     "Glyph height proportional to per-position relative frequency",
-     "Per-position total normalized to one"
+     "One row is one symbol at one position.",
+     "The height of a letter is its share; the most frequent one is on top.",
+     "A symbol without a row has the share zero.",
+     "The heights are shares, not information content."
     ]
    },
-   "sourcePath": "catalog/specimens/ordered-series/sequence-logo/frequency-sequence-logo.yaml",
+   "sourcePath": "catalog/portfolio/contracts/frequency-sequence-logo.yaml",
    "status": "draft"
   },
   {
@@ -21631,64 +21511,180 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "layout": "externally prepared conserved categorical bands",
-     "stagePolicy": "ordered complete paths",
-     "weightUnit": "observations"
+     "stageOrder": [
+      "Home",
+      "Way",
+      "Destination"
+     ],
+     "weightUnit": "commuters"
     },
     "data": [
      {
-      "category": "Origin A",
-      "lower": 0,
-      "path": "p1",
-      "stage": 0,
-      "upper": 4,
-      "weight": 4
+      "category": "Suburb",
+      "path": "path 1",
+      "stage": "Home",
+      "weight": 42
      },
      {
-      "category": "Mode X",
-      "lower": 2,
-      "path": "p1",
-      "stage": 1,
-      "upper": 6,
-      "weight": 4
+      "category": "Train",
+      "path": "path 1",
+      "stage": "Way",
+      "weight": 42
      },
      {
-      "category": "Result L",
-      "lower": 0,
-      "path": "p1",
-      "stage": 2,
-      "upper": 4,
-      "weight": 4
+      "category": "Office",
+      "path": "path 1",
+      "stage": "Destination",
+      "weight": 42
      },
      {
-      "category": "Origin B",
-      "lower": 4,
-      "path": "p2",
-      "stage": 0,
-      "upper": 6,
-      "weight": 2
+      "category": "Suburb",
+      "path": "path 2",
+      "stage": "Home",
+      "weight": 25
      },
      {
-      "category": "Mode X",
-      "lower": 0,
-      "path": "p2",
-      "stage": 1,
-      "upper": 2,
-      "weight": 2
+      "category": "Car",
+      "path": "path 2",
+      "stage": "Way",
+      "weight": 25
      },
      {
-      "category": "Result M",
-      "lower": 4,
-      "path": "p2",
-      "stage": 2,
-      "upper": 6,
-      "weight": 2
+      "category": "Office",
+      "path": "path 2",
+      "stage": "Destination",
+      "weight": 25
+     },
+     {
+      "category": "Suburb",
+      "path": "path 3",
+      "stage": "Home",
+      "weight": 8
+     },
+     {
+      "category": "Bike",
+      "path": "path 3",
+      "stage": "Way",
+      "weight": 8
+     },
+     {
+      "category": "School",
+      "path": "path 3",
+      "stage": "Destination",
+      "weight": 8
+     },
+     {
+      "category": "City",
+      "path": "path 4",
+      "stage": "Home",
+      "weight": 18
+     },
+     {
+      "category": "Train",
+      "path": "path 4",
+      "stage": "Way",
+      "weight": 18
+     },
+     {
+      "category": "Office",
+      "path": "path 4",
+      "stage": "Destination",
+      "weight": 18
+     },
+     {
+      "category": "City",
+      "path": "path 5",
+      "stage": "Home",
+      "weight": 31
+     },
+     {
+      "category": "Bike",
+      "path": "path 5",
+      "stage": "Way",
+      "weight": 31
+     },
+     {
+      "category": "Office",
+      "path": "path 5",
+      "stage": "Destination",
+      "weight": 31
+     },
+     {
+      "category": "City",
+      "path": "path 6",
+      "stage": "Home",
+      "weight": 22
+     },
+     {
+      "category": "Bike",
+      "path": "path 6",
+      "stage": "Way",
+      "weight": 22
+     },
+     {
+      "category": "School",
+      "path": "path 6",
+      "stage": "Destination",
+      "weight": 22
+     },
+     {
+      "category": "City",
+      "path": "path 7",
+      "stage": "Home",
+      "weight": 27
+     },
+     {
+      "category": "Walk",
+      "path": "path 7",
+      "stage": "Way",
+      "weight": 27
+     },
+     {
+      "category": "School",
+      "path": "path 7",
+      "stage": "Destination",
+      "weight": 27
+     },
+     {
+      "category": "Village",
+      "path": "path 8",
+      "stage": "Home",
+      "weight": 30
+     },
+     {
+      "category": "Car",
+      "path": "path 8",
+      "stage": "Way",
+      "weight": 30
+     },
+     {
+      "category": "Office",
+      "path": "path 8",
+      "stage": "Destination",
+      "weight": 30
+     },
+     {
+      "category": "Village",
+      "path": "path 9",
+      "stage": "Home",
+      "weight": 12
+     },
+     {
+      "category": "Train",
+      "path": "path 9",
+      "stage": "Way",
+      "weight": 12
+     },
+     {
+      "category": "School",
+      "path": "path 9",
+      "stage": "Destination",
+      "weight": 12
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values."
     ],
     "parameters": {},
     "plotCode": "const ordered=data.slice().sort((a,b)=>a.path.localeCompare(b.path)||a.stage-b.stage);\nPlot.plot({x:{ticks:[0,1,2],label:\"Stage\"},y:{axis:null},marks:[Plot.areaY(ordered,{x:\"stage\",y1:\"lower\",y2:\"upper\",z:\"path\",fill:\"path\",fillOpacity:0.65}),Plot.text(ordered,{x:\"stage\",y:d=>(d.lower+d.upper)/2,text:\"category\",fontSize:10})]})"
@@ -21705,33 +21701,32 @@
    },
    "input": {
     "constraints": [
-     "Each path has one row for every ordered stage; common weight across stages.",
-     "upper-lower equals path weight in all stages; per-stage bands disjoint and category segments contiguous.",
-     "No inferred causal transfer or missing-flow normalization. Category labels/ordering supplied."
+     "Each path has one category at every stage.",
+     "A path has the same weight at every stage.",
+     "Every stage is in the declared order."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "layout": {
-       "description": "Declared layout",
-       "minLength": 1,
-       "type": "string"
-      },
-      "stagePolicy": {
-       "description": "Declared stagePolicy",
-       "minLength": 1,
-       "type": "string"
+      "stageOrder": {
+       "description": "The stages from left to right.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
       },
       "weightUnit": {
-       "description": "Declared weightUnit",
+       "description": "What the weights count.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "weightUnit",
-      "layout",
-      "stagePolicy"
+      "stageOrder"
      ],
      "type": "object"
     },
@@ -21740,32 +21735,22 @@
       "additionalProperties": false,
       "properties": {
        "category": {
-        "description": "Category at stage",
+        "description": "The category of the path at this stage.",
         "minLength": 1,
         "type": "string"
        },
-       "lower": {
-        "description": "Lower layout coordinate",
-        "minimum": 0,
-        "type": "number"
-       },
        "path": {
-        "description": "Stable path ID",
+        "description": "The combination of categories.",
         "minLength": 1,
         "type": "string"
        },
        "stage": {
-        "description": "Stage ordinal",
-        "minimum": 0,
-        "type": "integer"
-       },
-       "upper": {
-        "description": "Upper layout coordinate",
-        "minimum": 0,
-        "type": "number"
+        "description": "The stage.",
+        "minLength": 1,
+        "type": "string"
        },
        "weight": {
-        "description": "Path weight",
+        "description": "How much takes this path.",
         "exclusiveMinimum": 0,
         "type": "number"
        }
@@ -21774,29 +21759,21 @@
        "path",
        "stage",
        "category",
-       "weight",
-       "lower",
-       "upper"
+       "weight"
       ],
       "type": "object"
      },
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Host builds conserved categorical band geometry; Plot renders ordered interval ribbons. Not a native Sankey or parallel-sets layout.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
       "name": "category",
       "required": true,
       "scale": "nominal"
-     },
-     {
-      "kind": "layout",
-      "name": "lower",
-      "required": true,
-      "scale": "quantitative"
      },
      {
       "kind": "dimension",
@@ -21807,14 +21784,9 @@
      {
       "kind": "dimension",
       "name": "stage",
+      "order": "stageOrder",
       "required": true,
       "scale": "ordinal"
-     },
-     {
-      "kind": "layout",
-      "name": "upper",
-      "required": true,
-      "scale": "quantitative"
      },
      {
       "kind": "measure",
@@ -21851,6 +21823,7 @@
     "options": [],
     "presentation": {
      "height": "height",
+     "values": "showValues",
      "width": "width"
     },
     "schema": {
@@ -21858,12 +21831,19 @@
      "properties": {
       "height": {
        "default": 360,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showValues": {
+       "default": true,
+       "description": "Write the total beside the name of a category.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -21871,7 +21851,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "role-structured/categorical-flow/prepared-parallel-sets",
@@ -21884,12 +21864,13 @@
      "Compare categorical paths through ordered stages with conserved flow width."
     ],
     "relations": [
-     "ordered stages",
-     "category membership",
-     "conserved path width"
+     "One row is one path at one stage.",
+     "The width of a band is the weight of its path, the same all the way.",
+     "The colour is the category at the first stage.",
+     "Neighbouring stages show what occurs together, not a cause."
     ]
    },
-   "sourcePath": "catalog/specimens/records/categorical-flow/prepared-parallel-sets.yaml",
+   "sourcePath": "catalog/portfolio/contracts/prepared-parallel-sets.yaml",
    "status": "draft"
   },
   {
@@ -23796,70 +23777,553 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "bandwidth": 1,
-     "estimator": "triangular-kernel",
-     "lanePolicy": "density-above-summary-and-samples-below",
-     "quartileConvention": "type-7",
-     "samplePolicy": "same-complete-population",
-     "unit": "synthetic measurement units"
+     "unit": "way to work in minutes"
     },
     "data": [
      {
-      "id": "s1",
-      "kind": "sample",
-      "value": -1
+      "group": "Bus",
+      "value": 23.4
      },
      {
-      "id": "s2",
-      "kind": "sample",
-      "value": 0
+      "group": "Bus",
+      "value": 29.8
      },
      {
-      "id": "s3",
-      "kind": "sample",
-      "value": 0
+      "group": "Bus",
+      "value": 31.3
      },
      {
-      "id": "s4",
-      "kind": "sample",
-      "value": 1
+      "group": "Bus",
+      "value": 32.3
      },
      {
-      "density": 0,
-      "kind": "density",
-      "x": -2
+      "group": "Bus",
+      "value": 34.6
      },
      {
-      "density": 0.25,
-      "kind": "density",
-      "x": -1
+      "group": "Bus",
+      "value": 31.9
      },
      {
-      "density": 0.5,
-      "kind": "density",
-      "x": 0
+      "group": "Bus",
+      "value": 36.8
      },
      {
-      "density": 0.25,
-      "kind": "density",
-      "x": 1
+      "group": "Bus",
+      "value": 26.8
      },
      {
-      "density": 0,
-      "kind": "density",
-      "x": 2
+      "group": "Bus",
+      "value": 57.1
      },
      {
-      "kind": "summary",
-      "median": 0,
-      "q1": -0.25,
-      "q3": 0.25
+      "group": "Bus",
+      "value": 32.4
+     },
+     {
+      "group": "Bus",
+      "value": 40.1
+     },
+     {
+      "group": "Bus",
+      "value": 34.6
+     },
+     {
+      "group": "Bus",
+      "value": 34.1
+     },
+     {
+      "group": "Bus",
+      "value": 35.2
+     },
+     {
+      "group": "Bus",
+      "value": 37.3
+     },
+     {
+      "group": "Bus",
+      "value": 28.9
+     },
+     {
+      "group": "Bus",
+      "value": 31.1
+     },
+     {
+      "group": "Bus",
+      "value": 29.3
+     },
+     {
+      "group": "Bus",
+      "value": 59.6
+     },
+     {
+      "group": "Bus",
+      "value": 49.7
+     },
+     {
+      "group": "Bus",
+      "value": 34.5
+     },
+     {
+      "group": "Bus",
+      "value": 38.1
+     },
+     {
+      "group": "Bus",
+      "value": 42.2
+     },
+     {
+      "group": "Bus",
+      "value": 39.7
+     },
+     {
+      "group": "Bus",
+      "value": 50.1
+     },
+     {
+      "group": "Bus",
+      "value": 33.9
+     },
+     {
+      "group": "Bus",
+      "value": 36.2
+     },
+     {
+      "group": "Bus",
+      "value": 36.6
+     },
+     {
+      "group": "Bus",
+      "value": 28.0
+     },
+     {
+      "group": "Bus",
+      "value": 27.7
+     },
+     {
+      "group": "Bus",
+      "value": 27.6
+     },
+     {
+      "group": "Bus",
+      "value": 61.2
+     },
+     {
+      "group": "Bus",
+      "value": 34.1
+     },
+     {
+      "group": "Bus",
+      "value": 36.3
+     },
+     {
+      "group": "Bus",
+      "value": 52.8
+     },
+     {
+      "group": "Bus",
+      "value": 39.8
+     },
+     {
+      "group": "Bus",
+      "value": 33.7
+     },
+     {
+      "group": "Bus",
+      "value": 31.4
+     },
+     {
+      "group": "Bus",
+      "value": 31.0
+     },
+     {
+      "group": "Bus",
+      "value": 35.7
+     },
+     {
+      "group": "Bus",
+      "value": 51.4
+     },
+     {
+      "group": "Bus",
+      "value": 46.0
+     },
+     {
+      "group": "Bus",
+      "value": 26.3
+     },
+     {
+      "group": "Bus",
+      "value": 40.1
+     },
+     {
+      "group": "Bus",
+      "value": 37.5
+     },
+     {
+      "group": "Bike",
+      "value": 25.8
+     },
+     {
+      "group": "Bike",
+      "value": 24.4
+     },
+     {
+      "group": "Bike",
+      "value": 28.9
+     },
+     {
+      "group": "Bike",
+      "value": 23.4
+     },
+     {
+      "group": "Bike",
+      "value": 24.5
+     },
+     {
+      "group": "Bike",
+      "value": 16.3
+     },
+     {
+      "group": "Bike",
+      "value": 28.9
+     },
+     {
+      "group": "Bike",
+      "value": 27.7
+     },
+     {
+      "group": "Bike",
+      "value": 24.1
+     },
+     {
+      "group": "Bike",
+      "value": 27.3
+     },
+     {
+      "group": "Bike",
+      "value": 23.2
+     },
+     {
+      "group": "Bike",
+      "value": 28.5
+     },
+     {
+      "group": "Bike",
+      "value": 25.0
+     },
+     {
+      "group": "Bike",
+      "value": 22.7
+     },
+     {
+      "group": "Bike",
+      "value": 23.5
+     },
+     {
+      "group": "Bike",
+      "value": 28.9
+     },
+     {
+      "group": "Bike",
+      "value": 25.3
+     },
+     {
+      "group": "Bike",
+      "value": 28.4
+     },
+     {
+      "group": "Bike",
+      "value": 21.2
+     },
+     {
+      "group": "Bike",
+      "value": 25.7
+     },
+     {
+      "group": "Bike",
+      "value": 24.5
+     },
+     {
+      "group": "Bike",
+      "value": 29.3
+     },
+     {
+      "group": "Bike",
+      "value": 21.6
+     },
+     {
+      "group": "Bike",
+      "value": 26.2
+     },
+     {
+      "group": "Bike",
+      "value": 26.7
+     },
+     {
+      "group": "Bike",
+      "value": 28.3
+     },
+     {
+      "group": "Bike",
+      "value": 26.9
+     },
+     {
+      "group": "Bike",
+      "value": 28.6
+     },
+     {
+      "group": "Bike",
+      "value": 28.8
+     },
+     {
+      "group": "Bike",
+      "value": 22.6
+     },
+     {
+      "group": "Bike",
+      "value": 20.9
+     },
+     {
+      "group": "Bike",
+      "value": 26.7
+     },
+     {
+      "group": "Bike",
+      "value": 26.2
+     },
+     {
+      "group": "Bike",
+      "value": 26.8
+     },
+     {
+      "group": "Bike",
+      "value": 25.8
+     },
+     {
+      "group": "Bike",
+      "value": 25.6
+     },
+     {
+      "group": "Bike",
+      "value": 22.5
+     },
+     {
+      "group": "Bike",
+      "value": 19.7
+     },
+     {
+      "group": "Bike",
+      "value": 24.1
+     },
+     {
+      "group": "Bike",
+      "value": 24.0
+     },
+     {
+      "group": "Bike",
+      "value": 19.2
+     },
+     {
+      "group": "Bike",
+      "value": 22.6
+     },
+     {
+      "group": "Bike",
+      "value": 18.1
+     },
+     {
+      "group": "Bike",
+      "value": 28.0
+     },
+     {
+      "group": "Bike",
+      "value": 18.3
+     },
+     {
+      "group": "Car",
+      "value": 37.6
+     },
+     {
+      "group": "Car",
+      "value": 44.1
+     },
+     {
+      "group": "Car",
+      "value": 14.9
+     },
+     {
+      "group": "Car",
+      "value": 32.5
+     },
+     {
+      "group": "Car",
+      "value": 36.6
+     },
+     {
+      "group": "Car",
+      "value": 25.7
+     },
+     {
+      "group": "Car",
+      "value": 22.8
+     },
+     {
+      "group": "Car",
+      "value": 39.8
+     },
+     {
+      "group": "Car",
+      "value": 18.8
+     },
+     {
+      "group": "Car",
+      "value": 19.6
+     },
+     {
+      "group": "Car",
+      "value": 36.2
+     },
+     {
+      "group": "Car",
+      "value": 41.1
+     },
+     {
+      "group": "Car",
+      "value": 25.0
+     },
+     {
+      "group": "Car",
+      "value": 41.2
+     },
+     {
+      "group": "Car",
+      "value": 25.7
+     },
+     {
+      "group": "Car",
+      "value": 47.7
+     },
+     {
+      "group": "Car",
+      "value": 24.4
+     },
+     {
+      "group": "Car",
+      "value": 39.0
+     },
+     {
+      "group": "Car",
+      "value": 16.2
+     },
+     {
+      "group": "Car",
+      "value": 43.7
+     },
+     {
+      "group": "Car",
+      "value": 37.5
+     },
+     {
+      "group": "Car",
+      "value": 25.1
+     },
+     {
+      "group": "Car",
+      "value": 15.3
+     },
+     {
+      "group": "Car",
+      "value": 41.1
+     },
+     {
+      "group": "Car",
+      "value": 43.7
+     },
+     {
+      "group": "Car",
+      "value": 21.1
+     },
+     {
+      "group": "Car",
+      "value": 21.6
+     },
+     {
+      "group": "Car",
+      "value": 24.4
+     },
+     {
+      "group": "Car",
+      "value": 38.0
+     },
+     {
+      "group": "Car",
+      "value": 41.1
+     },
+     {
+      "group": "Car",
+      "value": 39.7
+     },
+     {
+      "group": "Car",
+      "value": 22.4
+     },
+     {
+      "group": "Car",
+      "value": 46.3
+     },
+     {
+      "group": "Car",
+      "value": 23.4
+     },
+     {
+      "group": "Car",
+      "value": 22.2
+     },
+     {
+      "group": "Car",
+      "value": 21.3
+     },
+     {
+      "group": "Car",
+      "value": 28.5
+     },
+     {
+      "group": "Car",
+      "value": 23.0
+     },
+     {
+      "group": "Car",
+      "value": 26.7
+     },
+     {
+      "group": "Car",
+      "value": 23.4
+     },
+     {
+      "group": "Car",
+      "value": 37.4
+     },
+     {
+      "group": "Car",
+      "value": 35.7
+     },
+     {
+      "group": "Car",
+      "value": 42.2
+     },
+     {
+      "group": "Car",
+      "value": 25.8
+     },
+     {
+      "group": "Car",
+      "value": 16.5
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Independent triangular-kernel example, not copied from either named Plot notebook. Prepared type-7 quartiles are -0.25, 0, 0.25.",
-     "Named notebook mark bodies were not accessible; method evidence and our own construction support a draft specimen only."
+     "Illustrative values."
     ],
     "parameters": {},
     "plotCode": "const density=data.filter(d=>d.kind===\"density\").sort((a,b)=>a.x-b.x);\nconst summary=data.filter(d=>d.kind===\"summary\");\nconst samples=data.filter(d=>d.kind===\"sample\").map((d,i)=>({...d,lane:-.39-.075*(i%2)}));\nPlot.plot({width:560,height:290,x:{label:\"Measurement\"},y:{axis:null,domain:[-.6,.6]},marks:[\n  Plot.ruleY([0],{stroke:\"#aaa\"}),\n  Plot.areaY(density,{x:\"x\",y:\"density\",fill:\"#5b91ae\",fillOpacity:.6}),\n  Plot.line(density,{x:\"x\",y:\"density\",stroke:\"#386a8d\"}),\n  Plot.ruleY(summary,{y:-.22,x1:\"q1\",x2:\"q3\",strokeWidth:6,stroke:\"#45576c\"}),\n  Plot.dot(summary,{x:\"median\",y:-.22,r:4,fill:\"white\",stroke:\"#45576c\"}),\n  Plot.dot(samples,{x:\"value\",y:\"lane\",r:4,fill:\"#386a8d\",tip:true}),\n  Plot.text([{x:-2,y:.53,label:\"Density (prepared)\"},{x:-2,y:-.22,label:\"IQR\"},{x:-2,y:-.51,label:\"Samples\"}],{x:\"x\",y:\"y\",text:\"label\",textAnchor:\"start\"})\n]});"
@@ -23876,180 +24340,58 @@
    },
    "input": {
     "constraints": [
-     "Sample IDs unique and complete; density and summary refer to exactly the same population and unit.",
-     "Density x values strictly increasing; nonnegative density; normalization, bandwidth and grid integration tolerance declared by provider.",
-     "Exactly one summary; q1 <= median <= q3; stated quantile convention applies to supplied sample.",
-     "All components share the measurement x scale; density height alone is quantitative on its lane, sample y displacement and summary lane position are layout.",
-     "This first specimen uses one group; group/facet composition is a separate extension."
+     "Every group has at least two different values, or there is no density."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "bandwidth": {
-       "exclusiveMinimum": 0,
-       "type": "number"
-      },
-      "estimator": {
-       "const": "triangular-kernel",
-       "type": "string"
-      },
-      "lanePolicy": {
-       "const": "density-above-summary-and-samples-below",
-       "type": "string"
-      },
-      "quartileConvention": {
-       "const": "type-7",
-       "type": "string"
-      },
-      "samplePolicy": {
-       "const": "same-complete-population",
-       "type": "string"
-      },
       "unit": {
+       "description": "What is measured, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "unit",
-      "estimator",
-      "bandwidth",
-      "quartileConvention",
-      "samplePolicy",
-      "lanePolicy"
+      "unit"
      ],
      "type": "object"
     },
     "dataSchema": {
      "items": {
-      "oneOf": [
-       {
-        "additionalProperties": false,
-        "properties": {
-         "id": {
-          "minLength": 1,
-          "type": "string"
-         },
-         "kind": {
-          "const": "sample",
-          "type": "string"
-         },
-         "value": {
-          "type": "number"
-         }
-        },
-        "required": [
-         "kind",
-         "id",
-         "value"
-        ],
-        "type": "object"
+      "additionalProperties": false,
+      "properties": {
+       "group": {
+        "description": "The group it belongs to.",
+        "minLength": 1,
+        "type": "string"
        },
-       {
-        "additionalProperties": false,
-        "properties": {
-         "density": {
-          "minimum": 0,
-          "type": "number"
-         },
-         "kind": {
-          "const": "density",
-          "type": "string"
-         },
-         "x": {
-          "type": "number"
-         }
-        },
-        "required": [
-         "kind",
-         "x",
-         "density"
-        ],
-        "type": "object"
-       },
-       {
-        "additionalProperties": false,
-        "properties": {
-         "kind": {
-          "const": "summary",
-          "type": "string"
-         },
-         "median": {
-          "type": "number"
-         },
-         "q1": {
-          "type": "number"
-         },
-         "q3": {
-          "type": "number"
-         }
-        },
-        "required": [
-         "kind",
-         "q1",
-         "median",
-         "q3"
-        ],
-        "type": "object"
+       "value": {
+        "description": "The observed value.",
+        "type": "number"
        }
-      ]
+      },
+      "required": [
+       "group",
+       "value"
+      ],
+      "type": "object"
      },
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Estimator and quantiles are prepared externally; no implicit distribution fitting, arbitrary expressions or sample reconstruction.",
-    "qualification": "Structural fixture contract only; cross-row semantics, actual source adapter and engine output require separate qualification.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
-      "kind": "measure",
-      "name": "density",
-      "required": false,
-      "scale": "quantitative"
-     },
-     {
       "kind": "dimension",
-      "name": "id",
-      "required": false,
-      "scale": "nominal"
-     },
-     {
-      "kind": "dimension",
-      "name": "kind",
+      "name": "group",
       "required": true,
       "scale": "nominal"
      },
      {
       "kind": "measure",
-      "name": "median",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-     },
-     {
-      "kind": "measure",
-      "name": "q1",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-     },
-     {
-      "kind": "measure",
-      "name": "q3",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-     },
-     {
-      "kind": "measure",
       "name": "value",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-     },
-     {
-      "kind": "dimension",
-      "name": "x",
-      "required": false,
+      "required": true,
       "scale": "quantitative",
       "unit": "unit"
      }
@@ -24087,29 +24429,53 @@
    },
    "name": "Raincloud Distribution",
    "parameters": {
-    "options": [],
+    "options": [
+     "bandwidth"
+    ],
     "presentation": {
+     "grid": "grid",
      "height": "height",
+     "radius": "radius",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "bandwidth": {
+       "description": "How far one observation spreads, in units of the value; estimated for each group with the rule of Silverman when left out.",
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
+      },
       "height": {
-       "maximum": 1200,
-       "minimum": 120,
+       "default": 360,
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
        "type": "integer"
       },
+      "radius": {
+       "default": 2.5,
+       "description": "The radius of a dot, in points.",
+       "exclusiveMinimum": 0,
+       "maximum": 64,
+       "type": "number"
+      },
       "width": {
-       "maximum": 1600,
-       "minimum": 240,
+       "default": 640,
+       "description": "Outer width in points.",
+       "maximum": 8192,
+       "minimum": 1,
        "type": "integer"
       }
      },
-     "required": [],
      "type": "object"
     },
-    "semantics": "Optional dimensions. No visual style changes the semantic relationship."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "sample-populations/density/raincloud-distribution",
@@ -24125,13 +24491,13 @@
      "A distribution summary alone would hide sample observations."
     ],
     "relations": [
-     "Unilateral density profile over the common measurement domain",
-     "Individual sample identity and measured position",
-     "Quartiles and median on the same measurement axis",
-     "Vertical lane offset is layout, not a sample measurement"
+     "One row is one observation; equal ones count separately.",
+     "The cloud is a Gaussian density estimate; all clouds have the same area.",
+     "The bar holds the middle half of the observations, the ring is their median.",
+     "The height of a dot in the rain has no meaning."
     ]
    },
-   "sourcePath": "catalog/specimens/records/density/raincloud-distribution.yaml",
+   "sourcePath": "catalog/portfolio/contracts/raincloud-distribution.yaml",
    "status": "draft"
   },
   {
@@ -35845,61 +36211,553 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "diagonalPolicy": "blank",
-     "dimensionDomains": "min-max per selected variable",
-     "missingPolicy": "complete records only"
+     "observation": "day"
     },
     "data": [
      {
-      "dimension": "Heat",
-      "id": "a",
+      "dimension": "Temperature in °C",
+      "id": "day 1",
+      "value": 20.4
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 1",
+      "value": 140
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 1",
+      "value": 16
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 2",
+      "value": 14.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 2",
+      "value": 109
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 2",
+      "value": 12
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 3",
+      "value": 18.1
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 3",
+      "value": 113
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 3",
       "value": 10
      },
      {
-      "dimension": "Output",
-      "id": "a",
-      "value": 3
+      "dimension": "Temperature in °C",
+      "id": "day 4",
+      "value": 21.8
      },
      {
-      "dimension": "Load",
-      "id": "a",
-      "value": 7
+      "dimension": "Ice creams sold",
+      "id": "day 4",
+      "value": 99
      },
      {
-      "dimension": "Heat",
-      "id": "b",
-      "value": 20
+      "dimension": "Umbrellas sold",
+      "id": "day 4",
+      "value": 21
      },
      {
-      "dimension": "Output",
-      "id": "b",
+      "dimension": "Temperature in °C",
+      "id": "day 5",
+      "value": 25.0
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 5",
+      "value": 172
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 5",
       "value": 4
      },
      {
-      "dimension": "Load",
-      "id": "b",
-      "value": 9
+      "dimension": "Temperature in °C",
+      "id": "day 6",
+      "value": 12.3
      },
      {
-      "dimension": "Heat",
-      "id": "c",
-      "value": 15
+      "dimension": "Ice creams sold",
+      "id": "day 6",
+      "value": 68
      },
      {
-      "dimension": "Output",
-      "id": "c",
+      "dimension": "Umbrellas sold",
+      "id": "day 6",
+      "value": 26
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 7",
+      "value": 16.4
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 7",
+      "value": 55
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 7",
+      "value": 13
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 8",
+      "value": 22.5
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 8",
+      "value": 101
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 8",
+      "value": 3
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 9",
+      "value": 20.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 9",
+      "value": 145
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 9",
+      "value": 20
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 10",
+      "value": 22.0
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 10",
+      "value": 118
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 10",
+      "value": 10
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 11",
+      "value": 15.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 11",
+      "value": 139
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 11",
+      "value": 10
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 12",
+      "value": 25.1
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 12",
+      "value": 171
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 12",
+      "value": 8
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 13",
+      "value": 14.7
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 13",
+      "value": 118
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 13",
+      "value": 14
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 14",
+      "value": 17.8
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 14",
+      "value": 117
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 14",
+      "value": 10
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 15",
+      "value": 21.3
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 15",
+      "value": 144
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 15",
+      "value": 6
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 16",
+      "value": 28.0
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 16",
+      "value": 208
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 16",
+      "value": 12
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 17",
+      "value": 22.5
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 17",
+      "value": 161
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 17",
+      "value": 14
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 18",
+      "value": 19.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 18",
+      "value": 114
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 18",
+      "value": 17
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 19",
+      "value": 23.8
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 19",
+      "value": 157
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 19",
+      "value": 0
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 20",
+      "value": 14.5
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 20",
+      "value": 30
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 20",
       "value": 7
      },
      {
-      "dimension": "Load",
-      "id": "c",
-      "value": 5
+      "dimension": "Temperature in °C",
+      "id": "day 21",
+      "value": 19.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 21",
+      "value": 138
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 21",
+      "value": 15
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 22",
+      "value": 14.9
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 22",
+      "value": 80
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 22",
+      "value": 18
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 23",
+      "value": 11.9
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 23",
+      "value": 14
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 23",
+      "value": 21
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 24",
+      "value": 15.0
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 24",
+      "value": 77
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 24",
+      "value": 12
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 25",
+      "value": 25.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 25",
+      "value": 191
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 25",
+      "value": 4
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 26",
+      "value": 26.8
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 26",
+      "value": 143
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 26",
+      "value": 0
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 27",
+      "value": 18.0
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 27",
+      "value": 119
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 27",
+      "value": 21
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 28",
+      "value": 12.2
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 28",
+      "value": 58
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 28",
+      "value": 35
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 29",
+      "value": 21.3
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 29",
+      "value": 118
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 29",
+      "value": 11
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 30",
+      "value": 21.0
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 30",
+      "value": 111
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 30",
+      "value": 4
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 31",
+      "value": 19.4
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 31",
+      "value": 149
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 31",
+      "value": 16
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 32",
+      "value": 8.3
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 32",
+      "value": 52
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 32",
+      "value": 30
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 33",
+      "value": 17.2
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 33",
+      "value": 92
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 33",
+      "value": 17
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 34",
+      "value": 10.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 34",
+      "value": 61
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 34",
+      "value": 29
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 35",
+      "value": 15.7
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 35",
+      "value": 84
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 35",
+      "value": 21
+     },
+     {
+      "dimension": "Temperature in °C",
+      "id": "day 36",
+      "value": 10.6
+     },
+     {
+      "dimension": "Ice creams sold",
+      "id": "day 36",
+      "value": 11
+     },
+     {
+      "dimension": "Umbrellas sold",
+      "id": "day 36",
+      "value": 30
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values."
     ],
     "parameters": {},
     "plotCode": "const dims=[...new Set(data.map(d=>d.dimension))];\nconst ids=[...new Set(data.map(d=>d.id))];\nconst byDim=new Map(dims.map(k=>[k,data.filter(d=>d.dimension===k)]));\nconst scale=(k,id)=>{const a=byDim.get(k),v=a.find(d=>d.id===id).value,m=Math.min(...a.map(d=>d.value)),M=Math.max(...a.map(d=>d.value));return (v-m)/(M-m);};\nconst pairs=dims.flatMap(row=>dims.filter(col=>col!==row).flatMap(col=>ids.map(id=>({row,col,id,x:scale(col,id),y:scale(row,id)}))));\nPlot.plot({fx:{domain:dims},fy:{domain:dims},x:{domain:[0,1],axis:null},y:{domain:[0,1],axis:null},marks:[Plot.dot(pairs,{fx:\"col\",fy:\"row\",x:\"x\",y:\"y\",tip:true}),Plot.frame()]})"
@@ -35916,33 +36774,21 @@
    },
    "input": {
     "constraints": [
-     "One value per identity and dimension; numeric dimensions, at least two; complete observations for this draft.",
-     "Per-dimension min/max normalization fixed across all cells; reject constant domain or declare handling.",
-     "Off-diagonal only; diagonal summary is another composition choice. Missing data must not silently change pair populations."
+     "Each observation has one value for every dimension.",
+     "There are at least two dimensions, and at least two observations.",
+     "A dimension has at least two different values."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "diagonalPolicy": {
-       "description": "Declared diagonalPolicy",
-       "minLength": 1,
-       "type": "string"
-      },
-      "dimensionDomains": {
-       "description": "Declared dimensionDomains",
-       "minLength": 1,
-       "type": "string"
-      },
-      "missingPolicy": {
-       "description": "Declared missingPolicy",
+      "observation": {
+       "description": "What one observation is, such as a day.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "dimensionDomains",
-      "missingPolicy",
-      "diagonalPolicy"
+      "observation"
      ],
      "type": "object"
     },
@@ -35951,17 +36797,17 @@
       "additionalProperties": false,
       "properties": {
        "dimension": {
-        "description": "Measurement role",
+        "description": "What was measured, with its unit.",
         "minLength": 1,
         "type": "string"
        },
        "id": {
-        "description": "Observation identity",
+        "description": "The observation.",
         "minLength": 1,
         "type": "string"
        },
        "value": {
-        "description": "Observed numeric value",
+        "description": "The measured value.",
         "type": "number"
        }
       },
@@ -35975,8 +36821,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Host role alignment and per-variable scale normalization; Plot facets render the pairs.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -36036,6 +36882,7 @@
     "options": [],
     "presentation": {
      "height": "height",
+     "radius": "radius",
      "width": "width"
     },
     "schema": {
@@ -36043,12 +36890,21 @@
      "properties": {
       "height": {
        "default": 360,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "radius": {
+       "default": 2.5,
+       "description": "The radius of a dot, in points.",
+       "exclusiveMinimum": 0,
+       "maximum": 64,
+       "type": "number"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -36056,7 +36912,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "multivariate-observations/scatter-matrix/scatterplot-matrix",
@@ -36069,12 +36925,12 @@
      "Inspect pairwise associations among several quantitative variables for the same observations."
     ],
     "relations": [
-     "paired observations",
-     "variable-pair cell",
-     "consistent per-variable domain"
+     "One row is one measured value.",
+     "Every dimension has a scale of its own from its smallest to its largest value, the same in all cells.",
+     "A cell pairs its column with its row; the diagonal names the dimension and its range."
     ]
    },
-   "sourcePath": "catalog/specimens/records/scatter-matrix/scatterplot-matrix.yaml",
+   "sourcePath": "catalog/portfolio/contracts/scatterplot-matrix.yaml",
    "status": "draft"
   },
   {
@@ -36333,57 +37189,232 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "unit": "element count",
-     "universe": "declared unique elements"
+     "unit": "subscribers",
+     "universe": "a survey of streaming habits"
     },
     "data": [
      {
-      "count": 7,
+      "count": 86,
       "included": 1,
-      "intersection": "A only",
-      "set": "A"
+      "intersection": "Films",
+      "set": "Films"
      },
      {
-      "count": 7,
+      "count": 86,
       "included": 0,
-      "intersection": "A only",
-      "set": "B"
+      "intersection": "Films",
+      "set": "Series"
      },
      {
-      "count": 4,
-      "included": 1,
-      "intersection": "A+B",
-      "set": "A"
+      "count": 86,
+      "included": 0,
+      "intersection": "Films",
+      "set": "Sport"
      },
      {
-      "count": 4,
+      "count": 86,
+      "included": 0,
+      "intersection": "Films",
+      "set": "Music"
+     },
+     {
+      "count": 41,
+      "included": 0,
+      "intersection": "Series",
+      "set": "Films"
+     },
+     {
+      "count": 41,
       "included": 1,
-      "intersection": "A+B",
-      "set": "B"
+      "intersection": "Series",
+      "set": "Series"
+     },
+     {
+      "count": 41,
+      "included": 0,
+      "intersection": "Series",
+      "set": "Sport"
+     },
+     {
+      "count": 41,
+      "included": 0,
+      "intersection": "Series",
+      "set": "Music"
+     },
+     {
+      "count": 64,
+      "included": 1,
+      "intersection": "Films+Series",
+      "set": "Films"
+     },
+     {
+      "count": 64,
+      "included": 1,
+      "intersection": "Films+Series",
+      "set": "Series"
+     },
+     {
+      "count": 64,
+      "included": 0,
+      "intersection": "Films+Series",
+      "set": "Sport"
+     },
+     {
+      "count": 64,
+      "included": 0,
+      "intersection": "Films+Series",
+      "set": "Music"
+     },
+     {
+      "count": 28,
+      "included": 1,
+      "intersection": "Films+Series+Music",
+      "set": "Films"
+     },
+     {
+      "count": 28,
+      "included": 1,
+      "intersection": "Films+Series+Music",
+      "set": "Series"
+     },
+     {
+      "count": 28,
+      "included": 0,
+      "intersection": "Films+Series+Music",
+      "set": "Sport"
+     },
+     {
+      "count": 28,
+      "included": 1,
+      "intersection": "Films+Series+Music",
+      "set": "Music"
+     },
+     {
+      "count": 25,
+      "included": 0,
+      "intersection": "Sport",
+      "set": "Films"
+     },
+     {
+      "count": 25,
+      "included": 0,
+      "intersection": "Sport",
+      "set": "Series"
+     },
+     {
+      "count": 25,
+      "included": 1,
+      "intersection": "Sport",
+      "set": "Sport"
+     },
+     {
+      "count": 25,
+      "included": 0,
+      "intersection": "Sport",
+      "set": "Music"
+     },
+     {
+      "count": 19,
+      "included": 0,
+      "intersection": "Music",
+      "set": "Films"
+     },
+     {
+      "count": 19,
+      "included": 0,
+      "intersection": "Music",
+      "set": "Series"
+     },
+     {
+      "count": 19,
+      "included": 0,
+      "intersection": "Music",
+      "set": "Sport"
+     },
+     {
+      "count": 19,
+      "included": 1,
+      "intersection": "Music",
+      "set": "Music"
+     },
+     {
+      "count": 14,
+      "included": 1,
+      "intersection": "Films+Sport",
+      "set": "Films"
+     },
+     {
+      "count": 14,
+      "included": 0,
+      "intersection": "Films+Sport",
+      "set": "Series"
+     },
+     {
+      "count": 14,
+      "included": 1,
+      "intersection": "Films+Sport",
+      "set": "Sport"
+     },
+     {
+      "count": 14,
+      "included": 0,
+      "intersection": "Films+Sport",
+      "set": "Music"
+     },
+     {
+      "count": 9,
+      "included": 1,
+      "intersection": "Films+Series+Sport+Music",
+      "set": "Films"
+     },
+     {
+      "count": 9,
+      "included": 1,
+      "intersection": "Films+Series+Sport+Music",
+      "set": "Series"
+     },
+     {
+      "count": 9,
+      "included": 1,
+      "intersection": "Films+Series+Sport+Music",
+      "set": "Sport"
+     },
+     {
+      "count": 9,
+      "included": 1,
+      "intersection": "Films+Series+Sport+Music",
+      "set": "Music"
      },
      {
       "count": 5,
       "included": 0,
-      "intersection": "B only",
-      "set": "A"
+      "intersection": "Sport+Music",
+      "set": "Films"
+     },
+     {
+      "count": 5,
+      "included": 0,
+      "intersection": "Sport+Music",
+      "set": "Series"
      },
      {
       "count": 5,
       "included": 1,
-      "intersection": "B only",
-      "set": "B"
+      "intersection": "Sport+Music",
+      "set": "Sport"
+     },
+     {
+      "count": 5,
+      "included": 1,
+      "intersection": "Sport+Music",
+      "set": "Music"
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv.",
-     "Marginal totals are a separate optional view not drawn by this fixed sketch."
+     "Illustrative values."
     ],
-    "parameters": {
-     "dotRadius": 5,
-     "showMarginalTotals": false
-    },
+    "parameters": {},
     "plotCode": "const order=[...new Set(data.map(d=>d.intersection))], counts=Array.from(new Map(data.map(d=>[d.intersection,d])).values());\nconst upper=Plot.plot({width:480,height:180,marginLeft:80,marginRight:20,x:{domain:order,axis:null},marks:[Plot.barY(counts,{x:\"intersection\",y:\"count\",fill:\"#54879d\"})]});\nconst lower=Plot.plot({width:480,height:180,marginLeft:80,marginRight:20,x:{domain:order},marks:[Plot.dot(data,{x:\"intersection\",y:\"set\",fill:d=>d.included?\"#214f64\":\"#d8dee1\",r:5})]});\nconst composite=document.createElement(\"div\");composite.append(upper,lower);"
    },
    "family": "set-intersections",
@@ -36398,19 +37429,20 @@
    },
    "input": {
     "constraints": [
-     "One row for every intersection/set pair; included is 0 or 1; count identical within each intersection.",
-     "Exact combinations are mutually exclusive and counts share a universe; distinct membership vectors."
+     "Each combination has one row for every set.",
+     "A combination has the same count in all its rows.",
+     "No two combinations are in the same sets."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "What is counted.",
        "minLength": 1,
        "type": "string"
       },
       "universe": {
-       "description": "Explicit universe identity; not inferred from labels or values.",
+       "description": "Where the elements come from.",
        "minLength": 1,
        "type": "string"
       }
@@ -36426,23 +37458,23 @@
       "additionalProperties": false,
       "properties": {
        "count": {
-        "description": "Cardinality of combination",
+        "description": "How many elements are in exactly this combination.",
         "minimum": 0,
         "type": "integer"
        },
        "included": {
-        "description": "Binary membership",
+        "description": "1 if the combination is in the set, 0 if not.",
         "maximum": 1,
         "minimum": 0,
         "type": "integer"
        },
        "intersection": {
-        "description": "Stable exact combination identifier",
+        "description": "The combination of sets.",
         "minLength": 1,
         "type": "string"
        },
        "set": {
-        "description": "Set identity",
+        "description": "The set.",
         "minLength": 1,
         "type": "string"
        }
@@ -36458,8 +37490,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Caller derives exact intersection counts; aligned composite Plot instances require host layout/ARIA; no monolithic UpSet mark.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -36505,7 +37537,9 @@
    },
    "name": "UpSet Intersection Matrix",
    "parameters": {
-    "options": [],
+    "options": [
+     "sortByCount"
+    ],
     "presentation": {
      "dotRadius": "dotRadius",
      "height": "height",
@@ -36516,26 +37550,32 @@
      "additionalProperties": false,
      "properties": {
       "dotRadius": {
-       "default": 5,
-       "description": "dotRadius; numeric drawing or estimator setting.",
+       "default": 6,
+       "description": "The largest radius of a dot, in points.",
        "exclusiveMinimum": 0,
+       "maximum": 64,
        "type": "number"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "showMarginalTotals": {
-       "default": false,
-       "description": "Include a separate aligned set size view.",
+       "default": true,
+       "description": "Show the size of each set beside its name.",
+       "type": "boolean"
+      },
+      "sortByCount": {
+       "default": true,
+       "description": "Put the largest combination first; otherwise the order of the data.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -36543,7 +37583,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "role-structured/set-intersections/upset-intersections",
@@ -36556,12 +37596,12 @@
      "Compare cardinalities of exact set-membership combinations and identify each combination."
     ],
     "relations": [
-     "intersection cardinality",
-     "binary membership",
-     "aligned category"
+     "One row is one set of one combination.",
+     "An element is counted once, in the combination of all sets it belongs to.",
+     "A filled dot means that the combination is in the set."
     ]
    },
-   "sourcePath": "catalog/specimens/records/set-intersections/upset-intersections.yaml",
+   "sourcePath": "catalog/portfolio/contracts/upset-intersections.yaml",
    "status": "draft"
   },
   {
