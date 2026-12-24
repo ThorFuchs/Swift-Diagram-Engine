@@ -1,0 +1,62 @@
+{%- comment -%}
+sample-populations/histogram/prebinned-frequency → ECharts 5 option.
+One bar per supplied bin in the first palette colour, from zero to its count. ECharts draws bars on categories
+only, so they stand edge to edge on a hidden category axis; the bins are equally wide, which puts every bar
+between its edges on the visible numeric axis. Nothing is binned or counted here.
+{%- endcomment -%}
+{%- assign first = data | first -%}
+{%- assign last = data | last -%}
+{%- comment -%} Ticks stand on bin edges: every edge up to ten bins, then every second, third and so on, and always the last. {%- endcomment -%}
+{%- assign bins = data | size -%}
+{%- assign step = bins | divided_by: 10.0 | ceil -%}
+{%- capture edges -%}
+[{%- for bin in data -%}
+  {%- assign skipped = forloop.index0 | modulo: step -%}
+  {%- assign next = forloop.index0 | plus: step -%}
+  {%- if skipped == 0 and next <= bins -%}{{ bin.lower | to_json }}, {% endif -%}
+{%- endfor -%}{{ last.upper | to_json }}]
+{%- endcapture -%}
+{%- comment -%} A hairline parts neighbouring bars while there is room for one. {%- endcomment -%}
+{%- if bins <= 60 -%}{%- assign gap = 1 -%}{%- else -%}{%- assign gap = 0 -%}{%- endif -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "color": {{ style.palette | to_json }},
+  "textStyle": {"fontFamily": {{ style.fontFamily | to_json }}, "fontSize": {{ style.fontSize }},
+                "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
+  "grid": {"left": 48, "right": 20, "bottom": 32, "top": 24, "containLabel": true},
+  "xAxis": [
+    {
+      "type": "value",
+      "min": {{ first.lower | to_json }},
+      "max": {{ last.upper | to_json }},
+      "name": {{ context.unit | to_json }},
+      "nameLocation": "middle",
+      "nameGap": 28,
+      "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+      "axisLine": {"show": true, "lineStyle": {"color": {{ style.stroke | to_json }}, "width": {{ style.strokeWidth }}}},
+      "axisTick": {"show": true, "customValues": {{ edges }}, "lineStyle": {"color": {{ style.stroke | to_json }}}},
+      "axisLabel": {"customValues": {{ edges }}, "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+      "splitLine": {"show": false}
+    },
+    {"type": "category", "show": false, "position": "bottom", "data": {{ data | map: "lower" | to_json }}}
+  ],
+  "yAxis": {
+    "type": "value",
+    "scale": false,
+    "minInterval": 1,
+    "name": "count",
+    "nameLocation": "middle",
+    "nameGap": 40,
+    "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "axisLine": {"lineStyle": {"color": {{ style.stroke | to_json }}, "width": {{ style.strokeWidth }}}},
+    "axisTick": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
+    "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "splitLine": {"show": {{ parameters.grid }}, "lineStyle": {"color": {{ style.stroke | to_json }}}}
+  },
+  "series": [
+    {"type": "bar", "name": "count", "xAxisIndex": 1, "barCategoryGap": "0%",
+     "itemStyle": {"color": {{ style.palette | first | to_json }}, "borderColor": {{ style.background | to_json }}, "borderWidth": {{ gap }}},
+     "data": {{ data | map: "count" | to_json }}}
+  ]
+}

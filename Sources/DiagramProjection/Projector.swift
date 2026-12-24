@@ -92,7 +92,12 @@ public struct Projector: Sendable {
     /// The bundled catalogue and recipes with the candidate themes of
     /// Swift-Styles.
     public static func bundled() throws -> Projector {
-        try Projector(catalog: .bundled(), recipes: .bundled(), resolver: .candidate(), bindings: .candidate())
+        let catalog = try Catalog.bundled()
+        var recipes = try RecipeBook.bundled()
+        #if NATIVE_GRAPHICS
+        try recipes.addPayloadRecipes(from: catalog)
+        #endif
+        return try Projector(catalog: catalog, recipes: recipes, resolver: .candidate(), bindings: .candidate())
     }
 
     /// Catalogue engines with a recipe for the selected specimen.
@@ -133,10 +138,8 @@ public struct Projector: Sendable {
         } catch {
             throw ProjectionError.template(String(describing: error))
         }
-        if language == ThemedSource.temporal {
-            // Calendars draw their own themes; they take the document's by name.
-            source = ThemedSource.temporalSource(source, themeName: input.theme["theme"]) ?? source
-        }
+        // Calendars and native charts draw their own themes; they take the document's by name.
+        source = ThemedSource.namedThemeSource(source, language: language, themeName: input.theme["theme"]) ?? source
         let size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }

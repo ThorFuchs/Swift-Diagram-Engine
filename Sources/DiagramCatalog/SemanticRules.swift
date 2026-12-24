@@ -109,8 +109,8 @@ public struct SemanticCheck: Hashable, Sendable {
 
 /// Executable forms of the prose constraints in `Specimen.Input.constraints`.
 ///
-/// Rules exist for the keyed category × segment measures, the colour profiles
-/// and the calendars. Every other specimen reports
+/// Rules exist for the keyed category × segment measures, the histogram of
+/// supplied bins, the colour profiles and the calendars. Every other specimen reports
 /// ``RuleCoverage/schemaOnly(unchecked:)``, so a client can say that a
 /// candidate is only partly checked.
 public enum SemanticRules {
@@ -139,7 +139,8 @@ public enum SemanticRules {
                              qualifications: DataQualifications, for specimen: Specimen) -> SemanticCheck {
         if let found = colorFindings(specimen.id, data: data, context: context, parameters: parameters)
             ?? calendarFindings(specimen.id, data: data, context: context)
-            ?? graphFindings(specimen.id, data: data, context: context) {
+            ?? graphFindings(specimen.id, data: data, context: context)
+            ?? histogramFindings(specimen.id, data: data) {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }
         guard let rule = grid(for: specimen) else {

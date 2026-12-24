@@ -52,6 +52,9 @@ struct StandardEnginesTests {
         DiagramLanguage(id: "map")!: #"{"schemaVersion": 1, "preset": {"id": "S09", "version": 1}, "subject": {"kind": "features", "refs": [{"kind": "admin0", "namespace": "iso3166-1:alpha3", "value": "KEN"}]}, "frame": {"width": 480, "height": 480}}"#,
         DiagramLanguage(id: "color")!: ##"{"context":{"swatches":[{"id":"ocean","name":"Ocean Blue","color":{"space":"srgb","components":[0.12156862745098039,0.3215686274509804,0.5294117647058824]},"source":{"kind":"author","encoding":"hex-srgb","text":"#1F5287"}},{"id":"sage","name":"Sage","color":{"space":"srgb","components":[0.6392156862745098,0.6980392156862745,0.6039215686274509]},"source":{"kind":"author","encoding":"hex-srgb","text":"#A3B29A"}},{"id":"terra","name":"Terracotta","color":{"space":"srgb","components":[0.7568627450980392,0.4823529411764706,0.3764705882352941]},"source":{"kind":"author","encoding":"hex-srgb","text":"#C17B60"}},{"id":"gold","name":"Golden","color":{"space":"srgb","components":[0.8509803921568627,0.6745098039215687,0.32941176470588235]},"source":{"kind":"author","encoding":"hex-srgb","text":"#D9AC54"}}]},"request":{"schemaVersion":1,"profile":"color-vision-preview","input":{"kind":"visionPreview","swatches":["ocean","terra","sage","gold"],"model":{"id":"machado-oliveira-fernandes-2009","revision":"reference-paper-2009","workingSpace":"srgb","outputPolicy":"qualified-preview-only"},"modes":[{"kind":"original"},{"kind":"protan","severity":1},{"kind":"deutan","severity":1},{"kind":"tritan","severity":1}]},"frame":{"width":780,"height":560,"unit":"pt","padding":24},"parameters":{"layout":"rows","labelFields":["name","mode"],"showMode":true}}}"##,
         DiagramLanguage(id: "typography")!: #"{"profile": "typography.geometry.glyph-anatomy", "data": {"font": {"ref": "sans.source", "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6", "faceIndex": 0}, "glyph": "U+0067"}, "properties": {"emSize": 320, "showCodepoints": true}}"#,
+        // Registered only in the build with the unreleased native packages.
+        DiagramLanguage(id: "swift-charts")!: #"{"selector": "keyed-measures/bar/vertical-category-column", "data": [{"category": "North", "value": 12}, {"category": "South", "value": 18}], "context": {"unit": "items", "categoryOrder": ["North", "South"]}}"#,
+        DiagramLanguage(id: "graph")!: #"{"selector": "trees/mindmap/mindmap", "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}, {"node": "Tools", "parent": "Garden"}]}"#,
     ]
 
     static let broken: [DiagramLanguage: String] = [
@@ -68,6 +71,8 @@ struct StandardEnginesTests {
         DiagramLanguage(id: "map")!: "{\"schemaVersion\": 1, \"preset\": {\"id\": \"S99\", \"version\": 1}}",
         DiagramLanguage(id: "color")!: "{\"context\": {\"swatches\": []}, \"request\": {\"schemaVersion\": 1}}",
         DiagramLanguage(id: "typography")!: "{\"profile\": ",
+        DiagramLanguage(id: "swift-charts")!: "{\"selector\": \"keyed-measures/bar/nope\", \"data\": [], \"context\": {}}",
+        DiagramLanguage(id: "graph")!: "{\"selector\": \"trees/mindmap/mindmap\", \"data\": []}",
     ]
 
     let registry = DiagramRegistry.standard()

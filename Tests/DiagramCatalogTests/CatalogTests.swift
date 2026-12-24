@@ -136,9 +136,14 @@ private let bundled = Result { try Catalog.bundled() }
         let plot = try #require(DiagramLanguage(id: "observable-plot"))
         #expect(catalog.engine(for: plot)?.id == "plot")
         // Likewise the typography language comes from Swift-Typography-Graphics.
+        #if NATIVE_GRAPHICS
+        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 8)
+        #expect(catalog.engines.allSatisfy { $0.language != nil })
+        #else
         #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 6)
-        #expect(catalog.engine(for: DiagramLanguage(id: "temporal")!)?.id == "temporal-graphics")
         #expect(Set(catalog.engines.filter { $0.language == nil }.map(\.id)) == ["chart-graphics", "graph-graphics"], "no release yet")
+        #endif
+        #expect(catalog.engine(for: DiagramLanguage(id: "temporal")!)?.id == "temporal-graphics")
     }
 
     @Test func everyExampleSatisfiesItsSchemas() {
