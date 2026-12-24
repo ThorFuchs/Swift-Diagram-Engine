@@ -8,15 +8,16 @@ import GraphGraphicsPDF
 #endif
 
 extension DiagramLanguage {
-    /// Trees and mind maps placed natively: one JSON document with a
+    /// Trees, mind maps and networks placed natively: one JSON document with a
     /// qualified selector, rows and their context.
     public static let graph = DiagramLanguage(id: "graph")!
 }
 
-/// A validated `graph` source: one tree, not measured or placed yet. Works on
+/// A validated `graph` source: one tree or network, not measured or placed yet. Works on
 /// every platform.
 ///
-/// The rows name each node and its parent, or give the path from the root:
+/// The rows of a tree name each node and its parent, or give the path from the
+/// root. The rows of a network are its links:
 ///
 /// ```json
 /// {"selector": "trees/mindmap/mindmap",
@@ -24,10 +25,14 @@ extension DiagramLanguage {
 /// {"selector": "trees/tree/tidy-tree",
 ///  "data": [{"path": "root"}, {"path": "root/A"}],
 ///  "context": {"pathDelimiter": "/", "rootIdentity": "root"}}
+/// {"selector": "graphs/network/radial-network",
+///  "data": [{"source": "Router", "target": "Laptop", "label": "Wi-Fi"}],
+///  "context": {"center": "Router"}}
 /// ```
 ///
 /// The selector chooses the layout and nothing replaces it. Rows keep their
-/// order: siblings are never sorted.
+/// order: siblings are never sorted. A network with given positions is drawn at
+/// these positions; no layout runs.
 public struct GraphGraphicsSource: Sendable {
     /// The types this engine draws, by selector.
     public enum Layout: String, Sendable, CaseIterable {
@@ -35,17 +40,36 @@ public struct GraphGraphicsSource: Sendable {
         case tidyTree = "trees/tree/tidy-tree"
         case radialTree = "trees/tree/radial-node-tree"
         case mindmap = "trees/mindmap/mindmap"
+        case workBreakdown = "trees/work-breakdown/work-breakdown"
+        case preparedNetwork = "graphs/network/prepared-directed-network"
+        case circularNetwork = "graphs/network/circular-network"
+        case forceNetwork = "graphs/network/force-network"
+        case clusteredNetwork = "graphs/network/clustered-network"
+        case radialNetwork = "graphs/network/radial-network"
+        case rankedNetwork = "graphs/network/rank-constrained-network"
+
+        /// Whether the rows name nodes with their parents. The rows of a network are links.
+        public var isTree: Bool { rawValue.hasPrefix("trees/") }
     }
 
-    /// One node. A root has no parent.
+    /// One node. A root and the nodes of a network have no parent.
     public struct Node: Hashable, Sendable {
         public let id: String
         public let label: String
         public let parent: String?
     }
 
+    /// One link of a network. The label is empty if it has none.
+    public struct Link: Hashable, Sendable {
+        public let source, target: String
+        public let label: String
+    }
+
     public let layout: Layout
     public let nodes: [Node]
+    /// The links of a network in the order of the rows. Empty for a tree.
+    public let links: [Link]
+    private let network: Network?
 
     /// The longest source, in UTF-8 bytes.
     public static let maximumSourceLength = 4 << 20
@@ -55,11 +79,20 @@ public struct GraphGraphicsSource: Sendable {
         guard request.language == .graph else { throw .unsupportedLanguage(request.language) }
         guard request.source.utf8.count <= Self.maximumSourceLength else { throw .tooLong(limit: Self.maximumSourceLength) }
         do {
-            let payload = try JSONDecoder().decode(Payload.self, from: Data(request.source.utf8))
-            guard let layout = Layout(rawValue: payload.selector) else {
-                throw Problem("'\(payload.selector)' is not one of \(Layout.allCases.map(\.rawValue).joined(separator: ", "))", at: "/selector")
+            let source = Data(request.source.utf8)
+            let selector = try JSONDecoder().decode(Selected.self, from: source).selector
+            guard let layout = Layout(rawValue: selector) else {
+                throw Problem("'\(selector)' is not one of \(Layout.allCases.map(\.rawValue).joined(separator: ", "))", at: "/selector")
             }
             self.layout = layout
+            guard layout.isTree else {
+                let payload = try JSONDecoder().decode(NetworkPayload.self, from: source)
+                let network = try payload.network(layout)
+                (nodes, links, self.network) = (payload.nodes(), payload.links(), network)
+                return
+            }
+            (links, network) = ([], nil)
+            let payload = try JSONDecoder().decode(TreePayload.self, from: source)
             let showLabels = payload.parameters?.showLabels ?? true
             nodes = try payload.nodes().map { showLabels ? $0 : Node(id: $0.id, label: "", parent: $0.parent) }
         } catch let error as Problem {
@@ -71,15 +104,26 @@ public struct GraphGraphicsSource: Sendable {
         }
     }
 
-    /// The placed tree. `measure` gives the box that fits a label, with the font that will draw it.
-    public func scene(measure: (NodeID, String) throws -> MeasuredNode) throws(DiagramError) -> GraphScene {
+    /// The placed tree or network. `measure` gives the box that fits a label, with the font that
+    /// will draw it. `measureText` gives the size of a text without a box, for the labels of links,
+    /// groups and levels; without it, they take as much room as a box.
+    public func scene(measure: (NodeID, String) throws -> MeasuredNode,
+                      measureText: ((String) throws -> MeasuredLabel)? = nil) throws(DiagramError) -> GraphScene {
         do {
+            if let network {
+                return try network.scene(layout, nodes: nodes, links: links, measure: measure) { text in
+                    if let measureText { return try measureText(text) }
+                    let box = try measure("text", text)
+                    return MeasuredLabel(text, width: box.width, height: box.height)
+                }
+            }
             let items = try nodes.map { TreeItem(try measure(.init($0.id), $0.label), parent: $0.parent.map { .init($0) }) }
             return switch layout {
             case .indentedTree: try IndentedTreeLayout().layout(items)
             case .tidyTree: try TidyTreeLayout().layout(items)
             case .radialTree: try RadialTreeLayout().layout(items)
-            case .mindmap: try MindMapLayout().layout(items)
+            case .workBreakdown: try WorkBreakdownLayout().layout(items)
+            default: try MindMapLayout().layout(items)
             }
         } catch {
             throw DiagramError(graph: error)
@@ -151,7 +195,9 @@ extension Decoder {
     }
 }
 
-private struct Payload: Decodable {
+private struct Selected: Decodable { let selector: String }
+
+private struct TreePayload: Decodable {
     struct Row: Decodable {
         enum Key: String, CodingKey, CaseIterable { case node, label, parent, depth, row, path }
         let node, label, parent, path: String?
@@ -254,34 +300,318 @@ private struct Payload: Decodable {
     }
 }
 
+private struct NetworkPayload: Decodable {
+    struct Row: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case source, target, label, x1, y1, x2, y2 }
+        let source, target: String
+        let label: String?
+        let x1, y1, x2, y2: Double?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            source = try values.decode(String.self, forKey: .source)
+            target = try values.decode(String.self, forKey: .target)
+            label = try values.decodeIfPresent(String.self, forKey: .label)
+            x1 = try values.decodeIfPresent(Double.self, forKey: .x1)
+            y1 = try values.decodeIfPresent(Double.self, forKey: .y1)
+            x2 = try values.decodeIfPresent(Double.self, forKey: .x2)
+            y2 = try values.decodeIfPresent(Double.self, forKey: .y2)
+        }
+    }
+
+    struct Node: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case node, label, group, level }
+        let node: String
+        let label, group, level: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            node = try values.decode(String.self, forKey: .node)
+            label = try values.decodeIfPresent(String.self, forKey: .label)
+            group = try values.decodeIfPresent(String.self, forKey: .group)
+            level = try values.decodeIfPresent(String.self, forKey: .level)
+        }
+    }
+
+    struct Context: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case directed, nodes, center, levels, layout }
+        let directed: Bool?
+        let nodes: [Node]?
+        let center: String?
+        let levels: [String]?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            directed = try values.decodeIfPresent(Bool.self, forKey: .directed)
+            nodes = try values.decodeIfPresent([Node].self, forKey: .nodes)
+            center = try values.decodeIfPresent(String.self, forKey: .center)
+            levels = try values.decodeIfPresent([String].self, forKey: .levels)
+            // The name of the given layout. The positions are in the rows.
+            _ = try values.decodeIfPresent(String.self, forKey: .layout)
+        }
+    }
+
+    struct Parameters: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case direction, showLevels, nodeRadius, width, height }
+        let direction: String?
+        let showLevels: Bool?
+        let nodeRadius, width, height: Double?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            direction = try values.decodeIfPresent(String.self, forKey: .direction)
+            showLevels = try values.decodeIfPresent(Bool.self, forKey: .showLevels)
+            nodeRadius = try values.decodeIfPresent(Double.self, forKey: .nodeRadius)
+            width = try values.decodeIfPresent(Double.self, forKey: .width)
+            height = try values.decodeIfPresent(Double.self, forKey: .height)
+        }
+    }
+
+    enum Key: String, CodingKey, CaseIterable { case selector, data, context, parameters }
+    let data: [Row]
+    let context: Context?
+    let parameters: Parameters?
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.allow(only: Key.self)
+        data = try values.decode([Row].self, forKey: .data)
+        context = try values.decodeIfPresent(Context.self, forKey: .context)
+        parameters = try values.decodeIfPresent(Parameters.self, forKey: .parameters)
+    }
+
+    /// The declared nodes in their order, or else the ends of the links as they first appear.
+    func nodes() -> [GraphGraphicsSource.Node] {
+        if let declared = context?.nodes { return declared.map { .init(id: $0.node, label: $0.label ?? $0.node, parent: nil) } }
+        var seen: Set<String> = []
+        return data.flatMap { [$0.source, $0.target] }.filter { seen.insert($0).inserted }.map { .init(id: $0, label: $0, parent: nil) }
+    }
+
+    func links() -> [GraphGraphicsSource.Link] {
+        data.map { .init(source: $0.source, target: $0.target, label: $0.label ?? "") }
+    }
+
+    /// What `layout` needs besides nodes and links. A field that it can't draw is an error.
+    func network(_ layout: GraphGraphicsSource.Layout) throws -> Network {
+        guard !data.isEmpty else { throw Problem("a network has at least one link", at: "/data") }
+        let declared = context?.nodes ?? []
+        func refuse(_ given: Bool, _ field: String, at path: String, unless type: GraphGraphicsSource.Layout) throws {
+            if given, layout != type { throw Problem("'\(field)' has no meaning for '\(layout.rawValue)'", at: path) }
+        }
+        try refuse(context?.center != nil, "center", at: "/context", unless: .radialNetwork)
+        try refuse(context?.levels != nil || declared.contains { $0.level != nil }, "level", at: "/context", unless: .rankedNetwork)
+        try refuse(declared.contains { $0.group != nil }, "group", at: "/context/nodes", unless: .clusteredNetwork)
+        try refuse(data.contains { ($0.x1 ?? $0.y1 ?? $0.x2 ?? $0.y2) != nil }, "x1", at: "/data", unless: .preparedNetwork)
+
+        var network = Network(directed: context?.directed ?? false)
+        switch layout {
+        case .radialNetwork:
+            guard let center = context?.center else { throw Problem("'center' is missing", at: "/context") }
+            network.center = center
+        case .clusteredNetwork:
+            for node in declared { network.group[node.node] = node.group }
+            if parameters?.direction ?? "down" != "down" {
+                throw Problem("groups are placed by their links and have no direction", at: "/parameters/direction")
+            }
+        case .rankedNetwork:
+            guard let levels = context?.levels else { throw Problem("'levels' is missing", at: "/context") }
+            for (index, node) in declared.enumerated() {
+                guard let level = node.level, levels.contains(level) else {
+                    throw Problem("the level of '\(node.node)' is not one of levels", at: "/context/nodes/\(index)")
+                }
+                network.group[node.node] = level
+            }
+            let direction = parameters?.direction ?? "down"
+            guard let direction = GraphDirection(rawValue: direction) else { throw Problem("'\(direction)' is no direction", at: "/parameters/direction") }
+            network.levels = levels
+            network.direction = direction
+            network.showLevels = parameters?.showLevels ?? true
+            if network.showLevels, let empty = levels.first(where: { !network.group.values.contains($0) }) {
+                throw Problem("the level '\(empty)' has no node", at: "/context/levels")
+            }
+        case .preparedNetwork:
+            network.directed = true
+            network.size = (parameters?.width ?? 640, parameters?.height ?? 360)
+            network.smallest = 2 * (parameters?.nodeRadius ?? 0)
+            for (index, row) in data.enumerated() {
+                guard let x1 = row.x1, let y1 = row.y1, let x2 = row.x2, let y2 = row.y2 else {
+                    throw Problem("a link gives the positions x1, y1, x2 and y2", at: "/data/\(index)")
+                }
+                guard row.source != row.target else { throw Problem("a link joins two different nodes here", at: "/data/\(index)") }
+                for (id, place) in [(row.source, GraphPoint(x: x1, y: y1)), (row.target, GraphPoint(x: x2, y: y2))] {
+                    if let known = network.places.updateValue(place, forKey: id), known != place {
+                        throw Problem("'\(id)' has two positions", at: "/data/\(index)")
+                    }
+                }
+            }
+        default: break
+        }
+        return network
+    }
+}
+
+// MARK: - Networks
+
+/// What a network declares besides its nodes and links.
+private struct Network: Sendable {
+    var directed: Bool
+    var center = ""
+    /// The group or level of each node.
+    var group: [String: String] = [:]
+    var levels: [String] = []
+    var showLevels = false
+    var direction = GraphDirection.down
+    /// The given positions, y up, and the size of the drawing they fill.
+    var places: [String: GraphPoint] = [:]
+    var size = (width: 0.0, height: 0.0)
+    /// The least width and height of a box.
+    var smallest = 0.0
+
+    func scene(_ layout: GraphGraphicsSource.Layout, nodes: [GraphGraphicsSource.Node], links: [GraphGraphicsSource.Link],
+               measure: (NodeID, String) throws -> MeasuredNode, text: (String) throws -> MeasuredLabel) throws -> GraphScene {
+        let clustered = layout == .clusteredNetwork
+        // Beside each other, levels are as wide as their boxes. So a box is at least as wide as the name above it.
+        let wide = showLevels && (direction == .right || direction == .left)
+        let boxes = try nodes.map { node in
+            let box = try measure(.init(node.id), node.label)
+            let name = wide ? try group[node.id].map { try text($0).width } ?? 0 : 0
+            return try MeasuredNode(id: box.id, label: box.label, width: max(box.width, smallest, name), height: max(box.height, smallest),
+                                    group: clustered ? group[node.id].map { .init($0) } : nil)
+        }
+        var seen: Set<String> = []
+        let groups = clustered ? nodes.compactMap { group[$0.id] }.filter { seen.insert($0).inserted } : []
+        // Links have no name of their own, so their place in the rows tells two between the same nodes apart.
+        let graph = try MeasuredGraph(
+            direction: direction, nodes: boxes, groups: groups.map { .init(id: .init($0), label: try text($0)) },
+            edges: links.enumerated().map { index, link in
+                .init(id: .init("link \(index)"), source: .node(.init(link.source)), target: .node(.init(link.target)),
+                      arrows: directed ? .forward : .none, label: link.label.isEmpty ? nil : try text(link.label))
+            })
+        switch layout {
+        case .circularNetwork: return try CircularNetworkLayout().layout(graph)
+        case .clusteredNetwork: return try ClusteredNetworkLayout().layout(graph)
+        case .radialNetwork: return try RadialNetworkLayout().layout(RootedGraph(graph, root: .init(center)))
+        case .rankedNetwork:
+            let ranks = levels.map { level in nodes.filter { group[$0.id] == level }.map { NodeID($0.id) } }
+            let scene = try RankedNetworkLayout().layout(RankedGraph(graph, ranks: ranks))
+            return showLevels ? try withLevels(scene, text: text) : scene
+        case .preparedNetwork: return try prepared(graph)
+        default: return try ForceNetworkLayout().layout(graph)
+        }
+    }
+
+    /// A band behind the nodes of each level, with its name before them.
+    private func withLevels(_ scene: GraphScene, text: (String) throws -> MeasuredLabel) throws -> GraphScene {
+        let names = try levels.map(text)
+        let down = direction == .down || direction == .up
+        let padding = 10.0
+        let nameWidth = names.map(\.width).max() ?? 0, nameHeight = names.map(\.height).max() ?? 0
+        let all = scene.bounds
+        let bands = levels.indices.map { index -> GraphScene.Group in
+            let boxes = scene.nodes.filter { group[$0.id.rawValue] == levels[index] }.map(\.frame)
+            let name = names[index]
+            let frame: GraphRect, center: GraphPoint
+            if down {
+                let top = (boxes.map(\.y).min() ?? 0) - padding, bottom = (boxes.map(\.maxY).max() ?? 0) + padding
+                let left = all.x - 3 * padding - nameWidth
+                frame = .init(x: left, y: top, width: all.maxX + padding - left, height: bottom - top)
+                center = .init(x: left + padding + name.width / 2, y: (top + bottom) / 2)
+            } else {
+                let left = (boxes.map(\.x).min() ?? 0) - padding, right = (boxes.map(\.maxX).max() ?? 0) + padding
+                let top = all.y - 3 * padding - nameHeight
+                frame = .init(x: left, y: top, width: right - left, height: all.maxY + padding - top)
+                center = .init(x: (left + right) / 2, y: top + padding + nameHeight / 2)
+            }
+            return .init(id: .init(levels[index]), frame: frame, label: .init(name, center: center))
+        }
+        let nodes = try scene.nodes.map { node in
+            GraphScene.Node(try MeasuredNode(id: node.id, label: node.value.label, width: node.value.width, height: node.value.height,
+                                             group: group[node.id.rawValue].map { .init($0) }), origin: node.origin)
+        }
+        return try GraphScene(nodes: nodes, groups: bands, edges: scene.edges, diagnostics: scene.diagnostics)
+    }
+
+    /// The boxes at the given positions, scaled to the size of the drawing, with straight links. No layout runs.
+    private func prepared(_ graph: MeasuredGraph) throws -> GraphScene {
+        let xs = places.values.map(\.x), ys = places.values.map(\.y)
+        let margin = GraphStyle.light.margin
+        let across = max(0, size.width - 2 * margin - (graph.nodes.map(\.width).max() ?? 0))
+        let along = max(0, size.height - 2 * margin - (graph.nodes.map(\.height).max() ?? 0))
+        func scaled(_ value: Double, _ values: [Double], _ length: Double) -> Double {
+            guard let low = values.min(), let high = values.max(), high > low else { return length / 2 }
+            return (value / 2 - low / 2) / (high / 2 - low / 2) * length
+        }
+        let nodes = graph.nodes.map { node -> GraphScene.Node in
+            let place = places[node.id.rawValue] ?? .init(x: 0, y: 0)
+            let center = GraphPoint(x: scaled(place.x, xs, across), y: along - scaled(place.y, ys, along))
+            return .init(node, origin: .init(x: center.x - node.width / 2, y: center.y - node.height / 2))
+        }
+        for (index, node) in nodes.enumerated() {
+            if let other = nodes[..<index].first(where: { $0.frame.intersects(node.frame) }) {
+                throw Problem("'\(other.id.rawValue)' and '\(node.id.rawValue)' overlap at their positions; make the drawing larger", at: "/parameters")
+            }
+        }
+        let frames = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0.frame) })
+        // Links between the same two nodes run side by side.
+        var lanes: [Set<NodeID>: [Int]] = [:]
+        for (index, edge) in graph.edges.enumerated() { lanes[ends(edge), default: []].append(index) }
+        let edges = graph.edges.enumerated().compactMap { index, edge -> GraphScene.Edge? in
+            guard let a = edge.source.nodeID, let b = edge.target.nodeID, let from = frames[a], let to = frames[b] else { return nil }
+            let lane = lanes[ends(edge)] ?? [index], position = Double(lane.firstIndex(of: index) ?? 0) - Double(lane.count - 1) / 2
+            let step = min(10, min(from.width, from.height, to.width, to.height) * 0.7 / Double(max(lane.count - 1, 1)))
+            let dx = to.center.x - from.center.x, dy = to.center.y - from.center.y, length = (dx * dx + dy * dy).squareRoot()
+            // The same side for both directions, whichever end a link starts at.
+            let side = (a < b ? 1 : -1) * position * step / length
+            let start = GraphPoint(x: from.center.x - dy * side, y: from.center.y + dx * side)
+            let end = GraphPoint(x: to.center.x - dy * side, y: to.center.y + dx * side)
+            return .init(id: edge.id, source: a, target: b, arrows: edge.arrows,
+                         points: [border(of: from, from: start, toward: end), border(of: to, from: end, toward: start)])
+        }
+        return try GraphScene(nodes: nodes, edges: edges)
+    }
+
+    private func ends(_ edge: MeasuredEdge) -> Set<NodeID> { Set([edge.source.nodeID, edge.target.nodeID].compactMap { $0 }) }
+
+    /// Where the way from `inside` to `outside` leaves `box`.
+    private func border(of box: GraphRect, from inside: GraphPoint, toward outside: GraphPoint) -> GraphPoint {
+        let dx = outside.x - inside.x, dy = outside.y - inside.y
+        let x = dx == 0 ? .infinity : ((dx > 0 ? box.maxX : box.x) - inside.x) / dx
+        let y = dy == 0 ? .infinity : ((dy > 0 ? box.maxY : box.y) - inside.y) / dy
+        let share = min(x, y, 1)
+        return .init(x: inside.x + dx * share, y: inside.y + dy * share)
+    }
+}
+
 extension DiagramError {
-    /// An error of Swift-Graph-Graphics. What the tree causes is a parse error.
+    /// An error of Swift-Graph-Graphics. What the rows cause is a parse error.
     init(graph error: any Error) {
         func parse(_ message: String) -> Self { .parse(DiagramDiagnostic(message: message)) }
         switch error {
         case let error as DiagramError: self = error
+        case let error as Problem: self = parse(error.description)
         case GraphIssue.emptyTree: self = parse("a tree has at least one node")
         case GraphIssue.invalidID(let id): self = parse("the node '\(id)' is there twice")
-        case GraphIssue.missingNode(let id): self = parse("the parent '\(id.rawValue)' is not a node")
+        case GraphIssue.missingNode(let id): self = parse("'\(id.rawValue)' is not a node")
         case GraphIssue.multipleRoots(let first, let second): self = parse("a tree has one root, not '\(first.rawValue)' and '\(second.rawValue)'")
         case GraphIssue.multipleParents(let id): self = parse("the node '\(id.rawValue)' has two parents")
         case GraphIssue.cycle(let id): self = parse("the node '\(id.rawValue)' is below itself or has no way to a root")
-        case GraphIssue.tooLarge: self = parse("a tree has at most \(GraphLimits.nodes) nodes")
+        case GraphIssue.unreachable(let id): self = parse("the node '\(id.rawValue)' has no way to the center")
+        case GraphIssue.invalidRank(let id): self = parse("the node '\(id.rawValue)' needs exactly one level")
+        case GraphIssue.tooLarge: self = parse("the tree or network is too large; it has at most \(GraphLimits.nodes) nodes")
         default: self = .engine(String(describing: error))
         }
     }
 }
 
 #if canImport(CoreText) && canImport(GraphGraphicsPDF)
-/// Trees and mind maps through Swift-Graph-Graphics, as SVG and as a PDF page
+/// Trees, mind maps and networks through Swift-Graph-Graphics, as SVG and as a PDF page
 /// with real text.
 ///
 /// The document style sets font, ink, lines, accent and background. The
-/// drawing is as large as the tree; `DiagramRequest.chartSize` is not used.
+/// drawing is as large as its content; `DiagramRequest.chartSize` is not used.
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
-        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.1",
+        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.2",
         upstreamVersion: "1", package: "Swift-Graph-Graphics", fenceNames: ["graph"], fileExtensions: ["graph.json"],
         sourceFormat: .json, maximumSourceLength: GraphGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 
@@ -300,7 +630,11 @@ public final class GraphGraphicsDiagramEngine: DiagramEngine {
             // Core Text would draw another font without a word. The system font is the declared one instead.
             if !GraphText(font: style.font).isAvailable { style.font.name = nil }
             let text = GraphText(font: style.font)
-            let scene = try source.scene { try text.node(id: $0, label: $1) }
+            let scene = try source.scene(measure: { try text.node(id: $0, label: $1) }, measureText: text.measure)
+            // The drawing would miss this link.
+            if let lost = scene.diagnostics.first(where: { $0.code == .missingRoute }) {
+                throw DiagramError.engine("\(lost.element ?? "a link"): \(lost.message)")
+            }
             try Task.checkCancellation()
             let renderer = GraphRenderer(scene, style: style)
             do {
