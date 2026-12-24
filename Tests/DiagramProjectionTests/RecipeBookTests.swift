@@ -46,6 +46,53 @@ private let shared = Result { try Projector.bundled() }
                               "calendar.week-strip", "calendar.year"],
     ]
 
+    /// Order and structure, written in the diagram languages.
+    static let graphRecipes: [String: [String]] = [
+        "agent-workflow": ["mermaid"],
+        "block-layout": ["mermaid"],
+        "c4-container": ["mermaid"],
+        "c4-deployment": ["mermaid"],
+        "c4-system-context": ["mermaid"],
+        "circular-network": ["graphviz"],
+        "clustered-network": ["graphviz", "mermaid"],
+        "commit-history": ["mermaid"],
+        "component-interface": ["plantuml"],
+        "control-flow": ["graphviz", "mermaid"],
+        "cynefin-context-framework": ["mermaid"],
+        "deployment-topology": ["plantuml"],
+        "enterprise-architecture": ["plantuml"],
+        "entity-relationship": ["graphviz", "mermaid", "plantuml"],
+        "entity-relationship-chen": ["plantuml"],
+        "force-network": ["graphviz"],
+        "gantt-task-schedule": ["mermaid", "plantuml"],
+        "ishikawa-cause-effect": ["mermaid"],
+        "kanban-workflow": ["mermaid"],
+        "linked-data-structure": ["graphviz"],
+        "mindmap": ["mermaid", "plantuml"],
+        "network-topology": ["plantuml"],
+        "object-instance": ["plantuml"],
+        "ordered-event-timeline": ["mermaid"],
+        "packed-containment": ["graphviz"],
+        "packet-layout": ["mermaid", "plantuml"],
+        "radial-network": ["graphviz"],
+        "radial-node-tree": ["graphviz"],
+        "rank-constrained-event-timeline": ["graphviz"],
+        "rank-constrained-network": ["graphviz"],
+        "record-port-network": ["graphviz"],
+        "requirement-traceability": ["mermaid"],
+        "sequence-interaction": ["mermaid", "plantuml"],
+        "state-timing-traces": ["plantuml"],
+        "state-transition": ["graphviz", "mermaid", "plantuml"],
+        "swimlane-process": ["mermaid"],
+        "tournament-bracket": ["graphviz"],
+        "uml-class": ["mermaid", "plantuml"],
+        "use-case": ["mermaid", "plantuml"],
+        "user-journey": ["mermaid"],
+        "venn-membership-regions": ["mermaid"],
+        "wardley-map": ["mermaid"],
+        "work-breakdown": ["plantuml"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -69,7 +116,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }

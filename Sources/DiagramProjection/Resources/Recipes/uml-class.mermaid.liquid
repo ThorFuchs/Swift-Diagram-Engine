@@ -1,0 +1,34 @@
+{%- comment -%}
+graphs/uml-class/uml-class → Mermaid class diagram.
+{%- endcomment -%}
+{%- assign rowNames = data | map: "class" -%}
+{%- assign names = context.classes | map: "class" | concat: rowNames | uniq -%}
+classDiagram
+    direction {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- for name in names %}
+    {%- assign entry = context.classes | where: "class", name | first -%}
+    {%- assign kind = entry.kind -%}
+    {%- assign rows = data | where: "class", name %}
+    class c{{ forloop.index0 }}["{{ name | mermaid_text }}"] {
+    {%- if kind and kind != "class" %}
+        <<{{ kind }}>>
+    {%- endif %}
+    {%- for row in rows %}
+        {% case row.visibility %}{% when "public" %}+{% when "protected" %}#{% when "package" %}~{% when "private" %}-{% endcase %}{{ row.member | mermaid_text }}{% if row.section == "operation" %}({{ row.parameters | mermaid_text }}){% if row.type %} {{ row.type | mermaid_text }}{% endif %}{% elsif row.type %}: {{ row.type | mermaid_text }}{% endif %}
+    {%- endfor %}
+    }
+{%- endfor %}
+{%- for link in context.relations %}
+    {%- assign source = link.source | alias: "c", names -%}
+    {%- assign target = link.target | alias: "c", names -%}
+    {%- capture sourceCount %}{% if link.sourceCount %} "{{ link.sourceCount | mermaid_text }}"{% endif %}{% endcapture -%}
+    {%- capture targetCount %}{% if link.targetCount %} "{{ link.targetCount | mermaid_text }}"{% endif %}{% endcapture %}
+    {% case link.kind -%}
+      {%- when "inheritance" -%}{{ target }}{{ targetCount }} <|--{{ sourceCount }} {{ source }}
+      {%- when "realization" -%}{{ target }}{{ targetCount }} <|..{{ sourceCount }} {{ source }}
+      {%- when "composition" -%}{{ source }}{{ sourceCount }} *--{{ targetCount }} {{ target }}
+      {%- when "aggregation" -%}{{ source }}{{ sourceCount }} o--{{ targetCount }} {{ target }}
+      {%- when "association" -%}{{ source }}{{ sourceCount }} -->{{ targetCount }} {{ target }}
+      {%- when "dependency" -%}{{ source }}{{ sourceCount }} ..>{{ targetCount }} {{ target }}
+    {%- endcase %}{% if link.label %} : {{ link.label | mermaid_text }}{% endif %}
+{%- endfor %}

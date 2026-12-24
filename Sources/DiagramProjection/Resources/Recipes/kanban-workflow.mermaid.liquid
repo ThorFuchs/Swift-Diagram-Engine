@@ -1,0 +1,24 @@
+{%- comment -%}
+role-structured/kanban/kanban-workflow → Mermaid kanban.
+{%- endcomment -%}
+{%- assign columns = data | map: "column" | uniq -%}
+{%- if context.columns %}{% assign columns = context.columns %}{% endif -%}
+{%- assign cards = data | map: "card" -%}
+kanban
+{%- for column in columns %}
+    c{{ forloop.index0 }}["{{ column | mermaid_text }}"]
+    {%- assign rows = data | where: "column", column -%}
+    {%- for row in rows %}
+        {%- capture facts -%}
+          {%- if row.assignee %}, assigned: "{{ row.assignee | mermaid_text }}"{% endif -%}
+          {%- if row.ticket %}, ticket: "{{ row.ticket | mermaid_text }}"{% endif -%}
+          {%- case row.priority -%}
+            {%- when "veryHigh" %}, priority: "Very High"
+            {%- when "high" %}, priority: "High"
+            {%- when "low" %}, priority: "Low"
+            {%- when "veryLow" %}, priority: "Very Low"
+          {%- endcase -%}
+        {%- endcapture %}
+        {{ row.card | alias: "k", cards }}["{{ row.card | mermaid_text }}"]{% if facts != "" %}@{ {{ facts | remove_first: ", " }} }{% endif %}
+    {%- endfor %}
+{%- endfor %}

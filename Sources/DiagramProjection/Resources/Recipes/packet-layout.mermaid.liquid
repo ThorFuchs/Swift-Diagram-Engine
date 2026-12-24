@@ -1,0 +1,11 @@
+{%- comment -%}
+role-structured/packet/packet-layout → Mermaid packet.
+{%- endcomment -%}
+%%{init: {"packet": {"bitsPerRow": {{ parameters.bitsPerRow }}}}}%%
+packet-beta
+{%- assign start = 0 -%}
+{%- for row in data %}
+    {%- assign end = start | plus: row.bits | minus: 1 %}
+    {{ start }}-{{ end }}: "{{ row.field | mermaid_text }}"
+    {%- assign start = end | plus: 1 -%}
+{%- endfor %}

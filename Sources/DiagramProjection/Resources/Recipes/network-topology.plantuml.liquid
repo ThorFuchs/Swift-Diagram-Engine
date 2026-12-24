@@ -1,0 +1,23 @@
+{%- comment -%}
+graphs/network/network-topology → PlantUML nwdiag.
+{%- endcomment -%}
+{%- assign names = data | map: "network" | uniq -%}
+{%- if context.networks %}{% assign names = context.networks | map: "network" %}{% endif -%}
+{%- assign hosts = data | map: "host" | uniq -%}
+@startnwdiag
+nwdiag {
+{%- for name in names %}
+    {%- assign network = context.networks | where: "network", name | first %}
+    network w{{ forloop.index0 }} {
+        description = "{{ name | plantuml_text }}"
+    {%- if network.address %}
+        address = "{{ network.address | plantuml_text }}"
+    {%- endif %}
+    {%- assign rows = data | where: "network", name -%}
+    {%- for row in rows %}
+        {{ row.host | alias: "h", hosts }} [description = "{{ row.host | plantuml_text }}"{% if row.address %}, address = "{{ row.address | plantuml_text }}"{% endif %}]
+    {%- endfor %}
+    }
+{%- endfor %}
+}
+@endnwdiag

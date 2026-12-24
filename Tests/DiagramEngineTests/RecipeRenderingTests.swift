@@ -68,6 +68,23 @@ struct RecipeRenderingTests {
         return book.filter { ["color-graphics", "temporal-graphics"].contains($0.engine) }.map(\.specimen)
     }
 
+    nonisolated static var graphCases: [String] {
+        let book = (try? RecipeBook.bundled())?.recipes ?? []
+        return book.filter { ["mermaid", "plantuml", "graphviz"].contains($0.engine) }.map { "\($0.specimen) \($0.engine)" }
+    }
+
+    /// Order and structure, laid out by Mermaid, PlantUML and Graphviz.
+    @Test(arguments: graphCases, ["editorial", "midnight"])
+    func rendersGraphs(name: String, theme: String) async throws {
+        let parts = name.split(separator: " ").map(String.init)
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(parts[0]))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: parts[1])
+        let artwork = try await DiagramRuntime.standard().render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 40 && artwork.height > 40)
+        Evidence.record("recipe \(name) \(theme)", artwork)
+    }
+
     /// The colour and calendar types, drawn by their native engines.
     @Test(arguments: nativeCases, ["editorial", "midnight"])
     func rendersColoursAndCalendars(id: String, theme: String) async throws {

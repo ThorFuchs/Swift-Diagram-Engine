@@ -308,10 +308,11 @@ run uploads them as `evidence-apple` and `evidence-linux`.
     left out: they need the Graphviz layout, which that package does not
     offer in a release yet.
   - `Projector.bundled()` gets one recipe per contract that hands the checked
-    payload over unchanged: 103 charts and 2 trees draw from a document. The
-    image scatter has a contract but no recipe, because the adapter takes no
-    images. The other 30 charts, radial trees and mind maps have no contract here yet and
-    draw from raw source.
+    payload over unchanged: 103 charts and 4 trees draw from a document. Three
+    charts have a contract but no recipe: the adapter takes no images for the
+    image scatter, and the package has other fields for the ordered event
+    timeline and the state timing traces. The other 28 charts have no contract
+    here yet and draw from raw source.
   - To activate them, once Swift-Styles (with `diagram-v1`), Swift-Chart-Graphics
     and Swift-Graph-Graphics have releases: move the lines the script adds into
     `Package.swift` with versions, remove the condition, and let

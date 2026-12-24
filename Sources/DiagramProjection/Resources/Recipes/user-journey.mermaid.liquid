@@ -1,0 +1,12 @@
+{%- comment -%}
+role-structured/journey/user-journey → Mermaid journey.
+{%- endcomment -%}
+journey
+{%- assign sections = data | map: "section" | uniq -%}
+{%- for section in sections %}
+    section {{ section | mermaid_text }}
+    {%- assign rows = data | where: "section", section -%}
+    {%- for row in rows %}
+        {{ row.step | mermaid_text }}: {{ row.score }}{% for actor in row.actors %}{% if forloop.first %}: {% else %}, {% endif %}{{ actor | mermaid_text | replace: ",", "#44;" }}{% endfor %}
+    {%- endfor %}
+{%- endfor %}

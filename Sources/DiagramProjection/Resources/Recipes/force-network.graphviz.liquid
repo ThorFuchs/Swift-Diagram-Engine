@@ -1,0 +1,14 @@
+{%- comment -%}
+graphs/network/force-network → Graphviz neato. Linked nodes attract each other.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.directed %}{% assign kind = "digraph" %}{% assign link = "->" %}{% else %}{% assign kind = "graph" %}{% assign link = "--" %}{% endif -%}
+{{ kind }} {
+    layout=neato
+    overlap=false
+    splines=true
+    edge [len=1.4]
+{%- for row in data %}
+    {{ row.source | dot_string }} {{ link }} {{ row.target | dot_string }}{% if row.label %} [label={{ row.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

@@ -6,6 +6,7 @@ bandOpacity	presentation	bandOpacity	Changes the drawing, not what is read from 
 bandWidth	projection	bandWidth	The value range of one fold decides how values are read.
 bandwidth	projection	bandwidth	The bandwidth changes the estimated density.
 binWidth	projection	binWidth	The bin width decides which observations are counted together.
+bitsPerRow	presentation	bitsPerRow	Changes the drawing, not what is read from the data.
 candleWidthInset	presentation	candleWidthInset	Changes the drawing, not what is read from the data.
 cellOpacity	presentation	cellOpacity	Changes the drawing, not what is read from the data.
 chipShape	presentation	chipShape	Changes the drawing, not what is read from the data.
@@ -15,6 +16,7 @@ confidenceLevel	projection	confidenceLevel	The level changes the computed interv
 criterion	projection	criterion	The criterion decides which pairs pass.
 curve	projection	curve	States which values hold between the points.
 curveOverlap	presentation	curveOverlap	Changes the drawing, not what is read from the data.
+direction	presentation	direction	Changes the drawing, not what is read from the data.
 dotRadius	presentation	dotRadius	Changes the drawing, not what is read from the data.
 emSize	presentation	emSize	Changes the drawing, not what is read from the data.
 equalityReference	presentation	equalityReference	Changes the drawing, not what is read from the data.
@@ -40,6 +42,7 @@ minimumAlpha	projection	minimumAlpha	Selects the pixels that are counted.
 mutedWeekdays	presentation	mutedWeekdays	Changes the drawing, not what is read from the data.
 neutralPolicy	presentation	neutralPolicy	Changes the drawing, not what is read from the data.
 nodeRadius	presentation	nodeRadius	Changes the drawing, not what is read from the data.
+numbered	presentation	numbered	Changes the drawing, not what is read from the data.
 opacity	presentation	opacity	Changes the drawing, not what is read from the data.
 order	projection	order	The ranking is a statement about the data.
 orientation	presentation	orientation	Changes the drawing, not what is read from the data.
@@ -61,6 +64,7 @@ showGrid	presentation	grid	Changes the drawing, not what is read from the data.
 showHueGuide	presentation	hueGuide	Changes the drawing, not what is read from the data.
 showLabels	presentation	labels	Changes the drawing, not what is read from the data.
 showLegend	presentation	legend	Changes the drawing, not what is read from the data.
+showLevels	presentation	showLevels	Changes the drawing, not what is read from the data.
 showMarginalTotals	presentation	marginalTotals	Changes the drawing, not what is read from the data.
 showMarkers	presentation	markers	Changes the drawing, not what is read from the data.
 showObservedMarkers	presentation	observedMarkers	Changes the drawing, not what is read from the data.

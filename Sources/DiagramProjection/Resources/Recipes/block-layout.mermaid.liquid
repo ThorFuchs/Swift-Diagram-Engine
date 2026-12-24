@@ -1,0 +1,21 @@
+{%- comment -%}
+graphs/architecture/block-layout → Mermaid block diagram.
+{%- endcomment -%}
+{%- assign names = data | map: "block" -%}
+block-beta
+    columns {{ context.columns }}
+{%- for row in data %}
+    {%- case row.shape -%}
+      {%- when "rounded" %}{% assign open = "(" %}{% assign close = ")" -%}
+      {%- when "database" %}{% assign open = "[(" %}{% assign close = ")]" -%}
+      {%- when "hexagon" %}{% assign open = "{{" %}{% assign close = "}}" -%}
+      {%- else %}{% assign open = "[" %}{% assign close = "]" -%}
+    {%- endcase -%}
+    {%- if row.gap %}
+    space:{{ row.gap }}
+    {%- endif %}
+    b{{ forloop.index0 }}{{ open }}"{{ row.label | default: row.block | mermaid_text }}"{{ close }}:{{ row.span | default: 1 }}
+{%- endfor %}
+{%- for link in context.links %}
+    {{ link.source | alias: "b", names }} {% if link.label %}-- "{{ link.label | mermaid_text }}" {% endif %}--> {{ link.target | alias: "b", names }}
+{%- endfor %}

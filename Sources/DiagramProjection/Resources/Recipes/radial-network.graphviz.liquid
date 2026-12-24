@@ -1,0 +1,15 @@
+{%- comment -%}
+graphs/network/radial-network → Graphviz twopi. The ring is the distance from the center.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.directed %}{% assign kind = "digraph" %}{% assign link = "->" %}{% else %}{% assign kind = "graph" %}{% assign link = "--" %}{% endif -%}
+{{ kind }} {
+    layout=twopi
+    root={{ context.center | dot_string }}
+    ranksep=1.3
+    overlap=false
+    {{ context.center | dot_string }} [penwidth=2]
+{%- for row in data %}
+    {{ row.source | dot_string }} {{ link }} {{ row.target | dot_string }}{% if row.label %} [label={{ row.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

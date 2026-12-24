@@ -1,0 +1,14 @@
+{%- comment -%}
+role-structured/venn/venn-membership-regions → Mermaid Venn diagram. A set is named by the place of its row.
+{%- endcomment -%}
+venn-beta
+{%- for row in data %}
+    {%- if row.sets.size == 1 %}
+    set s{{ forloop.index0 }}["{{ row.label | default: row.sets[0] | mermaid_text }}"]:{{ row.size }}
+    {%- endif %}
+{%- endfor %}
+{%- for row in data %}
+    {%- if row.sets.size > 1 %}
+    union {% for name in row.sets %}{% unless forloop.first %},{% endunless %}{% for set in data %}{% if set.sets.size == 1 and set.sets[0] == name %}s{{ forloop.index0 }}{% endif %}{% endfor %}{% endfor %}["{{ row.label | default: " " | mermaid_text }}"]:{{ row.size }}
+    {%- endif %}
+{%- endfor %}

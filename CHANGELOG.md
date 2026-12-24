@@ -8,7 +8,7 @@
   (theme). It names no engine; `Projector.project(_:engine:)` draws the same
   document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
   The existing inputs stay valid and draw the same.
-- The catalogue says what every data field and parameter of its 170 specimens
+- The catalogue says what every data field and parameter of its 213 specimens
   means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
   `Specimen.Parameters.options` and `presentation`.
 - `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
@@ -38,6 +38,24 @@
   between the edges of their bins on a numeric axis. Bins that overlap, leave a
   gap or differ in width are refused, because their counts don't compare.
 - Recipes can turn `#RRGGBB` into components with the `srgb` filter.
+- Seven types of order and structure take data: control flow, state transition,
+  sequence, entity relationship, UML class, mindmap and work breakdown, with
+  Mermaid, PlantUML and Graphviz (15 recipes). The rows are links, messages,
+  members or nodes with their parent. Their rules are checked, with the new
+  kinds `cycle` and `unreachable`.
+- Twenty more take data (23 recipes): force, circular, radial, clustered and
+  rank-constrained networks, network topology, radial node tree, packed
+  containment, cause and effect, swimlanes, use cases, requirements, C4 context
+  and containers, component interfaces, deployment, objects, user journey,
+  kanban and packet layout.
+- Sixteen more take data (17 recipes): Gantt schedule, two timelines, state
+  timing, commit history, C4 deployment, ArchiMate, block layout, agent
+  workflow, Chen's entity relationship, port networks, linked data structures,
+  Cynefin, Wardley map, Venn diagram and tournament bracket. With them, 79
+  types do.
+- Recipes for text languages have the filters `mermaid_text`, `mermaid_c4_text`,
+  `plantuml_text` and `dot_string`, which keep names from being read as syntax, and `alias`,
+  `endpoints` and `outline` for ids, links and trees.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 - Adapters for Swift-Chart-Graphics (`swift-charts`, 134 chart types) and
   Swift-Graph-Graphics (`graph`: indented, tidy and radial trees, mind maps).

@@ -1,0 +1,20 @@
+{%- comment -%}
+graphs/state-machine/state-transition → Graphviz dot. A final state has a double outline.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+digraph {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=box, style=rounded]
+    initial [shape=point, width=0.15, label=""]
+{%- for name in names %}
+    s{{ forloop.index0 }} [label={{ name | dot_string }}{% if context.final contains name %}, peripheries=2{% endif %}]
+{%- endfor %}
+    initial -> {{ context.initial | alias: "s", names }}
+{%- for row in data %}
+    {%- capture text -%}
+      {{ row.event }}{% if row.guard %} [{{ row.guard }}]{% endif %}{% if row.action %} / {{ row.action }}{% endif %}
+    {%- endcapture -%}
+    {%- assign text = text | strip %}
+    {{ row.source | alias: "s", names }} -> {{ row.target | alias: "s", names }}{% if text != "" %} [label={{ text | dot_string }}]{% endif %}
+{%- endfor %}
+}

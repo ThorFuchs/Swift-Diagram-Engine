@@ -1,0 +1,23 @@
+{%- comment -%}
+indexed-series/timeline/gantt-task-schedule → PlantUML Gantt chart. The last day belongs to the task.
+{%- endcomment -%}
+{%- assign first = data | sort: "start" | first -%}
+{%- assign section = "" -%}
+@startgantt
+Project starts {{ first.start }}
+{%- for row in data %}
+    {%- if row.section and row.section != section %}
+-- {{ row.section | plantuml_text }} --
+        {%- assign section = row.section -%}
+    {%- endif %}
+[{{ row.task | plantuml_text | replace: "[", "<U+005B>" | replace: "]", "<U+005D>" }}] as [t{{ forloop.index0 }}] {% if row.end %}starts {{ row.start }} and ends {{ row.end }}{% else %}happens {{ row.start }}{% endif %}
+    {%- if row.end and row.state == "done" %}
+[t{{ forloop.index0 }}] is 100% completed
+    {%- elsif row.end and row.state != "active" %}
+[t{{ forloop.index0 }}] is 0% completed
+    {%- endif -%}
+    {%- if row.critical %}
+[t{{ forloop.index0 }}] is colored in #F4B6B6/#C62828
+    {%- endif %}
+{%- endfor %}
+@endgantt

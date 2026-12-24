@@ -1,0 +1,22 @@
+{%- comment -%}
+graphs/uml-object/object-instance → PlantUML object diagram.
+{%- endcomment -%}
+{%- assign rowNames = data | map: "object" -%}
+{%- assign names = context.objects | map: "object" | concat: rowNames | uniq -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+{%- for name in names %}
+    {%- assign entry = context.objects | where: "object", name | first -%}
+    {%- assign rows = data | where: "object", name %}
+object "{{ name | plantuml_text }}{% if entry.class %} : {{ entry.class | plantuml_text }}{% endif %}" as o{{ forloop.index0 }} {
+    {%- for row in rows %}
+    {field} {{ row.attribute | plantuml_text }} = {{ row.value | plantuml_text }}
+    {%- endfor %}
+}
+{%- endfor %}
+{%- for link in context.links %}
+{{ link.source | alias: "o", names }} --> {{ link.target | alias: "o", names }}{% if link.label %} : {{ link.label | plantuml_text }}{% endif %}
+{%- endfor %}
+@enduml

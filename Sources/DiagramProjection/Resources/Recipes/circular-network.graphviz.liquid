@@ -1,0 +1,11 @@
+{%- comment -%}
+graphs/network/circular-network → Graphviz circo. The nodes stand on a circle.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.directed %}{% assign kind = "digraph" %}{% assign link = "->" %}{% else %}{% assign kind = "graph" %}{% assign link = "--" %}{% endif -%}
+{{ kind }} {
+    layout=circo
+{%- for row in data %}
+    {{ row.source | dot_string }} {{ link }} {{ row.target | dot_string }}{% if row.label %} [label={{ row.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

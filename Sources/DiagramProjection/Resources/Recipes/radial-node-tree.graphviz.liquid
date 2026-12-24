@@ -1,0 +1,19 @@
+{%- comment -%}
+trees/tree/radial-node-tree → Graphviz twopi. The ring is the depth.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+graph {
+    layout=twopi
+    root={{ rows[0].node | dot_string }}
+    ranksep=1.3
+    overlap=false
+    node [shape=box, style=rounded, height=0.3, margin="0.1,0.05"]
+{%- for row in rows %}
+    {{ row.node | dot_string }} [label={{ row.label | default: row.node | dot_string }}]
+{%- endfor %}
+{%- for row in rows %}
+    {%- if row.parent %}
+    {{ row.parent | dot_string }} -- {{ row.node | dot_string }}
+    {%- endif %}
+{%- endfor %}
+}

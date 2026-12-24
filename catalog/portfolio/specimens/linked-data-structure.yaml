@@ -1,0 +1,104 @@
+schemaVersion: 0.1.0
+id: linked-data-structure
+group: graphs
+family: linked-structure
+name: Linked Data Structure
+status: draft
+semantics:
+  purpose: Show records in memory and what their pointers point to.
+  relations:
+  - One row is one field of a record.
+  - A field holds a value or points to a record.
+  recommendWhen:
+  - A list, a tree or a table of a program is explained.
+  avoidWhen:
+  - Classes matter, not single records; use a class diagram.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - node
+      - field
+      properties:
+        node:
+          type: string
+          minLength: 1
+          description: The record.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        field:
+          type: string
+          minLength: 1
+          description: Its field.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        value:
+          type:
+          - string
+          - number
+          - boolean
+          description: What the field holds.
+        target:
+          type: string
+          minLength: 1
+          description: The record it points to.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+  constraints:
+  - A record has each field once.
+  - A field has a value or a target, not both. Without either, it points nowhere.
+  - Every target is a record of the rows.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<node, field, value?, target?>>
+  requiredRoles:
+  - node
+  - field
+  reason: Fields as rows; a target is a pointer.
+  status: proposed-not-admitted
+implementation:
+  engine: graphviz
+  apiVersion: 0.2.0
+  recipeGroupCandidate: linked-data-structure
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - node: head
+    field: first
+    target: A
+  - node: A
+    field: key
+    value: apple
+  - node: A
+    field: next
+    target: B
+  - node: B
+    field: key
+    value: kiwi
+  - node: B
+    field: next
+    target: C
+  - node: C
+    field: key
+    value: pear
+  - node: C
+    field: next
+  parameters: {}
+  notes:
+  - Illustrative linked list.

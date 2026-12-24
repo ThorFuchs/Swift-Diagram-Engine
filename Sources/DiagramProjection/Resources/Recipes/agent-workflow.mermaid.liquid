@@ -1,0 +1,15 @@
+{%- comment -%}
+graphs/workflow/agent-workflow → Mermaid agent flow.
+{%- endcomment -%}
+{%- assign names = context.nodes | map: "node" -%}
+agentflow-beta {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    flow workflow["{{ context.name | default: " " | mermaid_text }}"]
+{%- for node in context.nodes %}
+    {%- capture label %}"{{ node.label | default: node.node | mermaid_text }}"{% endcapture -%}
+    {%- assign shape = node.kind | replace: "document", "refdoc" %}
+        n{{ forloop.index0 }}{% if node.kind == "decision" %}{ {{- label -}} }{% else %}[{{ label }}]{% endif %}@{ shape: {{ shape }} }
+{%- endfor %}
+{%- for row in data %}
+        {{ row.source | alias: "n", names }} {% if row.label %}-- "{{ row.label | mermaid_text }}" {% endif %}--> {{ row.target | alias: "n", names }}
+{%- endfor %}
+    end

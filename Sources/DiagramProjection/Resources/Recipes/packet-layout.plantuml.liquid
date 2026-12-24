@@ -1,0 +1,14 @@
+{%- comment -%}
+role-structured/packet/packet-layout → PlantUML packetdiag.
+{%- endcomment -%}
+@startpacketdiag
+packetdiag {
+    colwidth = {{ parameters.bitsPerRow }}
+{%- assign start = 0 -%}
+{%- for row in data %}
+    {%- assign end = start | plus: row.bits | minus: 1 %}
+    {{ start }}-{{ end }}: {{ row.field | plantuml_text }}
+    {%- assign start = end | plus: 1 -%}
+{%- endfor %}
+}
+@endpacketdiag

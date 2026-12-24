@@ -1,0 +1,22 @@
+{%- comment -%}
+graphs/network/clustered-network → Mermaid flowchart. A group is a subgraph.
+{%- endcomment -%}
+{%- assign names = context.nodes | map: "node" -%}
+flowchart {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+{%- assign groups = context.nodes | map: "group" | compact | uniq -%}
+{%- for group in groups %}
+    subgraph g{{ forloop.index0 }}["{{ group | mermaid_text }}"]
+    {%- assign nodes = context.nodes | where: "group", group -%}
+    {%- for node in nodes %}
+        {{ node.node | alias: "n", names }}["{{ node.label | default: node.node | mermaid_text }}"]
+    {%- endfor %}
+    end
+{%- endfor %}
+{%- for node in context.nodes %}
+    {%- unless node.group %}
+    {{ node.node | alias: "n", names }}["{{ node.label | default: node.node | mermaid_text }}"]
+    {%- endunless %}
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "n", names }} {% if context.directed %}-->{% else %}---{% endif %}{% if row.label %}|"{{ row.label | mermaid_text }}"|{% endif %} {{ row.target | alias: "n", names }}
+{%- endfor %}

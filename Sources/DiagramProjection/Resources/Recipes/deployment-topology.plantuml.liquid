@@ -1,0 +1,24 @@
+{%- comment -%}
+graphs/architecture/deployment-topology → PlantUML deployment diagram.
+{%- endcomment -%}
+{%- assign rows = data | outline -%}
+{%- assign names = data | map: "node" -%}
+{%- assign open = 0 -%}
+@startuml
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+{%- for row in rows %}
+    {%- for level in (row.depth..open) %}{% unless forloop.last %}
+}{% endunless %}{% endfor -%}
+    {%- assign open = row.depth -%}
+    {%- assign parts = data | where: "parent", row.node | size %}
+{{ row.kind }} "{{ row.label | default: row.node | plantuml_text }}" as {{ row.node | alias: "n", names }}
+    {%- if parts > 0 %} { {%- assign open = open | plus: 1 %}{% endif -%}
+{%- endfor -%}
+{%- for level in (0..open) %}{% unless forloop.last %}
+}{% endunless %}{% endfor %}
+{%- for link in context.links %}
+{{ link.source | alias: "n", names }} --> {{ link.target | alias: "n", names }}{% if link.label %} : {{ link.label | plantuml_text }}{% endif %}
+{%- endfor %}
+@enduml

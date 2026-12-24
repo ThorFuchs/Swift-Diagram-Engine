@@ -1,0 +1,112 @@
+schemaVersion: 0.1.0
+id: venn-membership-regions
+group: role-structured
+family: venn
+name: Venn Membership Regions
+status: draft
+semantics:
+  purpose: Show what two or three sets have in common.
+  relations:
+  - 'One row is one region: a set, or what the named sets share.'
+  - The size of a circle and an overlap follows its value.
+  recommendWhen:
+  - Two or three groups overlap.
+  avoidWhen:
+  - There are more than three sets; use a matrix.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 2
+    maxItems: 7
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - sets
+      - size
+      properties:
+        sets:
+          type: array
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 1
+            maxLength: 200
+            pattern: ^[^\r\n]+$
+          description: One set, or the sets that share the region.
+        size:
+          type: number
+          description: How much is in it. For a set, all of it; for an overlap, everything the sets share.
+          exclusiveMinimum: 0
+        label:
+          type: string
+          minLength: 1
+          description: The text in the region; without it, the name of the set.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+  constraints:
+  - Two or three rows name a single set.
+  - Each combination of sets appears once and names sets of the rows.
+  - Three sets overlap only where every two of them do.
+  - No overlap is larger than what contains it.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: closed
+  normalizedWire: List<Record<sets, size, label?>>
+  requiredRoles:
+  - sets
+  - size
+  reason: Sizes of sets and of what they share.
+  status: proposed-not-admitted
+implementation:
+  engine: mermaid
+  apiVersion: 0.4.3
+  recipeGroupCandidate: venn-membership-regions
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - sets:
+    - Spanish
+    size: 12
+  - sets:
+    - Arabic
+    size: 8
+  - sets:
+    - Sign language
+    size: 5
+  - sets:
+    - Spanish
+    - Arabic
+    size: 3
+    label: Noor, Sam
+  - sets:
+    - Spanish
+    - Sign language
+    size: 3
+    label: Ada, Ivy
+  - sets:
+    - Arabic
+    - Sign language
+    size: 2
+    label: Omar
+  - sets:
+    - Spanish
+    - Arabic
+    - Sign language
+    size: 1
+    label: Lina
+  parameters: {}
+  notes:
+  - Illustrative volunteers.

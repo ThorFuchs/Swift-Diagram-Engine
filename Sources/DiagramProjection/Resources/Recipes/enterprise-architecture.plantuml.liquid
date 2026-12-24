@@ -1,0 +1,20 @@
+{%- comment -%}
+graphs/architecture/enterprise-architecture → PlantUML ArchiMate. A frame holds the elements of a layer.
+{%- endcomment -%}
+{%- assign names = context.elements | map: "element" -%}
+{%- assign layers = "motivation,business,application,technology" | split: "," -%}
+@startuml
+{%- for layer in layers %}
+    {%- assign elements = context.elements | where: "layer", layer -%}
+    {%- if elements.size > 0 %}
+rectangle "{{ layer | capitalize }}" {
+        {%- for element in elements %}
+    archimate #{{ layer | capitalize }} "{{ element.element | plantuml_text }}" as {{ element.element | alias: "n", names }} <<{{ layer }}-{{ element.kind }}>>
+        {%- endfor %}
+}
+    {%- endif -%}
+{%- endfor %}
+{%- for row in data %}
+{{ row.source | alias: "n", names }} --> {{ row.target | alias: "n", names }}{% if row.label %} : {{ row.label | plantuml_text }}{% endif %}
+{%- endfor %}
+@enduml

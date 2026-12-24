@@ -7,7 +7,7 @@ since. `tools/build_swift_resources.py` applies it after `catalog/typography-w1`
 - `taxonomy.yaml`: `groups` are new models; `extensions` add families and profiles
   to a model that an earlier overlay added. X06 models can't be extended here.
 - `families.tsv`, `profiles.tsv`: one row each, in the columns of X06.
-- `specimens/`: the contracts of the colour and calendar profiles, whose types
+- `specimens/`: the contracts of the colour, calendar and first graph profiles, whose types
   X06 already has.
 - `engines.yaml`: `engines` are new records; `updates` change members of existing
   ones, and `null` removes one.

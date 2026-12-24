@@ -1,0 +1,16 @@
+{%- comment -%}
+role-structured/sequence/sequence-interaction → Mermaid sequence diagram.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.participants %}{% assign names = context.participants | map: "participant" %}{% endif -%}
+sequenceDiagram
+{%- if parameters.numbered %}
+    autonumber
+{%- endif %}
+{%- for name in names %}
+    {%- assign who = context.participants | where: "participant", name | first %}
+    {% if who.kind == "person" %}actor{% else %}participant{% endif %} p{{ forloop.index0 }} as {{ who.label | default: name | mermaid_text }}
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "p", names }} {% case row.kind %}{% when "message" %}-){% when "reply" %}-->>{% else %}->>{% endcase %} {{ row.target | alias: "p", names }} : {{ row.text | mermaid_text }}
+{%- endfor %}

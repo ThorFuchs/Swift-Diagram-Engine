@@ -1,0 +1,138 @@
+schemaVersion: 0.1.0
+id: network-topology
+group: graphs
+family: network
+name: Network Topology
+status: draft
+semantics:
+  purpose: Show which machines are on which computer network.
+  relations:
+  - One row is one machine on one network.
+  - A machine can be on several networks.
+  recommendWhen:
+  - The structure of a computer network is explained.
+  avoidWhen:
+  - Only links between two things matter; use another network.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 500
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - network
+      - host
+      properties:
+        network:
+          type: string
+          minLength: 1
+          description: The computer network.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        host:
+          type: string
+          minLength: 1
+          description: The machine.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+        address:
+          type: string
+          minLength: 1
+          description: Its address on this network.
+          maxLength: 200
+          pattern: ^[^\r\n]+$
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties:
+      networks:
+        type: array
+        maxItems: 512
+        description: The networks from top to bottom. Without it, they appear in the order of the rows.
+          If it is given, it lists every network.
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - network
+          properties:
+            network:
+              type: string
+              minLength: 1
+              description: The network, as the rows name it.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+            address:
+              type: string
+              minLength: 1
+              description: Its range of addresses.
+              maxLength: 200
+              pattern: ^[^\r\n]+$
+  constraints:
+  - A machine is on a network once.
+  - An address is given once per network.
+  - networks lists each network once, and every network of the rows.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: none
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<network, host, address?>>
+  requiredRoles:
+  - network
+  - host
+  reason: Membership of machines in networks.
+  status: proposed-not-admitted
+implementation:
+  engine: plantuml
+  apiVersion: 0.2.0
+  recipeGroupCandidate: network-topology
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - network: Uplink
+    host: Firewall
+    address: 10.0.0.1
+  - network: Uplink
+    host: Switch
+    address: 10.0.0.2
+  - network: Staff
+    host: Switch
+    address: 10.10.0.1
+  - network: Staff
+    host: File server
+    address: 10.10.0.5
+  - network: Staff
+    host: Teacher
+    address: 10.10.0.20
+  - network: Pupils
+    host: Switch
+    address: 10.20.0.1
+  - network: Pupils
+    host: Lab 1
+    address: 10.20.0.11
+  - network: Pupils
+    host: Lab 2
+    address: 10.20.0.12
+  context:
+    networks:
+    - network: Uplink
+      address: 10.0.0.0/30
+    - network: Staff
+      address: 10.10.0.0/24
+    - network: Pupils
+      address: 10.20.0.0/23
+  parameters: {}
+  notes:
+  - Illustrative school network.

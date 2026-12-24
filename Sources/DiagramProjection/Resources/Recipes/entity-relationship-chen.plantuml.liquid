@@ -1,0 +1,30 @@
+{%- comment -%}
+graphs/entity-relationship/entity-relationship-chen → PlantUML Chen diagram.
+{%- endcomment -%}
+{%- assign names = context.relationships | endpoints -%}
+{%- assign weak = context.weak -%}
+@startchen
+{%- if parameters.direction == "right" %}
+left to right direction
+{%- endif %}
+{%- for name in names %}
+entity "{{ name | plantuml_text }}" as e{{ forloop.index0 }}{% if weak contains name %} <<weak>>{% endif %} {
+    {%- assign entity = forloop.index0 -%}
+    {%- assign rows = data | where: "owner", name -%}
+    {%- for row in rows %}
+    "{{ row.attribute | plantuml_text }}" as e{{ entity }}a{{ forloop.index0 }}{% case row.kind %}{% when "key" %} <<key>>{% when "multivalued" %} <<multi>>{% when "derived" %} <<derived>>{% endcase %}
+    {%- endfor %}
+}
+{%- endfor %}
+{%- for link in context.relationships %}
+    {%- assign relation = forloop.index0 -%}
+    {%- assign rows = data | where: "owner", link.relationship %}
+relationship "{{ link.relationship | plantuml_text }}" as r{{ relation }}{% if weak contains link.source or weak contains link.target %} <<identifying>>{% endif %} {
+    {%- for row in rows %}
+    "{{ row.attribute | plantuml_text }}" as r{{ relation }}a{{ forloop.index0 }}{% case row.kind %}{% when "key" %} <<key>>{% when "multivalued" %} <<multi>>{% when "derived" %} <<derived>>{% endcase %}
+    {%- endfor %}
+}
+{{ link.source | alias: "e", names }} {% if weak contains link.source %}={{ link.sourceCount }}={% else %}-{{ link.sourceCount }}-{% endif %} r{{ relation }}
+r{{ relation }} {% if weak contains link.target %}={{ link.targetCount }}={% else %}-{{ link.targetCount }}-{% endif %} {{ link.target | alias: "e", names }}
+{%- endfor %}
+@endchen

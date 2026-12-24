@@ -1,0 +1,172 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramCatalog
+import Foundation
+import Liquid
+import Testing
+@testable import DiagramProjection
+
+/// Sources in Mermaid, PlantUML and Graphviz, written from rows.
+@Suite struct GraphRecipeTests {
+    let projector: Projector
+
+    init() throws {
+        projector = try Projector.bundled()
+    }
+
+    private func source(_ id: String, _ engine: String, data: String? = nil, context: String? = nil, parameters: String? = nil) async throws -> [String] {
+        let specimen = try #require(projector.catalog.specimen(id))
+        let input = ProjectionInput(selector: specimen.selector, data: try data.map { try JSONValue(json: $0) } ?? specimen.example.data,
+                                    context: try context.map { try JSONValue(json: $0) } ?? specimen.example.context,
+                                    parameters: try parameters.map { try JSONValue(json: $0) }, theme: ["theme": "editorial"])
+        let projection = try await projector.project(input, engine: engine)
+        #expect(projection.coverage == .checked && projection.request.chartSize == nil && projection.request.style != nil)
+        return projection.request.source.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+    }
+
+    @Test func everyRecipeProjectsItsExampleInBothDirections() async throws {
+        for (id, engines) in RecipeBookTests.graphRecipes {
+            let directed = projector.catalog.specimen(id)?.parameters.schema["properties"]?["direction"] != nil
+            for engine in engines {
+                let standard = try await source(id, engine)
+                #expect(!standard.contains { $0.contains("{{ ") || $0.contains("{%") })
+                guard directed else { continue }
+                let sources = [try await source(id, engine, parameters: #"{"direction": "right"}"#),
+                               try await source(id, engine, parameters: #"{"direction": "down"}"#)]
+                // One of the two is the default.
+                #expect(sources[0] != sources[1] && sources.contains(standard), "\(id) \(engine)")
+            }
+        }
+    }
+
+    @Test func aFlowNamesItsStepsAndWays() async throws {
+        #expect(try await source("control-flow", "mermaid") == [
+            "flowchart TD", #"n0(["Order arrives"])"#, #"n1{"In stock?"}"#, #"n2["Pack"]"#, #"n3["Reorder"]"#, #"n4(["Ship"])"#,
+            "n0 --> n1", #"n1 -->|"yes"| n2"#, #"n1 -->|"no"| n3"#, "n3 --> n2", "n2 --> n4",
+        ])
+        // Without declared steps, they are plain and in order of appearance.
+        #expect(try await source("control-flow", "graphviz", data: #"[{"source": "B", "target": "A"}]"#, context: "{}") == [
+            "digraph {", "rankdir=TB", "node [shape=box, style=rounded]", #""B" [label="B"]"#, #""A" [label="A"]"#, #""B" -> "A""#, "}",
+        ])
+    }
+
+    @Test func aTransitionShowsTriggerConditionAndEffect() async throws {
+        let lines = try await source("state-transition", "plantuml")
+        #expect(lines.contains("s1 --> s2 : approve [two reviewers] / notify authors"))
+        #expect(lines.contains("[*] --> s0") && lines.contains("s3 --> [*]"))
+        #expect(try await source("state-transition", "mermaid", data: #"[{"source": "A", "target": "B"}]"#, context: #"{"initial": "A"}"#).last == "s0 --> s1")
+    }
+
+    @Test func parentsAreAboveInAClassDiagram() async throws {
+        for engine in ["mermaid", "plantuml"] {
+            let lines = try await source("uml-class", engine)
+            #expect(lines.contains("c0 <|.. c1"), "\(engine)")
+        }
+    }
+
+    @Test func rowsOfATreeCanComeInAnyOrder() async throws {
+        let shuffled = #"[{"node": "b", "parent": "B"}, {"node": "A", "parent": "R", "label": "First"}, {"node": "B", "parent": "R"}, {"node": "R"}, {"node": "a", "parent": "A"}]"#
+        #expect(try await source("work-breakdown", "plantuml", data: shuffled) == ["@startwbs", "* R", "** First", "*** a", "** B", "*** b", "@endwbs"])
+    }
+
+    @Test func partsAreDrawnInsideWhatHoldsThem() async throws {
+        let rows = #"[{"node": "R"}, {"node": "A", "parent": "R"}, {"node": "a", "parent": "A"}, {"node": "b", "parent": "R"}]"#
+        #expect(try await source("packed-containment", "graphviz", data: rows) == [
+            "graph {", "layout=osage", "pack=12", "node [shape=box, style=rounded]", "subgraph cluster_0 {", #"label="R""#,
+            "subgraph cluster_1 {", #"label="A""#, #""a" [label="a"]"#, "}", #""b" [label="b"]"#, "}", "}",
+        ])
+        let nodes = #"[{"node": "A", "kind": "node"}, {"node": "B", "parent": "A", "kind": "node"}, {"node": "b", "parent": "B", "kind": "artifact"}, {"node": "C", "kind": "cloud"}]"#
+        #expect(try await source("deployment-topology", "plantuml", data: nodes, context: "{}") == [
+            "@startuml", #"node "A" as n0 {"#, #"node "B" as n1 {"#, #"artifact "b" as n2"#, "}", "}", #"cloud "C" as n3"#, "@enduml",
+        ])
+    }
+
+    @Test func fieldsFollowOneAnother() async throws {
+        let rows = #"[{"field": "a", "bits": 4}, {"field": "b", "bits": 1}, {"field": "c", "bits": 11}]"#
+        #expect(try await source("packet-layout", "mermaid", data: rows, parameters: #"{"bitsPerRow": 16}"#) == [
+            #"%%{init: {"packet": {"bitsPerRow": 16}}}%%"#, "packet-beta", #"0-3: "a""#, #"4-4: "b""#, #"5-15: "c""#,
+        ])
+        #expect(try await source("packet-layout", "plantuml", data: rows).suffix(5) == ["0-3: a", "4-4: b", "5-15: c", "}", "@endpacketdiag"])
+    }
+
+    @Test func aNetworkHasADirectionOnlyIfDeclared() async throws {
+        let link = #"[{"source": "A", "target": "B", "label": "x"}]"#
+        for id in ["force-network", "circular-network"] {
+            let plain = try await source(id, "graphviz", data: link, context: "{}")
+            #expect(plain.first == "graph {" && plain.contains(#""A" -- "B" [label="x"]"#))
+            let directed = try await source(id, "graphviz", data: link, context: #"{"directed": true}"#)
+            #expect(directed.first == "digraph {" && directed.contains(#""A" -> "B" [label="x"]"#))
+        }
+        let nodes = #""nodes": [{"node": "A", "group": "G"}, {"node": "B"}]"#
+        #expect(try await source("clustered-network", "mermaid", data: link, context: "{\(nodes)}").last == #"n0 ---|"x"| n1"#)
+        #expect(try await source("clustered-network", "mermaid", data: link, context: "{\(nodes), \"directed\": true}").last == #"n0 -->|"x"| n1"#)
+    }
+
+    @Test func levelsKeepTheirOrder() async throws {
+        let context = #"{"levels": ["top", "low"], "nodes": [{"node": "A", "level": "low"}, {"node": "B", "level": "top"}]}"#
+        let lines = try await source("rank-constrained-network", "graphviz", data: #"[{"source": "A", "target": "B"}]"#, context: context)
+        #expect(lines.contains("level0 -> level1") && lines.contains(#"level0 [label="top"]"#))
+        let hidden = try await source("rank-constrained-network", "graphviz", parameters: #"{"showLevels": false}"#)
+        #expect(!hidden.contains { $0.contains("Grandparents") })
+    }
+
+    @Test func columnsWithoutCardsStay() async throws {
+        let lines = try await source("kanban-workflow", "mermaid")
+        #expect(lines.contains(#"c1["Research"]"#))
+        #expect(lines.contains(#"k2["Ferry captains"]@{ assigned: "Mia", ticket: "POD-6", priority: "High" }"#))
+    }
+
+    @Test func aTaskWithoutAnEndIsAMilestone() async throws {
+        let rows = #"[{"task": "Build [1]", "start": "2027-03-02", "end": "2027-03-04", "state": "done", "critical": true}, {"task": "Open", "start": "2027-03-01"}]"#
+        #expect(try await source("gantt-task-schedule", "mermaid", data: rows).suffix(2).map { String($0.split(separator: ":").last!) }
+            == ["crit, done, t0, 2027-03-02, 2027-03-04", "milestone, t1, 2027-03-01, 0d"])
+        #expect(try await source("gantt-task-schedule", "plantuml", data: rows) == [
+            "@startgantt", "Project starts 2027-03-01", "[Build <U+005B>1<U+005D>] as [t0] starts 2027-03-02 and ends 2027-03-04", "[t0] is 100% completed",
+            "[t0] is colored in #F4B6B6/#C62828", "[Open] as [t1] happens 2027-03-01", "@endgantt",
+        ])
+    }
+
+    @Test func aBranchBeginsBeforeItsFirstCommit() async throws {
+        let rows = #"[{"commit": "1", "branch": "trunk"}, {"commit": "2", "branch": "a"}, {"commit": "3", "branch": "b"}, {"commit": "4", "branch": "trunk", "merges": "a", "tag": "v1"}]"#
+        let context = #"{"branches": [{"branch": "a", "from": "trunk"}, {"branch": "b", "from": "trunk"}]}"#
+        #expect(try await source("commit-history", "mermaid", data: rows, context: context).dropFirst() == [
+            "gitGraph", #"commit id: "1""#, #"branch "a""#, #"commit id: "2""#, #"checkout "trunk""#, #"branch "b""#, #"commit id: "3""#,
+            #"checkout "trunk""#, #"merge "a" id: "4" tag: "v1""#,
+        ])
+    }
+
+    @Test func changesAreDrawnInOrderOfTime() async throws {
+        let rows = #"[{"signal": "A", "time": 0, "state": "x"}, {"signal": "A", "time": 5, "state": "y"}, {"signal": "B", "time": 0, "state": "x"}, {"signal": "B", "time": 3, "state": "z"}]"#
+        #expect(try await source("state-timing-traces", "plantuml", data: rows, context: #"{"unit": "s", "end": 8}"#) == [
+            "@startuml", "caption s", #"robust "A" as s0"#, #"robust "B" as s1"#, "@0", #"s0 is "x""#, "@0", #"s1 is "x""#, "@3", #"s1 is "z""#,
+            "@5", #"s0 is "y""#, "@8", "@enduml",
+        ])
+    }
+
+    @Test func anOverlapNamesTheRowsOfItsSets() async throws {
+        let rows = #"[{"sets": ["A", "B"], "size": 1, "label": "both"}, {"sets": ["B"], "size": 3}, {"sets": ["A"], "size": 2}]"#
+        #expect(try await source("venn-membership-regions", "mermaid", data: rows) == ["venn-beta", #"set s1["B"]:3"#, #"set s2["A"]:2"#, #"union s2,s1["both"]:1"#])
+    }
+
+    // MARK: Text
+
+    @Test func namesAreNeverSyntax() {
+        #expect(GraphFilters.mermaid(##"a "b" #1; <i>"##) == "a #34;b#34; #35;1#59; #60;i#62;")
+        #expect(GraphFilters.mermaid("1. one\n- two") == "1#46; one<br/>#45; two")
+        #expect(GraphFilters.mermaid("A & B, 1.5 %") == "A & B, 1.5 #37;")
+        #expect(GraphFilters.plantUML(#"a "b" \n **c**"#) == "a <U+0022>b<U+0022> <U+005C>n <U+002A><U+002A>c<U+002A><U+002A> ")
+        #expect(GraphFilters.plantUML("snake_case, well-known: 1/2 [x]") == "snake_case, well-known: 1/2 [x]")
+        #expect(GraphFilters.plantUML("__a__ /' b\r\n@enduml") == "<U+005F><U+005F>a<U+005F><U+005F> <U+002F>' b\\n<U+0040>enduml")
+        #expect(GraphFilters.plantUML("100 %, $5, %n and $x") == "100 %, $5, <U+0025>n and <U+0024>x")
+        #expect(GraphFilters.c4("a \"b\" & c") == "a \u{201D}b\u{201D} & c")
+        #expect(GraphFilters.c4("#1; &amp;\n<b>") == "#\u{200B}1; &\u{200B}amp;<br/><\u{200B}b>")
+        #expect(GraphFilters.dot("a \"b\" \\n &amp;\nc") == #""a \"b\" \\n &amp;amp;\nc""#)
+    }
+
+    @Test func hostileNamesStayLabels() async throws {
+        let data = ##"[{"source": "A\"]; end", "target": "%%{init}%% #35;"}]"##
+        #expect(try await source("control-flow", "mermaid", data: data, context: "{}") == [
+            "flowchart TD", ##"n0["A#34;]#59; end"]"##, ##"n1["#37;#37;#123;init#125;#37;#37; #35;35#59;"]"##, "n0 --> n1",
+        ])
+        #expect(try await source("control-flow", "graphviz", data: data, context: "{}").contains(#""A\"]; end" [label="A\"]; end"]"#))
+    }
+}

@@ -35,7 +35,20 @@ projector.recipes.add(recipe)   // replaces the bundled one
 For an engine that takes no hex colours, `srgb` turns `#RRGGBB` into a value with
 a space and components: `{{ row.color | srgb | to_json }}`.
 
-Pass every value through `to_json`. It quotes and escapes, so a label with a
+A recipe for a text language escapes names with that language's filter, because
+a name may hold any character:
+
+| Filter | Use |
+| --- | --- |
+| `mermaid_text` | a label in Mermaid |
+| `mermaid_c4_text` | a text in a Mermaid C4 diagram |
+| `plantuml_text` | a name or text in PlantUML |
+| `dot_string` | a Graphviz string, with its quotation marks |
+| `alias: "n", names` | a short id such as `n3` for the name at that place in `names` |
+| `endpoints` | every `source` and `target` of the rows once |
+| `outline` | the rows of a tree, each before its children, with its `depth` |
+
+In JSON sources, pass every value through `to_json`. It quotes and escapes, so a label with a
 quotation mark cannot break the source.
 
 ## Contribute one

@@ -1,0 +1,17 @@
+{%- comment -%}
+role-structured/sequence/sequence-interaction → PlantUML sequence diagram.
+{%- endcomment -%}
+{%- assign names = data | endpoints -%}
+{%- if context.participants %}{% assign names = context.participants | map: "participant" %}{% endif -%}
+@startuml
+{%- if parameters.numbered %}
+    autonumber
+{%- endif %}
+{%- for name in names %}
+    {%- assign who = context.participants | where: "participant", name | first %}
+    {% if who.kind == "person" %}actor{% else %}participant{% endif %} "{{ who.label | default: name | plantuml_text }}" as p{{ forloop.index0 }}
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "p", names }} {% case row.kind %}{% when "message" %}->>{% when "reply" %}-->{% else %}->{% endcase %} {{ row.target | alias: "p", names }} : {{ row.text | plantuml_text }}
+{%- endfor %}
+@enduml

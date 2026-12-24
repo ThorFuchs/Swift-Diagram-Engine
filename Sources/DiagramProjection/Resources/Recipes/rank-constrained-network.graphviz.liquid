@@ -1,0 +1,31 @@
+{%- comment -%}
+graphs/network/rank-constrained-network → Graphviz dot. Each level is one rank, held in order by a chain of level names.
+{%- endcomment -%}
+{%- assign names = context.nodes | map: "node" -%}
+{%- if context.directed %}{% assign arrow = "normal" %}{% else %}{% assign arrow = "none" %}{% endif -%}
+digraph {
+    rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
+    node [shape=plaintext{% unless parameters.showLevels %}, style=invis, label=""{% endunless %}]
+    edge [style=invis]
+{%- for level in context.levels %}
+    level{{ forloop.index0 }}{% if parameters.showLevels %} [label={{ level | dot_string }}]{% endif %}
+    {%- unless forloop.first %}
+    level{{ forloop.index0 | minus: 1 }} -> level{{ forloop.index0 }}
+    {%- endunless %}
+{%- endfor %}
+    node [shape=box, style=rounded]
+    edge [style=solid, arrowhead={{ arrow }}]
+{%- for level in context.levels %}
+    {
+        rank=same
+        level{{ forloop.index0 }}
+    {%- assign nodes = context.nodes | where: "level", level -%}
+    {%- for node in nodes %}
+        {{ node.node | alias: "n", names }} [label={{ node.label | default: node.node | dot_string }}]
+    {%- endfor %}
+    }
+{%- endfor %}
+{%- for row in data %}
+    {{ row.source | alias: "n", names }} -> {{ row.target | alias: "n", names }}{% if row.label %} [label={{ row.label | dot_string }}]{% endif %}
+{%- endfor %}
+}

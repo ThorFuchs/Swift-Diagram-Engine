@@ -1,0 +1,11 @@
+{%- comment -%}
+graphs/architecture/c4-system-context → Mermaid C4Context.
+{%- endcomment -%}
+{%- assign names = context.elements | map: "element" -%}
+C4Context
+{%- for element in context.elements %}
+    {% case element.kind %}{% when "person" %}Person{% when "externalPerson" %}Person_Ext{% when "system" %}System{% when "externalSystem" %}System_Ext{% endcase %}({{ element.element | alias: "e", names }}, "{{ element.element | mermaid_c4_text }}", "{{ element.description | mermaid_c4_text }}")
+{%- endfor %}
+{%- for row in data %}
+    Rel({{ row.source | alias: "e", names }}, {{ row.target | alias: "e", names }}, "{{ row.label | mermaid_c4_text }}"{% if row.technology %}, "{{ row.technology | mermaid_c4_text }}"{% endif %})
+{%- endfor %}

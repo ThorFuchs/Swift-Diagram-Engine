@@ -1,0 +1,23 @@
+{%- comment -%}
+graphs/linked-structure/linked-data-structure → Graphviz dot. A record is a table; a pointer starts in its field.
+{%- endcomment -%}
+{%- assign names = data | map: "node" | uniq -%}
+{%- assign fields = data | map: "field" | uniq -%}
+digraph {
+    rankdir=LR
+    node [shape=plain]
+{%- for name in names %}
+    {%- assign rows = data | where: "node", name %}
+    n{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+        <TR><TD COLSPAN="2"><B>{{ name | escape }}</B></TD></TR>
+    {%- for row in rows %}
+        <TR><TD ALIGN="LEFT">{{ row.field | escape }}</TD><TD PORT="{{ row.field | alias: "f", fields }}">{% if row.target %}•{% elsif row.value == nil %}∅{% else %}{{ row.value | escape }}{% endif %}</TD></TR>
+    {%- endfor %}
+    </TABLE>>]
+{%- endfor %}
+{%- for row in data %}
+    {%- if row.target %}
+    {{ row.node | alias: "n", names }}:{{ row.field | alias: "f", fields }} -> {{ row.target | alias: "n", names }}
+    {%- endif %}
+{%- endfor %}
+}

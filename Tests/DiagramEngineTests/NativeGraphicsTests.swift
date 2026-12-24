@@ -59,9 +59,10 @@ struct NativeGraphicsTests {
         #expect(listed.count == 134)
         #expect(Set(listed.map(\.description)) == (try ChartGraphicsSource.qualifiedSelectors()))
         let withContract = listed.flatMap { catalog.specimens(for: $0) }.map(\.id)
-        #expect(Set(Self.specimens("chart-graphics")) == Set(withContract).subtracting(["image-scatter"]), "the adapter takes no images")
-        #expect(withContract.count == 104)
-        #expect(Self.specimens("graph-graphics").sorted() == ["indented-tree", "tidy-tree"])
+        #expect(Set(Self.specimens("chart-graphics")) == Set(withContract).subtracting(["image-scatter", "ordered-event-timeline", "state-timing-traces"]),
+                "the adapter takes no images, and two contracts differ")
+        #expect(withContract.count == 106)
+        #expect(Self.specimens("graph-graphics").sorted() == ["indented-tree", "mindmap", "radial-node-tree", "tidy-tree"])
     }
 
     // MARK: - Charts
