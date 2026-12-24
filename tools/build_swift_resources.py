@@ -276,7 +276,9 @@ def build_specimens(taxonomy: dict) -> dict:
             record["sourcePath"] = path.relative_to(ROOT).as_posix()
         for path in sorted((overlay / "specimens").glob("*.yaml")):
             record = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
-            candidates = bare.get(record["id"], [])
+            # A profile id with two placements needs a selector and a specimen id of its own.
+            selector = record.pop("selector", None)
+            candidates = [c for c in bare.get((selector or record["id"]).split("/")[-1], []) if selector in (None, c)]
             if len(candidates) != 1 or "binding" not in record:
                 raise SystemExit(f"{path}: needs one profile placement and its own binding, got {candidates}")
             if any(s["id"] == record["id"] for s in specimens):

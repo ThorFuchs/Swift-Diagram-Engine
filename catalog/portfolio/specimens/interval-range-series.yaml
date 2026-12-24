@@ -1,0 +1,120 @@
+schemaVersion: 0.1.0
+id: interval-range-series
+group: indexed-series
+family: difference
+name: Interval Range Series
+status: draft
+semantics:
+  purpose: Show the lowest and the highest value along a scale.
+  relations:
+  - One row is one place with its range.
+  - No middle is drawn, because none is supplied.
+  recommendWhen:
+  - Only the ends of a range are known.
+  avoidWhen:
+  - A typical value matters; use a line with a band.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - lower
+      - upper
+      properties:
+        x:
+          type: number
+          description: The place on the horizontal scale, such as a month.
+        lower:
+          type: number
+          description: The lowest value there.
+        upper:
+          type: number
+          description: The highest value there.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    properties:
+      unit:
+        type: string
+        description: What is measured, with its unit.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - The values of x rise from row to row.
+  - The lowest value is not above the highest.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: ordered-numeric
+  normalizedWire: List<Record<x, lower, upper>>
+  requiredRoles:
+  - x
+  - lower
+  - upper
+  reason: Two bounds along a numeric scale.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: interval-range-series
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - x: 1
+    lower: -3
+    upper: 3
+  - x: 2
+    lower: -2
+    upper: 5
+  - x: 3
+    lower: 1
+    upper: 10
+  - x: 4
+    lower: 4
+    upper: 15
+  - x: 5
+    lower: 8
+    upper: 20
+  - x: 6
+    lower: 12
+    upper: 23
+  - x: 7
+    lower: 14
+    upper: 25
+  - x: 8
+    lower: 13
+    upper: 25
+  - x: 9
+    lower: 10
+    upper: 20
+  - x: 10
+    lower: 6
+    upper: 14
+  - x: 11
+    lower: 1
+    upper: 8
+  - x: 12
+    lower: -1
+    upper: 4
+  context:
+    unit: °C
+  parameters: {}
+  notes:
+  - Illustrative values.

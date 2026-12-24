@@ -1,0 +1,277 @@
+schemaVersion: 0.1.0
+id: violin-density
+group: sample-populations
+family: density
+name: Violin Density
+status: draft
+semantics:
+  purpose: Compare the shapes of distributions whose densities were estimated before.
+  relations:
+  - One row is one point of a density.
+  - The width of a violin is the density, mirrored; all groups share one scale.
+  recommendWhen:
+  - The shapes of large groups differ.
+  avoidWhen:
+  - Groups are small; show the observations.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - group
+      - x
+      - density
+      properties:
+        group:
+          type: string
+          description: The group.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        x:
+          type: number
+          description: The place along the scale of the observed value.
+        density:
+          type: number
+          description: The density there.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - normalization
+    properties:
+      normalization:
+        type: string
+        description: What the densities add up to, such as one for each group.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - The values of x rise within a group, which has at least two of them.
+  - At least one density is above zero.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: sample-populations
+  domainPolicy: ordered-numeric
+  normalizedWire: List<Record<group, x, density>>
+  requiredRoles:
+  - group
+  - x
+  - density
+  reason: A density sampled along a numeric scale for each group.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: violin-density
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - group: Morning
+    x: 12
+    density: 0.0007
+  - group: Morning
+    x: 14
+    density: 0.0019
+  - group: Morning
+    x: 16
+    density: 0.0044
+  - group: Morning
+    x: 18
+    density: 0.009
+  - group: Morning
+    x: 20
+    density: 0.0166
+  - group: Morning
+    x: 22
+    density: 0.0273
+  - group: Morning
+    x: 24
+    density: 0.0403
+  - group: Morning
+    x: 26
+    density: 0.0532
+  - group: Morning
+    x: 28
+    density: 0.0629
+  - group: Morning
+    x: 30
+    density: 0.0665
+  - group: Morning
+    x: 32
+    density: 0.0629
+  - group: Morning
+    x: 34
+    density: 0.0532
+  - group: Morning
+    x: 36
+    density: 0.0403
+  - group: Morning
+    x: 38
+    density: 0.0273
+  - group: Morning
+    x: 40
+    density: 0.0166
+  - group: Morning
+    x: 42
+    density: 0.009
+  - group: Morning
+    x: 44
+    density: 0.0044
+  - group: Morning
+    x: 46
+    density: 0.0019
+  - group: Morning
+    x: 48
+    density: 0.0007
+  - group: Noon
+    x: 15
+    density: 0.0005
+  - group: Noon
+    x: 17
+    density: 0.0009
+  - group: Noon
+    x: 19
+    density: 0.0017
+  - group: Noon
+    x: 21
+    density: 0.0029
+  - group: Noon
+    x: 23
+    density: 0.0048
+  - group: Noon
+    x: 25
+    density: 0.0074
+  - group: Noon
+    x: 27
+    density: 0.0111
+  - group: Noon
+    x: 29
+    density: 0.0156
+  - group: Noon
+    x: 31
+    density: 0.021
+  - group: Noon
+    x: 33
+    density: 0.0269
+  - group: Noon
+    x: 35
+    density: 0.0328
+  - group: Noon
+    x: 37
+    density: 0.038
+  - group: Noon
+    x: 39
+    density: 0.0419
+  - group: Noon
+    x: 41
+    density: 0.0441
+  - group: Noon
+    x: 43
+    density: 0.0441
+  - group: Noon
+    x: 45
+    density: 0.0419
+  - group: Noon
+    x: 47
+    density: 0.038
+  - group: Noon
+    x: 49
+    density: 0.0328
+  - group: Noon
+    x: 51
+    density: 0.0269
+  - group: Noon
+    x: 53
+    density: 0.021
+  - group: Noon
+    x: 55
+    density: 0.0156
+  - group: Noon
+    x: 57
+    density: 0.0111
+  - group: Noon
+    x: 59
+    density: 0.0074
+  - group: Noon
+    x: 61
+    density: 0.0048
+  - group: Noon
+    x: 63
+    density: 0.0029
+  - group: Noon
+    x: 65
+    density: 0.0017
+  - group: Noon
+    x: 67
+    density: 0.0009
+  - group: Noon
+    x: 69
+    density: 0.0005
+  - group: Evening
+    x: 21
+    density: 0.0009
+  - group: Evening
+    x: 23
+    density: 0.0027
+  - group: Evening
+    x: 25
+    density: 0.0071
+  - group: Evening
+    x: 27
+    density: 0.0158
+  - group: Evening
+    x: 29
+    density: 0.0299
+  - group: Evening
+    x: 31
+    density: 0.0484
+  - group: Evening
+    x: 33
+    density: 0.0666
+  - group: Evening
+    x: 35
+    density: 0.0782
+  - group: Evening
+    x: 37
+    density: 0.0782
+  - group: Evening
+    x: 39
+    density: 0.0666
+  - group: Evening
+    x: 41
+    density: 0.0484
+  - group: Evening
+    x: 43
+    density: 0.0299
+  - group: Evening
+    x: 45
+    density: 0.0158
+  - group: Evening
+    x: 47
+    density: 0.0071
+  - group: Evening
+    x: 49
+    density: 0.0027
+  - group: Evening
+    x: 51
+    density: 0.0009
+  context:
+    normalization: the area of each group is 1
+  parameters: {}
+  notes:
+  - Illustrative values.

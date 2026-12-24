@@ -1,0 +1,99 @@
+schemaVersion: 0.1.0
+id: consecutive-period-change
+group: indexed-series
+family: bar
+name: Consecutive Period Change
+status: draft
+semantics:
+  purpose: Show periods with the change from each to the next.
+  relations:
+  - One row is one period.
+  - A label is the difference from the period before, in the unit of the values.
+  recommendWhen:
+  - The step from period to period matters.
+  avoidWhen:
+  - Periods are missing.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - period
+      - value
+      properties:
+        period:
+          type: integer
+          description: The period, such as a year.
+          minimum: -1000000000
+          maximum: 1000000000
+        value:
+          type: number
+          description: The value of the period.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - stride
+    - unit
+    properties:
+      stride:
+        type: integer
+        description: The distance from one period to the next.
+        minimum: 1
+        maximum: 1000000
+      unit:
+        type: string
+        description: What is measured, with its unit.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - Every period follows the one before by the declared distance.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: ordered-numeric
+  normalizedWire: List<Record<period, value>>
+  requiredRoles:
+  - period
+  - value
+  reason: A measure of successive periods.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: consecutive-period-change
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - period: 2019
+    value: 128
+  - period: 2020
+    value: 94
+  - period: 2021
+    value: 103
+  - period: 2022
+    value: 137
+  - period: 2023
+    value: 151
+  - period: 2024
+    value: 146
+  context:
+    stride: 1
+    unit: concerts
+  parameters: {}
+  notes:
+  - Illustrative values.

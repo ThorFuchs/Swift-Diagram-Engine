@@ -1,0 +1,220 @@
+schemaVersion: 0.1.0
+id: faceted-scatter
+group: multivariate-observations
+family: scatter
+name: Faceted Scatterplot
+status: draft
+semantics:
+  purpose: Compare how two measures belong together in several groups.
+  relations:
+  - One row is one observation.
+  - All panels share both scales.
+  - A declared panel without rows stays empty.
+  recommendWhen:
+  - Groups would hide each other in one plane.
+  avoidWhen:
+  - Groups are few and lie apart; colour them in one scatterplot.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - panel
+      - x
+      - y
+      properties:
+        panel:
+          type: string
+          description: The panel.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        x:
+          type: number
+          description: The horizontal position.
+        y:
+          type: number
+          description: The vertical position.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - panels
+    properties:
+      panels:
+        type: array
+        description: The panels in the order in which they are drawn.
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - Every panel of the rows is declared.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: multivariate-observations
+  domainPolicy: open
+  normalizedWire: List<Record<panel, x, y>>
+  requiredRoles:
+  - panel
+  - x
+  - y
+  reason: Paired measures for each panel.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: faceted-scatter
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - panel: Beech
+    x: 16.3
+    y: 21.5
+  - panel: Beech
+    x: 18.5
+    y: 12.6
+  - panel: Beech
+    x: 21.4
+    y: 20.0
+  - panel: Beech
+    x: 16.1
+    y: 21.8
+  - panel: Beech
+    x: 24.6
+    y: 21.7
+  - panel: Beech
+    x: 19.2
+    y: 27.7
+  - panel: Beech
+    x: 17.6
+    y: 13.6
+  - panel: Beech
+    x: 20.4
+    y: 16.5
+  - panel: Beech
+    x: 20.8
+    y: 23.0
+  - panel: Beech
+    x: 20.6
+    y: 12.2
+  - panel: Beech
+    x: 15.7
+    y: 14.4
+  - panel: Beech
+    x: 20.0
+    y: 15.3
+  - panel: Beech
+    x: 29.9
+    y: 19.5
+  - panel: Beech
+    x: 16.0
+    y: 18.2
+  - panel: Oak
+    x: 27.7
+    y: 22.7
+  - panel: Oak
+    x: 25.0
+    y: 21.6
+  - panel: Oak
+    x: 33.6
+    y: 20.4
+  - panel: Oak
+    x: 28.0
+    y: 23.6
+  - panel: Oak
+    x: 31.0
+    y: 23.0
+  - panel: Oak
+    x: 29.9
+    y: 20.0
+  - panel: Oak
+    x: 30.3
+    y: 26.2
+  - panel: Oak
+    x: 26.9
+    y: 24.2
+  - panel: Oak
+    x: 28.8
+    y: 22.2
+  - panel: Oak
+    x: 26.2
+    y: 16.1
+  - panel: Oak
+    x: 29.8
+    y: 29.0
+  - panel: Oak
+    x: 31.2
+    y: 25.5
+  - panel: Oak
+    x: 28.6
+    y: 27.6
+  - panel: Oak
+    x: 27.0
+    y: 22.1
+  - panel: Pine
+    x: 24.7
+    y: 31.6
+  - panel: Pine
+    x: 20.6
+    y: 39.3
+  - panel: Pine
+    x: 24.5
+    y: 29.3
+  - panel: Pine
+    x: 21.3
+    y: 26.3
+  - panel: Pine
+    x: 27.3
+    y: 29.0
+  - panel: Pine
+    x: 28.1
+    y: 24.5
+  - panel: Pine
+    x: 27.3
+    y: 21.3
+  - panel: Pine
+    x: 21.3
+    y: 28.0
+  - panel: Pine
+    x: 28.6
+    y: 22.0
+  - panel: Pine
+    x: 25.9
+    y: 20.6
+  - panel: Pine
+    x: 26.4
+    y: 37.3
+  - panel: Pine
+    x: 21.2
+    y: 24.8
+  - panel: Pine
+    x: 31.5
+    y: 28.7
+  - panel: Pine
+    x: 28.7
+    y: 29.4
+  context:
+    panels:
+    - Beech
+    - Oak
+    - Pine
+  parameters: {}
+  notes:
+  - Illustrative values.

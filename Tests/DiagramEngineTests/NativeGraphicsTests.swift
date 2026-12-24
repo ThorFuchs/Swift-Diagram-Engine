@@ -64,7 +64,7 @@ struct NativeGraphicsTests {
         #expect(Set(drawn.map(\.type.description) + [images]) == (try ChartGraphicsSource.qualifiedSelectors()))
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
-        #expect(fromDocuments.count == 105)
+        #expect(fromDocuments.count == 133)
         #expect(Self.specimens("graph-graphics").sorted() == ["indented-tree", "mindmap", "radial-node-tree", "tidy-tree"])
     }
 

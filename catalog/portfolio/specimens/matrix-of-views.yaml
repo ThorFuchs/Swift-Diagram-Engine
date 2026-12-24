@@ -1,0 +1,149 @@
+schemaVersion: 0.1.0
+id: matrix-of-views
+group: indexed-grids
+family: matrix-of-views
+name: Matrix of Views
+status: draft
+semantics:
+  purpose: Compare many short courses in the cells of a table.
+  relations:
+  - One record is one cell with its course.
+  - All cells share one scale.
+  - A cell without a record stays empty.
+  recommendWhen:
+  - Two groupings cross and each cell has a course.
+  avoidWhen:
+  - One course is read exactly; use a line.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 64
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - row
+      - column
+      - values
+      properties:
+        row:
+          type: string
+          description: The row of the table.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        column:
+          type: string
+          description: The column of the table.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        values:
+          type: array
+          description: The values of the course, in order.
+          minItems: 2
+          maxItems: 1000
+          items:
+            type: number
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - child
+    properties:
+      child:
+        type: string
+        description: What every cell shows.
+        enum:
+        - sparkline
+  constraints:
+  - A row and a column meet once.
+  - All cells have the same number of values.
+  - The table has at most 64 cells.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: indexed-grids
+  domainPolicy: complete-grid
+  normalizedWire: List<Record<row, column, values>>
+  requiredRoles:
+  - row
+  - column
+  - values
+  reason: A short series keyed by row and column.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: matrix-of-views
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - row: Bakery
+    column: '2023'
+    values:
+    - 4
+    - 5
+    - 5
+    - 6
+    - 7
+    - 6
+  - row: Bakery
+    column: '2024'
+    values:
+    - 6
+    - 7
+    - 8
+    - 8
+    - 9
+    - 10
+  - row: Café
+    column: '2023'
+    values:
+    - 9
+    - 8
+    - 8
+    - 7
+    - 6
+    - 6
+  - row: Café
+    column: '2024'
+    values:
+    - 6
+    - 6
+    - 7
+    - 9
+    - 10
+    - 11
+  - row: Market
+    column: '2023'
+    values:
+    - 3
+    - 4
+    - 8
+    - 9
+    - 5
+    - 3
+  - row: Market
+    column: '2024'
+    values:
+    - 2
+    - 5
+    - 9
+    - 11
+    - 6
+    - 3
+  context:
+    child: sparkline
+  parameters: {}
+  notes:
+  - Illustrative values.

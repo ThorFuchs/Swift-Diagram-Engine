@@ -1,0 +1,123 @@
+schemaVersion: 0.1.0
+id: direction-bin-rose
+selector: keyed-measures/polar-area/directional-frequency-rose
+group: keyed-measures
+family: polar-area
+name: Directional Frequency Rose
+status: draft
+semantics:
+  purpose: Compare how much falls into each range of directions.
+  relations:
+  - One row is one range of directions; 0 is north and 90 is east.
+  - A range without a row was not supplied; it is not zero.
+  recommendWhen:
+  - Directions, such as those of wind or of journeys, are compared.
+  avoidWhen:
+  - The categories have no direction; use columns.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 360
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - startDeg
+      - endDeg
+      - weight
+      properties:
+        startDeg:
+          type: number
+          description: Where the range starts, in degrees clockwise from north.
+          minimum: 0
+          exclusiveMaximum: 360
+        endDeg:
+          type: number
+          description: Where it ends, in degrees clockwise from north.
+          exclusiveMinimum: 0
+          maximum: 360
+        weight:
+          type: number
+          description: How much falls into it.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - encoding
+    - unit
+    properties:
+      encoding:
+        type: string
+        description: Whether the radius or the area of a sector shows the weight.
+        enum:
+        - radius
+        - area
+      unit:
+        type: string
+        description: What the weights count.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - Every range ends after it starts.
+  - All ranges have the same width, and none overlaps another.
+  - At least one weight is above zero.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: keyed-measures
+  domainPolicy: cyclic
+  normalizedWire: List<Record<startDeg, endDeg, weight>>
+  requiredRoles:
+  - startDeg
+  - endDeg
+  - weight
+  reason: A measure keyed by ranges of a full turn.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: direction-bin-rose
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - startDeg: 0
+    endDeg: 45
+    weight: 14
+  - startDeg: 45
+    endDeg: 90
+    weight: 9
+  - startDeg: 90
+    endDeg: 135
+    weight: 6
+  - startDeg: 135
+    endDeg: 180
+    weight: 11
+  - startDeg: 180
+    endDeg: 225
+    weight: 18
+  - startDeg: 225
+    endDeg: 270
+    weight: 37
+  - startDeg: 270
+    endDeg: 315
+    weight: 42
+  - startDeg: 315
+    endDeg: 360
+    weight: 23
+  context:
+    encoding: area
+    unit: hours
+  parameters: {}
+  notes:
+  - Illustrative values.

@@ -1,0 +1,108 @@
+schemaVersion: 0.1.0
+id: weighted-series-path
+group: indexed-series
+family: line
+name: Weighted Series Path
+status: draft
+semantics:
+  purpose: Show a second measure as the width of a line.
+  relations:
+  - One row is one point of the line.
+  - The width of a piece is proportional to its weight.
+  recommendWhen:
+  - One course carries a second amount.
+  avoidWhen:
+  - The second measure is read exactly; draw a line of its own.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - x
+      - y
+      - weight
+      properties:
+        x:
+          type: number
+          description: The place on the horizontal scale.
+        y:
+          type: number
+          description: The value there.
+        weight:
+          type: number
+          description: The second measure there.
+          minimum: 0
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - segmentWeight
+    properties:
+      segmentWeight:
+        type: string
+        description: 'Which weight a piece of the line has: that of its start, that of its end or their
+          mean.'
+        enum:
+        - source
+        - target
+        - mean
+  constraints:
+  - The values of x rise from row to row, and there are at least two of them.
+  - At least one piece of the line has a weight above zero.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: ordered-numeric
+  normalizedWire: List<Record<x, y, weight>>
+  requiredRoles:
+  - x
+  - y
+  - weight
+  reason: Two measures along a numeric scale.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: weighted-series-path
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - x: 0
+    y: 120
+    weight: 30
+  - x: 5
+    y: 180
+    weight: 42
+  - x: 10
+    y: 260
+    weight: 55
+  - x: 15
+    y: 240
+    weight: 38
+  - x: 20
+    y: 310
+    weight: 20
+  - x: 25
+    y: 420
+    weight: 12
+  - x: 30
+    y: 400
+    weight: 12
+  context:
+    segmentWeight: source
+  parameters: {}
+  notes:
+  - Illustrative height of a path and the hikers on it.

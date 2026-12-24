@@ -8,7 +8,7 @@
   (theme). It names no engine; `Projector.project(_:engine:)` draws the same
   document with each. The JSON Schema is `schema/diagram-document-1.schema.json`.
   The existing inputs stay valid and draw the same.
-- The catalogue says what every data field and parameter of its 213 specimens
+- The catalogue says what every data field and parameter of its 241 specimens
   means: `Specimen.Input.roles` (`DataRole` with kind, scale, unit and order) and
   `Specimen.Parameters.options` and `presentation`.
 - `PrecisionPolicy.everyDigit` accepts a decimal that reads back unchanged, such
@@ -85,9 +85,16 @@
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 - Swift-Chart-Graphics 0.1 (`swift-charts`, 133 chart types) and
   Swift-Graph-Graphics 0.1 (`graph`: indented, tidy and radial trees, mind maps)
-  are linked on macOS and iOS. 105 of the charts and all four trees draw from a
-  document; with the maps and the statistical types, 211 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
-  takes exactly that version.
+  are linked on macOS and iOS. All of these charts and trees draw from a document;
+  with the maps and the statistical types, 239 types do. Swift-Styles 0.1.1 is
+  required: Swift-Chart-Graphics takes exactly that version.
+- 28 types that only Swift-Chart-Graphics draws have a contract now, among them
+  prepared box plots and violins, forest plots, mean and forecast bands, faceted
+  charts, funnels, radial seasonal bars, a seat grid, positioned networks and
+  routes, and tile grid maps. Every rule the charts have is checked before.
+- `Specimen.selector` may name a profile whose id differs from the specimen's:
+  `group-interval-estimate` and `direction-bin-rose` are the second placements of
+  `point-interval-estimate` and `directional-frequency-rose`.
 
 ## 0.7.0 — 2026-12-23
 

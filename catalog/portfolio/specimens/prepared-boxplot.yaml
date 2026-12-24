@@ -1,0 +1,128 @@
+schemaVersion: 0.1.0
+id: prepared-boxplot
+group: sample-populations
+family: box
+name: Prepared Box Plot
+status: draft
+semantics:
+  purpose: Compare distributions by quartiles that were computed before.
+  relations:
+  - One row is one group.
+  - Half of the observations lie in the box.
+  recommendWhen:
+  - The observations are too many or are not available.
+  avoidWhen:
+  - A group has few observations or two peaks; show the observations.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 10000
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - group
+      - low
+      - q1
+      - median
+      - q3
+      - high
+      properties:
+        group:
+          type: string
+          description: The group.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        low:
+          type: number
+          description: Where the lower whisker ends.
+        q1:
+          type: number
+          description: The first quartile.
+        median:
+          type: number
+          description: The median.
+        q3:
+          type: number
+          description: The third quartile.
+        high:
+          type: number
+          description: Where the upper whisker ends.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required:
+    - unit
+    - whiskers
+    properties:
+      unit:
+        type: string
+        description: What is measured, with its unit.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+      whiskers:
+        type: string
+        description: What the whiskers show, such as minimum and maximum.
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+  constraints:
+  - A group occurs once.
+  - The five values of a group do not fall from low over q1, median and q3 to high.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties: {}
+  semantics: The drawing has no settings of its own.
+binding:
+  primaryModel: sample-populations
+  domainPolicy: open
+  normalizedWire: List<Record<group, low, q1, median, q3, high>>
+  requiredRoles:
+  - group
+  - low
+  - q1
+  - median
+  - q3
+  - high
+  reason: Five ordered statistics keyed by group.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.1.0
+  recipeGroupCandidate: prepared-boxplot
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - group: Bus
+    low: 12
+    q1: 21
+    median: 26
+    q3: 34
+    high: 52
+  - group: Tram
+    low: 14
+    q1: 19
+    median: 22
+    q3: 25
+    high: 33
+  - group: Bicycle
+    low: 9
+    q1: 13
+    median: 16
+    q3: 21
+    high: 35
+  context:
+    unit: minutes to work
+    whiskers: minimum to maximum
+  parameters: {}
+  notes:
+  - Illustrative values.
