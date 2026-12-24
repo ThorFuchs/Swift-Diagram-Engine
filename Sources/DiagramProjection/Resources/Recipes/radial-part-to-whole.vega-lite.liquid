@@ -13,7 +13,7 @@ fraction of the outer radius left open (0 draws a pie).
   "data": {"values": {{ data | to_json }}},
   "transform": [{"window": [{"op": "row_number", "as": "inputRank"}]}],
   "mark": {"type": "arc", "innerRadius": {"expr": {{ inner | to_json }}},
-           "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.strokeWidth }}},
+           "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.separator }}},
   "encoding": {
     "theta": {"field": "value", "type": "quantitative", "stack": true, "title": {{ context.unit | to_json }}},
     "order": {"field": "inputRank", "type": "quantitative"},

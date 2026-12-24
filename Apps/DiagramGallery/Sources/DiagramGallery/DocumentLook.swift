@@ -28,11 +28,15 @@ struct DocumentLook: Hashable, Sendable, Identifiable {
         style = DiagramStyle(roles: roles)
     }
 
-    /// Resolves `theme` with the projector's design tokens.
-    init?(theme: String, projector: Projector) {
-        guard let resolved = try? projector.resolver.resolve(context: ["theme": theme]),
-              let roles = try? StyleRoles(theme: resolved, bindings: projector.bindings) else { return nil }
+    /// Resolves `theme` with the projector's design tokens, in the rounded or the classic look.
+    init?(theme: String, isClassic: Bool = false, projector: Projector) {
+        guard let roles = try? projector.roles(theme: Self.context(theme: theme, isClassic: isClassic)) else { return nil }
         self.init(theme: theme, roles: roles)
+    }
+
+    /// A theme and a look as the engine takes them. Without a profile it draws the rounded one.
+    static func context(theme: String, isClassic: Bool) -> [String: String] {
+        isClassic ? ["theme": theme, Projector.profileKey: "diagram-v1"] : ["theme": theme]
     }
 
     /// The theme's background, for the page under a styled drawing.

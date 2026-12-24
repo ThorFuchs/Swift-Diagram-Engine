@@ -194,6 +194,24 @@
           ]
         },
         {
+          "file": "keyed-measures/bounded-value-gauge.chart.json",
+          "title": "Bounded value gauge",
+          "summary": "Show one value relative to its declared reference range.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/concentric-progress-rings.chart.json",
+          "title": "Concentric progress rings",
+          "summary": "Compare independently bounded progress values using concentric rings.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "keyed-measures/marimekko.chart.json",
           "title": "Marimekko",
           "summary": "Compare relative sizes of category populations and composition within them.",
@@ -1100,6 +1118,15 @@
           "file": "trees/prepared-treemap.chart.json",
           "title": "Prepared treemap",
           "summary": "Reveal nested hierarchy and relative leaf weights using rectangular areas.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/radial-hierarchy.chart.json",
+          "title": "Radial hierarchy",
+          "summary": "Expose nested hierarchy and relative weights with radial sectors.",
           "size": [
             640,
             400

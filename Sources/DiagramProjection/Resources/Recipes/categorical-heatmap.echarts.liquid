@@ -28,7 +28,7 @@ a continuous visual map from the stroke colour to the first palette colour over 
     {
       "type": "heatmap",
       "name": {{ context.unit | to_json }},
-      "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": {{ style.strokeWidth }}},
+      "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": {{ style.separator }}},
       "data": [
       {%- for cell in data -%}
         [{{ cell.column | to_json }}, {{ cell.row | to_json }}, {{ cell.value | to_json }}]{%- unless forloop.last %}, {% endunless -%}

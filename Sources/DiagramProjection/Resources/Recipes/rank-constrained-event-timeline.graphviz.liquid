@@ -14,7 +14,7 @@ digraph {
     period{{ forloop.index0 | minus: 1 }} -> period{{ forloop.index0 }}
     {%- endunless %}
 {%- endfor %}
-    node [shape=box, style=rounded]
+    node [shape=box, style={% if style.nodeFill %}"rounded,filled", fillcolor="{{ style.nodeFill }}"{% else %}rounded{% endif %}]
     edge [arrowhead=normal]
 {%- for period in periods %}
     {

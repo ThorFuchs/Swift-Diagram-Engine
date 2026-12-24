@@ -1,0 +1,16 @@
+{
+ "selector": "keyed-measures/gauge/bounded-value-gauge",
+ "context": {
+  "overflowPolicy": "reject",
+  "unit": "litres"
+ },
+ "data": [
+  {
+   "lower": 50,
+   "name": "Tank level",
+   "upper": 450,
+   "value": 310
+  }
+ ],
+ "parameters": {}
+}

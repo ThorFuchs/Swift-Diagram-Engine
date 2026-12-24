@@ -10,7 +10,8 @@ public struct ProjectionInput: Sendable {
     public var data: JSONValue
     public var context: JSONValue?
     public var parameters: JSONValue?
-    /// DTCG modifier contexts, for example `["theme": "midnight"]`.
+    /// DTCG modifier contexts, for example `["theme": "midnight"]`, and with `profile` the look itself:
+    /// `["profile": "diagram-v1"]` is the classic one. See ``Projector/profileKey``.
     public var theme: [String: String]
     /// Facts about the data that its values can't show, such as additivity.
     public var qualifications: DataQualifications
@@ -54,6 +55,8 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
     case missingStyleRole(String)
+    /// The theme names a `DiagramProfile` that does not exist.
+    case unknownProfile(String)
     case missingResource(String)
     case template(String)
 }
@@ -81,6 +84,11 @@ public struct Projector: Sendable {
     public var recipes: RecipeBook
     public var resolver: DTCGResolver
     public var bindings: StyleBindings
+    /// The profile that ``resolver`` and ``bindings`` belong to; nil for tokens of your own.
+    public private(set) var profile: DiagramProfile?
+
+    /// The member of a theme that names a `DiagramProfile` for one request, next to `theme`.
+    public static let profileKey = "profile"
 
     public init(catalog: Catalog, recipes: RecipeBook, resolver: DTCGResolver, bindings: StyleBindings) {
         self.catalog = catalog
@@ -89,13 +97,34 @@ public struct Projector: Sendable {
         self.bindings = bindings
     }
 
-    /// The bundled catalogue and recipes with the candidate themes of
-    /// Swift-Styles.
-    public static func bundled() throws -> Projector {
+    /// The bundled catalogue and recipes with a profile of Swift-Styles.
+    ///
+    /// - Parameter profile: the look of requests that name none. `.rounded` has rounded marks, small gaps and
+    ///   light gradients in the system colours that Apple publishes, with Inter; `.v1` is the classic look.
+    public static func bundled(profile: DiagramProfile = .rounded) throws -> Projector {
         let catalog = try Catalog.bundled()
         var recipes = try RecipeBook.bundled()
         try recipes.addPayloadRecipes(from: catalog)
-        return try Projector(catalog: catalog, recipes: recipes, resolver: .candidate(), bindings: .candidate())
+        var projector = try Projector(catalog: catalog, recipes: recipes, resolver: profile.resolver(), bindings: profile.styleBindings())
+        projector.profile = profile
+        return projector
+    }
+
+    /// The style roles of a theme, from the profile that it names or else from the projector's own tokens.
+    ///
+    /// - Throws: ``ProjectionError/unknownProfile(_:)``, or ``ProjectionError/missingStyleRole(_:)`` when the
+    ///   theme does not define a role.
+    public func roles(theme: [String: String] = [:]) throws -> StyleRoles {
+        var context = theme
+        guard let name = context.removeValue(forKey: Self.profileKey), name != profile?.rawValue else {
+            var roles = try StyleRoles(theme: resolver.resolve(context: context), bindings: bindings)
+            roles.profile = profile?.rawValue
+            return roles
+        }
+        guard let other = DiagramProfile(rawValue: name) else { throw ProjectionError.unknownProfile(name) }
+        var roles = try StyleRoles(theme: other.resolver().resolve(context: context), bindings: other.styleBindings())
+        roles.profile = name
+        return roles
     }
 
     /// Catalogue engines with a recipe for the selected specimen.
@@ -122,7 +151,7 @@ public struct Projector: Sendable {
         guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
-        let style = try StyleRoles(theme: resolver.resolve(context: input.theme), bindings: bindings)
+        let style = try roles(theme: input.theme)
         let context: LiquidObject = [
             "data": try Self.liquid(input.data),
             "context": try Self.liquid(input.context ?? .object([:])),
@@ -137,7 +166,8 @@ public struct Projector: Sendable {
             throw ProjectionError.template(String(describing: error))
         }
         // Calendars and native charts draw their own themes; they take the document's by name.
-        source = ThemedSource.namedThemeSource(source, language: language, themeName: input.theme["theme"]) ?? source
+        source = ThemedSource.namedThemeSource(source, language: language, roles: style, themeName: input.theme["theme"]) ?? source
+        source = MarkShaping.source(source, language: language, roles: style) ?? source
         let size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }
@@ -150,7 +180,7 @@ public struct Projector: Sendable {
         } else {
             request = DiagramRequest(language: language, source: source,
                                      appearance: style.isDark ? .dark : .light, chartSize: size,
-                                     style: DiagramStyle(roles: style))
+                                     style: language == ThemedSource.graph ? DiagramStyle(roles: style).borderlessNodes(style) : DiagramStyle(roles: style))
         }
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,

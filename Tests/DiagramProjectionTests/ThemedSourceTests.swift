@@ -4,7 +4,7 @@ import Foundation
 import Testing
 @testable import DiagramProjection
 
-private let shared = Result { try Projector.bundled() }
+private let shared = Result { try Projector.bundled(profile: .v1) }
 
 @Suite struct ThemedSourceTests {
     let roles: StyleRoles

@@ -2,6 +2,7 @@
 #if canImport(ChartGraphicsCore) && canImport(ChartGraphicsStyles)
 import ChartGraphicsCore
 import ChartGraphicsStyles
+import DesignTokensCore
 import DiagramRuntime
 import Diagrams
 import Foundation
@@ -33,6 +34,8 @@ public struct ChartGraphicsSource: Sendable {
     public let plan: ChartPlan
     /// The style context of `diagram-v1`.
     public let theme: ChartTheme.Context
+    /// The look: `diagram-rounded-v1` unless the source names another `profile`.
+    public let profile: DiagramProfile
 
     /// The longest source, in UTF-8 bytes.
     public static let maximumSourceLength = ChartGraphicsCore.JSONValue.Limits().bytes
@@ -53,6 +56,15 @@ public struct ChartGraphicsSource: Sendable {
                 self.theme = theme
             } else {
                 theme = request.appearance == .dark ? .midnight : .standard
+            }
+            if let value = members.removeValue(forKey: "profile") {
+                guard let profile = value.stringValue.flatMap(DiagramProfile.init(rawValue:)) else {
+                    let names = DiagramProfile.allCases.map(\.rawValue).joined(separator: ", ")
+                    throw ChartIssue(.unsupported, "a profile is one of \(names)", path: "/profile")
+                }
+                self.profile = profile
+            } else {
+                profile = .rounded
             }
             let selector = members.removeValue(forKey: "selector")?.stringValue
             let data = members.removeValue(forKey: "data"), context = members.removeValue(forKey: "context")
@@ -103,7 +115,7 @@ extension DiagramError {
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
-    nonisolated static let rendererVersion = "3"
+    nonisolated static let rendererVersion = "4"
     /// The size of a chart without `DiagramRequest.chartSize`, in points.
     public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
 
@@ -126,7 +138,11 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
     }
 
     /// Fonts and colours are resolved once per theme.
-    private var appearances: [ChartTheme.Context: ChartAppearance] = [:]
+    private struct Look: Hashable {
+        let profile: DiagramProfile, theme: ChartTheme.Context
+    }
+
+    private var appearances: [Look: ChartAppearance] = [:]
 
     public init() {}
 
@@ -136,7 +152,7 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         try Task.checkCancellation()
         let size = request.chartSize ?? Self.defaultSize
         do {
-            let scene = try ChartScene(plan: source.plan, appearance: appearance(source.theme))
+            let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme)))
             let pdf = try ChartExport.pdf(scene, size: CGSize(width: size.width, height: size.height))
             return DiagramArtwork(language: request.language, pdf: pdf, svg: nil, width: size.width, height: size.height,
                                   engineVersion: Self.descriptor.engineVersion)
@@ -147,14 +163,14 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         }
     }
 
-    public func prewarm() async { _ = try? appearance(.standard) }
+    public func prewarm() async { _ = try? appearance(Look(profile: .rounded, theme: .standard)) }
 
     public func reset() { appearances.removeAll() }
 
-    private func appearance(_ theme: ChartTheme.Context) throws -> ChartAppearance {
-        if let known = appearances[theme] { return known }
-        let made = try ChartAppearance(theme: ChartTheme(profile: .v1, context: theme))
-        appearances[theme] = made
+    private func appearance(_ look: Look) throws -> ChartAppearance {
+        if let known = appearances[look] { return known }
+        let made = try ChartAppearance(theme: ChartTheme(profile: look.profile, context: look.theme))
+        appearances[look] = made
         return made
     }
 }

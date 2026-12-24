@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **A new default look.** Themes now draw with rounded marks, small gaps, light
+  gradients, softly filled nodes and the system colours that Apple publishes. The
+  values come from the profile `diagram-rounded-v1` of Swift-Styles, for charts of
+  Swift-Chart-Graphics, ECharts, Vega-Lite, AntV G2 and Observable Plot and for
+  nodes of Swift-Graph-Graphics, Mermaid, PlantUML and Graphviz. The old look
+  stays: `Projector.bundled(profile: .v1)`, `"profile": "diagram-v1"` next to the
+  theme, or `--profile diagram-v1`. It now names Source Sans 3, the font of that
+  profile, instead of Liberation Sans. [Both looks and their limits](Docs/Looks.md).
+- `StyleRoles` has the shape of marks and nodes, `Projector.roles(theme:)` reads
+  the roles of a theme, and `ProjectionError` has the new case `unknownProfile`.
+  A `switch` over all cases needs it.
+- Swift-Chart-Graphics from 0.3.0, Swift-Graph-Graphics from 0.2.0 and Swift-Styles
+  from 0.2.1. On macOS the package links the pack with Inter, about 18 MB.
 - 22 more diagram types take data: grammars and regular expressions as railroad
   tracks, event models, data records, architectures, component networks, networks
   with kinds of links, process chains, gauges, progress rings, tiles, tables with

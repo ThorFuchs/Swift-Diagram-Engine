@@ -202,7 +202,7 @@ writes the gallery's manifests:
 - Swift-Cartography 0.4.0: the map declarations of SC05 to SC09 and the
   engine's own `*.map.json` examples, with route inputs merged into the
   document, in five sections (35 maps).
-- Swift-Chart-Graphics 0.1.0: the contract example of each of its 133 charts
+- Swift-Chart-Graphics 0.3.0: the contract example of each of its 136 charts
   that need no picture.
 
 The five trees for Swift-Graph-Graphics are written for the gallery.

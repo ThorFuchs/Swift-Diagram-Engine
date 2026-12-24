@@ -12,7 +12,7 @@ swimlane-beta {% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
       {%- when "start", "end" %}{% assign open = "([" %}{% assign close = "])" -%}
       {%- when "decision" %}{% assign open = "{" %}{% assign close = "}" -%}
       {%- when "data" %}{% assign open = "[/" %}{% assign close = "/]" -%}
-      {%- else %}{% assign open = "[" %}{% assign close = "]" -%}
+      {%- else %}{% if style.nodeFill %}{% assign open = "(" %}{% assign close = ")" %}{% else %}{% assign open = "[" %}{% assign close = "]" %}{% endif -%}
     {%- endcase %}
         {{ node.node | alias: "n", names }}{{ open }}"{{ node.label | default: node.node | mermaid_text }}"{{ close }}
     {%- endfor %}

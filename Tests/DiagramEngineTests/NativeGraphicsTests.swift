@@ -59,7 +59,8 @@ struct NativeGraphicsTests {
         let catalog = projector.catalog
         let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
         // The adapter takes no images, so the catalogue doesn't list the image scatter.
-        #expect(drawn.count == 133)
+        // The gauges and the sunburst draw their gallery examples; their contracts have other columns.
+        #expect(drawn.count == 136)
         let images = "multivariate-observations/scatter/image-scatter"
         let listed = Set(drawn.map(\.type.description))
         #expect(!listed.contains(images))
@@ -72,6 +73,16 @@ struct NativeGraphicsTests {
     }
 
     // MARK: - Charts
+
+    @Test func chartsDrawTheRoundedLookUnlessTheSourceNamesAnother() async throws {
+        let source = try await project("grouped-column", "chart-graphics").source
+        #expect(try chart(source).profile == .rounded)
+        let classic = source.replacingOccurrences(of: "diagram-rounded-v1", with: "diagram-v1")
+        #expect(classic != source)
+        #expect(try chart(classic).profile == .v1)
+        let unknown = source.replacingOccurrences(of: "diagram-rounded-v1", with: "round")
+        #expect(parseError { try chart(unknown) }?.contains("profile") == true)
+    }
 
     @Test(arguments: specimens("chart-graphics"))
     func plansTheCatalogueExample(id: String) async throws {

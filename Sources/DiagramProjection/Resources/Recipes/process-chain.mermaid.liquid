@@ -4,7 +4,7 @@ graphs/workflow/process-chain → Mermaid flowchart. Steps get short ids; their 
 {%- assign names = data | map: "step" -%}
 flowchart {% if parameters.direction == "right" %}LR{% else %}TD{% endif %}
 {%- for row in data %}
-    n{{ forloop.index0 }}["{{ row.step | mermaid_text }}{% if parameters.showOwner and row.owner %}<br/>({{ row.owner | mermaid_text }}){% endif %}"]
+    n{{ forloop.index0 }}{% if style.nodeFill %}({% else %}[{% endif %}"{{ row.step | mermaid_text }}{% if parameters.showOwner and row.owner %}<br/>({{ row.owner | mermaid_text }}){% endif %}"{% if style.nodeFill %}){% else %}]{% endif %}
 {%- endfor %}
 {%- for row in data %}
     {%- for before in row.after %}

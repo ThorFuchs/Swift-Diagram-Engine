@@ -52,6 +52,7 @@ let apple: [Platform] = [.macOS, .iOS, .visionOS]
 var nativeGraphics: [Target.Dependency] = [
     .product(name: "ChartGraphicsCore", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
     .product(name: "ChartGraphicsStyles", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
+    .product(name: "DesignTokensCore", package: "Swift-Styles", condition: .when(platforms: [.macOS, .iOS, .linux])),
     .product(name: "GraphGraphicsCore", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
     .product(name: "GraphGraphicsPDF", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS])),
 ]
@@ -59,6 +60,8 @@ var nativeGraphics: [Target.Dependency] = [
 nativeGraphics += [
     .product(name: "ChartGraphicsSwiftUI", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS])),
     .product(name: "ChartGraphicsExport", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS])),
+    // Inter, about 18 MB. Native charts draw exact faces only, and the rounded profile is their default.
+    .product(name: "FontPackSans", package: "Swift-Fonts", condition: .when(platforms: [.macOS, .iOS])),
 ]
 #endif
 
@@ -77,8 +80,8 @@ let package = Package(
     dependencies: [
         // The only provider of the module `DesignTokens`, which `DiagramCatalog` re-exports. The trait
         // carries the published API: without it `Theme`, `TokenValue` and `resolve(context:)` are absent.
-        // 0.1.1 is the first version with `diagram-v1`; Swift-Chart-Graphics 0.1 takes exactly this one.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.1",
+        // 0.2.1 is the first version with the rounded profile, `diagram-rounded-v1`.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.2.1",
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
@@ -100,10 +103,11 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.4.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.1.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.2.0"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),

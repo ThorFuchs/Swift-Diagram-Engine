@@ -11,7 +11,7 @@ digraph {
     {%- assign rows = data | where: "node", name -%}
     {%- assign outputs = rows | where: "side", "out" -%}
     {%- assign inputs = rows | reject: "side", "out" %}
-    n{{ forloop.index0 }} [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="4" CELLPADDING="2"><TR>
+    n{{ forloop.index0 }} [label=<<TABLE STYLE="rounded"{% if style.nodeFill %} BGCOLOR="{{ style.nodeFill }}"{% endif %} BORDER="1" CELLBORDER="0" CELLSPACING="4" CELLPADDING="2"><TR>
     {%- if inputs.size > 0 %}
         <TD><TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
         {%- for row in inputs %}

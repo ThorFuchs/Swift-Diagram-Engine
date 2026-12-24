@@ -9,7 +9,7 @@ block-beta
       {%- when "rounded" %}{% assign open = "(" %}{% assign close = ")" -%}
       {%- when "database" %}{% assign open = "[(" %}{% assign close = ")]" -%}
       {%- when "hexagon" %}{% assign open = "{{" %}{% assign close = "}}" -%}
-      {%- else %}{% assign open = "[" %}{% assign close = "]" -%}
+      {%- else %}{% if style.nodeFill %}{% assign open = "(" %}{% assign close = ")" %}{% else %}{% assign open = "[" %}{% assign close = "]" %}{% endif -%}
     {%- endcase -%}
     {%- if row.gap %}
     space:{{ row.gap }}

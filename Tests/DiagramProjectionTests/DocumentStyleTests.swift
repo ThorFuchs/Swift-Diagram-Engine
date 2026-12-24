@@ -5,7 +5,7 @@ import Foundation
 import Testing
 @testable import DiagramProjection
 
-private let shared = Result { try Projector.bundled() }
+private let shared = Result { try Projector.bundled(profile: .v1) }
 
 @Suite struct DocumentStyleTests {
     let projector: Projector
@@ -74,8 +74,7 @@ private let shared = Result { try Projector.bundled() }
     @Test func themesBecomeValidDocumentStyles() throws {
         for theme in ["editorial", "midnight"] {
             let style = try projector.documentStyle(theme: ["theme": theme])
-            let roles = try StyleRoles(theme: projector.resolver.resolve(context: ["theme": theme]),
-                                       bindings: projector.bindings)
+            let roles = try projector.roles(theme: ["theme": theme])
             #expect(style == DiagramStyle(roles: roles))
             #expect(style.background?.hex == roles.background)
             #expect(style.palette.map(\.hex) == roles.palette)

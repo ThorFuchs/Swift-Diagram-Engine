@@ -11,8 +11,12 @@ import JSON
     let projector: Result<Projector, ProjectionFailure>
     /// The theme contexts the design tokens offer, such as `editorial` and `midnight`.
     let themes: [String]
-    /// Every theme resolved into a document style, in the order of ``themes``.
-    let looks: [DocumentLook]
+    /// Whether themes draw in the classic look, with square corners, instead of the rounded one.
+    var isClassic = false
+    /// Every theme resolved into a document style in the chosen look, in the order of ``themes``.
+    var looks: [DocumentLook] { isClassic ? classicLooks : roundedLooks }
+    private let roundedLooks: [DocumentLook]
+    private let classicLooks: [DocumentLook]
     /// The catalogue's engine IDs and the gallery engines that draw them.
     let catalogueEngines: [String: GalleryEngine]
     /// Edited documents, by diagram type. Edits live only in the running app.
@@ -23,14 +27,16 @@ import JSON
             let projector = try Projector.bundled()
             self.projector = .success(projector)
             themes = projector.resolver.modifiers["theme"] ?? []
-            looks = themes.compactMap { DocumentLook(theme: $0, projector: projector) }
+            roundedLooks = themes.compactMap { DocumentLook(theme: $0, projector: projector) }
+            classicLooks = themes.compactMap { DocumentLook(theme: $0, isClassic: true, projector: projector) }
             catalogueEngines = Dictionary(projector.catalog.engines.compactMap { engine in
                 engine.language.flatMap(GalleryEngine.init(language:)).map { (engine.id, $0) }
             }, uniquingKeysWith: { first, _ in first })
         } catch {
             projector = .failure(ProjectionFailure(String(describing: error)))
             themes = []
-            looks = []
+            roundedLooks = []
+            classicLooks = []
             catalogueEngines = [:]
         }
     }
@@ -55,7 +61,7 @@ import JSON
     /// or the person's edit.
     func document(of specimen: Specimen, theme: String) -> DiagramDocument? {
         var document = edits[specimen.selector.description] ?? original(of: specimen)
-        document?.style["theme"] = theme
+        for (key, value) in DocumentLook.context(theme: theme, isClassic: isClassic) { document?.style[key] = value }
         return document
     }
 
@@ -126,6 +132,7 @@ struct ProjectionFailure: Error, Hashable, Sendable {
         case .unknownSelector(let selector): message = "No contract for \(selector)."
         case .engineHasNoLanguage(let engine): message = "The catalogue engine \(engine) has no diagram language."
         case .missingStyleRole(let role): message = "The theme has no style role \(role)."
+        case .unknownProfile(let name): message = "Swift-Styles has no profile \(name)."
         case .missingResource(let resource): message = "Missing resource \(resource)."
         case .template(let detail): message = "The recipe failed: \(detail)"
         }
