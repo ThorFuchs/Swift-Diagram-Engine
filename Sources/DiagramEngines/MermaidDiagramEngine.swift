@@ -43,7 +43,7 @@ public final class MermaidDiagramEngine: DiagramEngine {
     /// Mermaid's `base` theme from the document style: nodes are a light tint
     /// of the accent with an accent border, text in the ink, lines in the line
     /// color, edge labels on the paper, and the palette colors pie slices and
-    /// git branches.
+    /// git branches. The parts of the style win over these.
     static func variables(_ style: DiagramStyle, appearance: DiagramAppearance) -> MermaidThemeVariables {
         let paper = style.paper(for: appearance)
         var variables = MermaidThemeVariables(darkMode: appearance == .dark,
@@ -75,6 +75,19 @@ public final class MermaidDiagramEngine: DiagramEngine {
         }
         for (index, color) in style.palette.prefix(8).enumerated() {
             variables.additional["git\(index)"] = color.opaqueHex
+        }
+        // The named properties would win over the parts.
+        for (name, value) in style.mermaidPartVariables(for: appearance) {
+            switch name {
+            case "primaryColor": variables.primaryColor = value
+            case "primaryTextColor": variables.primaryTextColor = value
+            case "primaryBorderColor": variables.primaryBorderColor = value
+            case "secondaryColor": variables.secondaryColor = value
+            case "tertiaryColor": variables.tertiaryColor = value
+            case "lineColor": variables.lineColor = value
+            case "noteTextColor": variables.noteTextColor = value
+            default: variables.additional[name] = value
+            }
         }
         return variables
     }

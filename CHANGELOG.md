@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Mermaid, PlantUML and Graphviz read `DiagramStyle.parts` of DiagramKit 0.3.3:
+  fonts, colors, lines and corners for nodes, edges, edge labels, groups, notes,
+  the title, the legend and axes, as far as each language allows. The source
+  still wins, text stays readable on every fill, and a style without parts draws
+  as before. `Docs/DiagramParts.md` has the table.
 - `DiagramDocument`: one diagram as a versioned JSON document that separates the
   data (columns, dimensions, measures, units, rows), the projection (diagram
   type, roles, options), the presentation (size, legend, grid) and the style
