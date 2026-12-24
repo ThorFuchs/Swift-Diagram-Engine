@@ -38,6 +38,8 @@ for capability in runtime.capabilities {
 | Colour specimens | `color` | Swift-Color-Graphics |
 | Typography | `typography` | Swift-Typography-Graphics |
 | Map | `map` | Swift-Cartography |
+| Swift Charts | `swift-charts` | Swift-Chart-Graphics |
+| Tree | `graph` | Swift-Graph-Graphics |
 
 The adapters here translate a request, its appearance and its document style
 into the renderer's own options. Parsing and layout belong to the renderer

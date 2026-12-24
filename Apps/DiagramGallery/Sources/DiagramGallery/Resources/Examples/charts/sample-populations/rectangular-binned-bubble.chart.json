@@ -1,0 +1,33 @@
+{
+ "selector": "sample-populations/scatter/rectangular-binned-bubble",
+ "context": {
+  "binWidthX": "1",
+  "binWidthY": "1",
+  "weightUnit": "count",
+  "xUnit": "declared X",
+  "yUnit": "declared Y"
+ },
+ "data": [
+  {
+   "count": 3,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "count": 8,
+   "x": 0,
+   "y": 1
+  },
+  {
+   "count": 6,
+   "x": 1,
+   "y": 0
+  },
+  {
+   "count": 1,
+   "x": 1,
+   "y": 1
+  }
+ ],
+ "parameters": {}
+}

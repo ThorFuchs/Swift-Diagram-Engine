@@ -1,0 +1,33 @@
+{
+ "selector": "keyed-measures/bar/population-pyramid",
+ "context": {
+  "leftCohort": "left",
+  "rightCohort": "right",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "count": 4,
+   "side": "left",
+   "stratum": "young"
+  },
+  {
+   "count": 6,
+   "side": "right",
+   "stratum": "young"
+  },
+  {
+   "count": 3,
+   "side": "left",
+   "stratum": "older"
+  },
+  {
+   "count": 2,
+   "side": "right",
+   "stratum": "older"
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

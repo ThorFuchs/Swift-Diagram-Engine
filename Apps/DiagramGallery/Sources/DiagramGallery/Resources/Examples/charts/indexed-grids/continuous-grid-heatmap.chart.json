@@ -1,0 +1,41 @@
+{
+ "selector": "indexed-grids/raster-grid/continuous-grid-heatmap",
+ "context": {
+  "valueUnit": "count",
+  "xUnit": "meters",
+  "yUnit": "meters"
+ },
+ "data": [
+  {
+   "value": 2,
+   "x1": 0,
+   "x2": 1,
+   "y1": 0,
+   "y2": 1
+  },
+  {
+   "value": 4,
+   "x1": 1,
+   "x2": 2,
+   "y1": 0,
+   "y2": 1
+  },
+  {
+   "value": 5,
+   "x1": 0,
+   "x2": 1,
+   "y1": 1,
+   "y2": 2
+  },
+  {
+   "value": 9,
+   "x1": 1,
+   "x2": 2,
+   "y1": 1,
+   "y2": 2
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

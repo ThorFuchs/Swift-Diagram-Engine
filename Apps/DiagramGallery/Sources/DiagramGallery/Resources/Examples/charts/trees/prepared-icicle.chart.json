@@ -1,0 +1,51 @@
+{
+ "selector": "trees/hierarchy-layout/prepared-icicle",
+ "context": {
+  "layout": "external weighted depth partition",
+  "rootSentinel": "ROOT",
+  "weightUnit": "items"
+ },
+ "data": [
+  {
+   "depth": 0,
+   "node": "root",
+   "parent": "ROOT",
+   "weight": 10,
+   "x0": 0,
+   "x1": 1
+  },
+  {
+   "depth": 1,
+   "node": "Sensors",
+   "parent": "root",
+   "weight": 6,
+   "x0": 0,
+   "x1": 0.6
+  },
+  {
+   "depth": 1,
+   "node": "Control",
+   "parent": "root",
+   "weight": 4,
+   "x0": 0.6,
+   "x1": 1
+  },
+  {
+   "depth": 2,
+   "node": "Indoor",
+   "parent": "Sensors",
+   "weight": 2,
+   "x0": 0,
+   "x1": 0.2
+  },
+  {
+   "depth": 2,
+   "node": "Outdoor",
+   "parent": "Sensors",
+   "weight": 4,
+   "x0": 0.2,
+   "x1": 0.6
+  }
+ ],
+ "parameters": {}
+}

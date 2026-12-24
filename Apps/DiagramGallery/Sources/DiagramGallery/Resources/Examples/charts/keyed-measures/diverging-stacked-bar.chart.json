@@ -1,0 +1,31 @@
+{
+ "selector": "keyed-measures/bar/diverging-stacked-bar",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "A",
+   "component": "loss",
+   "value": -2
+  },
+  {
+   "category": "A",
+   "component": "gain",
+   "value": 4
+  },
+  {
+   "category": "B",
+   "component": "loss",
+   "value": -3
+  },
+  {
+   "category": "B",
+   "component": "gain",
+   "value": 2
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

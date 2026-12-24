@@ -1,0 +1,31 @@
+{
+ "selector": "keyed-measures/unit/isotype-unit",
+ "context": {
+  "unitPerGlyph": "1 item"
+ },
+ "data": [
+  {
+   "category": "A",
+   "position": 0
+  },
+  {
+   "category": "A",
+   "position": 1
+  },
+  {
+   "category": "B",
+   "position": 0
+  },
+  {
+   "category": "B",
+   "position": 1
+  },
+  {
+   "category": "B",
+   "position": 2
+  }
+ ],
+ "parameters": {
+  "glyphSize": 18
+ }
+}

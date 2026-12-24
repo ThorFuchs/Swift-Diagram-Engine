@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the DocC documentation of every product from the compiler's symbol
 # graphs and the catalogs in Sources/<Target>/<Target>.docc. Warnings (an
-# unresolved link, a missing topic) fail the build.
+# unresolved link, a missing topic) fail the build, except those in the comments
+# of re-exported declarations: their package has to correct them.
 # Adapted from Scripts/CI/docs.sh of Swift Math Engine (Apache-2.0).
 #
 # Usage: Scripts/CI/docs.sh [output directory]
@@ -72,17 +73,20 @@ for module in "${modules[@]}"; do
     fi
     # Two modules link to declarations that exist on Apple platforms only
     # (DiagramKit's bitmap export, the adapters). They require the Apple symbol graphs.
-    strict=(--warnings-as-errors)
+    strict=1
     if [[ "$(uname -s)" != Darwin && -z "${DOCS_APPLE_GRAPHS:-}" ]]; then
-        case "$module" in Diagrams | DiagramEngines) strict=() ;; esac
+        case "$module" in Diagrams | DiagramEngines) strict= ;; esac
     fi
     echo "== $module"
     "${docc[@]}" convert "Sources/$module/$module.docc" \
         --fallback-display-name "$module" --fallback-bundle-identifier "swift-diagram-engine.$module" \
         --additional-symbol-graph-dir "$work/$module" \
         --output-path "$out/$module.doccarchive" \
-        ${options[@]+"${options[@]}"} \
-        ${strict[@]+"${strict[@]}"}
+        --diagnostics-file "$work/$module-diagnostics.json" \
+        ${options[@]+"${options[@]}"}
+    if [[ -n "$strict" ]]; then
+        python3 "$repo/Scripts/CI/docc-warnings.py" "$work/$module-diagnostics.json"
+    fi
     built+=("$module")
 done
 printf '%s\n' "${built[@]}" > "$out/modules.txt"

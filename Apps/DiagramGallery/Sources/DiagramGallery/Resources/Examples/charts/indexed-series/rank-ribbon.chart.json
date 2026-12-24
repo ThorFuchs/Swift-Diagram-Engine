@@ -1,0 +1,35 @@
+{
+ "selector": "indexed-series/area/rank-ribbon",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "lower": 0,
+   "series": "A",
+   "upper": 1,
+   "x": 0
+  },
+  {
+   "lower": 1,
+   "series": "A",
+   "upper": 2,
+   "x": 1
+  },
+  {
+   "lower": 1,
+   "series": "B",
+   "upper": 2,
+   "x": 0
+  },
+  {
+   "lower": 0,
+   "series": "B",
+   "upper": 1,
+   "x": 1
+  }
+ ],
+ "parameters": {
+  "opacity": 0.7
+ }
+}

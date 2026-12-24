@@ -1,0 +1,31 @@
+{
+ "selector": "indexed-grids/heatmap-records/categorical-heatmap",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "column": "N",
+   "row": "A",
+   "value": 5
+  },
+  {
+   "column": "S",
+   "row": "A",
+   "value": 2
+  },
+  {
+   "column": "N",
+   "row": "B",
+   "value": 8
+  },
+  {
+   "column": "S",
+   "row": "B",
+   "value": 3
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

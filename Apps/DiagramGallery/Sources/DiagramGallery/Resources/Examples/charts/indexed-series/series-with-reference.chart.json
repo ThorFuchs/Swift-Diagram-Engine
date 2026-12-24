@@ -1,0 +1,27 @@
+{
+ "selector": "indexed-series/line/series-with-reference",
+ "context": {
+  "referenceMethod": "declared plan",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "actual": 10,
+   "reference": 10,
+   "x": 0
+  },
+  {
+   "actual": 8,
+   "reference": 7,
+   "x": 1
+  },
+  {
+   "actual": 5,
+   "reference": 4,
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "showReference": true
+ }
+}

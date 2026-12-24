@@ -1,0 +1,26 @@
+{
+ "selector": "keyed-measures/bar/diverging-bar",
+ "context": {
+  "categoryOrder": [
+   "Service A",
+   "Service B",
+   "Service C"
+  ],
+  "unit": "count"
+ },
+ "data": [
+  {
+   "category": "Service A",
+   "value": -8
+  },
+  {
+   "category": "Service B",
+   "value": 5
+  },
+  {
+   "category": "Service C",
+   "value": 12
+  }
+ ],
+ "parameters": {}
+}

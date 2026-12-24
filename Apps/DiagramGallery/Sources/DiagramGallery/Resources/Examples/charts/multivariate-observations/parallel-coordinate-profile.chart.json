@@ -1,0 +1,42 @@
+{
+ "selector": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
+ "context": {
+  "axisOrder": "Speed,Yield,Quality",
+  "normalization": "independent declared 0–1 ranges"
+ },
+ "data": [
+  {
+   "axis": 0,
+   "entity": "A",
+   "normalized": 0.1
+  },
+  {
+   "axis": 1,
+   "entity": "A",
+   "normalized": 0.6
+  },
+  {
+   "axis": 2,
+   "entity": "A",
+   "normalized": 0.8
+  },
+  {
+   "axis": 0,
+   "entity": "B",
+   "normalized": 0.6
+  },
+  {
+   "axis": 1,
+   "entity": "B",
+   "normalized": 0.3
+  },
+  {
+   "axis": 2,
+   "entity": "B",
+   "normalized": 0.4
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

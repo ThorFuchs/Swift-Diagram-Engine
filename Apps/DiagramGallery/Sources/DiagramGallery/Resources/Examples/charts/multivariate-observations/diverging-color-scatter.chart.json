@@ -1,0 +1,29 @@
+{
+ "selector": "multivariate-observations/scatter/diverging-color-scatter",
+ "context": {
+  "deviationUnit": "score",
+  "reference": "target",
+  "xUnit": "index",
+  "yUnit": "score"
+ },
+ "data": [
+  {
+   "deviation": -2,
+   "x": 1,
+   "y": 2
+  },
+  {
+   "deviation": 1,
+   "x": 2,
+   "y": 5
+  },
+  {
+   "deviation": 0,
+   "x": 3,
+   "y": 4
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

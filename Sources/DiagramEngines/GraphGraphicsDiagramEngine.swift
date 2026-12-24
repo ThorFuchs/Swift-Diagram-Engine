@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Swift-Graph-Graphics has no release yet, so Package.swift does not link it.
-// Scripts/CI/native-candidate.py builds this file with its development revision.
-#if NATIVE_GRAPHICS && canImport(GraphGraphicsCore)
+#if canImport(GraphGraphicsCore)
 import Diagrams
 import Foundation
 import GraphGraphicsCore

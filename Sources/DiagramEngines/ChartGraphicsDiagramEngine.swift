@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Swift-Chart-Graphics has no release yet, so Package.swift does not link it.
-// Scripts/CI/native-candidate.py builds this file with its development revision.
-#if NATIVE_GRAPHICS && canImport(ChartGraphicsCore) && canImport(ChartGraphicsStyles)
+#if canImport(ChartGraphicsCore) && canImport(ChartGraphicsStyles)
 import ChartGraphicsCore
 import ChartGraphicsStyles
 import DiagramRuntime
@@ -105,7 +103,7 @@ extension DiagramError {
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
-    nonisolated static let rendererVersion = "2"
+    nonisolated static let rendererVersion = "3"
     /// The size of a chart without ``DiagramRequest/chartSize``, in points.
     public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
 

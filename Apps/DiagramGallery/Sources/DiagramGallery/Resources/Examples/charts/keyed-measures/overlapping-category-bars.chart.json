@@ -1,0 +1,31 @@
+{
+ "selector": "keyed-measures/bar/overlapping-category-bars",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "A",
+   "group": "Plan",
+   "value": 5
+  },
+  {
+   "category": "A",
+   "group": "Actual",
+   "value": 7
+  },
+  {
+   "category": "B",
+   "group": "Plan",
+   "value": 8
+  },
+  {
+   "category": "B",
+   "group": "Actual",
+   "value": 3
+  }
+ ],
+ "parameters": {
+  "opacity": 0.4
+ }
+}

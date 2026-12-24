@@ -1,0 +1,64 @@
+{
+ "selector": "trees/mindmap/mindmap",
+ "data": [
+  {
+   "node": "Island trip"
+  },
+  {
+   "node": "Getting there",
+   "parent": "Island trip"
+  },
+  {
+   "node": "Ferry",
+   "parent": "Getting there"
+  },
+  {
+   "node": "Night train",
+   "parent": "Getting there"
+  },
+  {
+   "node": "Sleeping",
+   "parent": "Island trip"
+  },
+  {
+   "node": "Campsite",
+   "parent": "Sleeping"
+  },
+  {
+   "node": "Guest house",
+   "parent": "Sleeping"
+  },
+  {
+   "node": "Doing",
+   "parent": "Island trip"
+  },
+  {
+   "node": "Lighthouse",
+   "parent": "Doing"
+  },
+  {
+   "node": "Kayak",
+   "parent": "Doing"
+  },
+  {
+   "node": "Rental",
+   "parent": "Kayak"
+  },
+  {
+   "node": "Tide table",
+   "parent": "Kayak"
+  },
+  {
+   "node": "Packing",
+   "parent": "Island trip"
+  },
+  {
+   "node": "Rain jacket",
+   "parent": "Packing"
+  },
+  {
+   "node": "Binoculars",
+   "parent": "Packing"
+  }
+ ]
+}

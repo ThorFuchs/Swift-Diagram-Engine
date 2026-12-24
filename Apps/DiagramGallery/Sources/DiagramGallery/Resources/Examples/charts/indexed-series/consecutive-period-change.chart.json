@@ -1,0 +1,22 @@
+{
+ "selector": "indexed-series/bar/consecutive-period-change",
+ "context": {
+  "stride": 1,
+  "unit": "items"
+ },
+ "data": [
+  {
+   "period": 1,
+   "value": 2
+  },
+  {
+   "period": 2,
+   "value": 5
+  },
+  {
+   "period": 3,
+   "value": 4
+  }
+ ],
+ "parameters": {}
+}

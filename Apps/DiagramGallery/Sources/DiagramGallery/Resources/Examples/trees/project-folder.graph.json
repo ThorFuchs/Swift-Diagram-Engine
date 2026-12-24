@@ -1,0 +1,29 @@
+{
+ "selector": "trees/tree/indented-tree",
+ "data": [
+  {
+   "path": "Podcast"
+  },
+  {
+   "path": "Podcast/Episodes"
+  },
+  {
+   "path": "Podcast/Episodes/01 Harbour.wav"
+  },
+  {
+   "path": "Podcast/Episodes/02 Market.wav"
+  },
+  {
+   "path": "Podcast/Music"
+  },
+  {
+   "path": "Podcast/Music/Intro.aiff"
+  },
+  {
+   "path": "Podcast/Notes.md"
+  }
+ ],
+ "context": {
+  "pathDelimiter": "/"
+ }
+}

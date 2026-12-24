@@ -1,0 +1,42 @@
+{
+ "selector": "multivariate-observations/radar/radar-profile",
+ "context": {
+  "axisOrder": "0: speed; 1: quality; 2: reliability",
+  "normalization": "share of independently declared reference"
+ },
+ "data": [
+  {
+   "axis": 0,
+   "series": "A",
+   "value": 0.4
+  },
+  {
+   "axis": 1,
+   "series": "A",
+   "value": 0.8
+  },
+  {
+   "axis": 2,
+   "series": "A",
+   "value": 0.6
+  },
+  {
+   "axis": 0,
+   "series": "B",
+   "value": 0.7
+  },
+  {
+   "axis": 1,
+   "series": "B",
+   "value": 0.5
+  },
+  {
+   "axis": 2,
+   "series": "B",
+   "value": 0.9
+  }
+ ],
+ "parameters": {
+  "showMarkers": true
+ }
+}

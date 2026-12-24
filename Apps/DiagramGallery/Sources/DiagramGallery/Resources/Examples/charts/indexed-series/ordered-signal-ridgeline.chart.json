@@ -1,0 +1,67 @@
+{
+ "selector": "indexed-series/signal-ridge/ordered-signal-ridgeline",
+ "context": {
+  "amplitudeUnit": "volts",
+  "offsetPolicy": "common-additive-baseline",
+  "positionUnit": "seconds"
+ },
+ "data": [
+  {
+   "amplitude": 0,
+   "lane": 0,
+   "position": 0,
+   "profile": "A"
+  },
+  {
+   "amplitude": 1.3,
+   "lane": 0,
+   "position": 1,
+   "profile": "A"
+  },
+  {
+   "amplitude": 0.2,
+   "lane": 0,
+   "position": 2,
+   "profile": "A"
+  },
+  {
+   "amplitude": 0.2,
+   "lane": 1,
+   "position": 0,
+   "profile": "B"
+  },
+  {
+   "amplitude": 0.7,
+   "lane": 1,
+   "position": 1,
+   "profile": "B"
+  },
+  {
+   "amplitude": 0.1,
+   "lane": 1,
+   "position": 2,
+   "profile": "B"
+  },
+  {
+   "amplitude": 0,
+   "lane": 2,
+   "position": 0,
+   "profile": "C"
+  },
+  {
+   "amplitude": 1.1,
+   "lane": 2,
+   "position": 1,
+   "profile": "C"
+  },
+  {
+   "amplitude": 0.4,
+   "lane": 2,
+   "position": 2,
+   "profile": "C"
+  }
+ ],
+ "parameters": {
+  "laneSpacing": 0.9
+ }
+}

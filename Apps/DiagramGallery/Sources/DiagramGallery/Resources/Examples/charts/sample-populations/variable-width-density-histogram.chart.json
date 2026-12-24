@@ -1,0 +1,26 @@
+{
+ "selector": "sample-populations/histogram/variable-width-density-histogram",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "hi": 1,
+   "lo": 0,
+   "mass": 0.25
+  },
+  {
+   "hi": 3,
+   "lo": 1,
+   "mass": 0.5
+  },
+  {
+   "hi": 4,
+   "lo": 3,
+   "mass": 0.25
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

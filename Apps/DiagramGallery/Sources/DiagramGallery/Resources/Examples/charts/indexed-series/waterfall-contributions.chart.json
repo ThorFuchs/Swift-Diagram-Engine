@@ -1,0 +1,35 @@
+{
+ "selector": "indexed-series/waterfall/waterfall-contributions",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "end": 10,
+   "kind": "total",
+   "start": 0,
+   "step": "Opening"
+  },
+  {
+   "end": 17,
+   "kind": "change",
+   "start": 10,
+   "step": "Service"
+  },
+  {
+   "end": 14,
+   "kind": "change",
+   "start": 17,
+   "step": "Returns"
+  },
+  {
+   "end": 14,
+   "kind": "total",
+   "start": 0,
+   "step": "Closing"
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

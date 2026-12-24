@@ -1,0 +1,31 @@
+{
+ "selector": "sample-populations/histogram/barcode-distribution",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "group": "A",
+   "value": 1
+  },
+  {
+   "group": "A",
+   "value": 1.2
+  },
+  {
+   "group": "A",
+   "value": 2
+  },
+  {
+   "group": "B",
+   "value": 1.5
+  },
+  {
+   "group": "B",
+   "value": 3
+  }
+ ],
+ "parameters": {
+  "tickOpacity": 0.8
+ }
+}

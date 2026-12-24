@@ -1,0 +1,34 @@
+{
+ "selector": "multivariate-observations/scatter/quadrant-reference-scatter",
+ "context": {
+  "xReference": "5",
+  "xUnit": "score",
+  "yReference": "5",
+  "yUnit": "score"
+ },
+ "data": [
+  {
+   "group": "A",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "group": "A",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "group": "B",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "group": "B",
+   "x": 9,
+   "y": 9
+  }
+ ],
+ "parameters": {
+  "dotRadius": 4
+ }
+}

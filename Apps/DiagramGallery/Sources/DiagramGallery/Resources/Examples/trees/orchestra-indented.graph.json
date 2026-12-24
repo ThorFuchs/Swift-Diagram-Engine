@@ -1,0 +1,64 @@
+{
+ "selector": "trees/tree/indented-tree",
+ "data": [
+  {
+   "node": "Orchestra"
+  },
+  {
+   "node": "Strings",
+   "parent": "Orchestra"
+  },
+  {
+   "node": "Violins",
+   "parent": "Strings"
+  },
+  {
+   "node": "Violas",
+   "parent": "Strings"
+  },
+  {
+   "node": "Cellos",
+   "parent": "Strings"
+  },
+  {
+   "node": "Basses",
+   "parent": "Strings"
+  },
+  {
+   "node": "Woodwinds",
+   "parent": "Orchestra"
+  },
+  {
+   "node": "Flutes",
+   "parent": "Woodwinds"
+  },
+  {
+   "node": "Oboes",
+   "parent": "Woodwinds"
+  },
+  {
+   "node": "Clarinets",
+   "parent": "Woodwinds"
+  },
+  {
+   "node": "Brass",
+   "parent": "Orchestra"
+  },
+  {
+   "node": "Horns",
+   "parent": "Brass"
+  },
+  {
+   "node": "Trumpets",
+   "parent": "Brass"
+  },
+  {
+   "node": "Percussion",
+   "parent": "Orchestra"
+  },
+  {
+   "node": "Timpani",
+   "parent": "Percussion"
+  }
+ ]
+}

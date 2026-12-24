@@ -1,0 +1,32 @@
+{
+ "selector": "keyed-measures/polar-area/radial-rose-area",
+ "context": {
+  "sectorOrder": "North,East,South,West",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "category": "North",
+   "sector": 0,
+   "value": 4
+  },
+  {
+   "category": "East",
+   "sector": 1,
+   "value": 9
+  },
+  {
+   "category": "South",
+   "sector": 2,
+   "value": 2
+  },
+  {
+   "category": "West",
+   "sector": 3,
+   "value": 6
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

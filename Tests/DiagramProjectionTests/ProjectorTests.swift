@@ -21,12 +21,8 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
                                parameters: parameters ?? specimen.example.parameters, theme: ["theme": theme])
     }
 
-    @Test func bundledRecipesCoverTwoEngines() {
-        #if NATIVE_GRAPHICS
+    @Test func bundledRecipesCoverSeveralEngines() {
         #expect(projector.engines(for: groupedColumn) == ["chart-graphics", "echarts", "plot", "vega-lite"])
-        #else
-        #expect(projector.engines(for: groupedColumn) == ["echarts", "plot", "vega-lite"])
-        #endif
     }
 
     @Test func projectsGroupedColumnOntoVegaLite() async throws {
@@ -118,13 +114,6 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         await #expect(throws: ProjectionError.noRecipe(specimen: "grouped-column", engine: "graphviz")) {
             try await projector.project(example(), engine: "graphviz")
         }
-        #if !NATIVE_GRAPHICS
-        var withChart = projector
-        withChart.recipes.add(try Recipe(specimen: "grouped-column", engine: "chart-graphics", source: "{}"))
-        await #expect(throws: ProjectionError.engineHasNoLanguage("chart-graphics")) {
-            try await withChart.project(example(), engine: "chart-graphics")
-        }
-        #endif
         await #expect(throws: ProjectionError.unknownSelector("a/b/c")) {
             try await projector.project(ProjectionInput(selector: ProfileSelector("a/b/c")!, data: .array([])), engine: "echarts")
         }

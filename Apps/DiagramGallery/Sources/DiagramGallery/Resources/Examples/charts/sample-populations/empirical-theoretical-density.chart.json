@@ -1,0 +1,36 @@
+{
+ "selector": "sample-populations/model-diagnostic/empirical-theoretical-density",
+ "context": {
+  "estimator": "synthetic prepared KDE",
+  "referenceModel": "standard normal",
+  "unit": "density per standard unit"
+ },
+ "data": [
+  {
+   "empirical": 0.06,
+   "reference": 0.054,
+   "x": -2
+  },
+  {
+   "empirical": 0.22,
+   "reference": 0.242,
+   "x": -1
+  },
+  {
+   "empirical": 0.48,
+   "reference": 0.399,
+   "x": 0
+  },
+  {
+   "empirical": 0.19,
+   "reference": 0.242,
+   "x": 1
+  },
+  {
+   "empirical": 0.05,
+   "reference": 0.054,
+   "x": 2
+  }
+ ],
+ "parameters": {}
+}

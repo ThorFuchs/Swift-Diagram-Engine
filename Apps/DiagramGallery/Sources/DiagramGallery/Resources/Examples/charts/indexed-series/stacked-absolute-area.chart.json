@@ -1,0 +1,31 @@
+{
+ "selector": "indexed-series/area/stacked-absolute-area",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "series": "A",
+   "value": 2,
+   "x": 0
+  },
+  {
+   "series": "B",
+   "value": 3,
+   "x": 0
+  },
+  {
+   "series": "A",
+   "value": 4,
+   "x": 1
+  },
+  {
+   "series": "B",
+   "value": 2,
+   "x": 1
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

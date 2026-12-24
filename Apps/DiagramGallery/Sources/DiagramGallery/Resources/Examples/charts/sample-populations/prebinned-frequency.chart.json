@@ -1,0 +1,35 @@
+{
+ "selector": "sample-populations/histogram/prebinned-frequency",
+ "context": {
+  "binClosure": "left-closed-right-open-last-closed",
+  "unit": "ms"
+ },
+ "data": [
+  {
+   "count": 3,
+   "lower": 0,
+   "upper": 10
+  },
+  {
+   "count": 9,
+   "lower": 10,
+   "upper": 20
+  },
+  {
+   "count": 16,
+   "lower": 20,
+   "upper": 30
+  },
+  {
+   "count": 7,
+   "lower": 30,
+   "upper": 40
+  },
+  {
+   "count": 2,
+   "lower": 40,
+   "upper": 50
+  }
+ ],
+ "parameters": {}
+}

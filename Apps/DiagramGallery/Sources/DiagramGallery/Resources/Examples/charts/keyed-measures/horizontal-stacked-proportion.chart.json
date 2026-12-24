@@ -1,0 +1,31 @@
+{
+ "selector": "keyed-measures/bar/horizontal-stacked-proportion",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "A",
+   "component": "labor",
+   "value": 6
+  },
+  {
+   "category": "A",
+   "component": "material",
+   "value": 4
+  },
+  {
+   "category": "B",
+   "component": "labor",
+   "value": 4
+  },
+  {
+   "category": "B",
+   "component": "material",
+   "value": 5
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

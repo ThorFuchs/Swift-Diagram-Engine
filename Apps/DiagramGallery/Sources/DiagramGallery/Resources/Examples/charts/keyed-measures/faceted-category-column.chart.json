@@ -1,0 +1,19 @@
+{
+ "selector": "keyed-measures/bar/faceted-category-column",
+ "context": {
+  "unit": "items"
+ },
+ "data": [
+  {
+   "category": "M",
+   "panel": "A",
+   "value": 2
+  },
+  {
+   "category": "M",
+   "panel": "B",
+   "value": 5
+  }
+ ],
+ "parameters": {}
+}

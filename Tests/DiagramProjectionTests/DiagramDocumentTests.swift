@@ -87,7 +87,7 @@ private let grouped = "keyed-measures/bar/grouped-column"
             #expect(projected.request == direct.request, "\(recipe.specimen) \(recipe.engine)")
             compared += 1
         }
-        #expect(compared == projector.recipes.recipes.count && compared >= 108)
+        #expect(compared == projector.recipes.recipes.count && compared >= 215)
     }
 
     // MARK: - Columns, roles and facts

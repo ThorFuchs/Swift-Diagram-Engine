@@ -1,0 +1,33 @@
+{
+ "selector": "graphs/network/weighted-adjacency-matrix",
+ "context": {
+  "nodeOrder": "A,B",
+  "selfEdgePolicy": "allowed",
+  "unit": "edge weight"
+ },
+ "data": [
+  {
+   "source": "A",
+   "target": "A",
+   "weight": 0
+  },
+  {
+   "source": "A",
+   "target": "B",
+   "weight": 5
+  },
+  {
+   "source": "B",
+   "target": "A",
+   "weight": 2
+  },
+  {
+   "source": "B",
+   "target": "B",
+   "weight": 0
+  }
+ ],
+ "parameters": {
+  "showLabels": true
+ }
+}

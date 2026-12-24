@@ -5419,6 +5419,696 @@
    "engine": "temporal-graphics",
    "path": "temporal/sheet-year.temporal.json",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.year"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/diverging-bar.chart.json",
+   "type": "keyed-measures/bar/diverging-bar"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/diverging-stacked-bar.chart.json",
+   "type": "keyed-measures/bar/diverging-stacked-bar"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/faceted-category-column.chart.json",
+   "type": "keyed-measures/bar/faceted-category-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/grouped-column.chart.json",
+   "type": "keyed-measures/bar/grouped-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/horizontal-ranked-bar.chart.json",
+   "type": "keyed-measures/bar/horizontal-ranked-bar"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/horizontal-stacked-composition.chart.json",
+   "type": "keyed-measures/bar/horizontal-stacked-composition"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/horizontal-stacked-proportion.chart.json",
+   "type": "keyed-measures/bar/horizontal-stacked-proportion"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/overlapping-category-bars.chart.json",
+   "type": "keyed-measures/bar/overlapping-category-bars"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/pictorial-magnitude-bar.chart.json",
+   "type": "keyed-measures/bar/pictorial-magnitude-bar"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/population-pyramid.chart.json",
+   "type": "keyed-measures/bar/population-pyramid"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/stacked-absolute-column.chart.json",
+   "type": "keyed-measures/bar/stacked-absolute-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/stacked-proportion-column.chart.json",
+   "type": "keyed-measures/bar/stacked-proportion-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/vertical-category-column.chart.json",
+   "type": "keyed-measures/bar/vertical-category-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/target-bullet.chart.json",
+   "type": "keyed-measures/bullet/target-bullet"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/concentric-ring-composition.chart.json",
+   "type": "keyed-measures/composition/concentric-ring-composition"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/radial-part-to-whole.chart.json",
+   "type": "keyed-measures/composition/radial-part-to-whole"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/category-change-arrow.chart.json",
+   "type": "keyed-measures/dot/category-change-arrow"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/category-dot.chart.json",
+   "type": "keyed-measures/dot/category-dot"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/category-range-comparison.chart.json",
+   "type": "keyed-measures/dot/category-range-comparison"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/lollipop-comparison.chart.json",
+   "type": "keyed-measures/dot/lollipop-comparison"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/point-interval-estimate.chart.json",
+   "type": "keyed-measures/dot/point-interval-estimate"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/marimekko.chart.json",
+   "type": "keyed-measures/marimekko/marimekko"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/directional-frequency-rose.chart.json",
+   "type": "keyed-measures/polar-area/directional-frequency-rose"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/radial-rose-area.chart.json",
+   "type": "keyed-measures/polar-area/radial-rose-area"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/prepared-semicircular-seat-map.chart.json",
+   "type": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/isotype-unit.chart.json",
+   "type": "keyed-measures/unit/isotype-unit"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/waffle-composition.chart.json",
+   "type": "keyed-measures/unit/waffle-composition"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/count-proportion-unit-strip.chart.json",
+   "type": "keyed-measures/unit-subset/count-proportion-unit-strip"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/grouped-sample-boxplot.chart.json",
+   "type": "sample-populations/box/grouped-sample-boxplot"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/prepared-boxplot.chart.json",
+   "type": "sample-populations/box/prepared-boxplot"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/overlapping-density-curves.chart.json",
+   "type": "sample-populations/density/overlapping-density-curves"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/ridgeline-density.chart.json",
+   "type": "sample-populations/density/ridgeline-density"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/violin-density.chart.json",
+   "type": "sample-populations/density/violin-density"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/directional-frequency-rose.chart.json",
+   "type": "sample-populations/directional/directional-frequency-rose"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/grouped-strip-with-summary.chart.json",
+   "type": "sample-populations/dot/grouped-strip-with-summary"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/ordinal-strip-plot.chart.json",
+   "type": "sample-populations/dot/ordinal-strip-plot"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/forest-effect-interval.chart.json",
+   "type": "sample-populations/estimate-interval/forest-effect-interval"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/mean-error-band.chart.json",
+   "type": "sample-populations/estimate-interval/mean-error-band"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/point-interval-estimate.chart.json",
+   "type": "sample-populations/estimate-interval/point-interval-estimate"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/barcode-distribution.chart.json",
+   "type": "sample-populations/histogram/barcode-distribution"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/cumulative-distribution.chart.json",
+   "type": "sample-populations/histogram/cumulative-distribution"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/empirical-cdf.chart.json",
+   "type": "sample-populations/histogram/empirical-cdf"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/overlapping-frequency-histogram.chart.json",
+   "type": "sample-populations/histogram/overlapping-frequency-histogram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/prebinned-frequency.chart.json",
+   "type": "sample-populations/histogram/prebinned-frequency"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/relative-frequency-histogram.chart.json",
+   "type": "sample-populations/histogram/relative-frequency-histogram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/repeated-histograms.chart.json",
+   "type": "sample-populations/histogram/repeated-histograms"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/sample-frequency-histogram.chart.json",
+   "type": "sample-populations/histogram/sample-frequency-histogram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/stacked-frequency-histogram.chart.json",
+   "type": "sample-populations/histogram/stacked-frequency-histogram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/variable-width-density-histogram.chart.json",
+   "type": "sample-populations/histogram/variable-width-density-histogram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/empirical-theoretical-density.chart.json",
+   "type": "sample-populations/model-diagnostic/empirical-theoretical-density"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/quantile-quantile.chart.json",
+   "type": "sample-populations/quantile/quantile-quantile"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/rectangular-binned-bubble.chart.json",
+   "type": "sample-populations/scatter/rectangular-binned-bubble"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/stacked-observation-dots.chart.json",
+   "type": "sample-populations/unit/stacked-observation-dots"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/parallel-coordinate-profile.chart.json",
+   "type": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/radar-profile.chart.json",
+   "type": "multivariate-observations/radar/radar-profile"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/bounded-observation-zones.chart.json",
+   "type": "multivariate-observations/scatter/bounded-observation-zones"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/diverging-color-scatter.chart.json",
+   "type": "multivariate-observations/scatter/diverging-color-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/faceted-scatter.chart.json",
+   "type": "multivariate-observations/scatter/faceted-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/grouped-scatter.chart.json",
+   "type": "multivariate-observations/scatter/grouped-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/polar-position-scatter.chart.json",
+   "type": "multivariate-observations/scatter/polar-position-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/proportional-area-bubble.chart.json",
+   "type": "multivariate-observations/scatter/proportional-area-bubble"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/quadrant-reference-scatter.chart.json",
+   "type": "multivariate-observations/scatter/quadrant-reference-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/text-scatter.chart.json",
+   "type": "multivariate-observations/scatter/text-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/xy-scatter.chart.json",
+   "type": "multivariate-observations/scatter/xy-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/ternary-composition.chart.json",
+   "type": "multivariate-observations/ternary/ternary-composition"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/paired-displacement-arrows.chart.json",
+   "type": "multivariate-observations/vector-arrows/paired-displacement-arrows"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/centered-streamgraph.chart.json",
+   "type": "indexed-series/area/centered-streamgraph"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/faceted-area-series.chart.json",
+   "type": "indexed-series/area/faceted-area-series"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/gapped-area.chart.json",
+   "type": "indexed-series/area/gapped-area"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/overlapping-area-series.chart.json",
+   "type": "indexed-series/area/overlapping-area-series"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/rank-ribbon.chart.json",
+   "type": "indexed-series/area/rank-ribbon"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/stacked-absolute-area.chart.json",
+   "type": "indexed-series/area/stacked-absolute-area"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/stacked-proportion-area.chart.json",
+   "type": "indexed-series/area/stacked-proportion-area"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/zero-baseline-area.chart.json",
+   "type": "indexed-series/area/zero-baseline-area"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/consecutive-period-change.chart.json",
+   "type": "indexed-series/bar/consecutive-period-change"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/ordinal-period-column.chart.json",
+   "type": "indexed-series/bar/ordinal-period-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/radial-seasonal-bars.chart.json",
+   "type": "indexed-series/bar/radial-seasonal-bars"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/connected-scatter.chart.json",
+   "type": "indexed-series/connected-scatter/connected-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/difference-area.chart.json",
+   "type": "indexed-series/difference/difference-area"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/forecast-interval-bands.chart.json",
+   "type": "indexed-series/difference/forecast-interval-bands"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/interval-range-series.chart.json",
+   "type": "indexed-series/difference/interval-range-series"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/line-with-band.chart.json",
+   "type": "indexed-series/difference/line-with-band"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/directional-line-profile.chart.json",
+   "type": "indexed-series/directional/directional-line-profile"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/ohlc-candlestick.chart.json",
+   "type": "indexed-series/financial/ohlc-candlestick"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/renko-price-chart.chart.json",
+   "type": "indexed-series/financial/renko-price-chart"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/ordered-stage-funnel.chart.json",
+   "type": "indexed-series/funnel/ordered-stage-funnel"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/stage-funnel-comparison.chart.json",
+   "type": "indexed-series/funnel/stage-funnel-comparison"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/relative-index-line.chart.json",
+   "type": "indexed-series/index/relative-index-line"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/cumulative-sum-line.chart.json",
+   "type": "indexed-series/line/cumulative-sum-line"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/faceted-series.chart.json",
+   "type": "indexed-series/line/faceted-series"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/gapped-line.chart.json",
+   "type": "indexed-series/line/gapped-line"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/numeric-line.chart.json",
+   "type": "indexed-series/line/numeric-line"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/numeric-multiseries-line.chart.json",
+   "type": "indexed-series/line/numeric-multiseries-line"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/residual-over-time.chart.json",
+   "type": "indexed-series/line/residual-over-time"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/seasonal-cycle-plot.chart.json",
+   "type": "indexed-series/line/seasonal-cycle-plot"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/series-with-reference.chart.json",
+   "type": "indexed-series/line/series-with-reference"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/weighted-series-path.chart.json",
+   "type": "indexed-series/line/weighted-series-path"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/roc-curve.chart.json",
+   "type": "indexed-series/model-diagnostic/roc-curve"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/rank-bump-series.chart.json",
+   "type": "indexed-series/rank-change/rank-bump-series"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/slope-comparison.chart.json",
+   "type": "indexed-series/rank-change/slope-comparison"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/ranked-bar-sequence.chart.json",
+   "type": "indexed-series/rank-frames/ranked-bar-sequence"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/ordered-signal-ridgeline.chart.json",
+   "type": "indexed-series/signal-ridge/ordered-signal-ridgeline"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/state-timing-traces.chart.json",
+   "type": "indexed-series/state-timing/state-timing-traces"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/diverging-value-stripes.chart.json",
+   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/interval-timeline.chart.json",
+   "type": "indexed-series/timeline/interval-timeline"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/ordered-event-timeline.chart.json",
+   "type": "indexed-series/timeline/ordered-event-timeline"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/route-time-diagram.chart.json",
+   "type": "indexed-series/timeline/route-time-diagram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/temporal-period-column.chart.json",
+   "type": "indexed-series/timeline/temporal-period-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/waterfall-contributions.chart.json",
+   "type": "indexed-series/waterfall/waterfall-contributions"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/categorical-heatmap.chart.json",
+   "type": "indexed-grids/heatmap-records/categorical-heatmap"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/temporal-heatmap.chart.json",
+   "type": "indexed-grids/heatmap-records/temporal-heatmap"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/matrix-of-views.chart.json",
+   "type": "indexed-grids/matrix-of-views/matrix-of-views"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/continuous-grid-heatmap.chart.json",
+   "type": "indexed-grids/raster-grid/continuous-grid-heatmap"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/ordinal-bubble-matrix.chart.json",
+   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/seat-grid.chart.json",
+   "type": "indexed-grids/seat-grid/seat-grid"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/correlation-matrix.chart.json",
+   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/trees/prepared-circle-packing.chart.json",
+   "type": "trees/hierarchy-layout/prepared-circle-packing"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/trees/prepared-icicle.chart.json",
+   "type": "trees/hierarchy-layout/prepared-icicle"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/trees/prepared-treemap.chart.json",
+   "type": "trees/hierarchy-layout/prepared-treemap"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/trees/cluster-dendrogram.chart.json",
+   "type": "trees/tree/cluster-dendrogram"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/graphs/arc-network.chart.json",
+   "type": "graphs/network/arc-network"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/graphs/positioned-network.chart.json",
+   "type": "graphs/network/positioned-network"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/graphs/prepared-directed-network.chart.json",
+   "type": "graphs/network/prepared-directed-network"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/graphs/weighted-adjacency-matrix.chart.json",
+   "type": "graphs/network/weighted-adjacency-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/graphs/positioned-routes.chart.json",
+   "type": "graphs/schematic-route/positioned-routes"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/geography/grid-choropleth.chart.json",
+   "type": "geography/choropleth/grid-choropleth"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/categorical-field-raster.chart.json",
+   "type": "fields/field-raster/categorical-field-raster"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/sampled-field-raster.chart.json",
+   "type": "fields/field-raster/sampled-field-raster"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/sampled-function-curve.chart.json",
+   "type": "fields/function-curve/sampled-function-curve"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/planar-route-paths.chart.json",
+   "type": "fields/planar-path/planar-route-paths"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/group-convex-hull.chart.json",
+   "type": "fields/tessellation/group-convex-hull"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/tile-grid-map.chart.json",
+   "type": "fields/tile-map/tile-grid-map"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/fields/vector-field.chart.json",
+   "type": "fields/vector-field/vector-field"
+  },
+  {
+   "engine": "graph-graphics",
+   "path": "trees/orchestra-indented.graph.json",
+   "type": "trees/tree/indented-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "path": "trees/project-folder.graph.json",
+   "type": "trees/tree/indented-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "path": "trees/orchestra-tidy.graph.json",
+   "type": "trees/tree/tidy-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "path": "trees/animals-radial.graph.json",
+   "type": "trees/tree/radial-node-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "path": "trees/island-trip.graph.json",
+   "type": "trees/mindmap/mindmap"
   }
  ],
  "realizations": [
@@ -5448,8 +6138,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/diverging-bar"
   },
   {
@@ -5472,8 +6162,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/diverging-stacked-bar"
   },
   {
@@ -5484,8 +6174,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "keyed-measures/bar/faceted-category-column"
   },
   {
@@ -5514,8 +6204,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/grouped-column"
   },
   {
@@ -5556,8 +6246,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/horizontal-ranked-bar"
   },
   {
@@ -5568,8 +6258,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/horizontal-stacked-composition"
   },
   {
@@ -5580,14 +6270,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/horizontal-stacked-proportion"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/overlapping-category-bars"
   },
   {
@@ -5598,8 +6288,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "keyed-measures/bar/pictorial-magnitude-bar"
   },
   {
@@ -5628,8 +6318,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/population-pyramid"
   },
   {
@@ -5664,8 +6354,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/stacked-absolute-column"
   },
   {
@@ -5682,8 +6372,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/stacked-proportion-column"
   },
   {
@@ -5724,8 +6414,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bar/vertical-category-column"
   },
   {
@@ -5754,8 +6444,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/bullet/target-bullet"
   },
   {
@@ -5766,8 +6456,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/composition/concentric-ring-composition"
   },
   {
@@ -5796,8 +6486,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/composition/radial-part-to-whole"
   },
   {
@@ -5814,8 +6504,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/dot/category-change-arrow"
   },
   {
@@ -5832,8 +6522,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/dot/category-dot"
   },
   {
@@ -5856,8 +6546,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/dot/category-range-comparison"
   },
   {
@@ -5880,14 +6570,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/dot/lollipop-comparison"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/dot/point-interval-estimate"
   },
   {
@@ -5946,14 +6636,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/marimekko/marimekko"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "keyed-measures/polar-area/directional-frequency-rose"
   },
   {
@@ -5976,20 +6666,20 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/polar-area/radial-rose-area"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/unit/isotype-unit"
   },
   {
@@ -6012,14 +6702,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/unit/waffle-composition"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "keyed-measures/unit-subset/count-proportion-unit-strip"
   },
   {
@@ -6048,8 +6738,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/box/grouped-sample-boxplot"
   },
   {
@@ -6066,8 +6756,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "sample-populations/box/prepared-boxplot"
   },
   {
@@ -6102,8 +6792,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/density/overlapping-density-curves"
   },
   {
@@ -6120,8 +6810,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/density/ridgeline-density"
   },
   {
@@ -6138,8 +6828,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "sample-populations/density/violin-density"
   },
   {
@@ -6156,8 +6846,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/directional/directional-frequency-rose"
   },
   {
@@ -6180,8 +6870,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/dot/grouped-strip-with-summary"
   },
   {
@@ -6198,8 +6888,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/dot/ordinal-strip-plot"
   },
   {
@@ -6210,8 +6900,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "sample-populations/estimate-interval/forest-effect-interval"
   },
   {
@@ -6222,8 +6912,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "sample-populations/estimate-interval/mean-error-band"
   },
   {
@@ -6234,8 +6924,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "sample-populations/estimate-interval/point-interval-estimate"
   },
   {
@@ -6270,8 +6960,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/barcode-distribution"
   },
   {
@@ -6282,8 +6972,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/cumulative-distribution"
   },
   {
@@ -6294,8 +6984,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/empirical-cdf"
   },
   {
@@ -6312,8 +7002,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/overlapping-frequency-histogram"
   },
   {
@@ -6336,8 +7026,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/prebinned-frequency"
   },
   {
@@ -6348,8 +7038,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/relative-frequency-histogram"
   },
   {
@@ -6360,8 +7050,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "sample-populations/histogram/repeated-histograms"
   },
   {
@@ -6390,8 +7080,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/sample-frequency-histogram"
   },
   {
@@ -6402,20 +7092,20 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/stacked-frequency-histogram"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/histogram/variable-width-density-histogram"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/model-diagnostic/empirical-theoretical-density"
   },
   {
@@ -6432,8 +7122,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/quantile/quantile-quantile"
   },
   {
@@ -6456,8 +7146,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/scatter/rectangular-binned-bubble"
   },
   {
@@ -6480,8 +7170,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "sample-populations/unit/stacked-observation-dots"
   },
   {
@@ -6504,8 +7194,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
   },
   {
@@ -6534,8 +7224,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/radar/radar-profile"
   },
   {
@@ -6576,8 +7266,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "multivariate-observations/scatter/bounded-observation-zones"
   },
   {
@@ -6588,8 +7278,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/scatter/diverging-color-scatter"
   },
   {
@@ -6612,8 +7302,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "multivariate-observations/scatter/faceted-scatter"
   },
   {
@@ -6636,15 +7326,9 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/scatter/grouped-scatter"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
-   "type": "multivariate-observations/scatter/image-scatter"
   },
   {
    "engine": "echarts",
@@ -6654,8 +7338,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "multivariate-observations/scatter/polar-position-scatter"
   },
   {
@@ -6684,8 +7368,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/scatter/proportional-area-bubble"
   },
   {
@@ -6714,8 +7398,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/scatter/quadrant-reference-scatter"
   },
   {
@@ -6738,8 +7422,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "multivariate-observations/scatter/text-scatter"
   },
   {
@@ -6774,8 +7458,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/scatter/xy-scatter"
   },
   {
@@ -6804,8 +7488,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/ternary/ternary-composition"
   },
   {
@@ -6816,8 +7500,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "multivariate-observations/vector-arrows/paired-displacement-arrows"
   },
   {
@@ -6840,8 +7524,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/centered-streamgraph"
   },
   {
@@ -6858,26 +7542,26 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/area/faceted-area-series"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/gapped-area"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/overlapping-area-series"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/rank-ribbon"
   },
   {
@@ -6906,8 +7590,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/stacked-absolute-area"
   },
   {
@@ -6930,8 +7614,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/stacked-proportion-area"
   },
   {
@@ -6972,8 +7656,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/area/zero-baseline-area"
   },
   {
@@ -6984,14 +7668,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/bar/consecutive-period-change"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/bar/ordinal-period-column"
   },
   {
@@ -7002,8 +7686,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/bar/radial-seasonal-bars"
   },
   {
@@ -7026,8 +7710,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/connected-scatter/connected-scatter"
   },
   {
@@ -7044,8 +7728,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/difference/difference-area"
   },
   {
@@ -7062,8 +7746,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/difference/forecast-interval-bands"
   },
   {
@@ -7080,8 +7764,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/difference/interval-range-series"
   },
   {
@@ -7098,14 +7782,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/difference/line-with-band"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/directional/directional-line-profile"
   },
   {
@@ -7134,14 +7818,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/financial/ohlc-candlestick"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/financial/renko-price-chart"
   },
   {
@@ -7158,8 +7842,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/funnel/ordered-stage-funnel"
   },
   {
@@ -7176,8 +7860,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/funnel/stage-funnel-comparison"
   },
   {
@@ -7206,8 +7890,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/index/relative-index-line"
   },
   {
@@ -7218,8 +7902,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/cumulative-sum-line"
   },
   {
@@ -7236,8 +7920,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/line/faceted-series"
   },
   {
@@ -7266,8 +7950,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/gapped-line"
   },
   {
@@ -7296,8 +7980,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/numeric-line"
   },
   {
@@ -7332,8 +8016,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/numeric-multiseries-line"
   },
   {
@@ -7344,14 +8028,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/residual-over-time"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/seasonal-cycle-plot"
   },
   {
@@ -7386,8 +8070,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/line/series-with-reference"
   },
   {
@@ -7398,14 +8082,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-series/line/weighted-series-path"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/model-diagnostic/roc-curve"
   },
   {
@@ -7434,8 +8118,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/rank-change/rank-bump-series"
   },
   {
@@ -7458,20 +8142,20 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/rank-change/slope-comparison"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/rank-frames/ranked-bar-sequence"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/signal-ridge/ordered-signal-ridgeline"
   },
   {
@@ -7482,8 +8166,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/state-timing/state-timing-traces"
   },
   {
@@ -7500,8 +8184,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
   },
   {
@@ -7560,8 +8244,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/timeline/interval-timeline"
   },
   {
@@ -7578,8 +8262,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/timeline/ordered-event-timeline"
   },
   {
@@ -7602,14 +8286,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/timeline/route-time-diagram"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/timeline/temporal-period-column"
   },
   {
@@ -7638,8 +8322,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-series/waterfall/waterfall-contributions"
   },
   {
@@ -7662,8 +8346,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-grids/heatmap-records/categorical-heatmap"
   },
   {
@@ -7692,8 +8376,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-grids/heatmap-records/temporal-heatmap"
   },
   {
@@ -7734,14 +8418,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-grids/matrix-of-views/matrix-of-views"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-grids/raster-grid/continuous-grid-heatmap"
   },
   {
@@ -7764,8 +8448,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-grids/scatter/ordinal-bubble-matrix"
   },
   {
@@ -7776,8 +8460,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "indexed-grids/seat-grid/seat-grid"
   },
   {
@@ -7806,8 +8490,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "indexed-grids/tensor-heatmap/correlation-matrix"
   },
   {
@@ -7914,8 +8598,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/hierarchy-layout/prepared-circle-packing"
   },
   {
@@ -7926,8 +8610,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/hierarchy-layout/prepared-icicle"
   },
   {
@@ -7956,8 +8640,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/hierarchy-layout/prepared-treemap"
   },
   {
@@ -7986,8 +8670,8 @@
   },
   {
    "engine": "graph-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/mindmap/mindmap"
   },
   {
@@ -8010,8 +8694,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/tree/cluster-dendrogram"
   },
   {
@@ -8028,8 +8712,8 @@
   },
   {
    "engine": "graph-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 2,
+   "route": "recipe",
    "type": "trees/tree/indented-tree"
   },
   {
@@ -8046,8 +8730,8 @@
   },
   {
    "engine": "graph-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/tree/radial-node-tree"
   },
   {
@@ -8076,8 +8760,8 @@
   },
   {
    "engine": "graph-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "trees/tree/tidy-tree"
   },
   {
@@ -8220,8 +8904,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "graphs/network/arc-network"
   },
   {
@@ -8292,20 +8976,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "graphs/network/positioned-network"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
-   "type": "graphs/network/prepared-directed-network"
-  },
-  {
-   "engine": "graph-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "graphs/network/prepared-directed-network"
   },
   {
@@ -8328,8 +9006,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "graphs/network/weighted-adjacency-matrix"
   },
   {
@@ -8352,8 +9030,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "graphs/schematic-route/positioned-routes"
   },
   {
@@ -8478,8 +9156,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "geography/choropleth/grid-choropleth"
   },
   {
@@ -8616,8 +9294,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "fields/field-raster/categorical-field-raster"
   },
   {
@@ -8634,8 +9312,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "fields/field-raster/sampled-field-raster"
   },
   {
@@ -8652,14 +9330,14 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "fields/function-curve/sampled-function-curve"
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "fields/planar-path/planar-route-paths"
   },
   {
@@ -8688,8 +9366,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "fields/tessellation/group-convex-hull"
   },
   {
@@ -8718,8 +9396,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "native",
    "type": "fields/tile-map/tile-grid-map"
   },
   {
@@ -8742,8 +9420,8 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
-   "route": "unreleased",
+   "examples": 1,
+   "route": "recipe",
    "type": "fields/vector-field/vector-field"
   },
   {

@@ -1,0 +1,44 @@
+{
+ "selector": "indexed-series/rank-frames/ranked-bar-sequence",
+ "context": {
+  "frameSemantics": "ordered snapshots",
+  "missingPolicy": "complete identity set",
+  "tiePolicy": "identity ascending",
+  "unit": "units"
+ },
+ "data": [
+  {
+   "frame": 0,
+   "id": "Cedar",
+   "value": 6
+  },
+  {
+   "frame": 0,
+   "id": "Birch",
+   "value": 3
+  },
+  {
+   "frame": 0,
+   "id": "Pine",
+   "value": 4
+  },
+  {
+   "frame": 1,
+   "id": "Cedar",
+   "value": 5
+  },
+  {
+   "frame": 1,
+   "id": "Birch",
+   "value": 9
+  },
+  {
+   "frame": 1,
+   "id": "Pine",
+   "value": 4
+  }
+ ],
+ "parameters": {
+  "frame": 1
+ }
+}

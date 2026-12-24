@@ -95,8 +95,13 @@ def cut(sheet, count, out):
     # The card shows whole columns, without the sheet's own heading.
     top = layout.margin + layout.header - layout.gap
     side = layout.margin - layout.gap
-    box = side, top, layout.width - side, top + round((layout.width - 2 * side) * CARD_SIZE[1] / CARD_SIZE[0])
-    if box[3] > image.height:
+    # A sheet with few rows gives fewer columns, so that the card keeps its proportions.
+    for columns in range(layout.columns, 0, -1):
+        width = round(columns * (layout.tile_width + layout.gap) + layout.gap)
+        box = side, top, side + width, top + round(width * CARD_SIZE[1] / CARD_SIZE[0])
+        if box[3] <= image.height:
+            break
+    else:
         raise SheetError(f'{os.path.basename(sheet)} is too short for a card')
     image.crop(box).resize(CARD_SIZE, Image.Resampling.LANCZOS).save(os.path.join(out, 'card.webp'), quality=82, method=4)
     return size

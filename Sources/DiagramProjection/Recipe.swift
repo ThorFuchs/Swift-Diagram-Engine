@@ -81,7 +81,6 @@ public struct RecipeBook: Sendable {
     }
 }
 
-#if NATIVE_GRAPHICS
 extension Recipe {
     /// The recipe for an engine that reads the catalogue's contracts itself:
     /// the payload under its selector, unchanged.
@@ -94,24 +93,14 @@ extension Recipe {
 }
 
 extension RecipeBook {
-    /// Charts that can't read the catalogue's payload as it is: the adapter takes
-    /// no images, and the package has other fields for these events and traces.
-    static let withoutPayloadRecipe: Set<String> = ["image-scatter", "ordered-event-timeline", "state-timing-traces"]
-
-    /// Adds the routes to Swift-Chart-Graphics and Swift-Graph-Graphics for
-    /// every type that the catalogue lists for them and has a contract for.
+    /// Adds the routes to Swift-Chart-Graphics and Swift-Graph-Graphics that
+    /// need no recipe file, because the engine takes the contract as it is
+    /// (`catalog/realizations/adapters.tsv`).
     mutating func addPayloadRecipes(from catalog: Catalog) throws {
-        for entry in catalog.realizations {
-            switch entry.engine {
-            case "chart-graphics": break
-            // Networks need a layout engine that this package does not link for them.
-            case "graph-graphics" where entry.type.model == "trees": break
-            default: continue
-            }
-            for specimen in catalog.specimens(for: entry.type) where !Self.withoutPayloadRecipe.contains(specimen.id) {
+        for entry in catalog.realizations where entry.route == .recipe && ["chart-graphics", "graph-graphics"].contains(entry.engine) {
+            for specimen in catalog.specimens(for: entry.type) where recipe(specimen: specimen.id, engine: entry.engine) == nil {
                 add(try Recipe(payloadOf: specimen, engine: entry.engine))
             }
         }
     }
 }
-#endif

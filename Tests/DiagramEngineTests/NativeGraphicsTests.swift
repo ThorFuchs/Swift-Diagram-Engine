@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Built only with the unreleased native packages, see Scripts/CI/native-candidate.py.
-#if NATIVE_GRAPHICS && canImport(ChartGraphicsCore) && canImport(GraphGraphicsCore)
+#if canImport(ChartGraphicsCore) && canImport(GraphGraphicsCore)
 import ChartGraphicsCore
 import ChartGraphicsStyles
 import DiagramCatalog
@@ -55,13 +54,14 @@ struct NativeGraphicsTests {
 
     @Test func everyListedChartIsQualifiedAndEveryContractHasARecipe() throws {
         let catalog = projector.catalog
-        let listed = catalog.realizations.filter { $0.engine == "chart-graphics" }.map(\.type)
-        #expect(listed.count == 134)
-        #expect(Set(listed.map(\.description)) == (try ChartGraphicsSource.qualifiedSelectors()))
-        let withContract = listed.flatMap { catalog.specimens(for: $0) }.map(\.id)
-        #expect(Set(Self.specimens("chart-graphics")) == Set(withContract).subtracting(["image-scatter", "ordered-event-timeline", "state-timing-traces"]),
-                "the adapter takes no images, and two contracts differ")
-        #expect(withContract.count == 106)
+        let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
+        // The adapter takes no images, so the catalogue doesn't list the image scatter.
+        #expect(drawn.count == 133)
+        let images = "multivariate-observations/scatter/image-scatter"
+        #expect(Set(drawn.map(\.type.description) + [images]) == (try ChartGraphicsSource.qualifiedSelectors()))
+        let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
+        #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
+        #expect(fromDocuments.count == 105)
         #expect(Self.specimens("graph-graphics").sorted() == ["indented-tree", "mindmap", "radial-node-tree", "tidy-tree"])
     }
 
@@ -98,6 +98,32 @@ struct NativeGraphicsTests {
         #expect(throws: DiagramError.tooLong(limit: ChartGraphicsSource.maximumSourceLength)) {
             try chart(String(repeating: " ", count: ChartGraphicsSource.maximumSourceLength + 1))
         }
+    }
+
+    @Test func aStateLastsUntilTheNextChangeOfItsSignal() async throws {
+        let data = #"[{"signal": "A", "time": 0, "state": "x"}, {"signal": "B", "time": 0, "state": "x"}, {"signal": "A", "time": 5, "state": "y"}]"#
+        func rows(_ context: String) async throws -> DiagramCatalog.JSONValue? {
+            let input = ProjectionInput(selector: ProfileSelector("indexed-series/state-timing/state-timing-traces")!, data: try DiagramCatalog.JSONValue(json: data),
+                                        context: try DiagramCatalog.JSONValue(json: context), theme: ["theme": "editorial"])
+            let request = try await projector.project(input, engine: "chart-graphics").request
+            _ = try ChartGraphicsSource(request)
+            return try DiagramCatalog.JSONValue(json: request.source)["data"]
+        }
+        #expect(try await rows(#"{"unit": "s", "end": 8}"#) == DiagramCatalog.JSONValue(json: """
+            [{"trace": "A", "start": 0, "end": 5, "state": "x"}, {"trace": "A", "start": 5, "end": 8, "state": "y"},
+             {"trace": "B", "start": 0, "end": 8, "state": "x"}]
+            """))
+        // Without an end the drawing stops at the last change, whose state has no length.
+        #expect(try await rows(#"{"unit": "s"}"#) == DiagramCatalog.JSONValue(json: """
+            [{"trace": "A", "start": 0, "end": 5, "state": "x"}, {"trace": "B", "start": 0, "end": 5, "state": "x"}]
+            """))
+    }
+
+    @Test func eventsOfAPeriodShareItsPlace() async throws {
+        let request = try await project("ordered-event-timeline", "chart-graphics")
+        let rows = try #require(try DiagramCatalog.JSONValue(json: request.source)["data"]?.arrayValue)
+        #expect(rows.compactMap { $0["index"]?.numberValue } == [1, 2, 2, 3, 4, 5])
+        #expect(rows[2]["label"]?.stringValue == "2003: First concert")
     }
 
     // MARK: - Trees

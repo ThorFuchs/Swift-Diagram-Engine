@@ -1,0 +1,27 @@
+{
+ "selector": "sample-populations/dot/ordinal-strip-plot",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "early",
+   "value": 2
+  },
+  {
+   "category": "early",
+   "value": 3
+  },
+  {
+   "category": "later",
+   "value": 5
+  },
+  {
+   "category": "later",
+   "value": 7
+  }
+ ],
+ "parameters": {
+  "dotRadius": 3
+ }
+}

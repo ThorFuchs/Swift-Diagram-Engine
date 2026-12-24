@@ -1,0 +1,31 @@
+{
+ "selector": "keyed-measures/dot/category-range-comparison",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "A",
+   "measure": "X",
+   "value": 4
+  },
+  {
+   "category": "A",
+   "measure": "Y",
+   "value": 7
+  },
+  {
+   "category": "B",
+   "measure": "X",
+   "value": 8
+  },
+  {
+   "category": "B",
+   "measure": "Y",
+   "value": 5
+  }
+ ],
+ "parameters": {
+  "dotRadius": 5
+ }
+}

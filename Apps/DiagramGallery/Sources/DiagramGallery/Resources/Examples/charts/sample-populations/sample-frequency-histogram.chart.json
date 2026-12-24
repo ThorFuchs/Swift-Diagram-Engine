@@ -1,0 +1,51 @@
+{
+ "selector": "sample-populations/histogram/sample-frequency-histogram",
+ "context": {
+  "binClosure": "left-closed-right-open-last-closed",
+  "unit": "ms"
+ },
+ "data": [
+  {
+   "value": 5
+  },
+  {
+   "value": 9
+  },
+  {
+   "value": 12
+  },
+  {
+   "value": 17
+  },
+  {
+   "value": 18
+  },
+  {
+   "value": 21
+  },
+  {
+   "value": 24
+  },
+  {
+   "value": 24
+  },
+  {
+   "value": 26
+  },
+  {
+   "value": 29
+  },
+  {
+   "value": 35
+  }
+ ],
+ "parameters": {
+  "thresholds": [
+   0,
+   10,
+   20,
+   30,
+   40
+  ]
+ }
+}

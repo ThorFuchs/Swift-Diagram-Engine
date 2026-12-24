@@ -18,23 +18,23 @@ engines:
   package: Swift-Chart-Graphics
   repository: ThorFuchs/Swift-Chart-Graphics
   lane: native-specialist
-  lifecycle: implementation-candidate
-  technicalDispatch: not-linked
+  lifecycle: existing-package
+  technicalDispatch: linked-macos-ios
   input: Selector, data, context and parameters in the form of this catalogue’s contracts
   realization: Apple Swift Charts; PDF and images, no SVG
   scope: Quantitative charts on Apple platforms.
-  holds: No release yet, so this package does not link it.
+  holds: At most three categories by colour. The adapter takes no images, so it leaves out the image scatter.
 - id: graph-graphics
   name: Graph Graphics
   package: Swift-Graph-Graphics
   repository: ThorFuchs/Swift-Graph-Graphics
   lane: native-specialist
-  lifecycle: implementation-candidate
-  technicalDispatch: not-linked
-  input: Typed trees and graphs with measured labels
+  lifecycle: existing-package
+  technicalDispatch: linked-macos-ios
+  input: Selector, rows of a tree and their context
   realization: Native Swift layout and scene; SVG on every platform, PDF on Apple platforms
   scope: Trees, mind maps and prepared networks; control flow through Graphviz layout.
-  holds: No release yet, so this package does not link it.
+  holds: The adapter draws trees and mind maps; prepared networks and control flow are not connected.
 updates:
   plot:
     lifecycle: existing-package

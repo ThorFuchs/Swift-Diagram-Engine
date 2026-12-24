@@ -1,0 +1,30 @@
+{
+ "selector": "keyed-measures/dot/point-interval-estimate",
+ "context": {
+  "intervalMeaning": "prepared 95% confidence interval",
+  "unit": "score"
+ },
+ "data": [
+  {
+   "category": "A",
+   "estimate": 7,
+   "lower": 5,
+   "upper": 10
+  },
+  {
+   "category": "B",
+   "estimate": 4,
+   "lower": 1,
+   "upper": 6
+  },
+  {
+   "category": "C",
+   "estimate": 9,
+   "lower": 7,
+   "upper": 12
+  }
+ ],
+ "parameters": {
+  "dotRadius": 5
+ }
+}

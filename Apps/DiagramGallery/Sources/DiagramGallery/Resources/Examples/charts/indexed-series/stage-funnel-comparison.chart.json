@@ -1,0 +1,23 @@
+{
+ "selector": "indexed-series/funnel/stage-funnel-comparison",
+ "context": {
+  "order": [
+   "A",
+   "B"
+  ],
+  "unit": "items"
+ },
+ "data": [
+  {
+   "stage": "A",
+   "target": 13,
+   "value": 12
+  },
+  {
+   "stage": "B",
+   "target": 7,
+   "value": 8
+  }
+ ],
+ "parameters": {}
+}

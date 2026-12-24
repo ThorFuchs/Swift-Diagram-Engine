@@ -1,0 +1,42 @@
+{
+ "selector": "sample-populations/dot/grouped-strip-with-summary",
+ "context": {
+  "summary": "median",
+  "unit": "milliseconds"
+ },
+ "data": [
+  {
+   "group": "Bench A",
+   "sample": "a1",
+   "value": 2
+  },
+  {
+   "group": "Bench A",
+   "sample": "a2",
+   "value": 5
+  },
+  {
+   "group": "Bench A",
+   "sample": "a3",
+   "value": 6
+  },
+  {
+   "group": "Bench B",
+   "sample": "b1",
+   "value": 1
+  },
+  {
+   "group": "Bench B",
+   "sample": "b2",
+   "value": 2
+  },
+  {
+   "group": "Bench B",
+   "sample": "b3",
+   "value": 9
+  }
+ ],
+ "parameters": {
+  "showRange": false
+ }
+}

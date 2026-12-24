@@ -1,0 +1,34 @@
+{
+ "selector": "fields/function-curve/sampled-function-curve",
+ "context": {
+  "functionIdentity": "square",
+  "sampling": "regular step 0.5",
+  "valueUnit": "dimensionless",
+  "xUnit": "dimensionless"
+ },
+ "data": [
+  {
+   "value": 0,
+   "x": 0
+  },
+  {
+   "value": 0.25,
+   "x": 0.5
+  },
+  {
+   "value": 1,
+   "x": 1
+  },
+  {
+   "value": 2.25,
+   "x": 1.5
+  },
+  {
+   "value": 4,
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "showSampleSites": true
+ }
+}

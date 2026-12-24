@@ -1,0 +1,21 @@
+{
+ "selector": "indexed-grids/seat-grid/seat-grid",
+ "context": {
+  "aisles": [
+   2
+  ]
+ },
+ "data": [
+  {
+   "column": 1,
+   "row": 1,
+   "state": "free"
+  },
+  {
+   "column": 3,
+   "row": 1,
+   "state": "taken"
+  }
+ ],
+ "parameters": {}
+}

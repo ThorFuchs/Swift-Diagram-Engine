@@ -1,0 +1,22 @@
+{
+ "selector": "indexed-series/timeline/interval-timeline",
+ "context": {
+  "calendar": "gregorian",
+  "timeZone": "UTC"
+ },
+ "data": [
+  {
+   "end": "2026-01-12",
+   "label": "Survey",
+   "start": "2026-01-02"
+  },
+  {
+   "end": "2026-01-28",
+   "label": "Build",
+   "start": "2026-01-08"
+  }
+ ],
+ "parameters": {
+  "showGrid": true
+ }
+}

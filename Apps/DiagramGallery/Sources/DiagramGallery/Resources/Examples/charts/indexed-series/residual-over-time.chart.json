@@ -1,0 +1,30 @@
+{
+ "selector": "indexed-series/line/residual-over-time",
+ "context": {
+  "model": "declared synthetic reference",
+  "unit": "score"
+ },
+ "data": [
+  {
+   "fitted": 4,
+   "observed": 5,
+   "x": 0
+  },
+  {
+   "fitted": 5,
+   "observed": 4,
+   "x": 1
+  },
+  {
+   "fitted": 7,
+   "observed": 8,
+   "x": 2
+  },
+  {
+   "fitted": 6,
+   "observed": 6,
+   "x": 3
+  }
+ ],
+ "parameters": {}
+}

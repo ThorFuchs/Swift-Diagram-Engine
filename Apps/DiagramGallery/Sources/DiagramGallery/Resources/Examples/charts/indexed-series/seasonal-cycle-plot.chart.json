@@ -1,0 +1,42 @@
+{
+ "selector": "indexed-series/line/seasonal-cycle-plot",
+ "context": {
+  "cycle": "quarters",
+  "period": "year",
+  "seasonOrder": "Q1,Q2,Q3",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "period": 1,
+   "season": "Q1",
+   "value": 3
+  },
+  {
+   "period": 2,
+   "season": "Q1",
+   "value": 5
+  },
+  {
+   "period": 1,
+   "season": "Q2",
+   "value": 8
+  },
+  {
+   "period": 2,
+   "season": "Q2",
+   "value": 7
+  },
+  {
+   "period": 1,
+   "season": "Q3",
+   "value": 5
+  },
+  {
+   "period": 2,
+   "season": "Q3",
+   "value": 6
+  }
+ ],
+ "parameters": {}
+}

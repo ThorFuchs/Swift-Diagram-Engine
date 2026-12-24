@@ -1,0 +1,41 @@
+{
+  "sections": [
+    {
+      "title": "Trees",
+      "symbol": "list.bullet.indent",
+      "examples": [
+        {
+          "file": "orchestra-indented.graph.json",
+          "title": "Orchestra, indented",
+          "summary": "One line per node, with its parts below it."
+        },
+        {
+          "file": "project-folder.graph.json",
+          "title": "Folder of a podcast",
+          "summary": "An indented tree from paths instead of parents."
+        },
+        {
+          "file": "orchestra-tidy.graph.json",
+          "title": "Orchestra",
+          "summary": "The same tree from top to bottom, each parent centred over its parts."
+        },
+        {
+          "file": "animals-radial.graph.json",
+          "title": "Groups of animals",
+          "summary": "A radial tree: the root in the middle, each level on a ring."
+        }
+      ]
+    },
+    {
+      "title": "Mind maps",
+      "symbol": "brain",
+      "examples": [
+        {
+          "file": "island-trip.graph.json",
+          "title": "Island trip",
+          "summary": "Branches of one idea to both sides."
+        }
+      ]
+    }
+  ]
+}

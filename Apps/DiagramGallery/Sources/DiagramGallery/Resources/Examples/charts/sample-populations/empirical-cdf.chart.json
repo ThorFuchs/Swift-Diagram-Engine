@@ -1,0 +1,38 @@
+{
+ "selector": "sample-populations/histogram/empirical-cdf",
+ "context": {
+  "unit": "declared sample unit",
+  "weightPolicy": "one row one observation"
+ },
+ "data": [
+  {
+   "group": "A",
+   "value": 1
+  },
+  {
+   "group": "A",
+   "value": 1
+  },
+  {
+   "group": "A",
+   "value": 3
+  },
+  {
+   "group": "A",
+   "value": 5
+  },
+  {
+   "group": "B",
+   "value": 2
+  },
+  {
+   "group": "B",
+   "value": 4
+  },
+  {
+   "group": "B",
+   "value": 6
+  }
+ ],
+ "parameters": {}
+}

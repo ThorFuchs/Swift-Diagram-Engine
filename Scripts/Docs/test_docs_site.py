@@ -325,6 +325,12 @@ class Sheets(unittest.TestCase):
                 self.assertEqual(picture.size, size)
                 self.assertAlmostEqual(picture.convert('RGB').getpixel((9, 9))[0], index * 10, delta=8)
 
+    def test_a_sheet_with_few_rows_gives_a_card_too(self):
+        from PIL import Image
+        sheets.cut(self.sheet(5), 5, self.dir / 'out')
+        with Image.open(self.dir / 'out/card.webp') as card:
+            self.assertEqual(card.size, sheets.CARD_SIZE)
+
     def test_sheet_for_another_catalogue_or_with_an_empty_field_fails(self):
         with self.assertRaisesRegex(sheets.SheetError, '17 examples need'):
             sheets.cut(self.sheet(14), 17, self.dir / 'a')

@@ -26,6 +26,8 @@ takes, so a change to the engine shows up here at once.
 | Colour | [Swift-Color-Graphics](https://github.com/ThorFuchs/Swift-Color-Graphics) | Colour request JSON |
 | Typography | [Swift-Typography-Graphics](https://github.com/ThorFuchs/Swift-Typography-Graphics) | Specimen request JSON |
 | Maps | [Swift-Cartography](https://github.com/ThorFuchs/Swift-Cartography) | Map request JSON |
+| Swift Charts | [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) | Chart JSON: type, data, context, parameters |
+| Trees | [Swift-Graph-Graphics](https://github.com/ThorFuchs/Swift-Graph-Graphics) | Tree JSON: type, rows with a parent or a path |
 
 ## What it does
 
@@ -200,6 +202,10 @@ writes the gallery's manifests:
 - Swift-Cartography 0.4.0: the map declarations of SC05 to SC09 and the
   engine's own `*.map.json` examples, with route inputs merged into the
   document, in five sections (35 maps).
+- Swift-Chart-Graphics 0.1.0: the contract example of each of its 133 charts
+  that need no picture.
+
+The five trees for Swift-Graph-Graphics are written for the gallery.
 
 Swift-Temporal-Graphics 0.1.0 ships one example per profile for six of its ten
 profiles; the gallery adds documents for the other four (multi-month,

@@ -1,0 +1,41 @@
+{
+ "selector": "indexed-series/area/overlapping-area-series",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "series": "A",
+   "value": 3,
+   "x": 0
+  },
+  {
+   "series": "A",
+   "value": 7,
+   "x": 1
+  },
+  {
+   "series": "A",
+   "value": 5,
+   "x": 2
+  },
+  {
+   "series": "B",
+   "value": 5,
+   "x": 0
+  },
+  {
+   "series": "B",
+   "value": 3,
+   "x": 1
+  },
+  {
+   "series": "B",
+   "value": 6,
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "opacity": 0.38
+ }
+}

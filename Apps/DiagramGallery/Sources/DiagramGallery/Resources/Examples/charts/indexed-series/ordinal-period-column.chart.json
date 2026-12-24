@@ -1,0 +1,25 @@
+{
+ "selector": "indexed-series/bar/ordinal-period-column",
+ "context": {
+  "periodMeaning": "named periods",
+  "periodOrder": "Jan,Feb,Mar",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "period": "Jan",
+   "value": 9
+  },
+  {
+   "period": "Feb",
+   "value": 13
+  },
+  {
+   "period": "Mar",
+   "value": 11
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

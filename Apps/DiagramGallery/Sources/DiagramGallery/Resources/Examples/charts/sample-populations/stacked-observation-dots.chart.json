@@ -1,0 +1,27 @@
+{
+ "selector": "sample-populations/unit/stacked-observation-dots",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "bin": "2",
+   "level": 0
+  },
+  {
+   "bin": "2",
+   "level": 1
+  },
+  {
+   "bin": "3",
+   "level": 0
+  },
+  {
+   "bin": "4",
+   "level": 0
+  }
+ ],
+ "parameters": {
+  "dotRadius": 5
+ }
+}

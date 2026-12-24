@@ -11,7 +11,7 @@ import DiagramProjection
 /// the engine's standard registry, the same path every other host takes.
 /// ``available`` lists the engines this build links.
 public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable, Codable {
-    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal, color, typography, map
+    case mermaid, plantuml, graphviz, vegalite, echarts, antv, plot, composition, temporal, color, typography, map, charts, trees
 
     public var id: Self { self }
 
@@ -35,6 +35,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: DiagramLanguage(id: "color")!
         case .typography: DiagramLanguage(id: "typography")!
         case .map: DiagramLanguage(id: "map")!
+        case .charts: DiagramLanguage(id: "swift-charts")!
+        case .trees: DiagramLanguage(id: "graph")!
         }
     }
 
@@ -64,6 +66,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: "Colour"
         case .typography: "Typography"
         case .map: "Maps"
+        case .charts: "Swift Charts"
+        case .trees: "Trees"
         }
     }
 
@@ -82,6 +86,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: "Swatches, palettes, contrast and theme matrices, from a JSON colour request."
         case .typography: "Pangrams, type scales, code charts and glyph anatomy of exact Swift-Fonts faces, from a JSON specimen request."
         case .map: "World, country and regional maps on Natural Earth, from a JSON map request."
+        case .charts: "Quantitative charts drawn natively with Swift Charts, from rows in a JSON document."
+        case .trees: "Trees and mind maps placed natively, from rows with a parent."
         }
     }
 
@@ -100,6 +106,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: "Swift-Color-Graphics"
         case .typography: "Swift-Typography-Graphics"
         case .map: "Swift-Cartography"
+        case .charts: "Swift-Chart-Graphics"
+        case .trees: "Swift-Graph-Graphics"
         }
     }
 
@@ -118,6 +126,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: "paintpalette"
         case .typography: "textformat"
         case .map: "map"
+        case .charts: "chart.bar"
+        case .trees: "list.bullet.indent"
         }
     }
 
@@ -136,6 +146,8 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: .mint
         case .typography: .teal
         case .map: .cyan
+        case .charts: .blue
+        case .trees: .green
         }
     }
 
@@ -145,7 +157,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mermaid"
         case .plantuml: "plantuml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .typography, .map: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .typography, .map, .charts, .trees: "json"
         }
     }
 
@@ -155,7 +167,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .mermaid: "mmd"
         case .plantuml: "puml"
         case .graphviz: "dot"
-        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .typography, .map: "json"
+        case .vegalite, .echarts, .antv, .plot, .composition, .temporal, .color, .typography, .map, .charts, .trees: "json"
         }
     }
 
@@ -305,6 +317,29 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
               "frame": {"width": 480, "height": 480}
             }
             """
+        case .charts:
+            """
+            {
+              "selector": "keyed-measures/bar/vertical-category-column",
+              "data": [
+                {"category": "North", "value": 12},
+                {"category": "South", "value": 18}
+              ],
+              "context": {"unit": "hours", "categoryOrder": ["North", "South"]}
+            }
+            """
+        case .trees:
+            """
+            {
+              "selector": "trees/mindmap/mindmap",
+              "data": [
+                {"node": "Garden"},
+                {"node": "Plants", "parent": "Garden"},
+                {"node": "Tools", "parent": "Garden"},
+                {"node": "Tomatoes", "parent": "Plants"}
+              ]
+            }
+            """
         }
     }
 
@@ -326,6 +361,10 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
             candidates = [.typography]
         } else if lower.hasSuffix(".map.json") {
             candidates = [.map]
+        } else if lower.hasSuffix(".chart.json") {
+            candidates = [.charts]
+        } else if lower.hasSuffix(".graph.json") {
+            candidates = [.trees]
         } else {
             switch (lower as NSString).pathExtension {
             case "mmd", "mermaid": candidates = [.mermaid]
@@ -338,8 +377,13 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         return candidates.first(where: \.isAvailable)
     }
 
-    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal, colour, typography and map specifications apart.
+    /// Tells Vega-Lite, ECharts, G2, Plot, composition, temporal, colour, typography, map, chart and tree specifications apart.
     static func jsonEngine(_ source: String) -> GalleryEngine {
+        // Both name a type of the catalogue; the trees are the four that Swift-Graph-Graphics places.
+        if source.contains("\"selector\"") && source.contains("\"data\"") {
+            let trees = ["trees/mindmap/mindmap", "trees/tree/indented-tree", "trees/tree/radial-node-tree", "trees/tree/tidy-tree"]
+            return trees.contains { source.contains("\"\($0)\"") } ? .trees : .charts
+        }
         if source.contains("\"profile\"") && source.contains("\"typography.") && source.contains("\"sha256\"") {
             return .typography
         }

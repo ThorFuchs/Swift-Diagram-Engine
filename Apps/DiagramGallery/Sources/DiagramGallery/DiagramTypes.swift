@@ -202,6 +202,8 @@ extension GalleryExample {
         case .color: "color-graphics"
         case .typography: "typography-graphics"
         case .map: "cartography"
+        case .charts: "chart-graphics"
+        case .trees: "graph-graphics"
         case .mermaid, .plantuml, .graphviz, .echarts, .plot: engine.rawValue
         }
     }

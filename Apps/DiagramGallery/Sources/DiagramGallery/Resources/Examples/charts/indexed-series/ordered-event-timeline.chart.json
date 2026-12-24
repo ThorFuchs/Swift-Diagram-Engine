@@ -1,0 +1,17 @@
+{
+ "selector": "indexed-series/timeline/ordered-event-timeline",
+ "context": {
+  "domain": "ordinal"
+ },
+ "data": [
+  {
+   "index": 1,
+   "label": "A"
+  },
+  {
+   "index": 2,
+   "label": "B"
+  }
+ ],
+ "parameters": {}
+}

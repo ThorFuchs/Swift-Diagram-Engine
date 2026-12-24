@@ -1,0 +1,33 @@
+{
+ "selector": "fields/field-raster/categorical-field-raster",
+ "context": {
+  "classification": "nearest sample",
+  "xUnit": "m",
+  "yUnit": "m"
+ },
+ "data": [
+  {
+   "class": "A",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "class": "B",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "class": "A",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "class": "C",
+   "x": 1,
+   "y": 1
+  }
+ ],
+ "parameters": {
+  "showSamples": true
+ }
+}
