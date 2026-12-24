@@ -18,9 +18,10 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "Sources/DiagramGallery/Resources/Examples"
-ENGINES = {"mermaid", "plantuml", "graphviz", "vegalite", "echarts", "antv", "plot", "composition", "temporal", "color", "typography", "map"}
+ENGINES = {"mermaid", "plantuml", "graphviz", "vegalite", "echarts", "antv", "plot", "composition", "temporal", "color", "typography", "map",
+           "charts", "trees"}
 # The examples of these engines are read at the tag the engine package requires.
-NATIVE = {"composition", "color", "map"}
+NATIVE = {"composition", "color", "map", "charts"}
 PACKAGE = (ROOT.parents[5] / "Package.swift").read_text(encoding="utf-8")
 problems = []
 count = 0

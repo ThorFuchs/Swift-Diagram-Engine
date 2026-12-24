@@ -1,0 +1,30 @@
+{
+ "selector": "multivariate-observations/ternary/ternary-composition",
+ "context": {
+  "denominator": "sum of three parts",
+  "partA": "A",
+  "partB": "B",
+  "partC": "C"
+ },
+ "data": [
+  {
+   "a": 0.5,
+   "b": 0.3,
+   "c": 0.2,
+   "id": "M1"
+  },
+  {
+   "a": 0.2,
+   "b": 0.25,
+   "c": 0.55,
+   "id": "M2"
+  },
+  {
+   "a": 0.1,
+   "b": 0.7,
+   "c": 0.2,
+   "id": "M3"
+  }
+ ],
+ "parameters": {}
+}

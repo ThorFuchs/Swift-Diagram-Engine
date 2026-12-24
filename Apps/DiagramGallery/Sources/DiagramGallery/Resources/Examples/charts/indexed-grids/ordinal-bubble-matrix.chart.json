@@ -1,0 +1,26 @@
+{
+ "selector": "indexed-grids/scatter/ordinal-bubble-matrix",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "column": "A",
+   "magnitude": 4,
+   "row": "X"
+  },
+  {
+   "column": "B",
+   "magnitude": 9,
+   "row": "X"
+  },
+  {
+   "column": "A",
+   "magnitude": 16,
+   "row": "Y"
+  }
+ ],
+ "parameters": {
+  "maxRadius": 15
+ }
+}

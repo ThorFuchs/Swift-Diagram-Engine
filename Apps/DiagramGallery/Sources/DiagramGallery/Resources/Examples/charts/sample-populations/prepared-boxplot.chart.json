@@ -1,0 +1,26 @@
+{
+ "selector": "sample-populations/box/prepared-boxplot",
+ "context": {
+  "unit": "ms",
+  "whiskers": "min-max"
+ },
+ "data": [
+  {
+   "group": "A",
+   "high": 8,
+   "low": 1,
+   "median": 4,
+   "q1": 2,
+   "q3": 5
+  },
+  {
+   "group": "B",
+   "high": 9,
+   "low": 2,
+   "median": 4,
+   "q1": 3,
+   "q3": 6
+  }
+ ],
+ "parameters": {}
+}

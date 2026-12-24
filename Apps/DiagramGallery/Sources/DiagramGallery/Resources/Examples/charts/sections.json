@@ -1,0 +1,1255 @@
+{
+  "sections": [
+    {
+      "title": "Values & Keyed Measures",
+      "symbol": "chart.bar",
+      "examples": [
+        {
+          "file": "keyed-measures/diverging-bar.chart.json",
+          "title": "Diverging bar",
+          "summary": "Compare signed departures from an established zero reference.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/diverging-stacked-bar.chart.json",
+          "title": "Diverging stacked bar",
+          "summary": "Compare signed component magnitudes around a shared zero reference.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/faceted-category-column.chart.json",
+          "title": "Faceted category column",
+          "summary": "Compare category magnitude across repeated subgroup panels.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/grouped-column.chart.json",
+          "title": "Grouped column",
+          "summary": "Compare subgroup quantities side by side within each discrete category.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/horizontal-ranked-bar.chart.json",
+          "title": "Horizontal ranked bar",
+          "summary": "Rank discrete categories by comparable magnitudes while keeping category labels legible.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/horizontal-stacked-composition.chart.json",
+          "title": "Horizontal stacked composition",
+          "summary": "Compare absolute additive components and totals along a horizontal axis.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/horizontal-stacked-proportion.chart.json",
+          "title": "Horizontal stacked proportion",
+          "summary": "Compare the relative composition of one or more category totals regardless of their magnitude.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/overlapping-category-bars.chart.json",
+          "title": "Overlapping category bars",
+          "summary": "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/pictorial-magnitude-bar.chart.json",
+          "title": "Pictorial magnitude bar",
+          "summary": "Compare category magnitude by the extent or repetition of pictorial marks.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/population-pyramid.chart.json",
+          "title": "Population pyramid",
+          "summary": "Compare two cohorts across the same ordered strata using mirrored bars.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/stacked-absolute-column.chart.json",
+          "title": "Stacked absolute column",
+          "summary": "Compare additive totals and their component magnitudes across categories.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/stacked-proportion-column.chart.json",
+          "title": "Stacked proportion column",
+          "summary": "Compare the relative composition of separate categories independent of total size.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/vertical-category-column.chart.json",
+          "title": "Vertical category column",
+          "summary": "Compare discrete categories or externally ordered stages on a horizontal domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/target-bullet.chart.json",
+          "title": "Target bullet",
+          "summary": "Compare actual measure with a target and optional reference capacity.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/concentric-ring-composition.chart.json",
+          "title": "Concentric ring composition",
+          "summary": "Compare changing composition across ordered wholes arranged in concentric annular bands.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/radial-part-to-whole.chart.json",
+          "title": "Radial part to whole",
+          "summary": "Compare mutually exclusive shares of one whole using angular proportion.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/category-change-arrow.chart.json",
+          "title": "Category change arrow",
+          "summary": "Compare paired before and after measures across named categories, emphasizing direction of change.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/category-dot.chart.json",
+          "title": "Category dot",
+          "summary": "Compare category values using aligned locations without requiring bar length as an encoding.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/category-range-comparison.chart.json",
+          "title": "Category range comparison",
+          "summary": "Compare multiple named measures per category and show their span without implying statistical uncertainty.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/lollipop-comparison.chart.json",
+          "title": "Lollipop comparison",
+          "summary": "Compare independent category values by endpoint position anchored to zero.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/point-interval-estimate.chart.json",
+          "title": "Point interval estimate",
+          "summary": "Compare point estimates and their asymmetric uncertainty/range intervals across named categories.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/marimekko.chart.json",
+          "title": "Marimekko",
+          "summary": "Compare relative sizes of category populations and composition within them.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/directional-frequency-rose.chart.json",
+          "title": "Directional frequency rose",
+          "summary": "Compare prepared frequencies or weights by direction and optional component.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/radial-rose-area.chart.json",
+          "title": "Radial rose area",
+          "summary": "Compare magnitudes across equally sized angular sectors with area proportional to value.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/prepared-semicircular-seat-map.chart.json",
+          "title": "Prepared semicircular seat map",
+          "summary": "Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/isotype-unit.chart.json",
+          "title": "ISOTYPE unit",
+          "summary": "Show a finite quantity as repeated identical symbols for intuitive counting.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/waffle-composition.chart.json",
+          "title": "Waffle composition",
+          "summary": "Show part-to-whole in an equal-area finite grid of unit cells.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "keyed-measures/count-proportion-unit-strip.chart.json",
+          "title": "Count proportion unit strip",
+          "summary": "Compare total sizes of groups and individually display the qualifying subset within each group.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Samples & Distributions",
+      "symbol": "chart.bar.xaxis",
+      "examples": [
+        {
+          "file": "sample-populations/grouped-sample-boxplot.chart.json",
+          "title": "Grouped sample boxplot",
+          "summary": "Compare location, spread and outliers of quantitative observations across groups.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/prepared-boxplot.chart.json",
+          "title": "Prepared boxplot",
+          "summary": "Compare prepared quartile and whisker summaries, without implying raw-sample computation.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/overlapping-density-curves.chart.json",
+          "title": "Overlapping density curves",
+          "summary": "Compare distribution shapes over a common domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/ridgeline-density.chart.json",
+          "title": "Ridgeline density",
+          "summary": "Compare shapes of many aligned sample distributions as vertically separated density curves.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/violin-density.chart.json",
+          "title": "Violin density",
+          "summary": "Compare distributions through mirrored density estimates and optional summary marks.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/directional-frequency-rose.chart.json",
+          "title": "Directional frequency rose",
+          "summary": "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/grouped-strip-with-summary.chart.json",
+          "title": "Grouped strip with summary",
+          "summary": "Compare individual observations across groups while emphasizing an explicit central summary.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/ordinal-strip-plot.chart.json",
+          "title": "Ordinal strip plot",
+          "summary": "Expose individual quantitative values within ordered categories.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/forest-effect-interval.chart.json",
+          "title": "Forest effect interval",
+          "summary": "Compare effect estimates and stated uncertainty intervals against a no-effect reference.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/mean-error-band.chart.json",
+          "title": "Mean error band",
+          "summary": "Communicate estimated population means and sampling uncertainty over a domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/point-interval-estimate.chart.json",
+          "title": "Point interval estimate",
+          "summary": "Compare point estimates and explicit uncertainty bounds across groups or indexed observations.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/barcode-distribution.chart.json",
+          "title": "Barcode distribution",
+          "summary": "Reveal exact sample locations and local concentrations without choosing bins.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/cumulative-distribution.chart.json",
+          "title": "Cumulative distribution",
+          "summary": "Read fraction or count at or below a threshold.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/empirical-cdf.chart.json",
+          "title": "Empirical CDF",
+          "summary": "Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/overlapping-frequency-histogram.chart.json",
+          "title": "Overlapping frequency histogram",
+          "summary": "Compare distribution shapes across groups on common bin boundaries.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/prebinned-frequency.chart.json",
+          "title": "Prebinned frequency",
+          "summary": "Show frequency over supplied ordered, equally wide measurement bins.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/relative-frequency-histogram.chart.json",
+          "title": "Relative frequency histogram",
+          "summary": "Compare shapes of groups of different sample sizes using within-group probability mass per bin.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/repeated-histograms.chart.json",
+          "title": "Repeated histograms",
+          "summary": "Compare frequency distributions across groups via repetition.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/sample-frequency-histogram.chart.json",
+          "title": "Sample frequency histogram",
+          "summary": "Describe the frequency distribution of raw quantitative samples using explicit bin thresholds.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/stacked-frequency-histogram.chart.json",
+          "title": "Stacked frequency histogram",
+          "summary": "Show overall frequency and category contributions within common bins.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/variable-width-density-histogram.chart.json",
+          "title": "Variable width density histogram",
+          "summary": "Represent probability mass by rectangle area even when interval widths vary.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/empirical-theoretical-density.chart.json",
+          "title": "Empirical theoretical density",
+          "summary": "Compare a prepared observed density with a reference probability model on the same standardized domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/quantile-quantile.chart.json",
+          "title": "Quantile quantile",
+          "summary": "Compare two distributions at matched quantile probabilities.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/rectangular-binned-bubble.chart.json",
+          "title": "Rectangular binned bubble",
+          "summary": "Compare joint numeric-bin frequencies by circle area rather than point-level count or hexagonal bins.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/stacked-observation-dots.chart.json",
+          "title": "Stacked observation dots",
+          "summary": "Show the multiplicity of individual observations by stacking their glyphs.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Paired & Multivariate Observations",
+      "symbol": "chart.dots.scatter",
+      "examples": [
+        {
+          "file": "multivariate-observations/parallel-coordinate-profile.chart.json",
+          "title": "Parallel coordinate profile",
+          "summary": "Compare multivariate records by tracing their values across ordered dimension axes.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/radar-profile.chart.json",
+          "title": "Radar profile",
+          "summary": "Compare normalized profiles across explicitly ordered dimensions arranged around a common center.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/bounded-observation-zones.chart.json",
+          "title": "Bounded observation zones",
+          "summary": "Relate observations to explicit admissible or reference zones.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/diverging-color-scatter.chart.json",
+          "title": "Diverging color scatter",
+          "summary": "Reveal which observations lie above or below a meaningful signed reference.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/faceted-scatter.chart.json",
+          "title": "Faceted scatter",
+          "summary": "Compare paired associations across subgroups.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/grouped-scatter.chart.json",
+          "title": "Grouped scatter",
+          "summary": "Compare quantitative relationships across nominal subgroups.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/polar-position-scatter.chart.json",
+          "title": "Polar position scatter",
+          "summary": "Show paired radial and angular observations in a declared polar domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/proportional-area-bubble.chart.json",
+          "title": "Proportional area bubble",
+          "summary": "Show an independent nonnegative magnitude in addition to two quantitative coordinates.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/quadrant-reference-scatter.chart.json",
+          "title": "Quadrant reference scatter",
+          "summary": "Classify observations by relation to independent x and y reference thresholds.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/text-scatter.chart.json",
+          "title": "Text scatter",
+          "summary": "Locate labeled observations primarily by their paired coordinate values.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/xy-scatter.chart.json",
+          "title": "XY scatter",
+          "summary": "Reveal relationship, clusters and outliers between paired quantitative observations.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/ternary-composition.chart.json",
+          "title": "Ternary composition",
+          "summary": "Compare mixtures of three nonnegative parts constrained to a common total.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "multivariate-observations/paired-displacement-arrows.chart.json",
+          "title": "Paired displacement arrows",
+          "summary": "Compare paired initial and final states with signed direction and displacement.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Indexed Series & Intervals",
+      "symbol": "chart.xyaxis.line",
+      "examples": [
+        {
+          "file": "indexed-series/centered-streamgraph.chart.json",
+          "title": "Centered streamgraph",
+          "summary": "Show additive components over time around a symmetric silhouette rather than a fixed baseline.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/faceted-area-series.chart.json",
+          "title": "Faceted area series",
+          "summary": "Compare area-encoded indexed responses across repeated subgroup panels.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/gapped-area.chart.json",
+          "title": "Gapped area",
+          "summary": "Show magnitude over an ordered domain while preserving explicit missing intervals.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/overlapping-area-series.chart.json",
+          "title": "Overlapping area series",
+          "summary": "Compare magnitudes as separate areas without adding their totals.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/rank-ribbon.chart.json",
+          "title": "Rank ribbon",
+          "summary": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/stacked-absolute-area.chart.json",
+          "title": "Stacked absolute area",
+          "summary": "Show changing total magnitude and additive components across an ordered independent domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/stacked-proportion-area.chart.json",
+          "title": "Stacked proportion area",
+          "summary": "Track changing composition when total magnitude is intentionally factored out.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/zero-baseline-area.chart.json",
+          "title": "Zero baseline area",
+          "summary": "Show the magnitude of an ordered nonnegative series against zero.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/consecutive-period-change.chart.json",
+          "title": "Consecutive period change",
+          "summary": "Compare period magnitudes and annotate changes between observed periods.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/ordinal-period-column.chart.json",
+          "title": "Ordinal period column",
+          "summary": "Compare a measure in equally spaced named periods without encoding elapsed duration.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/radial-seasonal-bars.chart.json",
+          "title": "Radial seasonal bars",
+          "summary": "Compare indexed magnitudes across a cyclical seasonal domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/connected-scatter.chart.json",
+          "title": "Connected scatter",
+          "summary": "Show the path of a bivariate state evolving through an ordered sequence.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/difference-area.chart.json",
+          "title": "Difference area",
+          "summary": "Show where one aligned series is above or below a reference series.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/forecast-interval-bands.chart.json",
+          "title": "Forecast interval bands",
+          "summary": "Compare a forecast trajectory and its stated prediction or uncertainty bounds.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/interval-range-series.chart.json",
+          "title": "Interval range series",
+          "summary": "Show lower and upper response values along an indexed domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/line-with-band.chart.json",
+          "title": "Line with band",
+          "summary": "Reveal central values together with a range or uncertainty envelope.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/directional-line-profile.chart.json",
+          "title": "Directional line profile",
+          "summary": "Show quantitative radial magnitude across true cyclic bearings.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/ohlc-candlestick.chart.json",
+          "title": "OHLC candlestick",
+          "summary": "Compare opening and closing values and full range per ordered trading period.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/renko-price-chart.chart.json",
+          "title": "Renko price chart",
+          "summary": "Expose price changes sampled by fixed price movement instead of clock intervals.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/ordered-stage-funnel.chart.json",
+          "title": "Ordered stage funnel",
+          "summary": "Compare magnitudes across an explicitly ordered sequence of stages.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/stage-funnel-comparison.chart.json",
+          "title": "Stage funnel comparison",
+          "summary": "Compare observed stage values to a reference funnel.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/relative-index-line.chart.json",
+          "title": "Relative index line",
+          "summary": "Compare relative change across series with different starting magnitudes.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/cumulative-sum-line.chart.json",
+          "title": "Cumulative sum line",
+          "summary": "Show accumulated positive or negative increments from a declared starting value.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/faceted-series.chart.json",
+          "title": "Faceted series",
+          "summary": "Compare indexed responses across repeated panels with a common domain convention.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/gapped-line.chart.json",
+          "title": "Gapped line",
+          "summary": "Show an ordered series without implying continuity through missing observations.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/numeric-line.chart.json",
+          "title": "Numeric line",
+          "summary": "Communicate level and trend along a meaningful numeric domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/numeric-multiseries-line.chart.json",
+          "title": "Numeric multiseries line",
+          "summary": "Compare trajectories of multiple series on a shared independent domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/residual-over-time.chart.json",
+          "title": "Residual over time",
+          "summary": "Diagnose signed deviations from an explicit fitted or reference value over ordered observations.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/seasonal-cycle-plot.chart.json",
+          "title": "Seasonal cycle plot",
+          "summary": "Expose recurring seasonal patterns and within-season evolution across repeated periods.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/series-with-reference.chart.json",
+          "title": "Series with reference",
+          "summary": "Compare observed evolution with an independently defined plan or trend.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/weighted-series-path.chart.json",
+          "title": "Weighted series path",
+          "summary": "Trace ordered movement or response while encoding a second measure along the path.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/roc-curve.chart.json",
+          "title": "ROC curve",
+          "summary": "Compare true-positive and false-positive rates over classifier thresholds.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/rank-bump-series.chart.json",
+          "title": "Rank bump series",
+          "summary": "Reveal rank changes across more than two ordered stages while preserving entity identity.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/slope-comparison.chart.json",
+          "title": "Slope comparison",
+          "summary": "Compare change between exactly two ordered states for identifiable entities.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/ranked-bar-sequence.chart.json",
+          "title": "Ranked bar sequence",
+          "summary": "Show rank and magnitude changes across explicitly selected temporal frames.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/ordered-signal-ridgeline.chart.json",
+          "title": "Ordered signal ridgeline",
+          "summary": "Compare repeated measured profiles without interpreting their shapes as probability densities.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/state-timing-traces.chart.json",
+          "title": "State timing traces",
+          "summary": "Compare state transitions and durations across aligned traces.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/diverging-value-stripes.chart.json",
+          "title": "Diverging value stripes",
+          "summary": "Make broad signed trends in an ordered scalar array visible using color rather than length.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/interval-timeline.chart.json",
+          "title": "Interval timeline",
+          "summary": "Show when named events or activities begin and end, including overlaps.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/ordered-event-timeline.chart.json",
+          "title": "Ordered event timeline",
+          "summary": "Locate dated or ordinal events in meaningful order.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/route-time-diagram.chart.json",
+          "title": "Route time diagram",
+          "summary": "Compare travel trajectories versus time along a declared ordered spatial path.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/temporal-period-column.chart.json",
+          "title": "Temporal period column",
+          "summary": "Compare interval-specific magnitudes while retaining their actual time extent.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/waterfall-contributions.chart.json",
+          "title": "Waterfall contributions",
+          "summary": "Explain how signed intermediate contributions reconcile an initial total to a final total.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Indexed Matrices & Grids",
+      "symbol": "square.grid.3x3",
+      "examples": [
+        {
+          "file": "indexed-grids/categorical-heatmap.chart.json",
+          "title": "Categorical heatmap",
+          "summary": "Compare an aggregate over pairs of categorical identities.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/temporal-heatmap.chart.json",
+          "title": "Temporal heatmap",
+          "summary": "Expose periodic variation across time slots and grouped periods.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/matrix-of-views.chart.json",
+          "title": "Matrix of views",
+          "summary": "Compare child charts at indexed row/column intersections.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/continuous-grid-heatmap.chart.json",
+          "title": "Continuous grid heatmap",
+          "summary": "Show values over a grid with explicit numeric cell extent.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/ordinal-bubble-matrix.chart.json",
+          "title": "Ordinal bubble matrix",
+          "summary": "Encode quantities at intersections of two discrete dimensions by glyph area.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/seat-grid.chart.json",
+          "title": "Seat grid",
+          "summary": "Show seat states and spatial adjacency including aisle gaps.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/correlation-matrix.chart.json",
+          "title": "Correlation matrix",
+          "summary": "Expose pairwise signed associations between dimensions of one multivariate dataset.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trees & Hierarchy",
+      "symbol": "square.split.2x2",
+      "examples": [
+        {
+          "file": "trees/prepared-circle-packing.chart.json",
+          "title": "Prepared circle packing",
+          "summary": "Show nested membership and relative leaf weights as packed circles.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/prepared-icicle.chart.json",
+          "title": "Prepared icicle",
+          "summary": "Compare nested weighted hierarchy as consecutive depth bands.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/prepared-treemap.chart.json",
+          "title": "Prepared treemap",
+          "summary": "Reveal nested hierarchy and relative leaf weights using rectangular areas.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/cluster-dendrogram.chart.json",
+          "title": "Cluster dendrogram",
+          "summary": "Show rooted clustering with aligned leaves and branching topology.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Graphs & Relational Networks",
+      "symbol": "point.3.connected.trianglepath.dotted",
+      "examples": [
+        {
+          "file": "graphs/arc-network.chart.json",
+          "title": "Arc network",
+          "summary": "Expose relationships between entities along a fixed linear ordering.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "graphs/positioned-network.chart.json",
+          "title": "Positioned network",
+          "summary": "Expose graph links at externally supplied node positions.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "graphs/prepared-directed-network.chart.json",
+          "title": "Prepared directed network",
+          "summary": "Show the explicitly directed transition relationships between entities.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "graphs/weighted-adjacency-matrix.chart.json",
+          "title": "Weighted adjacency matrix",
+          "summary": "Expose directed relational incidence and edge weights through matrix cells.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "graphs/positioned-routes.chart.json",
+          "title": "Positioned routes",
+          "summary": "Show route topology or transfer points in a supplied schematic frame.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Places & Geography",
+      "symbol": "map",
+      "examples": [
+        {
+          "file": "geography/grid-choropleth.chart.json",
+          "title": "Grid choropleth",
+          "summary": "Compare region attributes with equal-size geographic proxy tiles.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fields, Functions & Geometric Domains",
+      "symbol": "function",
+      "examples": [
+        {
+          "file": "fields/categorical-field-raster.chart.json",
+          "title": "Categorical field raster",
+          "summary": "Show the regions assigned to nominal classes on a sampled domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "fields/sampled-field-raster.chart.json",
+          "title": "Sampled field raster",
+          "summary": "Show spatial variation in a sampled continuous field as a color image.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "fields/sampled-function-curve.chart.json",
+          "title": "Sampled function curve",
+          "summary": "Show behavior of an explicitly identified mathematical function over a sampled one-dimensional domain.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "fields/planar-route-paths.chart.json",
+          "title": "Planar route paths",
+          "summary": "Trace supplied routes through a planar reference frame.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "fields/group-convex-hull.chart.json",
+          "title": "Group convex hull",
+          "summary": "Compare the enclosing convex extents of samples by group.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "fields/tile-grid-map.chart.json",
+          "title": "Tile grid map",
+          "summary": "Compare region values using equally prominent schematic tiles with approximate spatial adjacency.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "fields/vector-field.chart.json",
+          "title": "Vector field",
+          "summary": "Show direction and magnitude of a vector field on a sampled domain.",
+          "size": [
+            640,
+            400
+          ]
+        }
+      ]
+    }
+  ]
+}

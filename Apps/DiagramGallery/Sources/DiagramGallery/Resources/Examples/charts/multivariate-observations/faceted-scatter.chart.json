@@ -1,0 +1,22 @@
+{
+ "selector": "multivariate-observations/scatter/faceted-scatter",
+ "context": {
+  "panels": [
+   "P",
+   "Q"
+  ]
+ },
+ "data": [
+  {
+   "panel": "P",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "panel": "Q",
+   "x": 1,
+   "y": 6
+  }
+ ],
+ "parameters": {}
+}

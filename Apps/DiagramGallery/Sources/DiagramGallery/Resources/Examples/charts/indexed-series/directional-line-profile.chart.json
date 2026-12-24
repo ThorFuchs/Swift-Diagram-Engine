@@ -1,0 +1,27 @@
+{
+ "selector": "indexed-series/directional/directional-line-profile",
+ "context": {
+  "bearingConvention": "north clockwise degrees",
+  "missingPolicy": "no missing values in fixture",
+  "unit": "speed"
+ },
+ "data": [
+  {
+   "bearing": 0,
+   "magnitude": 3
+  },
+  {
+   "bearing": 90,
+   "magnitude": 7
+  },
+  {
+   "bearing": 180,
+   "magnitude": 4
+  },
+  {
+   "bearing": 270,
+   "magnitude": 6
+  }
+ ],
+ "parameters": {}
+}

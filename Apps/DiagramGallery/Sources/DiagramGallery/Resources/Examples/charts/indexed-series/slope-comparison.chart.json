@@ -1,0 +1,32 @@
+{
+ "selector": "indexed-series/rank-change/slope-comparison",
+ "context": {
+  "stageOrder": "before,after",
+  "unit": "score"
+ },
+ "data": [
+  {
+   "entity": "A",
+   "stage": "before",
+   "value": 3
+  },
+  {
+   "entity": "A",
+   "stage": "after",
+   "value": 5
+  },
+  {
+   "entity": "B",
+   "stage": "before",
+   "value": 6
+  },
+  {
+   "entity": "B",
+   "stage": "after",
+   "value": 4
+  }
+ ],
+ "parameters": {
+  "showMarkers": true
+ }
+}

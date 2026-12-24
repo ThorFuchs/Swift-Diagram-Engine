@@ -1,0 +1,44 @@
+{
+ "selector": "trees/tree/cluster-dendrogram",
+ "context": {
+  "branchMeaning": "topological depth",
+  "layout": "aligned-leaf"
+ },
+ "data": [
+  {
+   "child": "A",
+   "parent": "root",
+   "x1": 0,
+   "x2": 1,
+   "y1": 1,
+   "y2": 0.5
+  },
+  {
+   "child": "B",
+   "parent": "root",
+   "x1": 0,
+   "x2": 2,
+   "y1": 1,
+   "y2": 1.5
+  },
+  {
+   "child": "a",
+   "parent": "A",
+   "x1": 1,
+   "x2": 2,
+   "y1": 0.5,
+   "y2": 0
+  },
+  {
+   "child": "b",
+   "parent": "A",
+   "x1": 1,
+   "x2": 2,
+   "y1": 0.5,
+   "y2": 1
+  }
+ ],
+ "parameters": {
+  "showEndpointDots": true
+ }
+}

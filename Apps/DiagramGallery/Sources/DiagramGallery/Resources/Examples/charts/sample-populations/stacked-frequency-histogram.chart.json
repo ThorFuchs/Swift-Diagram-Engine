@@ -1,0 +1,35 @@
+{
+ "selector": "sample-populations/histogram/stacked-frequency-histogram",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "component": "A",
+   "count": 3,
+   "hi": 1,
+   "lo": 0
+  },
+  {
+   "component": "B",
+   "count": 2,
+   "hi": 1,
+   "lo": 0
+  },
+  {
+   "component": "A",
+   "count": 4,
+   "hi": 2,
+   "lo": 1
+  },
+  {
+   "component": "B",
+   "count": 5,
+   "hi": 2,
+   "lo": 1
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

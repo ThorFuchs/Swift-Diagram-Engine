@@ -9,7 +9,7 @@ A renderer is linked only on the platforms its package supports:
 | Renderers | macOS | iOS | visionOS | Linux |
 | --- | --- | --- | --- | --- |
 | Mermaid, Vega-Lite, ECharts, widget markup, composition requests | yes | yes | yes | no |
-| PlantUML, Graphviz, AntV G2, Observable Plot, temporal graphics, colour specimens, typography, maps | yes | yes | no | no |
+| PlantUML, Graphviz, AntV G2, Observable Plot, temporal graphics, colour specimens, typography, maps, Swift Charts, trees | yes | yes | no | no |
 
 *Linked* means that the package builds with the renderer. It does not mean that
 every diagram of that language was tested on that platform. The documentation

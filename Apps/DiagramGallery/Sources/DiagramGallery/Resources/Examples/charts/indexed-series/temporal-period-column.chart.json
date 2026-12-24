@@ -1,0 +1,23 @@
+{
+ "selector": "indexed-series/timeline/temporal-period-column",
+ "context": {
+  "calendar": "gregorian",
+  "timeZone": "UTC",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "end": "2026-02-01",
+   "start": "2026-01-01",
+   "value": 9
+  },
+  {
+   "end": "2026-03-01",
+   "start": "2026-02-01",
+   "value": 13
+  }
+ ],
+ "parameters": {
+  "showZeroRule": true
+ }
+}

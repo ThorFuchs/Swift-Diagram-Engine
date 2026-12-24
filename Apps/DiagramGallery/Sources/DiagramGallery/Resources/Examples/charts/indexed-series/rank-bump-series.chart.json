@@ -1,0 +1,57 @@
+{
+ "selector": "indexed-series/rank-change/rank-bump-series",
+ "context": {
+  "rankPolicy": "unique ranks",
+  "stageOrder": "ascending"
+ },
+ "data": [
+  {
+   "entity": "A",
+   "rank": 1,
+   "stage": 0
+  },
+  {
+   "entity": "B",
+   "rank": 2,
+   "stage": 0
+  },
+  {
+   "entity": "C",
+   "rank": 3,
+   "stage": 0
+  },
+  {
+   "entity": "A",
+   "rank": 2,
+   "stage": 1
+  },
+  {
+   "entity": "B",
+   "rank": 1,
+   "stage": 1
+  },
+  {
+   "entity": "C",
+   "rank": 3,
+   "stage": 1
+  },
+  {
+   "entity": "A",
+   "rank": 3,
+   "stage": 2
+  },
+  {
+   "entity": "B",
+   "rank": 1,
+   "stage": 2
+  },
+  {
+   "entity": "C",
+   "rank": 2,
+   "stage": 2
+  }
+ ],
+ "parameters": {
+  "showMarkers": true
+ }
+}

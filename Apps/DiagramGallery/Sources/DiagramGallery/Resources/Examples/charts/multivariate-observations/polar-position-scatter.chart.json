@@ -1,0 +1,18 @@
+{
+ "selector": "multivariate-observations/scatter/polar-position-scatter",
+ "context": {
+  "direction": "clockwise",
+  "zero": "north"
+ },
+ "data": [
+  {
+   "angle": 45,
+   "radius": 3
+  },
+  {
+   "angle": 315,
+   "radius": 5
+  }
+ ],
+ "parameters": {}
+}

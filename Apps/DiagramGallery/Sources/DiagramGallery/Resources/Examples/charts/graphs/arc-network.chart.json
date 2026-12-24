@@ -1,0 +1,29 @@
+{
+ "selector": "graphs/network/arc-network",
+ "context": {
+  "layout": "ordinal endpoints"
+ },
+ "data": [
+  {
+   "a": 0,
+   "b": 1,
+   "source": "A",
+   "target": "B"
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "source": "A",
+   "target": "D"
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "source": "B",
+   "target": "C"
+  }
+ ],
+ "parameters": {
+  "strokeOpacity": 0.8
+ }
+}

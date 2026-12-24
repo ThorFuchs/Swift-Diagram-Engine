@@ -1,0 +1,27 @@
+{
+ "selector": "sample-populations/histogram/cumulative-distribution",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "fraction": 0,
+   "threshold": 0
+  },
+  {
+   "fraction": 0.25,
+   "threshold": 2
+  },
+  {
+   "fraction": 0.6,
+   "threshold": 4
+  },
+  {
+   "fraction": 1,
+   "threshold": 6
+  }
+ ],
+ "parameters": {
+  "showMarkers": true
+ }
+}

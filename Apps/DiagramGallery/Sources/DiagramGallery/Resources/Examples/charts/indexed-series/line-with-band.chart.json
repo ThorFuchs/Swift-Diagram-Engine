@@ -1,0 +1,30 @@
+{
+ "selector": "indexed-series/difference/line-with-band",
+ "context": {
+  "bandMeaning": "observed min/max",
+  "unit": "score"
+ },
+ "data": [
+  {
+   "center": 4,
+   "lower": 3,
+   "upper": 6,
+   "x": 0
+  },
+  {
+   "center": 5,
+   "lower": 2,
+   "upper": 7,
+   "x": 1
+  },
+  {
+   "center": 6,
+   "lower": 5,
+   "upper": 8,
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "bandOpacity": 0.45
+ }
+}

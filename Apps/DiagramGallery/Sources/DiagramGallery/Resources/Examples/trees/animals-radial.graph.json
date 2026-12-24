@@ -1,0 +1,68 @@
+{
+ "selector": "trees/tree/radial-node-tree",
+ "data": [
+  {
+   "node": "Animals"
+  },
+  {
+   "node": "Vertebrates",
+   "parent": "Animals"
+  },
+  {
+   "node": "Mammals",
+   "parent": "Vertebrates"
+  },
+  {
+   "node": "Whales",
+   "parent": "Mammals"
+  },
+  {
+   "node": "Bats",
+   "parent": "Mammals"
+  },
+  {
+   "node": "Birds",
+   "parent": "Vertebrates"
+  },
+  {
+   "node": "Owls",
+   "parent": "Birds"
+  },
+  {
+   "node": "Swifts",
+   "parent": "Birds"
+  },
+  {
+   "node": "Fish",
+   "parent": "Vertebrates"
+  },
+  {
+   "node": "Invertebrates",
+   "parent": "Animals"
+  },
+  {
+   "node": "Insects",
+   "parent": "Invertebrates"
+  },
+  {
+   "node": "Bees",
+   "parent": "Insects"
+  },
+  {
+   "node": "Beetles",
+   "parent": "Insects"
+  },
+  {
+   "node": "Molluscs",
+   "parent": "Invertebrates"
+  },
+  {
+   "node": "Squid",
+   "parent": "Molluscs"
+  },
+  {
+   "node": "Snails",
+   "parent": "Molluscs"
+  }
+ ]
+}

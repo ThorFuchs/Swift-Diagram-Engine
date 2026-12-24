@@ -1,0 +1,35 @@
+{
+ "selector": "indexed-grids/heatmap-records/temporal-heatmap",
+ "context": {
+  "calendar": "gregorian",
+  "periodMeaning": "ISO week",
+  "slotMeaning": "weekday index",
+  "timeZone": "UTC",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "period": "week-01",
+   "slot": 1,
+   "value": 3
+  },
+  {
+   "period": "week-01",
+   "slot": 2,
+   "value": 4
+  },
+  {
+   "period": "week-02",
+   "slot": 1,
+   "value": 7
+  },
+  {
+   "period": "week-02",
+   "slot": 2,
+   "value": 2
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

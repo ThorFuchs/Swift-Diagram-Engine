@@ -1,0 +1,35 @@
+{
+ "selector": "sample-populations/histogram/overlapping-frequency-histogram",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "count": 4,
+   "group": "A",
+   "hi": 1,
+   "lo": 0
+  },
+  {
+   "count": 2,
+   "group": "B",
+   "hi": 1,
+   "lo": 0
+  },
+  {
+   "count": 2,
+   "group": "A",
+   "hi": 2,
+   "lo": 1
+  },
+  {
+   "count": 5,
+   "group": "B",
+   "hi": 2,
+   "lo": 1
+  }
+ ],
+ "parameters": {
+  "opacity": 0.4
+ }
+}

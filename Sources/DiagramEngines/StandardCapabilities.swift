@@ -14,7 +14,7 @@ extension DiagramRegistry {
         let apple: [DiagramPlatform] = [.macOS, .iOS, .visionOS]
         let rust: [DiagramPlatform] = [.macOS, .iOS]
         func language(_ id: String) -> DiagramLanguage { DiagramLanguage(id: id)! }
-        var capabilities = [
+        return [
             BackendCapability(
                 language: .mermaid, displayName: "Mermaid", package: "Swift-Mermaid", platforms: apple,
                 outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
@@ -81,9 +81,6 @@ extension DiagramRegistry {
                               "Themes come from the document (reference, politicalAtlas); the request's style is not applied and there is no dark drawing.",
                               "The document's frame wins over the request's chart size; without either the map is 800 x 500 pt.",
                               "Sources up to 256 KiB, author inputs included."]),
-        ]
-        #if NATIVE_GRAPHICS
-        capabilities += [
             BackendCapability(
                 language: language("swift-charts"), displayName: "Swift Charts", package: "Swift-Chart-Graphics",
                 platforms: rust, outputs: [.pdf], supportsDarkAppearance: true, sourceFormat: .json,
@@ -99,8 +96,6 @@ extension DiagramRegistry {
                               "The drawing is as large as the tree; the request's chart size is not used.",
                               "A font the system doesn't have is replaced by the system font."]),
         ]
-        #endif
-        return capabilities
     }
 }
 

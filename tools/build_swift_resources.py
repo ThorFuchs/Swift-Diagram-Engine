@@ -42,6 +42,7 @@ SECTIONS = {"projection", "presentation"}
 EXAMPLE_TYPES = ROOT / "catalog/examples/example-types.tsv"
 GALLERY = ROOT / "Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples"
 UNRELEASED = ROOT / "catalog/realizations/unreleased.tsv"
+ADAPTERS = ROOT / "catalog/realizations/adapters.tsv"
 RECIPES = ROOT / "Sources/DiagramProjection/Resources/Recipes"
 COVERAGE = ROOT / "docs/type-coverage.md"
 # The gallery's folder of each engine, and whether the engine's own input
@@ -52,6 +53,7 @@ GALLERY_ENGINES = {
     "vegalite": ("vega-lite", "example"), "color": ("color-graphics", "native"),
     "composition": ("composition-graphics", "native"), "map": ("cartography", "native"),
     "temporal": ("temporal-graphics", "native"), "typography": ("typography-graphics", "native"),
+    "charts": ("chart-graphics", "native"), "trees": ("graph-graphics", "native"),
 }
 # Words of a profile id that aren't written as they stand.
 WORDS = {"uml": "UML", "c4": "C4", "roc": "ROC", "ohlc": "OHLC", "xy": "XY", "ui": "UI", "cdf": "CDF", "upset": "UpSet",
@@ -308,8 +310,8 @@ def build_examples(known: set[str]) -> list[dict]:
 
 
 def build_realizations(taxonomy: dict, specimens: dict, engines: dict) -> dict:
-    """What draws each type today, from the recipes, the gallery's examples
-    and the engines without a release. Nothing here is written by hand."""
+    """What draws each type today, from the recipes, the gallery's examples,
+    the engines that take a contract as it is and those without a release."""
     order = selectors(taxonomy)
     known = set(order)
     examples = build_examples(known)
@@ -324,6 +326,12 @@ def build_realizations(taxonomy: dict, specimens: dict, engines: dict) -> dict:
             key = (example["type"], example["engine"])
             entry = routes.setdefault(key, {"route": kinds[example["engine"]], "examples": 0})
             entry["examples"] += 1
+    contracts = set(selector_of.values())
+    for row in tsv(ADAPTERS):
+        key = (row["type"], row["engine"])
+        if row["type"] not in contracts or routes.get(key, {}).get("route") == "recipe":
+            raise SystemExit(f"adapters.tsv: {row['type']} {row['engine']}")
+        routes[key] = {"examples": 0, **routes.get(key, {}), "route": "recipe"}
     for row in tsv(UNRELEASED):
         if row["type"] not in known or (row["type"], row["engine"]) in routes:
             raise SystemExit(f"unreleased.tsv: {row['type']} {row['engine']}")

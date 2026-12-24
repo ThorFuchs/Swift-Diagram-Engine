@@ -928,7 +928,8 @@ class Site:
 
 
 def number_word(n):
-    words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen']
+    words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+             'fourteen', 'fifteen']
     return words[n] if n < len(words) else str(n)
 
 

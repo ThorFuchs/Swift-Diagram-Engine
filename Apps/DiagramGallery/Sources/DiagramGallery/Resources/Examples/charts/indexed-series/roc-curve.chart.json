@@ -1,0 +1,36 @@
+{
+ "selector": "indexed-series/model-diagnostic/roc-curve",
+ "context": {
+  "population": "synthetic held-out population",
+  "positiveLabel": "positive",
+  "thresholdOrder": "descending"
+ },
+ "data": [
+  {
+   "fpr": 0,
+   "order": 0,
+   "tpr": 0
+  },
+  {
+   "fpr": 0.1,
+   "order": 1,
+   "tpr": 0.55
+  },
+  {
+   "fpr": 0.3,
+   "order": 2,
+   "tpr": 0.8
+  },
+  {
+   "fpr": 0.6,
+   "order": 3,
+   "tpr": 0.92
+  },
+  {
+   "fpr": 1,
+   "order": 4,
+   "tpr": 1
+  }
+ ],
+ "parameters": {}
+}

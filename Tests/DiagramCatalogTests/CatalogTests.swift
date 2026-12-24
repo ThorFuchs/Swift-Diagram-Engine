@@ -59,10 +59,10 @@ private let bundled = Result { try Catalog.bundled() }
             #expect(catalog.examples(of: entry.type).filter { $0.engine == entry.engine }.count == entry.examples, "\(entry)")
             if entry.route == .recipe { #expect(!catalog.specimens(for: entry.type).isEmpty, "\(entry)") }
         }
-        #expect(catalog.examples.count >= 1084 && Set(catalog.examples.map(\.path)).count == catalog.examples.count)
+        #expect(catalog.examples.count >= 1222 && Set(catalog.examples.map(\.path)).count == catalog.examples.count)
         #expect(catalog.examples.allSatisfy { ($0.type == nil) != ($0.note == nil) })
         let grouped = try #require(ProfileSelector("keyed-measures/bar/grouped-column"))
-        #expect(catalog.realizations(of: grouped).filter { $0.route == .recipe }.map(\.engine) == ["plot", "vega-lite", "echarts"])
+        #expect(catalog.realizations(of: grouped).filter { $0.route == .recipe }.map(\.engine) == ["plot", "vega-lite", "echarts", "chart-graphics"])
         #expect(catalog.profile(grouped)?.name == "Grouped column")
     }
 
@@ -136,13 +136,8 @@ private let bundled = Result { try Catalog.bundled() }
         let plot = try #require(DiagramLanguage(id: "observable-plot"))
         #expect(catalog.engine(for: plot)?.id == "plot")
         // Likewise the typography language comes from Swift-Typography-Graphics.
-        #if NATIVE_GRAPHICS
         #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 8)
         #expect(catalog.engines.allSatisfy { $0.language != nil })
-        #else
-        #expect(catalog.engines.compactMap(\.language).count == DiagramLanguage.known.count + 6)
-        #expect(Set(catalog.engines.filter { $0.language == nil }.map(\.id)) == ["chart-graphics", "graph-graphics"], "no release yet")
-        #endif
         #expect(catalog.engine(for: DiagramLanguage(id: "temporal")!)?.id == "temporal-graphics")
     }
 

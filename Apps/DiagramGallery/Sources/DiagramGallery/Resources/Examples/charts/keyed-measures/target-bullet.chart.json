@@ -1,0 +1,23 @@
+{
+ "selector": "keyed-measures/bullet/target-bullet",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "actual": 61,
+   "capacity": 100,
+   "category": "Intake",
+   "target": 75
+  },
+  {
+   "actual": 82,
+   "capacity": 100,
+   "category": "Review",
+   "target": 80
+  }
+ ],
+ "parameters": {
+  "showCapacity": true
+ }
+}

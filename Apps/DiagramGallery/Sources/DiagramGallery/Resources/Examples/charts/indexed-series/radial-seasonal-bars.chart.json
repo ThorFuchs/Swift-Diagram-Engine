@@ -1,0 +1,27 @@
+{
+ "selector": "indexed-series/bar/radial-seasonal-bars",
+ "context": {
+  "cycle": 4,
+  "firstPhase": 1,
+  "unit": "items"
+ },
+ "data": [
+  {
+   "phase": 1,
+   "value": 2
+  },
+  {
+   "phase": 2,
+   "value": 4
+  },
+  {
+   "phase": 3,
+   "value": 3
+  },
+  {
+   "phase": 4,
+   "value": 1
+  }
+ ],
+ "parameters": {}
+}

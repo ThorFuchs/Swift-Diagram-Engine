@@ -1,0 +1,21 @@
+{
+ "selector": "fields/tile-map/tile-grid-map",
+ "context": {
+  "unit": "items"
+ },
+ "data": [
+  {
+   "column": 1,
+   "region": "A",
+   "row": 1,
+   "value": 4
+  },
+  {
+   "column": 2,
+   "region": "B",
+   "row": 1,
+   "value": 9
+  }
+ ],
+ "parameters": {}
+}

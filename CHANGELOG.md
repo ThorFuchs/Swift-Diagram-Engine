@@ -51,17 +51,16 @@
 - Sixteen more take data (17 recipes): Gantt schedule, two timelines, state
   timing, commit history, C4 deployment, ArchiMate, block layout, agent
   workflow, Chen's entity relationship, port networks, linked data structures,
-  Cynefin, Wardley map, Venn diagram and tournament bracket. With them, 79
-  types do.
+  Cynefin, Wardley map, Venn diagram and tournament bracket.
 - Recipes for text languages have the filters `mermaid_text`, `mermaid_c4_text`,
   `plantuml_text` and `dot_string`, which keep names from being read as syntax, and `alias`,
   `endpoints` and `outline` for ids, links and trees.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
-- Adapters for Swift-Chart-Graphics (`swift-charts`, 134 chart types) and
-  Swift-Graph-Graphics (`graph`: indented, tidy and radial trees, mind maps).
-  Neither package has a release, so they are not registered yet:
-  `Scripts/CI/native-candidate.py` builds and tests them in a copy with fixed
-  revisions, and the shipping manifest does not change.
+- Swift-Chart-Graphics 0.1 (`swift-charts`, 133 chart types) and
+  Swift-Graph-Graphics 0.1 (`graph`: indented, tidy and radial trees, mind maps)
+  are linked on macOS and iOS. 105 of the charts and all four trees draw from a
+  document, so 175 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
+  takes exactly that version.
 
 ## 0.7.0 — 2026-12-23
 

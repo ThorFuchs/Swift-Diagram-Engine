@@ -1,0 +1,32 @@
+{
+ "selector": "indexed-series/financial/renko-price-chart",
+ "context": {
+  "brickSize": "2",
+  "priceBasis": "prepared synthetic price",
+  "reversalRule": "one-brick illustration",
+  "unit": "currency units"
+ },
+ "data": [
+  {
+   "brick": 0,
+   "close": 12,
+   "open": 10
+  },
+  {
+   "brick": 1,
+   "close": 14,
+   "open": 12
+  },
+  {
+   "brick": 2,
+   "close": 12,
+   "open": 14
+  },
+  {
+   "brick": 3,
+   "close": 10,
+   "open": 12
+  }
+ ],
+ "parameters": {}
+}

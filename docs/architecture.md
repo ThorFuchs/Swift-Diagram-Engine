@@ -56,7 +56,7 @@ derives it from the recipes, the gallery's examples and
 | `catalog/specimens/` | the contracts: schemas and an example per type |
 | `catalog/input-roles/` | what each field and parameter means |
 | `catalog/examples/` | which type each gallery example shows |
-| `catalog/realizations/` | what packages without a release draw |
+| `catalog/realizations/` | what engines draw from a contract as it is, and what packages without a release draw |
 
 `python3 tools/build_swift_resources.py` writes the resources of `DiagramCatalog`
 and the coverage page; `--check` fails when they are stale.
@@ -69,4 +69,5 @@ and the coverage page; `--check` fails when they are stale.
 - **A type**: add it to an overlay, never to the frozen base.
 - **A released package**: link its adapter, give it a language in
   `Engine+DiagramLanguage.swift` and remove its lines from
-  `catalog/realizations/unreleased.tsv`.
+  `catalog/realizations/unreleased.tsv`; if it takes the contracts as they are, add
+  them to `adapters.tsv`.

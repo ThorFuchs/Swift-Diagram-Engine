@@ -1,0 +1,39 @@
+{
+ "selector": "keyed-measures/bar/grouped-column",
+ "context": {
+  "categoryOrder": [
+   "North",
+   "South"
+  ],
+  "segmentOrder": [
+   "Direct",
+   "Partner"
+  ],
+  "unit": "count"
+ },
+ "data": [
+  {
+   "category": "North",
+   "segment": "Direct",
+   "value": 14
+  },
+  {
+   "category": "North",
+   "segment": "Partner",
+   "value": 9
+  },
+  {
+   "category": "South",
+   "segment": "Direct",
+   "value": 11
+  },
+  {
+   "category": "South",
+   "segment": "Partner",
+   "value": 17
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

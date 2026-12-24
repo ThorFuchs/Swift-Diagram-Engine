@@ -1,0 +1,43 @@
+{
+ "selector": "indexed-series/timeline/route-time-diagram",
+ "context": {
+  "distanceUnit": "km",
+  "routeIdentity": "synthetic route A",
+  "timeUnit": "minutes"
+ },
+ "data": [
+  {
+   "distance": 0,
+   "minute": 0,
+   "trip": "A"
+  },
+  {
+   "distance": 10,
+   "minute": 15,
+   "trip": "A"
+  },
+  {
+   "distance": 20,
+   "minute": 30,
+   "trip": "A"
+  },
+  {
+   "distance": 0,
+   "minute": 5,
+   "trip": "B"
+  },
+  {
+   "distance": 10,
+   "minute": 20,
+   "trip": "B"
+  },
+  {
+   "distance": 20,
+   "minute": 35,
+   "trip": "B"
+  }
+ ],
+ "parameters": {
+  "showStops": true
+ }
+}

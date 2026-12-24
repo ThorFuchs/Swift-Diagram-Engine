@@ -1,0 +1,28 @@
+{
+ "selector": "indexed-series/line/cumulative-sum-line",
+ "context": {
+  "initialTotal": "0",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "delta": 5,
+   "step": 0
+  },
+  {
+   "delta": -2,
+   "step": 1
+  },
+  {
+   "delta": 6,
+   "step": 2
+  },
+  {
+   "delta": -1,
+   "step": 3
+  }
+ ],
+ "parameters": {
+  "showMarkers": true
+ }
+}

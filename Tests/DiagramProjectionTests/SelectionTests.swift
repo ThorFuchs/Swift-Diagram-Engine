@@ -222,11 +222,7 @@ enum SalesFixture {
 
     @Test func routesSeparateRecipesFromLocalRendering() throws {
         let (g, _) = select(try SalesFixture.dataset())
-        #if NATIVE_GRAPHICS
         #expect(g.routes.map(\.engine) == ["chart-graphics", "echarts", "plot", "vega-lite"])
-        #else
-        #expect(g.routes.map(\.engine) == ["echarts", "plot", "vega-lite"])
-        #endif
         #expect(g.routes.allSatisfy { !$0.rendering.isRenderable }, "no runtime: source only")
         let support = RenderSupport([
             .vegaLite: .renderable(engineVersion: "test", outputs: [.pdf, .svg]),

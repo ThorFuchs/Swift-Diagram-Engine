@@ -1,0 +1,22 @@
+{
+ "selector": "multivariate-observations/scatter/text-scatter",
+ "context": {
+  "axisUnits": [
+   "s",
+   "m"
+  ]
+ },
+ "data": [
+  {
+   "label": "A",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "label": "B",
+   "x": 2,
+   "y": 2
+  }
+ ],
+ "parameters": {}
+}

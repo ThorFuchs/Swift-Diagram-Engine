@@ -4,15 +4,17 @@
 
 - A second entrance: the switch at the top of the sidebar chooses between the
   engines and the diagram types. Models open to their families; a family lists
-  its types with the examples of every engine. All 1,084 examples are in both.
+  its types with the examples of every engine. All 1,222 examples are in both.
 - A type's page shows the drawing of each engine side by side, and its diagram
   document in four cards: data, projection, presentation and style. A type that
   isn't drawn yet says what is missing. The page replaces *Projections*.
 
+- Two engines more: Swift Charts with the 133 charts of Swift-Chart-Graphics
+  0.1.0, and Trees with five trees and mind maps by Swift-Graph-Graphics.
 - Composition shows all 87 originals of Swift-Composition-Graphics 0.3.0 in 29
   design profiles, from 54 in 18: pictures, figure grids, profile sheets,
   dashboards and freeform boards are new. The gallery hands the two sample
-  pictures to the engine. 1,084 examples in all.
+  pictures to the engine.
 - Overview images: `swift run diagram-gallery-overview` writes one JPEG per
   engine with every example of its catalogue. CI keeps them as the artifact
   `engine-overviews`.

@@ -1,0 +1,18 @@
+{
+ "selector": "keyed-measures/bar/pictorial-magnitude-bar",
+ "context": {
+  "symbol": "circle",
+  "unit": "items"
+ },
+ "data": [
+  {
+   "category": "A",
+   "value": 4
+  },
+  {
+   "category": "B",
+   "value": 6
+  }
+ ],
+ "parameters": {}
+}

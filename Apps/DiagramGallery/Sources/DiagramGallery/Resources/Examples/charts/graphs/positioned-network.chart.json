@@ -1,0 +1,33 @@
+{
+ "selector": "graphs/network/positioned-network",
+ "context": {
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0,
+    "y": 0
+   },
+   {
+    "id": "b",
+    "x": 1,
+    "y": 1
+   },
+   {
+    "id": "c",
+    "x": 2,
+    "y": 0
+   }
+  ]
+ },
+ "data": [
+  {
+   "source": "a",
+   "target": "b"
+  },
+  {
+   "source": "b",
+   "target": "c"
+  }
+ ],
+ "parameters": {}
+}

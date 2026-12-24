@@ -1,0 +1,28 @@
+{
+ "selector": "keyed-measures/bar/vertical-category-column",
+ "context": {
+  "categoryOrder": [
+   "Research",
+   "Design",
+   "Delivery"
+  ],
+  "unit": "count"
+ },
+ "data": [
+  {
+   "category": "Research",
+   "value": 27
+  },
+  {
+   "category": "Design",
+   "value": 18
+  },
+  {
+   "category": "Delivery",
+   "value": 34
+  }
+ ],
+ "parameters": {
+  "order": "input"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "selector": "sample-populations/estimate-interval/mean-error-band",
+ "context": {
+  "interval": "mean-confidence",
+  "level": 0.95,
+  "reference": 0,
+  "unit": "ms"
+ },
+ "data": [
+  {
+   "estimate": 2,
+   "lower": 1,
+   "upper": 3,
+   "x": 1
+  },
+  {
+   "estimate": 4,
+   "lower": 2,
+   "upper": 5,
+   "x": 2
+  }
+ ],
+ "parameters": {}
+}

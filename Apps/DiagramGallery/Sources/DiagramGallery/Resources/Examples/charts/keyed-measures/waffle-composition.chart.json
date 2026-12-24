@@ -1,0 +1,32 @@
+{
+ "selector": "keyed-measures/unit/waffle-composition",
+ "context": {
+  "allocation": "four equal units",
+  "rounding": "largest remainder with stable order"
+ },
+ "data": [
+  {
+   "column": 0,
+   "component": "A",
+   "row": 0
+  },
+  {
+   "column": 1,
+   "component": "A",
+   "row": 0
+  },
+  {
+   "column": 0,
+   "component": "A",
+   "row": 1
+  },
+  {
+   "column": 1,
+   "component": "B",
+   "row": 1
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

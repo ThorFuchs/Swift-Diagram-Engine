@@ -94,9 +94,7 @@ public struct Projector: Sendable {
     public static func bundled() throws -> Projector {
         let catalog = try Catalog.bundled()
         var recipes = try RecipeBook.bundled()
-        #if NATIVE_GRAPHICS
         try recipes.addPayloadRecipes(from: catalog)
-        #endif
         return try Projector(catalog: catalog, recipes: recipes, resolver: .candidate(), bindings: .candidate())
     }
 

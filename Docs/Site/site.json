@@ -34,7 +34,9 @@
     {"id": "temporal", "language": "temporal", "title": "Temporal", "text": "Calendars for a day, a week, a month, a quarter or a year."},
     {"id": "color", "language": "color", "title": "Colour", "text": "Swatches, palettes, contrast and theme matrices."},
     {"id": "typography", "language": "typography", "title": "Typography", "text": "Alphabets, type scales, code charts and glyph anatomy of exact font faces."},
-    {"id": "map", "language": "map", "title": "Maps", "text": "World, country and regional maps on Natural Earth data."}
+    {"id": "map", "language": "map", "title": "Maps", "text": "World, country and regional maps on Natural Earth data."},
+    {"id": "charts", "language": "swift-charts", "title": "Swift Charts", "text": "Quantitative charts from rows, drawn natively with Swift Charts."},
+    {"id": "trees", "language": "graph", "title": "Trees", "text": "Trees and mind maps from rows with a parent, placed natively."}
   ],
   "quickStart": {
     "package": "Examples/QuickStart",

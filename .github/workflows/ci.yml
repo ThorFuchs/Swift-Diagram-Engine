@@ -62,6 +62,8 @@ jobs:
           printf 'flowchart LR\n  A --> B\n' > /tmp/flow.mmd
           $CLI render /tmp/flow.mmd --format svg --output evidence-out/cli-flow.svg
           $CLI project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight --output evidence-out/cli-grouped-column.pdf
+          $CLI project keyed-measures/bar/grouped-column --engine chart-graphics --theme midnight --output evidence-out/cli-native-chart.pdf
+          $CLI project trees/tree/tidy-tree --engine graph-graphics --theme editorial --output evidence-out/cli-native-tree.pdf
           F=Tests/DiagramProjectionTests/Fixtures/sales-by-channel
           $CLI select --data $F/data.json --context $F/context.json --additive yes \
             --profile keyed-measures/bar/grouped-column,keyed-measures/bar/stacked-absolute-column | tee evidence-out/cli-select.txt
@@ -159,66 +161,6 @@ jobs:
         with:
           name: evidence-linux
           path: evidence-out
-
-  # Swift-Chart-Graphics and Swift-Graph-Graphics have no release. A copy with
-  # fixed revisions builds and tests their adapters; Package.swift stays as it is.
-  native-candidate-linux:
-    name: Unreleased native packages / Linux
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Install Swift 6.4.2
-        run: |
-          curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
-          echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
-      - name: Native font backends (Swift-Typography on Linux)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
-      - run: Scripts/CI/native-candidate.py "$RUNNER_TEMP/candidate"
-      - name: Test
-        working-directory: ${{ runner.temp }}/candidate
-        run: swift test -Xswiftc -DNATIVE_GRAPHICS
-
-  native-candidate-apple:
-    name: Unreleased native packages / Xcode 27.2
-    runs-on: xcode-27
-    timeout-minutes: 60
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: |
-          rm -rf "$RUNNER_TEMP/candidate"
-          Scripts/CI/native-candidate.py "$RUNNER_TEMP/candidate"
-      - name: Test macOS
-        working-directory: ${{ runner.temp }}/candidate
-        run: |
-          mkdir -p evidence-out
-          swift test -Xswiftc -DNATIVE_GRAPHICS 2>&1 | tee evidence-out/test-native-macos.log
-      - name: Draw one chart and one tree with the CLI
-        working-directory: ${{ runner.temp }}/candidate
-        run: |
-          CLI=$(swift build -Xswiftc -DNATIVE_GRAPHICS --show-bin-path)/diagram-engine
-          swift build -Xswiftc -DNATIVE_GRAPHICS --product diagram-engine
-          $CLI capabilities | tee evidence-out/capabilities.txt
-          grep -Eq '^swift-charts.*linked' evidence-out/capabilities.txt
-          $CLI project keyed-measures/bar/grouped-column --engine chart-graphics --theme midnight --output evidence-out/grouped-column.pdf
-          $CLI project trees/tree/tidy-tree --engine graph-graphics --theme editorial --output evidence-out/tidy-tree.pdf
-      - name: Build iOS simulator
-        working-directory: ${{ runner.temp }}/candidate
-        run: >-
-          xcodebuild build -scheme Swift-Diagram-Engine-Package
-          -destination 'generic/platform=iOS Simulator' OTHER_SWIFT_FLAGS='$(inherited) -DNATIVE_GRAPHICS'
-          CODE_SIGNING_ALLOWED=NO -quiet
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: evidence-native-apple
-          path: ${{ runner.temp }}/candidate/evidence-out
 
   catalog:
     name: Catalogue sources and resources

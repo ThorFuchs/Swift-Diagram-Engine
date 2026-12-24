@@ -59,6 +59,10 @@ struct CatalogueTests {
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"profile": "typography.repertoire.glyph-grid", "data": {"font": {"ref": "sans.source", "sha256": "0"}}}"#) == .typography)
         #expect(GalleryEngine.detect(fileName: "kenya.map.json", source: "{}") == .map)
         #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"schemaVersion": 1, "preset": {"id": "S02", "version": 1}}"#) == .map)
+        #expect(GalleryEngine.detect(fileName: "bars.chart.json", source: "{}") == .charts)
+        #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"selector": "keyed-measures/bar/grouped-column", "data": []}"#) == .charts)
+        #expect(GalleryEngine.detect(fileName: "team.graph.json", source: "{}") == .trees)
+        #expect(GalleryEngine.detect(fileName: "a.json", source: #"{"selector": "trees/tree/tidy-tree", "data": []}"#) == .trees)
         #expect(GalleryEngine.detect(fileName: "a.txt", source: "") == nil)
     }
 

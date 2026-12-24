@@ -1,0 +1,63 @@
+{
+ "selector": "sample-populations/box/grouped-sample-boxplot",
+ "context": {
+  "groupOrder": [
+   "Batch A",
+   "Batch B"
+  ],
+  "quartileMethod": "linear-r7",
+  "unit": "mm",
+  "whiskerPolicy": "tukey-1.5-iqr"
+ },
+ "data": [
+  {
+   "group": "Batch A",
+   "value": 3
+  },
+  {
+   "group": "Batch A",
+   "value": 5
+  },
+  {
+   "group": "Batch A",
+   "value": 7
+  },
+  {
+   "group": "Batch A",
+   "value": 9
+  },
+  {
+   "group": "Batch A",
+   "value": 13
+  },
+  {
+   "group": "Batch A",
+   "value": 16
+  },
+  {
+   "group": "Batch B",
+   "value": 6
+  },
+  {
+   "group": "Batch B",
+   "value": 7
+  },
+  {
+   "group": "Batch B",
+   "value": 9
+  },
+  {
+   "group": "Batch B",
+   "value": 11
+  },
+  {
+   "group": "Batch B",
+   "value": 12
+  },
+  {
+   "group": "Batch B",
+   "value": 19
+  }
+ ],
+ "parameters": {}
+}

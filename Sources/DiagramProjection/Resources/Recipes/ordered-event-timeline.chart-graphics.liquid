@@ -1,0 +1,13 @@
+{%- comment -%}
+  indexed-series/timeline/ordered-event-timeline → Swift-Chart-Graphics, which has a position and a label per event.
+  The period stands in front of the event; a section isn't drawn.
+{%- endcomment -%}
+{%- assign period = "" -%}
+{%- assign index = 0 -%}
+{"selector": "indexed-series/timeline/ordered-event-timeline", "context": {"domain": "ordinal"}, "parameters": {}, "data": [
+{%- for row in data %}
+    {%- if row.period != period %}{% assign index = index | plus: 1 %}{% assign period = row.period %}{% endif -%}
+    {%- capture label %}{{ row.period }}: {{ row.event }}{% endcapture %}
+    {"index": {{ index }}, "label": {{ label | to_json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]}

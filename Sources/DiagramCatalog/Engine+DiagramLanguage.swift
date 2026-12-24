@@ -24,10 +24,8 @@ extension Engine {
         case "temporal-graphics": DiagramLanguage(id: "temporal")
         case "color-graphics": DiagramLanguage(id: "color")
         case "cartography": DiagramLanguage(id: "map")
-        #if NATIVE_GRAPHICS
         case "chart-graphics": DiagramLanguage(id: "swift-charts")
         case "graph-graphics": DiagramLanguage(id: "graph")
-        #endif
         default: nil
         }
     }

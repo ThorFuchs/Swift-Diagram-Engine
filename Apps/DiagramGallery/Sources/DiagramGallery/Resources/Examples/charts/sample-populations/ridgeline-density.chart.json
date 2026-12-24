@@ -1,0 +1,43 @@
+{
+ "selector": "sample-populations/density/ridgeline-density",
+ "context": {
+  "densityUnit": "1/score",
+  "estimator": "declared bandwidth",
+  "xUnit": "score"
+ },
+ "data": [
+  {
+   "density": 0,
+   "group": "A",
+   "x": 0
+  },
+  {
+   "density": 0.7,
+   "group": "A",
+   "x": 1
+  },
+  {
+   "density": 0,
+   "group": "A",
+   "x": 2
+  },
+  {
+   "density": 0,
+   "group": "B",
+   "x": 0
+  },
+  {
+   "density": 0.4,
+   "group": "B",
+   "x": 1
+  },
+  {
+   "density": 0.3,
+   "group": "B",
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "curveOverlap": 0
+ }
+}

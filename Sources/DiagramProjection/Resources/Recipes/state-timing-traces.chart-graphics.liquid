@@ -1,0 +1,21 @@
+{%- comment -%}
+  indexed-series/state-timing/state-timing-traces → Swift-Chart-Graphics, which has intervals.
+  A state lasts until the next change of its signal, the last one until the end of the drawing.
+{%- endcomment -%}
+{%- assign last = data | sort: "time" | last -%}
+{%- assign stop = context.end | default: last.time -%}
+{%- assign signals = data | map: "signal" | uniq -%}
+{%- assign separator = "" -%}
+{"selector": "indexed-series/state-timing/state-timing-traces", "context": {"unit": {{ context.unit | to_json }}}, "parameters": {}, "data": [
+{%- for signal in signals %}
+    {%- assign rows = data | where: "signal", signal -%}
+    {%- for row in rows %}
+        {%- assign next = rows[forloop.index] -%}
+        {%- assign end = next.time | default: stop -%}
+        {%- if end > row.time %}{{ separator }}
+    {"trace": {{ signal | to_json }}, "start": {{ row.time }}, "end": {{ end }}, "state": {{ row.state | to_json }}}
+            {%- assign separator = "," -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor %}
+]}

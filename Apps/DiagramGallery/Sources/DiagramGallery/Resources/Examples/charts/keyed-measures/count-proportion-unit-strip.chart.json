@@ -1,0 +1,26 @@
+{
+ "selector": "keyed-measures/unit-subset/count-proportion-unit-strip",
+ "context": {
+  "placement": "deterministic illustrative layout",
+  "subsetDefinition": "qualifying units",
+  "unit": "items"
+ },
+ "data": [
+  {
+   "group": "Batch A",
+   "positive": 3,
+   "total": 12
+  },
+  {
+   "group": "Batch B",
+   "positive": 5,
+   "total": 8
+  },
+  {
+   "group": "Batch C",
+   "positive": 9,
+   "total": 16
+  }
+ ],
+ "parameters": {}
+}

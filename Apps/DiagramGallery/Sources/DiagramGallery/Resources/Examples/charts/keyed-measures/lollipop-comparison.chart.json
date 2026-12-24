@@ -1,0 +1,23 @@
+{
+ "selector": "keyed-measures/dot/lollipop-comparison",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "Alpha",
+   "value": 3
+  },
+  {
+   "category": "Beta",
+   "value": 8
+  },
+  {
+   "category": "Gamma",
+   "value": 5
+  }
+ ],
+ "parameters": {
+  "dotRadius": 5
+ }
+}

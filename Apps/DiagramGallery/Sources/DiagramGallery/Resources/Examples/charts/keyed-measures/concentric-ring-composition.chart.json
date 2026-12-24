@@ -1,0 +1,32 @@
+{
+ "selector": "keyed-measures/composition/concentric-ring-composition",
+ "context": {
+  "ringOrder": "Earlier,Later",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "category": "A",
+   "ring": "Earlier",
+   "value": 2
+  },
+  {
+   "category": "B",
+   "ring": "Earlier",
+   "value": 3
+  },
+  {
+   "category": "A",
+   "ring": "Later",
+   "value": 4
+  },
+  {
+   "category": "B",
+   "ring": "Later",
+   "value": 1
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

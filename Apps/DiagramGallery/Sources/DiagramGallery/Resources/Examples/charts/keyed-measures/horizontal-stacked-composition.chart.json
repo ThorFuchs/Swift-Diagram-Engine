@@ -1,0 +1,29 @@
+{
+ "selector": "keyed-measures/bar/horizontal-stacked-composition",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "category": "Plan A",
+   "component": "labor",
+   "value": 6
+  },
+  {
+   "category": "Plan A",
+   "component": "material",
+   "value": 4
+  },
+  {
+   "category": "Plan B",
+   "component": "labor",
+   "value": 4
+  },
+  {
+   "category": "Plan B",
+   "component": "material",
+   "value": 5
+  }
+ ],
+ "parameters": {}
+}

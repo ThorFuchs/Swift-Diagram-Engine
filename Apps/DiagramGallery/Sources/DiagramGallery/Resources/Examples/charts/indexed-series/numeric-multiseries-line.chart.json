@@ -1,0 +1,44 @@
+{
+ "selector": "indexed-series/line/numeric-multiseries-line",
+ "context": {
+  "seriesOrder": [
+   "Amber",
+   "Slate"
+  ],
+  "xUnit": "day-index",
+  "yUnit": "count"
+ },
+ "data": [
+  {
+   "series": "Amber",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "series": "Amber",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "series": "Amber",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "series": "Slate",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "series": "Slate",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "series": "Slate",
+   "x": 3,
+   "y": 14
+  }
+ ],
+ "parameters": {}
+}

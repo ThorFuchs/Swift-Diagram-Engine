@@ -1,0 +1,21 @@
+{
+ "selector": "indexed-series/funnel/ordered-stage-funnel",
+ "context": {
+  "order": [
+   "A",
+   "B"
+  ],
+  "unit": "items"
+ },
+ "data": [
+  {
+   "stage": "A",
+   "value": 12
+  },
+  {
+   "stage": "B",
+   "value": 8
+  }
+ ],
+ "parameters": {}
+}

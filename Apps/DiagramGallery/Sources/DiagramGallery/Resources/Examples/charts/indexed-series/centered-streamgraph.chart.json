@@ -1,0 +1,41 @@
+{
+ "selector": "indexed-series/area/centered-streamgraph",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "series": "A",
+   "value": 3,
+   "x": 0
+  },
+  {
+   "series": "B",
+   "value": 2,
+   "x": 0
+  },
+  {
+   "series": "A",
+   "value": 4,
+   "x": 1
+  },
+  {
+   "series": "B",
+   "value": 8,
+   "x": 1
+  },
+  {
+   "series": "A",
+   "value": 6,
+   "x": 2
+  },
+  {
+   "series": "B",
+   "value": 3,
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "showLegend": true
+ }
+}

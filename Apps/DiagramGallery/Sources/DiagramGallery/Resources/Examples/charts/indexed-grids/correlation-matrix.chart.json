@@ -1,0 +1,32 @@
+{
+ "selector": "indexed-grids/tensor-heatmap/correlation-matrix",
+ "context": {
+  "estimator": "Pearson",
+  "missingData": "complete pairs"
+ },
+ "data": [
+  {
+   "column": "X",
+   "correlation": 1,
+   "row": "X"
+  },
+  {
+   "column": "Y",
+   "correlation": -0.6,
+   "row": "X"
+  },
+  {
+   "column": "X",
+   "correlation": -0.6,
+   "row": "Y"
+  },
+  {
+   "column": "Y",
+   "correlation": 1,
+   "row": "Y"
+  }
+ ],
+ "parameters": {
+  "showCellLabels": true
+ }
+}

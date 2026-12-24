@@ -1,0 +1,26 @@
+{
+ "selector": "indexed-series/difference/difference-area",
+ "context": {
+  "unit": "declared-common-unit"
+ },
+ "data": [
+  {
+   "actual": 3,
+   "reference": 4,
+   "x": 0
+  },
+  {
+   "actual": 5,
+   "reference": 4,
+   "x": 1
+  },
+  {
+   "actual": 2,
+   "reference": 4,
+   "x": 2
+  }
+ ],
+ "parameters": {
+  "showReference": true
+ }
+}

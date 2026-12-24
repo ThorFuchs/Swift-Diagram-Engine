@@ -1,0 +1,25 @@
+{
+ "selector": "keyed-measures/composition/radial-part-to-whole",
+ "context": {
+  "order": "declared input order",
+  "unit": "count"
+ },
+ "data": [
+  {
+   "category": "Support",
+   "value": 3
+  },
+  {
+   "category": "Build",
+   "value": 7
+  },
+  {
+   "category": "Research",
+   "value": 5
+  }
+ ],
+ "parameters": {
+  "innerRadius": 0.35,
+  "showLegend": true
+ }
+}

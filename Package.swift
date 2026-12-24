@@ -47,6 +47,21 @@ import PackageDescription
 // Of the engines only Swift-Composition-Graphics reads tokens itself, from the same Swift-Styles.
 let apple: [Platform] = [.macOS, .iOS, .visionOS]
 
+// Charts and trees drawn natively. Their cores read a source on Linux too; on Linux
+// Swift-Chart-Graphics has no products that draw, and only a manifest read on macOS names them.
+var nativeGraphics: [Target.Dependency] = [
+    .product(name: "ChartGraphicsCore", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
+    .product(name: "ChartGraphicsStyles", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
+    .product(name: "GraphGraphicsCore", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
+    .product(name: "GraphGraphicsPDF", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS])),
+]
+#if os(macOS)
+nativeGraphics += [
+    .product(name: "ChartGraphicsSwiftUI", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS])),
+    .product(name: "ChartGraphicsExport", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS])),
+]
+#endif
+
 let package = Package(
     name: "Swift-Diagram-Engine",
     platforms: [.macOS(.v15), .iOS(.v18), .visionOS(.v2)],
@@ -62,7 +77,8 @@ let package = Package(
     dependencies: [
         // The only provider of the module `DesignTokens`, which `DiagramCatalog` re-exports. The trait
         // carries the published API: without it `Theme`, `TokenValue` and `resolve(context:)` are absent.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.0",
+        // 0.1.1 is the first version with `diagram-v1`; Swift-Chart-Graphics 0.1 takes exactly this one.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.1",
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
@@ -85,12 +101,14 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.1.0"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
         .target(
             name: "DiagramEngines",
-            dependencies: [
+            dependencies: nativeGraphics + [
                 "Diagrams", "DiagramRuntime",
                 // WebKit and JavaScriptCore: Apple platforms only.
                 .product(name: "Mermaid", package: "Swift-Mermaid", condition: .when(platforms: apple)),
@@ -145,7 +163,7 @@ let package = Package(
         .testTarget(name: "DiagramRuntimeTests", dependencies: ["DiagramRuntime"]),
         .testTarget(
             name: "DiagramEngineTests",
-            dependencies: [
+            dependencies: nativeGraphics + [
                 "DiagramRuntime", "DiagramEngines", "DiagramProjection", "DiagramCatalog",
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "TypographyDiagrams", package: "Swift-Typography-Graphics",

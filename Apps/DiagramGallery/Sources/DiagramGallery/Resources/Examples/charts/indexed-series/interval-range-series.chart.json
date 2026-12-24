@@ -1,0 +1,19 @@
+{
+ "selector": "indexed-series/difference/interval-range-series",
+ "context": {
+  "unit": "ms"
+ },
+ "data": [
+  {
+   "lower": 0,
+   "upper": 3,
+   "x": 1
+  },
+  {
+   "lower": 2,
+   "upper": 4,
+   "x": 2
+  }
+ ],
+ "parameters": {}
+}
