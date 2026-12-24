@@ -25,8 +25,7 @@
 - Diagram Gallery and documentation site: a second way in, by diagram type. Each
   type shows every engine's drawing, its data roles, options and presentation.
 - 25 more diagram types take data: the 15 colour types and the 10 calendars have
-  a contract and a recipe, so 35 types draw from a document. Colours and dates
-  come as plain rows, such as `{"name": "Ocean Blue", "color": "#1F5287"}` or
+  a contract and a recipe. Colours and dates come as plain rows, such as `{"name": "Ocean Blue", "color": "#1F5287"}` or
   `{"date": "2026-12-24", "text": "Concert"}`. A calendar takes the document's
   theme; colours are data and look the same in every theme.
 - Every rule of these 25 types is checked before a projection, with new kinds of
@@ -34,6 +33,10 @@
   shares above the whole, gradient stops out of order, names without a row, and
   others. `Catalog.checkSemantics` takes the view's parameters for rules that
   relate settings to the data. `DataRole.Kind` has a new case `color`.
+- A histogram draws from supplied bins with Vega-Lite, ECharts and Observable
+  Plot (`prebinned-frequency`), so 36 types draw from a document. The bars stand
+  between the edges of their bins on a numeric axis. Bins that overlap, leave a
+  gap or differ in width are refused, because their counts don't compare.
 - Recipes can turn `#RRGGBB` into components with the `srgb` filter.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 

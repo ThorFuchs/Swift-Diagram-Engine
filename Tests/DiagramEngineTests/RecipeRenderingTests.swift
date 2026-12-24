@@ -29,6 +29,7 @@ struct RecipeRenderingTests {
         "zero-baseline-area": "day-index",
         "radial-part-to-whole": "Support",
         "categorical-heatmap": nil,
+        "prebinned-frequency": "count",
     ]
 
     nonisolated static var cases: [(String, String)] {

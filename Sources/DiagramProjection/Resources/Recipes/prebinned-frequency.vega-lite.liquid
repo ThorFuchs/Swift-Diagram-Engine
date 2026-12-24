@@ -1,0 +1,52 @@
+{%- comment -%}
+sample-populations/histogram/prebinned-frequency → Vega-Lite 5.
+One bar per supplied bin in the first palette colour, from its lower to its upper edge on a numeric axis and
+from zero to its count. Nothing is binned or counted here.
+{%- endcomment -%}
+{%- assign first = data | first -%}
+{%- assign last = data | last -%}
+{%- comment -%} Ticks stand on bin edges: every edge up to ten bins, then every second, third and so on, and always the last. {%- endcomment -%}
+{%- assign bins = data | size -%}
+{%- assign step = bins | divided_by: 10.0 | ceil -%}
+{%- capture edges -%}
+[{%- for bin in data -%}
+  {%- assign skipped = forloop.index0 | modulo: step -%}
+  {%- assign next = forloop.index0 | plus: step -%}
+  {%- if skipped == 0 and next <= bins -%}{{ bin.lower | to_json }}, {% endif -%}
+{%- endfor -%}{{ last.upper | to_json }}]
+{%- endcapture -%}
+{%- comment -%} A hairline parts neighbouring bars while there is room for one. {%- endcomment -%}
+{%- if bins <= 60 -%}{%- assign gap = 1 -%}{%- else -%}{%- assign gap = 0 -%}{%- endif -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | to_json }}},
+  "layer": [
+    {"mark": {"type": "bar", "color": {{ style.palette | first | to_json }}, "binSpacing": {{ gap }}},
+     "encoding": {
+       "x": {"field": "lower", "type": "quantitative", "bin": {"binned": true}, "title": {{ context.unit | to_json }},
+             "scale": {"zero": false, "nice": false, "domain": [{{ first.lower | to_json }}, {{ last.upper | to_json }}]},
+             "axis": {"grid": false, "values": {{ edges }}}},
+       "x2": {"field": "upper"},
+       "y": {"field": "count", "type": "quantitative", "title": "count", "scale": {"zero": true},
+             "axis": {"grid": {{ parameters.grid }}, "tickMinStep": 1}}
+     }},
+    {"mark": {"type": "rule", "color": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}, "encoding": {"y": {"datum": 0}}}
+  ],
+  "config": {
+    "font": {{ style.fontStack | to_json }},
+    "view": {"stroke": {{ style.gridColor | to_json }}},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.gridColor | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }},
+               "titleColor": {{ style.labelColor | to_json }}, "titleFontSize": {{ style.fontSize }}}
+  }
+}

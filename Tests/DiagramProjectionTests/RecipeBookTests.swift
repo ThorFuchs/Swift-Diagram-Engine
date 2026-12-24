@@ -26,6 +26,7 @@ private let shared = Result { try Projector.bundled() }
         // Observable Plot has no arc mark.
         "radial-part-to-whole": ["echarts", "vega-lite"],
         "categorical-heatmap": ["echarts", "plot", "vega-lite"],
+        "prebinned-frequency": ["echarts", "plot", "vega-lite"],
     ]
 
     /// Typography specimen requests, tested raw vs projected in TypographyGalleryTests.
@@ -279,6 +280,78 @@ private let shared = Result { try Projector.bundled() }
         let (_, plot) = try await project("zero-baseline-area", "plot", parameters: parameters)
         #expect(plot["marks"]?.arrayValue?.first?["options"]?["curve"] == .string(curve))
         #expect(plot["height"] == .number(360), "no legend")
+    }
+
+    // MARK: - Histogram
+
+    static func bins(_ counts: [Int], from start: Int = 0, width: Int = 10) -> JSONValue {
+        .array(counts.enumerated().map { index, count in
+            .object(["lower": .number(Double(start + index * width)), "upper": .number(Double(start + (index + 1) * width)),
+                     "count": .number(Double(count))])
+        })
+    }
+
+    /// Every supplied bin arrives with its edges and its count, in order, and
+    /// no renderer is asked to bin or count.
+    @Test func histogramKeepsTheSuppliedBins() async throws {
+        let data = Self.bins([4, 0, 12, 7], from: -20)
+        let counts = [4, 0, 12, 7].map(JSONValue.number)
+        let ends = [-20, 20].map(JSONValue.number)
+
+        let (projection, vega) = try await project("prebinned-frequency", "vega-lite", data: data)
+        #expect(projection.coverage == .checked)
+        let encoding = vega["layer"]?.arrayValue?.first?["encoding"]
+        #expect(vega["data"]?["values"] == data)
+        #expect(encoding?["x"]?["bin"] == .object(["binned": .bool(true)]), "already binned")
+        #expect(encoding?["x"]?["scale"]?["domain"] == .array(ends))
+        #expect(encoding?["x"]?["title"] == .string("ms"))
+        #expect(encoding?["y"]?["aggregate"] == nil)
+
+        let (_, option) = try await project("prebinned-frequency", "echarts", data: data)
+        let axes = try #require(option["xAxis"]?.arrayValue)
+        #expect([axes[0]["min"], axes[0]["max"]] == ends)
+        #expect(axes[1]["data"] == .array([-20, -10, 0, 10].map(JSONValue.number)))
+        #expect(option["series"]?.arrayValue?.first?["data"] == .array(counts))
+        #expect(option["series"]?.arrayValue?.first?["barCategoryGap"] == .string("0%"))
+
+        let (_, plot) = try await project("prebinned-frequency", "plot", data: data)
+        #expect(plot["data"]?["rows"] == data)
+        #expect(plot["x"]?["domain"] == .array(ends))
+        #expect(plot["marks"]?.arrayValue?.first?["mark"] == .string("rectY"))
+        #expect(plot["marks"]?.arrayValue?.first?["transform"] == nil)
+    }
+
+    /// Ticks stand on edges only, at most eleven, the first and last included.
+    @Test(arguments: [(1, [0, 10]), (5, [0, 10, 20, 30, 40, 50]), (10, Array(stride(from: 0, through: 100, by: 10))),
+                      (11, [0, 20, 40, 60, 80, 110]), (100, Array(stride(from: 0, through: 1000, by: 100)))])
+    func histogramTicksStandOnEdges(bins: Int, expected: [Int]) async throws {
+        let data = Self.bins(Array(repeating: 6, count: bins))
+        let edges = JSONValue.array(expected.map { .number(Double($0)) })
+        let gap = JSONValue.number(bins <= 60 ? 1 : 0)
+        let (_, vega) = try await project("prebinned-frequency", "vega-lite", data: data)
+        #expect(vega["layer"]?.arrayValue?.first?["encoding"]?["x"]?["axis"]?["values"] == edges)
+        #expect(vega["layer"]?.arrayValue?.first?["mark"]?["binSpacing"] == gap)
+        let (_, option) = try await project("prebinned-frequency", "echarts", data: data)
+        #expect(option["xAxis"]?.arrayValue?.first?["axisLabel"]?["customValues"] == edges)
+        #expect(option["xAxis"]?.arrayValue?.first?["axisTick"]?["customValues"] == edges)
+        let (_, plot) = try await project("prebinned-frequency", "plot", data: data)
+        #expect(plot["x"]?["ticks"] == edges)
+        #expect(plot["marks"]?.arrayValue?.first?["options"]?["insetLeft"] == gap)
+    }
+
+    /// There is no half record, so there is no tick at 0.5.
+    @Test func histogramCountsInWholeNumbers() async throws {
+        let few = try await project("prebinned-frequency", "plot", data: Self.bins([1, 0, 2])).1
+        #expect(few["y"]?["ticks"] == .array([0, 1, 2].map(JSONValue.number)))
+        let empty = try await project("prebinned-frequency", "plot", data: Self.bins([0, 0])).1
+        #expect(empty["y"]?["ticks"] == .array([.number(0)]))
+        let many = try await project("prebinned-frequency", "plot", data: Self.bins([5, 90])).1
+        #expect(many["y"]?["ticks"] == nil)
+    }
+
+    @Test func histogramRefusesUnequalBins() async throws {
+        let data = try JSONValue(json: #"[{"lower": 0, "upper": 10, "count": 3}, {"lower": 10, "upper": 30, "count": 9}]"#)
+        await #expect(throws: (any Error).self) { try await project("prebinned-frequency", "plot", data: data) }
     }
 
     // MARK: - Composition and grids
