@@ -1,0 +1,12 @@
+id: projected-voronoi-map
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: Plot.plot({projection:"equal-earth",color:{legend:true},marks:[Plot.sphere(),Plot.voronoi(data,{x:"lon",y:"lat",fill:"site",fillOpacity:0.35,clip:"sphere"}),Plot.dot(data,{x:"lon",y:"lat",fill:"site",r:4})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values; the outline is simplified.

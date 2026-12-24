@@ -3,94 +3,10 @@ id: color-gradient-bar
 group: color-design
 family: color-gradient
 name: Color Gradient Bar
-status: draft
-semantics:
-  purpose: Show a continuous gradient with its stops.
-  relations:
-  - Colours between two stops are mixed by the declared interpolation.
-  recommendWhen:
-  - A gradient itself is the subject.
-  avoidWhen:
-  - Separate steps are needed; use gradient samples.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 2
-    maxItems: 64
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - position
-      - color
-      properties:
-        position:
-          type: number
-          minimum: 0
-          maximum: 1
-          description: Place of the stop, from 0 to 1.
-        color:
-          type: string
-          pattern: ^#[0-9A-Fa-f]{6}$
-          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
-        name:
-          type: string
-          minLength: 1
-          description: Name of the colour, shown at the stop.
-  constraints:
-  - Stops are in order, and no two share a position.
-  - The first stop is at 0 and the last at 1.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        default: 640
-        description: Outer width in points.
-      height:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        default: 400
-        description: Outer height in points.
-      interpolation:
-        type: string
-        enum:
-        - srgb-encoded
-        - srgb-linear
-        description: 'How colours between the stops are mixed: in encoded sRGB, as SVG and CSS do, or
-          in linear light.'
-        default: srgb-encoded
-      orientation:
-        type: string
-        enum:
-        - horizontal
-        - vertical
-        description: Which way the drawing runs.
-        default: horizontal
-      showStops:
-        type: boolean
-        description: Mark the stops.
-        default: true
-      tickPositions:
-        type: array
-        maxItems: 256
-        items:
-          type: number
-          minimum: 0
-          maximum: 1
-        default:
-        - 0
-        - 0.5
-        - 1
-        description: Places that get a tick, in increasing order.
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: color-design
@@ -108,19 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - position: 0
-    color: '#143357'
-    name: Deep Blue
-  - position: 0.4
-    color: '#679DCC'
-    name: Sky
-  - position: 0.75
-    color: '#A3B29A'
-    name: Sage
-  - position: 1
-    color: '#D8C6AA'
-    name: Sand
-  parameters: {}
   notes:
   - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

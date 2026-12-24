@@ -1,0 +1,12 @@
+id: sampled-contours
+input:
+  sourceShape: Sampled field; explicitly indexed records
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.contour(data,{x:"x",y:"y",value:"value",thresholds:[1,2,3],stroke:"value",fill:"none"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

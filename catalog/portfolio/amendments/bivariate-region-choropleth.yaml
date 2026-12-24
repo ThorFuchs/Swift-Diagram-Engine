@@ -1,0 +1,16 @@
+id: bivariate-region-choropleth
+input:
+  sourceShape: Place-associated List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const palette=[["#e0e5e9","#8caab9"],["#c7988a","#4d5f86"]];
+
+    const geo=data.map(d=>({type:"Feature",properties:{a:d.a,b:d.b},geometry:d.geometry}));
+
+    Plot.plot({projection:{type:"equal-earth"},marks:[Plot.geo(geo,{fill:d=>palette[d.properties.a][d.properties.b],stroke:"#fff"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values; the regions are invented parts of a simplified outline.

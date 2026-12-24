@@ -16,7 +16,8 @@ import PackageDescription
 //   Apps depend on it and call `DiagramRegistry.standard()`.
 // - `DiagramCatalog` is the engine-independent semantic catalogue above that
 //   layer: taxonomy (model/family/profile), specimens with their JSON
-//   Schemas, and payload validation. Its YAML sources live in `catalog/`;
+//   Schemas, and payload validation. The schemas, rules and examples come from
+//   Swift-Diagram-Catalog. The YAML sources of the rest live in `catalog/`;
 //   `tools/build_swift_resources.py` projects them into JSON resources. It
 //   links no engine; style tokens come from Swift-Styles.
 // - `DiagramProjection` projects a catalogue specimen onto an engine's native
@@ -42,7 +43,8 @@ import PackageDescription
 //
 //   Swift-Fonts → Swift-Typography ─┐
 //                 Swift-Color ──────┴→ Swift-Styles (DesignTokens) ─┬→ Swift-Diagram-Engine
-//   Swift-DiagramKit (no dependencies) → engines ───────────────────┘
+//   Swift-DiagramKit (no dependencies) → engines ───────────────────┤
+//   Swift-JSON → Swift-Diagram-Catalog (contracts) ─────────────────┘
 //
 // Of the engines only Swift-Composition-Graphics reads tokens itself, from the same Swift-Styles.
 let apple: [Platform] = [.macOS, .iOS, .visionOS]
@@ -81,6 +83,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.1",
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
+        // The contracts of the diagram types. They are written there and nowhere else.
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // 0.3.3 is the first version with `DiagramStyle.parts`.
@@ -141,7 +145,11 @@ let package = Package(
         ),
         .target(
             name: "DiagramCatalog",
-            dependencies: ["Diagrams", .product(name: "DesignTokens", package: "Swift-Styles")],
+            dependencies: [
+                "Diagrams", .product(name: "DesignTokens", package: "Swift-Styles"),
+                .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
+                .product(name: "JSON", package: "Swift-JSON"),
+            ],
             resources: [.copy("Resources")]
         ),
         .target(

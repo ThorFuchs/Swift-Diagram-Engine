@@ -3,76 +3,10 @@ id: state-timing-traces
 group: indexed-series
 family: state-timing
 name: State Timing Traces
-status: draft
-semantics:
-  purpose: Show which state several things have at the same time.
-  relations:
-  - One row is one change.
-  - A state lasts until the next change of the same signal.
-  recommendWhen:
-  - The timing between devices or programs is explained.
-  avoidWhen:
-  - Only the possible changes matter; use a state diagram.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - signal
-      - time
-      - state
-      properties:
-        signal:
-          type: string
-          minLength: 1
-          description: What changes.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        time:
-          type: integer
-          minimum: 0
-          maximum: 1000000000
-          description: When, counted from the start in the unit of the context.
-        state:
-          type: string
-          minLength: 1
-          description: The state from then on.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - unit
-    properties:
-      unit:
-        type: string
-        minLength: 1
-        description: The unit of time, such as seconds.
-        maxLength: 200
-        pattern: ^[^\r\n]+$
-      end:
-        type: integer
-        minimum: 1
-        maximum: 1000000000
-        description: When the drawing ends; without it, at the last change.
-  constraints:
-  - A signal changes once at a time.
-  - The changes of a signal are in order of time.
-  - Every signal has a state from the first moment on.
-  - No change is after the end.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: indexed-series
@@ -91,34 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - signal: Button
-    time: 0
-    state: 'Off'
-  - signal: Button
-    time: 5
-    state: 'On'
-  - signal: Button
-    time: 7
-    state: 'Off'
-  - signal: Chime
-    time: 0
-    state: 'Off'
-  - signal: Chime
-    time: 5
-    state: 'On'
-  - signal: Chime
-    time: 12
-    state: 'Off'
-  - signal: Light
-    time: 0
-    state: 'Off'
-  - signal: Light
-    time: 6
-    state: 'On'
-  context:
-    unit: seconds
-    end: 15
-  parameters: {}
   notes:
   - Illustrative door bell.

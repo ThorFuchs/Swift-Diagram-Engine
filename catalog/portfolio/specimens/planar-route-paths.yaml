@@ -3,68 +3,10 @@ id: planar-route-paths
 group: fields
 family: planar-path
 name: Planar Route Paths
-status: draft
-semantics:
-  purpose: Compare paths through a plane.
-  relations:
-  - One row is one place of one path.
-  - Both axes have the same scale.
-  recommendWhen:
-  - Paths were measured in a room or on a field.
-  avoidWhen:
-  - The places are on the earth; use a map.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - route
-      - sequence
-      - x
-      - y
-      properties:
-        route:
-          type: string
-          description: The route.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        sequence:
-          type: integer
-          description: The order along the route.
-          minimum: 0
-          maximum: 1000000000
-        x:
-          type: number
-          description: The horizontal place.
-        y:
-          type: number
-          description: The vertical place; it grows upwards.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - frame
-    properties:
-      frame:
-        type: string
-        description: 'How the places are given: by x and y.'
-        enum:
-        - cartesian
-  constraints:
-  - The order rises within a route, which has at least two places.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: fields
@@ -84,49 +26,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - route: Visitor A
-    sequence: 1
-    x: 1
-    y: 1
-  - route: Visitor A
-    sequence: 2
-    x: 3
-    y: 1.5
-  - route: Visitor A
-    sequence: 3
-    x: 4
-    y: 4
-  - route: Visitor A
-    sequence: 4
-    x: 7
-    y: 4.5
-  - route: Visitor A
-    sequence: 5
-    x: 9
-    y: 7
-  - route: Visitor B
-    sequence: 1
-    x: 1
-    y: 1
-  - route: Visitor B
-    sequence: 2
-    x: 1.5
-    y: 4
-  - route: Visitor B
-    sequence: 3
-    x: 3
-    y: 6.5
-  - route: Visitor B
-    sequence: 4
-    x: 6
-    y: 7
-  - route: Visitor B
-    sequence: 5
-    x: 9
-    y: 7
-  context:
-    frame: cartesian
-  parameters: {}
   notes:
   - Illustrative ways through a hall, in metres.

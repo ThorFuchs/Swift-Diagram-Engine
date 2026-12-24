@@ -1,0 +1,11 @@
+id: image-scatter
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values and pictures.

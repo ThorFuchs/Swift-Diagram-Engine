@@ -1,0 +1,18 @@
+id: prepared-sankey
+input:
+  sourceShape: Directed weighted acyclic graph with independently prepared node rectangles and ribbon
+    endpoints; mixed closed-role records for rendering.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: "const nodes = data.filter(d=>d.kind===\"node\");\nconst edges = data.filter(d=>d.kind===\"\
+    ribbon\").sort((a,b)=>a.edge.localeCompare(b.edge)||a.point-b.point);\nPlot.plot({width:620,height:340,x:{axis:null,domain:[-.04,1.04]},y:{axis:null,domain:[-.4,7.4]},color:{legend:true},marks:[\n\
+    \  Plot.areaY(edges,{x:\"x\",y1:\"lower\",y2:\"upper\",z:\"edge\",fill:\"source\",curve:\"bump-x\"\
+    ,fillOpacity:.45}),\n  Plot.rect(nodes,{x1:\"x0\",x2:\"x1\",y1:\"y0\",y2:\"y1\",fill:\"node\",stroke:\"\
+    white\"}),\n  Plot.text(nodes,{x:d=>(d.x0+d.x1)/2,y:d=>(d.y0+d.y1)/2,text:\"node\",fill:\"white\"\
+    ,fontWeight:\"bold\"})\n]});"
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

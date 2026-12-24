@@ -3,96 +3,10 @@ id: composition.key-value-card
 group: composition
 family: record
 name: Key–Value Card
-status: draft
-semantics:
-  purpose: List facts about one thing.
-  relations:
-  - One row is one fact; null says that it is not known.
-  recommendWhen:
-  - A few facts are looked up.
-  avoidWhen:
-  - Several things have the same facts; use a table.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 24
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - label
-      - value
-      properties:
-        label:
-          type: string
-          description: What the fact is about.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        value:
-          type:
-          - string
-          - number
-          - boolean
-          - 'null'
-          description: 'The answer: a text, a number, yes or no, or null if it is not known.'
-          maxLength: 2000
-        unit:
-          type: string
-          description: The unit, written behind the number.
-          minLength: 1
-          maxLength: 40
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      title:
-        type: string
-        description: The thing.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - A fact occurs once.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points. The height follows from the content.
-        minimum: 200
-        maximum: 4096
-        default: 320
-      variant:
-        type: string
-        description: How the card stands out from the page.
-        enum:
-        - plain
-        - outlined
-        - filled
-        default: outlined
-      nullLabel:
-        type: string
-        description: What stands for a fact that is not known.
-        minLength: 1
-        maxLength: 40
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-        default: Unavailable
-      labelPosition:
-        type: string
-        description: Whether a label stands before or above its value.
-        enum:
-        - leading
-        - above
-        default: leading
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: composition
@@ -110,18 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - label: Route
-    value: Zurich to Milan
-  - label: Distance
-    value: 277
-    unit: km
-  - label: Border crossing
-    value: true
-  - label: Operator
-    value: null
-  context:
-    title: Gotthard line
-  parameters: {}
   notes:
   - Illustrative facts.

@@ -3,120 +3,10 @@ id: calendar.day-folio
 group: civil-temporal-structure
 family: calendar-date
 name: Calendar Day Folio
-status: draft
-semantics:
-  purpose: Show one date with a few lines of text.
-  relations:
-  - Days follow each other in the Gregorian calendar.
-  - Rows are attached to days of the period.
-  recommendWhen:
-  - A day and what happens on it are announced.
-  avoidWhen:
-  - Entries have times or are long; use a list.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 0
-    maxItems: 4096
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - date
-      properties:
-        date:
-          type: string
-          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
-          description: The day, or the first day of a range.
-        end:
-          type: string
-          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
-          description: The last day of a highlighted range.
-        mark:
-          type: string
-          enum:
-          - accent
-          - warm
-          - secondary
-          description: A small mark in one of three colours.
-        text:
-          type: string
-          minLength: 1
-          description: One line of text on the day.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - period
-    properties:
-      period:
-        type: string
-        pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
-        description: The day, such as 2026-12-24.
-  constraints:
-  - Every date exists and lies in the period; a range touches it.
-  - A range ends on or after its first day.
-  - 'All rows are of one kind: highlighted days and ranges, marks, or text.'
-  - A day has at most 3 marks.
-  - A day has at most 3 lines of text.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        description: Outer width in points. Without width and height the calendar takes the size that
-          suits it.
-      height:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        description: Outer height in points.
-      locale:
-        type: string
-        enum:
-        - en_US
-        - en_GB
-        - de_DE
-        - fr_FR
-        description: Language and customs of names and week start.
-        default: en_GB
-      firstWeekday:
-        type: string
-        enum:
-        - monday
-        - tuesday
-        - wednesday
-        - thursday
-        - friday
-        - saturday
-        - sunday
-        description: The first day of a displayed week; without it, the locale's.
-      mutedWeekdays:
-        type: array
-        uniqueItems: true
-        items:
-          type: string
-          enum:
-          - monday
-          - tuesday
-          - wednesday
-          - thursday
-          - friday
-          - saturday
-          - sunday
-        default:
-        - saturday
-        - sunday
-        description: Weekdays drawn quieter.
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: civil-temporal-structure
@@ -133,13 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - date: '2026-12-24'
-    text: Christmas Eve
-  - date: '2026-12-24'
-    text: Carols at 10 pm
-  context:
-    period: '2026-12-24'
-  parameters: {}
   notes:
   - Illustrative entries.

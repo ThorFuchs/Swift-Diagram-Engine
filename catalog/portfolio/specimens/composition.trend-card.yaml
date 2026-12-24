@@ -3,101 +3,10 @@ id: composition.trend-card
 group: composition
 family: series
 name: Trend Card
-status: draft
-semantics:
-  purpose: Show the course of one number in a small line.
-  relations:
-  - One row is one moment, in the order of the rows.
-  recommendWhen:
-  - The direction matters more than single values.
-  avoidWhen:
-  - Values have to be read; use a line chart with axes.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 2
-    maxItems: 512
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - label
-      - value
-      properties:
-        label:
-          type: string
-          description: The moment.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        value:
-          type: number
-          description: The value at that moment.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - title
-    properties:
-      title:
-        type: string
-        description: What the values say.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-      unit:
-        type: string
-        description: The unit, written behind the number.
-        minLength: 1
-        maxLength: 40
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - A moment occurs once.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points. The height follows from the content.
-        minimum: 200
-        maximum: 4096
-        default: 320
-      variant:
-        type: string
-        description: How the card stands out from the page.
-        enum:
-        - plain
-        - outlined
-        - filled
-        default: outlined
-      locale:
-        type: string
-        description: The language whose separators and words the numbers use.
-        enum:
-        - en
-        - de
-        - fr
-        - es
-        - it
-        - nl
-        - pt
-        default: en
-      showLast:
-        type: boolean
-        description: Write the last value.
-        default: true
-      lineMode:
-        type: string
-        description: Straight lines between the values, or steps.
-        enum:
-        - linear
-        - step-after
-        default: linear
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: composition
@@ -115,25 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - label: Jan
-    value: 310
-  - label: Feb
-    value: 342
-  - label: Mar
-    value: 335
-  - label: Apr
-    value: 391
-  - label: May
-    value: 420
-  - label: Jun
-    value: 405
-  - label: Jul
-    value: 462
-  - label: Aug
-    value: 488
-  context:
-    title: Members
-  parameters: {}
   notes:
   - Illustrative facts.

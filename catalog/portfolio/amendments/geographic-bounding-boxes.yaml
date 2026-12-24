@@ -1,0 +1,12 @@
+id: geographic-bounding-boxes
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: Plot.plot({projection:"equirectangular",marks:[Plot.sphere(),Plot.rect(data,{x1:"west",x2:"east",y1:"south",y2:"north",stroke:"place",fillOpacity:0,tip:true})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values; the outline is simplified.

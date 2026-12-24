@@ -3,82 +3,10 @@ id: forecast-interval-bands
 group: indexed-series
 family: difference
 name: Forecast Interval Bands
-status: draft
-semantics:
-  purpose: Show a forecast and how uncertain it is.
-  relations:
-  - One row is one place of the forecast.
-  - The dashed line is a forecast, not an observation.
-  recommendWhen:
-  - A forecast has a stated interval.
-  avoidWhen:
-  - The interval is unknown.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - x
-      - estimate
-      - lower
-      - upper
-      properties:
-        x:
-          type: number
-          description: The place on the horizontal scale, such as a year.
-        estimate:
-          type: number
-          description: The estimated value.
-        lower:
-          type: number
-          description: The lower end of its interval.
-        upper:
-          type: number
-          description: The upper end of its interval.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - interval
-    - level
-    - reference
-    - unit
-    properties:
-      interval:
-        type: string
-        description: What the interval is, such as confidence or prediction.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-      level:
-        type: number
-        description: The level of the interval as a share, such as 0.95.
-        exclusiveMinimum: 0
-        exclusiveMaximum: 1
-      reference:
-        type: number
-        description: The value of the line to compare with.
-      unit:
-        type: string
-        description: What is measured, with its unit.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - The values of x rise from row to row.
-  - The estimate lies within its interval.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: indexed-series
@@ -98,32 +26,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - x: 2025
-    estimate: 410
-    lower: 398
-    upper: 422
-  - x: 2026
-    estimate: 424
-    lower: 403
-    upper: 445
-  - x: 2027
-    estimate: 437
-    lower: 404
-    upper: 470
-  - x: 2028
-    estimate: 449
-    lower: 403
-    upper: 495
-  - x: 2029
-    estimate: 460
-    lower: 399
-    upper: 521
-  context:
-    interval: prediction
-    level: 0.8
-    reference: 400
-    unit: pupils
-  parameters: {}
   notes:
   - Illustrative values.

@@ -3,78 +3,10 @@ id: radial-hierarchy
 group: trees
 family: hierarchy-layout
 name: Radial Hierarchy
-status: draft
-semantics:
-  purpose: Show how a whole divides into parts and those into smaller ones, as rings.
-  relations:
-  - One row is one part.
-  - An angle is in proportion to the value; a part that has parts is as large as they are together.
-  recommendWhen:
-  - Shares on several levels matter.
-  avoidWhen:
-  - Small differences matter; use a tree of bars.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 300
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - node
-      properties:
-        node:
-          type: string
-          description: The name of the part.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        parent:
-          type: string
-          description: The part it belongs to; the parts of the inner ring have none.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        value:
-          type: number
-          description: How much it is.
-          exclusiveMinimum: 0
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - unit
-    properties:
-      unit:
-        type: string
-        description: The unit of the values.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - Every part has a name of its own, and its parent is a part.
-  - A part without parts of its own has a value, and the others have none.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The drawing adds up the parts.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points.
-        minimum: 1
-        maximum: 8192
-        default: 640
-      height:
-        type: integer
-        description: Outer height in points.
-        minimum: 1
-        maximum: 8192
-        default: 360
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: trees
@@ -91,38 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - node: Fiction
-  - node: Crime
-    parent: Fiction
-    value: 34
-  - node: Fantasy
-    parent: Fiction
-    value: 28
-  - node: Poetry
-    parent: Fiction
-    value: 9
-  - node: Knowledge
-  - node: History
-    parent: Knowledge
-    value: 22
-  - node: Nature
-    parent: Knowledge
-  - node: Birds
-    parent: Nature
-    value: 8
-  - node: Trees
-    parent: Nature
-    value: 11
-  - node: Children
-  - node: Picture books
-    parent: Children
-    value: 26
-  - node: Comics
-    parent: Children
-    value: 17
-  context:
-    unit: books lent
-  parameters: {}
   notes:
   - Illustrative library.

@@ -3,127 +3,10 @@ id: calendar.period-strip
 group: civil-temporal-structure
 family: calendar-period-strip
 name: Period Strip
-status: draft
-semantics:
-  purpose: Show days, weeks, months, quarters or years in a row.
-  relations:
-  - Units follow each other without a gap; the way they are written says which they are.
-  - What does not fit the size is an error; nothing is shortened or left out.
-  recommendWhen:
-  - A short sequence of days or months gives the context.
-  avoidWhen:
-  - Events have a length to compare; use a timeline.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 0
-    maxItems: 4096
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - unit
-      properties:
-        unit:
-          type: string
-          pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$
-          description: The day, week, month, quarter or year, or the first one of a range, written like
-            the period.
-        end:
-          type: string
-          pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$
-          description: The last one of a highlighted range.
-        mark:
-          type: string
-          description: A small mark in one of three colours.
-          enum:
-          - accent
-          - warm
-          - secondary
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - period
-    properties:
-      period:
-        description: The day, week, month, quarter or year to show, or the first and the last one, both
-          in one unit.
-        oneOf:
-        - type: string
-          pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$
-        - type: object
-          additionalProperties: false
-          required:
-          - first
-          - last
-          properties:
-            first:
-              type: string
-              pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$
-              description: The first one.
-            last:
-              type: string
-              pattern: ^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$
-              description: The last one, which counts.
-      title:
-        type: string
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-        description: The headline; without it, the drawing names its period.
-  constraints:
-  - Every row lies in the period, a range with both ends.
-  - A range ends on or after its first unit.
-  - 'All rows are of one kind: highlighted units and ranges, or marks.'
-  - A unit has at most 3 marks.
-  - The period and all rows have one unit.
-  - At most 1100 days or 120 larger units, the last not before the first.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every date and time; the drawing converts and computes none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        description: Outer width in points. Without width and height the calendar takes the size that
-          suits it.
-      height:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        description: Outer height in points.
-      locale:
-        type: string
-        enum:
-        - en_US
-        - en_GB
-        - de_DE
-        - fr_FR
-        description: Language and customs of names and week start.
-        default: en_GB
-      mutedWeekdays:
-        type: array
-        uniqueItems: true
-        items:
-          type: string
-          enum:
-          - monday
-          - tuesday
-          - wednesday
-          - thursday
-          - friday
-          - saturday
-          - sunday
-        default:
-        - saturday
-        - sunday
-        description: Weekdays drawn quieter.
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: civil-temporal-structure
@@ -140,14 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - unit: '2026-12-16'
-  - unit: '2026-12-21'
-    end: '2026-12-23'
-  context:
-    period:
-      first: '2026-12-14'
-      last: '2026-12-27'
-  parameters: {}
   notes:
   - Illustrative entries.

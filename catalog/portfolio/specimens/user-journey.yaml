@@ -3,68 +3,10 @@ id: user-journey
 group: role-structured
 family: journey
 name: User Journey
-status: draft
-semantics:
-  purpose: Show how people experience the steps of something they do.
-  relations:
-  - One row is one step.
-  - The score says how good the step felt, from 1 to 5.
-  recommendWhen:
-  - The good and bad moments of an experience are compared.
-  avoidWhen:
-  - Decisions between steps matter; use a control flow.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 200
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - section
-      - step
-      - score
-      properties:
-        section:
-          type: string
-          minLength: 1
-          description: The part of the journey the step belongs to.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        step:
-          type: string
-          minLength: 1
-          description: What people do.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        score:
-          type: integer
-          minimum: 1
-          maximum: 5
-          description: How it felt, from 1 (bad) to 5 (good).
-        actors:
-          type: array
-          minItems: 1
-          maxItems: 12
-          uniqueItems: true
-          items:
-            type: string
-            minLength: 1
-            maxLength: 200
-            pattern: ^[^\r\n]+$
-          description: Who takes part in the step.
-  constraints:
-  - The steps of a section follow one another.
-  - A section has each step once.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: role-structured
@@ -83,28 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - section: Arrive
-    step: Find the entrance
-    score: 2
-    actors:
-    - Visitor
-  - section: Arrive
-    step: Get a library card
-    score: 4
-    actors:
-    - Visitor
-    - Librarian
-  - section: Borrow
-    step: Pick two novels
-    score: 5
-    actors:
-    - Visitor
-  - section: Borrow
-    step: Check out
-    score: 3
-    actors:
-    - Visitor
-  parameters: {}
   notes:
   - Illustrative scores.

@@ -3,122 +3,10 @@ id: object-instance
 group: graphs
 family: uml-object
 name: Object Instance
-status: draft
-semantics:
-  purpose: Show objects with their values at one moment.
-  relations:
-  - One row is one value of an object.
-  - A link joins two objects.
-  recommendWhen:
-  - A class diagram is explained by an example.
-  avoidWhen:
-  - The structure in general matters; use a class diagram.
 input:
   sourceShape: List<Record> with declared objects and links
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - object
-      - attribute
-      - value
-      properties:
-        object:
-          type: string
-          minLength: 1
-          description: The object.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        attribute:
-          type: string
-          minLength: 1
-          description: The attribute.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        value:
-          type:
-          - string
-          - number
-          - boolean
-          description: Its value.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      objects:
-        type: array
-        maxItems: 512
-        description: The classes of the objects, and objects without values.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - object
-          properties:
-            object:
-              type: string
-              minLength: 1
-              description: The object.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            class:
-              type: string
-              minLength: 1
-              description: Its class.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-      links:
-        type: array
-        maxItems: 512
-        description: How the objects are linked.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - source
-          - target
-          properties:
-            source:
-              type: string
-              minLength: 1
-              description: One object.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            target:
-              type: string
-              minLength: 1
-              description: The other object.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            label:
-              type: string
-              minLength: 1
-              description: What the link means.
-              maxLength: 500
-  constraints:
-  - An object has each attribute once.
-  - objects lists an object once.
-  - Links name objects of the rows or of objects.
-  - Each link appears once.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: down
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -137,36 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - object: order 42
-    attribute: table
-    value: 7
-  - object: order 42
-    attribute: status
-    value: baking
-  - object: first pizza
-    attribute: size
-    value: large
-  - object: first pizza
-    attribute: vegetarian
-    value: true
-  - object: extra
-    attribute: name
-    value: basil
-  context:
-    objects:
-    - object: order 42
-      class: Order
-    - object: first pizza
-      class: Pizza
-    - object: extra
-      class: Topping
-    links:
-    - source: order 42
-      target: first pizza
-      label: contains
-    - source: first pizza
-      target: extra
-  parameters: {}
   notes:
   - Illustrative order.

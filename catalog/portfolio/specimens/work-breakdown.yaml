@@ -3,57 +3,10 @@ id: work-breakdown
 group: trees
 family: work-breakdown
 name: Work Breakdown
-status: draft
-semantics:
-  purpose: Show how a piece of work divides into parts.
-  relations:
-  - Each part belongs to one larger part.
-  - Siblings follow the order of the rows.
-  recommendWhen:
-  - The scope of a project is agreed.
-  avoidWhen:
-  - Order or duration matters; use a flow or a timeline.
 input:
   sourceShape: Tree (nodes as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - node
-      properties:
-        node:
-          type: string
-          minLength: 1
-          description: The part. It has to be unique; label can repeat.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        parent:
-          type: string
-          minLength: 1
-          description: The part above it; the root has none.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        label:
-          type: string
-          minLength: 1
-          description: The text in the drawing; without it, the node.
-          maxLength: 500
-  constraints:
-  - Each node appears once.
-  - Exactly one row has no parent.
-  - Every parent is a node of the rows.
-  - No node is below itself.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: trees
@@ -70,26 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - node: Exhibition
-  - node: Content
-    parent: Exhibition
-  - node: Texts
-    parent: Content
-  - node: Loans
-    parent: Content
-  - node: Space
-    parent: Exhibition
-  - node: Lighting
-    parent: Space
-  - node: Showcases
-    parent: Space
-  - node: Opening
-    parent: Exhibition
-  - node: Invitations
-    parent: Opening
-  - node: Catering
-    parent: Opening
-  parameters: {}
   notes:
   - Illustrative project.

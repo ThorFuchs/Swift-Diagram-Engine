@@ -1,0 +1,12 @@
+id: hexbin-size
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'Plot.plot({marks: [Plot.dot(data,Plot.hexbin({r:"count"},{x:"x",y:"y",binWidth:18,fill:"#52879a"}))]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

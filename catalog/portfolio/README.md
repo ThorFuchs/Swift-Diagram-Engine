@@ -8,16 +8,17 @@ since. `tools/build_swift_resources.py` applies it after `catalog/typography-w1`
   to an existing model. The files of X06 stay as they are; what they never listed, such as
   `process-cycle`, is added here.
 - `families.tsv`, `profiles.tsv`: one row each, in the columns of X06.
-- `specimens/`: the contracts of types that X06 has without one. A type whose profile id has
-  two placements names its `selector` and has a specimen id of its own.
-- `contracts/`: `input`, `parameters`, `semantics` and `example` that replace those of a
+- `specimens/`: what draws a type that X06 has without a contract, how its contract binds
+  to the model, and notes on the example. A type whose profile id has two placements names
+  its `selector` and has a specimen id of its own.
+- `amendments/`: members of `input`, `parameters` and `example` that replace those of a
   draft in `catalog/specimens/`, one file per type. The drafts keep their recorded bytes.
 - `engines.yaml`: `engines` are new records; `updates` change members of existing
   ones, and `null` removes one.
 
-Four types come from [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog)
-with the same contract: `criteria-rating-matrix`, `responsibility-assignment-matrix`,
-`process-cycle` and `sensitivity-tornado`.
+No file here holds a contract. Schemas, constraints, roles, semantics and example data are
+written in [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog), and
+`Catalog.bundled()` joins them.
 
 The composition and typography profiles are those of the engines' own catalogues,
 pinned by commit in the `contract` column.

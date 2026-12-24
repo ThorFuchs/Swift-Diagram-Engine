@@ -1,0 +1,12 @@
+id: planar-voronoi
+input:
+  sourceShape: Sampled field; explicitly indexed records
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'Plot.plot({marks: [Plot.voronoi(data,{x:"x",y:"y",fill:"site",fillOpacity:.35,stroke:"#888"}),Plot.dot(data,{x:"x",y:"y",fill:"#245f73"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

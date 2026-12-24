@@ -3,120 +3,10 @@ id: color-role-board
 group: color-design
 family: color-role-system
 name: Color Role Board
-status: draft
-semantics:
-  purpose: Show which colour each role of a design system has.
-  relations:
-  - One colour per role.
-  - Pairs name a foreground role and the background it is used on.
-  recommendWhen:
-  - A colour system is documented for one theme.
-  avoidWhen:
-  - Several themes are compared; use a theme matrix.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 512
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - role
-      - color
-      properties:
-        role:
-          type: string
-          minLength: 1
-          description: Name of the role.
-        color:
-          type:
-          - string
-          - 'null'
-          pattern: ^#[0-9A-Fa-f]{6}$
-          description: 'The colour of the role, as sRGB #RRGGBB; null states that the role has none yet.'
-        name:
-          type: string
-          minLength: 1
-          description: Name of the colour.
-        group:
-          type: string
-          minLength: 1
-          description: Group the role belongs to.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      groupOrder:
-        type: array
-        minItems: 1
-        uniqueItems: true
-        items:
-          type: string
-          minLength: 1
-        description: The groups in display order; without it, the order of their first rows.
-      pairs:
-        type: array
-        uniqueItems: true
-        description: Roles that are used on top of each other.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - foreground
-          - background
-          properties:
-            foreground:
-              type: string
-              minLength: 1
-              description: Role in front.
-            background:
-              type: string
-              minLength: 1
-              description: Role behind it.
-  constraints:
-  - Each role has one row.
-  - Pairs name roles of the data.
-  - groupOrder lists exactly the groups in the data, and then every role has one.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        default: 640
-        description: Outer width in points.
-      height:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        default: 400
-        description: Outer height in points.
-      labelFields:
-        type: array
-        uniqueItems: true
-        items:
-          type: string
-          enum:
-          - role
-          - name
-          - hex
-          - rgb
-        default:
-        - role
-        - hex
-        description: The texts beside each colour, in this order.
-      showPairs:
-        type: boolean
-        description: Show the declared pairs as text on background.
-        default: true
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: color-design
@@ -134,34 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - role: Primary
-    color: '#1F5287'
-    name: Ocean Blue
-    group: Brand
-  - role: Accent
-    color: '#C17B60'
-    name: Terracotta
-    group: Brand
-  - role: Surface
-    color: '#FAFAF5'
-    name: Paper
-    group: Surface
-  - role: On Surface
-    color: '#171F26'
-    name: Ink
-    group: Surface
-  context:
-    groupOrder:
-    - Brand
-    - Surface
-    pairs:
-    - foreground: On Surface
-      background: Surface
-  parameters:
-    labelFields:
-    - role
-    - name
-    - hex
   notes:
   - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

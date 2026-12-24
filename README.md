@@ -31,7 +31,7 @@ independent packages; Swift-DiagramKit stays the contract below them.
 | Product | What it does | Links |
 | --- | --- | --- |
 | `Diagrams` | Re-exports Swift-DiagramKit: languages, requests, artwork, errors, `DiagramEngine`, `DiagramRegistry`. | DiagramKit |
-| `DiagramCatalog` | Taxonomy `model/family/profile`, 352 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens (Swift-Styles) |
+| `DiagramCatalog` | Taxonomy `model/family/profile`, 352 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens (Swift-Styles), DiagramProfiles (Swift-Diagram-Catalog) |
 | `DiagramProjection` | Validated payload + parameters + DTCG theme → a renderer's native source via a Liquid recipe. | Catalog, Color, Liquid |
 | `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms |
 | `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |
@@ -144,7 +144,9 @@ cd Apps/DiagramGallery && swift run diagram-gallery
 
 The catalogue sources are in `catalog/`, `schema/`, `contracts/`, `docs/` and
 `evidence/`; `tools/build_swift_resources.py` projects them into the
-resources of `DiagramCatalog`. See [docs/architecture.md](docs/architecture.md), and
+resources of `DiagramCatalog`. The contract of each type, with its schemas, rules
+and example, is written in
+[Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog). See [docs/architecture.md](docs/architecture.md), and
 [docs/type-coverage.md](docs/type-coverage.md) for which engine draws which type.
 
 ## Licence

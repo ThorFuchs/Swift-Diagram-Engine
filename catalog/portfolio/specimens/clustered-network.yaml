@@ -3,101 +3,10 @@ id: clustered-network
 group: graphs
 family: network
 name: Clustered Network
-status: draft
-semantics:
-  purpose: Show a network whose nodes belong to groups.
-  relations:
-  - One row is one link.
-  - A frame holds the nodes of one group.
-  recommendWhen:
-  - Links within and between groups are compared.
-  avoidWhen:
-  - Groups overlap; a node is in one group only.
 input:
   sourceShape: Graph (links as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 2000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - source
-      - target
-      properties:
-        source:
-          type: string
-          minLength: 1
-          description: One end of the link; its start if links have a direction.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        target:
-          type: string
-          minLength: 1
-          description: The other end.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        label:
-          type: string
-          minLength: 1
-          description: What the link means.
-          maxLength: 500
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - nodes
-    properties:
-      nodes:
-        type: array
-        maxItems: 512
-        description: Every node with its group.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - node
-          properties:
-            node:
-              type: string
-              minLength: 1
-              description: The node, as the rows name it.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            label:
-              type: string
-              minLength: 1
-              description: The text in the drawing; without it, the name.
-              maxLength: 500
-            group:
-              type: string
-              minLength: 1
-              description: The group it belongs to; without it, none.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-        minItems: 1
-      directed:
-        type: boolean
-        description: Whether a link leads from its source to its target. Without it, links have no direction.
-  constraints:
-  - Each link appears once; without a direction, it is the same link either way round.
-  - nodes lists each node once, and every source and target.
-  - At least one node has a group.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: down
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -115,33 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - source: Page
-    target: Script
-  - source: Script
-    target: Service
-    label: fetch
-  - source: Service
-    target: Orders
-  - source: Service
-    target: Stock
-  - source: Orders
-    target: Mailer
-  context:
-    nodes:
-    - node: Page
-      group: Browser
-    - node: Script
-      group: Browser
-    - node: Service
-      group: Server
-    - node: Mailer
-      group: Server
-    - node: Orders
-      group: Storage
-    - node: Stock
-      group: Storage
-    directed: true
-  parameters: {}
   notes:
   - Illustrative links.

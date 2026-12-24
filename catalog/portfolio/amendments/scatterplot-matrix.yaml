@@ -1,0 +1,23 @@
+id: scatterplot-matrix
+input:
+  sourceShape: List<Record> multivariate measurements normalized to long role records
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const dims=[...new Set(data.map(d=>d.dimension))];
+
+    const ids=[...new Set(data.map(d=>d.id))];
+
+    const byDim=new Map(dims.map(k=>[k,data.filter(d=>d.dimension===k)]));
+
+    const scale=(k,id)=>{const a=byDim.get(k),v=a.find(d=>d.id===id).value,m=Math.min(...a.map(d=>d.value)),M=Math.max(...a.map(d=>d.value));return
+    (v-m)/(M-m);};
+
+    const pairs=dims.flatMap(row=>dims.filter(col=>col!==row).flatMap(col=>ids.map(id=>({row,col,id,x:scale(col,id),y:scale(row,id)}))));
+
+    Plot.plot({fx:{domain:dims},fy:{domain:dims},x:{domain:[0,1],axis:null},y:{domain:[0,1],axis:null},marks:[Plot.dot(pairs,{fx:"col",fy:"row",x:"x",y:"y",tip:true}),Plot.frame()]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

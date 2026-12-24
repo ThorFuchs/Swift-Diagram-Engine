@@ -3,110 +3,10 @@ id: deployment-topology
 group: graphs
 family: architecture
 name: Deployment Topology
-status: draft
-semantics:
-  purpose: Show what runs where.
-  relations:
-  - One row is one node or artifact.
-  - A node can stand inside another.
-  recommendWhen:
-  - Operation of a system is explained.
-  avoidWhen:
-  - Where it runs does not matter; use its containers.
 input:
   sourceShape: Forest (nodes as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 300
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - node
-      - kind
-      properties:
-        node:
-          type: string
-          minLength: 1
-          description: Its name; label can repeat.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        parent:
-          type: string
-          minLength: 1
-          description: What it runs in, if anything.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        kind:
-          type: string
-          enum:
-          - node
-          - cloud
-          - database
-          - queue
-          - storage
-          - artifact
-          description: What it is.
-        label:
-          type: string
-          minLength: 1
-          description: The text in the drawing; without it, the node.
-          maxLength: 500
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      links:
-        type: array
-        maxItems: 512
-        description: How the nodes are connected.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - source
-          - target
-          properties:
-            source:
-              type: string
-              minLength: 1
-              description: One node.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            target:
-              type: string
-              minLength: 1
-              description: The other node.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            label:
-              type: string
-              minLength: 1
-              description: What the connection carries.
-              maxLength: 500
-  constraints:
-  - Each node appears once.
-  - Every parent is a node of the rows.
-  - No node is below itself.
-  - Nothing runs in an artifact.
-  - Links name nodes of the rows.
-  - Each link appears once.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: down
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -124,32 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - node: Visitors
-    kind: cloud
-  - node: Web server
-    kind: node
-  - node: Blog
-    parent: Web server
-    kind: artifact
-  - node: Data centre
-    kind: node
-  - node: Posts
-    parent: Data centre
-    kind: database
-  - node: Photos
-    parent: Data centre
-    kind: storage
-  context:
-    links:
-    - source: Visitors
-      target: Web server
-      label: HTTPS
-    - source: Blog
-      target: Posts
-      label: SQL
-    - source: Blog
-      target: Photos
-  parameters: {}
   notes:
   - Illustrative hosting.

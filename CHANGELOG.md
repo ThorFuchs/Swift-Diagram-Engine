@@ -42,6 +42,9 @@
   position of a sequence logo, are reported.
 - Fixed: `binding.requiredRoles` of `raincloud-distribution`, `prepared-sankey` and
   `prepared-parallel-sets` named columns that their data don't have.
+- The contracts of the diagram types (schemas, constraints, roles, semantics and
+  examples) come from Swift-Diagram-Catalog 0.1 and are written only there. All
+  352 are the same as before, and `Catalog` and `Specimen` keep their API.
 - Recipes have the filters `walk`, `bins`, `decimals`, `pack`, `geo_window`,
   `geo_country`, `geo_distances` and `geo_circle`.
 

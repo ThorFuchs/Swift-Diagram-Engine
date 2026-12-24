@@ -3,68 +3,10 @@ id: faceted-series
 group: indexed-series
 family: line
 name: Faceted Series
-status: draft
-semantics:
-  purpose: Compare the courses of several series as lines in panels.
-  relations:
-  - One row is one value of one panel.
-  - All panels share both scales.
-  - The baseline is drawn in every panel.
-  recommendWhen:
-  - Several series would cross in one drawing.
-  avoidWhen:
-  - Values at one place are compared exactly; use one drawing.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - panel
-      - x
-      - y
-      properties:
-        panel:
-          type: string
-          description: The panel.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        x:
-          type: number
-          description: The place on the horizontal scale, such as a year.
-        y:
-          type: number
-          description: The value there.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - baseline
-    - unit
-    properties:
-      baseline:
-        type: number
-        description: The value of the line to compare with.
-      unit:
-        type: string
-        description: What is measured, with its unit.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - The values of x rise within a panel.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: indexed-series
@@ -83,55 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - panel: North
-    x: 2016
-    y: 31
-  - panel: North
-    x: 2018
-    y: 34
-  - panel: North
-    x: 2020
-    y: 33
-  - panel: North
-    x: 2022
-    y: 39
-  - panel: North
-    x: 2024
-    y: 44
-  - panel: South
-    x: 2016
-    y: 22
-  - panel: South
-    x: 2018
-    y: 21
-  - panel: South
-    x: 2020
-    y: 27
-  - panel: South
-    x: 2022
-    y: 26
-  - panel: South
-    x: 2024
-    y: 30
-  - panel: West
-    x: 2016
-    y: 40
-  - panel: West
-    x: 2018
-    y: 37
-  - panel: West
-    x: 2020
-    y: 35
-  - panel: West
-    x: 2022
-    y: 31
-  - panel: West
-    x: 2024
-    y: 28
-  context:
-    baseline: 30
-    unit: members
-  parameters: {}
   notes:
   - Illustrative values.

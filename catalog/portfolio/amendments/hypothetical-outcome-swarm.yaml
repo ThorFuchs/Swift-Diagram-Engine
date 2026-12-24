@@ -1,0 +1,12 @@
+id: hypothetical-outcome-swarm
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: const selected=data.filter(d=>d.frame===0);Plot.plot({x:{domain:[0,5]},marks:[Plot.dotX(selected,Plot.dodgeY({x:"value",r:5,fill:"#297b89"}))]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

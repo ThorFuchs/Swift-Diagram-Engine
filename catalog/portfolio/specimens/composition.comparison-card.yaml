@@ -3,104 +3,10 @@ id: composition.comparison-card
 group: composition
 family: comparison
 name: Comparison Card
-status: draft
-semantics:
-  purpose: Show two numbers next to each other.
-  relations:
-  - The two rows are the two numbers, in the same unit.
-  recommendWhen:
-  - Two numbers are weighed against each other.
-  avoidWhen:
-  - More than two are compared; use bars.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 2
-    maxItems: 2
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - title
-      - value
-      properties:
-        title:
-          type: string
-          description: What the number says.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        value:
-          type: number
-          description: The number.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      unit:
-        type: string
-        description: The unit, written behind the number.
-        minLength: 1
-        maxLength: 40
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - The two numbers have different names.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The drawing subtracts one number from the other if asked.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points. The height follows from the content.
-        minimum: 200
-        maximum: 4096
-        default: 320
-      variant:
-        type: string
-        description: How the card stands out from the page.
-        enum:
-        - plain
-        - outlined
-        - filled
-        default: outlined
-      numberFormat:
-        type: string
-        description: How numbers are written; percent takes the value as a share of one.
-        enum:
-        - decimal
-        - integer
-        - percent
-        - compact
-        - scientific
-        default: decimal
-      locale:
-        type: string
-        description: The language whose separators and words the numbers use.
-        enum:
-        - en
-        - de
-        - fr
-        - es
-        - it
-        - nl
-        - pt
-        default: en
-      orientation:
-        type: string
-        description: Whether the parts stand next to each other or above each other.
-        enum:
-        - horizontal
-        - vertical
-        default: horizontal
-      showDifference:
-        type: boolean
-        description: Write the difference between the two.
-        default: false
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: composition
@@ -118,13 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - title: By train
-    value: 214
-  - title: By car
-    value: 251
-  context:
-    unit: min
-  parameters: {}
   notes:
   - Illustrative facts.

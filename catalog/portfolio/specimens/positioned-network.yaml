@@ -3,83 +3,10 @@ id: positioned-network
 group: graphs
 family: network
 name: Positioned Network
-status: draft
-semantics:
-  purpose: Show links between things whose places are given.
-  relations:
-  - One row is one link without a direction.
-  - The places are supplied; a distance has no measured meaning.
-  recommendWhen:
-  - The places were chosen or measured before.
-  avoidWhen:
-  - The drawing shall find the places; use a force network.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - source
-      - target
-      properties:
-        source:
-          type: string
-          description: Where the link starts.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        target:
-          type: string
-          description: Where it ends.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - nodes
-    properties:
-      nodes:
-        type: array
-        description: The things with their places.
-        minItems: 1
-        maxItems: 10000
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - id
-          - x
-          - y
-          properties:
-            id:
-              type: string
-              description: The name.
-              minLength: 1
-              maxLength: 200
-              pattern: ^[^\r\n]*\S[^\r\n]*$
-            x:
-              type: number
-              description: The horizontal place.
-            y:
-              type: number
-              description: The vertical place; it grows upwards.
-  constraints:
-  - A node occurs once, and no two are at the same place.
-  - Both ends of a link are declared nodes.
-  - A link joins two different nodes.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: graphs
@@ -97,41 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - source: Harbour
-    target: Market
-  - source: Market
-    target: Station
-  - source: Market
-    target: Park
-  - source: Park
-    target: Museum
-  - source: Station
-    target: Museum
-  - source: School
-    target: Market
-  - source: School
-    target: Park
-  context:
-    nodes:
-    - id: Harbour
-      x: 0
-      y: 0
-    - id: Market
-      x: 2
-      y: 1.2
-    - id: Station
-      x: 4
-      y: 0.6
-    - id: Park
-      x: 3
-      y: 2.8
-    - id: Museum
-      x: 5.4
-      y: 2.2
-    - id: School
-      x: 1
-      y: 2.6
-  parameters: {}
   notes:
   - Illustrative values.
