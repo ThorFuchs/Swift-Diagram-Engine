@@ -9984,21 +9984,9 @@
     "primaryModel": "graphs",
     "reason": "Weighted explicit DAG incidence; node roles/geometry derive from flow contract.",
     "requiredRoles": [
-     "kind",
-     "node",
-     "role",
-     "x0",
-     "x1",
-     "y0",
-     "y1;edge",
-     "kind",
-     "lower",
-     "point",
      "source",
      "target",
-     "upper",
-     "weight",
-     "x"
+     "weight"
     ],
     "status": "proposed-not-admitted"
    },
@@ -21500,10 +21488,8 @@
     "reason": "Stage/category identities and complete weighted paths define role membership; not independent observations or arbitrary graph incidence.",
     "requiredRoles": [
      "category",
-     "lower",
      "path",
      "stage",
-     "upper",
      "weight"
     ],
     "status": "proposed-not-admitted"
@@ -23892,14 +23878,8 @@
     "primaryModel": "sample-populations",
     "reason": "Raw population plus density and summary share authority; roles of record kinds do not form a domain framework.",
     "requiredRoles": [
-     "id",
-     "kind",
-     "value;density",
-     "kind",
-     "x;kind",
-     "median",
-     "q1",
-     "q3"
+     "group",
+     "value"
     ],
     "status": "proposed-not-admitted"
    },

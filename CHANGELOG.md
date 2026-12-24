@@ -40,6 +40,8 @@
   drawn by Observable Plot in that colour instead of its colour in the legend.
 - Fixed: rows that repeat a number as their key, such as a letter twice at one
   position of a sequence logo, are reported.
+- Fixed: `binding.requiredRoles` of `raincloud-distribution`, `prepared-sankey` and
+  `prepared-parallel-sets` named columns that their data don't have.
 - Recipes have the filters `walk`, `bins`, `decimals`, `pack`, `geo_window`,
   `geo_country`, `geo_distances` and `geo_circle`.
 

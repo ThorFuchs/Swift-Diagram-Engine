@@ -440,6 +440,9 @@ def add_input_roles(specimens: list[dict]) -> None:
                     entry[column] = row[column]
             entries.append(entry)
         record["input"]["roles"] = entries
+        # The binding of X04 describes the rows that a rewritten contract replaced.
+        if "/contracts/" in record["sourcePath"]:
+            record["binding"]["requiredRoles"] = sorted(e["name"] for e in entries if e["required"])
         presentation: dict[str, str] = {}
         options = []
         for parameter in sorted(schema_members(record["parameters"]["schema"])[0]):

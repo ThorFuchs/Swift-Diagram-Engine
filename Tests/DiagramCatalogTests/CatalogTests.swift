@@ -229,4 +229,14 @@ let bundled = Result { try Catalog.bundled() }
         let roles = try StyleBindings.candidate()
         #expect(roles.categoricalPalette(in: theme).count == 3)
     }
+
+    /// A client that asks for the required columns gets columns that the rows have.
+    @Test func requiredRolesAreColumnsOfTheRows() throws {
+        for specimen in catalog.specimens where specimen.input.dataSchema["type"]?.stringValue == "array" {
+            guard let item = specimen.input.dataSchema["items"] else { continue }
+            let shapes = [item] + (item["oneOf"]?.arrayValue ?? []) + (item["anyOf"]?.arrayValue ?? [])
+            let columns = Set(shapes.flatMap { $0["properties"]?.objectValue.map { Array($0.keys) } ?? [] })
+            #expect(Set(specimen.binding.requiredRoles).subtracting(columns).isEmpty, "\(specimen.id)")
+        }
+    }
 }
