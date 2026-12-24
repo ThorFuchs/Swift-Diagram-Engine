@@ -58,10 +58,10 @@ struct NativeGraphicsTests {
     @Test func everyListedChartIsQualifiedAndEveryContractHasARecipe() throws {
         let catalog = projector.catalog
         let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
-        // The adapter takes no images, so the catalogue doesn't list the image scatter.
         #expect(drawn.count == 133)
-        let images = "multivariate-observations/scatter/image-scatter"
-        #expect(Set(drawn.map(\.type.description) + [images]) == (try ChartGraphicsSource.qualifiedSelectors()))
+        // The package may qualify more: the image scatter, whose images the adapter
+        // doesn't take, and the profiles of a later version.
+        #expect(try ChartGraphicsSource.qualifiedSelectors().isSuperset(of: drawn.map(\.type.description)))
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
         #expect(fromDocuments.count == 133)
