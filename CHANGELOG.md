@@ -22,6 +22,8 @@
   coverage, outlines, proportions, spacing, kerning, OpenType features, variable
   axes, named instances and emoji. The data name the exact font file. Nine of them
   need font data that the app prepares; their contracts say which.
+- `image-scatter` and `image-beeswarm` take data. Their pictures are part of the
+  document, as PNG, JPEG or WebP files in base64; an address is refused.
 - Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
   drawn by Observable Plot in that colour instead of its colour in the legend.
 - Fixed: rows that repeat a number as their key, such as a letter twice at one

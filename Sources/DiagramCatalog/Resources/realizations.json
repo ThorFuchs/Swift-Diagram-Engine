@@ -6786,6 +6786,12 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/density/image-beeswarm"
+  },
+  {
+   "engine": "plot",
    "examples": 1,
    "route": "example",
    "type": "sample-populations/density/overlapping-density-curves"
@@ -7371,6 +7377,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "multivariate-observations/scatter/grouped-scatter"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "multivariate-observations/scatter/image-scatter"
   },
   {
    "engine": "echarts",

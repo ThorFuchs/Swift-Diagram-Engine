@@ -14,6 +14,8 @@ import Testing
     static let grid = #"{"x":0,"y":0,"value":1},{"x":1,"y":0,"value":2},{"x":0,"y":1,"value":3}"#
     static let cases: [(String, String, String?, String?, [Kind])] = [
         ("beeswarm", #"[{"group":"A","value":1},{"group":"A","value":1}]"#, nil, nil, []),
+        ("image-scatter", #"[{"x":1,"y":1,"asset":"boat"},{"x":1,"y":1,"asset":"ship"}]"#, nil, nil, [.unknownReference]),
+        ("image-beeswarm", #"[{"value":1,"label":"A","glyph":"a"}]"#, #"{"unit":"m","pictures":[{"picture":"a","image":"x"},{"picture":"a","image":"y"}]}"#, nil, [.duplicateKey]),
         ("bivariate-density-contours", #"[{"x":1,"y":1},{"x":1,"y":1}]"#, nil, nil, [.contradiction]),
         ("weighted-density-contours", #"[{"x":1,"y":1,"weight":2},{"x":2,"y":1,"weight":0}]"#, nil, nil, [.contradiction]),
         ("weighted-density-contours", #"[{"x":1,"y":1,"weight":2},{"x":2,"y":1,"weight":0.5}]"#, nil, nil, []),
@@ -64,5 +66,15 @@ import Testing
         #expect(check.coverage == .checked)
         #expect(check.violations.map(\.kind) == kinds, "\(id) \(data): \(check.violations)")
         #expect(check.violations.allSatisfy { !$0.path.isEmpty && !$0.suggestion.isEmpty })
+    }
+
+    @Test func picturesCountAsOftenAsTheyAreDrawn() throws {
+        let context = JSONValue.object(["pictures": .array([.object(["picture": .string("a"), "image": .string(String(repeating: "A", count: 300_000))])])])
+        func paths(_ rows: Int) -> [String]? {
+            let data = Array(repeating: JSONValue.object(["glyph": .string("a")]), count: rows)
+            return SemanticRules.sampleFindings("image-beeswarm", rows: data, context: context, parameters: nil)?.map(\.path)
+        }
+        #expect(paths(10) == [])
+        #expect(paths(11) == ["context.pictures"])
     }
 }

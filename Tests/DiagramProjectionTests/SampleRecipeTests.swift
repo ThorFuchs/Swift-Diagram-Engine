@@ -49,6 +49,16 @@ import Testing
         }
     }
 
+    /// A picture travels in the document, so no drawing loads anything.
+    @Test func everyRowCarriesItsPicture() async throws {
+        let context = #"{"xUnit":"m","yUnit":"m","pictures":[{"picture":"a","image":"data:image/png;base64,AAAAAAAAAAAAAAAAAAAA"},{"picture":"b","image":"data:image/png;base64,BBBBBBBBBBBBBBBBBBBB"}]}"#
+        let source = try await plot("image-scatter", data: #"[{"x":1,"y":2,"asset":"b"},{"x":3,"y":-4,"asset":"a"},{"x":1,"y":2,"asset":"b"}]"#, context: context)
+        let rows = try #require(marks(source, "image").first?["data"]?.arrayValue)
+        #expect(rows.map { $0["image"]?.stringValue?.suffix(4) } == ["BBBB", "AAAA", "BBBB"])
+        #expect(rows.map { $0["y"]?.numberValue } == [2, -4, 2])
+        await #expect(throws: (any Error).self) { try await plot("image-scatter", context: #"{"xUnit":"m","yUnit":"m","pictures":[{"picture":"boat","image":"https://example.com/picture-of-a-boat.png"}]}"#) }
+    }
+
     @Test func leavesStandInOrderAndEmptyStemsStay() async throws {
         let source = try await plot("stem-and-leaf", data: #"[{"stem":3,"leaf":1},{"stem":1,"leaf":7},{"stem":1,"leaf":2},{"stem":1,"leaf":2}]"#, context: #"{"unit":"m","leafUnit":0.1}"#)
         #expect(source["y"]?["domain"]?.arrayValue?.compactMap(\.numberValue) == [1, 2, 3])

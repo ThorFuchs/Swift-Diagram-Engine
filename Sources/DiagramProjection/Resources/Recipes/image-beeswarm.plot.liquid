@@ -1,0 +1,30 @@
+{%- comment -%}
+sample-populations/density/image-beeswarm → Observable Plot (Swift-Plot specification).
+Every observation as its picture, moved up or down until it hides none. The square of a picture lies inside the circle
+that Plot keeps free, because not every renderer cuts a picture to that circle.
+{%- endcomment -%}
+{%- assign all = data | map: "value" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign side = parameters.radius | times: 1.41 -%}
+{%- comment -%} The file of each row's picture; the schema takes only pictures that are part of the document. {%- endcomment -%}
+{%- capture placed -%}
+[{% for row in data %}{% for entry in context.pictures %}{% if entry.picture == row.glyph %}{% unless forloop.parentloop.first %},{% endunless %}{"value": {{ row.value }}, "label": {{ row.label | to_json }}, "image": {{ entry.image | to_json }}}{% endif %}{% endfor %}{% endfor %}]
+{%- endcapture -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24, "marginLeft": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.unit | to_json }}{% if xFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "marks": [
+    {"mark": "image", "data": {{ placed }}, "transform": {"dodgeY": {"anchor": "middle", "padding": 1}},
+     "options": {"x": "value", "src": "image", "r": {{ parameters.radius }}, "width": {{ side }}, "height": {{ side }}, "preserveAspectRatio": "xMidYMid meet", "title": "label"}}
+  ]
+}

@@ -136,7 +136,7 @@ struct RecipeRenderingTests {
     }
 
     nonisolated static let sampleCases = [
-        "beeswarm", "bivariate-density-contours", "bivariate-hexbin", "delaunay-neighborhood",
+        "beeswarm", "bivariate-density-contours", "bivariate-hexbin", "delaunay-neighborhood", "image-beeswarm", "image-scatter",
         "folded-horizon-series", "grouped-hexbin-overlap", "hexbin-count", "hexbin-size",
         "hypothetical-outcome-swarm", "planar-voronoi", "regression-interval-scatter", "sampled-contours",
         "stem-and-leaf", "stratified-regression", "weighted-density-contours", "wiggle-streamgraph",

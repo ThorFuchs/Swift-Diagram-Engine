@@ -170,6 +170,8 @@ private let shared = Result { try Projector.bundled() }
     /// Observations, samples, sets, flows, gauges, tables and plans.
     static let sampleRecipes: [String: [String]] = [
         "beeswarm": ["plot"],
+        "image-beeswarm": ["plot"],
+        "image-scatter": ["plot"],
         "bivariate-density-contours": ["plot"],
         "bivariate-hexbin": ["plot"],
         "delaunay-neighborhood": ["plot"],
