@@ -1,0 +1,116 @@
+schemaVersion: 0.1.0
+id: process-cycle
+group: graphs
+family: workflow
+name: Process cycle
+status: draft
+semantics:
+  purpose: Show steps that follow each other and start over after the last one.
+  relations:
+  - Each step leads to the next in stepOrder, the last one to the first.
+  - The first step is only where reading starts.
+  - Equal angles mean neither equal duration nor equal weight.
+  recommendWhen:
+  - The last step really leads back to the first.
+  avoidWhen:
+  - The process has an end.
+  - The steps branch.
+  - Recurring measurements are to be compared.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    items:
+      additionalProperties: false
+      properties:
+        step:
+          description: Name of the step.
+          minLength: 1
+          type: string
+        transition:
+          description: What leads from this step to the next.
+          minLength: 1
+          type: string
+      required:
+      - step
+      type: object
+    minItems: 2
+    type: array
+    maxItems: 12
+  contextSchema:
+    additionalProperties: false
+    properties:
+      stepOrder:
+        description: Steps in their order, beginning where reading starts.
+        items:
+          minLength: 1
+          type: string
+        minItems: 2
+        type: array
+        uniqueItems: true
+    required:
+    - stepOrder
+    type: object
+  constraints:
+  - Exactly one record per step.
+  - stepOrder lists exactly the steps of the rows.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: None; the renderer places the steps on the circle.
+parameters:
+  schema:
+    additionalProperties: false
+    properties:
+      direction:
+        default: clockwise
+        description: Direction in which the steps are drawn.
+        enum:
+        - clockwise
+        - counterclockwise
+        type: string
+      height:
+        default: 360
+        description: Outer height in pixels.
+        maximum: 8192
+        minimum: 1
+        type: integer
+      width:
+        default: 640
+        description: Outer width in pixels.
+        maximum: 8192
+        minimum: 1
+        type: integer
+    type: object
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: ordered-domain
+  normalizedWire: List<Record<step, transition?>>
+  requiredRoles:
+  - step
+  reason: Steps in a cyclic order.
+  status: proposed-not-admitted
+implementation:
+  engine: echarts
+  apiVersion: 0.3.1
+  recipeGroupCandidate: process-cycle
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - step: Evaporation
+    transition: vapour rises and cools
+  - step: Condensation
+    transition: droplets grow heavy
+  - step: Precipitation
+    transition: water flows downhill
+  - step: Runoff
+    transition: rivers reach the sea
+  context:
+    stepOrder:
+    - Evaporation
+    - Condensation
+    - Precipitation
+    - Runoff
+  parameters:
+    direction: clockwise
+  notes:
+  - Illustrative values.

@@ -110,7 +110,7 @@ public struct SemanticCheck: Hashable, Sendable {
 /// Executable forms of the prose constraints in `Specimen.Input.constraints`.
 ///
 /// Rules exist for the keyed category × segment measures, the histogram of
-/// supplied bins, colours, calendars, graphs, plans, maps, samples and charts. Every
+/// supplied bins, colours, calendars, graphs, plans, maps, samples, assessments and charts. Every
 /// other specimen reports
 /// ``RuleCoverage/schemaOnly(unchecked:)``, so a client can say that a
 /// candidate is only partly checked.
@@ -145,6 +145,7 @@ public enum SemanticRules {
             ?? mapFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
             ?? sampleFindings(specimen.id, rows: data.arrayValue ?? [], context: context, parameters: parameters)
             ?? flowFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
+            ?? assessmentFindings(specimen.id, rows: data.arrayValue ?? [], context: context)
             ?? chartFindings(specimen.id, rows: data.arrayValue ?? [], context: context) {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }

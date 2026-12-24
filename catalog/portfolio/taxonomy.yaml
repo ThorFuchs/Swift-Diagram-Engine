@@ -2,7 +2,7 @@ schemaVersion: 1
 status: portfolio-2026-12
 base: catalog/typography-w1/taxonomy.yaml
 policy: Adds the composition model and the remaining typography profiles, so that every profile an engine of the
-  portfolio draws has a place. X06 stays frozen; extensions only touch models that an earlier overlay added.
+  portfolio draws has a place. The files of X06 stay frozen; extensions add new families and profiles beside its own.
 groups:
 - model: composition
   classification: semantic-model
@@ -168,4 +168,32 @@ extensions:
     name: Font Variation
     purpose: Show the design space of a variable face.
     qualification: Axes and instances come from the face; none are invented.
+    origin: portfolio-2026-12
+- model: graphs
+  families:
+  - id: workflow
+    profiles:
+    - process-cycle
+- model: indexed-grids
+  families:
+  - id: assessment-matrix
+    profiles:
+    - criteria-rating-matrix
+    name: Assessment matrix
+    purpose: Show judgements on an ordered scale at the intersections of assessed items and criteria.
+    qualification: Ratings are judgements on one declared, ordered scale; nothing is added or averaged.
+    origin: portfolio-2026-12
+- model: keyed-measures
+  families:
+  - id: bar
+    profiles:
+    - sensitivity-tornado
+- model: role-structured
+  families:
+  - id: responsibility
+    profiles:
+    - responsibility-assignment-matrix
+    name: Responsibility assignment
+    purpose: Expose which roles take which declared part in each task.
+    qualification: The kinds of involvement are fixed and have one meaning each.
     origin: portfolio-2026-12

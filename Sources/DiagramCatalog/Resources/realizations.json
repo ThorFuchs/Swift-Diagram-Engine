@@ -6419,6 +6419,12 @@
    "type": "keyed-measures/bar/vertical-category-column"
   },
   {
+   "engine": "vega-lite",
+   "examples": 0,
+   "route": "recipe",
+   "type": "keyed-measures/bar/sensitivity-tornado"
+  },
+  {
    "engine": "plot",
    "examples": 1,
    "route": "example",
@@ -8537,6 +8543,12 @@
    "type": "indexed-grids/tensor-heatmap/correlation-matrix"
   },
   {
+   "engine": "echarts",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+  },
+  {
    "engine": "plot",
    "examples": 0,
    "route": "recipe",
@@ -8631,6 +8643,12 @@
    "examples": 3,
    "route": "recipe",
    "type": "role-structured/wardley/wardley-map"
+  },
+  {
+   "engine": "echarts",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/responsibility/responsibility-assignment-matrix"
   },
   {
    "engine": "mermaid",
@@ -9207,6 +9225,12 @@
    "examples": 1,
    "route": "example",
    "type": "graphs/workflow/swimlane-process"
+  },
+  {
+   "engine": "echarts",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/process-cycle"
   },
   {
    "engine": "plot",

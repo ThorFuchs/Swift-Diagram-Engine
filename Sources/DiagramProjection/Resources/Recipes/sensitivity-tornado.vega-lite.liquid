@@ -1,0 +1,70 @@
+{%- comment -%}
+keyed-measures/bar/sensitivity-tornado → Vega-Lite 5.
+For each factor two bars that start at the baseline, one for the low and one for the high assumption, with the assumed value
+at the end. The rows are sorted already. If both ends lie on one side, the shorter bar covers the longer one's beginning and
+its value moves to the free side of the baseline.
+{%- endcomment -%}
+{%- assign base = context.baseline -%}
+{%- assign longest = 0 -%}
+{%- for row in data -%}
+  {%- assign longest = row.lowInput | append: "" | size | at_least: longest -%}
+  {%- assign longest = row.highInput | append: "" | size | at_least: longest -%}
+{%- endfor -%}
+{%- assign fifth = parameters.width | divided_by: 5.0 -%}
+{%- assign room = longest | times: style.fontSize | times: 0.62 | plus: 10 | at_most: fifth -%}
+{%- capture bars -%}
+[{%- for row in data -%}
+  {%- assign low = row.outcomeAtLow | minus: base -%}
+  {%- assign high = row.outcomeAtHigh | minus: base -%}
+  {%- assign same = false -%}
+  {%- assign product = low | times: high -%}
+  {%- if product > 0 %}{% assign same = true %}{% endif -%}
+  {%- assign lowLength = low | abs -%}
+  {%- assign highLength = high | abs -%}
+  {%- capture lowBar -%}{"factor": {{ row.factor | to_json }}, "assumption": "Low assumption", "value": {{ row.lowInput | append: "" | to_json }}, "end": {{ row.outcomeAtLow | to_json }}, "place": {% if same and lowLength < highLength %}{{ base | to_json }}{% else %}{{ row.outcomeAtLow | to_json }}{% endif %}, "right": {% if same and lowLength < highLength %}{% if low > 0 %}false{% else %}true{% endif %}{% elsif low > 0 %}true{% elsif low < 0 %}false{% elsif high < 0 %}true{% else %}false{% endif %}}{%- endcapture -%}
+  {%- capture highBar -%}{"factor": {{ row.factor | to_json }}, "assumption": "High assumption", "value": {{ row.highInput | append: "" | to_json }}, "end": {{ row.outcomeAtHigh | to_json }}, "place": {% if same and highLength <= lowLength %}{{ base | to_json }}{% else %}{{ row.outcomeAtHigh | to_json }}{% endif %}, "right": {% if same and highLength <= lowLength %}{% if high > 0 %}false{% else %}true{% endif %}{% elsif high > 0 %}true{% elsif high < 0 %}false{% elsif low <= 0 %}true{% else %}false{% endif %}}{%- endcapture -%}
+  {%- if lowLength < highLength %}{{ highBar }}, {{ lowBar }}{% else %}{{ lowBar }}, {{ highBar }}{% endif -%}
+  {%- unless forloop.last %}, {% endunless -%}
+{%- endfor -%}]
+{%- endcapture -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ bars }}},
+  "encoding": {
+    "y": {"field": "factor", "type": "nominal", "sort": {{ data | map: "factor" | to_json }}, "title": null, "axis": {"ticks": false}},
+    "x": {"type": "quantitative", "title": {{ context.outcome | append: " (" | append: context.unit | append: ")" | to_json }},
+          "scale": {"zero": false, "nice": false, "padding": {{ room }}}, "axis": {"grid": {{ parameters.grid }}, "tickCount": 5, "labelBound": true}}
+  },
+  "layer": [
+    {"mark": {"type": "bar"},
+     "encoding": {
+       "x": {"field": "end"}, "x2": {"datum": {{ base | to_json }}},
+       "color": {"field": "assumption", "type": "nominal", "title": null,
+                 "scale": {"domain": ["Low assumption", "High assumption"], "range": [{{ style.palette[1] | to_json }}, {{ style.palette[0] | to_json }}]},
+                 "legend": {% if parameters.showLegend %}{"orient": "top"}{% else %}null{% endif %}}
+     }},
+    {"transform": [{"filter": "datum.right"}],
+     "mark": {"type": "text", "align": "left", "dx": 4, "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "limit": {{ room }}},
+     "encoding": {"x": {"field": "place"}, "text": {"field": "value"}}},
+    {"transform": [{"filter": "!datum.right"}],
+     "mark": {"type": "text", "align": "right", "dx": -4, "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "limit": {{ room }}},
+     "encoding": {"x": {"field": "place"}, "text": {"field": "value"}}},
+    {"mark": {"type": "rule", "color": {{ style.labelColor | to_json }}, "strokeWidth": 1.5}, "encoding": {"x": {"datum": {{ base | to_json }}}, "y": null}}
+  ],
+  "config": {
+    "font": {{ style.fontStack | to_json }},
+    "view": {"stroke": {{ style.gridColor | to_json }}},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.gridColor | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }}}
+  }
+}

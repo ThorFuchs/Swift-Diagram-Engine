@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Four new diagram types, each with a contract, checked rules and a recipe:
+  `criteria-rating-matrix` (options rated on criteria in named steps, as filled
+  circles, traffic lights or text), `responsibility-assignment-matrix` (RACI) and
+  `process-cycle` with ECharts, and `sensitivity-tornado` with Vega-Lite. The
+  catalogue has 352 types; their contracts are those of Swift-Diagram-Catalog.
+- An overlay of the catalogue can add families and profiles to a model of the
+  frozen X06 classification. The files of X06 stay unchanged.
+
 ## 0.8.0 — 2026-12-24
 
 - `DiagramDocument`: one diagram as a versioned JSON document that separates the
