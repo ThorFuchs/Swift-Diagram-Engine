@@ -156,6 +156,14 @@ struct CatalogueTests {
         #expect(engine.isAvailable, "\(engine.package) is not in the engine's standard registry")
     }
 
+    /// These need snapshots of a font, or faces, that an app hands over. The gallery has none.
+    static let preparedFaces: Set<String> = [
+        "typography.comparison.superfamily", "typography.geometry.kerning-pairs", "typography.repertoire.emoji-atlas",
+        "typography.shaping.diacritics", "typography.shaping.feature-proof", "typography.shaping.ligatures",
+        "typography.shaping.numeral-styles", "typography.variation.axis-matrix", "typography.variation.axis-strip",
+        "typography.variation.named-instances",
+    ]
+
     /// Every type with a recipe draws its document on every engine, in every theme.
     @Test func everyDocumentDraws() async throws {
         let showcase = ProjectionShowcase()
@@ -169,8 +177,14 @@ struct CatalogueTests {
                 for engine in type.recipeEngines {
                     #expect(showcase.galleryEngine(engine) != nil, "The catalogue engine \(engine) has no gallery engine")
                     let projection = try await showcase.project(document, engine: engine)
-                    let drawing = try await GalleryRenderer.draw(projection.request)
-                    #expect(!drawing.pdf.isEmpty, "\(type.id) on \(engine), \(theme)")
+                    // One type that doesn't draw mustn't hide the ones after it.
+                    do {
+                        let drawing = try await GalleryRenderer.draw(projection.request)
+                        #expect(!drawing.pdf.isEmpty, "\(type.id) on \(engine), \(theme)")
+                        #expect(!Self.preparedFaces.contains(specimen.id), "\(type.id) draws without fonts from an app")
+                    } catch {
+                        #expect(Self.preparedFaces.contains(specimen.id), "\(type.id) on \(engine), \(theme): \(error)")
+                    }
                 }
             }
         }
