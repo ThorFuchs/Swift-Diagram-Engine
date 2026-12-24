@@ -1,0 +1,79 @@
+{%- comment -%}
+role-structured/responsibility/responsibility-assignment-matrix → ECharts 5 option.
+Tasks as rows and roles as columns in declared order, drawn as graphic elements at computed places. The letter says the part;
+the one who is accountable stands out as a full badge. A role that is both has two badges in its cell.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign size = style.fontSize -%}
+{%- capture font -%}"{{ style.fontWeight }} {{ size }}px {{ style.fontStack | replace: '"', "'" }}"{%- endcapture -%}
+{%- assign longest = 0 -%}
+{%- for task in context.taskOrder %}{% assign longest = task | size | at_least: longest %}{% endfor -%}
+{%- assign third = parameters.width | divided_by: 3.0 -%}
+{%- assign left = longest | times: size | times: 0.62 | plus: 28 | at_most: third -%}
+{%- assign right = parameters.width | minus: 12 -%}
+{%- assign top = size | times: 2.4 -%}
+{%- assign bottom = 8 -%}
+{%- if parameters.showLegend %}{% assign bottom = size | times: 3 %}{% endif -%}
+{%- assign floor = parameters.height | minus: bottom -%}
+{%- assign wide = right | minus: left | at_least: 1 | times: 1.0 | divided_by: context.roleOrder.size -%}
+{%- assign tall = floor | minus: top | at_least: 1 | times: 1.0 | divided_by: context.taskOrder.size -%}
+{%- assign half = size | times: 0.95 -%}
+{%- assign narrow = wide | divided_by: 4.6 -%}
+{%- assign half = tall | times: 0.42 | at_most: half | at_most: narrow -%}
+{%- assign parts = "responsible,accountable,consulted,informed" | split: "," -%}
+{%- assign newline = "
+" -%}
+{%- comment -%} One line of JSON for each part: its badge around the point 0, 0. {%- endcomment -%}
+{%- capture badges -%}
+{%- for part in parts -%}
+  {%- assign fill = style.background -%}
+  {%- assign line = accent -%}
+  {%- assign ink = style.labelColor -%}
+  {%- case part -%}
+    {%- when "accountable" %}{% assign fill = accent %}{% assign ink = style.background -%}
+    {%- when "responsible" %}{% assign fill = style.background | mix: accent, 0.22 -%}
+    {%- when "informed" %}{% assign line = style.background | mix: style.labelColor, 0.3 -%}
+  {%- endcase -%}
+  {"type": "rect", "shape": {"x": {{ half | times: -1 }}, "y": {{ half | times: -1 }}, "width": {{ half | times: 2 }}, "height": {{ half | times: 2 }}, "r": {{ half | times: 0.35 }}}, "style": {"fill": {{ fill | to_json }}, "stroke": {{ line | to_json }}, "lineWidth": 1.25}}, {"type": "text", "x": 0, "y": 0, "style": {"text": "{{ part | slice: 0 | upcase }}", "fill": {{ ink | to_json }}, "font": "600 {{ half | times: 1.15 }}px {{ style.fontStack | replace: '"', "'" }}", "align": "center", "verticalAlign": "middle"}}
+  {%- unless forloop.last %}{{ newline }}{% endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign badges = badges | split: newline -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "graphic": {"elements": [
+  {%- for role in context.roleOrder %}
+    {"type": "text", "x": {{ forloop.index0 | plus: 0.5 | times: wide | plus: left }}, "y": {{ top | divided_by: 2.0 }}, "style": {"text": {{ role | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "align": "center", "verticalAlign": "middle", "width": {{ wide | minus: 8 }}, "overflow": "truncate"}},
+  {%- endfor -%}
+  {%- for task in context.taskOrder -%}
+    {%- assign y = forloop.index0 | plus: 0.5 | times: tall | plus: top -%}
+    {%- assign rule = forloop.index0 | times: tall | plus: top %}
+    {"type": "line", "shape": {"x1": 12, "y1": {{ rule }}, "x2": {{ right }}, "y2": {{ rule }}}, "style": {"stroke": {{ style.gridColor | to_json }}, "lineWidth": 1}},
+    {"type": "text", "x": 12, "y": {{ y }}, "style": {"text": {{ task | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "verticalAlign": "middle", "width": {{ left | minus: 20 }}, "overflow": "truncate"}},
+    {%- assign own = data | where: "task", task -%}
+    {%- for role in context.roleOrder -%}
+      {%- assign x = forloop.index0 | plus: 0.5 | times: wide | plus: left -%}
+      {%- assign cell = own | where: "role", role | map: "assignment" -%}
+      {%- assign step = half | times: 2.2 -%}
+      {%- assign x = cell.size | minus: 1 | times: step | divided_by: -2.0 | plus: x -%}
+      {%- for part in parts -%}
+        {%- if cell contains part %}
+    {"type": "group", "name": {{ task | append: " / " | append: role | append: ": " | append: part | to_json }}, "x": {{ x }}, "y": {{ y }}, "children": [{{ badges[forloop.index0] }}]},
+          {%- assign x = x | plus: step -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if parameters.showLegend -%}
+    {%- assign each = right | minus: 12.0 | divided_by: 4 -%}
+    {%- assign shrink = size | times: 0.7 | divided_by: half | at_most: 1 -%}
+    {%- for part in parts -%}
+      {%- assign x = forloop.index0 | times: each | plus: 12 | plus: size %}
+    {"type": "group", "x": {{ x }}, "y": {{ size | times: 1.4 | times: -1 | plus: parameters.height }}, "scaleX": {{ shrink }}, "scaleY": {{ shrink }}, "children": [{{ badges[forloop.index0] }}]},
+    {"type": "text", "x": {{ x | plus: size }}, "y": {{ size | times: 1.4 | times: -1 | plus: parameters.height }}, "style": {"text": "{{ part | capitalize }}", "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "verticalAlign": "middle", "width": {{ each | minus: size | minus: size | minus: 6 }}, "overflow": "truncate"}},
+    {%- endfor -%}
+  {%- endif %}
+    {"type": "line", "shape": {"x1": 12, "y1": {{ floor }}, "x2": {{ right }}, "y2": {{ floor }}}, "style": {"stroke": {{ style.gridColor | to_json }}, "lineWidth": 1}}
+  ]}
+}

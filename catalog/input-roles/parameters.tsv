@@ -84,6 +84,7 @@ showZeroRule	presentation	zeroRule	Changes the drawing, not what is read from th
 simulations	projection	simulations	Decides which simulated colours are computed.
 sortByCount	projection	sortByCount	The order of the combinations is part of what is shown.
 strokeOpacity	presentation	strokeOpacity	Changes the drawing, not what is read from the data.
+symbol	presentation	symbol	Changes the drawing, not what is read from the data.
 symbolEncoding	presentation	symbolEncoding	Changes the drawing, not what is read from the data.
 symbolOpacity	presentation	symbolOpacity	Changes the drawing, not what is read from the data.
 textSize	projection	textSize	The text size changes the threshold of the criterion.

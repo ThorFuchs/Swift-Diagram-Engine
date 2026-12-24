@@ -31,7 +31,7 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # exclusion amendments), specimens/*.yaml (specimens that carry their own
 # `binding`) and contracts/*.yaml (parts that replace those of a specimen in
 # SPECIMENS, whose files stay as the X04 census recorded them). `extensions` in taxonomy.yaml adds families and profiles to a
-# model of an earlier overlay, never to one of X06.
+# model that already exists, also to one of X06, whose own files stay unchanged.
 OVERLAYS = [ROOT / "catalog/typography-w1", ROOT / "catalog/portfolio"]
 CONTRACT_PARTS = {"semantics", "input", "parameters", "example"}
 # What the data fields and parameters of every specimen mean (README there).
@@ -103,7 +103,6 @@ def build_taxonomy() -> dict:
     taxonomy = yaml.safe_load((X06 / "taxonomy.yaml").read_text(encoding="utf-8"))
     families_tsv = {row["qualified_family_id"]: row for row in tsv(X06 / "families.tsv")}
     profiles_tsv = {row["qualified_profile_id"]: row for row in tsv(X06 / "profiles.tsv")}
-    frozen = {group["model"] for group in taxonomy["groups"]}
     for overlay in OVERLAYS:
         additions = yaml.safe_load((overlay / "taxonomy.yaml").read_text(encoding="utf-8"))
         groups = additions["groups"]
@@ -113,8 +112,8 @@ def build_taxonomy() -> dict:
         taxonomy["groups"] += groups
         for extension in additions.get("extensions", []):
             model = next((g for g in taxonomy["groups"] if g["model"] == extension["model"]), None)
-            if model is None or extension["model"] in frozen:
-                raise SystemExit(f"{overlay}: {extension['model']} can't be extended")
+            if model is None:
+                raise SystemExit(f"{overlay}: {extension['model']} is no model that can be extended")
             for family in extension["families"]:
                 existing = next((f for f in model["families"] if f["id"] == family["id"]), None)
                 if existing is None:

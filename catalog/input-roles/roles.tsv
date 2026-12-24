@@ -168,6 +168,9 @@ correlation-matrix	row	dimension	nominal
 count-proportion-unit-strip	group	dimension	nominal		
 count-proportion-unit-strip	positive	measure	quantitative	unit	
 count-proportion-unit-strip	total	measure	quantitative	unit	
+criteria-rating-matrix	criterion	dimension	nominal		criterionOrder
+criteria-rating-matrix	item	dimension	nominal		itemOrder
+criteria-rating-matrix	rating	measure	ordinal		ratingScale
 cumulative-distribution	fraction	measure	quantitative		
 cumulative-distribution	threshold	dimension	quantitative	unit	
 cumulative-sum-line	delta	measure	quantitative	unit	
@@ -514,6 +517,8 @@ prepared-treemap	x0	layout	quantitative
 prepared-treemap	x1	layout	quantitative		
 prepared-treemap	y0	layout	quantitative		
 prepared-treemap	y1	layout	quantitative		
+process-cycle	step	dimension	nominal		stepOrder
+process-cycle	transition	dimension	nominal		
 projected-voronoi-map	lat	geometry	quantitative		
 projected-voronoi-map	lon	geometry	quantitative		
 projected-voronoi-map	site	dimension	nominal		
@@ -596,6 +601,9 @@ requirement-traceability	verification	dimension	nominal
 residual-over-time	fitted	measure	quantitative	unit	
 residual-over-time	observed	measure	quantitative	unit	
 residual-over-time	x	dimension	quantitative		
+responsibility-assignment-matrix	assignment	dimension	nominal		
+responsibility-assignment-matrix	role	dimension	nominal		roleOrder
+responsibility-assignment-matrix	task	dimension	nominal		taskOrder
 ridgeline-density	density	measure	quantitative	densityUnit	
 ridgeline-density	group	dimension	nominal		
 ridgeline-density	x	dimension	quantitative	xUnit	
@@ -623,6 +631,11 @@ seasonal-cycle-plot	value	measure	quantitative	unit
 seat-grid	column	layout	ordinal		
 seat-grid	row	layout	ordinal		
 seat-grid	state	dimension	nominal		
+sensitivity-tornado	factor	dimension	nominal		
+sensitivity-tornado	highInput	dimension	nominal		
+sensitivity-tornado	lowInput	dimension	nominal		
+sensitivity-tornado	outcomeAtHigh	measure	quantitative	unit	
+sensitivity-tornado	outcomeAtLow	measure	quantitative	unit	
 sequence-interaction	kind	dimension	nominal		
 sequence-interaction	source	dimension	nominal		
 sequence-interaction	target	dimension	nominal		

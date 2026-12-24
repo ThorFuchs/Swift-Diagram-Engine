@@ -160,6 +160,28 @@ struct RecipeRenderingTests {
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
     }
 
+    /// Ratings, responsibilities, cycles and sensitivities, at their requested size.
+    @Test(arguments: ["criteria-rating-matrix", "process-cycle", "responsibility-assignment-matrix", "sensitivity-tornado"], ["editorial", "midnight"])
+    func rendersAssessments(id: String, theme: String) async throws {
+        let engine = id == "sensitivity-tornado" ? "vega-lite" : "echarts"
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: engine)
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            Issue.record("\(engine) draws on every Apple platform")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        let svg = try #require(artwork.svg)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
+        #expect(artwork.width == 640 && artwork.height == 360, "\(id): requested outer size")
+        let words = ["criteria-rating-matrix": ["Travel time", "Coach", "mostly"], "process-cycle": ["Condensation", "rivers reach the sea"],
+                     "responsibility-assignment-matrix": ["Press office", "Invite speakers", "Accountable"], "sensitivity-tornado": ["Unit cost", "45 EUR", "High assumption"]]
+        for word in words[id] ?? [] { #expect(svg.contains(word), "\(id): \(word)") }
+        Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test func plotDrawsLongRowLabelsInFull() async throws {

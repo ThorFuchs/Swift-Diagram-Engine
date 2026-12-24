@@ -49761,6 +49761,265 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<item, criterion, rating>>",
+    "primaryModel": "indexed-grids",
+    "reason": "An ordered rating at the intersection of item and criterion.",
+    "requiredRoles": [
+     "item",
+     "criterion",
+     "rating"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "criterionOrder": [
+      "Travel time",
+      "Emissions",
+      "Luggage"
+     ],
+     "itemOrder": [
+      "Rail",
+      "Car",
+      "Coach"
+     ],
+     "ratingScale": [
+      "not",
+      "partly",
+      "mostly",
+      "fully"
+     ]
+    },
+    "data": [
+     {
+      "criterion": "Travel time",
+      "item": "Rail",
+      "rating": "partly"
+     },
+     {
+      "criterion": "Emissions",
+      "item": "Rail",
+      "rating": "fully"
+     },
+     {
+      "criterion": "Luggage",
+      "item": "Rail",
+      "rating": "mostly"
+     },
+     {
+      "criterion": "Travel time",
+      "item": "Car",
+      "rating": "mostly"
+     },
+     {
+      "criterion": "Emissions",
+      "item": "Car",
+      "rating": "not"
+     },
+     {
+      "criterion": "Luggage",
+      "item": "Car",
+      "rating": "fully"
+     },
+     {
+      "criterion": "Travel time",
+      "item": "Coach",
+      "rating": "not"
+     },
+     {
+      "criterion": "Emissions",
+      "item": "Coach",
+      "rating": "mostly"
+     }
+    ],
+    "notes": [
+     "Illustrative values."
+    ],
+    "parameters": {
+     "symbol": "filled-circle"
+    }
+   },
+   "family": "assessment-matrix",
+   "group": "indexed-grids",
+   "id": "criteria-rating-matrix",
+   "implementation": {
+    "apiVersion": "0.3.1",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "criteria-rating-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "At most one rating per pair of item and criterion.",
+     "itemOrder, criterionOrder and ratingScale list every item, criterion and rating of the rows."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "criterionOrder": {
+       "description": "Criteria in the order of the columns.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "itemOrder": {
+       "description": "Items in the order of the rows.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "ratingScale": {
+       "description": "The steps of the scale, from lowest to highest.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "itemOrder",
+      "criterionOrder",
+      "ratingScale"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "criterion": {
+        "description": "What it is assessed on.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "item": {
+        "description": "What is assessed.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "rating": {
+        "description": "A step of the rating scale.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "item",
+       "criterion",
+       "rating"
+      ],
+      "type": "object"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "None; the ratings are judgements made beforehand. No total is calculated.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "criterion",
+      "order": "criterionOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "item",
+      "order": "itemOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "rating",
+      "order": "ratingScale",
+      "required": true,
+      "scale": "ordinal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Criteria rating matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "symbol": "symbol",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Explain the circles. The other symbols carry the name of the step.",
+       "type": "boolean"
+      },
+      "symbol": {
+       "default": "filled-circle",
+       "description": "How a step is drawn: as a circle that fills up, as a traffic light or as its name.",
+       "enum": [
+        "filled-circle",
+        "traffic-light",
+        "text"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-grids/assessment-matrix/criteria-rating-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "The cells hold measured numbers.",
+     "The criteria use different scales."
+    ],
+    "purpose": "Compare options by their rating on several criteria, all on one ordered scale.",
+    "recommendWhen": [
+     "Several options are judged on the same criteria with a few named steps."
+    ],
+    "relations": [
+     "A cell is one item on one criterion; a missing one was not assessed, which is not the lowest rating.",
+     "Ratings are ordered steps. Their distances are unknown, so they are neither added nor averaged."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/criteria-rating-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "closed",
     "normalizedWire": "List<Record<domain, item>>",
     "primaryModel": "role-structured",
@@ -57365,6 +57624,188 @@
   },
   {
    "binding": {
+    "domainPolicy": "ordered-domain",
+    "normalizedWire": "List<Record<step, transition?>>",
+    "primaryModel": "graphs",
+    "reason": "Steps in a cyclic order.",
+    "requiredRoles": [
+     "step"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "stepOrder": [
+      "Evaporation",
+      "Condensation",
+      "Precipitation",
+      "Runoff"
+     ]
+    },
+    "data": [
+     {
+      "step": "Evaporation",
+      "transition": "vapour rises and cools"
+     },
+     {
+      "step": "Condensation",
+      "transition": "droplets grow heavy"
+     },
+     {
+      "step": "Precipitation",
+      "transition": "water flows downhill"
+     },
+     {
+      "step": "Runoff",
+      "transition": "rivers reach the sea"
+     }
+    ],
+    "notes": [
+     "Illustrative values."
+    ],
+    "parameters": {
+     "direction": "clockwise"
+    }
+   },
+   "family": "workflow",
+   "group": "graphs",
+   "id": "process-cycle",
+   "implementation": {
+    "apiVersion": "0.3.1",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "process-cycle",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Exactly one record per step.",
+     "stepOrder lists exactly the steps of the rows."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "stepOrder": {
+       "description": "Steps in their order, beginning where reading starts.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 2,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "stepOrder"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "step": {
+        "description": "Name of the step.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "transition": {
+        "description": "What leads from this step to the next.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "step"
+      ],
+      "type": "object"
+     },
+     "maxItems": 12,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "None; the renderer places the steps on the circle.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "step",
+      "order": "stepOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "transition",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Process cycle",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "direction": "direction",
+     "height": "height",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "direction": {
+       "default": "clockwise",
+       "description": "Direction in which the steps are drawn.",
+       "enum": [
+        "clockwise",
+        "counterclockwise"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "default": 360,
+       "description": "Outer height in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/workflow/process-cycle",
+   "semantics": {
+    "avoidWhen": [
+     "The process has an end.",
+     "The steps branch.",
+     "Recurring measurements are to be compared."
+    ],
+    "purpose": "Show steps that follow each other and start over after the last one.",
+    "recommendWhen": [
+     "The last step really leads back to the first."
+    ],
+    "relations": [
+     "Each step leads to the next in stepOrder, the last one to the first.",
+     "The first step is only where reading starts.",
+     "Equal angles mean neither equal duration nor equal weight."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/process-cycle.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, label?>>",
     "primaryModel": "graphs",
@@ -59230,6 +59671,250 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<task, role, assignment>>",
+    "primaryModel": "role-structured",
+    "reason": "Four fixed kinds of involvement between task and role.",
+    "requiredRoles": [
+     "task",
+     "role",
+     "assignment"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "roleOrder": [
+      "Organizer",
+      "Board",
+      "Press office",
+      "Speakers"
+     ],
+     "taskOrder": [
+      "Choose the venue",
+      "Invite speakers",
+      "Publish the programme"
+     ]
+    },
+    "data": [
+     {
+      "assignment": "responsible",
+      "role": "Organizer",
+      "task": "Choose the venue"
+     },
+     {
+      "assignment": "accountable",
+      "role": "Board",
+      "task": "Choose the venue"
+     },
+     {
+      "assignment": "informed",
+      "role": "Speakers",
+      "task": "Choose the venue"
+     },
+     {
+      "assignment": "responsible",
+      "role": "Organizer",
+      "task": "Invite speakers"
+     },
+     {
+      "assignment": "accountable",
+      "role": "Organizer",
+      "task": "Invite speakers"
+     },
+     {
+      "assignment": "consulted",
+      "role": "Board",
+      "task": "Invite speakers"
+     },
+     {
+      "assignment": "responsible",
+      "role": "Press office",
+      "task": "Publish the programme"
+     },
+     {
+      "assignment": "accountable",
+      "role": "Organizer",
+      "task": "Publish the programme"
+     },
+     {
+      "assignment": "consulted",
+      "role": "Speakers",
+      "task": "Publish the programme"
+     },
+     {
+      "assignment": "informed",
+      "role": "Board",
+      "task": "Publish the programme"
+     }
+    ],
+    "notes": [
+     "Illustrative values."
+    ],
+    "parameters": {}
+   },
+   "family": "responsibility",
+   "group": "role-structured",
+   "id": "responsibility-assignment-matrix",
+   "implementation": {
+    "apiVersion": "0.3.1",
+    "engine": "echarts",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "responsibility-assignment-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Exactly one role is accountable for each task in taskOrder.",
+     "At least one role is responsible for each task in taskOrder.",
+     "A role has one assignment per task, except that it can be both responsible and accountable, as two records.",
+     "taskOrder and roleOrder list every task and role of the rows."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "roleOrder": {
+       "description": "Roles in the order of the columns.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "taskOrder": {
+       "description": "Tasks in the order of the rows.",
+       "items": {
+        "minLength": 1,
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "taskOrder",
+      "roleOrder"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "assignment": {
+        "description": "responsible does the work, accountable answers for it, consulted is asked before, informed is told after.",
+        "enum": [
+         "responsible",
+         "accountable",
+         "consulted",
+         "informed"
+        ],
+        "type": "string"
+       },
+       "role": {
+        "description": "A role, team or function.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "task": {
+        "description": "What has to be done.",
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "task",
+       "role",
+       "assignment"
+      ],
+      "type": "object"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "None; the assignments are agreed beforehand.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "assignment",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "role",
+      "order": "roleOrder",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "task",
+      "order": "taskOrder",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Responsibility assignment matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "default": 360,
+       "description": "Outer height in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Display what the letters stand for.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/responsibility/responsibility-assignment-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "The order of the tasks or the handovers matter more than the involvement."
+    ],
+    "purpose": "Show who is responsible, accountable, consulted and informed for each task.",
+    "recommendWhen": [
+     "Several roles share a set of tasks and it has to be clear who decides."
+    ],
+    "relations": [
+     "A cell is the part one role takes in one task; a missing one means that it takes none."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/responsibility-assignment-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "complete-grid",
     "normalizedWire": "List<Record<row, column, state>>",
     "primaryModel": "indexed-grids",
@@ -59626,6 +60311,238 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/seat-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<factor, lowInput?, highInput?, outcomeAtLow, outcomeAtHigh>>",
+    "primaryModel": "keyed-measures",
+    "reason": "Two outcomes of one measure for each named assumption.",
+    "requiredRoles": [
+     "factor",
+     "outcomeAtLow",
+     "outcomeAtHigh"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "baseline": 100000,
+     "outcome": "Annual profit",
+     "unit": "EUR"
+    },
+    "data": [
+     {
+      "factor": "Price",
+      "highInput": "55 EUR",
+      "lowInput": "45 EUR",
+      "outcomeAtHigh": 150000,
+      "outcomeAtLow": 50000
+     },
+     {
+      "factor": "Unit cost",
+      "highInput": "33 EUR",
+      "lowInput": "27 EUR",
+      "outcomeAtHigh": 70000,
+      "outcomeAtLow": 130000
+     },
+     {
+      "factor": "Units sold",
+      "highInput": "11000",
+      "lowInput": "9000",
+      "outcomeAtHigh": 120000,
+      "outcomeAtLow": 80000
+     },
+     {
+      "factor": "Fixed cost",
+      "highInput": "110000 EUR",
+      "lowInput": "90000 EUR",
+      "outcomeAtHigh": 90000,
+      "outcomeAtLow": 110000
+     }
+    ],
+    "notes": [
+     "Illustrative values."
+    ],
+    "parameters": {}
+   },
+   "family": "bar",
+   "group": "keyed-measures",
+   "id": "sensitivity-tornado",
+   "implementation": {
+    "apiVersion": "0.2.1",
+    "engine": "vega-lite",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "sensitivity-tornado",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Exactly one record per factor.",
+     "Records are sorted by the distance between the two outcomes, widest first."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "baseline": {
+       "description": "Result with every assumption at its baseline value.",
+       "type": "number"
+      },
+      "outcome": {
+       "description": "Name of the result.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "unit": {
+       "description": "Unit of the baseline and all outcomes.",
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "unit",
+      "baseline",
+      "outcome"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "factor": {
+        "description": "The assumption that is varied.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "highInput": {
+        "description": "The high assumption with its unit, for the label.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "lowInput": {
+        "description": "The low assumption with its unit, for the label.",
+        "minLength": 1,
+        "type": "string"
+       },
+       "outcomeAtHigh": {
+        "description": "Result with the high assumption.",
+        "type": "number"
+       },
+       "outcomeAtLow": {
+        "description": "Result with the low assumption.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "factor",
+       "outcomeAtLow",
+       "outcomeAtHigh"
+      ],
+      "type": "object"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller's model calculates the outcomes. Preparation calculates the span and sorts by it.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "factor",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "highInput",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "lowInput",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "outcomeAtHigh",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "outcomeAtLow",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Sensitivity tornado",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "grid": "grid",
+     "height": "height",
+     "legend": "showLegend",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "grid": {
+       "default": true,
+       "description": "Display value-axis grid lines.",
+       "type": "boolean"
+      },
+      "height": {
+       "default": 360,
+       "description": "Outer height in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Display which colour stands for the low and which for the high assumption.",
+       "type": "boolean"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in pixels.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "keyed-measures/bar/sensitivity-tornado",
+   "semantics": {
+    "avoidWhen": [
+     "The assumptions influence each other strongly.",
+     "The bars would stand for groups of people rather than for assumptions.",
+     "The outcomes come from different models or units."
+    ],
+    "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline.",
+    "recommendWhen": [
+     "One result depends on several uncertain assumptions, each varied while the others stay at their baseline."
+    ],
+    "relations": [
+     "An outcome is the result when one assumption takes its low or high value and all others stay at their baseline.",
+     "Low and high refer to the input. A higher input can lower the outcome.",
+     "The widest span is the assumption that matters most."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/sensitivity-tornado.yaml",
    "status": "draft"
   },
   {
