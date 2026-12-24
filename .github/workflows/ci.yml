@@ -205,7 +205,7 @@ jobs:
           CLI=$(swift build -Xswiftc -DNATIVE_GRAPHICS --show-bin-path)/diagram-engine
           swift build -Xswiftc -DNATIVE_GRAPHICS --product diagram-engine
           $CLI capabilities | tee evidence-out/capabilities.txt
-          grep -q 'Swift Charts' evidence-out/capabilities.txt
+          grep -Eq '^swift-charts.*linked' evidence-out/capabilities.txt
           $CLI project keyed-measures/bar/grouped-column --engine chart-graphics --theme midnight --output evidence-out/grouped-column.pdf
           $CLI project trees/tree/tidy-tree --engine graph-graphics --theme editorial --output evidence-out/tidy-tree.pdf
       - name: Build iOS simulator
