@@ -9618,6 +9618,30 @@
   },
   {
    "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/astronomical-calendar/astronomy.annual-track-matrix"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/astronomical-calendar/astronomy.month-event-agenda"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix"
+  },
+  {
+   "engine": "temporal-graphics",
    "examples": 1,
    "route": "recipe",
    "type": "civil-temporal-structure/calendar-date/calendar.day-card"
@@ -9627,6 +9651,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "civil-temporal-structure/calendar-date/calendar.day-folio"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-grid/calendar.continuous-week-grid"
   },
   {
    "engine": "temporal-graphics",
@@ -9660,6 +9690,24 @@
   },
   {
    "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-grid/calendar.multi-year"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-grid/calendar.period-grid"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-grid/calendar.period-panels"
+  },
+  {
+   "engine": "temporal-graphics",
    "examples": 1,
    "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-grid/calendar.quarter"
@@ -9678,15 +9726,105 @@
   },
   {
    "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-strip/calendar.month-list"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-period-strip/calendar.period-strip"
+  },
+  {
+   "engine": "temporal-graphics",
    "examples": 2,
    "route": "recipe",
    "type": "civil-temporal-structure/calendar-period-strip/calendar.week-strip"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-schedule/calendar.agenda-list"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-schedule/calendar.week-timetable"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-wheel/calendar.radial-week"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/calendar-wheel/calendar.radial-year"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/clock-cycle/clock.day-cycle"
   },
   {
    "engine": "echarts",
    "examples": 1,
    "route": "example",
    "type": "civil-temporal-structure/clock-face/clock.analog"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/clock-face/clock.analog"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/clock-face/clock.digital"
+  },
+  {
+   "engine": "temporal-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "civil-temporal-structure/world-clock/clock.world"
   },
   {
    "engine": "color-graphics",

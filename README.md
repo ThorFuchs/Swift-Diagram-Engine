@@ -31,7 +31,7 @@ independent packages; Swift-DiagramKit stays the contract below them.
 | Product | What it does | Links |
 | --- | --- | --- |
 | `Diagrams` | Re-exports Swift-DiagramKit: languages, requests, artwork, errors, `DiagramEngine`, `DiagramRegistry`. | DiagramKit |
-| `DiagramCatalog` | Taxonomy `model/family/profile`, 325 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens (Swift-Styles) |
+| `DiagramCatalog` | Taxonomy `model/family/profile`, 348 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens (Swift-Styles) |
 | `DiagramProjection` | Validated payload + parameters + DTCG theme → a renderer's native source via a Liquid recipe. | Catalog, Color, Liquid |
 | `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms |
 | `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |

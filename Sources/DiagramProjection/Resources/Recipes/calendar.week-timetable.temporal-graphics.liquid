@@ -1,0 +1,27 @@
+{%- comment -%}
+civil-temporal-structure/calendar-schedule/calendar.week-timetable → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "calendar.week-timetable",
+  "period": {{ context.period | to_json }},
+  "entries": [
+    {%- for row in data %}
+    {"day": {{ row.weekday | to_json }}, {% if row.start %}"start": {{ row.start | to_json }}, "end": {{ row.end | to_json }}, {% endif %}"title": {{ row["title"] | to_json }}
+      {%- if row.note %}, "note": {{ row.note | to_json }}{% endif %}{% if row.tone %}, "tone": {{ row.tone | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  {%- if parameters.hours %}
+  "hours": {{ parameters.hours | to_json }},
+  {%- endif %}
+  {%- if parameters.weekdays %}
+  "weekdays": {{ parameters.weekdays | to_json }},
+  {%- endif %}
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  {%- if parameters.firstWeekday %}
+  "firstWeekday": {{ parameters.firstWeekday | to_json }},
+  {%- endif %}
+  "locale": {{ parameters.locale | to_json }}
+}

@@ -24,6 +24,11 @@
   need font data that the app prepares; their contracts say which.
 - `image-scatter` and `image-beeswarm` take data. Their pictures are part of the
   document, as PNG, JPEG or WebP files in base64; an address is refused.
+- The last 23 calendars and clocks take data: weeks across months and years,
+  years as matrices and wheels, periods with marks or text, hours of a day or a
+  week, agendas, timetables, clocks, and astronomical calendars. Every one of the
+  348 diagram types now has a JSON definition and draws from it.
+- Swift-Temporal-Graphics 0.3.0.
 - Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
   drawn by Observable Plot in that colour instead of its colour in the legend.
 - Fixed: rows that repeat a number as their key, such as a letter twice at one

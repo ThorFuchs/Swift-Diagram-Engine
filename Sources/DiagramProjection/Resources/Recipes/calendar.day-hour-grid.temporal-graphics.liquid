@@ -1,0 +1,48 @@
+{%- comment -%}
+civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "calendar.day-hour-grid",
+  "period": {{ context.period | to_json }},
+  {%- if data.first.mark %}
+  "annotations": {
+    {%- assign separator = "" -%}
+    {%- assign mine = data -%}
+    {%- for hour in (0..23) -%}
+    {%- assign cell = mine | where: "hour", hour -%}
+    {%- if cell.size > 0 -%}
+    {{ separator }}"{% if hour < 10 %}0{% endif %}{{ hour }}": {{ cell | map: "mark" | to_json }}
+    {%- assign separator = ", " -%}
+    {%- endif -%}
+    {%- endfor -%}
+  },
+  {%- elsif data.first.text %}
+  "content": {
+    {%- assign separator = "" -%}
+    {%- assign mine = data -%}
+    {%- for hour in (0..23) -%}
+    {%- assign cell = mine | where: "hour", hour -%}
+    {%- if cell.size > 0 -%}
+    {{ separator }}"{% if hour < 10 %}0{% endif %}{{ hour }}": {{ cell | map: "text" | to_json }}
+    {%- assign separator = ", " -%}
+    {%- endif -%}
+    {%- endfor -%}
+  },
+  {%- elsif data.size > 0 %}
+  "highlight": {
+    "hours": [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- unless row.end -%}{{ separator }}"{% if row.hour < 10 %}0{% endif %}{{ row.hour }}"{%- assign separator = ", " -%}{%- endunless -%}{%- endfor -%}
+    ],
+    "ranges": [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- if row.end -%}{{ separator }}["{% if row.hour < 10 %}0{% endif %}{{ row.hour }}", "{% if row.end < 10 %}0{% endif %}{{ row.end }}"]{%- assign separator = ", " -%}{%- endif -%}{%- endfor -%}
+    ]
+  },
+  {%- endif %}
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  "locale": {{ parameters.locale | to_json }}
+}

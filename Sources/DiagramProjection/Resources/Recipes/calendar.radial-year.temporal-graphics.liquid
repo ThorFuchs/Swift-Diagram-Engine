@@ -1,0 +1,30 @@
+{%- comment -%}
+civil-temporal-structure/calendar-wheel/calendar.radial-year → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "calendar.radial-year",
+  "period": {{ context.period | to_json }},
+  {%- if data.first.mark %}
+  "annotations": {
+    {%- assign keys = data | map: "date" | uniq -%}
+    {%- for key in keys -%}
+    {{ key | to_json }}: {{ data | where: "date", key | map: "mark" | to_json }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  },
+  {%- elsif data.size > 0 %}
+  {%- assign ranges = data | where: "end" %}
+  "highlight": {
+    "days": [
+      {%- assign separator = "" -%}
+      {%- for row in data -%}{%- unless row.end -%}{{ separator }}{{ row.date | to_json }}{%- assign separator = ", " -%}{%- endunless -%}{%- endfor -%}
+    ],
+    "ranges": [{%- for row in ranges -%}[{{ row.date | to_json }}, {{ row.end | to_json }}]{% unless forloop.last %}, {% endunless %}{%- endfor -%}]
+  },
+  {%- endif %}
+  "angle": {{ parameters.angle | to_json }},
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  "locale": {{ parameters.locale | to_json }}
+}

@@ -271,7 +271,9 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   outlines, PDF and SVG, light and dark. 0.2.0 adds the profiles
   `calendar.sheet-month` (admits highlight) and `calendar.sheet-year`
   (structure only) with an optional `sheet` object; the engine version is
-  `temporal-graphics-0.2.0`, and Linux still lays out only.
+  `temporal-graphics-0.2.0`, and Linux still lays out only. 0.3.0 adds 23
+  profiles: weeks, years, periods, hours, agendas, timetables, clocks and
+  astronomical calendars; the package needs it since those types take data.
 
 - Swift-Color-Graphics 0.1.0 registers `color` (`*.color.json`) on macOS
   and iOS: swatches, palettes, contrast and theme matrices, hue wheels and

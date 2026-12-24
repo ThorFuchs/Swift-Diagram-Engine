@@ -1,0 +1,21 @@
+{%- comment -%}
+civil-temporal-structure/astronomical-calendar/astronomy.month-event-agenda → Swift-Temporal-Graphics.
+The projector adds the theme by name.
+{%- endcomment -%}
+{
+  "profile": "astronomy.month-event-agenda",
+  "period": {{ context.period | to_json }},
+  "tracks": {{ context.tracks | to_json }},
+  "events": [
+    {%- for row in data %}
+    {"day": {{ row.date | to_json }}, "track": {{ row.track | to_json }}, "label": {{ row.label | to_json }}{% if row.time %}, "time": {{ row.time | to_json }}{% endif %}{% if row.sign %}, "sign": {{ row.sign | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  {%- if context.note %}
+  "note": {{ context.note | to_json }},
+  {%- endif %}
+  {%- if context.title %}
+  "title": {{ context.title | to_json }},
+  {%- endif %}
+  "locale": {{ parameters.locale | to_json }}
+}

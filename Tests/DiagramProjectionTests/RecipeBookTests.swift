@@ -64,9 +64,17 @@ private let shared = Result { try Projector.bundled() }
                            "color-hue-wheel", "color-palette", "color-proportion-strip", "color-role-board", "color-swatch",
                            "color-table", "color-theme-matrix", "color-tone-scale", "color-vision-preview", "direct-color-grid",
                            "image-palette"],
-        "temporal-graphics": ["calendar.day-card", "calendar.day-folio", "calendar.half-year", "calendar.month-folio",
-                              "calendar.month-grid", "calendar.multi-month", "calendar.quarter", "calendar.week-grid",
-                              "calendar.week-strip", "calendar.year"],
+        "temporal-graphics": ["astronomy.annual-track-matrix", "astronomy.month-event-agenda",
+                              "calendar.agenda-list", "calendar.continuous-week-grid", "calendar.day-agenda",
+                              "calendar.day-card", "calendar.day-folio", "calendar.day-hour-grid",
+                              "calendar.half-year", "calendar.layered-year-wheel", "calendar.month-folio",
+                              "calendar.month-grid", "calendar.month-list", "calendar.multi-day-agenda",
+                              "calendar.multi-month", "calendar.multi-year", "calendar.period-grid",
+                              "calendar.period-panels", "calendar.period-strip", "calendar.quarter",
+                              "calendar.radial-week", "calendar.radial-year", "calendar.week-grid",
+                              "calendar.week-hour-matrix", "calendar.week-strip", "calendar.week-timetable",
+                              "calendar.year", "calendar.year-day-matrix", "calendar.year-week-grid", "clock.analog",
+                              "clock.day-cycle", "clock.digital", "clock.world"],
         "composition-graphics": ["composition.before-after", "composition.callout-card", "composition.card-collection",
                                  "composition.checklist-card", "composition.comparison-card", "composition.dashboard-board",
                                  "composition.definition-card", "composition.delta-card", "composition.executive-summary",
@@ -327,6 +335,28 @@ private let shared = Result { try Projector.bundled() }
         #expect(text["annotations"] == nil)
         let empty = try await source("[]")
         for member in ["highlight", "annotations", "content"] { #expect(empty[member] == nil, "\(member)") }
+    }
+
+    @Test func hoursAndEntriesFollowTheirPeriod() async throws {
+        func source(_ specimen: String, _ rows: String, _ context: String) async throws -> JSONValue {
+            try await project(specimen, "temporal-graphics", data: JSONValue(json: rows), context: JSONValue(json: context)).1
+        }
+        let hours = try await source("calendar.day-hour-grid", #"[{"hour": 9, "end": 11}, {"hour": 0}]"#, #"{"period": "nominal"}"#)
+        #expect(hours["highlight"] == (try JSONValue(json: #"{"hours": ["00"], "ranges": [["09", "11"]]}"#)))
+        let week = try await source("calendar.week-hour-matrix", #"[{"weekday": "friday", "hour": 0, "mark": "warm"}, {"weekday": "monday", "hour": 13, "mark": "accent"}, {"weekday": "friday", "hour": 0, "mark": "accent"}]"#, #"{"period": "nominal"}"#)
+        #expect(week["annotations"] == (try JSONValue(json: #"{"friday 00": ["warm", "accent"], "monday 13": ["accent"]}"#)))
+        for (period, unit) in [("2026-12-16", "days"), ("2026-W51", "units"), ("2026", "units")] {
+            let strip = try await source("calendar.period-strip", #"[{"unit": "\#(period)"}]"#, #"{"period": "\#(period)"}"#)
+            #expect(strip["highlight"]?[unit] == .array([.string(period)]), "\(period)")
+        }
+        // In a list of one day the entries name none.
+        let entry = #"[{"date": "2026-12-16", "title": "A"}]"#
+        let one = try await source("calendar.agenda-list", entry, #"{"period": "2026-12-16"}"#)
+        #expect(one["entries"] == (try JSONValue(json: #"[{"title": "A"}]"#)))
+        let more = try await source("calendar.agenda-list", entry, #"{"period": {"first": "2026-12-16", "last": "2026-12-17"}}"#)
+        #expect(more["entries"] == (try JSONValue(json: #"[{"day": "2026-12-16", "title": "A"}]"#)))
+        let marks = try await source("clock.day-cycle", #"[{"start": "06:12", "label": "Sunrise"}]"#, "{}")
+        #expect(marks["marks"] == (try JSONValue(json: #"[{"time": "06:12", "label": "Sunrise"}]"#)) && marks["spans"] == nil)
     }
 
     @Test func coloursKeepEveryBit() {

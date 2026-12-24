@@ -42819,6 +42819,936 @@
   },
   {
    "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, track, label, time, sign>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date",
+     "track",
+     "label"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "note": "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com",
+     "period": "2026",
+     "title": "Astronomical calendar 2026",
+     "tracks": [
+      {
+       "id": "moon",
+       "label": "Moon phases"
+      },
+      {
+       "id": "orbit",
+       "label": "Earth orbit"
+      },
+      {
+       "id": "eclipse",
+       "label": "Eclipses"
+      }
+     ]
+    },
+    "data": [
+     {
+      "date": "2026-01-03",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-01-03",
+      "label": "Perihelion",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-01-10",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-01-18",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-01-26",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-02-01",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-02-09",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-02-17",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-02-24",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-03-03",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-03-11",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-03-19",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-03-20",
+      "label": "March equinox",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-03-25",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-04-02",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-04-10",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-04-17",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-04-24",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-05-01",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-05-09",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-05-16",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-05-23",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-05-31",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-06-08",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-06-15",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-06-21",
+      "label": "June solstice",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-06-21",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-06-29",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-07-06",
+      "label": "Aphelion",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-07-07",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-07-14",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-07-21",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-07-29",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-08-06",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-08-12",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-08-20",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-08-28",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-09-04",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-09-11",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-09-18",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-09-23",
+      "label": "September equinox",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-09-26",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-10-03",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-10-10",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-10-18",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-10-26",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-11-01",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-11-09",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-11-17",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-11-24",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-01",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-09",
+      "label": "New moon",
+      "sign": "new-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-17",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-21",
+      "label": "December solstice",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-12-24",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-30",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "track": "moon"
+     },
+     {
+      "date": "2026-02-17",
+      "label": "Annular, Sun",
+      "track": "eclipse"
+     },
+     {
+      "date": "2026-03-03",
+      "label": "Total, Moon",
+      "track": "eclipse"
+     },
+     {
+      "date": "2026-08-12",
+      "label": "Total, Sun",
+      "track": "eclipse"
+     },
+     {
+      "date": "2026-08-28",
+      "label": "Partial, Moon",
+      "track": "eclipse"
+     }
+    ],
+    "notes": [
+     "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com."
+    ],
+    "parameters": {}
+   },
+   "family": "astronomical-calendar",
+   "group": "civil-temporal-structure",
+   "id": "astronomy.annual-track-matrix",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "astronomy.annual-track-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every event lies in the period.",
+     "A track is listed once in context.tracks, and every row names a listed one."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "note": {
+       "description": "The line below the headline: source, time scale, or how dates were chosen.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "period": {
+       "description": "The year, such as 2026.",
+       "pattern": "^[0-9]{4}$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "tracks": {
+       "description": "The kinds of events, in the order of the drawing.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "description": "The name that rows use.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "label": {
+          "description": "The name that readers see.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "label"
+        ],
+        "type": "object"
+       },
+       "maxItems": 6,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "period",
+      "tracks"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, as the source gives it.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "label": {
+        "description": "What happens.",
+        "maxLength": 120,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "sign": {
+        "description": "A sign to draw: a phase of the moon or a sign of the zodiac.",
+        "enum": [
+         "new-moon",
+         "first-quarter",
+         "full-moon",
+         "last-quarter",
+         "aries",
+         "taurus",
+         "gemini",
+         "cancer",
+         "leo",
+         "virgo",
+         "libra",
+         "scorpio",
+         "sagittarius",
+         "capricorn",
+         "aquarius",
+         "pisces"
+        ],
+        "type": "string"
+       },
+       "time": {
+        "description": "The time with its scale, as the source gives it, such as 14:53 UT.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "track": {
+        "description": "The id of its track.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "track",
+       "label"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sign",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "time",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "track",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Annual Track Matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/astronomical-calendar/astronomy.annual-track-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "One month is shown; use a month event agenda."
+    ],
+    "purpose": "Show the events of the sky in a year, one column for each kind.",
+    "recommendWhen": [
+     "Phases of the moon and seasons of a year are looked up."
+    ],
+    "relations": [
+     "The rows give every event; nothing is computed or checked against the sky.",
+     "A track with many signs shows signs and days, with a key below.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/astronomy.annual-track-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, track, label, time, sign>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date",
+     "track",
+     "label"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "note": "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com",
+     "period": "2026-12",
+     "tracks": [
+      {
+       "id": "moon",
+       "label": "Moon phases"
+      },
+      {
+       "id": "orbit",
+       "label": "Earth orbit"
+      }
+     ]
+    },
+    "data": [
+     {
+      "date": "2026-12-01",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "time": "06:09 UT",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-09",
+      "label": "New moon",
+      "sign": "new-moon",
+      "time": "00:52 UT",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-17",
+      "label": "First quarter",
+      "sign": "first-quarter",
+      "time": "05:43 UT",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-21",
+      "label": "December solstice",
+      "time": "20:50 GMT",
+      "track": "orbit"
+     },
+     {
+      "date": "2026-12-24",
+      "label": "Full moon",
+      "sign": "full-moon",
+      "time": "01:28 UT",
+      "track": "moon"
+     },
+     {
+      "date": "2026-12-30",
+      "label": "Last quarter",
+      "sign": "last-quarter",
+      "time": "19:00 UT",
+      "track": "moon"
+     }
+    ],
+    "notes": [
+     "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com."
+    ],
+    "parameters": {}
+   },
+   "family": "astronomical-calendar",
+   "group": "civil-temporal-structure",
+   "id": "astronomy.month-event-agenda",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "astronomy.month-event-agenda",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every event lies in the period.",
+     "A track is listed once in context.tracks, and every row names a listed one."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "note": {
+       "description": "The line below the headline: source, time scale, or how dates were chosen.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "period": {
+       "description": "The month, such as 2026-12.",
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "tracks": {
+       "description": "The kinds of events, in the order of the drawing.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "description": "The name that rows use.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "label": {
+          "description": "The name that readers see.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "label"
+        ],
+        "type": "object"
+       },
+       "maxItems": 6,
+       "minItems": 1,
+       "type": "array"
+      }
+     },
+     "required": [
+      "period",
+      "tracks"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, as the source gives it.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "label": {
+        "description": "What happens.",
+        "maxLength": 120,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "sign": {
+        "description": "A sign to draw: a phase of the moon or a sign of the zodiac.",
+        "enum": [
+         "new-moon",
+         "first-quarter",
+         "full-moon",
+         "last-quarter",
+         "aries",
+         "taurus",
+         "gemini",
+         "cancer",
+         "leo",
+         "virgo",
+         "libra",
+         "scorpio",
+         "sagittarius",
+         "capricorn",
+         "aquarius",
+         "pisces"
+        ],
+        "type": "string"
+       },
+       "time": {
+        "description": "The time with its scale, as the source gives it, such as 14:53 UT.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "track": {
+        "description": "The id of its track.",
+        "maxLength": 60,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "track",
+       "label"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "sign",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "time",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "track",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Month Event Agenda",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/astronomical-calendar/astronomy.month-event-agenda",
+   "semantics": {
+    "avoidWhen": [
+     "A whole year is shown; use an annual track matrix."
+    ],
+    "purpose": "List the events of the sky in a month.",
+    "recommendWhen": [
+     "The events of one month are read with their times."
+    ],
+    "relations": [
+     "The rows give every event; nothing is computed or checked against the sky.",
+     "Events of one day keep the order of the tracks.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/astronomy.month-event-agenda.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<block, label?, span?, gap?, shape?>>",
     "primaryModel": "graphs",
@@ -44193,6 +45123,756 @@
   {
    "binding": {
     "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, start, end, title, note, tone>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-12-16",
+      "last": "2026-12-18"
+     }
+    },
+    "data": [
+     {
+      "date": "2026-12-16",
+      "title": "Submission deadline"
+     },
+     {
+      "date": "2026-12-16",
+      "end": "10:30",
+      "note": "Room 2",
+      "start": "09:00",
+      "title": "Editorial meeting"
+     },
+     {
+      "date": "2026-12-16",
+      "end": "15:00",
+      "start": "13:00",
+      "title": "Museum visit",
+      "tone": "secondary"
+     },
+     {
+      "date": "2026-12-18",
+      "end": "21:00",
+      "start": "18:30",
+      "title": "Opening of the exhibition",
+      "tone": "warm"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-schedule",
+   "group": "civil-temporal-structure",
+   "id": "calendar.agenda-list",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.agenda-list",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "An entry ends after it begins.",
+     "An entry has both times or none; without times it lasts the whole day.",
+     "The period has at most 1100 days, and every entry lies in it."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The day, or the first and the last day.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "first": {
+           "description": "The first one.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          },
+          "last": {
+           "description": "The last one, which counts.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "first",
+          "last"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "When it ends, on the same day; 24:00 is the end of the day.",
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "note": {
+        "description": "A second line, such as the place.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "start": {
+        "description": "When it begins, such as 09:30.",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+       },
+       "title": {
+        "description": "What it is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "tone": {
+        "description": "One of three colours; accent if left out.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 400,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "note",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "tone",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Agenda List",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-schedule/calendar.agenda-list",
+   "semantics": {
+    "avoidWhen": [
+     "The length of entries matters; use a multi-day agenda."
+    ],
+    "purpose": "List the entries of one or more days in their order.",
+    "recommendWhen": [
+     "Entries are read one after the other."
+    ],
+    "relations": [
+     "An entry stays within one day; one that runs past midnight is given twice.",
+     "Days without entries are not listed.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.agenda-list.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-11-23",
+      "last": "2027-01-17"
+     }
+    },
+    "data": [
+     {
+      "date": "2026-12-04"
+     },
+     {
+      "date": "2026-12-28",
+      "end": "2027-01-06"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.continuous-week-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.continuous-week-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks.",
+     "The period has at most 1100 days, the last not before the first."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "additionalProperties": false,
+       "description": "The first and the last day.",
+       "properties": {
+        "first": {
+         "description": "The first one.",
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        },
+        "last": {
+         "description": "The last one, which counts.",
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "first",
+        "last"
+       ],
+       "type": "object"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Continuous Week Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.continuous-week-grid",
+   "semantics": {
+    "avoidWhen": [
+     "One month is shown; use a month grid."
+    ],
+    "purpose": "Show days in unbroken rows of weeks, across months and years.",
+    "recommendWhen": [
+     "A span of weeks crosses the end of a month."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "No gap separates the months; a line runs between them.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.continuous-week-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<start, end, title, note, tone>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "start",
+     "end",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-12-16"
+    },
+    "data": [
+     {
+      "end": "10:30",
+      "note": "Room 2",
+      "start": "09:00",
+      "title": "Editorial meeting"
+     },
+     {
+      "end": "11:30",
+      "start": "10:00",
+      "title": "Call with the printer",
+      "tone": "warm"
+     },
+     {
+      "end": "15:00",
+      "note": "North entrance",
+      "start": "13:00",
+      "title": "Museum visit",
+      "tone": "secondary"
+     },
+     {
+      "end": "17:00",
+      "start": "16:00",
+      "title": "Picture choice"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-schedule",
+   "group": "civil-temporal-structure",
+   "id": "calendar.day-agenda",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.day-agenda",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "An entry ends after it begins.",
+     "Every entry lies within the hours shown, which span at least one hour.",
+     "The day exists."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The day, such as 2026-12-16, or nominal for a day without a date.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        },
+        {
+         "const": "nominal"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "When it ends, on the same day; 24:00 is the end of the day.",
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "note": {
+        "description": "A second line, such as the place.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "start": {
+        "description": "When it begins, such as 09:30.",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+       },
+       "title": {
+        "description": "What it is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "tone": {
+        "description": "One of three colours; accent if left out.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "start",
+       "end",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 400,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "note",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "tone",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Day Agenda",
+   "parameters": {
+    "options": [
+     "hours"
+    ],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "hours": {
+       "description": "The first and the last time shown, such as 08:00 and 18:00. Without it, whole hours around the entries.",
+       "items": {
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-schedule/calendar.day-agenda",
+   "semantics": {
+    "avoidWhen": [
+     "Several days are shown; use a multi-day agenda."
+    ],
+    "purpose": "Show the entries of one day on a scale of hours.",
+    "recommendWhen": [
+     "A day has entries with times."
+    ],
+    "relations": [
+     "An entry stays within one day; one that runs past midnight is given twice.",
+     "Entries at the same time stand side by side.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.day-agenda.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
     "normalizedWire": "List<Record<date, end?, mark?>>",
     "primaryModel": "civil-temporal-structure",
     "reason": "Days of a declared period; the rows say what is on them.",
@@ -44620,6 +46300,213 @@
   {
    "binding": {
     "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<hour, end, mark, text>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "hour"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-12-16"
+    },
+    "data": [
+     {
+      "end": 11,
+      "hour": 9
+     },
+     {
+      "hour": 14
+     },
+     {
+      "end": 20,
+      "hour": 18
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-clock-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.day-hour-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.day-hour-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A range ends on or after its first hour.",
+     "All rows are of one kind: highlighted hours and ranges, marks, or text.",
+     "A hour has at most 3 marks.",
+     "A hour has at most 2 lines of text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The day, such as 2026-12-16, or nominal for a day without a date.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        },
+        {
+         "const": "nominal"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "The last hour of a highlighted range, which counts.",
+        "maximum": 23,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "hour": {
+        "description": "The hour from 0 to 23, or the first one of a range.",
+        "maximum": 23,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "hour"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "hour",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Day Hour Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Entries begin within an hour; use a day agenda."
+    ],
+    "purpose": "Show the 24 hours of a day as cells.",
+    "recommendWhen": [
+     "Whole hours of a day are marked."
+    ],
+    "relations": [
+     "The hours are those of a plain day; a day with a clock change has the same 24.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.day-hour-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
     "normalizedWire": "List<Record<date, end?, mark?>>",
     "primaryModel": "civil-temporal-structure",
     "reason": "Days of a declared period; the rows say what is on them.",
@@ -44876,6 +46763,190 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/calendar.half-year.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026"
+    },
+    "data": [
+     {
+      "date": "2026-02-18"
+     },
+     {
+      "date": "2026-07-13",
+      "end": "2026-08-02"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-wheel",
+   "group": "civil-temporal-structure",
+   "id": "calendar.layered-year-wheel",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.layered-year-wheel",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The year, such as 2026.",
+       "pattern": "^[0-9]{4}$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Layered Year Wheel",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel",
+   "semantics": {
+    "avoidWhen": [
+     "Only months matter; use a radial year."
+    ],
+    "purpose": "Show quarters, months, weeks and days of a year as rings.",
+    "recommendWhen": [
+     "Weeks and months of a year are read together."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "All rings share one angle, which is proportional to the days.",
+     "A ring of weeks has ISO weeks, cut at the ends of the year.",
+     "Marks of days close to each other need room between them.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.layered-year-wheel.yaml",
    "status": "draft"
   },
   {
@@ -45328,6 +47399,538 @@
   {
    "binding": {
     "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark, text>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-12"
+    },
+    "data": [
+     {
+      "date": "2026-12-02",
+      "text": "Print deadline"
+     },
+     {
+      "date": "2026-12-07",
+      "text": "Exhibition build-up begins"
+     },
+     {
+      "date": "2026-12-11",
+      "text": "Press preview, 11:00"
+     },
+     {
+      "date": "2026-12-12",
+      "text": "Opening"
+     },
+     {
+      "date": "2026-12-16",
+      "text": "Curator's talk"
+     },
+     {
+      "date": "2026-12-24",
+      "text": "Closed from 14:00"
+     },
+     {
+      "date": "2026-12-25",
+      "text": "Closed"
+     },
+     {
+      "date": "2026-12-31",
+      "text": "Last day of the exhibition"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-strip",
+   "group": "civil-temporal-structure",
+   "id": "calendar.month-list",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.month-list",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, marks, or text.",
+     "A day has at most 3 marks.",
+     "A day has at most 2 lines of text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The month, such as 2026-12.",
+       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Month List",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-strip/calendar.month-list",
+   "semantics": {
+    "avoidWhen": [
+     "Times matter; use an agenda list."
+    ],
+    "purpose": "Show the days of a month as a list with text.",
+    "recommendWhen": [
+     "Days of a month carry a few words each."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "A row is a day; a stronger line ends the week.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.month-list.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, start, end, title, note, tone>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date",
+     "start",
+     "end",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-12-16",
+      "last": "2026-12-18"
+     }
+    },
+    "data": [
+     {
+      "date": "2026-12-16",
+      "end": "11:00",
+      "start": "09:00",
+      "title": "Workshop"
+     },
+     {
+      "date": "2026-12-17",
+      "end": "12:30",
+      "start": "10:30",
+      "title": "Photo session",
+      "tone": "warm"
+     },
+     {
+      "date": "2026-12-17",
+      "end": "16:00",
+      "start": "14:00",
+      "title": "Selection"
+     },
+     {
+      "date": "2026-12-18",
+      "end": "13:00",
+      "note": "With the archive",
+      "start": "09:30",
+      "title": "Layout day",
+      "tone": "secondary"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-schedule",
+   "group": "civil-temporal-structure",
+   "id": "calendar.multi-day-agenda",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.multi-day-agenda",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "An entry ends after it begins.",
+     "Every entry lies within the hours shown, which span at least one hour.",
+     "The period has 2 to 10 days, and every entry lies in it."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "additionalProperties": false,
+       "description": "The first and the last day.",
+       "properties": {
+        "first": {
+         "description": "The first one.",
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        },
+        "last": {
+         "description": "The last one, which counts.",
+         "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "first",
+        "last"
+       ],
+       "type": "object"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "When it ends, on the same day; 24:00 is the end of the day.",
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "note": {
+        "description": "A second line, such as the place.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "start": {
+        "description": "When it begins, such as 09:30.",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+       },
+       "title": {
+        "description": "What it is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "tone": {
+        "description": "One of three colours; accent if left out.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "start",
+       "end",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 400,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "note",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "tone",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Multi-Day Agenda",
+   "parameters": {
+    "options": [
+     "hours"
+    ],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "hours": {
+       "description": "The first and the last time shown, such as 08:00 and 18:00. Without it, whole hours around the entries.",
+       "items": {
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda",
+   "semantics": {
+    "avoidWhen": [
+     "A week repeats; use a week timetable."
+    ],
+    "purpose": "Show the entries of a few days side by side.",
+    "recommendWhen": [
+     "An event runs over a few days."
+    ],
+    "relations": [
+     "An entry stays within one day; one that runs past midnight is given twice.",
+     "Entries at the same time stand side by side.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.multi-day-agenda.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
     "normalizedWire": "List<Record<date, end?, mark?>>",
     "primaryModel": "civil-temporal-structure",
     "reason": "Days of a declared period; the rows say what is on them.",
@@ -45549,6 +48152,935 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/calendar.multi-month.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2025",
+      "last": "2027"
+     }
+    },
+    "data": [
+     {
+      "date": "2025-04-10",
+      "mark": "accent"
+     },
+     {
+      "date": "2025-09-18",
+      "mark": "warm"
+     },
+     {
+      "date": "2026-04-23",
+      "mark": "accent"
+     },
+     {
+      "date": "2026-06-18",
+      "mark": "warm"
+     },
+     {
+      "date": "2027-04-08",
+      "mark": "accent"
+     },
+     {
+      "date": "2027-09-23",
+      "mark": "secondary"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.multi-year",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.multi-year",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks.",
+     "The period spans 2 to 6 years."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "additionalProperties": false,
+       "description": "The first and the last year.",
+       "properties": {
+        "first": {
+         "description": "The first one.",
+         "pattern": "^[0-9]{4}$",
+         "type": "string"
+        },
+        "last": {
+         "description": "The last one, which counts.",
+         "pattern": "^[0-9]{4}$",
+         "type": "string"
+        }
+       },
+       "required": [
+        "first",
+        "last"
+       ],
+       "type": "object"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Multi Year",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.multi-year",
+   "semantics": {
+    "avoidWhen": [
+     "One year is shown; use a year week grid."
+    ],
+    "purpose": "Compare the days of several years, one below the other.",
+    "recommendWhen": [
+     "The same season of several years is compared."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "Equal weeks stand at equal places in all years.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.multi-year.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<unit, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "unit"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-01",
+      "last": "2026-12"
+     }
+    },
+    "data": [
+     {
+      "mark": "accent",
+      "unit": "2026-03"
+     },
+     {
+      "mark": "warm",
+      "unit": "2026-06"
+     },
+     {
+      "mark": "secondary",
+      "unit": "2026-06"
+     },
+     {
+      "mark": "accent",
+      "unit": "2026-11"
+     },
+     {
+      "mark": "warm",
+      "unit": "2026-11"
+     },
+     {
+      "mark": "secondary",
+      "unit": "2026-11"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.period-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.period-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first unit.",
+     "All rows are of one kind: highlighted units and ranges, or marks.",
+     "A unit has at most 3 marks.",
+     "The period and all rows have one unit.",
+     "At most 60 units, the last not before the first."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The week, month, quarter or year to show, or the first and the last one, both in one unit.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "first": {
+           "description": "The first one.",
+           "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+           "type": "string"
+          },
+          "last": {
+           "description": "The last one, which counts.",
+           "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "first",
+          "last"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "The last one of a highlighted range.",
+        "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "unit": {
+        "description": "The week, month, quarter or year, or the first one of a range, written like the period.",
+        "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "unit"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Period Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.period-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Single days matter; use a year calendar."
+    ],
+    "purpose": "Show weeks, months, quarters or years as cells.",
+    "recommendWhen": [
+     "Whole months or weeks are marked."
+    ],
+    "relations": [
+     "Units follow each other without a gap; the way they are written says which they are.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.period-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<unit, end, mark, text>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "unit"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-Q1",
+      "last": "2026-Q4"
+     }
+    },
+    "data": [
+     {
+      "text": "Collect the material",
+      "unit": "2026-Q1"
+     },
+     {
+      "text": "Open the archive",
+      "unit": "2026-Q1"
+     },
+     {
+      "text": "Write the first draft",
+      "unit": "2026-Q2"
+     },
+     {
+      "text": "Review with the museum",
+      "unit": "2026-Q3"
+     },
+     {
+      "text": "Print and publish",
+      "unit": "2026-Q4"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.period-panels",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.period-panels",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first unit.",
+     "All rows are of one kind: highlighted units and ranges, marks, or text.",
+     "A unit has at most 3 marks.",
+     "A unit has at most 4 lines of text.",
+     "The period and all rows have one unit.",
+     "At most 12 units, the last not before the first."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The week, month, quarter or year to show, or the first and the last one, both in one unit.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "first": {
+           "description": "The first one.",
+           "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+           "type": "string"
+          },
+          "last": {
+           "description": "The last one, which counts.",
+           "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "first",
+          "last"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "The last one of a highlighted range.",
+        "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The week, month, quarter or year, or the first one of a range, written like the period.",
+        "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|0[1-9]|1[0-2]))?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "unit"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Period Panels",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.period-panels",
+   "semantics": {
+    "avoidWhen": [
+     "Tasks have a length; use a Gantt chart."
+    ],
+    "purpose": "Show a few weeks, months, quarters or years as large cells with text.",
+    "recommendWhen": [
+     "A plan has a few lines for each quarter."
+    ],
+    "relations": [
+     "Units follow each other without a gap; the way they are written says which they are.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.period-panels.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<unit, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "unit"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": {
+      "first": "2026-12-14",
+      "last": "2026-12-27"
+     }
+    },
+    "data": [
+     {
+      "unit": "2026-12-16"
+     },
+     {
+      "end": "2026-12-23",
+      "unit": "2026-12-21"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-strip",
+   "group": "civil-temporal-structure",
+   "id": "calendar.period-strip",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.period-strip",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first unit.",
+     "All rows are of one kind: highlighted units and ranges, or marks.",
+     "A unit has at most 3 marks.",
+     "The period and all rows have one unit.",
+     "At most 1100 days or 120 larger units, the last not before the first."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The day, week, month, quarter or year to show, or the first and the last one, both in one unit.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+         "type": "string"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "first": {
+           "description": "The first one.",
+           "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+           "type": "string"
+          },
+          "last": {
+           "description": "The last one, which counts.",
+           "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "first",
+          "last"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "The last one of a highlighted range.",
+        "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "unit": {
+        "description": "The day, week, month, quarter or year, or the first one of a range, written like the period.",
+        "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "unit"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Period Strip",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-strip/calendar.period-strip",
+   "semantics": {
+    "avoidWhen": [
+     "Events have a length to compare; use a timeline."
+    ],
+    "purpose": "Show days, weeks, months, quarters or years in a row.",
+    "recommendWhen": [
+     "A short sequence of days or months gives the context."
+    ],
+    "relations": [
+     "Units follow each other without a gap; the way they are written says which they are.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.period-strip.yaml",
    "status": "draft"
   },
   {
@@ -45815,6 +49347,449 @@
   {
    "binding": {
     "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026-W51"
+    },
+    "data": [
+     {
+      "date": "2026-12-14"
+     },
+     {
+      "date": "2026-12-18",
+      "end": "2026-12-20"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-wheel",
+   "group": "civil-temporal-structure",
+   "id": "calendar.radial-week",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.radial-week",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks.",
+     "A week without dates has no rows."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The week: an ISO week such as 2026-W51, the week around a day, or nominal for a week without dates.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+         "type": "string"
+        },
+        {
+         "const": "nominal"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "weekContaining": {
+           "description": "A day of the week.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "weekContaining"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Radial Week",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-wheel/calendar.radial-week",
+   "semantics": {
+    "avoidWhen": [
+     "Days carry text; use a week grid."
+    ],
+    "purpose": "Show the seven days of a week as a wheel.",
+    "recommendWhen": [
+     "A week is meant as a cycle."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "The wheel turns clockwise from the top; all days are equal.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.radial-week.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026"
+    },
+    "data": [
+     {
+      "date": "2026-03-20",
+      "mark": "accent"
+     },
+     {
+      "date": "2026-06-21",
+      "mark": "warm"
+     },
+     {
+      "date": "2026-09-23",
+      "mark": "secondary"
+     },
+     {
+      "date": "2026-12-21",
+      "mark": "accent"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-wheel",
+   "group": "civil-temporal-structure",
+   "id": "calendar.radial-year",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.radial-year",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The year, such as 2026.",
+       "pattern": "^[0-9]{4}$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Radial Year",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "angle": "angle",
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "angle": {
+       "default": "days",
+       "description": "Whether a month is as wide as its days, or all are equal.",
+       "enum": [
+        "days",
+        "equal"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-wheel/calendar.radial-year",
+   "semantics": {
+    "avoidWhen": [
+     "Readers look up dates; use a year calendar."
+    ],
+    "purpose": "Show a year as a wheel of months.",
+    "recommendWhen": [
+     "The seasons of a year matter as a cycle."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "The wheel turns clockwise from the top.",
+     "The four colours are the quarters, not the seasons of a hemisphere.",
+     "Marks of days close to each other need room between them.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.radial-year.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
     "normalizedWire": "List<Record<date, end?, mark?, text?>>",
     "primaryModel": "civil-temporal-structure",
     "reason": "Days of a declared period; the rows say what is on them.",
@@ -46067,6 +50042,298 @@
   {
    "binding": {
     "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<weekday, hour, end, mark, text>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "weekday",
+     "hour"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "nominal"
+    },
+    "data": [
+     {
+      "end": 12,
+      "hour": 9,
+      "weekday": "monday"
+     },
+     {
+      "end": 12,
+      "hour": 9,
+      "weekday": "tuesday"
+     },
+     {
+      "end": 17,
+      "hour": 13,
+      "weekday": "wednesday"
+     },
+     {
+      "end": 12,
+      "hour": 9,
+      "weekday": "thursday"
+     },
+     {
+      "hour": 10,
+      "weekday": "saturday"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-clock-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.week-hour-matrix",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.week-hour-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A range ends on or after its first hour.",
+     "All rows are of one kind: highlighted hours and ranges, marks, or text.",
+     "A hour has at most 3 marks.",
+     "A hour has at most 1 line of text."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The week: an ISO week such as 2026-W51, the week around a day, or nominal for a week without dates.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+         "type": "string"
+        },
+        {
+         "const": "nominal"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "weekContaining": {
+           "description": "A day of the week.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "weekContaining"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "The last hour of a highlighted range, which counts.",
+        "maximum": 23,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "hour": {
+        "description": "The hour from 0 to 23, or the first one of a range.",
+        "maximum": 23,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "One line of text.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "weekday": {
+        "description": "The day of the week.",
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "weekday",
+       "hour"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "hour",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "weekday",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Week Hour Matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "Entries have names; use a week timetable."
+    ],
+    "purpose": "Show the hours of a week as cells, one row for each day.",
+    "recommendWhen": [
+     "Opening hours or free hours of a week are shown."
+    ],
+    "relations": [
+     "The hours are those of a plain day; a day with a clock change has the same 24.",
+     "A range stays within one day.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.week-hour-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
     "normalizedWire": "List<Record<date, end?, mark?>>",
     "primaryModel": "civil-temporal-structure",
     "reason": "Days of a declared period; the rows say what is on them.",
@@ -46297,6 +50564,769 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/calendar.week-strip.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<weekday, start, end, title, note, tone>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "weekday",
+     "start",
+     "end",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "nominal",
+     "title": "Timetable"
+    },
+    "data": [
+     {
+      "end": "09:30",
+      "note": "Room 12",
+      "start": "08:00",
+      "title": "Mathematics",
+      "weekday": "monday"
+     },
+     {
+      "end": "11:30",
+      "start": "10:00",
+      "title": "History",
+      "tone": "warm",
+      "weekday": "monday"
+     },
+     {
+      "end": "10:30",
+      "start": "09:00",
+      "title": "Biology",
+      "tone": "secondary",
+      "weekday": "tuesday"
+     },
+     {
+      "end": "09:30",
+      "note": "Room 12",
+      "start": "08:00",
+      "title": "Mathematics",
+      "weekday": "wednesday"
+     },
+     {
+      "end": "15:00",
+      "start": "13:00",
+      "title": "Art",
+      "tone": "warm",
+      "weekday": "wednesday"
+     },
+     {
+      "end": "11:30",
+      "start": "10:00",
+      "title": "Physics",
+      "tone": "secondary",
+      "weekday": "thursday"
+     },
+     {
+      "end": "09:30",
+      "start": "08:00",
+      "title": "German",
+      "weekday": "friday"
+     },
+     {
+      "end": "12:00",
+      "note": "Hall",
+      "start": "10:00",
+      "title": "Sports",
+      "tone": "warm",
+      "weekday": "friday"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {
+     "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday"
+     ]
+    }
+   },
+   "family": "calendar-schedule",
+   "group": "civil-temporal-structure",
+   "id": "calendar.week-timetable",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.week-timetable",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "An entry ends after it begins.",
+     "Every entry lies within the hours shown, which span at least one hour.",
+     "Every entry is on a day that is shown."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The week: an ISO week such as 2026-W51, the week around a day, or nominal for a week without dates.",
+       "oneOf": [
+        {
+         "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+         "type": "string"
+        },
+        {
+         "const": "nominal"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "weekContaining": {
+           "description": "A day of the week.",
+           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "type": "string"
+          }
+         },
+         "required": [
+          "weekContaining"
+         ],
+         "type": "object"
+        }
+       ]
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "When it ends, on the same day; 24:00 is the end of the day.",
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "note": {
+        "description": "A second line, such as the place.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "start": {
+        "description": "When it begins, such as 09:30.",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+       },
+       "title": {
+        "description": "What it is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "tone": {
+        "description": "One of three colours; accent if left out.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       },
+       "weekday": {
+        "description": "The day of the week.",
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "weekday",
+       "start",
+       "end",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 400,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "note",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "tone",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "weekday",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Week Timetable",
+   "parameters": {
+    "options": [
+     "hours",
+     "weekdays"
+    ],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "hours": {
+       "description": "The first and the last time shown, such as 08:00 and 18:00. Without it, whole hours around the entries.",
+       "items": {
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "weekdays": {
+       "description": "The days that are shown; without it, all seven.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+   "semantics": {
+    "avoidWhen": [
+     "Entries belong to dates; use a multi-day agenda."
+    ],
+    "purpose": "Show the entries of a week that repeats.",
+    "recommendWhen": [
+     "Lessons or shifts repeat every week."
+    ],
+    "relations": [
+     "An entry stays within one day; one that runs past midnight is given twice.",
+     "Entries at the same time stand side by side.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.week-timetable.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026"
+    },
+    "data": [
+     {
+      "date": "2026-03-14"
+     },
+     {
+      "date": "2026-07-30",
+      "end": "2026-08-14"
+     },
+     {
+      "date": "2026-10-03"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.year-day-matrix",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.year-day-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The year, such as 2026.",
+       "pattern": "^[0-9]{4}$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Year Day Matrix",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "mutedWeekdays": "mutedWeekdays",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "mutedWeekdays": {
+       "default": [
+        "saturday",
+        "sunday"
+       ],
+       "description": "Weekdays drawn quieter.",
+       "items": {
+        "enum": [
+         "monday",
+         "tuesday",
+         "wednesday",
+         "thursday",
+         "friday",
+         "saturday",
+         "sunday"
+        ],
+        "type": "string"
+       },
+       "type": "array",
+       "uniqueItems": true
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix",
+   "semantics": {
+    "avoidWhen": [
+     "Weekdays matter; use a year week grid."
+    ],
+    "purpose": "Show a year with the months as rows and the days of the month as columns.",
+    "recommendWhen": [
+     "The same day of several months is compared."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "A row is a month; short months end early.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.year-day-matrix.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<date, end, mark>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "date"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "period": "2026"
+    },
+    "data": [
+     {
+      "date": "2026-05-13"
+     },
+     {
+      "date": "2026-07-13",
+      "end": "2026-08-02"
+     },
+     {
+      "date": "2026-10-05",
+      "end": "2026-10-16"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "calendar-period-grid",
+   "group": "civil-temporal-structure",
+   "id": "calendar.year-week-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "calendar.year-week-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every row lies in the period, a range with both ends.",
+     "A range ends on or after its first day.",
+     "All rows are of one kind: highlighted days and ranges, or marks.",
+     "A day has at most 3 marks."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "period": {
+       "description": "The year, such as 2026.",
+       "pattern": "^[0-9]{4}$",
+       "type": "string"
+      },
+      "title": {
+       "description": "The headline; without it, the drawing names its period.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "period"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "description": "The day, or the first day of a range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "end": {
+        "description": "The last day of a highlighted range.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "type": "string"
+       },
+       "mark": {
+        "description": "A small mark in one of three colours.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "date"
+      ],
+      "type": "object"
+     },
+     "maxItems": 4096,
+     "minItems": 0,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Year Week Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "firstWeekday": "firstWeekday",
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "firstWeekday": {
+       "description": "The first day of a displayed week; without it, the locale's.",
+       "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ],
+       "type": "string"
+      },
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Readers look up dates; use a year calendar."
+    ],
+    "purpose": "Show every day of a year in columns of weeks.",
+    "recommendWhen": [
+     "A year has a pattern of single days."
+    ],
+    "relations": [
+     "Days follow each other in the Gregorian calendar.",
+     "A column is a week, a row is a weekday.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/calendar.year-week-grid.yaml",
    "status": "draft"
   },
   {
@@ -46904,6 +51934,664 @@
     ]
    },
    "sourcePath": "catalog/portfolio/specimens/circular-network.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<time>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "time"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "time": "10:09:30"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "clock-face",
+   "group": "civil-temporal-structure",
+   "id": "clock.analog",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "clock.analog",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The headline.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "time": {
+        "description": "The time, as exact as it is known: 09, 09:41, 09:41:30 or with a fraction such as 09:41:30.250.",
+        "pattern": "^([01][0-9]|2[0-3])(:[0-5][0-9](:[0-5][0-9](\\.([0-9]{3}|[0-9]{6}|[0-9]{9}))?)?)?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "time"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "time",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Analogue Clock",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/clock-face/clock.analog",
+   "semantics": {
+    "avoidWhen": [
+     "Readers need the exact time; use a digital clock."
+    ],
+    "purpose": "Show one time on a clock with hands.",
+    "recommendWhen": [
+     "A time is shown for its look."
+    ],
+    "relations": [
+     "The clock shows the time as exactly as it is given; an hour alone is a sector, not a hand.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/clock.analog.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<start, end, label, tone>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "start"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "A day in winter"
+    },
+    "data": [
+     {
+      "end": "06:30",
+      "label": "Sleep",
+      "start": "22:30",
+      "tone": "secondary"
+     },
+     {
+      "end": "12:30",
+      "label": "Work",
+      "start": "09:00"
+     },
+     {
+      "end": "17:00",
+      "label": "Work",
+      "start": "13:30"
+     },
+     {
+      "end": "19:30",
+      "label": "Dinner",
+      "start": "18:00",
+      "tone": "warm"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "clock-cycle",
+   "group": "civil-temporal-structure",
+   "id": "clock.day-cycle",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "clock.day-cycle",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "All rows are of one kind: spans with an end, or marks without one.",
+     "A span has a length, and no two spans overlap."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The headline.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "end": {
+        "description": "When it ends; an earlier time is on the next day. A mark has none.",
+        "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+        "type": "string"
+       },
+       "label": {
+        "description": "What it is.",
+        "maxLength": 120,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "start": {
+        "description": "When it begins, or the time of a mark.",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+       },
+       "tone": {
+        "description": "One of three colours; accent if left out.",
+        "enum": [
+         "accent",
+         "warm",
+         "secondary"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "start"
+      ],
+      "type": "object"
+     },
+     "maxItems": 12,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+     },
+     {
+      "kind": "dimension",
+      "name": "tone",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Day Cycle",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/clock-cycle/clock.day-cycle",
+   "semantics": {
+    "avoidWhen": [
+     "Entries have dates; use a day agenda."
+    ],
+    "purpose": "Show the course of a day on a dial of 24 hours.",
+    "recommendWhen": [
+     "A day repeats, such as sleep and work."
+    ],
+    "relations": [
+     "Midnight is at the top; a span may run through it.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/clock.day-cycle.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<time>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "time"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "time": "09:41"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "clock-face",
+   "group": "civil-temporal-structure",
+   "id": "clock.digital",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "clock.digital",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The headline.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "time": {
+        "description": "The time, as exact as it is known: 09, 09:41, 09:41:30 or with a fraction such as 09:41:30.250.",
+        "pattern": "^([01][0-9]|2[0-3])(:[0-5][0-9](:[0-5][0-9](\\.([0-9]{3}|[0-9]{6}|[0-9]{9}))?)?)?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "time"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "time",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Digital Clock",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/clock-face/clock.digital",
+   "semantics": {
+    "avoidWhen": [
+     "Several places are shown; use a world clock."
+    ],
+    "purpose": "Show one time in large figures.",
+    "recommendWhen": [
+     "One time is the message."
+    ],
+    "relations": [
+     "The clock shows the time as exactly as it is given; an hour alone is a sector, not a hand.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/clock.digital.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "civil-calendar",
+    "normalizedWire": "List<Record<place, time, note>>",
+    "primaryModel": "civil-temporal-structure",
+    "reason": "Days and hours of a declared period; the rows say what is on them.",
+    "requiredRoles": [
+     "place",
+     "time"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "One moment, four places"
+    },
+    "data": [
+     {
+      "place": "New York",
+      "time": "04:41"
+     },
+     {
+      "place": "Berlin",
+      "time": "10:41"
+     },
+     {
+      "place": "Tokyo",
+      "time": "18:41"
+     },
+     {
+      "note": "Summer time",
+      "place": "Auckland",
+      "time": "22:41"
+     }
+    ],
+    "notes": [
+     "Illustrative entries."
+    ],
+    "parameters": {}
+   },
+   "family": "world-clock",
+   "group": "civil-temporal-structure",
+   "id": "clock.world",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "temporal-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "clock.world",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A place occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The headline.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "note": {
+        "description": "A second line, such as the day.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "place": {
+        "description": "The name of the place.",
+        "maxLength": 120,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "time": {
+        "description": "The time, as exact as it is known: 09, 09:41, 09:41:30 or with a fraction such as 09:41:30.250.",
+        "pattern": "^([01][0-9]|2[0-3])(:[0-5][0-9](:[0-5][0-9](\\.([0-9]{3}|[0-9]{6}|[0-9]{9}))?)?)?$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "place",
+       "time"
+      ],
+      "type": "object"
+     },
+     "maxItems": 12,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "note",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "place",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "time",
+      "required": true,
+      "scale": "temporal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "World Clock",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "height": "height",
+     "locale": "locale",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "height": {
+       "description": "Outer height in points.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en_GB",
+       "description": "Language and customs of names and week start.",
+       "enum": [
+        "en_US",
+        "en_GB",
+        "de_DE",
+        "fr_FR"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+       "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "civil-temporal-structure/world-clock/clock.world",
+   "semantics": {
+    "avoidWhen": [
+     "One time is shown; use a digital clock."
+    ],
+    "purpose": "Show the local times of several places.",
+    "recommendWhen": [
+     "One moment is told in several places."
+    ],
+    "relations": [
+     "The clock shows the time as exactly as it is given; an hour alone is a sector, not a hand.",
+     "Every local time is given; the drawing converts none.",
+     "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/clock.world.yaml",
    "status": "draft"
   },
   {

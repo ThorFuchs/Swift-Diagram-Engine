@@ -1,6 +1,7 @@
 parameter	section	name	reason
 algorithm	projection	algorithm	The algorithm decides which colours are found.
 alignment	presentation	alignment	Changes the drawing, not what is read from the data.
+angle	presentation	angle	Changes the drawing, not what is read from the data.
 aspectPolicy	presentation	aspectPolicy	Changes the drawing, not what is read from the data.
 bandCount	projection	bandCount	The number of folds decides how values are read.
 bandOpacity	presentation	bandOpacity	Changes the drawing, not what is read from the data.
@@ -37,6 +38,7 @@ glyphSize	presentation	glyphSize	Changes the drawing, not what is read from the 
 grid	presentation	grid	Changes the drawing, not what is read from the data.
 headLength	presentation	headLength	Changes the drawing, not what is read from the data.
 height	presentation	height	Changes the drawing, not what is read from the data.
+hours	projection	hours	Chooses the part of the day that is shown.
 imageSize	presentation	imageSize	Changes the drawing, not what is read from the data.
 indicator	presentation	indicator	Changes the drawing, not what is read from the data.
 innerRadius	presentation	innerRadius	Changes the drawing, not what is read from the data.
@@ -123,4 +125,5 @@ tickOpacity	presentation	tickOpacity	Changes the drawing, not what is read from 
 tickPositions	presentation	tickPositions	Changes the drawing, not what is read from the data.
 variant	presentation	variant	Changes the drawing, not what is read from the data.
 vectorScale	presentation	vectorScale	Changes the drawing, not what is read from the data.
+weekdays	projection	weekdays	Chooses the days that are shown.
 width	presentation	width	Changes the drawing, not what is read from the data.

@@ -1,0 +1,93 @@
+schemaVersion: 0.1.0
+id: clock.analog
+group: civil-temporal-structure
+family: clock-face
+name: Analogue Clock
+status: draft
+semantics:
+  purpose: Show one time on a clock with hands.
+  relations:
+  - The clock shows the time as exactly as it is given; an hour alone is a sector, not a hand.
+  - What does not fit the size is an error; nothing is shortened or left out.
+  recommendWhen:
+  - A time is shown for its look.
+  avoidWhen:
+  - Readers need the exact time; use a digital clock.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - time
+      properties:
+        time:
+          type: string
+          pattern: ^([01][0-9]|2[0-3])(:[0-5][0-9](:[0-5][0-9](\.([0-9]{3}|[0-9]{6}|[0-9]{9}))?)?)?$
+          description: 'The time, as exact as it is known: 09, 09:41, 09:41:30 or with a fraction such
+            as 09:41:30.250.'
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties:
+      title:
+        type: string
+        minLength: 1
+        maxLength: 200
+        pattern: ^[^\r\n]*\S[^\r\n]*$
+        description: The headline.
+  constraints: []
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every date and time; the drawing converts and computes none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer width in points. Without width and height the calendar takes the size that
+          suits it.
+      height:
+        type: integer
+        minimum: 1
+        maximum: 8192
+        description: Outer height in points.
+      locale:
+        type: string
+        enum:
+        - en_US
+        - en_GB
+        - de_DE
+        - fr_FR
+        description: Language and customs of names and week start.
+        default: en_GB
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: civil-temporal-structure
+  domainPolicy: civil-calendar
+  normalizedWire: List<Record<time>>
+  requiredRoles:
+  - time
+  reason: Days and hours of a declared period; the rows say what is on them.
+  status: proposed-not-admitted
+implementation:
+  engine: temporal-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: clock.analog
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - time: '10:09:30'
+  context: {}
+  parameters: {}
+  notes:
+  - Illustrative entries.

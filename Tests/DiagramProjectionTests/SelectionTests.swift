@@ -210,7 +210,7 @@ enum SalesFixture {
         // The two columns, the histogram, the colour and calendar types, graphs, maps, samples, cards, typefaces and prepared charts.
         let native = projector.catalog.specimens
             .filter { ["color-graphics", "temporal-graphics", "composition-graphics"].contains($0.implementation.engine) }.map(\.id)
-        #expect(native.count == 25 + 29)
+        #expect(native.count == 25 + 29 + 23)
         let charts = projector.catalog.specimens.filter { $0.implementation.engine == "chart-graphics" }.map(\.id)
         #expect(charts.count == 28)
         // The first two typography contracts have constraints without a rule.
