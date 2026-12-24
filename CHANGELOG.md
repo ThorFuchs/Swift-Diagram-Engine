@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 — 2026-12-25
 
 - **A new default look.** Themes now draw with rounded marks, small gaps, light
   gradients, softly filled nodes and the system colours that Apple publishes. The
