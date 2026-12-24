@@ -94,22 +94,22 @@ example:
   data:
   - signal: Button
     time: 0
-    state: Released
+    state: 'Off'
   - signal: Button
     time: 5
-    state: Pressed
+    state: 'On'
   - signal: Button
     time: 7
-    state: Released
+    state: 'Off'
   - signal: Chime
     time: 0
-    state: Silent
+    state: 'Off'
   - signal: Chime
     time: 5
-    state: Ringing
+    state: 'On'
   - signal: Chime
     time: 12
-    state: Silent
+    state: 'Off'
   - signal: Light
     time: 0
     state: 'Off'

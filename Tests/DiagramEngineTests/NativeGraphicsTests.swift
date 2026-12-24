@@ -24,6 +24,9 @@ private let projectorResult = Result { try Projector.bundled() }
 struct NativeGraphicsTests {
     let projector: Projector
 
+    /// Every theme of the charts. Reading one takes a moment, so once is enough.
+    static let themes = Result { try ChartTheme.Context.allCases.map { try ChartTheme(profile: .v1, context: $0) } }
+
     init() throws { projector = try projectorResult.get() }
 
     nonisolated static func specimens(_ engine: String) -> [String] {
@@ -73,6 +76,9 @@ struct NativeGraphicsTests {
         #expect(request.language == .swiftCharts)
         let source = try ChartGraphicsSource(request)
         #expect(source.theme == .editorial, "the document's theme by name")
+        for theme in try Self.themes.get() {
+            #expect(throws: Never.self, "a chart needs a colour for each category") { try theme.categorical(count: source.plan.categoricalCount) }
+        }
     }
 
     @Test func aChartTakesItsThemeOrTheAppearance() throws {
