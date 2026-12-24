@@ -17,67 +17,402 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "sampling": "regular grid",
-     "valueUnit": "score",
-     "xUnit": "m",
-     "yUnit": "m"
+     "valueUnit": "height in cm",
+     "xUnit": "m east",
+     "yUnit": "m north"
     },
     "data": [
      {
-      "value": 0,
+      "value": 40.4,
       "x": 0,
       "y": 0
      },
      {
-      "value": 1,
+      "value": 42.1,
       "x": 1,
       "y": 0
      },
      {
-      "value": 2,
+      "value": 45.7,
       "x": 2,
       "y": 0
      },
      {
-      "value": 1,
+      "value": 47.9,
+      "x": 3,
+      "y": 0
+     },
+     {
+      "value": 45.7,
+      "x": 4,
+      "y": 0
+     },
+     {
+      "value": 42.2,
+      "x": 5,
+      "y": 0
+     },
+     {
+      "value": 40.7,
+      "x": 6,
+      "y": 0
+     },
+     {
+      "value": 40.4,
+      "x": 7,
+      "y": 0
+     },
+     {
+      "value": 40.3,
+      "x": 8,
+      "y": 0
+     },
+     {
+      "value": 40.1,
+      "x": 9,
+      "y": 0
+     },
+     {
+      "value": 40.0,
+      "x": 10,
+      "y": 0
+     },
+     {
+      "value": 41.1,
       "x": 0,
       "y": 1
      },
      {
-      "value": 2,
+      "value": 45.7,
       "x": 1,
       "y": 1
      },
      {
-      "value": 3,
+      "value": 55.4,
       "x": 2,
       "y": 1
      },
      {
-      "value": 2,
+      "value": 61.5,
+      "x": 3,
+      "y": 1
+     },
+     {
+      "value": 55.6,
+      "x": 4,
+      "y": 1
+     },
+     {
+      "value": 46.4,
+      "x": 5,
+      "y": 1
+     },
+     {
+      "value": 42.5,
+      "x": 6,
+      "y": 1
+     },
+     {
+      "value": 42.0,
+      "x": 7,
+      "y": 1
+     },
+     {
+      "value": 41.5,
+      "x": 8,
+      "y": 1
+     },
+     {
+      "value": 40.7,
+      "x": 9,
+      "y": 1
+     },
+     {
+      "value": 40.2,
+      "x": 10,
+      "y": 1
+     },
+     {
+      "value": 41.5,
       "x": 0,
       "y": 2
      },
      {
-      "value": 3,
+      "value": 47.9,
       "x": 1,
       "y": 2
      },
      {
-      "value": 4,
+      "value": 61.5,
       "x": 2,
       "y": 2
+     },
+     {
+      "value": 70.1,
+      "x": 3,
+      "y": 2
+     },
+     {
+      "value": 62.2,
+      "x": 4,
+      "y": 2
+     },
+     {
+      "value": 50.3,
+      "x": 5,
+      "y": 2
+     },
+     {
+      "value": 46.7,
+      "x": 6,
+      "y": 2
+     },
+     {
+      "value": 46.8,
+      "x": 7,
+      "y": 2
+     },
+     {
+      "value": 45.2,
+      "x": 8,
+      "y": 2
+     },
+     {
+      "value": 42.4,
+      "x": 9,
+      "y": 2
+     },
+     {
+      "value": 40.7,
+      "x": 10,
+      "y": 2
+     },
+     {
+      "value": 41.1,
+      "x": 0,
+      "y": 3
+     },
+     {
+      "value": 45.7,
+      "x": 1,
+      "y": 3
+     },
+     {
+      "value": 55.4,
+      "x": 2,
+      "y": 3
+     },
+     {
+      "value": 61.8,
+      "x": 3,
+      "y": 3
+     },
+     {
+      "value": 56.9,
+      "x": 4,
+      "y": 3
+     },
+     {
+      "value": 50.8,
+      "x": 5,
+      "y": 3
+     },
+     {
+      "value": 52.0,
+      "x": 6,
+      "y": 3
+     },
+     {
+      "value": 54.1,
+      "x": 7,
+      "y": 3
+     },
+     {
+      "value": 50.9,
+      "x": 8,
+      "y": 3
+     },
+     {
+      "value": 45.2,
+      "x": 9,
+      "y": 3
+     },
+     {
+      "value": 41.5,
+      "x": 10,
+      "y": 3
+     },
+     {
+      "value": 40.4,
+      "x": 0,
+      "y": 4
+     },
+     {
+      "value": 42.1,
+      "x": 1,
+      "y": 4
+     },
+     {
+      "value": 45.7,
+      "x": 2,
+      "y": 4
+     },
+     {
+      "value": 48.2,
+      "x": 3,
+      "y": 4
+     },
+     {
+      "value": 47.6,
+      "x": 4,
+      "y": 4
+     },
+     {
+      "value": 48.7,
+      "x": 5,
+      "y": 4
+     },
+     {
+      "value": 54.4,
+      "x": 6,
+      "y": 4
+     },
+     {
+      "value": 58.0,
+      "x": 7,
+      "y": 4
+     },
+     {
+      "value": 54.0,
+      "x": 8,
+      "y": 4
+     },
+     {
+      "value": 46.6,
+      "x": 9,
+      "y": 4
+     },
+     {
+      "value": 41.9,
+      "x": 10,
+      "y": 4
+     },
+     {
+      "value": 40.1,
+      "x": 0,
+      "y": 5
+     },
+     {
+      "value": 40.4,
+      "x": 1,
+      "y": 5
+     },
+     {
+      "value": 41.1,
+      "x": 2,
+      "y": 5
+     },
+     {
+      "value": 41.8,
+      "x": 3,
+      "y": 5
+     },
+     {
+      "value": 42.5,
+      "x": 4,
+      "y": 5
+     },
+     {
+      "value": 45.6,
+      "x": 5,
+      "y": 5
+     },
+     {
+      "value": 51.0,
+      "x": 6,
+      "y": 5
+     },
+     {
+      "value": 54.0,
+      "x": 7,
+      "y": 5
+     },
+     {
+      "value": 50.9,
+      "x": 8,
+      "y": 5
+     },
+     {
+      "value": 45.2,
+      "x": 9,
+      "y": 5
+     },
+     {
+      "value": 41.5,
+      "x": 10,
+      "y": 5
+     },
+     {
+      "value": 40.0,
+      "x": 0,
+      "y": 6
+     },
+     {
+      "value": 40.0,
+      "x": 1,
+      "y": 6
+     },
+     {
+      "value": 40.1,
+      "x": 2,
+      "y": 6
+     },
+     {
+      "value": 40.3,
+      "x": 3,
+      "y": 6
+     },
+     {
+      "value": 40.8,
+      "x": 4,
+      "y": 6
+     },
+     {
+      "value": 42.5,
+      "x": 5,
+      "y": 6
+     },
+     {
+      "value": 45.2,
+      "x": 6,
+      "y": 6
+     },
+     {
+      "value": 46.6,
+      "x": 7,
+      "y": 6
+     },
+     {
+      "value": 45.2,
+      "x": 8,
+      "y": 6
+     },
+     {
+      "value": 42.4,
+      "x": 9,
+      "y": 6
+     },
+     {
+      "value": 40.7,
+      "x": 10,
+      "y": 6
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "showFilledContours": false,
-     "thresholdCount": 3
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({color:{legend:true},marks:[Plot.contour(data,{x:\"x\",y:\"y\",value:\"value\",thresholds:[1,2,3],stroke:\"value\",fill:\"none\"})]})"
    },
    "family": "contour",
@@ -92,29 +427,24 @@
    },
    "input": {
     "constraints": [
-     "Distinct regular-grid samples; declared spacing, extent and interpolation.",
-     "Thresholds ordered and expressed in scalar units; contours are model-dependent."
+     "The samples form a grid: every x occurs with every y, once, and there are at least two of each.",
+     "At least two samples have different values, or there is no contour."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "sampling": {
-       "description": "Explicit sampling identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "valueUnit": {
-       "description": "Explicit valueUnit identity; not inferred from labels or values.",
+       "description": "What is sampled, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
@@ -122,8 +452,7 @@
      "required": [
       "xUnit",
       "yUnit",
-      "valueUnit",
-      "sampling"
+      "valueUnit"
      ],
      "type": "object"
     },
@@ -132,15 +461,15 @@
       "additionalProperties": false,
       "properties": {
        "value": {
-        "description": "Scalar sample",
+        "description": "The value there.",
         "type": "number"
        },
        "x": {
-        "description": "Sample x coordinate",
+        "description": "The horizontal position of the sample.",
         "type": "number"
        },
        "y": {
-        "description": "Sample y coordinate",
+        "description": "The vertical position of the sample.",
         "type": "number"
        }
       },
@@ -154,8 +483,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Caller supplies sampled field and interpolation policy; arbitrary function execution excluded.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -233,6 +562,7 @@
     "presentation": {
      "filledContours": "showFilledContours",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
@@ -240,25 +570,31 @@
      "properties": {
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "showFilledContours": {
        "default": false,
-       "description": "showFilledContours; presentation option.",
+       "description": "Fill the areas between the lines.",
+       "type": "boolean"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
        "type": "boolean"
       },
       "thresholdCount": {
-       "default": 3,
-       "description": "thresholdCount; numeric drawing or estimator setting.",
-       "exclusiveMinimum": 0,
-       "type": "number"
+       "default": 8,
+       "description": "About how many levels are drawn; the levels are round numbers.",
+       "maximum": 64,
+       "minimum": 1,
+       "type": "integer"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -266,7 +602,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "fields/contour/sampled-contours",
@@ -279,12 +615,11 @@
      "Expose equal-value boundaries of a sampled scalar field."
     ],
     "relations": [
-     "isoline",
-     "field gradient",
-     "spatial continuity"
+     "One row is one sample.",
+     "Between the samples, the drawing interpolates linearly."
     ]
    },
-   "sourcePath": "catalog/specimens/fields/contour/sampled-contours.yaml",
+   "sourcePath": "catalog/portfolio/contracts/sampled-contours.yaml",
    "status": "draft"
   },
   {
@@ -980,40 +1315,56 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "metric": "planar Euclidean",
-     "xUnit": "m",
-     "yUnit": "m"
+     "xUnit": "km",
+     "yUnit": "km"
     },
     "data": [
      {
-      "x": 0,
-      "y": 0
-     },
-     {
-      "x": 1,
-      "y": 2
-     },
-     {
-      "x": 3,
-      "y": 1
-     },
-     {
-      "x": 4,
+      "x": 2,
       "y": 3
      },
      {
-      "x": 2,
+      "x": 5,
+      "y": 6.5
+     },
+     {
+      "x": 8,
+      "y": 2.5
+     },
+     {
+      "x": 12,
+      "y": 5
+     },
+     {
+      "x": 6.5,
       "y": 4
+     },
+     {
+      "x": 10,
+      "y": 7.5
+     },
+     {
+      "x": 3.5,
+      "y": 8
+     },
+     {
+      "x": 1,
+      "y": 6
+     },
+     {
+      "x": 9,
+      "y": 5
+     },
+     {
+      "x": 13,
+      "y": 8
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "showSites": true
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.delaunayLink(data,{x:\"x\",y:\"y\",stroke:\"#7ca2b4\"}),Plot.dot(data,{x:\"x\",y:\"y\",fill:\"#235e73\"})]})"
    },
    "family": "tessellation",
@@ -1028,32 +1379,26 @@
    },
    "input": {
     "constraints": [
-     "At least three unique non-collinear sites; Cartesian coordinate metric explicit.",
-     "Links are computed geometric neighbors, not observed network edges."
+     "At least three places are not on one line, and no place appears twice.",
+     "x and y have the same unit, or there is no distance between two places."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "metric": {
-       "description": "Explicit metric identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "xUnit",
-      "yUnit",
-      "metric"
+      "yUnit"
      ],
      "type": "object"
     },
@@ -1062,11 +1407,11 @@
       "additionalProperties": false,
       "properties": {
        "x": {
-        "description": "Independent quantitative value",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent quantitative value",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -1079,8 +1424,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit planar Delaunay transform only.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -1131,19 +1476,19 @@
      "properties": {
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "showSites": {
        "default": true,
-       "description": "showSites; presentation option.",
+       "description": "Draw the places as dots.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -1151,7 +1496,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "fields/tessellation/delaunay-neighborhood",
@@ -1164,12 +1509,11 @@
      "Reveal local point adjacency defined by Delaunay triangulation."
     ],
     "relations": [
-     "geometric neighborhood",
-     "adjacency",
-     "point distribution"
+     "One row is one place.",
+     "A line joins neighbours in the Delaunay triangulation; it is computed, no observed connection."
     ]
    },
-   "sourcePath": "catalog/specimens/fields/tessellation/delaunay-neighborhood.yaml",
+   "sourcePath": "catalog/portfolio/contracts/delaunay-neighborhood.yaml",
    "status": "draft"
   },
   {
@@ -1415,41 +1759,51 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "metric": "planar Euclidean",
-     "xUnit": "m",
-     "yUnit": "m"
+     "xUnit": "km",
+     "yUnit": "km"
     },
     "data": [
      {
-      "site": "A",
-      "x": 0,
-      "y": 0
-     },
-     {
-      "site": "B",
-      "x": 1,
-      "y": 2
-     },
-     {
-      "site": "C",
-      "x": 3,
-      "y": 1
-     },
-     {
-      "site": "D",
-      "x": 4,
+      "site": "Bakery",
+      "x": 2,
       "y": 3
+     },
+     {
+      "site": "Market",
+      "x": 5,
+      "y": 6.5
+     },
+     {
+      "site": "Station",
+      "x": 8,
+      "y": 2.5
+     },
+     {
+      "site": "Harbour",
+      "x": 12,
+      "y": 5
+     },
+     {
+      "site": "School",
+      "x": 6.5,
+      "y": 4
+     },
+     {
+      "site": "Mill",
+      "x": 10,
+      "y": 7.5
+     },
+     {
+      "site": "Church",
+      "x": 3.5,
+      "y": 8
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "cellOpacity": 0.35,
-     "showSites": true
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.voronoi(data,{x:\"x\",y:\"y\",fill:\"site\",fillOpacity:.35,stroke:\"#888\"}),Plot.dot(data,{x:\"x\",y:\"y\",fill:\"#245f73\"})]})"
    },
    "family": "tessellation",
@@ -1464,32 +1818,27 @@
    },
    "input": {
     "constraints": [
-     "Unique sites and fixed clip extent; Euclidean metric on comparable axes.",
-     "Cells are nearest-site regions, not administrative or observed boundaries."
+     "Each site appears once.",
+     "No two sites are at the same place.",
+     "x and y have the same unit, or there is no distance between two places."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "metric": {
-       "description": "Explicit metric identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "xUnit",
-      "yUnit",
-      "metric"
+      "yUnit"
      ],
      "type": "object"
     },
@@ -1498,16 +1847,16 @@
       "additionalProperties": false,
       "properties": {
        "site": {
-        "description": "Unique site identity",
+        "description": "The name of the site.",
         "minLength": 1,
         "type": "string"
        },
        "x": {
-        "description": "Independent quantitative value",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent quantitative value",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -1521,8 +1870,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit planar Voronoi transform; clipped to plotting frame.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -1567,6 +1916,7 @@
     "presentation": {
      "cellOpacity": "cellOpacity",
      "height": "height",
+     "labels": "showLabels",
      "sites": "showSites",
      "width": "width"
     },
@@ -1574,27 +1924,32 @@
      "additionalProperties": false,
      "properties": {
       "cellOpacity": {
-       "default": 0.35,
-       "description": "cellOpacity; numeric drawing or estimator setting.",
+       "default": 0.3,
+       "description": "How opaque the areas are, from 0 to 1.",
        "maximum": 1,
        "minimum": 0,
        "type": "number"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names beside the sites.",
+       "type": "boolean"
+      },
       "showSites": {
        "default": true,
-       "description": "showSites; presentation option.",
+       "description": "Draw the sites as dots.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -1602,7 +1957,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "fields/tessellation/planar-voronoi",
@@ -1615,12 +1970,11 @@
      "Show nearest-site regions under a declared planar distance metric."
     ],
     "relations": [
-     "nearest-site region",
-     "geometric neighborhood",
-     "territory"
+     "One row is one site.",
+     "An area holds the places whose nearest site is the one inside."
     ]
    },
-   "sourcePath": "catalog/specimens/fields/tessellation/planar-voronoi.yaml",
+   "sourcePath": "catalog/portfolio/contracts/planar-voronoi.yaml",
    "status": "draft"
   },
   {
@@ -12285,47 +12639,239 @@
     "codeLanguage": "javascript",
     "context": {
      "seriesOrder": [
-      "Amber",
-      "Slate"
+      "Rock",
+      "Pop",
+      "Jazz",
+      "Folk"
      ],
-     "xUnit": "day-index",
-     "yUnit": "count"
+     "xUnit": "year",
+     "yUnit": "albums in the shop window"
     },
     "data": [
      {
-      "series": "Amber",
-      "x": 1,
-      "y": 6
+      "series": "Rock",
+      "x": 1970,
+      "y": 33
      },
      {
-      "series": "Amber",
-      "x": 2,
-      "y": 9
+      "series": "Rock",
+      "x": 1975,
+      "y": 37
      },
      {
-      "series": "Amber",
-      "x": 3,
-      "y": 8
+      "series": "Rock",
+      "x": 1980,
+      "y": 41
      },
      {
-      "series": "Slate",
-      "x": 1,
+      "series": "Rock",
+      "x": 1985,
+      "y": 48
+     },
+     {
+      "series": "Rock",
+      "x": 1990,
+      "y": 49
+     },
+     {
+      "series": "Rock",
+      "x": 1995,
+      "y": 47
+     },
+     {
+      "series": "Rock",
+      "x": 2000,
+      "y": 42
+     },
+     {
+      "series": "Rock",
+      "x": 2005,
+      "y": 38
+     },
+     {
+      "series": "Rock",
+      "x": 2010,
+      "y": 34
+     },
+     {
+      "series": "Rock",
+      "x": 2015,
+      "y": 26
+     },
+     {
+      "series": "Rock",
+      "x": 2020,
+      "y": 23
+     },
+     {
+      "series": "Pop",
+      "x": 1970,
+      "y": 40
+     },
+     {
+      "series": "Pop",
+      "x": 1975,
+      "y": 31
+     },
+     {
+      "series": "Pop",
+      "x": 1980,
+      "y": 29
+     },
+     {
+      "series": "Pop",
+      "x": 1985,
+      "y": 23
+     },
+     {
+      "series": "Pop",
+      "x": 1990,
+      "y": 18
+     },
+     {
+      "series": "Pop",
+      "x": 1995,
+      "y": 16
+     },
+     {
+      "series": "Pop",
+      "x": 2000,
+      "y": 18
+     },
+     {
+      "series": "Pop",
+      "x": 2005,
+      "y": 21
+     },
+     {
+      "series": "Pop",
+      "x": 2010,
+      "y": 27
+     },
+     {
+      "series": "Pop",
+      "x": 2015,
+      "y": 32
+     },
+     {
+      "series": "Pop",
+      "x": 2020,
+      "y": 36
+     },
+     {
+      "series": "Jazz",
+      "x": 1970,
+      "y": 12
+     },
+     {
+      "series": "Jazz",
+      "x": 1975,
       "y": 11
      },
      {
-      "series": "Slate",
-      "x": 2,
+      "series": "Jazz",
+      "x": 1980,
+      "y": 11
+     },
+     {
+      "series": "Jazz",
+      "x": 1985,
+      "y": 11
+     },
+     {
+      "series": "Jazz",
+      "x": 1990,
+      "y": 15
+     },
+     {
+      "series": "Jazz",
+      "x": 1995,
+      "y": 13
+     },
+     {
+      "series": "Jazz",
+      "x": 2000,
+      "y": 17
+     },
+     {
+      "series": "Jazz",
+      "x": 2005,
+      "y": 19
+     },
+     {
+      "series": "Jazz",
+      "x": 2010,
+      "y": 19
+     },
+     {
+      "series": "Jazz",
+      "x": 2015,
+      "y": 22
+     },
+     {
+      "series": "Jazz",
+      "x": 2020,
+      "y": 23
+     },
+     {
+      "series": "Folk",
+      "x": 1970,
+      "y": 19
+     },
+     {
+      "series": "Folk",
+      "x": 1975,
+      "y": 20
+     },
+     {
+      "series": "Folk",
+      "x": 1980,
+      "y": 18
+     },
+     {
+      "series": "Folk",
+      "x": 1985,
+      "y": 16
+     },
+     {
+      "series": "Folk",
+      "x": 1990,
+      "y": 13
+     },
+     {
+      "series": "Folk",
+      "x": 1995,
+      "y": 9
+     },
+     {
+      "series": "Folk",
+      "x": 2000,
       "y": 10
      },
      {
-      "series": "Slate",
-      "x": 3,
+      "series": "Folk",
+      "x": 2005,
+      "y": 11
+     },
+     {
+      "series": "Folk",
+      "x": 2010,
+      "y": 12
+     },
+     {
+      "series": "Folk",
+      "x": 2015,
       "y": 14
+     },
+     {
+      "series": "Folk",
+      "x": 2020,
+      "y": 17
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed API invocation; assumes Plot and the example data binding are available."
+     "Illustrative values."
     ],
     "parameters": {},
     "plotCode": "Plot.plot({y: {axis: null}, color: {legend: true}, marks: [\n  Plot.areaY(data, Plot.stackY({offset: \"wiggle\"}, {x: \"x\", y: \"y\", z: \"series\", fill: \"series\"}))\n]})"
@@ -12342,15 +12888,14 @@
    },
    "input": {
     "constraints": [
-     "Complete shared x grid for each series; unique (series,x), per-series x ascending.",
-     "Same additive unit; stack order and offset are declared.",
-     "No implicit fill for absent observations; not an absolute-level chart."
+     "Each layer has one value at every x, and at least two of them.",
+     "Every layer is in the declared order, and every declared layer has values."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "seriesOrder": {
-       "description": "Declared stable series order for visual encoding; does not assert stack order where a special offset determines it.",
+       "description": "The layers in the order in which they are stacked.",
        "items": {
         "minLength": 1,
         "type": "string"
@@ -12360,12 +12905,12 @@
        "uniqueItems": true
       },
       "xUnit": {
-       "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
@@ -12382,16 +12927,16 @@
       "additionalProperties": false,
       "properties": {
        "series": {
-        "description": "Stable series or subgroup identity.",
+        "description": "The layer.",
         "minLength": 1,
         "type": "string"
        },
        "x": {
-        "description": "Independent numeric domain value; not row index.",
+        "description": "The position along the stream, such as a year.",
         "type": "number"
        },
        "y": {
-        "description": "Nonnegative additive measure.",
+        "description": "The thickness of the layer there.",
         "minimum": 0,
         "type": "number"
        }
@@ -12403,11 +12948,11 @@
       ],
       "type": "object"
      },
-     "minItems": 4,
+     "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit wiggle stacking selected; stacking qualification and order deferred.",
-    "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -12452,7 +12997,6 @@
    "parameters": {
     "options": [],
     "presentation": {
-     "grid": "grid",
      "height": "height",
      "legend": "showLegend",
      "width": "width"
@@ -12460,26 +13004,21 @@
     "schema": {
      "additionalProperties": false,
      "properties": {
-      "grid": {
-       "default": true,
-       "description": "Display value-axis grid lines.",
-       "type": "boolean"
-      },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "showLegend": {
        "default": true,
-       "description": "Show series legend.",
+       "description": "Show which colour is which layer.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -12487,7 +13026,7 @@
      },
      "type": "object"
     },
-    "semantics": "Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change the declared specimen identity."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "indexed-series/area/wiggle-streamgraph",
@@ -12501,12 +13040,11 @@
      "A compact qualitative comparison of many additive series is desired."
     ],
     "relations": [
-     "stacked layer thickness",
-     "relative evolution",
-     "composition over ordered domain"
+     "The thickness of a layer is its value; its height in the drawing has no meaning.",
+     "The layers add up to the thickness of the stream."
     ]
    },
-   "sourcePath": "catalog/specimens/ordered-series/area/wiggle-streamgraph.yaml",
+   "sourcePath": "catalog/portfolio/contracts/wiggle-streamgraph.yaml",
    "status": "draft"
   },
   {
@@ -13827,40 +14365,257 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "reference": "target deviation",
-     "unit": "score"
+     "reference": "the mean of 1961 to 1990",
+     "unit": "°C",
+     "xUnit": "year"
     },
     "data": [
      {
-      "value": -4,
-      "x": 0
+      "value": -0.79,
+      "x": 1960
      },
      {
-      "value": -1,
-      "x": 1
+      "value": -0.58,
+      "x": 1961
      },
      {
-      "value": 3,
-      "x": 2
+      "value": -0.34,
+      "x": 1962
      },
      {
-      "value": 7,
-      "x": 3
+      "value": -0.81,
+      "x": 1963
      },
      {
-      "value": 5,
-      "x": 4
+      "value": -1.22,
+      "x": 1964
+     },
+     {
+      "value": -1.09,
+      "x": 1965
+     },
+     {
+      "value": -0.63,
+      "x": 1966
+     },
+     {
+      "value": -0.08,
+      "x": 1967
+     },
+     {
+      "value": -0.35,
+      "x": 1968
+     },
+     {
+      "value": -0.83,
+      "x": 1969
+     },
+     {
+      "value": -1.05,
+      "x": 1970
+     },
+     {
+      "value": -0.42,
+      "x": 1971
+     },
+     {
+      "value": -0.43,
+      "x": 1972
+     },
+     {
+      "value": 0.13,
+      "x": 1973
+     },
+     {
+      "value": -0.3,
+      "x": 1974
+     },
+     {
+      "value": -0.47,
+      "x": 1975
+     },
+     {
+      "value": -0.68,
+      "x": 1976
+     },
+     {
+      "value": -0.46,
+      "x": 1977
+     },
+     {
+      "value": -0.11,
+      "x": 1978
+     },
+     {
+      "value": 0.55,
+      "x": 1979
+     },
+     {
+      "value": -0.4,
+      "x": 1980
+     },
+     {
+      "value": -0.65,
+      "x": 1981
+     },
+     {
+      "value": -0.12,
+      "x": 1982
+     },
+     {
+      "value": 0.06,
+      "x": 1983
+     },
+     {
+      "value": 0.35,
+      "x": 1984
+     },
+     {
+      "value": 0.22,
+      "x": 1985
+     },
+     {
+      "value": -0.11,
+      "x": 1986
+     },
+     {
+      "value": -0.12,
+      "x": 1987
+     },
+     {
+      "value": -0.33,
+      "x": 1988
+     },
+     {
+      "value": 0.38,
+      "x": 1989
+     },
+     {
+      "value": 0.72,
+      "x": 1990
+     },
+     {
+      "value": 0.5,
+      "x": 1991
+     },
+     {
+      "value": -0.07,
+      "x": 1992
+     },
+     {
+      "value": -0.32,
+      "x": 1993
+     },
+     {
+      "value": 0.33,
+      "x": 1994
+     },
+     {
+      "value": 0.46,
+      "x": 1995
+     },
+     {
+      "value": 1.04,
+      "x": 1996
+     },
+     {
+      "value": 0.89,
+      "x": 1997
+     },
+     {
+      "value": -0.11,
+      "x": 1998
+     },
+     {
+      "value": 0.21,
+      "x": 1999
+     },
+     {
+      "value": 0.38,
+      "x": 2000
+     },
+     {
+      "value": 0.79,
+      "x": 2001
+     },
+     {
+      "value": 1.01,
+      "x": 2002
+     },
+     {
+      "value": 0.61,
+      "x": 2003
+     },
+     {
+      "value": 0.25,
+      "x": 2004
+     },
+     {
+      "value": 0.52,
+      "x": 2005
+     },
+     {
+      "value": 0.87,
+      "x": 2006
+     },
+     {
+      "value": 1.45,
+      "x": 2007
+     },
+     {
+      "value": 0.9,
+      "x": 2008
+     },
+     {
+      "value": 0.49,
+      "x": 2009
+     },
+     {
+      "value": 0.58,
+      "x": 2010
+     },
+     {
+      "value": 0.65,
+      "x": 2011
+     },
+     {
+      "value": 1.21,
+      "x": 2012
+     },
+     {
+      "value": 1.53,
+      "x": 2013
+     },
+     {
+      "value": 1.19,
+      "x": 2014
+     },
+     {
+      "value": 0.69,
+      "x": 2015
+     },
+     {
+      "value": 0.63,
+      "x": 2016
+     },
+     {
+      "value": 1.34,
+      "x": 2017
+     },
+     {
+      "value": 1.52,
+      "x": 2018
+     },
+     {
+      "value": 1.71,
+      "x": 2019
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "bandCount": 3,
-     "bandWidth": 3
-    },
+    "parameters": {},
     "plotCode": "const W=3, K=3;\nconst layers=data.flatMap(d=>Array.from({length:K},(_,k)=>({x:d.x,k,positive:Math.min(W,Math.max(0,d.value-k*W)),negative:Math.min(W,Math.max(0,-d.value-k*W))})));\nPlot.plot({y:{domain:[0,W],axis:null},marks:Array.from({length:K},(_,k)=>[Plot.areaY(layers.filter(d=>d.k===k),{x:\"x\",y:\"positive\",fill:[\"#a8dadc\",\"#5799a3\",\"#206071\"][k]}),Plot.areaY(layers.filter(d=>d.k===k),{x:\"x\",y:\"negative\",fill:[\"#f2c5bd\",\"#cf8174\",\"#9d4541\"][k]})]).flat()})"
    },
    "family": "horizon",
@@ -13875,25 +14630,31 @@
    },
    "input": {
     "constraints": [
-     "Fixed positive band width and sufficient band count cover all absolute deviations.",
-     "Negative and positive deviations use separate perceptible color families; color legend identifies folded levels."
+     "Each x appears once, and there are at least two.",
+     "The folds reach the largest deviation."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "reference": {
-       "description": "Explicit reference identity; not inferred from labels or values.",
+       "description": "What a deviation of zero stands for.",
        "minLength": 1,
        "type": "string"
       },
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "What is measured, with its unit.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "xUnit": {
+       "description": "What x measures.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "unit",
+      "xUnit",
       "reference"
      ],
      "type": "object"
@@ -13903,11 +14664,11 @@
       "additionalProperties": false,
       "properties": {
        "value": {
-        "description": "Signed deviation from reference",
+        "description": "The deviation from the reference.",
         "type": "number"
        },
        "x": {
-        "description": "Ordered independent coordinate",
+        "description": "The position, such as a year.",
         "type": "number"
        }
       },
@@ -13920,8 +14681,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit illustrative band clipping; interpolate crossings before folding for a production recipe.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -13934,7 +14695,8 @@
       "kind": "dimension",
       "name": "x",
       "required": true,
-      "scale": "quantitative"
+      "scale": "quantitative",
+      "unit": "xUnit"
      }
     ],
     "sourceShape": "Ordered List<Record>"
@@ -13979,6 +14741,7 @@
     ],
     "presentation": {
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
@@ -13986,26 +14749,31 @@
      "properties": {
       "bandCount": {
        "default": 3,
-       "description": "bandCount; numeric drawing or estimator setting.",
-       "exclusiveMinimum": 0,
+       "description": "How many folds lie on each other.",
+       "maximum": 8,
+       "minimum": 1,
        "type": "integer"
       },
       "bandWidth": {
-       "default": 3,
-       "description": "bandWidth; numeric drawing or estimator setting.",
+       "description": "How much one fold covers; a third of the largest deviation with three folds, and so on, when left out.",
        "exclusiveMinimum": 0,
        "type": "number"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLegend": {
+       "default": true,
+       "description": "Say what a fold and the colours stand for.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -14013,7 +14781,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "indexed-series/horizon/folded-horizon-series",
@@ -14026,12 +14794,11 @@
      "Compress ordered signed deviations into layered equal-width magnitude bands for compact trend comparison."
     ],
     "relations": [
-     "deviation",
-     "band color",
-     "within-band height"
+     "A larger deviation is folded back to the bottom and drawn in a stronger colour.",
+     "Deviations below the reference point up as well, in the second colour."
     ]
    },
-   "sourcePath": "catalog/specimens/ordered-series/horizon/folded-horizon-series.yaml",
+   "sourcePath": "catalog/portfolio/contracts/folded-horizon-series.yaml",
    "status": "draft"
   },
   {
@@ -21566,38 +22333,351 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "unit": "declared-common-unit"
+     "unit": "minutes at the table"
     },
     "data": [
      {
-      "group": "A",
-      "value": 1
+      "group": "Tea",
+      "value": 34.7
      },
      {
-      "group": "A",
-      "value": 1
+      "group": "Tea",
+      "value": 38.6
      },
      {
-      "group": "A",
-      "value": 2
+      "group": "Tea",
+      "value": 34.9
      },
      {
-      "group": "B",
-      "value": 1.5
+      "group": "Tea",
+      "value": 34.4
      },
      {
-      "group": "B",
-      "value": 3
+      "group": "Tea",
+      "value": 31.3
+     },
+     {
+      "group": "Tea",
+      "value": 34.9
+     },
+     {
+      "group": "Tea",
+      "value": 41.6
+     },
+     {
+      "group": "Tea",
+      "value": 38.1
+     },
+     {
+      "group": "Tea",
+      "value": 41.2
+     },
+     {
+      "group": "Tea",
+      "value": 37.2
+     },
+     {
+      "group": "Tea",
+      "value": 38.0
+     },
+     {
+      "group": "Tea",
+      "value": 36.9
+     },
+     {
+      "group": "Tea",
+      "value": 27.7
+     },
+     {
+      "group": "Tea",
+      "value": 40.3
+     },
+     {
+      "group": "Tea",
+      "value": 38.5
+     },
+     {
+      "group": "Tea",
+      "value": 38.5
+     },
+     {
+      "group": "Tea",
+      "value": 27.5
+     },
+     {
+      "group": "Tea",
+      "value": 27.3
+     },
+     {
+      "group": "Tea",
+      "value": 31.6
+     },
+     {
+      "group": "Tea",
+      "value": 33.7
+     },
+     {
+      "group": "Tea",
+      "value": 37.5
+     },
+     {
+      "group": "Tea",
+      "value": 35.8
+     },
+     {
+      "group": "Tea",
+      "value": 38.6
+     },
+     {
+      "group": "Tea",
+      "value": 32.8
+     },
+     {
+      "group": "Tea",
+      "value": 37.5
+     },
+     {
+      "group": "Tea",
+      "value": 38.0
+     },
+     {
+      "group": "Tea",
+      "value": 32.7
+     },
+     {
+      "group": "Tea",
+      "value": 44.6
+     },
+     {
+      "group": "Coffee",
+      "value": 48.9
+     },
+     {
+      "group": "Coffee",
+      "value": 53.4
+     },
+     {
+      "group": "Coffee",
+      "value": 40.7
+     },
+     {
+      "group": "Coffee",
+      "value": 39.8
+     },
+     {
+      "group": "Coffee",
+      "value": 42.6
+     },
+     {
+      "group": "Coffee",
+      "value": 44.3
+     },
+     {
+      "group": "Coffee",
+      "value": 49.4
+     },
+     {
+      "group": "Coffee",
+      "value": 46.7
+     },
+     {
+      "group": "Coffee",
+      "value": 41.9
+     },
+     {
+      "group": "Coffee",
+      "value": 38.3
+     },
+     {
+      "group": "Coffee",
+      "value": 41.4
+     },
+     {
+      "group": "Coffee",
+      "value": 53.5
+     },
+     {
+      "group": "Coffee",
+      "value": 39.3
+     },
+     {
+      "group": "Coffee",
+      "value": 46.7
+     },
+     {
+      "group": "Coffee",
+      "value": 48.0
+     },
+     {
+      "group": "Coffee",
+      "value": 34.6
+     },
+     {
+      "group": "Coffee",
+      "value": 45.3
+     },
+     {
+      "group": "Coffee",
+      "value": 54.1
+     },
+     {
+      "group": "Coffee",
+      "value": 30.9
+     },
+     {
+      "group": "Coffee",
+      "value": 42.7
+     },
+     {
+      "group": "Coffee",
+      "value": 44.3
+     },
+     {
+      "group": "Coffee",
+      "value": 39.3
+     },
+     {
+      "group": "Coffee",
+      "value": 48.5
+     },
+     {
+      "group": "Coffee",
+      "value": 44.6
+     },
+     {
+      "group": "Coffee",
+      "value": 34.7
+     },
+     {
+      "group": "Coffee",
+      "value": 50.8
+     },
+     {
+      "group": "Coffee",
+      "value": 49.7
+     },
+     {
+      "group": "Coffee",
+      "value": 51.6
+     },
+     {
+      "group": "Coffee",
+      "value": 55.1
+     },
+     {
+      "group": "Coffee",
+      "value": 47.5
+     },
+     {
+      "group": "Coffee",
+      "value": 45.8
+     },
+     {
+      "group": "Coffee",
+      "value": 35.9
+     },
+     {
+      "group": "Coffee",
+      "value": 49.3
+     },
+     {
+      "group": "Coffee",
+      "value": 40.7
+     },
+     {
+      "group": "Water",
+      "value": 28.2
+     },
+     {
+      "group": "Water",
+      "value": 24.9
+     },
+     {
+      "group": "Water",
+      "value": 26.1
+     },
+     {
+      "group": "Water",
+      "value": 27.9
+     },
+     {
+      "group": "Water",
+      "value": 35.2
+     },
+     {
+      "group": "Water",
+      "value": 21.9
+     },
+     {
+      "group": "Water",
+      "value": 24.2
+     },
+     {
+      "group": "Water",
+      "value": 31.0
+     },
+     {
+      "group": "Water",
+      "value": 35.8
+     },
+     {
+      "group": "Water",
+      "value": 32.3
+     },
+     {
+      "group": "Water",
+      "value": 22.4
+     },
+     {
+      "group": "Water",
+      "value": 19.9
+     },
+     {
+      "group": "Water",
+      "value": 31.4
+     },
+     {
+      "group": "Water",
+      "value": 27.1
+     },
+     {
+      "group": "Water",
+      "value": 25.5
+     },
+     {
+      "group": "Water",
+      "value": 33.9
+     },
+     {
+      "group": "Water",
+      "value": 34.4
+     },
+     {
+      "group": "Water",
+      "value": 30.6
+     },
+     {
+      "group": "Water",
+      "value": 31.0
+     },
+     {
+      "group": "Water",
+      "value": 31.7
+     },
+     {
+      "group": "Water",
+      "value": 36.4
+     },
+     {
+      "group": "Water",
+      "value": 32.5
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "radius": 4
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.dot(data,Plot.dodgeY(\"middle\",{x:\"value\",fy:\"group\",r:4,fill:\"#457b9d\"}))]})"
    },
    "family": "density",
@@ -21611,15 +22691,12 @@
     "recipeStatus": "not-authored"
    },
    "input": {
-    "constraints": [
-     "Retain all repeated samples.",
-     "Dodge dimension is visual separation only and carries no numeric meaning."
-    ],
+    "constraints": [],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "What is measured, with its unit.",
        "minLength": 1,
        "type": "string"
       }
@@ -21634,12 +22711,12 @@
       "additionalProperties": false,
       "properties": {
        "group": {
-        "description": "Comparable sample group",
+        "description": "The group it belongs to.",
         "minLength": 1,
         "type": "string"
        },
        "value": {
-        "description": "Observed value",
+        "description": "The observed value.",
         "type": "number"
        }
       },
@@ -21652,8 +22729,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "none",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -21694,6 +22771,7 @@
    "parameters": {
     "options": [],
     "presentation": {
+     "grid": "grid",
      "height": "height",
      "radius": "radius",
      "width": "width"
@@ -21701,22 +22779,28 @@
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
+      },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "radius": {
        "default": 4,
-       "description": "radius; numeric drawing or estimator setting.",
+       "description": "The radius of a dot, in points.",
        "exclusiveMinimum": 0,
+       "maximum": 64,
        "type": "number"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -21724,7 +22808,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "sample-populations/density/beeswarm",
@@ -21737,12 +22821,11 @@
      "Make individual samples and their local concentration visible without overplotting."
     ],
     "relations": [
-     "quantitative position",
-     "individual identity",
-     "local density"
+     "One row is one observation; equal ones count separately.",
+     "Dots are moved aside so that none hides another; that shift has no meaning."
     ]
    },
-   "sourcePath": "catalog/specimens/records/density/beeswarm.yaml",
+   "sourcePath": "catalog/portfolio/contracts/beeswarm.yaml",
    "status": "draft"
   },
   {
@@ -21760,45 +22843,312 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "estimator": "screen-space KDE",
-     "xUnit": "score",
-     "yUnit": "score"
+     "xUnit": "eruption in minutes",
+     "yUnit": "wait in minutes"
     },
     "data": [
      {
-      "x": 0,
-      "y": 0
+      "x": 2.16,
+      "y": 57.0
      },
      {
-      "x": 0.1,
-      "y": 0.2
+      "x": 1.53,
+      "y": 62.0
      },
      {
-      "x": 0.2,
-      "y": -0.1
+      "x": 2.29,
+      "y": 57.0
      },
      {
-      "x": 2,
-      "y": 1.5
+      "x": 1.41,
+      "y": 50.0
+     },
+     {
+      "x": 2.25,
+      "y": 43.0
+     },
+     {
+      "x": 1.94,
+      "y": 60.0
+     },
+     {
+      "x": 1.61,
+      "y": 64.0
+     },
+     {
+      "x": 2.17,
+      "y": 53.0
      },
      {
       "x": 2.1,
-      "y": 1.6
+      "y": 58.0
+     },
+     {
+      "x": 2.04,
+      "y": 61.0
      },
      {
       "x": 1.8,
-      "y": 1.4
+      "y": 52.0
+     },
+     {
+      "x": 2.31,
+      "y": 54.0
+     },
+     {
+      "x": 1.74,
+      "y": 60.0
+     },
+     {
+      "x": 2.44,
+      "y": 51.0
+     },
+     {
+      "x": 1.59,
+      "y": 53.0
+     },
+     {
+      "x": 1.96,
+      "y": 52.0
+     },
+     {
+      "x": 2.42,
+      "y": 48.0
+     },
+     {
+      "x": 2.38,
+      "y": 46.0
+     },
+     {
+      "x": 1.76,
+      "y": 58.0
+     },
+     {
+      "x": 2.34,
+      "y": 59.0
+     },
+     {
+      "x": 2.1,
+      "y": 55.0
+     },
+     {
+      "x": 2.05,
+      "y": 57.0
+     },
+     {
+      "x": 1.95,
+      "y": 56.0
+     },
+     {
+      "x": 2.17,
+      "y": 54.0
+     },
+     {
+      "x": 2.23,
+      "y": 57.0
+     },
+     {
+      "x": 2.6,
+      "y": 56.0
+     },
+     {
+      "x": 1.87,
+      "y": 52.0
+     },
+     {
+      "x": 2.0,
+      "y": 60.0
+     },
+     {
+      "x": 1.9,
+      "y": 56.0
+     },
+     {
+      "x": 2.55,
+      "y": 39.0
+     },
+     {
+      "x": 3.85,
+      "y": 81.0
+     },
+     {
+      "x": 4.46,
+      "y": 81.0
+     },
+     {
+      "x": 4.13,
+      "y": 84.0
+     },
+     {
+      "x": 4.41,
+      "y": 77.0
+     },
+     {
+      "x": 5.27,
+      "y": 82.0
+     },
+     {
+      "x": 4.08,
+      "y": 79.0
+     },
+     {
+      "x": 4.21,
+      "y": 80.0
+     },
+     {
+      "x": 3.21,
+      "y": 77.0
+     },
+     {
+      "x": 4.7,
+      "y": 73.0
+     },
+     {
+      "x": 4.27,
+      "y": 86.0
+     },
+     {
+      "x": 4.64,
+      "y": 89.0
+     },
+     {
+      "x": 3.62,
+      "y": 78.0
+     },
+     {
+      "x": 4.16,
+      "y": 84.0
+     },
+     {
+      "x": 4.74,
+      "y": 64.0
+     },
+     {
+      "x": 4.74,
+      "y": 71.0
+     },
+     {
+      "x": 4.57,
+      "y": 71.0
+     },
+     {
+      "x": 4.37,
+      "y": 87.0
+     },
+     {
+      "x": 4.24,
+      "y": 81.0
+     },
+     {
+      "x": 4.62,
+      "y": 81.0
+     },
+     {
+      "x": 4.26,
+      "y": 89.0
+     },
+     {
+      "x": 4.72,
+      "y": 78.0
+     },
+     {
+      "x": 5.4,
+      "y": 73.0
+     },
+     {
+      "x": 4.67,
+      "y": 78.0
+     },
+     {
+      "x": 4.35,
+      "y": 84.0
+     },
+     {
+      "x": 4.39,
+      "y": 84.0
+     },
+     {
+      "x": 3.69,
+      "y": 71.0
+     },
+     {
+      "x": 4.55,
+      "y": 74.0
+     },
+     {
+      "x": 3.89,
+      "y": 71.0
+     },
+     {
+      "x": 4.81,
+      "y": 84.0
+     },
+     {
+      "x": 4.89,
+      "y": 74.0
+     },
+     {
+      "x": 4.3,
+      "y": 73.0
+     },
+     {
+      "x": 4.61,
+      "y": 90.0
+     },
+     {
+      "x": 3.94,
+      "y": 89.0
+     },
+     {
+      "x": 4.7,
+      "y": 79.0
+     },
+     {
+      "x": 3.51,
+      "y": 88.0
+     },
+     {
+      "x": 4.26,
+      "y": 76.0
+     },
+     {
+      "x": 4.46,
+      "y": 82.0
+     },
+     {
+      "x": 4.9,
+      "y": 74.0
+     },
+     {
+      "x": 4.75,
+      "y": 89.0
+     },
+     {
+      "x": 4.88,
+      "y": 79.0
+     },
+     {
+      "x": 4.0,
+      "y": 86.0
+     },
+     {
+      "x": 4.35,
+      "y": 81.0
+     },
+     {
+      "x": 4.87,
+      "y": 78.0
+     },
+     {
+      "x": 3.38,
+      "y": 78.0
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values in the manner of a geyser."
     ],
-    "parameters": {
-     "bandwidth": 20,
-     "showSamples": true
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({color:{legend:true},marks:[Plot.density(data,{x:\"x\",y:\"y\",fill:\"density\",bandwidth:20}),Plot.dot(data,{x:\"x\",y:\"y\",r:2,fill:\"#333\"})]})"
    },
    "family": "density",
@@ -21813,32 +23163,25 @@
    },
    "input": {
     "constraints": [
-     "Coordinates use declared units and scale domains.",
-     "Bandwidth and weighting policy explicit; screen-space smoothing is not a unit-invariant estimator."
+     "At least two observations are at different places, or there is no density to compare."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "estimator": {
-       "description": "Explicit estimator identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "xUnit",
-      "yUnit",
-      "estimator"
+      "yUnit"
      ],
      "type": "object"
     },
@@ -21847,11 +23190,11 @@
       "additionalProperties": false,
       "properties": {
        "x": {
-        "description": "Independent quantitative value",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent quantitative value",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -21864,8 +23207,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Plot density estimator explicit; weighted form needs separate role qualification.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -21943,25 +23286,26 @@
      "properties": {
       "bandwidth": {
        "default": 20,
-       "description": "bandwidth; numeric drawing or estimator setting.",
+       "description": "How far one observation spreads, in points of the drawing.",
        "exclusiveMinimum": 0,
+       "maximum": 512,
        "type": "number"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "showSamples": {
        "default": true,
-       "description": "showSamples; presentation option.",
+       "description": "Draw the observations as dots.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -21969,7 +23313,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "sample-populations/density/bivariate-density-contours",
@@ -21982,12 +23326,11 @@
      "Reveal concentration structure in a two-dimensional distribution using smoothed density contours."
     ],
     "relations": [
-     "joint density",
-     "modes",
-     "gradient"
+     "One row is one observation; equal ones count separately.",
+     "The density is estimated on the drawing, so it depends on its size; compare drawings of one size and one scale."
     ]
    },
-   "sourcePath": "catalog/specimens/records/density/bivariate-density-contours.yaml",
+   "sourcePath": "catalog/portfolio/contracts/bivariate-density-contours.yaml",
    "status": "draft"
   },
   {
@@ -23039,40 +24382,152 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "weightUnit": "count",
-     "xUnit": "score",
-     "yUnit": "score"
+     "weightUnit": "households",
+     "xUnit": "km east",
+     "yUnit": "km north"
     },
     "data": [
      {
-      "weight": 1,
-      "x": 0,
-      "y": 0
+      "weight": 7,
+      "x": 1.1,
+      "y": 3.8
      },
      {
-      "weight": 3,
-      "x": 0.1,
-      "y": 0.2
+      "weight": 17,
+      "x": 3.7,
+      "y": 3.1
      },
      {
-      "weight": 4,
-      "x": 2,
-      "y": 1.5
+      "weight": 9,
+      "x": 3.1,
+      "y": 4.3
      },
      {
       "weight": 2,
-      "x": 2.1,
-      "y": 1.6
+      "x": 1.2,
+      "y": 2.5
+     },
+     {
+      "weight": 15,
+      "x": 3.8,
+      "y": 2.5
+     },
+     {
+      "weight": 17,
+      "x": 2.0,
+      "y": 1.4
+     },
+     {
+      "weight": 17,
+      "x": 1.0,
+      "y": 4.1
+     },
+     {
+      "weight": 17,
+      "x": 3.4,
+      "y": 3.4
+     },
+     {
+      "weight": 6,
+      "x": 4.1,
+      "y": 3.1
+     },
+     {
+      "weight": 10,
+      "x": 6.4,
+      "y": 4.9
+     },
+     {
+      "weight": 47,
+      "x": 8.6,
+      "y": 7.0
+     },
+     {
+      "weight": 44,
+      "x": 8.3,
+      "y": 6.2
+     },
+     {
+      "weight": 51,
+      "x": 6.5,
+      "y": 5.9
+     },
+     {
+      "weight": 4,
+      "x": 8.4,
+      "y": 4.0
+     },
+     {
+      "weight": 50,
+      "x": 8.0,
+      "y": 6.8
+     },
+     {
+      "weight": 2,
+      "x": 9.1,
+      "y": 6.6
+     },
+     {
+      "weight": 29,
+      "x": 8.2,
+      "y": 3.8
+     },
+     {
+      "weight": 39,
+      "x": 6.5,
+      "y": 8.4
+     },
+     {
+      "weight": 29,
+      "x": 6.2,
+      "y": 5.9
+     },
+     {
+      "weight": 33,
+      "x": 5.8,
+      "y": 5.9
+     },
+     {
+      "weight": 57,
+      "x": 9.7,
+      "y": 5.4
+     },
+     {
+      "weight": 30,
+      "x": 6.3,
+      "y": 6.9
+     },
+     {
+      "weight": 27,
+      "x": 3.2,
+      "y": 7.4
+     },
+     {
+      "weight": 13,
+      "x": 4.2,
+      "y": 8.2
+     },
+     {
+      "weight": 8,
+      "x": 4.7,
+      "y": 8.1
+     },
+     {
+      "weight": 10,
+      "x": 4.5,
+      "y": 8.2
+     },
+     {
+      "weight": 5,
+      "x": 5.4,
+      "y": 6.5
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "bandwidth": 22
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.density(data,{x:\"x\",y:\"y\",weight:\"weight\",bandwidth:22,fill:\"density\"}),Plot.dot(data,{x:\"x\",y:\"y\",r:3})]})"
    },
    "family": "density",
@@ -23087,24 +24542,23 @@
    },
    "input": {
     "constraints": [
-     "Weights nonnegative with positive total; comparable weight unit.",
-     "Fixed projection/scale and bandwidth across comparisons; no physical density claim."
+     "At least two observations with a weight above zero are at different places."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "weightUnit": {
-       "description": "Explicit weightUnit identity; not inferred from labels or values.",
+       "description": "What the weights count.",
        "minLength": 1,
        "type": "string"
       },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
@@ -23121,16 +24575,16 @@
       "additionalProperties": false,
       "properties": {
        "weight": {
-        "description": "Nonnegative event weight",
+        "description": "How much the observation counts.",
         "minimum": 0,
         "type": "number"
        },
        "x": {
-        "description": "Independent coordinate",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent coordinate",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -23144,8 +24598,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Screen-space weighted KDE; estimator validity and normalization to be qualified.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -23192,27 +24646,34 @@
     ],
     "presentation": {
      "height": "height",
+     "samples": "showSamples",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "bandwidth": {
-       "default": 22,
-       "description": "bandwidth; numeric drawing or estimator setting.",
+       "default": 24,
+       "description": "How far one observation spreads, in points of the drawing.",
        "exclusiveMinimum": 0,
+       "maximum": 512,
        "type": "number"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showSamples": {
+       "default": true,
+       "description": "Draw the observations as dots whose area is the weight.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -23220,7 +24681,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "sample-populations/density/weighted-density-contours",
@@ -23233,12 +24694,12 @@
      "Show concentration of a weighted observation measure rather than raw sample count."
     ],
     "relations": [
-     "weighted concentration",
-     "mode",
-     "density gradient"
+     "One row is one place with its weight.",
+     "The weights are spread out, not the number of rows.",
+     "The density is estimated on the drawing, so it depends on its size; compare drawings of one size and one scale."
     ]
    },
-   "sourcePath": "catalog/specimens/records/density/weighted-density-contours.yaml",
+   "sourcePath": "catalog/portfolio/contracts/weighted-density-contours.yaml",
    "status": "draft"
   },
   {
@@ -25539,45 +27000,491 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "modeTiePolicy": "declare before render",
-     "xUnit": "score",
-     "yUnit": "score"
+     "xUnit": "trunk diameter in cm",
+     "yUnit": "height in m"
     },
     "data": [
      {
-      "class": "A",
-      "x": 0,
-      "y": 1
+      "class": "Oak",
+      "x": 11.9,
+      "y": 11.9
      },
      {
-      "class": "A",
-      "x": 0.1,
-      "y": 1.1
+      "class": "Oak",
+      "x": 11.2,
+      "y": 19.0
      },
      {
-      "class": "B",
-      "x": 1,
-      "y": 2
+      "class": "Oak",
+      "x": 6.8,
+      "y": 14.0
      },
      {
-      "class": "B",
-      "x": 2,
-      "y": 3
+      "class": "Oak",
+      "x": 8.1,
+      "y": 17.5
      },
      {
-      "class": "A",
-      "x": 2.1,
-      "y": 3.2
+      "class": "Oak",
+      "x": 5.0,
+      "y": 13.0
+     },
+     {
+      "class": "Oak",
+      "x": 13.0,
+      "y": 12.9
+     },
+     {
+      "class": "Oak",
+      "x": 15.1,
+      "y": 12.2
+     },
+     {
+      "class": "Oak",
+      "x": 9.4,
+      "y": 11.5
+     },
+     {
+      "class": "Oak",
+      "x": 9.2,
+      "y": 19.1
+     },
+     {
+      "class": "Oak",
+      "x": 14.0,
+      "y": 13.7
+     },
+     {
+      "class": "Oak",
+      "x": 5.9,
+      "y": 16.3
+     },
+     {
+      "class": "Oak",
+      "x": 15.5,
+      "y": 6.6
+     },
+     {
+      "class": "Oak",
+      "x": 10.4,
+      "y": 14.1
+     },
+     {
+      "class": "Oak",
+      "x": 20.3,
+      "y": 11.1
+     },
+     {
+      "class": "Oak",
+      "x": 7.6,
+      "y": 13.4
+     },
+     {
+      "class": "Oak",
+      "x": 5.4,
+      "y": 15.7
+     },
+     {
+      "class": "Oak",
+      "x": 12.4,
+      "y": 15.7
+     },
+     {
+      "class": "Oak",
+      "x": 13.9,
+      "y": 13.7
+     },
+     {
+      "class": "Oak",
+      "x": 14.8,
+      "y": 9.9
+     },
+     {
+      "class": "Oak",
+      "x": 16.8,
+      "y": 8.8
+     },
+     {
+      "class": "Oak",
+      "x": 18.0,
+      "y": 16.6
+     },
+     {
+      "class": "Oak",
+      "x": 14.1,
+      "y": 14.0
+     },
+     {
+      "class": "Oak",
+      "x": 11.0,
+      "y": 13.6
+     },
+     {
+      "class": "Oak",
+      "x": 9.8,
+      "y": 6.5
+     },
+     {
+      "class": "Oak",
+      "x": 8.6,
+      "y": 11.4
+     },
+     {
+      "class": "Oak",
+      "x": 5.7,
+      "y": 16.0
+     },
+     {
+      "class": "Oak",
+      "x": 14.7,
+      "y": 15.5
+     },
+     {
+      "class": "Oak",
+      "x": 14.4,
+      "y": 13.3
+     },
+     {
+      "class": "Oak",
+      "x": 11.5,
+      "y": 19.3
+     },
+     {
+      "class": "Oak",
+      "x": 17.0,
+      "y": 14.0
+     },
+     {
+      "class": "Oak",
+      "x": 15.2,
+      "y": 13.9
+     },
+     {
+      "class": "Oak",
+      "x": 8.9,
+      "y": 19.2
+     },
+     {
+      "class": "Oak",
+      "x": 12.2,
+      "y": 17.7
+     },
+     {
+      "class": "Oak",
+      "x": 11.1,
+      "y": 13.8
+     },
+     {
+      "class": "Oak",
+      "x": 7.1,
+      "y": 16.3
+     },
+     {
+      "class": "Oak",
+      "x": 14.5,
+      "y": 14.7
+     },
+     {
+      "class": "Oak",
+      "x": 16.3,
+      "y": 11.1
+     },
+     {
+      "class": "Oak",
+      "x": 14.5,
+      "y": 15.1
+     },
+     {
+      "class": "Oak",
+      "x": 8.6,
+      "y": 15.3
+     },
+     {
+      "class": "Oak",
+      "x": 5.8,
+      "y": 14.2
+     },
+     {
+      "class": "Oak",
+      "x": 11.2,
+      "y": 11.2
+     },
+     {
+      "class": "Oak",
+      "x": 11.6,
+      "y": 14.2
+     },
+     {
+      "class": "Oak",
+      "x": 10.0,
+      "y": 19.6
+     },
+     {
+      "class": "Oak",
+      "x": 16.3,
+      "y": 15.4
+     },
+     {
+      "class": "Oak",
+      "x": 14.1,
+      "y": 18.9
+     },
+     {
+      "class": "Oak",
+      "x": 13.5,
+      "y": 17.1
+     },
+     {
+      "class": "Oak",
+      "x": 11.2,
+      "y": 20.3
+     },
+     {
+      "class": "Oak",
+      "x": 16.3,
+      "y": 16.7
+     },
+     {
+      "class": "Oak",
+      "x": 5.4,
+      "y": 9.9
+     },
+     {
+      "class": "Oak",
+      "x": 3.3,
+      "y": 14.6
+     },
+     {
+      "class": "Birch",
+      "x": 27.0,
+      "y": 19.4
+     },
+     {
+      "class": "Birch",
+      "x": 23.2,
+      "y": 17.5
+     },
+     {
+      "class": "Birch",
+      "x": 27.3,
+      "y": 18.6
+     },
+     {
+      "class": "Birch",
+      "x": 16.6,
+      "y": 20.4
+     },
+     {
+      "class": "Birch",
+      "x": 23.8,
+      "y": 21.0
+     },
+     {
+      "class": "Birch",
+      "x": 21.2,
+      "y": 15.5
+     },
+     {
+      "class": "Birch",
+      "x": 23.2,
+      "y": 18.8
+     },
+     {
+      "class": "Birch",
+      "x": 23.3,
+      "y": 19.7
+     },
+     {
+      "class": "Birch",
+      "x": 19.2,
+      "y": 15.0
+     },
+     {
+      "class": "Birch",
+      "x": 18.6,
+      "y": 18.5
+     },
+     {
+      "class": "Birch",
+      "x": 20.8,
+      "y": 12.3
+     },
+     {
+      "class": "Birch",
+      "x": 26.3,
+      "y": 17.7
+     },
+     {
+      "class": "Birch",
+      "x": 23.3,
+      "y": 18.8
+     },
+     {
+      "class": "Birch",
+      "x": 25.7,
+      "y": 19.5
+     },
+     {
+      "class": "Birch",
+      "x": 25.9,
+      "y": 15.5
+     },
+     {
+      "class": "Birch",
+      "x": 22.2,
+      "y": 15.1
+     },
+     {
+      "class": "Birch",
+      "x": 22.4,
+      "y": 15.4
+     },
+     {
+      "class": "Birch",
+      "x": 22.6,
+      "y": 16.8
+     },
+     {
+      "class": "Birch",
+      "x": 21.3,
+      "y": 16.1
+     },
+     {
+      "class": "Birch",
+      "x": 17.8,
+      "y": 17.2
+     },
+     {
+      "class": "Birch",
+      "x": 19.1,
+      "y": 22.4
+     },
+     {
+      "class": "Birch",
+      "x": 16.4,
+      "y": 18.7
+     },
+     {
+      "class": "Birch",
+      "x": 22.1,
+      "y": 22.2
+     },
+     {
+      "class": "Birch",
+      "x": 18.8,
+      "y": 19.6
+     },
+     {
+      "class": "Birch",
+      "x": 15.0,
+      "y": 19.2
+     },
+     {
+      "class": "Birch",
+      "x": 24.4,
+      "y": 18.8
+     },
+     {
+      "class": "Birch",
+      "x": 27.0,
+      "y": 19.6
+     },
+     {
+      "class": "Birch",
+      "x": 19.6,
+      "y": 20.1
+     },
+     {
+      "class": "Birch",
+      "x": 23.1,
+      "y": 17.7
+     },
+     {
+      "class": "Birch",
+      "x": 21.9,
+      "y": 13.4
+     },
+     {
+      "class": "Birch",
+      "x": 25.0,
+      "y": 16.8
+     },
+     {
+      "class": "Birch",
+      "x": 21.0,
+      "y": 14.0
+     },
+     {
+      "class": "Birch",
+      "x": 25.3,
+      "y": 11.2
+     },
+     {
+      "class": "Birch",
+      "x": 28.9,
+      "y": 20.2
+     },
+     {
+      "class": "Birch",
+      "x": 27.0,
+      "y": 21.0
+     },
+     {
+      "class": "Birch",
+      "x": 15.2,
+      "y": 19.1
+     },
+     {
+      "class": "Birch",
+      "x": 24.2,
+      "y": 11.6
+     },
+     {
+      "class": "Birch",
+      "x": 22.8,
+      "y": 16.5
+     },
+     {
+      "class": "Birch",
+      "x": 21.5,
+      "y": 18.0
+     },
+     {
+      "class": "Birch",
+      "x": 25.1,
+      "y": 16.9
+     },
+     {
+      "class": "Birch",
+      "x": 21.2,
+      "y": 16.4
+     },
+     {
+      "class": "Birch",
+      "x": 22.7,
+      "y": 23.9
+     },
+     {
+      "class": "Birch",
+      "x": 15.2,
+      "y": 19.3
+     },
+     {
+      "class": "Birch",
+      "x": 18.0,
+      "y": 16.0
+     },
+     {
+      "class": "Birch",
+      "x": 20.2,
+      "y": 19.1
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "binWidth": 24
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.dot(data,Plot.hexbin({r:\"count\",fill:\"mode\"},{x:\"x\",y:\"y\",fill:\"class\",binWidth:24,symbol:\"hexagon\",stroke:\"#666\"}))]})"
    },
    "family": "hexbin",
@@ -25591,33 +27498,24 @@
     "recipeStatus": "not-authored"
    },
    "input": {
-    "constraints": [
-     "Fixed screen domain and bin width for comparison.",
-     "Count controls size; categorical mode controls fill; ties need explicit reducer policy."
-    ],
+    "constraints": [],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "modeTiePolicy": {
-       "description": "Explicit modeTiePolicy identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "xUnit",
-      "yUnit",
-      "modeTiePolicy"
+      "yUnit"
      ],
      "type": "object"
     },
@@ -25626,16 +27524,16 @@
       "additionalProperties": false,
       "properties": {
        "class": {
-        "description": "Nominal group",
+        "description": "The kind of the observation.",
         "minLength": 1,
         "type": "string"
        },
        "x": {
-        "description": "Independent coordinate",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent coordinate",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -25649,8 +27547,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit bin count and categorical mode transform; tie policy requires verification.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -25695,28 +27593,41 @@
      "binWidth"
     ],
     "presentation": {
+     "grid": "grid",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "binWidth": {
-       "default": 24,
-       "description": "binWidth; numeric drawing or estimator setting.",
-       "exclusiveMinimum": 0,
+       "default": 28,
+       "description": "The distance between two hexagons, in points of the drawing.",
+       "maximum": 512,
+       "minimum": 4,
        "type": "number"
+      },
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -25724,7 +27635,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "sample-populations/hexbin/bivariate-hexbin",
@@ -25737,12 +27648,11 @@
      "Show local sample concentration together with a categorical majority within each spatial bin."
     ],
     "relations": [
-     "position",
-     "bin count area",
-     "local mode"
+     "One row is one observation; equal ones count separately.",
+     "The area of a hexagon is the number of observations, its colour the most frequent class among them; of equally frequent ones, the first."
     ]
    },
-   "sourcePath": "catalog/specimens/records/hexbin/bivariate-hexbin.yaml",
+   "sourcePath": "catalog/portfolio/contracts/bivariate-hexbin.yaml",
    "status": "draft"
   },
   {
@@ -25761,44 +27671,491 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "xUnit": "score",
-     "yUnit": "score"
+     "xUnit": "trunk diameter in cm",
+     "yUnit": "height in m"
     },
     "data": [
      {
-      "group": "A",
-      "x": 0,
-      "y": 1
+      "group": "Oak",
+      "x": 11.9,
+      "y": 11.9
      },
      {
-      "group": "B",
-      "x": 0.1,
-      "y": 1.1
+      "group": "Oak",
+      "x": 11.2,
+      "y": 19.0
      },
      {
-      "group": "A",
-      "x": 1,
-      "y": 2
+      "group": "Oak",
+      "x": 6.8,
+      "y": 14.0
      },
      {
-      "group": "B",
-      "x": 2,
-      "y": 3
+      "group": "Oak",
+      "x": 8.1,
+      "y": 17.5
      },
      {
-      "group": "A",
-      "x": 2.1,
-      "y": 3.2
+      "group": "Oak",
+      "x": 5.0,
+      "y": 13.0
+     },
+     {
+      "group": "Oak",
+      "x": 13.0,
+      "y": 12.9
+     },
+     {
+      "group": "Oak",
+      "x": 15.1,
+      "y": 12.2
+     },
+     {
+      "group": "Oak",
+      "x": 9.4,
+      "y": 11.5
+     },
+     {
+      "group": "Oak",
+      "x": 9.2,
+      "y": 19.1
+     },
+     {
+      "group": "Oak",
+      "x": 14.0,
+      "y": 13.7
+     },
+     {
+      "group": "Oak",
+      "x": 5.9,
+      "y": 16.3
+     },
+     {
+      "group": "Oak",
+      "x": 15.5,
+      "y": 6.6
+     },
+     {
+      "group": "Oak",
+      "x": 10.4,
+      "y": 14.1
+     },
+     {
+      "group": "Oak",
+      "x": 20.3,
+      "y": 11.1
+     },
+     {
+      "group": "Oak",
+      "x": 7.6,
+      "y": 13.4
+     },
+     {
+      "group": "Oak",
+      "x": 5.4,
+      "y": 15.7
+     },
+     {
+      "group": "Oak",
+      "x": 12.4,
+      "y": 15.7
+     },
+     {
+      "group": "Oak",
+      "x": 13.9,
+      "y": 13.7
+     },
+     {
+      "group": "Oak",
+      "x": 14.8,
+      "y": 9.9
+     },
+     {
+      "group": "Oak",
+      "x": 16.8,
+      "y": 8.8
+     },
+     {
+      "group": "Oak",
+      "x": 18.0,
+      "y": 16.6
+     },
+     {
+      "group": "Oak",
+      "x": 14.1,
+      "y": 14.0
+     },
+     {
+      "group": "Oak",
+      "x": 11.0,
+      "y": 13.6
+     },
+     {
+      "group": "Oak",
+      "x": 9.8,
+      "y": 6.5
+     },
+     {
+      "group": "Oak",
+      "x": 8.6,
+      "y": 11.4
+     },
+     {
+      "group": "Oak",
+      "x": 5.7,
+      "y": 16.0
+     },
+     {
+      "group": "Oak",
+      "x": 14.7,
+      "y": 15.5
+     },
+     {
+      "group": "Oak",
+      "x": 14.4,
+      "y": 13.3
+     },
+     {
+      "group": "Oak",
+      "x": 11.5,
+      "y": 19.3
+     },
+     {
+      "group": "Oak",
+      "x": 17.0,
+      "y": 14.0
+     },
+     {
+      "group": "Oak",
+      "x": 15.2,
+      "y": 13.9
+     },
+     {
+      "group": "Oak",
+      "x": 8.9,
+      "y": 19.2
+     },
+     {
+      "group": "Oak",
+      "x": 12.2,
+      "y": 17.7
+     },
+     {
+      "group": "Oak",
+      "x": 11.1,
+      "y": 13.8
+     },
+     {
+      "group": "Oak",
+      "x": 7.1,
+      "y": 16.3
+     },
+     {
+      "group": "Oak",
+      "x": 14.5,
+      "y": 14.7
+     },
+     {
+      "group": "Oak",
+      "x": 16.3,
+      "y": 11.1
+     },
+     {
+      "group": "Oak",
+      "x": 14.5,
+      "y": 15.1
+     },
+     {
+      "group": "Oak",
+      "x": 8.6,
+      "y": 15.3
+     },
+     {
+      "group": "Oak",
+      "x": 5.8,
+      "y": 14.2
+     },
+     {
+      "group": "Oak",
+      "x": 11.2,
+      "y": 11.2
+     },
+     {
+      "group": "Oak",
+      "x": 11.6,
+      "y": 14.2
+     },
+     {
+      "group": "Oak",
+      "x": 10.0,
+      "y": 19.6
+     },
+     {
+      "group": "Oak",
+      "x": 16.3,
+      "y": 15.4
+     },
+     {
+      "group": "Oak",
+      "x": 14.1,
+      "y": 18.9
+     },
+     {
+      "group": "Oak",
+      "x": 13.5,
+      "y": 17.1
+     },
+     {
+      "group": "Oak",
+      "x": 11.2,
+      "y": 20.3
+     },
+     {
+      "group": "Oak",
+      "x": 16.3,
+      "y": 16.7
+     },
+     {
+      "group": "Oak",
+      "x": 5.4,
+      "y": 9.9
+     },
+     {
+      "group": "Oak",
+      "x": 3.3,
+      "y": 14.6
+     },
+     {
+      "group": "Birch",
+      "x": 27.0,
+      "y": 19.4
+     },
+     {
+      "group": "Birch",
+      "x": 23.2,
+      "y": 17.5
+     },
+     {
+      "group": "Birch",
+      "x": 27.3,
+      "y": 18.6
+     },
+     {
+      "group": "Birch",
+      "x": 16.6,
+      "y": 20.4
+     },
+     {
+      "group": "Birch",
+      "x": 23.8,
+      "y": 21.0
+     },
+     {
+      "group": "Birch",
+      "x": 21.2,
+      "y": 15.5
+     },
+     {
+      "group": "Birch",
+      "x": 23.2,
+      "y": 18.8
+     },
+     {
+      "group": "Birch",
+      "x": 23.3,
+      "y": 19.7
+     },
+     {
+      "group": "Birch",
+      "x": 19.2,
+      "y": 15.0
+     },
+     {
+      "group": "Birch",
+      "x": 18.6,
+      "y": 18.5
+     },
+     {
+      "group": "Birch",
+      "x": 20.8,
+      "y": 12.3
+     },
+     {
+      "group": "Birch",
+      "x": 26.3,
+      "y": 17.7
+     },
+     {
+      "group": "Birch",
+      "x": 23.3,
+      "y": 18.8
+     },
+     {
+      "group": "Birch",
+      "x": 25.7,
+      "y": 19.5
+     },
+     {
+      "group": "Birch",
+      "x": 25.9,
+      "y": 15.5
+     },
+     {
+      "group": "Birch",
+      "x": 22.2,
+      "y": 15.1
+     },
+     {
+      "group": "Birch",
+      "x": 22.4,
+      "y": 15.4
+     },
+     {
+      "group": "Birch",
+      "x": 22.6,
+      "y": 16.8
+     },
+     {
+      "group": "Birch",
+      "x": 21.3,
+      "y": 16.1
+     },
+     {
+      "group": "Birch",
+      "x": 17.8,
+      "y": 17.2
+     },
+     {
+      "group": "Birch",
+      "x": 19.1,
+      "y": 22.4
+     },
+     {
+      "group": "Birch",
+      "x": 16.4,
+      "y": 18.7
+     },
+     {
+      "group": "Birch",
+      "x": 22.1,
+      "y": 22.2
+     },
+     {
+      "group": "Birch",
+      "x": 18.8,
+      "y": 19.6
+     },
+     {
+      "group": "Birch",
+      "x": 15.0,
+      "y": 19.2
+     },
+     {
+      "group": "Birch",
+      "x": 24.4,
+      "y": 18.8
+     },
+     {
+      "group": "Birch",
+      "x": 27.0,
+      "y": 19.6
+     },
+     {
+      "group": "Birch",
+      "x": 19.6,
+      "y": 20.1
+     },
+     {
+      "group": "Birch",
+      "x": 23.1,
+      "y": 17.7
+     },
+     {
+      "group": "Birch",
+      "x": 21.9,
+      "y": 13.4
+     },
+     {
+      "group": "Birch",
+      "x": 25.0,
+      "y": 16.8
+     },
+     {
+      "group": "Birch",
+      "x": 21.0,
+      "y": 14.0
+     },
+     {
+      "group": "Birch",
+      "x": 25.3,
+      "y": 11.2
+     },
+     {
+      "group": "Birch",
+      "x": 28.9,
+      "y": 20.2
+     },
+     {
+      "group": "Birch",
+      "x": 27.0,
+      "y": 21.0
+     },
+     {
+      "group": "Birch",
+      "x": 15.2,
+      "y": 19.1
+     },
+     {
+      "group": "Birch",
+      "x": 24.2,
+      "y": 11.6
+     },
+     {
+      "group": "Birch",
+      "x": 22.8,
+      "y": 16.5
+     },
+     {
+      "group": "Birch",
+      "x": 21.5,
+      "y": 18.0
+     },
+     {
+      "group": "Birch",
+      "x": 25.1,
+      "y": 16.9
+     },
+     {
+      "group": "Birch",
+      "x": 21.2,
+      "y": 16.4
+     },
+     {
+      "group": "Birch",
+      "x": 22.7,
+      "y": 23.9
+     },
+     {
+      "group": "Birch",
+      "x": 15.2,
+      "y": 19.3
+     },
+     {
+      "group": "Birch",
+      "x": 18.0,
+      "y": 16.0
+     },
+     {
+      "group": "Birch",
+      "x": 20.2,
+      "y": 19.1
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "binWidth": 24
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.dot(data,Plot.hexbin({r:\"count\"},{x:\"x\",y:\"y\",z:\"group\",stroke:\"group\",binWidth:24,symbol:\"hexagon\"}))]})"
    },
    "family": "hexbin",
@@ -25812,20 +28169,17 @@
     "recipeStatus": "not-authored"
    },
    "input": {
-    "constraints": [
-     "Identical view and bin width for every group.",
-     "Groups are separately reduced; overlapping symbols do not imply total count."
-    ],
+    "constraints": [],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
@@ -25841,16 +28195,16 @@
       "additionalProperties": false,
       "properties": {
        "group": {
-        "description": "Nominal population",
+        "description": "The group it belongs to.",
         "minLength": 1,
         "type": "string"
        },
        "x": {
-        "description": "Independent coordinate",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent coordinate",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -25864,8 +28218,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit grouping and bin count transform.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -25910,28 +28264,41 @@
      "binWidth"
     ],
     "presentation": {
+     "grid": "grid",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "binWidth": {
-       "default": 24,
-       "description": "binWidth; numeric drawing or estimator setting.",
-       "exclusiveMinimum": 0,
+       "default": 28,
+       "description": "The distance between two hexagons, in points of the drawing.",
+       "maximum": 512,
+       "minimum": 4,
        "type": "number"
+      },
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -25939,7 +28306,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "sample-populations/hexbin/grouped-hexbin-overlap",
@@ -25952,12 +28319,11 @@
      "Compare spatial concentration of distinct populations within a common projected grid."
     ],
     "relations": [
-     "spatial binning",
-     "group membership",
-     "independent counts"
+     "One row is one observation; equal ones count separately.",
+     "Each group is counted on its own in the same hexagons; hexagons of two groups may lie on each other."
     ]
    },
-   "sourcePath": "catalog/specimens/records/hexbin/grouped-hexbin-overlap.yaml",
+   "sourcePath": "catalog/portfolio/contracts/grouped-hexbin-overlap.yaml",
    "status": "draft"
   },
   {
@@ -25975,58 +28341,658 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "aggregationSpace": "screen",
-     "xUnit": "cm",
-     "yUnit": "kg"
+     "xUnit": "height in cm",
+     "yUnit": "weight in kg"
     },
     "data": [
      {
-      "x": 3,
-      "y": 9
+      "x": 182.7,
+      "y": 82.7
      },
      {
-      "x": 7,
-      "y": 13
+      "x": 167.7,
+      "y": 55.4
      },
      {
-      "x": 9,
-      "y": 11
+      "x": 167.9,
+      "y": 75.8
      },
      {
-      "x": 12,
-      "y": 18
+      "x": 176.6,
+      "y": 71.2
      },
      {
-      "x": 16,
-      "y": 20
+      "x": 177.8,
+      "y": 76.8
      },
      {
-      "x": 20,
-      "y": 25
+      "x": 178.8,
+      "y": 77.0
      },
      {
-      "x": 7,
-      "y": 13
+      "x": 171.9,
+      "y": 58.2
      },
      {
-      "x": 7.2,
-      "y": 13.1
+      "x": 168.4,
+      "y": 53.1
      },
      {
-      "x": 7.1,
-      "y": 12.9
+      "x": 175.6,
+      "y": 67.6
      },
      {
-      "x": 12,
-      "y": 18
+      "x": 168.8,
+      "y": 72.3
+     },
+     {
+      "x": 169.2,
+      "y": 68.6
+     },
+     {
+      "x": 167.0,
+      "y": 65.7
+     },
+     {
+      "x": 165.1,
+      "y": 58.4
+     },
+     {
+      "x": 147.3,
+      "y": 46.5
+     },
+     {
+      "x": 165.1,
+      "y": 62.9
+     },
+     {
+      "x": 176.8,
+      "y": 81.8
+     },
+     {
+      "x": 169.8,
+      "y": 82.5
+     },
+     {
+      "x": 174.8,
+      "y": 79.3
+     },
+     {
+      "x": 167.2,
+      "y": 67.9
+     },
+     {
+      "x": 177.4,
+      "y": 72.8
+     },
+     {
+      "x": 159.9,
+      "y": 47.5
+     },
+     {
+      "x": 175.2,
+      "y": 70.8
+     },
+     {
+      "x": 164.8,
+      "y": 50.7
+     },
+     {
+      "x": 178.4,
+      "y": 77.6
+     },
+     {
+      "x": 166.3,
+      "y": 67.6
+     },
+     {
+      "x": 191.5,
+      "y": 83.1
+     },
+     {
+      "x": 185.6,
+      "y": 82.2
+     },
+     {
+      "x": 183.7,
+      "y": 75.3
+     },
+     {
+      "x": 174.2,
+      "y": 67.2
+     },
+     {
+      "x": 188.2,
+      "y": 78.1
+     },
+     {
+      "x": 177.5,
+      "y": 76.3
+     },
+     {
+      "x": 175.2,
+      "y": 70.4
+     },
+     {
+      "x": 176.2,
+      "y": 78.5
+     },
+     {
+      "x": 169.2,
+      "y": 64.2
+     },
+     {
+      "x": 172.5,
+      "y": 79.7
+     },
+     {
+      "x": 157.2,
+      "y": 59.3
+     },
+     {
+      "x": 179.0,
+      "y": 79.1
+     },
+     {
+      "x": 162.3,
+      "y": 70.0
+     },
+     {
+      "x": 179.7,
+      "y": 71.7
+     },
+     {
+      "x": 169.3,
+      "y": 76.2
+     },
+     {
+      "x": 162.6,
+      "y": 57.9
+     },
+     {
+      "x": 169.8,
+      "y": 58.7
+     },
+     {
+      "x": 164.9,
+      "y": 68.8
+     },
+     {
+      "x": 172.2,
+      "y": 76.0
+     },
+     {
+      "x": 169.4,
+      "y": 48.8
+     },
+     {
+      "x": 186.1,
+      "y": 84.2
+     },
+     {
+      "x": 178.9,
+      "y": 80.0
+     },
+     {
+      "x": 187.5,
+      "y": 86.6
+     },
+     {
+      "x": 171.8,
+      "y": 58.6
+     },
+     {
+      "x": 173.5,
+      "y": 71.9
+     },
+     {
+      "x": 177.3,
+      "y": 72.8
+     },
+     {
+      "x": 175.3,
+      "y": 80.4
+     },
+     {
+      "x": 167.6,
+      "y": 68.2
+     },
+     {
+      "x": 168.4,
+      "y": 44.5
+     },
+     {
+      "x": 171.6,
+      "y": 63.7
+     },
+     {
+      "x": 176.1,
+      "y": 71.7
+     },
+     {
+      "x": 197.7,
+      "y": 99.7
+     },
+     {
+      "x": 173.9,
+      "y": 75.6
+     },
+     {
+      "x": 156.5,
+      "y": 55.2
+     },
+     {
+      "x": 180.8,
+      "y": 80.4
+     },
+     {
+      "x": 170.3,
+      "y": 45.7
+     },
+     {
+      "x": 170.4,
+      "y": 67.4
+     },
+     {
+      "x": 167.3,
+      "y": 72.5
+     },
+     {
+      "x": 153.7,
+      "y": 53.1
+     },
+     {
+      "x": 178.1,
+      "y": 89.3
+     },
+     {
+      "x": 170.8,
+      "y": 60.6
+     },
+     {
+      "x": 179.8,
+      "y": 79.5
+     },
+     {
+      "x": 188.9,
+      "y": 86.4
+     },
+     {
+      "x": 165.2,
+      "y": 63.6
+     },
+     {
+      "x": 164.9,
+      "y": 58.0
+     },
+     {
+      "x": 174.4,
+      "y": 65.9
+     },
+     {
+      "x": 180.4,
+      "y": 84.7
+     },
+     {
+      "x": 169.0,
+      "y": 63.3
+     },
+     {
+      "x": 166.4,
+      "y": 60.6
+     },
+     {
+      "x": 180.5,
+      "y": 82.5
+     },
+     {
+      "x": 147.6,
+      "y": 52.2
+     },
+     {
+      "x": 173.5,
+      "y": 56.8
+     },
+     {
+      "x": 172.4,
+      "y": 70.3
+     },
+     {
+      "x": 149.9,
+      "y": 46.7
+     },
+     {
+      "x": 171.2,
+      "y": 71.6
+     },
+     {
+      "x": 166.0,
+      "y": 74.5
+     },
+     {
+      "x": 171.5,
+      "y": 66.1
+     },
+     {
+      "x": 160.9,
+      "y": 50.5
+     },
+     {
+      "x": 175.8,
+      "y": 79.5
+     },
+     {
+      "x": 165.1,
+      "y": 57.7
+     },
+     {
+      "x": 162.5,
+      "y": 64.7
+     },
+     {
+      "x": 155.9,
+      "y": 59.9
+     },
+     {
+      "x": 167.2,
+      "y": 69.8
+     },
+     {
+      "x": 178.7,
+      "y": 73.0
+     },
+     {
+      "x": 170.7,
+      "y": 74.3
+     },
+     {
+      "x": 173.3,
+      "y": 57.6
+     },
+     {
+      "x": 177.6,
+      "y": 84.7
+     },
+     {
+      "x": 177.2,
+      "y": 74.8
+     },
+     {
+      "x": 187.7,
+      "y": 84.9
+     },
+     {
+      "x": 171.4,
+      "y": 68.9
+     },
+     {
+      "x": 167.6,
+      "y": 60.5
+     },
+     {
+      "x": 194.6,
+      "y": 96.5
+     },
+     {
+      "x": 170.5,
+      "y": 71.2
+     },
+     {
+      "x": 172.7,
+      "y": 72.3
+     },
+     {
+      "x": 170.8,
+      "y": 66.7
+     },
+     {
+      "x": 160.4,
+      "y": 69.8
+     },
+     {
+      "x": 160.3,
+      "y": 54.0
+     },
+     {
+      "x": 169.6,
+      "y": 71.1
+     },
+     {
+      "x": 173.1,
+      "y": 66.3
+     },
+     {
+      "x": 168.0,
+      "y": 76.0
+     },
+     {
+      "x": 165.3,
+      "y": 67.1
+     },
+     {
+      "x": 150.7,
+      "y": 48.0
+     },
+     {
+      "x": 171.2,
+      "y": 66.1
+     },
+     {
+      "x": 162.0,
+      "y": 68.2
+     },
+     {
+      "x": 164.9,
+      "y": 62.1
+     },
+     {
+      "x": 176.9,
+      "y": 69.4
+     },
+     {
+      "x": 173.4,
+      "y": 82.1
+     },
+     {
+      "x": 171.9,
+      "y": 71.3
+     },
+     {
+      "x": 172.7,
+      "y": 63.2
+     },
+     {
+      "x": 167.3,
+      "y": 77.2
+     },
+     {
+      "x": 177.4,
+      "y": 76.8
+     },
+     {
+      "x": 179.0,
+      "y": 64.5
+     },
+     {
+      "x": 171.3,
+      "y": 77.6
+     },
+     {
+      "x": 188.2,
+      "y": 79.9
+     },
+     {
+      "x": 175.6,
+      "y": 71.5
+     },
+     {
+      "x": 173.0,
+      "y": 85.0
+     },
+     {
+      "x": 177.0,
+      "y": 82.2
+     },
+     {
+      "x": 170.3,
+      "y": 60.1
+     },
+     {
+      "x": 174.9,
+      "y": 77.5
+     },
+     {
+      "x": 169.9,
+      "y": 77.0
+     },
+     {
+      "x": 183.5,
+      "y": 91.0
+     },
+     {
+      "x": 172.2,
+      "y": 54.6
+     },
+     {
+      "x": 185.8,
+      "y": 83.6
+     },
+     {
+      "x": 184.4,
+      "y": 76.9
+     },
+     {
+      "x": 180.0,
+      "y": 75.7
+     },
+     {
+      "x": 178.6,
+      "y": 70.8
+     },
+     {
+      "x": 180.4,
+      "y": 80.3
+     },
+     {
+      "x": 166.7,
+      "y": 64.6
+     },
+     {
+      "x": 176.2,
+      "y": 85.0
+     },
+     {
+      "x": 169.7,
+      "y": 63.6
+     },
+     {
+      "x": 169.6,
+      "y": 61.8
+     },
+     {
+      "x": 187.1,
+      "y": 84.0
+     },
+     {
+      "x": 167.9,
+      "y": 74.1
+     },
+     {
+      "x": 181.5,
+      "y": 76.6
+     },
+     {
+      "x": 186.0,
+      "y": 79.3
+     },
+     {
+      "x": 174.3,
+      "y": 70.1
+     },
+     {
+      "x": 161.5,
+      "y": 58.2
+     },
+     {
+      "x": 173.1,
+      "y": 58.0
+     },
+     {
+      "x": 159.3,
+      "y": 58.3
+     },
+     {
+      "x": 165.5,
+      "y": 56.6
+     },
+     {
+      "x": 172.2,
+      "y": 67.6
+     },
+     {
+      "x": 168.7,
+      "y": 61.0
+     },
+     {
+      "x": 169.0,
+      "y": 77.3
+     },
+     {
+      "x": 177.7,
+      "y": 67.0
+     },
+     {
+      "x": 160.7,
+      "y": 63.5
+     },
+     {
+      "x": 163.6,
+      "y": 62.4
+     },
+     {
+      "x": 171.3,
+      "y": 73.5
+     },
+     {
+      "x": 169.1,
+      "y": 61.4
+     },
+     {
+      "x": 163.0,
+      "y": 59.6
+     },
+     {
+      "x": 183.3,
+      "y": 71.3
+     },
+     {
+      "x": 164.8,
+      "y": 72.7
+     },
+     {
+      "x": 158.7,
+      "y": 58.2
+     },
+     {
+      "x": 165.9,
+      "y": 65.7
+     },
+     {
+      "x": 184.1,
+      "y": 85.4
+     },
+     {
+      "x": 173.2,
+      "y": 65.9
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed API invocation; assumes Plot and the example data binding are available."
+     "Illustrative values."
     ],
     "parameters": {
-     "binWidth": 30
+     "binWidth": 24,
+     "grid": true
     },
     "plotCode": "Plot.plot({color: {scheme: \"Blues\", legend: true}, marks: [\n  Plot.dot(data, Plot.hexbin({fill: \"count\"}, {x: \"x\", y: \"y\", binWidth: 30}))\n]})"
    },
@@ -26041,33 +29007,24 @@
     "recipeStatus": "not-authored"
    },
    "input": {
-    "constraints": [
-     "Established quantitative pairs; repeated pairs count separately.",
-     "Bin width in layout pixels, not source units; output changes with layout/scale.",
-     "Count per bin and color legend require explicit derivation policy."
-    ],
+    "constraints": [],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "aggregationSpace": {
-       "const": "screen",
-       "description": "Layout-space aggregation, not source-coordinate density."
-      },
       "xUnit": {
-       "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "xUnit",
-      "yUnit",
-      "aggregationSpace"
+      "yUnit"
      ],
      "type": "object"
     },
@@ -26076,11 +29033,11 @@
       "additionalProperties": false,
       "properties": {
        "x": {
-        "description": "Established quantitative x coordinate.",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Established quantitative y coordinate.",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -26090,11 +29047,11 @@
       ],
       "type": "object"
      },
-     "minItems": 2,
+     "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit layout-space bin aggregation; resolution-dependent derived result must be qualified.",
-    "qualification": "Constraints supplement the structural JSON Schema and need semantic validation before implementation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -26135,33 +29092,39 @@
     "presentation": {
      "grid": "grid",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "binWidth": {
-       "default": 30,
-       "description": "Distance between neighboring hexagon centers in pixels.",
-       "maximum": 200,
-       "minimum": 2,
-       "type": "integer"
+       "default": 24,
+       "description": "The distance between two hexagons, in points of the drawing.",
+       "maximum": 512,
+       "minimum": 4,
+       "type": "number"
       },
       "grid": {
        "default": true,
-       "description": "Display value-axis grid lines.",
+       "description": "Draw grid lines.",
        "type": "boolean"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -26169,7 +29132,7 @@
      },
      "type": "object"
     },
-    "semantics": "Defaults are proposed, not implicitly materialized by JSON Schema. Parameters do not change the declared specimen identity."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "sample-populations/hexbin/hexbin-count",
@@ -26183,12 +29146,11 @@
      "Overplotting obscures point density; screen-space bins are appropriate."
     ],
     "relations": [
-     "two-dimensional position",
-     "bin occupancy",
-     "local concentration"
+     "One row is one observation; equal ones count separately.",
+     "A hexagon counts the observations it covers on the drawing, so the counts depend on its size and scales."
     ]
    },
-   "sourcePath": "catalog/specimens/records/hexbin/hexbin-count.yaml",
+   "sourcePath": "catalog/portfolio/contracts/hexbin-count.yaml",
    "status": "draft"
   },
   {
@@ -26206,34 +29168,656 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "unit": "declared-common-unit"
+     "xUnit": "height in cm",
+     "yUnit": "weight in kg"
     },
     "data": [
      {
-      "x": 1,
-      "y": 1
+      "x": 182.7,
+      "y": 82.7
      },
      {
-      "x": 1.1,
-      "y": 1.1
+      "x": 167.7,
+      "y": 55.4
      },
      {
-      "x": 2,
-      "y": 2
+      "x": 167.9,
+      "y": 75.8
      },
      {
-      "x": 3,
-      "y": 2.4
+      "x": 176.6,
+      "y": 71.2
+     },
+     {
+      "x": 177.8,
+      "y": 76.8
+     },
+     {
+      "x": 178.8,
+      "y": 77.0
+     },
+     {
+      "x": 171.9,
+      "y": 58.2
+     },
+     {
+      "x": 168.4,
+      "y": 53.1
+     },
+     {
+      "x": 175.6,
+      "y": 67.6
+     },
+     {
+      "x": 168.8,
+      "y": 72.3
+     },
+     {
+      "x": 169.2,
+      "y": 68.6
+     },
+     {
+      "x": 167.0,
+      "y": 65.7
+     },
+     {
+      "x": 165.1,
+      "y": 58.4
+     },
+     {
+      "x": 147.3,
+      "y": 46.5
+     },
+     {
+      "x": 165.1,
+      "y": 62.9
+     },
+     {
+      "x": 176.8,
+      "y": 81.8
+     },
+     {
+      "x": 169.8,
+      "y": 82.5
+     },
+     {
+      "x": 174.8,
+      "y": 79.3
+     },
+     {
+      "x": 167.2,
+      "y": 67.9
+     },
+     {
+      "x": 177.4,
+      "y": 72.8
+     },
+     {
+      "x": 159.9,
+      "y": 47.5
+     },
+     {
+      "x": 175.2,
+      "y": 70.8
+     },
+     {
+      "x": 164.8,
+      "y": 50.7
+     },
+     {
+      "x": 178.4,
+      "y": 77.6
+     },
+     {
+      "x": 166.3,
+      "y": 67.6
+     },
+     {
+      "x": 191.5,
+      "y": 83.1
+     },
+     {
+      "x": 185.6,
+      "y": 82.2
+     },
+     {
+      "x": 183.7,
+      "y": 75.3
+     },
+     {
+      "x": 174.2,
+      "y": 67.2
+     },
+     {
+      "x": 188.2,
+      "y": 78.1
+     },
+     {
+      "x": 177.5,
+      "y": 76.3
+     },
+     {
+      "x": 175.2,
+      "y": 70.4
+     },
+     {
+      "x": 176.2,
+      "y": 78.5
+     },
+     {
+      "x": 169.2,
+      "y": 64.2
+     },
+     {
+      "x": 172.5,
+      "y": 79.7
+     },
+     {
+      "x": 157.2,
+      "y": 59.3
+     },
+     {
+      "x": 179.0,
+      "y": 79.1
+     },
+     {
+      "x": 162.3,
+      "y": 70.0
+     },
+     {
+      "x": 179.7,
+      "y": 71.7
+     },
+     {
+      "x": 169.3,
+      "y": 76.2
+     },
+     {
+      "x": 162.6,
+      "y": 57.9
+     },
+     {
+      "x": 169.8,
+      "y": 58.7
+     },
+     {
+      "x": 164.9,
+      "y": 68.8
+     },
+     {
+      "x": 172.2,
+      "y": 76.0
+     },
+     {
+      "x": 169.4,
+      "y": 48.8
+     },
+     {
+      "x": 186.1,
+      "y": 84.2
+     },
+     {
+      "x": 178.9,
+      "y": 80.0
+     },
+     {
+      "x": 187.5,
+      "y": 86.6
+     },
+     {
+      "x": 171.8,
+      "y": 58.6
+     },
+     {
+      "x": 173.5,
+      "y": 71.9
+     },
+     {
+      "x": 177.3,
+      "y": 72.8
+     },
+     {
+      "x": 175.3,
+      "y": 80.4
+     },
+     {
+      "x": 167.6,
+      "y": 68.2
+     },
+     {
+      "x": 168.4,
+      "y": 44.5
+     },
+     {
+      "x": 171.6,
+      "y": 63.7
+     },
+     {
+      "x": 176.1,
+      "y": 71.7
+     },
+     {
+      "x": 197.7,
+      "y": 99.7
+     },
+     {
+      "x": 173.9,
+      "y": 75.6
+     },
+     {
+      "x": 156.5,
+      "y": 55.2
+     },
+     {
+      "x": 180.8,
+      "y": 80.4
+     },
+     {
+      "x": 170.3,
+      "y": 45.7
+     },
+     {
+      "x": 170.4,
+      "y": 67.4
+     },
+     {
+      "x": 167.3,
+      "y": 72.5
+     },
+     {
+      "x": 153.7,
+      "y": 53.1
+     },
+     {
+      "x": 178.1,
+      "y": 89.3
+     },
+     {
+      "x": 170.8,
+      "y": 60.6
+     },
+     {
+      "x": 179.8,
+      "y": 79.5
+     },
+     {
+      "x": 188.9,
+      "y": 86.4
+     },
+     {
+      "x": 165.2,
+      "y": 63.6
+     },
+     {
+      "x": 164.9,
+      "y": 58.0
+     },
+     {
+      "x": 174.4,
+      "y": 65.9
+     },
+     {
+      "x": 180.4,
+      "y": 84.7
+     },
+     {
+      "x": 169.0,
+      "y": 63.3
+     },
+     {
+      "x": 166.4,
+      "y": 60.6
+     },
+     {
+      "x": 180.5,
+      "y": 82.5
+     },
+     {
+      "x": 147.6,
+      "y": 52.2
+     },
+     {
+      "x": 173.5,
+      "y": 56.8
+     },
+     {
+      "x": 172.4,
+      "y": 70.3
+     },
+     {
+      "x": 149.9,
+      "y": 46.7
+     },
+     {
+      "x": 171.2,
+      "y": 71.6
+     },
+     {
+      "x": 166.0,
+      "y": 74.5
+     },
+     {
+      "x": 171.5,
+      "y": 66.1
+     },
+     {
+      "x": 160.9,
+      "y": 50.5
+     },
+     {
+      "x": 175.8,
+      "y": 79.5
+     },
+     {
+      "x": 165.1,
+      "y": 57.7
+     },
+     {
+      "x": 162.5,
+      "y": 64.7
+     },
+     {
+      "x": 155.9,
+      "y": 59.9
+     },
+     {
+      "x": 167.2,
+      "y": 69.8
+     },
+     {
+      "x": 178.7,
+      "y": 73.0
+     },
+     {
+      "x": 170.7,
+      "y": 74.3
+     },
+     {
+      "x": 173.3,
+      "y": 57.6
+     },
+     {
+      "x": 177.6,
+      "y": 84.7
+     },
+     {
+      "x": 177.2,
+      "y": 74.8
+     },
+     {
+      "x": 187.7,
+      "y": 84.9
+     },
+     {
+      "x": 171.4,
+      "y": 68.9
+     },
+     {
+      "x": 167.6,
+      "y": 60.5
+     },
+     {
+      "x": 194.6,
+      "y": 96.5
+     },
+     {
+      "x": 170.5,
+      "y": 71.2
+     },
+     {
+      "x": 172.7,
+      "y": 72.3
+     },
+     {
+      "x": 170.8,
+      "y": 66.7
+     },
+     {
+      "x": 160.4,
+      "y": 69.8
+     },
+     {
+      "x": 160.3,
+      "y": 54.0
+     },
+     {
+      "x": 169.6,
+      "y": 71.1
+     },
+     {
+      "x": 173.1,
+      "y": 66.3
+     },
+     {
+      "x": 168.0,
+      "y": 76.0
+     },
+     {
+      "x": 165.3,
+      "y": 67.1
+     },
+     {
+      "x": 150.7,
+      "y": 48.0
+     },
+     {
+      "x": 171.2,
+      "y": 66.1
+     },
+     {
+      "x": 162.0,
+      "y": 68.2
+     },
+     {
+      "x": 164.9,
+      "y": 62.1
+     },
+     {
+      "x": 176.9,
+      "y": 69.4
+     },
+     {
+      "x": 173.4,
+      "y": 82.1
+     },
+     {
+      "x": 171.9,
+      "y": 71.3
+     },
+     {
+      "x": 172.7,
+      "y": 63.2
+     },
+     {
+      "x": 167.3,
+      "y": 77.2
+     },
+     {
+      "x": 177.4,
+      "y": 76.8
+     },
+     {
+      "x": 179.0,
+      "y": 64.5
+     },
+     {
+      "x": 171.3,
+      "y": 77.6
+     },
+     {
+      "x": 188.2,
+      "y": 79.9
+     },
+     {
+      "x": 175.6,
+      "y": 71.5
+     },
+     {
+      "x": 173.0,
+      "y": 85.0
+     },
+     {
+      "x": 177.0,
+      "y": 82.2
+     },
+     {
+      "x": 170.3,
+      "y": 60.1
+     },
+     {
+      "x": 174.9,
+      "y": 77.5
+     },
+     {
+      "x": 169.9,
+      "y": 77.0
+     },
+     {
+      "x": 183.5,
+      "y": 91.0
+     },
+     {
+      "x": 172.2,
+      "y": 54.6
+     },
+     {
+      "x": 185.8,
+      "y": 83.6
+     },
+     {
+      "x": 184.4,
+      "y": 76.9
+     },
+     {
+      "x": 180.0,
+      "y": 75.7
+     },
+     {
+      "x": 178.6,
+      "y": 70.8
+     },
+     {
+      "x": 180.4,
+      "y": 80.3
+     },
+     {
+      "x": 166.7,
+      "y": 64.6
+     },
+     {
+      "x": 176.2,
+      "y": 85.0
+     },
+     {
+      "x": 169.7,
+      "y": 63.6
+     },
+     {
+      "x": 169.6,
+      "y": 61.8
+     },
+     {
+      "x": 187.1,
+      "y": 84.0
+     },
+     {
+      "x": 167.9,
+      "y": 74.1
+     },
+     {
+      "x": 181.5,
+      "y": 76.6
+     },
+     {
+      "x": 186.0,
+      "y": 79.3
+     },
+     {
+      "x": 174.3,
+      "y": 70.1
+     },
+     {
+      "x": 161.5,
+      "y": 58.2
+     },
+     {
+      "x": 173.1,
+      "y": 58.0
+     },
+     {
+      "x": 159.3,
+      "y": 58.3
+     },
+     {
+      "x": 165.5,
+      "y": 56.6
+     },
+     {
+      "x": 172.2,
+      "y": 67.6
+     },
+     {
+      "x": 168.7,
+      "y": 61.0
+     },
+     {
+      "x": 169.0,
+      "y": 77.3
+     },
+     {
+      "x": 177.7,
+      "y": 67.0
+     },
+     {
+      "x": 160.7,
+      "y": 63.5
+     },
+     {
+      "x": 163.6,
+      "y": 62.4
+     },
+     {
+      "x": 171.3,
+      "y": 73.5
+     },
+     {
+      "x": 169.1,
+      "y": 61.4
+     },
+     {
+      "x": 163.0,
+      "y": 59.6
+     },
+     {
+      "x": 183.3,
+      "y": 71.3
+     },
+     {
+      "x": 164.8,
+      "y": 72.7
+     },
+     {
+      "x": 158.7,
+      "y": 58.2
+     },
+     {
+      "x": 165.9,
+      "y": 65.7
+     },
+     {
+      "x": 184.1,
+      "y": 85.4
+     },
+     {
+      "x": 173.2,
+      "y": 65.9
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "binWidth": 18
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.dot(data,Plot.hexbin({r:\"count\"},{x:\"x\",y:\"y\",binWidth:18,fill:\"#52879a\"}))]})"
    },
    "family": "hexbin",
@@ -26247,21 +29831,24 @@
     "recipeStatus": "not-authored"
    },
    "input": {
-    "constraints": [
-     "Coordinates share fixed comparable scale domains for comparison.",
-     "Counts are per screen-space hexbin; do not infer real-world area density."
-    ],
+    "constraints": [],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+      "xUnit": {
+       "description": "What x measures, with its unit.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "yUnit": {
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "unit"
+      "xUnit",
+      "yUnit"
      ],
      "type": "object"
     },
@@ -26270,11 +29857,11 @@
       "additionalProperties": false,
       "properties": {
        "x": {
-        "description": "Independent quantitative value",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Dependent quantitative value",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -26287,22 +29874,22 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit screen-space bin count transform; binWidth and extent must be fixed for comparison.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
       "name": "x",
       "required": true,
       "scale": "quantitative",
-      "unit": "unit"
+      "unit": "xUnit"
      },
      {
       "kind": "measure",
       "name": "y",
       "required": true,
       "scale": "quantitative",
-      "unit": "unit"
+      "unit": "yUnit"
      }
     ],
     "sourceShape": "List<Record>"
@@ -26332,28 +29919,41 @@
      "binWidth"
     ],
     "presentation": {
+     "grid": "grid",
      "height": "height",
+     "labels": "showLabels",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "binWidth": {
-       "default": 18,
-       "description": "binWidth; numeric drawing or estimator setting.",
-       "exclusiveMinimum": 0,
+       "default": 32,
+       "description": "The distance between two hexagons, in points of the drawing.",
+       "maximum": 512,
+       "minimum": 4,
        "type": "number"
+      },
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLabels": {
+       "default": true,
+       "description": "Write the count into every hexagon.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -26361,7 +29961,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "sample-populations/hexbin/hexbin-size",
@@ -26374,12 +29974,11 @@
      "Aggregate nearby points and show the magnitude of the resulting local counts."
     ],
     "relations": [
-     "spatial binning",
-     "count",
-     "symbol area"
+     "One row is one observation; equal ones count separately.",
+     "The area of a hexagon is the number of observations it stands for on the drawing."
     ]
    },
-   "sourcePath": "catalog/specimens/records/hexbin/hexbin-size.yaml",
+   "sourcePath": "catalog/portfolio/contracts/hexbin-size.yaml",
    "status": "draft"
   },
   {
@@ -29792,44 +33391,132 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "model": "ordinary least squares",
-     "xUnit": "seconds",
-     "yUnit": "score"
+     "xUnit": "temperature in °C",
+     "yUnit": "ice creams sold"
     },
     "data": [
      {
-      "x": 0,
-      "y": 2
-     },
-     {
-      "x": 1,
-      "y": 4
-     },
-     {
       "x": 2,
-      "y": 3
+      "y": 21.3
      },
      {
       "x": 3,
-      "y": 7
+      "y": 29.7
      },
      {
       "x": 4,
-      "y": 8
+      "y": 21.3
      },
      {
       "x": 5,
-      "y": 7
+      "y": 32.3
+     },
+     {
+      "x": 6,
+      "y": 25.2
+     },
+     {
+      "x": 7,
+      "y": 31.1
+     },
+     {
+      "x": 8,
+      "y": 53.3
+     },
+     {
+      "x": 9,
+      "y": 34.9
+     },
+     {
+      "x": 10,
+      "y": 28.6
+     },
+     {
+      "x": 11,
+      "y": 39.2
+     },
+     {
+      "x": 12,
+      "y": 29.7
+     },
+     {
+      "x": 13,
+      "y": 32.0
+     },
+     {
+      "x": 14,
+      "y": 49.0
+     },
+     {
+      "x": 15,
+      "y": 33.1
+     },
+     {
+      "x": 16,
+      "y": 43.5
+     },
+     {
+      "x": 17,
+      "y": 48.7
+     },
+     {
+      "x": 18,
+      "y": 44.6
+     },
+     {
+      "x": 19,
+      "y": 55.6
+     },
+     {
+      "x": 20,
+      "y": 54.7
+     },
+     {
+      "x": 21,
+      "y": 45.7
+     },
+     {
+      "x": 22,
+      "y": 54.1
+     },
+     {
+      "x": 23,
+      "y": 55.1
+     },
+     {
+      "x": 24,
+      "y": 69.2
+     },
+     {
+      "x": 25,
+      "y": 71.5
+     },
+     {
+      "x": 26,
+      "y": 57.2
+     },
+     {
+      "x": 27,
+      "y": 73.5
+     },
+     {
+      "x": 28,
+      "y": 75.0
+     },
+     {
+      "x": 29,
+      "y": 72.0
+     },
+     {
+      "x": 30,
+      "y": 76.0
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "confidenceLevel": 0.95
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.dot(data,{x:\"x\",y:\"y\",fill:\"#648998\"}),Plot.linearRegressionY(data,{x:\"x\",y:\"y\",ci:0.95,stroke:\"#21697e\"})]})"
    },
    "family": "regression",
@@ -29844,32 +33531,25 @@
    },
    "input": {
     "constraints": [
-     "At least three independent samples with distinct predictor values, compatible units.",
-     "Confidence band concerns fitted mean under a specified model; not a prediction interval or causal result."
+     "At least three observations have at least two different values of x."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "model": {
-       "description": "Explicit model identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "xUnit",
-      "yUnit",
-      "model"
+      "yUnit"
      ],
      "type": "object"
     },
@@ -29878,11 +33558,11 @@
       "additionalProperties": false,
       "properties": {
        "x": {
-        "description": "Predictor",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Response",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -29895,8 +33575,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit linear model and confidence level; statistical qualification deferred.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -29947,6 +33627,7 @@
      "confidenceLevel"
     ],
     "presentation": {
+     "grid": "grid",
      "height": "height",
      "width": "width"
     },
@@ -29955,21 +33636,26 @@
      "properties": {
       "confidenceLevel": {
        "default": 0.95,
-       "description": "confidenceLevel; numeric drawing or estimator setting.",
-       "maximum": 1,
-       "minimum": 0,
+       "description": "The confidence of the band around the line.",
+       "exclusiveMaximum": 1,
+       "exclusiveMinimum": 0,
        "type": "number"
+      },
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
       },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -29977,7 +33663,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "multivariate-observations/regression/regression-interval-scatter",
@@ -29990,12 +33676,12 @@
      "Compare observations with a fitted trend and the uncertainty of its expected response."
     ],
     "relations": [
-     "association",
-     "fitted relationship",
-     "estimator confidence"
+     "One row is one observation; equal ones count separately.",
+     "The line is an ordinary least squares fit; the band is about the mean, not about single observations.",
+     "The line describes an association, not a cause."
     ]
    },
-   "sourcePath": "catalog/specimens/records/regression/regression-interval-scatter.yaml",
+   "sourcePath": "catalog/portfolio/contracts/regression-interval-scatter.yaml",
    "status": "draft"
   },
   {
@@ -30014,39 +33700,226 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "xUnit": "index",
-     "yUnit": "score"
+     "xUnit": "price in €",
+     "yUnit": "sales per day"
     },
     "data": [
      {
-      "group": "A",
-      "x": 1,
-      "y": 4
+      "group": "Small",
+      "x": 5.3,
+      "y": 34.3
      },
      {
-      "group": "A",
-      "x": 2,
-      "y": 3
+      "group": "Small",
+      "x": 7.3,
+      "y": 35.8
      },
      {
-      "group": "B",
-      "x": 5,
-      "y": 9
+      "group": "Small",
+      "x": 9.7,
+      "y": 28.8
      },
      {
-      "group": "B",
-      "x": 6,
-      "y": 8
+      "group": "Small",
+      "x": 6.6,
+      "y": 37.0
+     },
+     {
+      "group": "Small",
+      "x": 12.6,
+      "y": 24.8
+     },
+     {
+      "group": "Small",
+      "x": 13.3,
+      "y": 26.6
+     },
+     {
+      "group": "Small",
+      "x": 3.6,
+      "y": 35.7
+     },
+     {
+      "group": "Small",
+      "x": 5.9,
+      "y": 35.6
+     },
+     {
+      "group": "Small",
+      "x": 4.4,
+      "y": 35.1
+     },
+     {
+      "group": "Small",
+      "x": 10.7,
+      "y": 23.3
+     },
+     {
+      "group": "Small",
+      "x": 3.7,
+      "y": 33.7
+     },
+     {
+      "group": "Small",
+      "x": 8.6,
+      "y": 33.9
+     },
+     {
+      "group": "Small",
+      "x": 7.2,
+      "y": 28.6
+     },
+     {
+      "group": "Small",
+      "x": 5.7,
+      "y": 34.0
+     },
+     {
+      "group": "Medium",
+      "x": 18.9,
+      "y": 42.2
+     },
+     {
+      "group": "Medium",
+      "x": 18.9,
+      "y": 39.6
+     },
+     {
+      "group": "Medium",
+      "x": 14.2,
+      "y": 45.0
+     },
+     {
+      "group": "Medium",
+      "x": 18.6,
+      "y": 42.2
+     },
+     {
+      "group": "Medium",
+      "x": 13.7,
+      "y": 47.0
+     },
+     {
+      "group": "Medium",
+      "x": 15.1,
+      "y": 50.3
+     },
+     {
+      "group": "Medium",
+      "x": 9.9,
+      "y": 47.6
+     },
+     {
+      "group": "Medium",
+      "x": 17.1,
+      "y": 40.8
+     },
+     {
+      "group": "Medium",
+      "x": 10.1,
+      "y": 50.8
+     },
+     {
+      "group": "Medium",
+      "x": 19.7,
+      "y": 43.4
+     },
+     {
+      "group": "Medium",
+      "x": 12.2,
+      "y": 46.6
+     },
+     {
+      "group": "Medium",
+      "x": 18.1,
+      "y": 40.9
+     },
+     {
+      "group": "Medium",
+      "x": 17.2,
+      "y": 42.5
+     },
+     {
+      "group": "Medium",
+      "x": 17.1,
+      "y": 43.7
+     },
+     {
+      "group": "Large",
+      "x": 29.1,
+      "y": 56.4
+     },
+     {
+      "group": "Large",
+      "x": 24.3,
+      "y": 56.7
+     },
+     {
+      "group": "Large",
+      "x": 24.7,
+      "y": 64.8
+     },
+     {
+      "group": "Large",
+      "x": 23.7,
+      "y": 65.7
+     },
+     {
+      "group": "Large",
+      "x": 22.2,
+      "y": 61.1
+     },
+     {
+      "group": "Large",
+      "x": 20.1,
+      "y": 64.3
+     },
+     {
+      "group": "Large",
+      "x": 27.4,
+      "y": 53.7
+     },
+     {
+      "group": "Large",
+      "x": 22.8,
+      "y": 60.3
+     },
+     {
+      "group": "Large",
+      "x": 25.7,
+      "y": 53.6
+     },
+     {
+      "group": "Large",
+      "x": 25.3,
+      "y": 59.1
+     },
+     {
+      "group": "Large",
+      "x": 25.3,
+      "y": 55.8
+     },
+     {
+      "group": "Large",
+      "x": 24.0,
+      "y": 55.9
+     },
+     {
+      "group": "Large",
+      "x": 24.5,
+      "y": 56.9
+     },
+     {
+      "group": "Large",
+      "x": 26.3,
+      "y": 59.0
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values."
     ],
-    "parameters": {
-     "showRegression": true
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({marks: [Plot.dot(data,{x:\"x\",y:\"y\",stroke:\"group\"}),Plot.linearRegressionY(data,{x:\"x\",y:\"y\",stroke:\"group\",ci:0})]})"
    },
    "family": "regression",
@@ -30061,19 +33934,18 @@
    },
    "input": {
     "constraints": [
-     "At least two distinct predictor values in each fitted group.",
-     "Fit describes association, not causality."
+     "Every group has at least two different values of x."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "xUnit": {
-       "description": "Explicit xUnit identity; not inferred from labels or values.",
+       "description": "What x measures, with its unit.",
        "minLength": 1,
        "type": "string"
       },
       "yUnit": {
-       "description": "Explicit yUnit identity; not inferred from labels or values.",
+       "description": "What y measures, with its unit.",
        "minLength": 1,
        "type": "string"
       }
@@ -30089,16 +33961,16 @@
       "additionalProperties": false,
       "properties": {
        "group": {
-        "description": "Stratum",
+        "description": "The group it belongs to.",
         "minLength": 1,
         "type": "string"
        },
        "x": {
-        "description": "Predictor",
+        "description": "The horizontal position.",
         "type": "number"
        },
        "y": {
-        "description": "Response",
+        "description": "The vertical position.",
         "type": "number"
        }
       },
@@ -30112,8 +33984,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Linear regression is an explicit estimator, not a generic inference; confirm confidence and grouping policy.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -30161,28 +34033,40 @@
    "parameters": {
     "options": [],
     "presentation": {
+     "grid": "grid",
      "height": "height",
+     "legend": "showLegend",
      "regression": "showRegression",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "grid": {
+       "default": true,
+       "description": "Draw grid lines.",
+       "type": "boolean"
+      },
       "height": {
        "default": 360,
-       "description": "Plot outer height in pixels.",
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "showRegression": {
        "default": true,
-       "description": "showRegression; presentation option.",
+       "description": "Draw a line fitted to each group.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -30190,7 +34074,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "multivariate-observations/regression/stratified-regression",
@@ -30203,12 +34087,12 @@
      "Contrast fitted associations across subgroups and detect aggregation effects."
     ],
     "relations": [
-     "association",
-     "conditional trend",
-     "group"
+     "One row is one observation; equal ones count separately.",
+     "A line is an ordinary least squares fit to one group.",
+     "The lines describe associations, not causes."
     ]
    },
-   "sourcePath": "catalog/specimens/records/regression/stratified-regression.yaml",
+   "sourcePath": "catalog/portfolio/contracts/stratified-regression.yaml",
    "status": "draft"
   },
   {
@@ -32695,35 +36579,110 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "leafUnit": "1",
-     "radix": "10"
+     "leafUnit": 1,
+     "unit": "cm of snow"
     },
     "data": [
      {
       "leaf": 2,
-      "stem": 1
+      "stem": 11
+     },
+     {
+      "leaf": 8,
+      "stem": 11
+     },
+     {
+      "leaf": 1,
+      "stem": 12
      },
      {
       "leaf": 4,
-      "stem": 1
+      "stem": 12
      },
      {
       "leaf": 4,
-      "stem": 1
+      "stem": 12
+     },
+     {
+      "leaf": 7,
+      "stem": 12
+     },
+     {
+      "leaf": 9,
+      "stem": 12
      },
      {
       "leaf": 0,
-      "stem": 2
+      "stem": 13
+     },
+     {
+      "leaf": 1,
+      "stem": 13
+     },
+     {
+      "leaf": 3,
+      "stem": 13
+     },
+     {
+      "leaf": 3,
+      "stem": 13
      },
      {
       "leaf": 5,
-      "stem": 2
+      "stem": 13
+     },
+     {
+      "leaf": 6,
+      "stem": 13
+     },
+     {
+      "leaf": 8,
+      "stem": 13
+     },
+     {
+      "leaf": 0,
+      "stem": 14
+     },
+     {
+      "leaf": 1,
+      "stem": 14
+     },
+     {
+      "leaf": 2,
+      "stem": 14
+     },
+     {
+      "leaf": 2,
+      "stem": 14
+     },
+     {
+      "leaf": 5,
+      "stem": 14
+     },
+     {
+      "leaf": 9,
+      "stem": 14
+     },
+     {
+      "leaf": 1,
+      "stem": 15
+     },
+     {
+      "leaf": 3,
+      "stem": 15
+     },
+     {
+      "leaf": 6,
+      "stem": 15
+     },
+     {
+      "leaf": 7,
+      "stem": 16
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-review-r2b.tsv for source evidence."
+     "Illustrative values."
     ],
     "parameters": {},
     "plotCode": "const ordered=data.slice().sort((a,b)=>a.stem-b.stem||a.leaf-b.leaf);const counts=new Map();const items=ordered.map(d=>({...d,index:(counts.set(d.stem,(counts.get(d.stem)||0)+1),counts.get(d.stem))}));\nPlot.plot({x:{axis:null},y:{type:\"band\",reverse:true},marks:[Plot.text(items,{x:\"index\",y:\"stem\",text:\"leaf\",fontFamily:\"monospace\"})]})"
@@ -32740,26 +36699,25 @@
    },
    "input": {
     "constraints": [
-     "One row per observation; retain repeated leaves; decimal base 10 in this draft.",
-     "Stem and leaf represent stem*10+leaf times declared leaf unit; signed samples are out of scope."
+     "At most 100 stems lie between the first and the last."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "leafUnit": {
-       "description": "Declared leafUnit",
-       "minLength": 1,
-       "type": "string"
+       "description": "What one leaf is worth: 1 for whole numbers, 0.1 for tenths.",
+       "exclusiveMinimum": 0,
+       "type": "number"
       },
-      "radix": {
-       "description": "Declared radix",
+      "unit": {
+       "description": "What is measured, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "leafUnit",
-      "radix"
+      "unit",
+      "leafUnit"
      ],
      "type": "object"
     },
@@ -32768,13 +36726,14 @@
       "additionalProperties": false,
       "properties": {
        "leaf": {
-        "description": "Decimal leaf digit",
+        "description": "The last digit.",
         "maximum": 9,
         "minimum": 0,
         "type": "integer"
        },
        "stem": {
-        "description": "Nonnegative integer stem",
+        "description": "All digits but the last.",
+        "maximum": 1000000,
         "minimum": 0,
         "type": "integer"
        }
@@ -32788,8 +36747,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Caller provides normalized role data.",
-    "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -32832,12 +36791,14 @@
      "properties": {
       "height": {
        "default": 360,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -32845,7 +36806,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "sample-populations/stem-and-leaf/stem-and-leaf",
@@ -32858,12 +36819,11 @@
      "Preserve exact observed values while revealing a numeric distribution."
     ],
     "relations": [
-     "numeric stem",
-     "digit leaf",
-     "frequency"
+     "One row is one observation: ten times the stem plus the leaf, times the worth of a leaf.",
+     "A stem without leaves stays visible, because the gap belongs to the distribution."
     ]
    },
-   "sourcePath": "catalog/specimens/records/stem-and-leaf/stem-and-leaf.yaml",
+   "sourcePath": "catalog/portfolio/contracts/stem-and-leaf.yaml",
    "status": "draft"
   },
   {
@@ -33107,44 +37067,336 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "framePolicy": "one selected frame",
-     "model": "declared independent draws",
-     "unit": "synthetic outcome"
+     "model": "simulated bus rides",
+     "unit": "arrival in minutes"
     },
     "data": [
      {
       "frame": 0,
-      "value": 1
+      "value": 20.2
      },
      {
       "frame": 0,
-      "value": 1.1
+      "value": 18.5
      },
      {
       "frame": 0,
-      "value": 3
+      "value": 23.1
+     },
+     {
+      "frame": 0,
+      "value": 21.1
+     },
+     {
+      "frame": 0,
+      "value": 18.1
+     },
+     {
+      "frame": 0,
+      "value": 19.6
+     },
+     {
+      "frame": 0,
+      "value": 20.6
+     },
+     {
+      "frame": 0,
+      "value": 23.2
+     },
+     {
+      "frame": 0,
+      "value": 19.7
+     },
+     {
+      "frame": 0,
+      "value": 16.5
+     },
+     {
+      "frame": 0,
+      "value": 15.8
+     },
+     {
+      "frame": 0,
+      "value": 21.6
+     },
+     {
+      "frame": 0,
+      "value": 21.8
+     },
+     {
+      "frame": 0,
+      "value": 22.6
+     },
+     {
+      "frame": 0,
+      "value": 22.1
+     },
+     {
+      "frame": 0,
+      "value": 24.7
+     },
+     {
+      "frame": 0,
+      "value": 21.1
+     },
+     {
+      "frame": 0,
+      "value": 21.9
+     },
+     {
+      "frame": 0,
+      "value": 17.3
+     },
+     {
+      "frame": 0,
+      "value": 23.0
      },
      {
       "frame": 1,
-      "value": 2
+      "value": 20.2
      },
      {
       "frame": 1,
-      "value": 2.1
+      "value": 19.6
      },
      {
       "frame": 1,
-      "value": 4
+      "value": 19.4
+     },
+     {
+      "frame": 1,
+      "value": 19.5
+     },
+     {
+      "frame": 1,
+      "value": 23.0
+     },
+     {
+      "frame": 1,
+      "value": 19.0
+     },
+     {
+      "frame": 1,
+      "value": 23.0
+     },
+     {
+      "frame": 1,
+      "value": 23.9
+     },
+     {
+      "frame": 1,
+      "value": 16.7
+     },
+     {
+      "frame": 1,
+      "value": 22.3
+     },
+     {
+      "frame": 1,
+      "value": 17.4
+     },
+     {
+      "frame": 1,
+      "value": 21.9
+     },
+     {
+      "frame": 1,
+      "value": 29.0
+     },
+     {
+      "frame": 1,
+      "value": 23.3
+     },
+     {
+      "frame": 1,
+      "value": 20.0
+     },
+     {
+      "frame": 1,
+      "value": 18.3
+     },
+     {
+      "frame": 1,
+      "value": 21.1
+     },
+     {
+      "frame": 1,
+      "value": 20.6
+     },
+     {
+      "frame": 1,
+      "value": 18.4
+     },
+     {
+      "frame": 1,
+      "value": 20.2
+     },
+     {
+      "frame": 2,
+      "value": 18.3
+     },
+     {
+      "frame": 2,
+      "value": 17.1
+     },
+     {
+      "frame": 2,
+      "value": 20.2
+     },
+     {
+      "frame": 2,
+      "value": 21.9
+     },
+     {
+      "frame": 2,
+      "value": 20.0
+     },
+     {
+      "frame": 2,
+      "value": 14.7
+     },
+     {
+      "frame": 2,
+      "value": 20.0
+     },
+     {
+      "frame": 2,
+      "value": 15.8
+     },
+     {
+      "frame": 2,
+      "value": 17.1
+     },
+     {
+      "frame": 2,
+      "value": 20.4
+     },
+     {
+      "frame": 2,
+      "value": 19.8
+     },
+     {
+      "frame": 2,
+      "value": 21.2
+     },
+     {
+      "frame": 2,
+      "value": 17.6
+     },
+     {
+      "frame": 2,
+      "value": 18.8
+     },
+     {
+      "frame": 2,
+      "value": 21.2
+     },
+     {
+      "frame": 2,
+      "value": 18.2
+     },
+     {
+      "frame": 2,
+      "value": 14.4
+     },
+     {
+      "frame": 2,
+      "value": 18.4
+     },
+     {
+      "frame": 2,
+      "value": 20.7
+     },
+     {
+      "frame": 2,
+      "value": 21.1
+     },
+     {
+      "frame": 3,
+      "value": 20.9
+     },
+     {
+      "frame": 3,
+      "value": 16.3
+     },
+     {
+      "frame": 3,
+      "value": 23.6
+     },
+     {
+      "frame": 3,
+      "value": 24.7
+     },
+     {
+      "frame": 3,
+      "value": 22.3
+     },
+     {
+      "frame": 3,
+      "value": 18.8
+     },
+     {
+      "frame": 3,
+      "value": 15.8
+     },
+     {
+      "frame": 3,
+      "value": 19.4
+     },
+     {
+      "frame": 3,
+      "value": 18.6
+     },
+     {
+      "frame": 3,
+      "value": 18.2
+     },
+     {
+      "frame": 3,
+      "value": 18.6
+     },
+     {
+      "frame": 3,
+      "value": 25.0
+     },
+     {
+      "frame": 3,
+      "value": 22.7
+     },
+     {
+      "frame": 3,
+      "value": 27.7
+     },
+     {
+      "frame": 3,
+      "value": 18.9
+     },
+     {
+      "frame": 3,
+      "value": 18.9
+     },
+     {
+      "frame": 3,
+      "value": 15.7
+     },
+     {
+      "frame": 3,
+      "value": 21.5
+     },
+     {
+      "frame": 3,
+      "value": 18.5
+     },
+     {
+      "frame": 3,
+      "value": 16.8
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-review-r2b.tsv for source evidence."
+     "Illustrative values."
     ],
-    "parameters": {
-     "frameIndex": 0
-    },
+    "parameters": {},
     "plotCode": "const selected=data.filter(d=>d.frame===0);Plot.plot({x:{domain:[0,5]},marks:[Plot.dotX(selected,Plot.dodgeY({x:\"value\",r:5,fill:\"#297b89\"}))]})"
    },
    "family": "uncertainty-frame",
@@ -33159,32 +37411,26 @@
    },
    "input": {
     "constraints": [
-     "Each frame has the same declared sample size and population/model.",
-     "Only compare frames from equivalent model; reproducibility and static accessible frame alternatives needed."
+     "Every frame has the same number of outcomes.",
+     "The chosen frame exists."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "framePolicy": {
-       "description": "Declared framePolicy",
-       "minLength": 1,
-       "type": "string"
-      },
       "model": {
-       "description": "Declared model",
+       "description": "What the outcomes are drawn from.",
        "minLength": 1,
        "type": "string"
       },
       "unit": {
-       "description": "Declared unit",
+       "description": "What is simulated, with its unit.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "unit",
-      "model",
-      "framePolicy"
+      "model"
      ],
      "type": "object"
     },
@@ -33193,12 +37439,12 @@
       "additionalProperties": false,
       "properties": {
        "frame": {
-        "description": "Sample realization index",
+        "description": "Which draw of the whole sample.",
         "minimum": 0,
         "type": "integer"
        },
        "value": {
-        "description": "One simulated outcome",
+        "description": "A simulated outcome.",
         "type": "number"
        }
       },
@@ -33211,8 +37457,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Caller prepares plausible outcome samples; host owns animation, reduced motion and accessible static alternatives. Sketch renders one frame only.",
-    "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
+    "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -33251,24 +37497,34 @@
     ],
     "presentation": {
      "height": "height",
+     "radius": "radius",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "frameIndex": {
-       "default": 0,
+       "description": "The frame to draw; the first one when left out.",
        "minimum": 0,
-       "type": "number"
+       "type": "integer"
       },
       "height": {
        "default": 360,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "radius": {
+       "default": 5,
+       "description": "The radius of a dot, in points.",
+       "exclusiveMinimum": 0,
+       "maximum": 64,
+       "type": "number"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -33276,7 +37532,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm",
@@ -33289,12 +37545,11 @@
      "Show plausible repeated outcome samples rather than a single deterministic uncertainty band."
     ],
     "relations": [
-     "outcome sample",
-     "frame identity",
-     "uncertainty"
+     "One row is one simulated outcome.",
+     "A frame is one plausible sample; the scale is the same for all frames, so that they can be shown in turn."
     ]
    },
-   "sourcePath": "catalog/specimens/records/uncertainty-frame/hypothetical-outcome-swarm.yaml",
+   "sourcePath": "catalog/portfolio/contracts/hypothetical-outcome-swarm.yaml",
    "status": "draft"
   },
   {

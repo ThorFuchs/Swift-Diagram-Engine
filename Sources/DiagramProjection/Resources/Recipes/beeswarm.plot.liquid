@@ -1,0 +1,35 @@
+{%- comment -%}
+sample-populations/density/beeswarm → Observable Plot (Swift-Plot specification).
+One dot per observation, moved up or down until it hides none; one row per group, in order of appearance.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign all = data | map: "value" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign groups = data | map: "group" | uniq -%}
+{%- comment -%} Plot doesn't measure labels, so the left margin follows the longest one: 0.7 em per character and
+12 px for the tick, at least 40 px and at most half the width. {%- endcomment -%}
+{%- assign longest = 0 -%}
+{%- for label in groups -%}
+  {%- assign longest = label | size | at_least: longest -%}
+{%- endfor -%}
+{%- assign widest = parameters.width | divided_by: 2 | at_least: 40 -%}
+{%- assign marginLeft = longest | times: style.fontSize | times: 0.7 | plus: 12 | ceil | at_least: 40 | at_most: widest -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 16, "marginBottom": 40, "marginRight": 24, "marginLeft": {{ marginLeft }},
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.unit | to_json }}{% if xFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "fy": {"domain": {{ groups | to_json }}, "label": null, "axis": "left"},
+  "marks": [
+    {"mark": "dot", "data": {{ data | to_json }}, "transform": {"dodgeY": {"anchor": "middle", "padding": 1}},
+     "options": {"x": "value", "fy": "group", "r": {{ parameters.radius }}, "fill": {{ accent | to_json }}}}
+  ]
+}

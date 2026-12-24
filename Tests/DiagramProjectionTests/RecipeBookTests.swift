@@ -111,6 +111,26 @@ private let shared = Result { try Projector.bundled() }
         "region-choropleth": ["plot"],
     ]
 
+    /// Observations and samples in a plane, drawn by Observable Plot.
+    static let sampleRecipes: [String: [String]] = [
+        "beeswarm": ["plot"],
+        "bivariate-density-contours": ["plot"],
+        "bivariate-hexbin": ["plot"],
+        "delaunay-neighborhood": ["plot"],
+        "folded-horizon-series": ["plot"],
+        "grouped-hexbin-overlap": ["plot"],
+        "hexbin-count": ["plot"],
+        "hexbin-size": ["plot"],
+        "hypothetical-outcome-swarm": ["plot"],
+        "planar-voronoi": ["plot"],
+        "regression-interval-scatter": ["plot"],
+        "sampled-contours": ["plot"],
+        "stem-and-leaf": ["plot"],
+        "stratified-regression": ["plot"],
+        "weighted-density-contours": ["plot"],
+        "wiggle-streamgraph": ["plot"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -134,7 +154,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }

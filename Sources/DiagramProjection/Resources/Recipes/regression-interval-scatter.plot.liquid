@@ -1,0 +1,34 @@
+{%- comment -%}
+multivariate-observations/regression/regression-interval-scatter → Observable Plot (Swift-Plot specification).
+Every observation as a dot, with a least squares line and the confidence band of its mean. Plot computes both.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign all = data | map: "x" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign all = data | map: "y" | sort -%}
+{%- assign y0 = all | first -%}
+{%- assign y1 = all | last -%}
+{%- assign pad = y1 | minus: y0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign y0 = y0 | minus: pad -%}
+{%- assign y1 = y1 | plus: pad -%}
+{%- assign yFar = y0 | abs | at_least: y1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.xUnit | to_json }}{% if xFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "y": {"domain": [{{ y0 }}, {{ y1 }}], "label": {{ context.yUnit | to_json }}{% if yFar >= 10000 %}, "tickFormat": "~s"{% endif %}, "grid": {{ parameters.grid }}},
+  "marks": [
+    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "r": 3, "fill": {{ style.labelColor | to_json }}, "fillOpacity": 0.7}},
+    {"mark": "linearRegressionY", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "ci": {{ parameters.confidenceLevel }}, "stroke": {{ accent | to_json }}, "strokeWidth": 2}}
+  ]
+}

@@ -1,0 +1,235 @@
+id: bivariate-density-contours
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: The horizontal position.
+          type: number
+        y:
+          description: The vertical position.
+          type: number
+      required:
+      - x
+      - y
+  constraints:
+  - At least two observations are at different places, or there is no density to compare.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: What x measures, with its unit.
+        type: string
+        minLength: 1
+      yUnit:
+        description: What y measures, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      bandwidth:
+        description: How far one observation spreads, in points of the drawing.
+        type: number
+        exclusiveMinimum: 0
+        maximum: 512
+        default: 20
+      showSamples:
+        description: Draw the observations as dots.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Reveal concentration structure in a two-dimensional distribution using smoothed density contours.
+  relations:
+  - One row is one observation; equal ones count separately.
+  - The density is estimated on the drawing, so it depends on its size; compare drawings of one size and
+    one scale.
+  recommendWhen:
+  - Reveal concentration structure in a two-dimensional distribution using smoothed density contours.
+  avoidWhen:
+  - Exact counts or an estimator in physical units is required without calibration.
+example:
+  data:
+  - x: 2.16
+    y: 57.0
+  - x: 1.53
+    y: 62.0
+  - x: 2.29
+    y: 57.0
+  - x: 1.41
+    y: 50.0
+  - x: 2.25
+    y: 43.0
+  - x: 1.94
+    y: 60.0
+  - x: 1.61
+    y: 64.0
+  - x: 2.17
+    y: 53.0
+  - x: 2.1
+    y: 58.0
+  - x: 2.04
+    y: 61.0
+  - x: 1.8
+    y: 52.0
+  - x: 2.31
+    y: 54.0
+  - x: 1.74
+    y: 60.0
+  - x: 2.44
+    y: 51.0
+  - x: 1.59
+    y: 53.0
+  - x: 1.96
+    y: 52.0
+  - x: 2.42
+    y: 48.0
+  - x: 2.38
+    y: 46.0
+  - x: 1.76
+    y: 58.0
+  - x: 2.34
+    y: 59.0
+  - x: 2.1
+    y: 55.0
+  - x: 2.05
+    y: 57.0
+  - x: 1.95
+    y: 56.0
+  - x: 2.17
+    y: 54.0
+  - x: 2.23
+    y: 57.0
+  - x: 2.6
+    y: 56.0
+  - x: 1.87
+    y: 52.0
+  - x: 2.0
+    y: 60.0
+  - x: 1.9
+    y: 56.0
+  - x: 2.55
+    y: 39.0
+  - x: 3.85
+    y: 81.0
+  - x: 4.46
+    y: 81.0
+  - x: 4.13
+    y: 84.0
+  - x: 4.41
+    y: 77.0
+  - x: 5.27
+    y: 82.0
+  - x: 4.08
+    y: 79.0
+  - x: 4.21
+    y: 80.0
+  - x: 3.21
+    y: 77.0
+  - x: 4.7
+    y: 73.0
+  - x: 4.27
+    y: 86.0
+  - x: 4.64
+    y: 89.0
+  - x: 3.62
+    y: 78.0
+  - x: 4.16
+    y: 84.0
+  - x: 4.74
+    y: 64.0
+  - x: 4.74
+    y: 71.0
+  - x: 4.57
+    y: 71.0
+  - x: 4.37
+    y: 87.0
+  - x: 4.24
+    y: 81.0
+  - x: 4.62
+    y: 81.0
+  - x: 4.26
+    y: 89.0
+  - x: 4.72
+    y: 78.0
+  - x: 5.4
+    y: 73.0
+  - x: 4.67
+    y: 78.0
+  - x: 4.35
+    y: 84.0
+  - x: 4.39
+    y: 84.0
+  - x: 3.69
+    y: 71.0
+  - x: 4.55
+    y: 74.0
+  - x: 3.89
+    y: 71.0
+  - x: 4.81
+    y: 84.0
+  - x: 4.89
+    y: 74.0
+  - x: 4.3
+    y: 73.0
+  - x: 4.61
+    y: 90.0
+  - x: 3.94
+    y: 89.0
+  - x: 4.7
+    y: 79.0
+  - x: 3.51
+    y: 88.0
+  - x: 4.26
+    y: 76.0
+  - x: 4.46
+    y: 82.0
+  - x: 4.9
+    y: 74.0
+  - x: 4.75
+    y: 89.0
+  - x: 4.88
+    y: 79.0
+  - x: 4.0
+    y: 86.0
+  - x: 4.35
+    y: 81.0
+  - x: 4.87
+    y: 78.0
+  - x: 3.38
+    y: 78.0
+  context:
+    xUnit: eruption in minutes
+    yUnit: wait in minutes
+  parameters: {}
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.density(data,{x:"x",y:"y",fill:"density",bandwidth:20}),Plot.dot(data,{x:"x",y:"y",r:2,fill:"#333"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values in the manner of a geyser.

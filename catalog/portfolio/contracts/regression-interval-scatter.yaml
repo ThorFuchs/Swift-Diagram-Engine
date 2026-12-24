@@ -1,0 +1,145 @@
+id: regression-interval-scatter
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: The horizontal position.
+          type: number
+        y:
+          description: The vertical position.
+          type: number
+      required:
+      - x
+      - y
+  constraints:
+  - At least three observations have at least two different values of x.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: What x measures, with its unit.
+        type: string
+        minLength: 1
+      yUnit:
+        description: What y measures, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      confidenceLevel:
+        description: The confidence of the band around the line.
+        type: number
+        exclusiveMinimum: 0
+        exclusiveMaximum: 1
+        default: 0.95
+      grid:
+        description: Draw grid lines.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Compare observations with a fitted trend and the uncertainty of its expected response.
+  relations:
+  - One row is one observation; equal ones count separately.
+  - The line is an ordinary least squares fit; the band is about the mean, not about single observations.
+  - The line describes an association, not a cause.
+  recommendWhen:
+  - Compare observations with a fitted trend and the uncertainty of its expected response.
+  avoidWhen:
+  - Regression model assumptions or confidence interpretation are invalid.
+example:
+  data:
+  - x: 2
+    y: 21.3
+  - x: 3
+    y: 29.7
+  - x: 4
+    y: 21.3
+  - x: 5
+    y: 32.3
+  - x: 6
+    y: 25.2
+  - x: 7
+    y: 31.1
+  - x: 8
+    y: 53.3
+  - x: 9
+    y: 34.9
+  - x: 10
+    y: 28.6
+  - x: 11
+    y: 39.2
+  - x: 12
+    y: 29.7
+  - x: 13
+    y: 32.0
+  - x: 14
+    y: 49.0
+  - x: 15
+    y: 33.1
+  - x: 16
+    y: 43.5
+  - x: 17
+    y: 48.7
+  - x: 18
+    y: 44.6
+  - x: 19
+    y: 55.6
+  - x: 20
+    y: 54.7
+  - x: 21
+    y: 45.7
+  - x: 22
+    y: 54.1
+  - x: 23
+    y: 55.1
+  - x: 24
+    y: 69.2
+  - x: 25
+    y: 71.5
+  - x: 26
+    y: 57.2
+  - x: 27
+    y: 73.5
+  - x: 28
+    y: 75.0
+  - x: 29
+    y: 72.0
+  - x: 30
+    y: 76.0
+  context:
+    xUnit: temperature in °C
+    yUnit: ice creams sold
+  parameters: {}
+  plotCode: 'Plot.plot({marks: [Plot.dot(data,{x:"x",y:"y",fill:"#648998"}),Plot.linearRegressionY(data,{x:"x",y:"y",ci:0.95,stroke:"#21697e"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

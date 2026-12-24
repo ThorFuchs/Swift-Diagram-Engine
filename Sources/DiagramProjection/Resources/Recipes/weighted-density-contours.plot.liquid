@@ -1,0 +1,39 @@
+{%- comment -%}
+sample-populations/density/weighted-density-contours → Observable Plot (Swift-Plot specification).
+Like the density of observations, with each one counted by its weight. A dot has the area of its weight.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign all = data | map: "x" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.2 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign all = data | map: "y" | sort -%}
+{%- assign y0 = all | first -%}
+{%- assign y1 = all | last -%}
+{%- assign pad = y1 | minus: y0 | times: 0.2 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign y0 = y0 | minus: pad -%}
+{%- assign y1 = y1 | plus: pad -%}
+{%- assign yFar = y0 | abs | at_least: y1 -%}
+{%- assign heaviest = data | map: "weight" | sort | last -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: 20 | at_least: 1 }},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.xUnit | to_json }}{% if xFar >= 10000 %}, "tickFormat": "~s"{% endif %}},
+  "y": {"domain": [{{ y0 }}, {{ y1 }}], "label": {{ context.yUnit | to_json }}{% if yFar >= 10000 %}, "tickFormat": "~s"{% endif %}},
+  "r": {"type": "sqrt", "domain": [0, {{ heaviest }}], "range": [0, 10]},
+  "caption": {% capture text %}{% if parameters.showSamples %}Largest dot: {{ heaviest }} {% else %}Weighted by {% endif %}{{ context.weightUnit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "density", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "weight": "weight", "bandwidth": {{ parameters.bandwidth }}, "thresholds": 8, "clip": true, "fill": {{ accent | to_json }}, "fillOpacity": 0.12, "stroke": {{ accent | to_json }}, "strokeOpacity": 0.5}}{% if parameters.showSamples %},
+    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "x", "y": "y", "r": "weight", "stroke": {{ style.labelColor | to_json }}, "strokeWidth": 1}}{% endif %}
+  ]
+}

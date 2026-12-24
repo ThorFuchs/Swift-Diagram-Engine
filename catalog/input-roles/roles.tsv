@@ -213,7 +213,7 @@ entity-relationship-chen	attribute	dimension	nominal
 entity-relationship-chen	kind	dimension	nominal		
 entity-relationship-chen	owner	dimension	nominal		
 folded-horizon-series	value	measure	quantitative	unit	
-folded-horizon-series	x	dimension	quantitative		
+folded-horizon-series	x	dimension	quantitative	xUnit	
 force-network	label	dimension	nominal		
 force-network	source	dimension	nominal		
 force-network	target	dimension	nominal		
@@ -288,8 +288,8 @@ grouped-strip-with-summary	sample	dimension	nominal
 grouped-strip-with-summary	value	measure	quantitative	unit	
 hexbin-count	x	measure	quantitative	xUnit	
 hexbin-count	y	measure	quantitative	yUnit	
-hexbin-size	x	measure	quantitative	unit	
-hexbin-size	y	measure	quantitative	unit	
+hexbin-size	x	measure	quantitative	xUnit	
+hexbin-size	y	measure	quantitative	yUnit	
 horizontal-ranked-bar	category	dimension	nominal		categoryOrder
 horizontal-ranked-bar	value	measure	quantitative	unit	
 horizontal-stacked-composition	category	dimension	nominal		

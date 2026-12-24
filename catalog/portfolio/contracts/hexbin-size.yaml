@@ -1,0 +1,409 @@
+id: hexbin-size
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: The horizontal position.
+          type: number
+        y:
+          description: The vertical position.
+          type: number
+      required:
+      - x
+      - y
+  constraints: []
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: What x measures, with its unit.
+        type: string
+        minLength: 1
+      yUnit:
+        description: What y measures, with its unit.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      binWidth:
+        description: The distance between two hexagons, in points of the drawing.
+        type: number
+        minimum: 4
+        maximum: 512
+        default: 32
+      grid:
+        description: Draw grid lines.
+        type: boolean
+        default: true
+      showLabels:
+        description: Write the count into every hexagon.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Aggregate nearby points and show the magnitude of the resulting local counts.
+  relations:
+  - One row is one observation; equal ones count separately.
+  - The area of a hexagon is the number of observations it stands for on the drawing.
+  recommendWhen:
+  - Aggregate nearby points and show the magnitude of the resulting local counts.
+  avoidWhen:
+  - Exact individual positions or comparable geographic area are required.
+example:
+  data:
+  - x: 182.7
+    y: 82.7
+  - x: 167.7
+    y: 55.4
+  - x: 167.9
+    y: 75.8
+  - x: 176.6
+    y: 71.2
+  - x: 177.8
+    y: 76.8
+  - x: 178.8
+    y: 77.0
+  - x: 171.9
+    y: 58.2
+  - x: 168.4
+    y: 53.1
+  - x: 175.6
+    y: 67.6
+  - x: 168.8
+    y: 72.3
+  - x: 169.2
+    y: 68.6
+  - x: 167.0
+    y: 65.7
+  - x: 165.1
+    y: 58.4
+  - x: 147.3
+    y: 46.5
+  - x: 165.1
+    y: 62.9
+  - x: 176.8
+    y: 81.8
+  - x: 169.8
+    y: 82.5
+  - x: 174.8
+    y: 79.3
+  - x: 167.2
+    y: 67.9
+  - x: 177.4
+    y: 72.8
+  - x: 159.9
+    y: 47.5
+  - x: 175.2
+    y: 70.8
+  - x: 164.8
+    y: 50.7
+  - x: 178.4
+    y: 77.6
+  - x: 166.3
+    y: 67.6
+  - x: 191.5
+    y: 83.1
+  - x: 185.6
+    y: 82.2
+  - x: 183.7
+    y: 75.3
+  - x: 174.2
+    y: 67.2
+  - x: 188.2
+    y: 78.1
+  - x: 177.5
+    y: 76.3
+  - x: 175.2
+    y: 70.4
+  - x: 176.2
+    y: 78.5
+  - x: 169.2
+    y: 64.2
+  - x: 172.5
+    y: 79.7
+  - x: 157.2
+    y: 59.3
+  - x: 179.0
+    y: 79.1
+  - x: 162.3
+    y: 70.0
+  - x: 179.7
+    y: 71.7
+  - x: 169.3
+    y: 76.2
+  - x: 162.6
+    y: 57.9
+  - x: 169.8
+    y: 58.7
+  - x: 164.9
+    y: 68.8
+  - x: 172.2
+    y: 76.0
+  - x: 169.4
+    y: 48.8
+  - x: 186.1
+    y: 84.2
+  - x: 178.9
+    y: 80.0
+  - x: 187.5
+    y: 86.6
+  - x: 171.8
+    y: 58.6
+  - x: 173.5
+    y: 71.9
+  - x: 177.3
+    y: 72.8
+  - x: 175.3
+    y: 80.4
+  - x: 167.6
+    y: 68.2
+  - x: 168.4
+    y: 44.5
+  - x: 171.6
+    y: 63.7
+  - x: 176.1
+    y: 71.7
+  - x: 197.7
+    y: 99.7
+  - x: 173.9
+    y: 75.6
+  - x: 156.5
+    y: 55.2
+  - x: 180.8
+    y: 80.4
+  - x: 170.3
+    y: 45.7
+  - x: 170.4
+    y: 67.4
+  - x: 167.3
+    y: 72.5
+  - x: 153.7
+    y: 53.1
+  - x: 178.1
+    y: 89.3
+  - x: 170.8
+    y: 60.6
+  - x: 179.8
+    y: 79.5
+  - x: 188.9
+    y: 86.4
+  - x: 165.2
+    y: 63.6
+  - x: 164.9
+    y: 58.0
+  - x: 174.4
+    y: 65.9
+  - x: 180.4
+    y: 84.7
+  - x: 169.0
+    y: 63.3
+  - x: 166.4
+    y: 60.6
+  - x: 180.5
+    y: 82.5
+  - x: 147.6
+    y: 52.2
+  - x: 173.5
+    y: 56.8
+  - x: 172.4
+    y: 70.3
+  - x: 149.9
+    y: 46.7
+  - x: 171.2
+    y: 71.6
+  - x: 166.0
+    y: 74.5
+  - x: 171.5
+    y: 66.1
+  - x: 160.9
+    y: 50.5
+  - x: 175.8
+    y: 79.5
+  - x: 165.1
+    y: 57.7
+  - x: 162.5
+    y: 64.7
+  - x: 155.9
+    y: 59.9
+  - x: 167.2
+    y: 69.8
+  - x: 178.7
+    y: 73.0
+  - x: 170.7
+    y: 74.3
+  - x: 173.3
+    y: 57.6
+  - x: 177.6
+    y: 84.7
+  - x: 177.2
+    y: 74.8
+  - x: 187.7
+    y: 84.9
+  - x: 171.4
+    y: 68.9
+  - x: 167.6
+    y: 60.5
+  - x: 194.6
+    y: 96.5
+  - x: 170.5
+    y: 71.2
+  - x: 172.7
+    y: 72.3
+  - x: 170.8
+    y: 66.7
+  - x: 160.4
+    y: 69.8
+  - x: 160.3
+    y: 54.0
+  - x: 169.6
+    y: 71.1
+  - x: 173.1
+    y: 66.3
+  - x: 168.0
+    y: 76.0
+  - x: 165.3
+    y: 67.1
+  - x: 150.7
+    y: 48.0
+  - x: 171.2
+    y: 66.1
+  - x: 162.0
+    y: 68.2
+  - x: 164.9
+    y: 62.1
+  - x: 176.9
+    y: 69.4
+  - x: 173.4
+    y: 82.1
+  - x: 171.9
+    y: 71.3
+  - x: 172.7
+    y: 63.2
+  - x: 167.3
+    y: 77.2
+  - x: 177.4
+    y: 76.8
+  - x: 179.0
+    y: 64.5
+  - x: 171.3
+    y: 77.6
+  - x: 188.2
+    y: 79.9
+  - x: 175.6
+    y: 71.5
+  - x: 173.0
+    y: 85.0
+  - x: 177.0
+    y: 82.2
+  - x: 170.3
+    y: 60.1
+  - x: 174.9
+    y: 77.5
+  - x: 169.9
+    y: 77.0
+  - x: 183.5
+    y: 91.0
+  - x: 172.2
+    y: 54.6
+  - x: 185.8
+    y: 83.6
+  - x: 184.4
+    y: 76.9
+  - x: 180.0
+    y: 75.7
+  - x: 178.6
+    y: 70.8
+  - x: 180.4
+    y: 80.3
+  - x: 166.7
+    y: 64.6
+  - x: 176.2
+    y: 85.0
+  - x: 169.7
+    y: 63.6
+  - x: 169.6
+    y: 61.8
+  - x: 187.1
+    y: 84.0
+  - x: 167.9
+    y: 74.1
+  - x: 181.5
+    y: 76.6
+  - x: 186.0
+    y: 79.3
+  - x: 174.3
+    y: 70.1
+  - x: 161.5
+    y: 58.2
+  - x: 173.1
+    y: 58.0
+  - x: 159.3
+    y: 58.3
+  - x: 165.5
+    y: 56.6
+  - x: 172.2
+    y: 67.6
+  - x: 168.7
+    y: 61.0
+  - x: 169.0
+    y: 77.3
+  - x: 177.7
+    y: 67.0
+  - x: 160.7
+    y: 63.5
+  - x: 163.6
+    y: 62.4
+  - x: 171.3
+    y: 73.5
+  - x: 169.1
+    y: 61.4
+  - x: 163.0
+    y: 59.6
+  - x: 183.3
+    y: 71.3
+  - x: 164.8
+    y: 72.7
+  - x: 158.7
+    y: 58.2
+  - x: 165.9
+    y: 65.7
+  - x: 184.1
+    y: 85.4
+  - x: 173.2
+    y: 65.9
+  context:
+    xUnit: height in cm
+    yUnit: weight in kg
+  parameters: {}
+  plotCode: 'Plot.plot({marks: [Plot.dot(data,Plot.hexbin({r:"count"},{x:"x",y:"y",binWidth:18,fill:"#52879a"}))]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

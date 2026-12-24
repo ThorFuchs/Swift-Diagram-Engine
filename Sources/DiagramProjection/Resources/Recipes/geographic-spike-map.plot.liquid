@@ -19,6 +19,8 @@ One spike per place, as long as its value; the longest has a fifth of the height
   {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
   {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
 {%- endif -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
 {%- assign land = style.background | mix: style.labelColor, 0.08 -%}
 {%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
 {
@@ -39,7 +41,7 @@ One spike per place, as long as its value; the longest has a fifth of the height
   "inset": 4, "insetTop": {{ above }}, "insetBottom": 16,
                  "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
   "length": {"type": "linear", "domain": [0, {{ data | map: "value" | sort | last | at_least: 0.000001 }}], "range": [0, {{ parameters.height | divided_by: 5 }}]},
-  {% if parameters.showLegend %}"caption": {% capture text %}Longest spike: {{ data | map: "value" | sort | last }} {{ context.unit }}{% endcapture %}{{ text | to_json }},{% endif %}
+  {% if parameters.showLegend %}"caption": {% capture text %}Longest spike: {{ data | map: "value" | sort | last }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},{% endif %}
   "marks": [
     {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
     {%- if context.outlines %}

@@ -7,6 +7,14 @@ One line per route through its points in their order. Plot joins them along grea
 {%- assign legend = false -%}
 {%- if parameters.showLegend and routes.size > 1 %}{% assign legend = true %}{% endif -%}
 {%- assign names = routes -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture colors -%}
+[{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share | to_json }}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
 {%- comment -%} Swift-Plot wraps the legend at the width, 33 pt per row; 0.6 em per character. {%- endcomment -%}
 {%- assign legendRows = 1 -%}
 {%- assign used = 0 -%}
@@ -45,7 +53,7 @@ One line per route through its points in their order. Plot joins them along grea
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
   "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], "inset": 4,
                  "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
-  "color": {"type": "categorical", "domain": {{ routes | to_json }}, "range": {{ style.palette | to_json }}, "legend": {{ legend }}},
+  "color": {"type": "categorical", "domain": {{ routes | to_json }}, "range": {{ colors }}, "legend": {{ legend }}},
   "marks": [
     {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
     {%- if context.outlines %}

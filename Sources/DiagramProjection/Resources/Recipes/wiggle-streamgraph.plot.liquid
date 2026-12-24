@@ -1,0 +1,53 @@
+{%- comment -%}
+indexed-series/area/wiggle-streamgraph → Observable Plot (Swift-Plot specification).
+Layers in declared order on a moving baseline. The caption gives the thickness of the stream where it is largest.
+{%- endcomment -%}
+{%- assign names = context.seriesOrder -%}
+{%- assign places = data | map: "x" | uniq | sort -%}
+{%- assign peak = 0 -%}
+{%- for place in places -%}
+  {%- assign total = data | where: "x", place | map: "y" | sum -%}
+  {%- if total >= peak %}{% assign peak = total %}{% assign at = place %}{% endif -%}
+{%- endfor -%}
+{%- comment -%} Few places get a tick each; whole numbers such as years get no thousands separator. {%- endcomment -%}
+{%- assign whole = true -%}
+{%- for place in places -%}
+  {%- assign floor = place | floor -%}
+  {%- if floor != place %}{% assign whole = false %}{% endif -%}
+{%- endfor -%}
+{%- comment -%} After the last palette colour, the next round is mixed with the text colour. {%- endcomment -%}
+{%- capture colors -%}
+[{%- for name in names -%}
+  {%- assign place = forloop.index0 | modulo: style.palette.size -%}
+  {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 -%}
+  {{ style.palette[place] | mix: style.labelColor, share | to_json }}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- comment -%} Swift-Plot wraps the legend at the width, 33 pt per row; 0.6 em per character. {%- endcomment -%}
+{%- assign legendRows = 1 -%}
+{%- assign used = 0 -%}
+{%- for name in names -%}
+  {%- assign item = name | size | times: style.fontSize | times: 0.6 | plus: 30 -%}
+  {%- assign used = used | plus: item -%}
+  {%- if used > parameters.width and forloop.first == false -%}
+    {%- assign legendRows = legendRows | plus: 1 -%}
+    {%- assign used = item -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign legendHeight = legendRows | times: 33 | plus: 5 -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: legendHeight | minus: 20 | at_least: 1 }}{% else %}{{ parameters.height | minus: 20 | at_least: 1 }}{% endif %},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"label": {{ context.xUnit | to_json }}{% if whole %}, "tickFormat": "d"{% endif %}{% if places.size <= 12 %}, "ticks": {{ places | to_json }}{% endif %}},
+  "y": {"axis": null},
+  "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
+  "caption": {% capture text %}Largest total: {{ peak }} {{ context.yUnit }}, at {{ at }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "areaY", "data": {{ data | sort: "x" | to_json }}, "transform": {"stackY": {"offset": "wiggle", "order": {{ names | to_json }}}}, "options": {"x": "x", "y": "y", "z": "series", "fill": "series", "stroke": {{ style.background | to_json }}, "strokeWidth": 1}}
+  ]
+}

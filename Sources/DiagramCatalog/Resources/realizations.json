@@ -6763,13 +6763,13 @@
   {
    "engine": "plot",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/density/beeswarm"
   },
   {
    "engine": "plot",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/density/bivariate-density-contours"
   },
   {
@@ -6831,6 +6831,12 @@
    "examples": 1,
    "route": "native",
    "type": "sample-populations/density/violin-density"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/density/weighted-density-contours"
   },
   {
    "engine": "echarts",
@@ -6930,14 +6936,26 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/hexbin/bivariate-hexbin"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/hexbin/grouped-hexbin-overlap"
+  },
+  {
+   "engine": "plot",
    "examples": 3,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/hexbin/hexbin-count"
   },
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/hexbin/hexbin-size"
   },
   {
@@ -7153,8 +7171,14 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "sample-populations/stem-and-leaf/stem-and-leaf"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm"
   },
   {
    "engine": "plot",
@@ -7231,7 +7255,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "multivariate-observations/regression/regression-interval-scatter"
   },
   {
@@ -7255,7 +7279,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "multivariate-observations/regression/stratified-regression"
   },
   {
@@ -7621,7 +7645,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/area/wiggle-streamgraph"
   },
   {
@@ -7867,7 +7891,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "indexed-series/horizon/folded-horizon-series"
   },
   {
@@ -9343,7 +9367,7 @@
   {
    "engine": "plot",
    "examples": 4,
-   "route": "example",
+   "route": "recipe",
    "type": "fields/contour/sampled-contours"
   },
   {
@@ -9409,7 +9433,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "fields/tessellation/delaunay-neighborhood"
   },
   {
@@ -9427,7 +9451,7 @@
   {
    "engine": "plot",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "fields/tessellation/planar-voronoi"
   },
   {

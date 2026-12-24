@@ -66,13 +66,19 @@
 - The rules of maps are checked: rings that are open, cross themselves or cross
   the 180th meridian, holes outside their shape, missing cells of a grid, route
   points that repeat or lie opposite each other, and others.
+- Sixteen statistical types take data, drawn by Observable Plot: beeswarm, two
+  density contours, four hexbins, stem and leaf, hypothetical outcomes, two
+  regressions, streamgraph, horizon chart, sampled contours, Delaunay neighbours
+  and Voronoi areas. Their rules are checked too: a line needs two values of x, a
+  stream every layer at every x, folds have to reach the largest deviation, and
+  distances need one unit for x and y.
 - Recipes for maps have the filters `geo_frame`, `geo_features`, `geo_boxes`,
   `geo_cells`, `geo_extent`, `mix` and `sqrt`.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 - Swift-Chart-Graphics 0.1 (`swift-charts`, 133 chart types) and
   Swift-Graph-Graphics 0.1 (`graph`: indented, tidy and radial trees, mind maps)
   are linked on macOS and iOS. 105 of the charts and all four trees draw from a
-  document; with the maps, 189 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
+  document; with the maps and the statistical types, 205 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
   takes exactly that version.
 
 ## 0.7.0 — 2026-12-23

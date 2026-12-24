@@ -1,0 +1,36 @@
+{%- comment -%}
+sample-populations/stem-and-leaf/stem-and-leaf → Observable Plot (Swift-Plot specification).
+One line per stem, also for stems without leaves; the leaves stand in ascending order. The caption reads the first one.
+{%- endcomment -%}
+{%- assign sorted = data | sort: "leaf" | sort: "stem" -%}
+{%- assign least = sorted | first -%}
+{%- assign most = sorted | last -%}
+{%- assign longest = 1 -%}
+{%- capture leaves -%}
+[{%- assign stem = -1 -%}
+{%- for row in sorted -%}
+  {%- if row.stem == stem %}{% assign place = place | plus: 1 %}{% else %}{% assign place = 1 %}{% endif -%}
+  {%- assign stem = row.stem -%}
+  {%- assign longest = longest | at_least: place -%}
+  {"stem": {{ row.stem }}, "place": {{ place }}, "leaf": "{{ row.leaf }}"}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}]
+{%- endcapture -%}
+{%- assign step = parameters.width | minus: 100 | divided_by: longest | at_most: 18 -%}
+{%- assign right = longest | times: step | plus: 64 -%}
+{%- assign right = parameters.width | minus: right | at_least: 24 -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: 20 | at_least: 1 }},
+  "marginTop": 12, "marginBottom": 8, "marginLeft": 60, "marginRight": {{ right }},
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"axis": null, "domain": [0.5, {{ longest | plus: 0.5 }}]},
+  "y": {"type": "band", "domain": [{% for stem in (least.stem..most.stem) %}{{ stem }}{% unless forloop.last %}, {% endunless %}{% endfor %}], "label": null, "tickSize": 0},
+  "caption": {% capture text %}{{ least.stem }} | {{ least.leaf }} = {{ least.stem | times: 10 | plus: least.leaf | times: context.leafUnit | round: 9 }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "ruleX", "data": [0.5], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}},
+    {"mark": "text", "data": {{ leaves }}, "options": {"x": "place", "y": "stem", "text": "leaf"}}
+  ]
+}

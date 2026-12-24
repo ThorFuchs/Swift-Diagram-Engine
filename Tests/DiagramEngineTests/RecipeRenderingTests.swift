@@ -133,6 +133,30 @@ struct RecipeRenderingTests {
         }
     }
 
+    nonisolated static let sampleCases = [
+        "beeswarm", "bivariate-density-contours", "bivariate-hexbin", "delaunay-neighborhood",
+        "folded-horizon-series", "grouped-hexbin-overlap", "hexbin-count", "hexbin-size",
+        "hypothetical-outcome-swarm", "planar-voronoi", "regression-interval-scatter", "sampled-contours",
+        "stem-and-leaf", "stratified-regression", "weighted-density-contours", "wiggle-streamgraph",
+    ]
+
+    /// Observations and samples in a plane, at their requested size.
+    @Test(arguments: sampleCases, ["editorial", "midnight"])
+    func rendersSamples(id: String, theme: String) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: "plot")
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS, "Plot draws on macOS and iOS")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.svg != nil)
+        #expect(artwork.width == 640 && artwork.height == 360, "\(id): requested outer size")
+        Evidence.record("recipe \(id) plot \(theme)", artwork)
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test func plotDrawsLongRowLabelsInFull() async throws {

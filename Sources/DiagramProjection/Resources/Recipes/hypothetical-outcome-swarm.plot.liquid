@@ -1,0 +1,33 @@
+{%- comment -%}
+sample-populations/uncertainty-frame/hypothetical-outcome-swarm → Observable Plot (Swift-Plot specification).
+The outcomes of one frame, moved up until none hides another. The scale covers every frame.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign all = data | map: "value" | sort -%}
+{%- assign x0 = all | first -%}
+{%- assign x1 = all | last -%}
+{%- assign pad = x1 | minus: x0 | times: 0.08 -%}
+{%- if pad == 0 %}{% assign pad = 1 %}{% endif -%}
+{%- assign x0 = x0 | minus: pad -%}
+{%- assign x1 = x1 | plus: pad -%}
+{%- assign xFar = x0 | abs | at_least: x1 -%}
+{%- assign frames = data | map: "frame" | uniq | sort -%}
+{%- assign chosen = parameters.frameIndex | default: frames.first -%}
+{%- assign number = 0 -%}
+{%- for frame in frames %}{% if frame == chosen %}{% assign number = forloop.index %}{% endif %}{% endfor -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height | minus: 20 | at_least: 1 }},
+  "marginTop": 24, "marginBottom": 40, "marginRight": 24,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"domain": [{{ x0 }}, {{ x1 }}], "label": {{ context.unit | to_json }}},
+  "caption": {% capture text %}{{ context.model }}: sample {{ number }} of {{ frames.size }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "marks": [
+    {"mark": "dot", "data": {{ data | where: "frame", chosen | to_json }}, "transform": {"dodgeY": {"anchor": "bottom", "padding": 1}},
+     "options": {"x": "value", "r": {{ parameters.radius }}, "fill": {{ accent | to_json }}}},
+    {"mark": "frame", "options": {"anchor": "bottom", "stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+  ]
+}

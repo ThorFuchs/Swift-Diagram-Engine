@@ -1,0 +1,180 @@
+id: weighted-density-contours
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        x:
+          description: The horizontal position.
+          type: number
+        y:
+          description: The vertical position.
+          type: number
+        weight:
+          description: How much the observation counts.
+          type: number
+          minimum: 0
+      required:
+      - x
+      - y
+      - weight
+  constraints:
+  - At least two observations with a weight above zero are at different places.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies the observations; the drawing derives only what its type names.
+  contextSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      xUnit:
+        description: What x measures, with its unit.
+        type: string
+        minLength: 1
+      yUnit:
+        description: What y measures, with its unit.
+        type: string
+        minLength: 1
+      weightUnit:
+        description: What the weights count.
+        type: string
+        minLength: 1
+    required:
+    - xUnit
+    - yUnit
+    - weightUnit
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        description: Outer width in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 640
+      height:
+        description: Outer height in points.
+        type: integer
+        minimum: 1
+        maximum: 8192
+        default: 360
+      bandwidth:
+        description: How far one observation spreads, in points of the drawing.
+        type: number
+        exclusiveMinimum: 0
+        maximum: 512
+        default: 24
+      showSamples:
+        description: Draw the observations as dots whose area is the weight.
+        type: boolean
+        default: true
+  semantics: A default is what the drawing uses when the parameter is left out.
+semantics:
+  purpose: Show concentration of a weighted observation measure rather than raw sample count.
+  relations:
+  - One row is one place with its weight.
+  - The weights are spread out, not the number of rows.
+  - The density is estimated on the drawing, so it depends on its size; compare drawings of one size and
+    one scale.
+  recommendWhen:
+  - Show concentration of a weighted observation measure rather than raw sample count.
+  avoidWhen:
+  - Weights lack a meaningful additive interpretation.
+example:
+  data:
+  - x: 1.1
+    y: 3.8
+    weight: 7
+  - x: 3.7
+    y: 3.1
+    weight: 17
+  - x: 3.1
+    y: 4.3
+    weight: 9
+  - x: 1.2
+    y: 2.5
+    weight: 2
+  - x: 3.8
+    y: 2.5
+    weight: 15
+  - x: 2.0
+    y: 1.4
+    weight: 17
+  - x: 1.0
+    y: 4.1
+    weight: 17
+  - x: 3.4
+    y: 3.4
+    weight: 17
+  - x: 4.1
+    y: 3.1
+    weight: 6
+  - x: 6.4
+    y: 4.9
+    weight: 10
+  - x: 8.6
+    y: 7.0
+    weight: 47
+  - x: 8.3
+    y: 6.2
+    weight: 44
+  - x: 6.5
+    y: 5.9
+    weight: 51
+  - x: 8.4
+    y: 4.0
+    weight: 4
+  - x: 8.0
+    y: 6.8
+    weight: 50
+  - x: 9.1
+    y: 6.6
+    weight: 2
+  - x: 8.2
+    y: 3.8
+    weight: 29
+  - x: 6.5
+    y: 8.4
+    weight: 39
+  - x: 6.2
+    y: 5.9
+    weight: 29
+  - x: 5.8
+    y: 5.9
+    weight: 33
+  - x: 9.7
+    y: 5.4
+    weight: 57
+  - x: 6.3
+    y: 6.9
+    weight: 30
+  - x: 3.2
+    y: 7.4
+    weight: 27
+  - x: 4.2
+    y: 8.2
+    weight: 13
+  - x: 4.7
+    y: 8.1
+    weight: 8
+  - x: 4.5
+    y: 8.2
+    weight: 10
+  - x: 5.4
+    y: 6.5
+    weight: 5
+  context:
+    xUnit: km east
+    yUnit: km north
+    weightUnit: households
+  parameters: {}
+  plotCode: 'Plot.plot({marks: [Plot.density(data,{x:"x",y:"y",weight:"weight",bandwidth:22,fill:"density"}),Plot.dot(data,{x:"x",y:"y",r:3})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.
