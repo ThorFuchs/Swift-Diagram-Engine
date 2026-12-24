@@ -14,7 +14,7 @@ extension DiagramRegistry {
         let apple: [DiagramPlatform] = [.macOS, .iOS, .visionOS]
         let rust: [DiagramPlatform] = [.macOS, .iOS]
         func language(_ id: String) -> DiagramLanguage { DiagramLanguage(id: id)! }
-        return [
+        var capabilities = [
             BackendCapability(
                 language: .mermaid, displayName: "Mermaid", package: "Swift-Mermaid", platforms: apple,
                 outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
@@ -82,6 +82,25 @@ extension DiagramRegistry {
                               "The document's frame wins over the request's chart size; without either the map is 800 x 500 pt.",
                               "Sources up to 256 KiB, author inputs included."]),
         ]
+        #if NATIVE_GRAPHICS
+        capabilities += [
+            BackendCapability(
+                language: language("swift-charts"), displayName: "Swift Charts", package: "Swift-Chart-Graphics",
+                platforms: rust, outputs: [.pdf], supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["No SVG.",
+                              "The source's theme is standard, editorial or midnight; the request's style is not applied.",
+                              "At most three category colours; more categories are an error.",
+                              "Colours of quantities are the same in every theme.",
+                              "No images: profiles that need them are rejected."]),
+            BackendCapability(
+                language: language("graph"), displayName: "Graph Graphics", package: "Swift-Graph-Graphics",
+                platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["Draws indented, tidy and radial trees and mind maps; no networks yet.",
+                              "The drawing is as large as the tree; the request's chart size is not used.",
+                              "A font the system doesn't have is replaced by the system font."]),
+        ]
+        #endif
+        return capabilities
     }
 }
 
