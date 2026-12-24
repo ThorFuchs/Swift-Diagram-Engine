@@ -216,6 +216,14 @@ private let shared = Result { try Projector.bundled() }
         "weighted-schematic-routes": ["plot"],
     ]
 
+    /// Ratings, responsibilities, cycles and sensitivities.
+    static let assessmentRecipes: [String: [String]] = [
+        "criteria-rating-matrix": ["echarts"],
+        "process-cycle": ["echarts"],
+        "responsibility-assignment-matrix": ["echarts"],
+        "sensitivity-tornado": ["vega-lite"],
+    ]
+
     static var cases: [(String, String)] {
         recipes.sorted { $0.key < $1.key }.flatMap { specimen, engines in engines.map { (specimen, $0) } }
     }
@@ -239,7 +247,7 @@ private let shared = Result { try Projector.bundled() }
 
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
-        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.referenceRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }
+        var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.referenceRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }.merging(Self.assessmentRecipes) { $1 }
         for (engine, specimens) in Self.nativeRecipes {
             for specimen in specimens { expected[specimen] = [engine] }
         }

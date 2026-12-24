@@ -16,22 +16,23 @@ let bundled = Result { try Catalog.bundled() }
     /// X06 plus the Typography W1 overlay (catalog/typography-w1): one model,
     /// two families, two profiles, one engine and two specimens. The portfolio
     /// overlay adds composition (11 families, 29 profiles), 23 typography
-    /// profiles in four new families and three engines.
+    /// profiles in four new families, three engines, and four profiles (two of
+    /// them in new families) beside those of X06.
     @Test func censusMatchesX06SummaryAndOverlays() {
         #expect(catalog.semanticModels.count == 12 + 1 + 1)
         #expect(catalog.models.count - catalog.semanticModels.count == 3, "accounting lanes")
 
         let semanticFamilies = catalog.semanticModels.flatMap(\.families)
-        #expect(semanticFamilies.count == 130 + 2 + 15, "scoped family placements")
-        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15, "distinct family IDs")
+        #expect(semanticFamilies.count == 130 + 2 + 15 + 2, "scoped family placements")
+        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15 + 2, "distinct family IDs")
 
         let semanticProfiles = semanticFamilies.flatMap(\.profiles)
-        #expect(semanticProfiles.count == 294 + 2 + 52)
-        #expect(Set(semanticProfiles.map(\.id)).count == 292 + 2 + 52)
-        #expect(catalog.selectors.count == 307 + 2 + 52, "348 semantic + 13 auxiliary placements")
+        #expect(semanticProfiles.count == 294 + 2 + 52 + 4)
+        #expect(Set(semanticProfiles.map(\.id)).count == 292 + 2 + 52 + 4)
+        #expect(catalog.selectors.count == 307 + 2 + 52 + 4, "352 semantic + 13 auxiliary placements")
 
         #expect(catalog.engines.count == 10 + 1 + 3)
-        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22 + 10 + 29 + 23 + 23)
+        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22 + 10 + 29 + 23 + 23 + 4)
     }
 
     @Test func typographySpecimensAreTheirProfiles() throws {

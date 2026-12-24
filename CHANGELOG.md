@@ -27,7 +27,14 @@
 - The last 23 calendars and clocks take data: weeks across months and years,
   years as matrices and wheels, periods with marks or text, hours of a day or a
   week, agendas, timetables, clocks, and astronomical calendars. Every one of the
-  348 diagram types now has a JSON definition and draws from it.
+  352 diagram types now has a JSON definition and draws from it.
+- Four new diagram types, each with a contract, checked rules and a recipe:
+  `criteria-rating-matrix` (options rated on criteria in named steps, as filled
+  circles, traffic lights or text), `responsibility-assignment-matrix` (RACI) and
+  `process-cycle` with ECharts, and `sensitivity-tornado` with Vega-Lite. The
+  catalogue has 352 types; their contracts are those of Swift-Diagram-Catalog.
+- An overlay of the catalogue can add families and profiles to a model of the
+  frozen X06 classification. The files of X06 stay unchanged.
 - Swift-Temporal-Graphics 0.3.0.
 - Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
   drawn by Observable Plot in that colour instead of its colour in the legend.

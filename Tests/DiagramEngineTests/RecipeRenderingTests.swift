@@ -167,7 +167,7 @@ struct RecipeRenderingTests {
     nonisolated static var otherCases: [String] {
         let book = (try? RecipeBook.bundled())?.recipes ?? []
         let tested = Set(cases.map { "\($0.0) \($0.1)" } + graphCases + mapCases)
-        let specimens = Set(nativeCases + sampleCases + ["grouped-column"])
+        let specimens = Set(nativeCases + sampleCases + assessments + ["grouped-column"])
         return book.filter { $0.engine != "typography-graphics" && !specimens.contains($0.specimen) }
             .map { "\($0.specimen) \($0.engine)" }.filter { !tested.contains($0) }
     }
@@ -221,6 +221,30 @@ struct RecipeRenderingTests {
         let artwork = try await runtime.render(projection.request)
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 40 && artwork.height > 40, "\(id)")
         Evidence.record("recipe \(id)", artwork)
+    }
+
+    nonisolated static let assessments = ["criteria-rating-matrix", "process-cycle", "responsibility-assignment-matrix", "sensitivity-tornado"]
+
+    /// Ratings, responsibilities, cycles and sensitivities, at their requested size.
+    @Test(arguments: assessments, ["editorial", "midnight"])
+    func rendersAssessments(id: String, theme: String) async throws {
+        let engine = id == "sensitivity-tornado" ? "vega-lite" : "echarts"
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: engine)
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            Issue.record("\(engine) draws on every Apple platform")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        let svg = try #require(artwork.svg)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
+        #expect(artwork.width == 640 && artwork.height == 360, "\(id): requested outer size")
+        let words = ["criteria-rating-matrix": ["Travel time", "Coach", "mostly"], "process-cycle": ["Condensation", "rivers reach the sea"],
+                     "responsibility-assignment-matrix": ["Press office", "Invite speakers", "Accountable"], "sensitivity-tornado": ["Unit cost", "45 EUR", "High assumption"]]
+        for word in words[id] ?? [] { #expect(svg.contains(word), "\(id): \(word)") }
+        Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
     }
 
     /// A label that starts left of the drawing loses its first letters in the

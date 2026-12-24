@@ -1,0 +1,80 @@
+{%- comment -%}
+indexed-grids/assessment-matrix/criteria-rating-matrix → ECharts 5 option.
+Items as rows and criteria as columns in declared order, drawn as graphic elements at computed places. A circle fills with
+the rank of its step; a traffic light has the step's name below it, so that colour is never alone. An empty cell was not assessed.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign size = style.fontSize -%}
+{%- capture font -%}"{{ style.fontWeight }} {{ size }}px {{ style.fontStack | replace: '"', "'" }}"{%- endcapture -%}
+{%- assign longest = 0 -%}
+{%- for item in context.itemOrder %}{% assign longest = item | size | at_least: longest %}{% endfor -%}
+{%- assign third = parameters.width | divided_by: 3.0 -%}
+{%- assign left = longest | times: size | times: 0.62 | plus: 28 | at_most: third -%}
+{%- assign right = parameters.width | minus: 12 -%}
+{%- assign top = size | times: 2.4 -%}
+{%- assign bottom = 8 -%}
+{%- if parameters.showLegend and parameters.symbol == "filled-circle" %}{% assign bottom = size | times: 3 %}{% endif -%}
+{%- assign floor = parameters.height | minus: bottom -%}
+{%- assign wide = right | minus: left | at_least: 1 | times: 1.0 | divided_by: context.criterionOrder.size -%}
+{%- assign tall = floor | minus: top | at_least: 1 | times: 1.0 | divided_by: context.itemOrder.size -%}
+{%- assign radius = wide | at_most: tall | times: 0.34 | at_most: 18 -%}
+{%- if parameters.symbol == "traffic-light" %}{% assign radius = tall | minus: size | minus: 12 | divided_by: 2.0 | at_least: 2 | at_most: radius %}{% endif -%}
+{%- assign last = context.ratingScale.size | minus: 1.0 -%}
+{%- assign newline = "
+" -%}
+{%- comment -%} One line of JSON for each step of the scale: the symbol around the point 0, 0. {%- endcomment -%}
+{%- capture symbols -%}
+{%- for step in context.ratingScale -%}
+  {%- assign share = forloop.index0 | divided_by: last -%}
+  {%- if parameters.symbol == "filled-circle" -%}
+    {%- if share > 0 and share < 1 -%}
+    {"type": "sector", "shape": {"cx": 0, "cy": 0, "r0": 0, "r": {{ radius }}, "startAngle": -1.570796, "endAngle": {{ share | times: 6.283185 | minus: 1.570796 }}, "clockwise": true}, "style": {"fill": {{ accent | to_json }}}},
+    {%- endif -%}
+    {"type": "circle", "shape": {"cx": 0, "cy": 0, "r": {{ radius }}}, "style": {"fill": {% if share == 1 %}{{ accent | to_json }}{% else %}null{% endif %}, "stroke": {{ accent | to_json }}, "lineWidth": 1.5}}
+  {%- elsif parameters.symbol == "traffic-light" -%}
+    {%- if share < 0.5 %}{% assign weight = share | times: 2 %}{% assign light = "#C8402F" | mix: "#E0A21B", weight %}{% else %}{% assign weight = share | times: 2 | minus: 1 %}{% assign light = "#E0A21B" | mix: "#2F8F5B", weight %}{% endif -%}
+    {"type": "circle", "shape": {"cx": 0, "cy": {{ size | plus: 4 | divided_by: -2.0 }}, "r": {{ radius }}}, "style": {"fill": {{ light | to_json }}}}, {"type": "text", "x": 0, "y": {{ size | plus: 4 | divided_by: -2.0 | plus: radius | plus: 4 }}, "style": {"text": {{ step | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "align": "center", "verticalAlign": "top", "width": {{ wide | minus: 6 }}, "overflow": "truncate"}}
+  {%- else -%}
+    {"type": "text", "x": 0, "y": 0, "style": {"text": {{ step | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "align": "center", "verticalAlign": "middle", "width": {{ wide | minus: 6 }}, "overflow": "truncate"}}
+  {%- endif -%}
+  {%- unless forloop.last %}{{ newline }}{% endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign symbols = symbols | split: newline -%}
+{
+  "animation": false,
+  "backgroundColor": {{ style.background | to_json }},
+  "graphic": {"elements": [
+  {%- for criterion in context.criterionOrder %}
+    {"type": "text", "x": {{ forloop.index0 | plus: 0.5 | times: wide | plus: left }}, "y": {{ top | divided_by: 2.0 }}, "style": {"text": {{ criterion | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "align": "center", "verticalAlign": "middle", "width": {{ wide | minus: 8 }}, "overflow": "truncate"}},
+  {%- endfor -%}
+  {%- for item in context.itemOrder -%}
+    {%- assign y = forloop.index0 | plus: 0.5 | times: tall | plus: top -%}
+    {%- assign rule = forloop.index0 | times: tall | plus: top %}
+    {"type": "line", "shape": {"x1": 12, "y1": {{ rule }}, "x2": {{ right }}, "y2": {{ rule }}}, "style": {"stroke": {{ style.gridColor | to_json }}, "lineWidth": 1}},
+    {"type": "text", "x": 12, "y": {{ y }}, "style": {"text": {{ item | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "verticalAlign": "middle", "width": {{ left | minus: 20 }}, "overflow": "truncate"}},
+    {%- assign own = data | where: "item", item -%}
+    {%- for criterion in context.criterionOrder -%}
+      {%- assign x = forloop.index0 | plus: 0.5 | times: wide | plus: left -%}
+      {%- assign cell = own | where: "criterion", criterion | first -%}
+      {%- if cell -%}
+        {%- for step in context.ratingScale -%}
+          {%- if step == cell.rating %}
+    {"type": "group", "name": {{ item | append: " / " | append: criterion | append: ": " | append: step | to_json }}, "x": {{ x }}, "y": {{ y }}, "children": [{{ symbols[forloop.index0] }}]},
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if parameters.showLegend and parameters.symbol == "filled-circle" -%}
+    {%- assign each = right | minus: 12.0 | divided_by: context.ratingScale.size -%}
+    {%- assign shrink = size | times: 0.5 | divided_by: radius | at_most: 1 -%}
+    {%- for step in context.ratingScale -%}
+      {%- assign x = forloop.index0 | times: each | plus: 12 | plus: size %}
+    {"type": "group", "x": {{ x }}, "y": {{ size | times: 1.4 | times: -1 | plus: parameters.height }}, "scaleX": {{ shrink }}, "scaleY": {{ shrink }}, "children": [{{ symbols[forloop.index0] }}]},
+    {"type": "text", "x": {{ x | plus: size }}, "y": {{ size | times: 1.4 | times: -1 | plus: parameters.height }}, "style": {"text": {{ step | to_json }}, "fill": {{ style.labelColor | to_json }}, "font": {{ font }}, "verticalAlign": "middle", "width": {{ each | minus: size | minus: size | minus: 6 }}, "overflow": "truncate"}},
+    {%- endfor -%}
+  {%- endif %}
+    {"type": "line", "shape": {"x1": 12, "y1": {{ floor }}, "x2": {{ right }}, "y2": {{ floor }}}, "style": {"stroke": {{ style.gridColor | to_json }}, "lineWidth": 1}}
+  ]}
+}
