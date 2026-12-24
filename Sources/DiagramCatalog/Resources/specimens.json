@@ -83215,7 +83215,7 @@
         "properties": {
          "font": {
           "additionalProperties": false,
-          "description": null,
+          "description": "The face of the role.",
           "properties": {
            "faceIndex": {
             "description": "The place of the face in the file, counted from 0.",
@@ -83255,7 +83255,7 @@
           "type": "string"
          },
          "sample": {
-          "description": null,
+          "description": "The words in which the role is shown.",
           "oneOf": [
            {
             "additionalProperties": false,

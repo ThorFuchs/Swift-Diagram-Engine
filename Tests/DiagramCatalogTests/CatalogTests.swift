@@ -69,6 +69,22 @@ let bundled = Result { try Catalog.bundled() }
     }
 
     /// catalog/input-roles classifies every field and parameter.
+    /// Strict JSON Schema readers reject a schema with an empty description.
+    @Test func descriptionsAreTexts() {
+        func check(_ schema: JSONValue, in specimen: Specimen, areNames: Bool = false) {
+            for (key, value) in schema.objectValue ?? [:] {
+                if key == "description", !areNames { #expect(value.stringValue != nil, "\(specimen.id)") }
+                check(value, in: specimen, areNames: key == "properties" && !areNames)
+            }
+            for item in schema.arrayValue ?? [] { check(item, in: specimen) }
+        }
+        for specimen in catalog.specimens {
+            check(specimen.input.dataSchema, in: specimen)
+            if let context = specimen.input.contextSchema { check(context, in: specimen) }
+            check(specimen.parameters.schema, in: specimen)
+        }
+    }
+
     @Test func everyFieldAndParameterHasAMeaning() throws {
         for specimen in catalog.specimens {
             let schema = specimen.input.dataSchema
