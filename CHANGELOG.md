@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Calendars, clocks, widgets and compositions take the rounded look too. Calendars
+  draw the themes `rounded` and `rounded-midnight`, compositions a second look of
+  Swift-Composition-Graphics when the request has a style of the rounded profile.
+  The classic profile, a calendar that names its own `theme`, and raw sources
+  without a theme draw as before. A host with its own pictures registers
+  `CompositionLookEngine.registrations(options:)` in place of the registrations of
+  `CompositionDiagramEngine`, so that both looks get them.
+- Swift-Composition-Graphics from 0.5.0 and Swift-Temporal-Graphics from 0.4.0.
 - Swift-Graph-Graphics draws prepared, circular, force, clustered, radial and
   rank-constrained networks and work breakdowns from their documents.
   `GraphGraphicsSource` has `links`, and its `Layout` has seven new cases: a
