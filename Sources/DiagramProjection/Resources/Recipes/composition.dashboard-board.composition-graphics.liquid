@@ -1,0 +1,14 @@
+{%- comment -%}
+composition/multi-figure/composition.dashboard-board → Swift-Composition-Graphics.
+One block per area.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign sections = data | map: "section" | uniq -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.dashboard-board",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"columns": {{ parameters.columns | to_json }}, "gap": {{ parameters.gap | to_json }}},
+  "input": {"title": {{ context.title | to_json }}, "sections": [{% for section in sections %}{% assign own = data | where: "section", section %}{% assign place = forloop.index0 %}{"id": "section-{{ place }}", "heading": {{ section | to_json }}, "slots": [{% for row in own %}{"id": "card-{{ place }}-{{ forloop.index0 }}", "content": {"kind": "component", "request": {% case row.card %}{% when "metric" %}{"profile": "composition.scalar-card", "input": {"title": {{ row.title | to_json }}, "value": {{ row.value }}{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}, "parameters": {"numberFormat": {{ parameters.numberFormat | to_json }}, "locale": {{ parameters.locale | to_json }}}}{% when "trend" %}{"profile": "composition.trend-card", "input": {"title": {{ row.title | to_json }}, "observations": [{% for point in row.points %}{"label": {{ point.label | to_json }}, "value": {{ point.value }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}, "parameters": {"locale": {{ parameters.locale | to_json }}}}{% when "status" %}{"profile": "composition.status-card", "input": {"title": {{ row.title | to_json }}, "status": {{ row.status | to_json }}, "statusLabel": {{ row.text | to_json }}}, "parameters": {"indicator": "dot"}}{% else %}{"profile": "composition.definition-card", "input": {"term": {{ row.title | to_json }}, "definition": {{ row.text | to_json }}}, "parameters": {}}{% endcase %}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %}, {% endunless %}{% endfor %}]}
+}

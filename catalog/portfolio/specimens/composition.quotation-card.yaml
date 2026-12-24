@@ -1,0 +1,103 @@
+schemaVersion: 0.1.0
+id: composition.quotation-card
+group: composition
+family: text
+name: Quotation Card
+status: draft
+semantics:
+  purpose: Show words of someone.
+  relations:
+  - The one row is one quotation, word for word.
+  recommendWhen:
+  - The exact words matter.
+  avoidWhen:
+  - The words are your own; use a callout.
+input:
+  sourceShape: List<Record>
+  dataSchema:
+    type: array
+    minItems: 1
+    maxItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+      - quote
+      properties:
+        quote:
+          type: string
+          description: The words, without quotation marks.
+          minLength: 1
+          maxLength: 2000
+          pattern: \S
+        attribution:
+          type: string
+          description: Who said them.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+        source:
+          type: string
+          description: Where they are from.
+          minLength: 1
+          maxLength: 200
+          pattern: ^[^\r\n]*\S[^\r\n]*$
+  contextSchema:
+    type: object
+    additionalProperties: false
+    required: []
+    properties: {}
+  constraints: []
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+  derivationBoundary: The caller supplies every value; the drawing derives none.
+parameters:
+  schema:
+    type: object
+    additionalProperties: false
+    properties:
+      width:
+        type: integer
+        description: Outer width in points. The height follows from the content.
+        minimum: 200
+        maximum: 4096
+        default: 320
+      variant:
+        type: string
+        description: How the card stands out from the page.
+        enum:
+        - plain
+        - outlined
+        - filled
+        default: outlined
+      alignment:
+        type: string
+        description: Which edge the text starts at.
+        enum:
+        - leading
+        - center
+        - trailing
+        default: leading
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: composition
+  domainPolicy: closed
+  normalizedWire: List<Record<quote, attribution, source>>
+  requiredRoles:
+  - quote
+  reason: Few facts, written as they are.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.3.0
+  recipeGroupCandidate: composition.quotation-card
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  data:
+  - quote: The map is not the territory.
+    attribution: Alfred Korzybski
+    source: A paper of 1931
+  context: {}
+  parameters: {}
+  notes:
+  - Illustrative facts.

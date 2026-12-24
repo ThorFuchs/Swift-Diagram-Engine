@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/editorial/composition.explanatory-figure → Swift-Composition-Graphics.
+The figure first, then the explanations.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.explanatory-figure",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"explanationPosition": {{ parameters.explanationPosition | to_json }}, "gap": {{ parameters.gap | to_json }}},
+  "input": {"title": {{ context.title | to_json }}, "figure": {"id": "figure", "content": {"kind": "component", "request": {% case context.figure.card %}{% when "metric" %}{"profile": "composition.scalar-card", "input": {"title": {{ context.figure.title | to_json }}, "value": {{ context.figure.value }}{% if context.figure.unit != nil %}, "unit": {{ context.figure.unit | to_json }}{% endif %}}, "parameters": {"numberFormat": {{ parameters.numberFormat | to_json }}, "locale": {{ parameters.locale | to_json }}}}{% when "trend" %}{"profile": "composition.trend-card", "input": {"title": {{ context.figure.title | to_json }}, "observations": [{% for point in context.figure.points %}{"label": {{ point.label | to_json }}, "value": {{ point.value }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.figure.unit != nil %}, "unit": {{ context.figure.unit | to_json }}{% endif %}}, "parameters": {"locale": {{ parameters.locale | to_json }}}}{% when "status" %}{"profile": "composition.status-card", "input": {"title": {{ context.figure.title | to_json }}, "status": {{ context.figure.status | to_json }}, "statusLabel": {{ context.figure.text | to_json }}}, "parameters": {"indicator": "dot"}}{% else %}{"profile": "composition.definition-card", "input": {"term": {{ context.figure.title | to_json }}, "definition": {{ context.figure.text | to_json }}}, "parameters": {}}{% endcase %}}}, "explanations": [{% for row in data %}{"id": "explanation-{{ forloop.index0 }}", "content": {"kind": "component", "request": {"profile": "composition.definition-card", "input": {"term": {{ row.term | to_json }}, "definition": {{ row.text | to_json }}}, "parameters": {}}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if context.caption != nil %}, "caption": {{ context.caption | to_json }}{% endif %}}
+}

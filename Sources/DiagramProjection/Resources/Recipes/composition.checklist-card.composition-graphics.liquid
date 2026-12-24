@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/status/composition.checklist-card → Swift-Composition-Graphics.
+A mark and a word for each state.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.checklist-card",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"showSummary": {{ parameters.showSummary | to_json }}},
+  "input": {"title": {{ context.title | to_json }}, "items": [{% for row in data %}{"id": "item-{{ forloop.index0 }}", "label": {{ row.label | to_json }}, "state": {{ row.state | to_json }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}
+}

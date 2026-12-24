@@ -1,0 +1,13 @@
+{%- comment -%}
+composition/editorial/composition.profile-sheet → Swift-Composition-Graphics.
+The name, the facts, then the cards.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.profile-sheet",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"columns": {{ parameters.columns | to_json }}, "gap": {{ parameters.gap | to_json }}},
+  "input": {"name": {{ context.name | to_json }}{% if context.subtitle != nil %}, "subtitle": {{ context.subtitle | to_json }}{% endif %}, "identity": {"fields": [{% for row in data %}{"key": "field-{{ forloop.index0 }}", "label": {{ row.label | to_json }}, "value": {{ row.value | to_json }}{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% if context.portrait %}, "portrait": {"assetID": {{ context.portrait | to_json }}, "kind": "image", "alt": {{ context.portraitText | to_json }}}{% endif %}{% if context.cards %}, "panels": [{% for row in context.cards %}{"id": "panel-{{ forloop.index0 }}", "content": {"kind": "component", "request": {% case row.card %}{% when "metric" %}{"profile": "composition.scalar-card", "input": {"title": {{ row.title | to_json }}, "value": {{ row.value }}{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}, "parameters": {}}{% when "trend" %}{"profile": "composition.trend-card", "input": {"title": {{ row.title | to_json }}, "observations": [{% for point in row.points %}{"label": {{ point.label | to_json }}, "value": {{ point.value }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if row.unit != nil %}, "unit": {{ row.unit | to_json }}{% endif %}}, "parameters": {}}{% when "status" %}{"profile": "composition.status-card", "input": {"title": {{ row.title | to_json }}, "status": {{ row.status | to_json }}, "statusLabel": {{ row.text | to_json }}}, "parameters": {"indicator": "dot"}}{% else %}{"profile": "composition.definition-card", "input": {"term": {{ row.title | to_json }}, "definition": {{ row.text | to_json }}}, "parameters": {}}{% endcase %}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}}
+}

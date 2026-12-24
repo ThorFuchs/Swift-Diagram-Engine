@@ -35,7 +35,7 @@ private let shared = Result { try Projector.bundled() }
         "typography.repertoire.glyph-grid": ["typography-graphics"],
     ]
 
-    /// Colours and calendars, drawn by native engines with their own layout.
+    /// Colours, calendars and cards, drawn by native engines with their own layout.
     static let nativeRecipes: [String: [String]] = [
         "color-graphics": ["color-contrast-matrix", "color-gradient-bar", "color-gradient-samples", "color-hue-spectrum",
                            "color-hue-wheel", "color-palette", "color-proportion-strip", "color-role-board", "color-swatch",
@@ -44,6 +44,16 @@ private let shared = Result { try Projector.bundled() }
         "temporal-graphics": ["calendar.day-card", "calendar.day-folio", "calendar.half-year", "calendar.month-folio",
                               "calendar.month-grid", "calendar.multi-month", "calendar.quarter", "calendar.week-grid",
                               "calendar.week-strip", "calendar.year"],
+        "composition-graphics": ["composition.before-after", "composition.callout-card", "composition.card-collection",
+                                 "composition.checklist-card", "composition.comparison-card", "composition.dashboard-board",
+                                 "composition.definition-card", "composition.delta-card", "composition.executive-summary",
+                                 "composition.explanatory-figure", "composition.fact-board", "composition.fact-sheet",
+                                 "composition.figure-card", "composition.figure-grid", "composition.freeform",
+                                 "composition.key-value-card", "composition.metric-grid", "composition.metric-strip",
+                                 "composition.multi-panel-figure", "composition.profile-sheet", "composition.progress-card",
+                                 "composition.quotation-card", "composition.range-card", "composition.scalar-card",
+                                 "composition.scorecard", "composition.side-by-side", "composition.small-multiples",
+                                 "composition.status-card", "composition.trend-card"],
     ]
 
     /// Order and structure, written in the diagram languages.

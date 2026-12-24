@@ -1,0 +1,14 @@
+{%- comment -%}
+composition/scalar/composition.progress-card → Swift-Composition-Graphics.
+A bar that fills up to the value.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign row = data | first -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.progress-card",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"locale": {{ parameters.locale | to_json }}, "showValue": {{ parameters.showValue | to_json }}, "showFraction": {{ parameters.showFraction | to_json }}},
+  "input": {"title": {{ row.title | to_json }}, "value": {{ row.value }}, "minimum": {{ context.minimum }}, "maximum": {{ context.maximum }}{% if context.unit != nil %}, "unit": {{ context.unit | to_json }}{% endif %}}
+}

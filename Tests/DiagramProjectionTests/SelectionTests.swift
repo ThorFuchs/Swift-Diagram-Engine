@@ -207,10 +207,10 @@ enum SalesFixture {
     @Test func everySpecimenIsEvaluatedAndOnlyTypesWithRulesAreFullyChecked() throws {
         let selection = projector.select(try SalesFixture.dataset())
         #expect(selection.candidates.count == projector.catalog.specimens.count)
-        // The two columns, the histogram, the colour and calendar types, graphs, maps, samples and prepared charts.
+        // The two columns, the histogram, the colour and calendar types, graphs, maps, samples, cards and prepared charts.
         let native = projector.catalog.specimens
-            .filter { ["color-graphics", "temporal-graphics"].contains($0.implementation.engine) }.map(\.id)
-        #expect(native.count == 25)
+            .filter { ["color-graphics", "temporal-graphics", "composition-graphics"].contains($0.implementation.engine) }.map(\.id)
+        #expect(native.count == 25 + 29)
         let charts = projector.catalog.specimens.filter { $0.implementation.engine == "chart-graphics" }.map(\.id)
         #expect(charts.count == 28)
         let checked = selection.candidates.filter { $0.coverage == .checked }.map(\.specimen)

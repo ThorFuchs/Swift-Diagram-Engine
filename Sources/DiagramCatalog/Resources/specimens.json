@@ -50108,6 +50108,7193 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<moment, card, title, value, points, unit, status, text>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "moment",
+     "card",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "afterLabel": "April",
+     "beforeLabel": "March",
+     "subject": "Second ticket counter"
+    },
+    "data": [
+     {
+      "card": "metric",
+      "moment": "before",
+      "title": "Waiting time in minutes",
+      "value": 26
+     },
+     {
+      "card": "status",
+      "moment": "before",
+      "status": "error",
+      "text": "Reaches the street",
+      "title": "Queue"
+     },
+     {
+      "card": "metric",
+      "moment": "after",
+      "title": "Waiting time in minutes",
+      "value": 9
+     },
+     {
+      "card": "status",
+      "moment": "after",
+      "status": "success",
+      "text": "Stays inside",
+      "title": "Queue"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "comparison",
+   "group": "composition",
+   "id": "composition.before-after",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.before-after",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "There is at least one card before and one after the change.",
+     "A metric has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "afterLabel": {
+       "description": "The time after in words.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "beforeLabel": {
+       "description": "The time before in words.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "subject": {
+       "description": "What changed.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "subject",
+      "beforeLabel",
+      "afterLabel"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "card": {
+        "description": "What the card shows: a number, a trend, a state or a note.",
+        "enum": [
+         "metric",
+         "trend",
+         "status",
+         "note"
+        ],
+        "type": "string"
+       },
+       "moment": {
+        "description": "Whether the card shows the time before or after the change.",
+        "enum": [
+         "before",
+         "after"
+        ],
+        "type": "string"
+       },
+       "points": {
+        "description": "The values of a trend, in order.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "description": "The moment.",
+           "maxLength": 200,
+           "minLength": 1,
+           "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+           "type": "string"
+          },
+          "value": {
+           "description": "The value.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "label",
+          "value"
+         ],
+         "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 2,
+        "type": "array"
+       },
+       "status": {
+        "description": "The kind of state, which decides the colour.",
+        "enum": [
+         "neutral",
+         "success",
+         "warning",
+         "error",
+         "info",
+         "pending",
+         "unavailable"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "The state in words, or the text of a note.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "title": {
+        "description": "Its heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number of a metric.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "moment",
+       "card",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 24,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "card",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "moment",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "points",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "status",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Before and After",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "orientation": "orientation",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Whether the parts stand next to each other or above each other.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 560,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/comparison/composition.before-after",
+   "semantics": {
+    "avoidWhen": [
+     "The time between matters; use a line."
+    ],
+    "purpose": "Show one thing before and after a change.",
+    "recommendWhen": [
+     "The effect of one change is shown."
+    ],
+    "relations": [
+     "One row is one card.",
+     "The change is stated; the drawing does not look for it."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.before-after.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<message, title, meaning>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "message",
+     "meaning"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "meaning": "warning",
+      "message": "The museum closes an hour earlier on the day before a holiday.",
+      "title": "Opening hours"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "text",
+   "group": "composition",
+   "id": "composition.callout-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.callout-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "meaning": {
+        "description": "What kind of remark it is.",
+        "enum": [
+         "note",
+         "tip",
+         "important",
+         "warning",
+         "error"
+        ],
+        "type": "string"
+       },
+       "message": {
+        "description": "The remark.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "title": {
+        "description": "Its heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "message",
+       "meaning"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "meaning",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "message",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Callout Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "indicator": "indicator",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "indicator": {
+       "default": "label",
+       "description": "Whether the kind is written, or shown as a bar at the edge.",
+       "enum": [
+        "label",
+        "bar"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/text/composition.callout-card",
+   "semantics": {
+    "avoidWhen": [
+     "Everything seems important; write plain text."
+    ],
+    "purpose": "Make one remark stand out.",
+    "recommendWhen": [
+     "One remark must not be missed."
+    ],
+    "relations": [
+     "The one row is one remark."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.callout-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<card, title, value, points, unit, status, text>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "card",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "card": "metric",
+      "title": "Visitors",
+      "value": 12840
+     },
+     {
+      "card": "trend",
+      "points": [
+       {
+        "label": "Mon",
+        "value": 410
+       },
+       {
+        "label": "Tue",
+        "value": 455
+       },
+       {
+        "label": "Wed",
+        "value": 502
+       },
+       {
+        "label": "Thu",
+        "value": 480
+       },
+       {
+        "label": "Fri",
+        "value": 560
+       },
+       {
+        "label": "Sat",
+        "value": 731
+       }
+      ],
+      "title": "Loans"
+     },
+     {
+      "card": "status",
+      "status": "warning",
+      "text": "Runs on the spare pump",
+      "title": "Heating"
+     },
+     {
+      "card": "note",
+      "text": "The children’s section moves to the second floor.",
+      "title": "Next week"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "collection",
+   "group": "composition",
+   "id": "composition.card-collection",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.card-collection",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A metric has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "card": {
+        "description": "What the card shows: a number, a trend, a state or a note.",
+        "enum": [
+         "metric",
+         "trend",
+         "status",
+         "note"
+        ],
+        "type": "string"
+       },
+       "points": {
+        "description": "The values of a trend, in order.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "description": "The moment.",
+           "maxLength": 200,
+           "minLength": 1,
+           "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+           "type": "string"
+          },
+          "value": {
+           "description": "The value.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "label",
+          "value"
+         ],
+         "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 2,
+        "type": "array"
+       },
+       "status": {
+        "description": "The kind of state, which decides the colour.",
+        "enum": [
+         "neutral",
+         "success",
+         "warning",
+         "error",
+         "info",
+         "pending",
+         "unavailable"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "The state in words, or the text of a note.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "title": {
+        "description": "Its heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number of a metric.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "card",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 48,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "card",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "points",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "status",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Card Collection",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 6,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/collection/composition.card-collection",
+   "semantics": {
+    "avoidWhen": [
+     "All cards are numbers; use a metric grid."
+    ],
+    "purpose": "Show cards of different kinds together.",
+    "recommendWhen": [
+     "Different kinds of facts belong together."
+    ],
+    "relations": [
+     "One row is one card.",
+     "Cards follow from left to right and from top to bottom."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.card-collection.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<label, state>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "label",
+     "state"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "Workshop"
+    },
+    "data": [
+     {
+      "label": "Reserve the room",
+      "state": "complete"
+     },
+     {
+      "label": "Send the invitations",
+      "state": "complete"
+     },
+     {
+      "label": "Order the food",
+      "state": "incomplete"
+     },
+     {
+      "label": "Print the badges",
+      "state": "blocked"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "status",
+   "group": "composition",
+   "id": "composition.checklist-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.checklist-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A step occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "What the steps lead to.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The step.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "state": {
+        "description": "Where the step stands.",
+        "enum": [
+         "complete",
+         "incomplete",
+         "blocked",
+         "notApplicable"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "label",
+       "state"
+      ],
+      "type": "object"
+     },
+     "maxItems": 48,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing counts the finished steps if asked.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "state",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Checklist Card",
+   "parameters": {
+    "options": [
+     "showSummary"
+    ],
+    "presentation": {
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "showSummary": {
+       "default": true,
+       "description": "Count the steps that are done.",
+       "type": "boolean"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/status/composition.checklist-card",
+   "semantics": {
+    "avoidWhen": [
+     "Steps have dates; use a schedule."
+    ],
+    "purpose": "Show which steps are done.",
+    "recommendWhen": [
+     "Readers check what is left to do."
+    ],
+    "relations": [
+     "One row is one step, in the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.checklist-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "unit": "min"
+    },
+    "data": [
+     {
+      "title": "By train",
+      "value": 214
+     },
+     {
+      "title": "By car",
+      "value": 251
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "comparison",
+   "group": "composition",
+   "id": "composition.comparison-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.comparison-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The two numbers have different names."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "unit": {
+       "description": "The unit, written behind the number.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "description": "What the number says.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing subtracts one number from the other if asked.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Comparison Card",
+   "parameters": {
+    "options": [
+     "showDifference"
+    ],
+    "presentation": {
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "orientation": "orientation",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Whether the parts stand next to each other or above each other.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "showDifference": {
+       "default": false,
+       "description": "Write the difference between the two.",
+       "type": "boolean"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/comparison/composition.comparison-card",
+   "semantics": {
+    "avoidWhen": [
+     "More than two are compared; use bars."
+    ],
+    "purpose": "Show two numbers next to each other.",
+    "recommendWhen": [
+     "Two numbers are weighed against each other."
+    ],
+    "relations": [
+     "The two rows are the two numbers, in the same unit."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.comparison-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<section, card, title, value, points, unit, status, text>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "section",
+     "card",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "Library today"
+    },
+    "data": [
+     {
+      "card": "metric",
+      "section": "Use",
+      "title": "Visitors",
+      "value": 12840
+     },
+     {
+      "card": "trend",
+      "points": [
+       {
+        "label": "Mon",
+        "value": 410
+       },
+       {
+        "label": "Tue",
+        "value": 455
+       },
+       {
+        "label": "Wed",
+        "value": 502
+       },
+       {
+        "label": "Thu",
+        "value": 480
+       },
+       {
+        "label": "Fri",
+        "value": 560
+       },
+       {
+        "label": "Sat",
+        "value": 731
+       }
+      ],
+      "section": "Use",
+      "title": "Loans"
+     },
+     {
+      "card": "status",
+      "section": "House",
+      "status": "warning",
+      "text": "Runs on the spare pump",
+      "title": "Heating"
+     },
+     {
+      "card": "note",
+      "section": "House",
+      "text": "The children’s section moves to the second floor.",
+      "title": "Next week"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "multi-figure",
+   "group": "composition",
+   "id": "composition.dashboard-board",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.dashboard-board",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "There are at most 12 areas with 24 cards each.",
+     "A metric has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The heading.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "card": {
+        "description": "What the card shows: a number, a trend, a state or a note.",
+        "enum": [
+         "metric",
+         "trend",
+         "status",
+         "note"
+        ],
+        "type": "string"
+       },
+       "points": {
+        "description": "The values of a trend, in order.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "description": "The moment.",
+           "maxLength": 200,
+           "minLength": 1,
+           "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+           "type": "string"
+          },
+          "value": {
+           "description": "The value.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "label",
+          "value"
+         ],
+         "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 2,
+        "type": "array"
+       },
+       "section": {
+        "description": "The area.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "status": {
+        "description": "The kind of state, which decides the colour.",
+        "enum": [
+         "neutral",
+         "success",
+         "warning",
+         "error",
+         "info",
+         "pending",
+         "unavailable"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "The state in words, or the text of a note.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "title": {
+        "description": "Its heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number of a metric.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "section",
+       "card",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 288,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "card",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "points",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "section",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "status",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Dashboard Board",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 6,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/multi-figure/composition.dashboard-board",
+   "semantics": {
+    "avoidWhen": [
+     "One question is answered; use one chart."
+    ],
+    "purpose": "Show the state of several areas on one page.",
+    "recommendWhen": [
+     "One page answers how things stand."
+    ],
+    "relations": [
+     "One row is one card; areas follow in the order in which they first occur."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.dashboard-board.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<term, definition, context>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "term",
+     "definition"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "context": "Transport planning",
+      "definition": "A line through all places that can be reached in the same time.",
+      "term": "Isochrone"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "text",
+   "group": "composition",
+   "id": "composition.definition-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.definition-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "context": {
+        "description": "Where it has this meaning.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "definition": {
+        "description": "What it means.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "term": {
+        "description": "The term.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "term",
+       "definition"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "context",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "definition",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "term",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Definition Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "alignment": "alignment",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "alignment": {
+       "default": "leading",
+       "description": "Which edge the text starts at.",
+       "enum": [
+        "leading",
+        "center",
+        "trailing"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/text/composition.definition-card",
+   "semantics": {
+    "avoidWhen": [
+     "Many terms are explained; use a table."
+    ],
+    "purpose": "Explain one term.",
+    "recommendWhen": [
+     "Readers need a word before they go on."
+    ],
+    "relations": [
+     "The one row is one term."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.definition-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value, baseline>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value",
+     "baseline"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "baselineLabel": "last week"
+    },
+    "data": [
+     {
+      "baseline": 11200,
+      "title": "Visitors",
+      "value": 12840
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "scalar",
+   "group": "composition",
+   "id": "composition.delta-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.delta-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A relative difference needs a baseline above zero."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "baselineLabel": {
+       "description": "What the comparison is, such as last week.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "unit": {
+       "description": "The unit, written behind the number.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "baselineLabel"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "baseline": {
+        "description": "The number it is compared with.",
+        "type": "number"
+       },
+       "title": {
+        "description": "What the number says.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number now.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value",
+       "baseline"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing subtracts the baseline, and divides by it for a relative difference.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "baseline",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Delta Card",
+   "parameters": {
+    "options": [
+     "deltaMode"
+    ],
+    "presentation": {
+     "desirability": "desirability",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "deltaMode": {
+       "default": "relative",
+       "description": "Whether the difference is a number or a share of the baseline.",
+       "enum": [
+        "absolute",
+        "relative"
+       ],
+       "type": "string"
+      },
+      "desirability": {
+       "default": "neutral",
+       "description": "Which direction is good, for the colour.",
+       "enum": [
+        "higher",
+        "lower",
+        "neutral"
+       ],
+       "type": "string"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/scalar/composition.delta-card",
+   "semantics": {
+    "avoidWhen": [
+     "More than two moments count; use a trend card."
+    ],
+    "purpose": "Show one number and how it differs from an earlier one.",
+    "recommendWhen": [
+     "A change matters as much as the number."
+    ],
+    "relations": [
+     "The one row holds the number and its baseline in the same unit."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.delta-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "cards": [
+      {
+       "card": "trend",
+       "points": [
+        {
+         "label": "Mon",
+         "value": 410
+        },
+        {
+         "label": "Tue",
+         "value": 455
+        },
+        {
+         "label": "Wed",
+         "value": 502
+        },
+        {
+         "label": "Thu",
+         "value": 480
+        },
+        {
+         "label": "Fri",
+         "value": 560
+        },
+        {
+         "label": "Sat",
+         "value": 731
+        }
+       ],
+       "title": "Loans"
+      },
+      {
+       "card": "status",
+       "status": "warning",
+       "text": "Runs on the spare pump",
+       "title": "Heating"
+      }
+     ],
+     "conclusion": "The second counter paid off: more visitors, and shorter queues.",
+     "title": "The library in April"
+    },
+    "data": [
+     {
+      "title": "Visitors",
+      "value": 12840
+     },
+     {
+      "title": "Loans",
+      "value": 30415
+     },
+     {
+      "title": "Waiting time",
+      "unit": "min",
+      "value": 9
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "editorial",
+   "group": "composition",
+   "id": "composition.executive-summary",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.executive-summary",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A name occurs once.",
+     "A metric in context.cards has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "cards": {
+       "description": "Cards that support the numbers.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "card": {
+          "description": "What the card shows: a number, a trend, a state or a note.",
+          "enum": [
+           "metric",
+           "trend",
+           "status",
+           "note"
+          ],
+          "type": "string"
+         },
+         "points": {
+          "description": "The values of a trend, in order.",
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "label": {
+             "description": "The moment.",
+             "maxLength": 200,
+             "minLength": 1,
+             "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+             "type": "string"
+            },
+            "value": {
+             "description": "The value.",
+             "type": "number"
+            }
+           },
+           "required": [
+            "label",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 512,
+          "minItems": 2,
+          "type": "array"
+         },
+         "status": {
+          "description": "The kind of state, which decides the colour.",
+          "enum": [
+           "neutral",
+           "success",
+           "warning",
+           "error",
+           "info",
+           "pending",
+           "unavailable"
+          ],
+          "type": "string"
+         },
+         "text": {
+          "description": "The state in words, or the text of a note.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+         },
+         "title": {
+          "description": "Its heading.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "value": {
+          "description": "The number of a metric.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "card",
+         "title"
+        ],
+        "type": "object"
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "type": "array"
+      },
+      "conclusion": {
+       "description": "What follows from it.",
+       "maxLength": 2000,
+       "minLength": 1,
+       "pattern": "\\S",
+       "type": "string"
+      },
+      "title": {
+       "description": "The topic.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "description": "What the number says.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 12,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Executive Summary",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 3,
+       "description": "How many numbers stand next to each other.",
+       "maximum": 6,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 560,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/editorial/composition.executive-summary",
+   "semantics": {
+    "avoidWhen": [
+     "Readers have to check the numbers; use charts."
+    ],
+    "purpose": "Sum up a topic: a few numbers, evidence and one conclusion.",
+    "recommendWhen": [
+     "Readers have one minute."
+    ],
+    "relations": [
+     "One row is one number. The conclusion is written by the author, not derived."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.executive-summary.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<term, text>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "term",
+     "text"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "caption": "Loans per day in the third week of April.",
+     "figure": {
+      "card": "trend",
+      "points": [
+       {
+        "label": "Mon",
+        "value": 410
+       },
+       {
+        "label": "Tue",
+        "value": 455
+       },
+       {
+        "label": "Wed",
+        "value": 502
+       },
+       {
+        "label": "Thu",
+        "value": 480
+       },
+       {
+        "label": "Fri",
+        "value": 560
+       },
+       {
+        "label": "Sat",
+        "value": 731
+       }
+      ],
+      "title": "Loans"
+     },
+     "title": "A week of loans"
+    },
+    "data": [
+     {
+      "term": "The peak",
+      "text": "Saturday is the only day on which families come together."
+     },
+     {
+      "term": "The dip",
+      "text": "On Thursday the library closes at two."
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "editorial",
+   "group": "composition",
+   "id": "composition.explanatory-figure",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.explanatory-figure",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A term occurs once.",
+     "A metric as context.figure has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "caption": {
+       "description": "A line below the figure.",
+       "maxLength": 2000,
+       "minLength": 1,
+       "pattern": "\\S",
+       "type": "string"
+      },
+      "figure": {
+       "additionalProperties": false,
+       "description": "The card that is explained.",
+       "properties": {
+        "card": {
+         "description": "What the card shows: a number, a trend, a state or a note.",
+         "enum": [
+          "metric",
+          "trend",
+          "status",
+          "note"
+         ],
+         "type": "string"
+        },
+        "points": {
+         "description": "The values of a trend, in order.",
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "label": {
+            "description": "The moment.",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+           },
+           "value": {
+            "description": "The value.",
+            "type": "number"
+           }
+          },
+          "required": [
+           "label",
+           "value"
+          ],
+          "type": "object"
+         },
+         "maxItems": 512,
+         "minItems": 2,
+         "type": "array"
+        },
+        "status": {
+         "description": "The kind of state, which decides the colour.",
+         "enum": [
+          "neutral",
+          "success",
+          "warning",
+          "error",
+          "info",
+          "pending",
+          "unavailable"
+         ],
+         "type": "string"
+        },
+        "text": {
+         "description": "The state in words, or the text of a note.",
+         "maxLength": 2000,
+         "minLength": 1,
+         "pattern": "\\S",
+         "type": "string"
+        },
+        "title": {
+         "description": "Its heading.",
+         "maxLength": 200,
+         "minLength": 1,
+         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+         "type": "string"
+        },
+        "unit": {
+         "description": "The unit, written behind the number.",
+         "maxLength": 40,
+         "minLength": 1,
+         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+         "type": "string"
+        },
+        "value": {
+         "description": "The number of a metric.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "card",
+        "title"
+       ],
+       "type": "object"
+      },
+      "title": {
+       "description": "The heading.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "figure"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "term": {
+        "description": "What is explained.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "text": {
+        "description": "The explanation.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       }
+      },
+      "required": [
+       "term",
+       "text"
+      ],
+      "type": "object"
+     },
+     "maxItems": 12,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "term",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Explanatory Figure",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "explanationPosition": "explanationPosition",
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "explanationPosition": {
+       "default": "below",
+       "description": "Where the explanations stand.",
+       "enum": [
+        "below",
+        "leading",
+        "trailing"
+       ],
+       "type": "string"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/editorial/composition.explanatory-figure",
+   "semantics": {
+    "avoidWhen": [
+     "The figure speaks for itself; use it alone."
+    ],
+    "purpose": "Explain one drawing step by step.",
+    "recommendWhen": [
+     "A figure needs words to be understood."
+    ],
+    "relations": [
+     "One row is one explanation, in the order of reading."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.explanatory-figure.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<group, label, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "group",
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "cards": [
+      {
+       "card": "trend",
+       "points": [
+        {
+         "label": "Mon",
+         "value": 410
+        },
+        {
+         "label": "Tue",
+         "value": 455
+        },
+        {
+         "label": "Wed",
+         "value": 502
+        },
+        {
+         "label": "Thu",
+         "value": 480
+        },
+        {
+         "label": "Fri",
+         "value": 560
+        },
+        {
+         "label": "Sat",
+         "value": 731
+        }
+       ],
+       "title": "Loans"
+      },
+      {
+       "card": "status",
+       "status": "warning",
+       "text": "Runs on the spare pump",
+       "title": "Heating"
+      }
+     ],
+     "title": "City library"
+    },
+    "data": [
+     {
+      "group": "Building",
+      "label": "Built",
+      "value": "1908"
+     },
+     {
+      "group": "Building",
+      "label": "Floors",
+      "value": 4
+     },
+     {
+      "group": "Building",
+      "label": "Area",
+      "unit": "m²",
+      "value": 2150
+     },
+     {
+      "group": "Use",
+      "label": "Reading rooms",
+      "value": 3
+     },
+     {
+      "group": "Use",
+      "label": "Open on Sunday",
+      "value": false
+     },
+     {
+      "group": "Use",
+      "label": "Visitors a day",
+      "value": 640
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "editorial",
+   "group": "composition",
+   "id": "composition.fact-board",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.fact-board",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A fact occurs once in its group.",
+     "There are at most 12 groups with 24 facts each.",
+     "A metric in context.cards has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "cards": {
+       "description": "Cards that support the facts.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "card": {
+          "description": "What the card shows: a number, a trend, a state or a note.",
+          "enum": [
+           "metric",
+           "trend",
+           "status",
+           "note"
+          ],
+          "type": "string"
+         },
+         "points": {
+          "description": "The values of a trend, in order.",
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "label": {
+             "description": "The moment.",
+             "maxLength": 200,
+             "minLength": 1,
+             "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+             "type": "string"
+            },
+            "value": {
+             "description": "The value.",
+             "type": "number"
+            }
+           },
+           "required": [
+            "label",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 512,
+          "minItems": 2,
+          "type": "array"
+         },
+         "status": {
+          "description": "The kind of state, which decides the colour.",
+          "enum": [
+           "neutral",
+           "success",
+           "warning",
+           "error",
+           "info",
+           "pending",
+           "unavailable"
+          ],
+          "type": "string"
+         },
+         "text": {
+          "description": "The state in words, or the text of a note.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+         },
+         "title": {
+          "description": "Its heading.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "value": {
+          "description": "The number of a metric.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "card",
+         "title"
+        ],
+        "type": "object"
+       },
+       "maxItems": 8,
+       "minItems": 1,
+       "type": "array"
+      },
+      "title": {
+       "description": "The thing.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "group": {
+        "description": "The group of the fact.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "label": {
+        "description": "What the fact is about.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+        "maxLength": 2000,
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "group",
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 288,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Fact Board",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 6,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 560,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/editorial/composition.fact-board",
+   "semantics": {
+    "avoidWhen": [
+     "The facts are enough; use a fact sheet."
+    ],
+    "purpose": "Show facts about one thing with a few numbers or notes beside them.",
+    "recommendWhen": [
+     "Facts need some evidence or a state beside them."
+    ],
+    "relations": [
+     "One row is one fact; groups follow in the order in which they first occur."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.fact-board.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<group, label, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "group",
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "City library"
+    },
+    "data": [
+     {
+      "group": "Building",
+      "label": "Built",
+      "value": "1908"
+     },
+     {
+      "group": "Building",
+      "label": "Floors",
+      "value": 4
+     },
+     {
+      "group": "Building",
+      "label": "Area",
+      "unit": "m²",
+      "value": 2150
+     },
+     {
+      "group": "Use",
+      "label": "Reading rooms",
+      "value": 3
+     },
+     {
+      "group": "Use",
+      "label": "Open on Sunday",
+      "value": false
+     },
+     {
+      "group": "Use",
+      "label": "Visitors a day",
+      "value": 640
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "record",
+   "group": "composition",
+   "id": "composition.fact-sheet",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.fact-sheet",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A fact occurs once in its group.",
+     "There are at most 12 groups with 24 facts each."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The thing.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "group": {
+        "description": "The group of the fact.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "label": {
+        "description": "What the fact is about.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+        "maxLength": 2000,
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "group",
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 288,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Fact Sheet",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "nullLabel": "nullLabel",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 3,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "nullLabel": {
+       "default": "Unavailable",
+       "description": "What stands for a fact that is not known.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/record/composition.fact-sheet",
+   "semantics": {
+    "avoidWhen": [
+     "Several things have the same facts; use a table."
+    ],
+    "purpose": "List facts about one thing in groups.",
+    "recommendWhen": [
+     "Many facts about one thing are looked up."
+    ],
+    "relations": [
+     "One row is one fact; groups follow in the order in which they first occur."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.fact-sheet.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<picture, kind, text, caption, credit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "picture",
+     "kind",
+     "text"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "caption": "A sample picture.",
+      "credit": "Example",
+      "kind": "image",
+      "picture": "sample-image",
+      "text": "Blue circle on a pale field"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "media",
+   "group": "composition",
+   "id": "composition.figure-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.figure-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "description": "The line below.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "credit": {
+        "description": "Who made it.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "kind": {
+        "description": "Whether the picture is a photo or a drawing.",
+        "enum": [
+         "image",
+         "graphic"
+        ],
+        "type": "string"
+       },
+       "picture": {
+        "description": "The id under which the app hands the picture to Composition Graphics.",
+        "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+        "type": "string"
+       },
+       "text": {
+        "description": "What the picture shows, for readers who cannot see it.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "picture",
+       "kind",
+       "text"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "caption",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "credit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "asset",
+      "name": "picture",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Figure Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "fit": "fit",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "fit": {
+       "default": "contain",
+       "description": "Whether the whole picture is shown, or the space is filled.",
+       "enum": [
+        "contain",
+        "cover"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/media/composition.figure-card",
+   "semantics": {
+    "avoidWhen": [
+     "A chart is meant; draw it from its data."
+    ],
+    "purpose": "Show one picture with its caption.",
+    "recommendWhen": [
+     "A picture is the message."
+    ],
+    "relations": [
+     "The one row is one picture. The app holds the picture; the data only names it."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.figure-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<picture, text, caption>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "picture",
+     "text"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "Samples"
+    },
+    "data": [
+     {
+      "caption": "First sample",
+      "picture": "sample-graphic",
+      "text": "Two blue bars"
+     },
+     {
+      "caption": "Second sample",
+      "picture": "sample-graphic",
+      "text": "Two blue bars"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "multi-figure",
+   "group": "composition",
+   "id": "composition.figure-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.figure-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The heading.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "caption": {
+        "description": "The line below.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "picture": {
+        "description": "The id under which the app hands the picture to Composition Graphics.",
+        "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+        "type": "string"
+       },
+       "text": {
+        "description": "What the picture shows, for readers who cannot see it.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "picture",
+       "text"
+      ],
+      "type": "object"
+     },
+     "maxItems": 48,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "caption",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "asset",
+      "name": "picture",
+      "required": true
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Figure Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 8,
+       "minimum": 2,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/multi-figure/composition.figure-grid",
+   "semantics": {
+    "avoidWhen": [
+     "Drawings share a scale; use small multiples."
+    ],
+    "purpose": "Show several drawings with their captions.",
+    "recommendWhen": [
+     "Independent drawings belong together."
+    ],
+    "relations": [
+     "One row is one drawing. The app holds the drawings; the data only names them."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.figure-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<node, parent, kind, text, heading, columns, length, width, height>>",
+    "primaryModel": "composition",
+    "reason": "A tree of parts.",
+    "requiredRoles": [
+     "node",
+     "kind"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "kind": "column",
+      "length": 12,
+      "node": "page"
+     },
+     {
+      "heading": true,
+      "kind": "text",
+      "node": "title",
+      "parent": "page",
+      "text": "Two ways to the archive"
+     },
+     {
+      "kind": "row",
+      "length": 24,
+      "node": "ways",
+      "parent": "page"
+     },
+     {
+      "kind": "column",
+      "length": 6,
+      "node": "a",
+      "parent": "ways"
+     },
+     {
+      "height": 48,
+      "kind": "rectangle",
+      "node": "a1",
+      "parent": "a",
+      "width": 120
+     },
+     {
+      "kind": "text",
+      "node": "a2",
+      "parent": "a",
+      "text": "Through the reading room"
+     },
+     {
+      "kind": "column",
+      "length": 6,
+      "node": "b",
+      "parent": "ways"
+     },
+     {
+      "height": 48,
+      "kind": "ellipse",
+      "node": "b1",
+      "parent": "b",
+      "width": 120
+     },
+     {
+      "kind": "text",
+      "node": "b2",
+      "parent": "b",
+      "text": "Through the courtyard"
+     },
+     {
+      "kind": "divider",
+      "length": 264,
+      "node": "line",
+      "parent": "page"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "authored-composition",
+   "group": "composition",
+   "id": "composition.freeform",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.freeform",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "Every id occurs once.",
+     "One part has no parent; the others name one, without going in circles.",
+     "Only rows, columns and grids hold parts, and at least one.",
+     "A text has its words, a grid its columns, a divider and a spacer a length, and a rectangle and an ellipse a width and a height."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "columns": {
+        "description": "How many parts of a grid stand next to each other.",
+        "maximum": 12,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "heading": {
+        "description": "Whether the text is a heading.",
+        "type": "boolean"
+       },
+       "height": {
+        "description": "Its height.",
+        "exclusiveMinimum": 0,
+        "maximum": 4096,
+        "type": "number"
+       },
+       "kind": {
+        "description": "What the part is. Rows, columns and grids hold other parts.",
+        "enum": [
+         "row",
+         "column",
+         "grid",
+         "text",
+         "divider",
+         "spacer",
+         "rectangle",
+         "ellipse"
+        ],
+        "type": "string"
+       },
+       "length": {
+        "description": "The space between the parts of a row, column or grid, the length of a divider, or the room that a spacer keeps free.",
+        "maximum": 4096,
+        "minimum": 0,
+        "type": "number"
+       },
+       "node": {
+        "description": "The id of the part.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "parent": {
+        "description": "The part it lies in.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "text": {
+        "description": "The words of a text.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "width": {
+        "description": "The width of a rectangle or an ellipse.",
+        "exclusiveMinimum": 0,
+        "maximum": 4096,
+        "type": "number"
+       }
+      },
+      "required": [
+       "node",
+       "kind"
+      ],
+      "type": "object"
+     },
+     "maxItems": 500,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "layout",
+      "name": "columns",
+      "required": false,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "heading",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "height",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "length",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "layout",
+      "name": "width",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Freeform Composition",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/authored-composition/composition.freeform",
+   "semantics": {
+    "avoidWhen": [
+     "The facts have a shape of their own; use the type for it."
+    ],
+    "purpose": "Build a drawing of your own from boxes, text and shapes.",
+    "recommendWhen": [
+     "No other type fits."
+    ],
+    "relations": [
+     "One row is one part; parts of the same parent follow in the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.freeform.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<label, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "Gotthard line"
+    },
+    "data": [
+     {
+      "label": "Route",
+      "value": "Zurich to Milan"
+     },
+     {
+      "label": "Distance",
+      "unit": "km",
+      "value": 277
+     },
+     {
+      "label": "Border crossing",
+      "value": true
+     },
+     {
+      "label": "Operator",
+      "value": null
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "record",
+   "group": "composition",
+   "id": "composition.key-value-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.key-value-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A fact occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "The thing.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "What the fact is about.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+        "maxLength": 2000,
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 24,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Key–Value Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "labelPosition": "labelPosition",
+     "nullLabel": "nullLabel",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "labelPosition": {
+       "default": "leading",
+       "description": "Whether a label stands before or above its value.",
+       "enum": [
+        "leading",
+        "above"
+       ],
+       "type": "string"
+      },
+      "nullLabel": {
+       "default": "Unavailable",
+       "description": "What stands for a fact that is not known.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/record/composition.key-value-card",
+   "semantics": {
+    "avoidWhen": [
+     "Several things have the same facts; use a table."
+    ],
+    "purpose": "List facts about one thing.",
+    "recommendWhen": [
+     "A few facts are looked up."
+    ],
+    "relations": [
+     "One row is one fact; null says that it is not known."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.key-value-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "title": "Visitors",
+      "value": 12840
+     },
+     {
+      "title": "Loans",
+      "value": 30415
+     },
+     {
+      "title": "New members",
+      "value": 212
+     },
+     {
+      "title": "Open days",
+      "value": 26
+     },
+     {
+      "title": "Reading groups",
+      "value": 9
+     },
+     {
+      "title": "Lost books",
+      "value": 37
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "collection",
+   "group": "composition",
+   "id": "composition.metric-grid",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.metric-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A name occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "description": "What the number says.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 48,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Metric Grid",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 3,
+       "description": "How many stand next to each other.",
+       "maximum": 8,
+       "minimum": 2,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/collection/composition.metric-grid",
+   "semantics": {
+    "avoidWhen": [
+     "The numbers have to be compared; use bars."
+    ],
+    "purpose": "Show many numbers in a grid.",
+    "recommendWhen": [
+     "More numbers are shown than fit in one line."
+    ],
+    "relations": [
+     "One row is one number, from left to right and from top to bottom."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.metric-grid.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "title": "Visitors",
+      "value": 12840
+     },
+     {
+      "title": "Loans",
+      "value": 30415
+     },
+     {
+      "title": "New members",
+      "value": 212
+     },
+     {
+      "title": "Open days",
+      "value": 26
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "collection",
+   "group": "composition",
+   "id": "composition.metric-strip",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.metric-strip",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A name occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "description": "What the number says.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 12,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Metric Strip",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "orientation": "orientation",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "orientation": {
+       "default": "horizontal",
+       "description": "Whether the parts stand next to each other or above each other.",
+       "enum": [
+        "horizontal",
+        "vertical"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 640,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/collection/composition.metric-strip",
+   "semantics": {
+    "avoidWhen": [
+     "The numbers have to be compared; use bars."
+    ],
+    "purpose": "Show a few numbers in one line.",
+    "recommendWhen": [
+     "A handful of numbers sums up a period."
+    ],
+    "relations": [
+     "One row is one number; the numbers need not have the same unit."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.metric-strip.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<card, title, value, points, unit, status, text>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "card",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "caption": "A: loans, B: visitors, C: visitors in April, D: outlook.",
+     "title": "A week in the library"
+    },
+    "data": [
+     {
+      "card": "trend",
+      "points": [
+       {
+        "label": "Mon",
+        "value": 410
+       },
+       {
+        "label": "Tue",
+        "value": 455
+       },
+       {
+        "label": "Wed",
+        "value": 502
+       },
+       {
+        "label": "Thu",
+        "value": 480
+       },
+       {
+        "label": "Fri",
+        "value": 560
+       },
+       {
+        "label": "Sat",
+        "value": 731
+       }
+      ],
+      "title": "Loans"
+     },
+     {
+      "card": "trend",
+      "points": [
+       {
+        "label": "Mon",
+        "value": 300
+       },
+       {
+        "label": "Tue",
+        "value": 322
+       },
+       {
+        "label": "Wed",
+        "value": 377
+       },
+       {
+        "label": "Thu",
+        "value": 210
+       },
+       {
+        "label": "Fri",
+        "value": 402
+       },
+       {
+        "label": "Sat",
+        "value": 655
+       }
+      ],
+      "title": "Visitors"
+     },
+     {
+      "card": "metric",
+      "title": "Visitors",
+      "value": 12840
+     },
+     {
+      "card": "note",
+      "text": "The children’s section moves to the second floor.",
+      "title": "Next week"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "multi-figure",
+   "group": "composition",
+   "id": "composition.multi-panel-figure",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.multi-panel-figure",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A metric has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "caption": {
+       "description": "A line below the figure, which can name the letters.",
+       "maxLength": 2000,
+       "minLength": 1,
+       "pattern": "\\S",
+       "type": "string"
+      },
+      "title": {
+       "description": "The heading.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "card": {
+        "description": "What the card shows: a number, a trend, a state or a note.",
+        "enum": [
+         "metric",
+         "trend",
+         "status",
+         "note"
+        ],
+        "type": "string"
+       },
+       "points": {
+        "description": "The values of a trend, in order.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "description": "The moment.",
+           "maxLength": 200,
+           "minLength": 1,
+           "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+           "type": "string"
+          },
+          "value": {
+           "description": "The value.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "label",
+          "value"
+         ],
+         "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 2,
+        "type": "array"
+       },
+       "status": {
+        "description": "The kind of state, which decides the colour.",
+        "enum": [
+         "neutral",
+         "success",
+         "warning",
+         "error",
+         "info",
+         "pending",
+         "unavailable"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "The state in words, or the text of a note.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "title": {
+        "description": "Its heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number of a metric.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "card",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 24,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "card",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "points",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "status",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Multi-panel Figure",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "panelLabels": "panelLabels",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 6,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "panelLabels": {
+       "default": "alphabetic",
+       "description": "How the panels are named.",
+       "enum": [
+        "alphabetic",
+        "none"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 560,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/multi-figure/composition.multi-panel-figure",
+   "semantics": {
+    "avoidWhen": [
+     "The parts are independent; use a card collection."
+    ],
+    "purpose": "Join several small drawings to one figure with letters.",
+    "recommendWhen": [
+     "A text refers to parts of a figure."
+    ],
+    "relations": [
+     "One row is one panel; panels follow from left to right and from top to bottom."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.multi-panel-figure.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<label, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "cards": [
+      {
+       "card": "metric",
+       "title": "Reading groups",
+       "value": 4
+      },
+      {
+       "card": "note",
+       "text": "Tuesday to Thursday, 10 to 16.",
+       "title": "Office hours"
+      }
+     ],
+     "name": "Mara Conti",
+     "subtitle": "City library"
+    },
+    "data": [
+     {
+      "label": "Role",
+      "value": "Head of the reading room"
+     },
+     {
+      "label": "Since",
+      "value": "2019"
+     },
+     {
+      "label": "Languages",
+      "value": "German, Italian"
+     }
+    ],
+    "notes": [
+     "An invented person."
+    ],
+    "parameters": {}
+   },
+   "family": "editorial",
+   "group": "composition",
+   "id": "composition.profile-sheet",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.profile-sheet",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A fact occurs once.",
+     "A portrait has a text.",
+     "A metric in context.cards has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "cards": {
+       "description": "Cards below the facts.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "card": {
+          "description": "What the card shows: a number, a trend, a state or a note.",
+          "enum": [
+           "metric",
+           "trend",
+           "status",
+           "note"
+          ],
+          "type": "string"
+         },
+         "points": {
+          "description": "The values of a trend, in order.",
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "label": {
+             "description": "The moment.",
+             "maxLength": 200,
+             "minLength": 1,
+             "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+             "type": "string"
+            },
+            "value": {
+             "description": "The value.",
+             "type": "number"
+            }
+           },
+           "required": [
+            "label",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 512,
+          "minItems": 2,
+          "type": "array"
+         },
+         "status": {
+          "description": "The kind of state, which decides the colour.",
+          "enum": [
+           "neutral",
+           "success",
+           "warning",
+           "error",
+           "info",
+           "pending",
+           "unavailable"
+          ],
+          "type": "string"
+         },
+         "text": {
+          "description": "The state in words, or the text of a note.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+         },
+         "title": {
+          "description": "Its heading.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+         },
+         "value": {
+          "description": "The number of a metric.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "card",
+         "title"
+        ],
+        "type": "object"
+       },
+       "maxItems": 12,
+       "minItems": 1,
+       "type": "array"
+      },
+      "name": {
+       "description": "Who or what it is.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "portrait": {
+       "description": "The id under which the app hands the picture to Composition Graphics.",
+       "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+       "type": "string"
+      },
+      "portraitText": {
+       "description": "What the picture shows, for readers who cannot see it.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "subtitle": {
+       "description": "A line below the name.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "What the fact is about.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+        "maxLength": 2000,
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 24,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Profile Sheet",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 6,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/editorial/composition.profile-sheet",
+   "semantics": {
+    "avoidWhen": [
+     "Several subjects are compared; use a table."
+    ],
+    "purpose": "Introduce a person, a place or a project.",
+    "recommendWhen": [
+     "One subject is introduced."
+    ],
+    "relations": [
+     "One row is one fact; null says that it is not known."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.profile-sheet.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "maximum": 120,
+     "minimum": 0,
+     "unit": "pages"
+    },
+    "data": [
+     {
+      "title": "Pages translated",
+      "value": 84
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "scalar",
+   "group": "composition",
+   "id": "composition.progress-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.progress-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The goal is above the start, and the value between them."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "maximum": {
+       "description": "The goal.",
+       "type": "number"
+      },
+      "minimum": {
+       "description": "Where the way starts.",
+       "type": "number"
+      },
+      "unit": {
+       "description": "The unit, written behind the number.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "minimum",
+      "maximum"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "description": "What advances.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "Where it stands.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing divides the way that is done by the whole way.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Progress Card",
+   "parameters": {
+    "options": [
+     "showFraction"
+    ],
+    "presentation": {
+     "locale": "locale",
+     "showValue": "showValue",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "showFraction": {
+       "default": true,
+       "description": "Write the share that is reached.",
+       "type": "boolean"
+      },
+      "showValue": {
+       "default": true,
+       "description": "Write the value.",
+       "type": "boolean"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/scalar/composition.progress-card",
+   "semantics": {
+    "avoidWhen": [
+     "Several goals are followed together; use progress rings."
+    ],
+    "purpose": "Show how far a value is on its way to a goal.",
+    "recommendWhen": [
+     "One task or budget is followed."
+    ],
+    "relations": [
+     "The one row is the state."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.progress-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<quote, attribution, source>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "quote"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "attribution": "Alfred Korzybski",
+      "quote": "The map is not the territory.",
+      "source": "A paper of 1931"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "text",
+   "group": "composition",
+   "id": "composition.quotation-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.quotation-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "attribution": {
+        "description": "Who said them.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "quote": {
+        "description": "The words, without quotation marks.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "source": {
+        "description": "Where they are from.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "quote"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "attribution",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "quote",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "source",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Quotation Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "alignment": "alignment",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "alignment": {
+       "default": "leading",
+       "description": "Which edge the text starts at.",
+       "enum": [
+        "leading",
+        "center",
+        "trailing"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/text/composition.quotation-card",
+   "semantics": {
+    "avoidWhen": [
+     "The words are your own; use a callout."
+    ],
+    "purpose": "Show words of someone.",
+    "recommendWhen": [
+     "The exact words matter."
+    ],
+    "relations": [
+     "The one row is one quotation, word for word."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.quotation-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, lower, upper, reference>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "lower",
+     "upper"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "maximum": 35,
+     "minimum": 10,
+     "unit": "°C"
+    },
+    "data": [
+     {
+      "lower": 19,
+      "reference": 21.5,
+      "title": "Comfortable room temperature",
+      "upper": 23
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "scalar",
+   "group": "composition",
+   "id": "composition.range-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.range-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "The scale and the interval end above their start.",
+     "The interval and the reference are on the scale."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "maximum": {
+       "description": "Where the scale ends.",
+       "type": "number"
+      },
+      "minimum": {
+       "description": "Where the scale starts.",
+       "type": "number"
+      },
+      "unit": {
+       "description": "The unit, written behind the number.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "minimum",
+      "maximum"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "lower": {
+        "description": "Where the interval starts.",
+        "type": "number"
+       },
+       "reference": {
+        "description": "A value to compare with, such as today.",
+        "type": "number"
+       },
+       "title": {
+        "description": "What the interval is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "upper": {
+        "description": "Where it ends.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "lower",
+       "upper"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "measure",
+      "name": "reference",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Range Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "reference": "showReference",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written.",
+       "enum": [
+        "decimal",
+        "integer",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "showReference": {
+       "default": true,
+       "description": "Mark the reference.",
+       "type": "boolean"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/scalar/composition.range-card",
+   "semantics": {
+    "avoidWhen": [
+     "Several intervals are compared; use an interval chart."
+    ],
+    "purpose": "Show an interval on a scale.",
+    "recommendWhen": [
+     "A usual or allowed range is explained."
+    ],
+    "relations": [
+     "The one row is one interval."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.range-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, value, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "title": "Visitors this week",
+      "value": 12840
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "scalar",
+   "group": "composition",
+   "id": "composition.scalar-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.scalar-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "description": "What the number says.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "title",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Scalar Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "alignment": "alignment",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "alignment": {
+       "default": "leading",
+       "description": "Which edge the text starts at.",
+       "enum": [
+        "leading",
+        "center",
+        "trailing"
+       ],
+       "type": "string"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/scalar/composition.scalar-card",
+   "semantics": {
+    "avoidWhen": [
+     "The number needs a comparison; use a delta card or a chart."
+    ],
+    "purpose": "Show one number with its name.",
+    "recommendWhen": [
+     "One number is the message."
+    ],
+    "relations": [
+     "The one row is the number."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.scalar-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, actual, target, direction, unit>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "actual",
+     "target",
+     "direction"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "Library in April"
+    },
+    "data": [
+     {
+      "actual": 30415,
+      "direction": "higher",
+      "target": 28000,
+      "title": "Loans"
+     },
+     {
+      "actual": 9,
+      "direction": "lower",
+      "target": 12,
+      "title": "Waiting time",
+      "unit": "min"
+     },
+     {
+      "actual": 37,
+      "direction": "lower",
+      "target": 25,
+      "title": "Lost books"
+     },
+     {
+      "actual": 14,
+      "direction": "neutral",
+      "target": 14,
+      "title": "Events"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "comparison",
+   "group": "composition",
+   "id": "composition.scorecard",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.scorecard",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A measure occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "What the scores are about.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "actual": {
+        "description": "What was reached.",
+        "type": "number"
+       },
+       "direction": {
+        "description": "Whether more is better, less is better, or neither.",
+        "enum": [
+         "higher",
+         "lower",
+         "neutral"
+        ],
+        "type": "string"
+       },
+       "target": {
+        "description": "What was planned.",
+        "type": "number"
+       },
+       "title": {
+        "description": "What is measured.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "actual",
+       "target",
+       "direction"
+      ],
+      "type": "object"
+     },
+     "maxItems": 48,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The drawing subtracts the target if asked.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "direction",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "target",
+      "required": true,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Scorecard",
+   "parameters": {
+    "options": [
+     "showDelta"
+    ],
+    "presentation": {
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written.",
+       "enum": [
+        "decimal",
+        "integer",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "showDelta": {
+       "default": true,
+       "description": "Write the difference to the target.",
+       "type": "boolean"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/comparison/composition.scorecard",
+   "semantics": {
+    "avoidWhen": [
+     "One goal is followed; use a progress card."
+    ],
+    "purpose": "Compare values with their targets.",
+    "recommendWhen": [
+     "Several goals are reviewed at once."
+    ],
+    "relations": [
+     "One row is one measure; actual and target have the same unit."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.scorecard.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<panel, card, title, value, points, unit, status, text>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "panel",
+     "card",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "card": "metric",
+      "panel": "Paper forms",
+      "title": "Minutes per form",
+      "value": 11
+     },
+     {
+      "card": "note",
+      "panel": "Paper forms",
+      "text": "Works without power and training.",
+      "title": "What speaks for it"
+     },
+     {
+      "card": "metric",
+      "panel": "Online forms",
+      "title": "Minutes per form",
+      "value": 4
+     },
+     {
+      "card": "note",
+      "panel": "Online forms",
+      "text": "Answers can be searched at once.",
+      "title": "What speaks for it"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "comparison",
+   "group": "composition",
+   "id": "composition.side-by-side",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.side-by-side",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "There are exactly two things.",
+     "A metric has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "card": {
+        "description": "What the card shows: a number, a trend, a state or a note.",
+        "enum": [
+         "metric",
+         "trend",
+         "status",
+         "note"
+        ],
+        "type": "string"
+       },
+       "panel": {
+        "description": "The thing: one of two names.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "points": {
+        "description": "The values of a trend, in order.",
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "description": "The moment.",
+           "maxLength": 200,
+           "minLength": 1,
+           "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+           "type": "string"
+          },
+          "value": {
+           "description": "The value.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "label",
+          "value"
+         ],
+         "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 2,
+        "type": "array"
+       },
+       "status": {
+        "description": "The kind of state, which decides the colour.",
+        "enum": [
+         "neutral",
+         "success",
+         "warning",
+         "error",
+         "info",
+         "pending",
+         "unavailable"
+        ],
+        "type": "string"
+       },
+       "text": {
+        "description": "The state in words, or the text of a note.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "title": {
+        "description": "Its heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The number of a metric.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "panel",
+       "card",
+       "title"
+      ],
+      "type": "object"
+     },
+     "maxItems": 24,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "card",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "panel",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "points",
+      "required": false,
+      "scale": "quantitative"
+     },
+     {
+      "kind": "dimension",
+      "name": "status",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Side by Side",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "gap": "gap",
+     "locale": "locale",
+     "numberFormat": "numberFormat",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "numberFormat": {
+       "default": "decimal",
+       "description": "How numbers are written; percent takes the value as a share of one.",
+       "enum": [
+        "decimal",
+        "integer",
+        "percent",
+        "compact",
+        "scientific"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 560,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/comparison/composition.side-by-side",
+   "semantics": {
+    "avoidWhen": [
+     "More than two are weighed; use a table."
+    ],
+    "purpose": "Set two things against each other.",
+    "recommendWhen": [
+     "Two options are weighed."
+    ],
+    "relations": [
+     "One row is one card.",
+     "The first thing stands on the left; its cards stand below each other."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.side-by-side.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<panel, label, value>>",
+    "primaryModel": "composition",
+    "reason": "Panels with one scale and the same moments.",
+    "requiredRoles": [
+     "panel",
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "maximum": 35,
+     "minimum": 0,
+     "title": "Readers per branch",
+     "unit": "thousand"
+    },
+    "data": [
+     {
+      "label": "2021",
+      "panel": "North",
+      "value": 12
+     },
+     {
+      "label": "2022",
+      "panel": "North",
+      "value": 18
+     },
+     {
+      "label": "2023",
+      "panel": "North",
+      "value": 25
+     },
+     {
+      "label": "2024",
+      "panel": "North",
+      "value": 21
+     },
+     {
+      "label": "2025",
+      "panel": "North",
+      "value": 30
+     },
+     {
+      "label": "2021",
+      "panel": "East",
+      "value": 8
+     },
+     {
+      "label": "2022",
+      "panel": "East",
+      "value": 9
+     },
+     {
+      "label": "2023",
+      "panel": "East",
+      "value": 14
+     },
+     {
+      "label": "2024",
+      "panel": "East",
+      "value": 22
+     },
+     {
+      "label": "2025",
+      "panel": "East",
+      "value": 27
+     },
+     {
+      "label": "2021",
+      "panel": "South",
+      "value": 31
+     },
+     {
+      "label": "2022",
+      "panel": "South",
+      "value": 28
+     },
+     {
+      "label": "2023",
+      "panel": "South",
+      "value": 24
+     },
+     {
+      "label": "2024",
+      "panel": "South",
+      "value": 19
+     },
+     {
+      "label": "2025",
+      "panel": "South",
+      "value": 17
+     },
+     {
+      "label": "2021",
+      "panel": "West",
+      "value": 15
+     },
+     {
+      "label": "2022",
+      "panel": "West",
+      "value": 15
+     },
+     {
+      "label": "2023",
+      "panel": "West",
+      "value": 18
+     },
+     {
+      "label": "2024",
+      "panel": "West",
+      "value": 16
+     },
+     {
+      "label": "2025",
+      "panel": "West",
+      "value": 20
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "multi-figure",
+   "group": "composition",
+   "id": "composition.small-multiples",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.small-multiples",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A moment occurs once in a panel.",
+     "Every panel has the same moments in the same order.",
+     "The scale ends above its start, and every value is on it."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "maximum": {
+       "description": "Where it ends.",
+       "type": "number"
+      },
+      "minimum": {
+       "description": "Where the common scale starts.",
+       "type": "number"
+      },
+      "title": {
+       "description": "The heading.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "unit": {
+       "description": "The unit, written behind the number.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "minimum",
+      "maximum"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The moment.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "panel": {
+        "description": "The thing.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The value.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "panel",
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 5000,
+     "minItems": 4,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "dimension",
+      "name": "panel",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Small Multiples",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "columns": "columns",
+     "gap": "gap",
+     "lineMode": "lineMode",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "columns": {
+       "default": 2,
+       "description": "How many stand next to each other.",
+       "maximum": 6,
+       "minimum": 2,
+       "type": "integer"
+      },
+      "gap": {
+       "default": 12,
+       "description": "The space between the parts in points.",
+       "maximum": 64,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "lineMode": {
+       "default": "linear",
+       "description": "Straight lines between the values, or steps.",
+       "enum": [
+        "linear",
+        "step-after"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 480,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/multi-figure/composition.small-multiples",
+   "semantics": {
+    "avoidWhen": [
+     "Two courses are compared closely; use one chart with two lines."
+    ],
+    "purpose": "Compare the course of several things in equal little drawings.",
+    "recommendWhen": [
+     "Several courses are compared by their shape."
+    ],
+    "relations": [
+     "One row is one value of one panel.",
+     "All panels share one scale, so heights can be compared."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.small-multiples.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<title, status, label, detail>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "title",
+     "status",
+     "label"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {},
+    "data": [
+     {
+      "detail": "All 14 folders were saved last night at 02:10.",
+      "label": "Complete",
+      "status": "success",
+      "title": "Backup"
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "status",
+   "group": "composition",
+   "id": "composition.status-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.status-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "required": [],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "detail": {
+        "description": "What there is to know about it.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "label": {
+        "description": "The state in words.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "status": {
+        "description": "The kind of state, which decides the colour.",
+        "enum": [
+         "neutral",
+         "success",
+         "warning",
+         "error",
+         "info",
+         "pending",
+         "unavailable"
+        ],
+        "type": "string"
+       },
+       "title": {
+        "description": "The thing.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "status",
+       "label"
+      ],
+      "type": "object"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "detail",
+      "required": false,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "status",
+      "required": true,
+      "scale": "nominal"
+     },
+     {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Status Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "indicator": "indicator",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "indicator": {
+       "default": "badge",
+       "description": "How the state is marked.",
+       "enum": [
+        "badge",
+        "dot",
+        "text"
+       ],
+       "type": "string"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/status/composition.status-card",
+   "semantics": {
+    "avoidWhen": [
+     "Many things have a state; use a checklist or a table."
+    ],
+    "purpose": "Show the state of one thing.",
+    "recommendWhen": [
+     "The state of one thing is the message."
+    ],
+    "relations": [
+     "The one row is one thing. Its state is stated, not computed."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.status-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<label, value>>",
+    "primaryModel": "composition",
+    "reason": "Few facts, written as they are.",
+    "requiredRoles": [
+     "label",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "context": {
+     "title": "Members"
+    },
+    "data": [
+     {
+      "label": "Jan",
+      "value": 310
+     },
+     {
+      "label": "Feb",
+      "value": 342
+     },
+     {
+      "label": "Mar",
+      "value": 335
+     },
+     {
+      "label": "Apr",
+      "value": 391
+     },
+     {
+      "label": "May",
+      "value": 420
+     },
+     {
+      "label": "Jun",
+      "value": 405
+     },
+     {
+      "label": "Jul",
+      "value": 462
+     },
+     {
+      "label": "Aug",
+      "value": 488
+     }
+    ],
+    "notes": [
+     "Illustrative facts."
+    ],
+    "parameters": {}
+   },
+   "family": "series",
+   "group": "composition",
+   "id": "composition.trend-card",
+   "implementation": {
+    "apiVersion": "0.3.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.trend-card",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "constraints": [
+     "A moment occurs once."
+    ],
+    "contextSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "description": "What the values say.",
+       "maxLength": 200,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      },
+      "unit": {
+       "description": "The unit, written behind the number.",
+       "maxLength": 40,
+       "minLength": 1,
+       "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "type": "object"
+    },
+    "dataSchema": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "description": "The moment.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+       },
+       "value": {
+        "description": "The value at that moment.",
+        "type": "number"
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ],
+      "type": "object"
+     },
+     "maxItems": 512,
+     "minItems": 2,
+     "type": "array"
+    },
+    "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "ordinal"
+     },
+     {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+     }
+    ],
+    "sourceShape": "List<Record>"
+   },
+   "name": "Trend Card",
+   "parameters": {
+    "options": [],
+    "presentation": {
+     "lineMode": "lineMode",
+     "locale": "locale",
+     "showLast": "showLast",
+     "variant": "variant",
+     "width": "width"
+    },
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "lineMode": {
+       "default": "linear",
+       "description": "Straight lines between the values, or steps.",
+       "enum": [
+        "linear",
+        "step-after"
+       ],
+       "type": "string"
+      },
+      "locale": {
+       "default": "en",
+       "description": "The language whose separators and words the numbers use.",
+       "enum": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt"
+       ],
+       "type": "string"
+      },
+      "showLast": {
+       "default": true,
+       "description": "Write the last value.",
+       "type": "boolean"
+      },
+      "variant": {
+       "default": "outlined",
+       "description": "How the card stands out from the page.",
+       "enum": [
+        "plain",
+        "outlined",
+        "filled"
+       ],
+       "type": "string"
+      },
+      "width": {
+       "default": 320,
+       "description": "Outer width in points. The height follows from the content.",
+       "maximum": 4096,
+       "minimum": 200,
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/series/composition.trend-card",
+   "semantics": {
+    "avoidWhen": [
+     "Values have to be read; use a line chart with axes."
+    ],
+    "purpose": "Show the course of one number in a small line.",
+    "recommendWhen": [
+     "The direction matters more than single values."
+    ],
+    "relations": [
+     "One row is one moment, in the order of the rows."
+    ]
+   },
+   "sourcePath": "catalog/portfolio/specimens/composition.trend-card.yaml",
+   "status": "draft"
+  },
+  {
+   "binding": {
     "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<category, value, maximum>>",
     "primaryModel": "keyed-measures",

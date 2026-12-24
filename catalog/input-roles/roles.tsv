@@ -156,6 +156,125 @@ commit-history	tag	dimension	nominal
 component-interface	component	dimension	nominal		
 component-interface	interface	dimension	nominal		
 component-interface	role	dimension	nominal		
+composition.before-after	card	dimension	nominal		
+composition.before-after	moment	dimension	nominal		
+composition.before-after	points	measure	quantitative		
+composition.before-after	status	dimension	nominal		
+composition.before-after	text	dimension	nominal		
+composition.before-after	title	dimension	nominal		
+composition.before-after	unit	dimension	nominal		
+composition.before-after	value	measure	quantitative		
+composition.callout-card	meaning	dimension	nominal		
+composition.callout-card	message	dimension	nominal		
+composition.callout-card	title	dimension	nominal		
+composition.card-collection	card	dimension	nominal		
+composition.card-collection	points	measure	quantitative		
+composition.card-collection	status	dimension	nominal		
+composition.card-collection	text	dimension	nominal		
+composition.card-collection	title	dimension	nominal		
+composition.card-collection	unit	dimension	nominal		
+composition.card-collection	value	measure	quantitative		
+composition.checklist-card	label	dimension	nominal		
+composition.checklist-card	state	dimension	nominal		
+composition.comparison-card	title	dimension	nominal		
+composition.comparison-card	value	measure	quantitative	unit	
+composition.dashboard-board	card	dimension	nominal		
+composition.dashboard-board	points	measure	quantitative		
+composition.dashboard-board	section	dimension	nominal		
+composition.dashboard-board	status	dimension	nominal		
+composition.dashboard-board	text	dimension	nominal		
+composition.dashboard-board	title	dimension	nominal		
+composition.dashboard-board	unit	dimension	nominal		
+composition.dashboard-board	value	measure	quantitative		
+composition.definition-card	context	dimension	nominal		
+composition.definition-card	definition	dimension	nominal		
+composition.definition-card	term	dimension	nominal		
+composition.delta-card	baseline	measure	quantitative	unit	
+composition.delta-card	title	dimension	nominal		
+composition.delta-card	value	measure	quantitative	unit	
+composition.executive-summary	title	dimension	nominal		
+composition.executive-summary	unit	dimension	nominal		
+composition.executive-summary	value	measure	quantitative		
+composition.explanatory-figure	term	dimension	nominal		
+composition.explanatory-figure	text	dimension	nominal		
+composition.fact-board	group	dimension	nominal		
+composition.fact-board	label	dimension	nominal		
+composition.fact-board	unit	dimension	nominal		
+composition.fact-board	value	dimension	nominal		
+composition.fact-sheet	group	dimension	nominal		
+composition.fact-sheet	label	dimension	nominal		
+composition.fact-sheet	unit	dimension	nominal		
+composition.fact-sheet	value	dimension	nominal		
+composition.figure-card	caption	dimension	nominal		
+composition.figure-card	credit	dimension	nominal		
+composition.figure-card	kind	dimension	nominal		
+composition.figure-card	picture	asset			
+composition.figure-card	text	dimension	nominal		
+composition.figure-grid	caption	dimension	nominal		
+composition.figure-grid	picture	asset			
+composition.figure-grid	text	dimension	nominal		
+composition.freeform	columns	layout	ordinal		
+composition.freeform	heading	dimension	nominal		
+composition.freeform	height	layout	quantitative		
+composition.freeform	kind	dimension	nominal		
+composition.freeform	length	layout	quantitative		
+composition.freeform	node	dimension	nominal		
+composition.freeform	parent	dimension	nominal		
+composition.freeform	text	dimension	nominal		
+composition.freeform	width	layout	quantitative		
+composition.key-value-card	label	dimension	nominal		
+composition.key-value-card	unit	dimension	nominal		
+composition.key-value-card	value	dimension	nominal		
+composition.metric-grid	title	dimension	nominal		
+composition.metric-grid	unit	dimension	nominal		
+composition.metric-grid	value	measure	quantitative		
+composition.metric-strip	title	dimension	nominal		
+composition.metric-strip	unit	dimension	nominal		
+composition.metric-strip	value	measure	quantitative		
+composition.multi-panel-figure	card	dimension	nominal		
+composition.multi-panel-figure	points	measure	quantitative		
+composition.multi-panel-figure	status	dimension	nominal		
+composition.multi-panel-figure	text	dimension	nominal		
+composition.multi-panel-figure	title	dimension	nominal		
+composition.multi-panel-figure	unit	dimension	nominal		
+composition.multi-panel-figure	value	measure	quantitative		
+composition.profile-sheet	label	dimension	nominal		
+composition.profile-sheet	unit	dimension	nominal		
+composition.profile-sheet	value	dimension	nominal		
+composition.progress-card	title	dimension	nominal		
+composition.progress-card	value	measure	quantitative	unit	
+composition.quotation-card	attribution	dimension	nominal		
+composition.quotation-card	quote	dimension	nominal		
+composition.quotation-card	source	dimension	nominal		
+composition.range-card	lower	measure	quantitative	unit	
+composition.range-card	reference	measure	quantitative	unit	
+composition.range-card	title	dimension	nominal		
+composition.range-card	upper	measure	quantitative	unit	
+composition.scalar-card	title	dimension	nominal		
+composition.scalar-card	unit	dimension	nominal		
+composition.scalar-card	value	measure	quantitative		
+composition.scorecard	actual	measure	quantitative		
+composition.scorecard	direction	dimension	nominal		
+composition.scorecard	target	measure	quantitative		
+composition.scorecard	title	dimension	nominal		
+composition.scorecard	unit	dimension	nominal		
+composition.side-by-side	card	dimension	nominal		
+composition.side-by-side	panel	dimension	nominal		
+composition.side-by-side	points	measure	quantitative		
+composition.side-by-side	status	dimension	nominal		
+composition.side-by-side	text	dimension	nominal		
+composition.side-by-side	title	dimension	nominal		
+composition.side-by-side	unit	dimension	nominal		
+composition.side-by-side	value	measure	quantitative		
+composition.small-multiples	label	dimension	ordinal		
+composition.small-multiples	panel	dimension	nominal		
+composition.small-multiples	value	measure	quantitative	unit	
+composition.status-card	detail	dimension	nominal		
+composition.status-card	label	dimension	nominal		
+composition.status-card	status	dimension	nominal		
+composition.status-card	title	dimension	nominal		
+composition.trend-card	label	dimension	ordinal		
+composition.trend-card	value	measure	quantitative	unit	
 concentric-progress-rings	category	dimension	nominal		
 concentric-progress-rings	maximum	measure	quantitative		
 concentric-progress-rings	value	measure	quantitative		

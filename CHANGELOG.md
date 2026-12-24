@@ -11,6 +11,12 @@
 - 10 reference maps take data: land outlines, political, physical, hydrographic
   and layered maps of a window, outlines and locators of countries by their ISO
   code, named parallels and meridians, and distances from a centre.
+- 29 cards, boards and compositions take data: single numbers with a baseline,
+  goal, range or course, comparisons, facts, states, quotations and remarks,
+  figures, collections of cards, dashboards, small multiples and freeform
+  layouts. They are the first recipes for Swift-Composition-Graphics, which
+  follows the light or dark appearance of the theme. The app hands over the
+  pictures of figures.
 - Fixed: a group, series or segment named like a CSS colour, such as `Red`, was
   drawn by Observable Plot in that colour instead of its colour in the legend.
 - Fixed: rows that repeat a number as their key, such as a letter twice at one

@@ -9997,175 +9997,175 @@
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/scalar/composition.scalar-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/scalar/composition.delta-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/scalar/composition.progress-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/scalar/composition.range-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/series/composition.trend-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/comparison/composition.comparison-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/comparison/composition.side-by-side"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/comparison/composition.before-after"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/comparison/composition.scorecard"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/record/composition.key-value-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/record/composition.fact-sheet"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/status/composition.status-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/status/composition.checklist-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/text/composition.quotation-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/text/composition.definition-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/text/composition.callout-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/media/composition.figure-card"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/collection/composition.metric-strip"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/collection/composition.metric-grid"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/collection/composition.card-collection"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/editorial/composition.fact-board"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/editorial/composition.executive-summary"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/editorial/composition.profile-sheet"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/editorial/composition.explanatory-figure"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/multi-figure/composition.figure-grid"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/multi-figure/composition.small-multiples"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/multi-figure/composition.multi-panel-figure"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/multi-figure/composition.dashboard-board"
   },
   {
    "engine": "composition-graphics",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "composition/authored-composition/composition.freeform"
   }
  ]

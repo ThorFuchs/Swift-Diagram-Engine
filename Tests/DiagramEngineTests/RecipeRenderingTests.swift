@@ -108,7 +108,9 @@ struct RecipeRenderingTests {
     nonisolated static var mapCases: [String] {
         let catalog = try? Catalog.bundled()
         let book = (try? RecipeBook.bundled())?.recipes ?? []
-        return book.filter { catalog?.specimen($0.specimen)?.group == "geography" }.map { "\($0.specimen) \($0.engine)" }
+        return book.filter { recipe in
+            catalog?.specimen(recipe.specimen).map { $0.group == "geography" && $0.parameters.schema["properties"]?["extent"] != nil } ?? false
+        }.map { "\($0.specimen) \($0.engine)" }
     }
 
     /// Maps at their requested size, around the data and for the whole world.
@@ -158,6 +160,37 @@ struct RecipeRenderingTests {
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.svg != nil)
         #expect(artwork.width == 640 && artwork.height == 360, "\(id): requested outer size")
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
+    }
+
+    /// Every recipe without a test of its own above: charts, networks, tables,
+    /// reference maps, cards and boards.
+    nonisolated static var otherCases: [String] {
+        let book = (try? RecipeBook.bundled())?.recipes ?? []
+        let tested = Set(cases.map { "\($0.0) \($0.1)" } + graphCases + mapCases)
+        let specimens = Set(nativeCases + sampleCases + ["grouped-column"])
+        return book.filter { $0.engine != "typography-graphics" && !specimens.contains($0.specimen) }
+            .map { "\($0.specimen) \($0.engine)" }.filter { !tested.contains($0) }
+    }
+
+    @Test(arguments: otherCases, ["editorial", "midnight"])
+    func rendersEveryOtherType(name: String, theme: String) async throws {
+        let parts = name.split(separator: " ").map(String.init)
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(parts[0]))
+        let projection = try await projector.project(DiagramDocument(example: specimen, style: ["theme": theme]), engine: parts[1])
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            #expect(DiagramPlatform.current == .visionOS, "\(parts[1]) draws on macOS and iOS")
+            return
+        }
+        // The app hands these pictures over; the standard registry has none.
+        guard !["composition.figure-card", "composition.figure-grid"].contains(specimen.id) else {
+            await #expect(throws: (any Error).self) { try await runtime.render(projection.request) }
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 40 && artwork.height > 40, "\(name)")
+        Evidence.record("recipe \(name) \(theme)", artwork)
     }
 
     /// A label that starts left of the drawing loses its first letters in the

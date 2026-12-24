@@ -1,0 +1,14 @@
+{%- comment -%}
+composition/text/composition.definition-card → Swift-Composition-Graphics.
+The term as a heading.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign row = data | first -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.definition-card",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"alignment": {{ parameters.alignment | to_json }}},
+  "input": {"term": {{ row.term | to_json }}, "definition": {{ row.definition | to_json }}{% if row.context != nil %}, "context": {{ row.context | to_json }}{% endif %}}
+}

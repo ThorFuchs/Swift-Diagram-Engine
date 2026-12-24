@@ -1,0 +1,14 @@
+{%- comment -%}
+composition/text/composition.quotation-card → Swift-Composition-Graphics.
+The words first, their origin below.
+The drawing is as high as its content; the engine follows the appearance of the theme.
+{%- endcomment -%}
+{%- assign row = data | first -%}
+{
+  "schemaVersion": 1,
+  "profile": "composition.quotation-card",
+  "frame": {"width": {{ parameters.width }}, "height": 200, "unit": "pt", "padding": 12},
+  "style": {"variant": {{ parameters.variant | to_json }}},
+  "parameters": {"alignment": {{ parameters.alignment | to_json }}},
+  "input": {"quote": {{ row.quote | to_json }}{% if row.attribution != nil %}, "attribution": {{ row.attribution | to_json }}{% endif %}{% if row.source != nil %}, "source": {{ row.source | to_json }}{% endif %}}
+}
