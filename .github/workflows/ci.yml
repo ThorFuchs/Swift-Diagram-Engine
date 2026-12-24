@@ -2,7 +2,9 @@ name: CI
 
 on:
   # The documentation workflow owns presentation and site tooling.
+  # Branches run through their pull request. A push run beside it would test the same commit twice.
   push:
+    branches: [main]
     paths-ignore:
       - 'Docs/Site/**'
       - 'Docs/Identity/**'
@@ -28,7 +30,8 @@ defaults:
     shell: bash
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A newer commit of a pull request replaces the older run. Runs on main are never cancelled.
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
