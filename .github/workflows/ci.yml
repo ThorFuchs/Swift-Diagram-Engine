@@ -45,8 +45,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Baseline clients (0.5.0, before Swift-Styles)
-        run: Scripts/CI/compare-baseline.sh baseline 0c1e41174415440cfb43cadc148692e519305495 "$RUNNER_TEMP/compare"
+      - name: Baseline clients (0.8.0, before the rounded look)
+        run: Scripts/CI/compare-baseline.sh baseline 954c0795075711e5d2f965e133a6b0990e3e060f "$RUNNER_TEMP/compare"
       - name: Toolchain and manifest
         run: |
           mkdir -p evidence-out
@@ -74,7 +74,7 @@ jobs:
             --parameters $F/parameters.json --theme editorial --format pdf --output evidence-out/cli-sales-grouped.pdf
           test -s evidence-out/cli-sales-grouped.pdf
           set +e; $CLI render - --language g9 < /tmp/flow.mmd; echo "exit $? for an unregistered language" | tee -a evidence-out/capabilities-macos.txt
-      - name: Same tokens and drawings as before Swift-Styles
+      - name: The classic look draws as in 0.8.0
         if: "!cancelled()"
         run: |
           status=0
@@ -143,8 +143,8 @@ jobs:
           echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
       - name: Native font backends (Swift-Typography on Linux)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
-      - name: Baseline clients (0.5.0, before Swift-Styles)
-        run: Scripts/CI/compare-baseline.sh baseline 0c1e41174415440cfb43cadc148692e519305495 "$RUNNER_TEMP/compare"
+      - name: Baseline clients (0.8.0, before the rounded look)
+        run: Scripts/CI/compare-baseline.sh baseline 954c0795075711e5d2f965e133a6b0990e3e060f "$RUNNER_TEMP/compare"
       - name: Test
         run: |
           mkdir -p evidence-out

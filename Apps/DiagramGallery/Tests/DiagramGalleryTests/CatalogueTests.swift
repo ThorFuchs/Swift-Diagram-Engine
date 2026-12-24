@@ -209,7 +209,9 @@ struct CatalogueTests {
             let key = DrawingKey(engine: engine, source: engine.starter, darkAppearance: false, look: look)
             #expect((key.look != nil) == engine.takesThemes)
             let request = GalleryRenderer.request(engine, source: key.source, dark: key.dark, look: key.look)
-            #expect((request.source != engine.starter) == (engine.themeReach == .source), "\(engine.title)")
+            // The rounded look also writes the shape of the marks into the sources of these three.
+            let isWritten = engine.themeReach == .source || [.vegalite, .echarts, .antv].contains(engine)
+            #expect((request.source != engine.starter) == isWritten, "\(engine.title)")
             let drawing = try await GalleryRenderer.draw(request)
             #expect(!drawing.pdf.isEmpty, "\(engine.title), \(look.theme)")
         }

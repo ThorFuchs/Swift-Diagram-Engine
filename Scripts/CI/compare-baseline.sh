@@ -5,6 +5,8 @@
 # equal byte for byte, except for the IDs that an SVG makes from its source and
 # the number of specimens, which may grow. An engine that joined after the
 # baseline has nothing to compare with, so both sides draw the baseline's engines.
+# The baseline knows only the classic look, so this checkout draws that one too,
+# in the baseline's font: since then the classic look names its own.
 #
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
@@ -13,10 +15,10 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 
-# The engines that drew the grouped column in 0.5.0.
+# The engines whose grouped column is compared.
 engines=(echarts plot vega-lite)
 
-clients() { # package root, output folder
+clients() { # package root, output folder; DIAGRAM_PROFILE and DIAGRAM_FONT choose the look
     local bin
     mkdir -p "$2/artwork"
     (cd "$1/Examples/CatalogClient" && swift run -c release CatalogClient) > "$2/catalog.txt"
@@ -48,7 +50,7 @@ baseline)
     ;;
 candidate)
     folder=$(cd "$2" && pwd)
-    clients "$root" "$folder/candidate"
+    DIAGRAM_PROFILE=diagram-v1 DIAGRAM_FONT="Liberation Sans" clients "$root" "$folder/candidate"
     status=0
     # The catalogue may grow, but it never loses a specimen.
     before=$(specimens "$folder/baseline/catalog.txt")
@@ -75,7 +77,7 @@ candidate)
     exit $status
     ;;
 *)
-    sed -n '2,12s/^# \{0,1\}//p' "$0"
+    sed -n '2,14s/^# \{0,1\}//p' "$0"
     exit 2
     ;;
 esac

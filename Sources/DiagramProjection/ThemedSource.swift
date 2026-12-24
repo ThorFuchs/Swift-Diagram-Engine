@@ -5,7 +5,9 @@ import Foundation
 /// How far a design-token theme reaches into a backend's drawing.
 public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
     /// The adapter applies the request's `DiagramStyle`: Mermaid,
-    /// PlantUML, Graphviz, Vega-Lite, ECharts and G2.
+    /// PlantUML, Graphviz, Vega-Lite, ECharts and G2. A document style has no
+    /// shape of marks, so the rounded profile also writes corners, gaps and
+    /// gradients into the source of Vega-Lite, ECharts and G2.
     case documentStyle
     /// The backend ignores the document style, so the theme is written into
     /// the source: Observable Plot gets `style` and a colour range, temporal
