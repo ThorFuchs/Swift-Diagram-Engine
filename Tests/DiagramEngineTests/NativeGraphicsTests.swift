@@ -61,7 +61,10 @@ struct NativeGraphicsTests {
         // The adapter takes no images, so the catalogue doesn't list the image scatter.
         #expect(drawn.count == 133)
         let images = "multivariate-observations/scatter/image-scatter"
-        #expect(Set(drawn.map(\.type.description) + [images]) == (try ChartGraphicsSource.qualifiedSelectors()))
+        let listed = Set(drawn.map(\.type.description))
+        #expect(!listed.contains(images))
+        // A newer Swift-Chart-Graphics may draw charts that the catalogue doesn't list yet, but it has to keep these.
+        #expect(listed.subtracting(try ChartGraphicsSource.qualifiedSelectors()) == [])
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
         #expect(fromDocuments.count == 133)
