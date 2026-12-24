@@ -22,6 +22,19 @@ public struct StyleRoles: Hashable, Sendable, Codable {
     public var palette: [String]
     /// Whether the background is dark, so the engine's own chrome should be too.
     public var isDark: Bool
+    /// The corner radius of bars, cells and sectors in CSS pixels; 0 in a profile without shapes.
+    public var markRadius: Double
+    /// The gap between marks that touch, in CSS pixels.
+    public var markGap: Double
+    /// How far the upper end of a filled mark moves towards white, from 0 to 1.
+    public var markGradient: Double
+    /// The corner radius of nodes in CSS pixels. Nil, as the next two, leaves nodes to the engine.
+    public var nodeRadius: Double?
+    /// The border width of nodes in CSS pixels; 0 draws none.
+    public var nodeBorderWidth: Double?
+    public var nodeFill: String?
+    /// The `DiagramProfile` the roles come from, for engines that draw a profile themselves.
+    public internal(set) var profile: String?
 
     /// Reads every role from `theme`. A role that the theme does not define
     /// throws, so a recipe never sees a silent fallback.
@@ -51,17 +64,48 @@ public struct StyleRoles: Hashable, Sendable, Codable {
         fontWeight = label.fontWeight
         palette = bindings.categoricalPalette(in: theme).map(Self.hex)
         isDark = Self.luminance(backgroundColor) < 0.5
+        let shape = try bindings.shape(in: theme)
+        markRadius = shape.markRadius
+        markGap = shape.markGap
+        markGradient = shape.markGradient
+        nodeRadius = shape.node?.radius
+        nodeBorderWidth = shape.node?.borderWidth
+        nodeFill = (shape.node?.fill).map(Self.hex)
     }
 
-    /// The roles as a recipe reads them, with two values made from them for
+    /// Roles that were stored before the shape existed decode as a plain profile.
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        background = try values.decode(String.self, forKey: .background)
+        labelColor = try values.decode(String.self, forKey: .labelColor)
+        stroke = try values.decode(String.self, forKey: .stroke)
+        strokeWidth = try values.decode(Double.self, forKey: .strokeWidth)
+        areaFill = try values.decode(String.self, forKey: .areaFill)
+        fontFamily = try values.decode(String.self, forKey: .fontFamily)
+        fontSize = try values.decode(Double.self, forKey: .fontSize)
+        fontWeight = try values.decode(Int.self, forKey: .fontWeight)
+        palette = try values.decode([String].self, forKey: .palette)
+        isDark = try values.decode(Bool.self, forKey: .isDark)
+        markRadius = try values.decodeIfPresent(Double.self, forKey: .markRadius) ?? 0
+        markGap = try values.decodeIfPresent(Double.self, forKey: .markGap) ?? 0
+        markGradient = try values.decodeIfPresent(Double.self, forKey: .markGradient) ?? 0
+        nodeRadius = try values.decodeIfPresent(Double.self, forKey: .nodeRadius)
+        nodeBorderWidth = try values.decodeIfPresent(Double.self, forKey: .nodeBorderWidth)
+        nodeFill = try values.decodeIfPresent(String.self, forKey: .nodeFill)
+        profile = try values.decodeIfPresent(String.self, forKey: .profile)
+    }
+
+    /// The roles as a recipe reads them, with values made from them. `gridColor` and `fontStack` are for
     /// engines whose source wins over the document style. They are what the
-    /// adapters fill in themselves when a source leaves them out.
+    /// adapters fill in themselves when a source leaves them out. `separator` is the
+    /// width of the lines between cells and sectors: the gap, or a stroke where there is none.
     func recipeValue() throws -> JSONValue {
         guard case .object(var roles) = try JSONValue(data: JSONEncoder().encode(self)) else {
             throw ProjectionError.missingStyleRole("style")
         }
         roles["gridColor"] = .string(gridColor)
         roles["fontStack"] = .string("\"\(fontFamily)\", system-ui, sans-serif")
+        roles["separator"] = .number(markGap > 0 ? markGap : strokeWidth)
         return .object(roles)
     }
 

@@ -9,7 +9,7 @@ digraph {
     node [shape=plain]
     edge [dir=both]
 {%- for name in names %}
-    e{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    e{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"{% if style.nodeFill %} BGCOLOR="{{ style.nodeFill }}"{% endif %}>
         <TR><TD COLSPAN="3"><B>{{ name | escape }}</B></TD></TR>
     {%- assign rows = data | where: "entity", name -%}
     {%- for row in rows %}

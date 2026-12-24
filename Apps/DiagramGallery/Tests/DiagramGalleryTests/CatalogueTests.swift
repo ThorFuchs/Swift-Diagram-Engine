@@ -234,6 +234,19 @@ struct CatalogueTests {
         }
     }
 
+    @Test func theClassicLookReachesDocumentsAndSources() throws {
+        let showcase = ProjectionShowcase()
+        let specimen = try #require(showcase.catalog?.specimens.first)
+        let rounded = try #require(showcase.look("editorial"))
+        #expect(rounded.roles.markRadius > 0)
+        showcase.isClassic = true
+        let classic = try #require(showcase.look("editorial"))
+        #expect(classic.roles.markRadius == 0 && classic != rounded)
+        #expect(showcase.document(of: specimen, theme: "editorial")?.style == ["theme": "editorial", "profile": "diagram-v1"])
+        showcase.isClassic = false
+        #expect(showcase.document(of: specimen, theme: "editorial")?.style == ["theme": "editorial"])
+    }
+
     @Test func themesDecideTheAppearanceOfStyledDrawings() throws {
         let showcase = ProjectionShowcase()
         let example = try #require(Catalogue.load().examples(of: .mermaid).first)

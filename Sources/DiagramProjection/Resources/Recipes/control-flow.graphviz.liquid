@@ -5,12 +5,12 @@ graphs/workflow/control-flow → Graphviz dot.
 {%- if context.nodes %}{% assign names = context.nodes | map: "node" %}{% endif -%}
 digraph {
     rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
-    node [shape=box, style=rounded]
+    node [shape=box{% unless style.nodeFill %}, style=rounded{% endunless %}]
 {%- for name in names %}
     {%- assign node = context.nodes | where: "node", name | first %}
     {{ name | dot_string }} [label={{ node.label | default: name | dot_string }}
     {%- case node.kind -%}
-      {%- when "start", "end" %}, shape=oval{% when "decision" %}, shape=diamond, style=""{% when "data" %}, shape=parallelogram, style=""
+      {%- when "start", "end" %}, shape=oval{% when "decision" %}, shape=diamond{% unless style.nodeFill %}, style=""{% endunless %}{% when "data" %}, shape=parallelogram{% unless style.nodeFill %}, style=""{% endunless %}
     {%- endcase %}]
 {%- endfor %}
 {%- for row in data %}

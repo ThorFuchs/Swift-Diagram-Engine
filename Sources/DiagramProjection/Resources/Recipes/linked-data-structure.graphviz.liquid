@@ -8,7 +8,7 @@ digraph {
     node [shape=plain]
 {%- for name in names %}
     {%- assign rows = data | where: "node", name %}
-    n{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    n{{ forloop.index0 }} [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"{% if style.nodeFill %} BGCOLOR="{{ style.nodeFill }}"{% endif %}>
         <TR><TD COLSPAN="2"><B>{{ name | escape }}</B></TD></TR>
     {%- for row in rows %}
         <TR><TD ALIGN="LEFT">{{ row.field | escape }}</TD><TD PORT="{{ row.field | alias: "f", fields }}">{% if row.target %}•{% elsif row.value == nil %}∅{% else %}{{ row.value | escape }}{% endif %}</TD></TR>

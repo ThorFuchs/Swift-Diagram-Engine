@@ -13,7 +13,7 @@ digraph {
     level{{ forloop.index0 | minus: 1 }} -> level{{ forloop.index0 }}
     {%- endunless %}
 {%- endfor %}
-    node [shape=box, style=rounded]
+    node [shape=box, style={% if style.nodeFill %}"rounded,filled", fillcolor="{{ style.nodeFill }}"{% else %}rounded{% endif %}]
     edge [style=solid, arrowhead={{ arrow }}]
 {%- for level in context.levels %}
     {

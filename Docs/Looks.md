@@ -1,0 +1,65 @@
+# The rounded and the classic look
+
+A theme such as `editorial` or `midnight` says light or dark. A profile of
+Swift-Styles says how the diagram is built. There are two:
+
+| Profile | Look |
+|---|---|
+| `diagram-rounded-v1` | The default. Rounded marks, small gaps, a light gradient, nodes without a hard border, the system colours that Apple publishes, Inter. |
+| `diagram-v1` | The classic look: square corners, flat colours, outlined nodes, Source Sans 3. |
+
+```swift
+let projector = try Projector.bundled()                  // rounded
+let classic = try Projector.bundled(profile: .v1)        // classic for everything
+
+// For one request or one document, next to the theme:
+theme: ["theme": "midnight", "profile": "diagram-v1"]
+```
+
+In a diagram document, `style` takes the same two members. The command line has
+`--profile diagram-v1`, and a native chart takes `"profile"` in its source.
+
+## The rules
+
+- What the source says itself wins: its own radius, border, colour or gradient.
+- A gap stands only between marks that touch.
+- A gradient lies only on colours of categories and of single measures. A colour
+  that stands for a number stays flat, so it still matches its scale.
+- The ends of a mark stay on their values, and lines are not smoothed.
+- A raw source without a theme keeps the look of its engine. Only native charts
+  draw rounded without being asked, because they have no other look of their own.
+
+## What each engine takes
+
+| Engine | Corners | Gaps | Gradient | Nodes |
+|---|---|---|---|---|
+| Swift-Chart-Graphics | yes | yes, exact | yes | – |
+| Swift-Graph-Graphics | – | – | no | filled, without a border |
+| ECharts, Vega-Lite, AntV G2 | yes | yes | yes | – |
+| Observable Plot | yes | yes | no | – |
+| Mermaid | flowcharts and blocks | – | no | filled, with a fine border |
+| PlantUML, Graphviz | yes | – | no | filled, with a fine border |
+
+- Mermaid, PlantUML and Graphviz draw more with the border of a node than its
+  outline: rows of tables, stick figures, the lines of trees. So they keep a
+  fine one in a colour between the fill and the accent.
+- In ECharts, G2 and Plot a gap also takes its half at the outer ends of a stack
+  (1.25 px). In Vega-Lite the gap is a stroke in the colour of the background.
+- Mermaid's classes, entities, states and requirements stay square, because
+  Mermaid has no setting for them. Its C4, packet, architecture and event model
+  diagrams, and nwdiag, Gantt, Archimate and regular expressions in PlantUML,
+  have fixed colours.
+- Calendars, maps, compositions, and drawings of colours and typefaces have
+  their own themes and look the same in both.
+
+## Contrast
+
+The green and the orange of the rounded light palette have a contrast of about
+2.2 to 1 on white. The classic colours have at least 3 to 1. Use the classic
+look, or labels on the marks, where the colour alone has to tell series apart.
+
+## Fonts
+
+Native charts draw Inter, and on macOS the package links the pack that holds it
+(`FontPackSans` of Swift-Fonts, about 18 MB). The web engines name Inter in their
+SVG. In their PDF, macOS draws the system font instead.

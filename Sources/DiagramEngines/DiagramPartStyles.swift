@@ -130,7 +130,8 @@ extension DiagramStyle {
             lines += rule("actor, boundary, control, entity, interface, circle, label", plain)
             lines += rule("sequenceDiagram", rule("database, delay", plain))
             lines += rule("mindmapDiagram, wbsDiagram", rule("boxless", plain))
-            lines += rule("timingDiagram", rule("element", ["BackGroundColor transparent"] + plain))
+            lines += rule("timingDiagram", rule("element", ["BackGroundColor transparent"] + plain
+                + (accent.map { ["LineColor \($0.opaqueHex)"] } ?? [])))
             if source.contains(/(?m)^\s*state\b[^\n]*\{\s*$/) {
                 // A composite state is drawn as a node, with arrows and their labels on its fill.
                 lines += rule("stateDiagram", rule("element", [
@@ -189,6 +190,13 @@ extension DiagramStyle {
 
         let node = part(.node), nodeFill = ground(node.fill)
         set(nodeFill, "primaryColor", "mainBkg")
+        if nodeFill != nil, !palette.isEmpty {
+            // Mind maps, timelines and boards turn the hue of the node's fill for their sections, away from the
+            // palette. They get light tints of the palette, on which the general ink is readable.
+            for index in 0..<12 { set(Self.mix(palette[index % palette.count], into: paper, amount: 0.3), "cScale\(index)") }
+            set(general, "scaleLabelColor")
+            for index in 0..<12 { set(general, "cScaleLabel\(index)") }
+        }
         if accent == nil, let fill = nodeFill, fill.alpha > 0 {
             // Mermaid would turn the hue of the fill for these.
             set(Self.mix(fill, into: paper, amount: 0.5), "secondaryColor")

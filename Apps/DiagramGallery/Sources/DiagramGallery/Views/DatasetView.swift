@@ -251,6 +251,8 @@ struct DatasetDetail: View {
                     }
                     .pickerStyle(.segmented)
                     .help("The design-token theme both views draw with")
+                    ShapePicker(projections: model.projections)
+                        .pickerStyle(.segmented)
                 }
             }
         }
@@ -293,7 +295,7 @@ private struct DatasetViewPanel: View {
     private var workbench: DatasetWorkbench { model.workbench }
 
     private struct Key: Hashable {
-        let data: String, context: String, additive: Bool?, selector: ProfileSelector, engine: String?, theme: String
+        let data: String, context: String, additive: Bool?, selector: ProfileSelector, engine: String?, theme: String, isClassic: Bool
     }
 
     var body: some View {
@@ -366,7 +368,8 @@ private struct DatasetViewPanel: View {
         .padding(14)
         .glassEffect(.regular, in: .rect(cornerRadius: 18))
         .task(id: Key(data: workbench.dataText, context: workbench.contextText, additive: workbench.additivity.value,
-                      selector: choice.selector, engine: engine?.engine, theme: workbench.theme)) {
+                      selector: choice.selector, engine: engine?.engine, theme: workbench.theme,
+                      isClassic: model.projections.isClassic)) {
             await draw(engine: engine?.engine)
         }
     }
@@ -402,7 +405,7 @@ private struct DatasetViewPanel: View {
         }
         do {
             let projection = try await projector.project(dataset, as: choice.selector, engine: engine,
-                                                         theme: ["theme": workbench.theme])
+                                                         theme: DocumentLook.context(theme: workbench.theme, isClassic: model.projections.isClassic))
             guard !Task.isCancelled else { return }
             let drawing = try await GalleryRenderer.draw(projection.request)
             guard !Task.isCancelled else { return }

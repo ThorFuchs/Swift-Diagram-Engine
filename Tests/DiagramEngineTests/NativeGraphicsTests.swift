@@ -73,6 +73,16 @@ struct NativeGraphicsTests {
 
     // MARK: - Charts
 
+    @Test func chartsDrawTheRoundedLookUnlessTheSourceNamesAnother() async throws {
+        let source = try await project("grouped-column", "chart-graphics").source
+        #expect(try chart(source).profile == .rounded)
+        let classic = source.replacingOccurrences(of: "diagram-rounded-v1", with: "diagram-v1")
+        #expect(classic != source)
+        #expect(try chart(classic).profile == .v1)
+        let unknown = source.replacingOccurrences(of: "diagram-rounded-v1", with: "round")
+        #expect(parseError { try chart(unknown) }?.contains("profile") == true)
+    }
+
     @Test(arguments: specimens("chart-graphics"))
     func plansTheCatalogueExample(id: String) async throws {
         let request = try await project(id, "chart-graphics")

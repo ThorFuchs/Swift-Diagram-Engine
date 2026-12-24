@@ -7,7 +7,7 @@ import Diagrams
 import Foundation
 import Testing
 
-private let projectorResult = Result { try Projector.bundled() }
+private let projectorResult = Result { try Projector.bundled(profile: .v1) }
 
 /// One theme through both inputs: a raw Mermaid source with the document
 /// style, and the projected grouped-column specimen, over one registry.

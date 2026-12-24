@@ -27,11 +27,12 @@ struct DiagramEngineCLI {
                                      [--format pdf|svg|png] [--output <file>]
                diagram-engine project <model/family/profile> --engine <id> [--data <file>]
                                      [--context <file>] [--parameters <file>] [--theme <name>]
+                             [--profile diagram-rounded-v1|diagram-v1]
                                      [--additive yes|no] [--allow-rounding <path,...>]
                                      [--source-only] [--format pdf|svg|png] [--output <file>]
                diagram-engine project <document.json|-> --engine <id>
                                      [--source-only] [--format pdf|svg|png] [--output <file>]
-               diagram-engine document <model/family/profile> [--theme <name>] [--output <file>]
+               diagram-engine document <model/family/profile> [--theme <name>] [--profile <name>] [--output <file>]
                diagram-engine select --data <file> [--context <file>] [--additive yes|no]
                                      [--profile <model/family/profile>,...] [--allow-rounding <path,...>]
         """
@@ -116,7 +117,7 @@ struct DiagramEngineCLI {
         let projector = try Projector.bundled()
         if text == "-" || text.hasSuffix(".json") {
             // A document says everything but the engine; a second source for one fact would be ambiguous.
-            let extra = ["data", "context", "parameters", "theme", "additive", "allow-rounding"].filter { options[$0] != nil }
+            let extra = ["data", "context", "parameters", "theme", "profile", "additive", "allow-rounding"].filter { options[$0] != nil }
             guard extra.isEmpty else {
                 throw UsageError("a document already contains \(extra.map { "--\($0)" }.joined(separator: ", "))")
             }
@@ -148,7 +149,7 @@ struct DiagramEngineCLI {
         let input = try ExactProjectionInput(
             selector: selector, data: payload("data", specimen.example.data) ?? "null",
             context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
-            theme: options["theme"].map { ["theme": $0] } ?? [:], precision: try options.precision(),
+            theme: options.theme, precision: try options.precision(),
             qualifications: DataQualifications(additive: try options.additive()))
         try await deliver(try await projector.project(input, engine: engine), options: options)
     }
@@ -175,7 +176,7 @@ struct DiagramEngineCLI {
         guard let specimen = try Catalog.bundled().specimens(for: selector).first else {
             throw UsageError("no specimen for \(selector)")
         }
-        let document = try DiagramDocument(example: specimen, style: options["theme"].map { ["theme": $0] } ?? [:])
+        let document = try DiagramDocument(example: specimen, style: options.theme)
         try emit(Data((try document.text() + "\n").utf8), to: options["output"])
     }
 
@@ -287,6 +288,11 @@ struct Options {
     }
 
     subscript(name: String) -> String? { values[name] }
+
+    /// The theme context and the profile, for a projection or a document.
+    var theme: [String: String] {
+        values.filter { ["theme", Projector.profileKey].contains($0.key) }
+    }
 
     func additive() throws -> Bool? {
         switch values["additive"] {

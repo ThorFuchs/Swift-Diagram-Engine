@@ -563,7 +563,10 @@ private let shared = Result { try Projector.bundled() }
         #expect(radius.map { Double($0.dropLast()) } == [35, 70] && radius.allSatisfy { $0.hasSuffix("%") }, "\(radius)")
         #expect(pie["data"]?.arrayValue?.map { $0["name"] } == ["Support", "Build", "Research"].map(JSONValue.string))
         let (_, vega) = try await project("radial-part-to-whole", "vega-lite", parameters: ["innerRadius": .number(0)])
-        #expect(vega["mark"]?["innerRadius"]?["expr"] == .string("0 * min(width, height) / 2"))
+        // The rounded look draws the sectors twice: in their colours, and in a white that fades.
+        let layers = try #require(vega["layer"]?.arrayValue)
+        #expect(layers.count == 2)
+        #expect(layers.allSatisfy { $0["mark"]?["innerRadius"]?["expr"] == .string("0 * min(width, height) / 2") })
         #expect(vega["encoding"]?["color"]?["scale"]?["domain"] == .array(["Support", "Build", "Research"].map(JSONValue.string)))
     }
 

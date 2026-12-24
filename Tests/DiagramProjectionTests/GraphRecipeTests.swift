@@ -10,7 +10,7 @@ import Testing
     let projector: Projector
 
     init() throws {
-        projector = try Projector.bundled()
+        projector = try Projector.bundled(profile: .v1)
     }
 
     private func source(_ id: String, _ engine: String, data: String? = nil, context: String? = nil, parameters: String? = nil) async throws -> [String] {

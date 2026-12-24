@@ -595,6 +595,9 @@ private struct DocumentCards: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
+            ShapePicker(projections: model.projections)
+                .pickerStyle(.segmented)
+                .labelsHidden()
             if let look = model.projections.look(model.documentTheme) {
                 HStack(spacing: 4) {
                     ForEach(Array(look.palette.enumerated()), id: \.offset) { _, color in

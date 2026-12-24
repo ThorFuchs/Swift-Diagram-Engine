@@ -5,7 +5,7 @@ graphs/network/clustered-network → Graphviz dot. A group is a cluster.
 {%- if context.directed %}{% assign kind = "digraph" %}{% assign link = "->" %}{% else %}{% assign kind = "graph" %}{% assign link = "--" %}{% endif -%}
 {{ kind }} {
     rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
-    node [shape=box, style=rounded]
+    node [shape=box{% unless style.nodeFill %}, style=rounded{% endunless %}]
 {%- assign groups = context.nodes | map: "group" | compact | uniq -%}
 {%- for group in groups %}
     subgraph cluster_{{ forloop.index0 }} {

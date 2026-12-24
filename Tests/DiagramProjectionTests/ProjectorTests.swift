@@ -5,7 +5,7 @@ import Foundation
 import Testing
 @testable import DiagramProjection
 
-private let shared = Result { try Projector.bundled() }
+private let shared = Result { try Projector.bundled(profile: .v1) }
 private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")!
 
 @Suite struct ProjectorTests {
@@ -38,7 +38,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         #expect(color["scale"]?["range"] == .array(["#ACD2BD", "#B5D2F0", "#E9C382"].map(JSONValue.string)))
         #expect(spec["encoding"]?["x"]?["sort"] == .array([.string("North"), .string("South")]))
         #expect(spec["encoding"]?["y"]?["title"] == .string("count"))
-        #expect(spec["config"]?["font"] == .string(#""Liberation Sans", system-ui, sans-serif"#))
+        #expect(spec["config"]?["font"] == .string(#""Source Sans 3", system-ui, sans-serif"#))
         #expect(spec["config"]?["axis"]?["gridColor"] == .string("#344049"), "35 % of the line colour on the background")
         #expect(spec["config"]?["axis"]?["labelFontSize"] == .number(projection.style.fontSize))
         #expect(projection.request.style?.fontSize == projection.style.fontSize * 0.75)

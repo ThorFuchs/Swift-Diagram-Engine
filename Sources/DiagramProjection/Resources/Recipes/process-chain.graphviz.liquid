@@ -3,7 +3,7 @@ graphs/workflow/process-chain → Graphviz dot.
 {%- endcomment -%}
 digraph {
     rankdir={% if parameters.direction == "right" %}LR{% else %}TB{% endif %}
-    node [shape=box, style=rounded]
+    node [shape=box{% unless style.nodeFill %}, style=rounded{% endunless %}]
 {%- assign names = data | map: "step" %}
 {%- for row in data %}
     {%- capture label %}{{ row.step }}{% if parameters.showOwner and row.owner %}
