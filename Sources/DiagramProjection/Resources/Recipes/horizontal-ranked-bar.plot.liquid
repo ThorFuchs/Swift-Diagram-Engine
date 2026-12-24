@@ -17,14 +17,8 @@ ranked by value (parameters.order), ties in declared order. No legend, so the pl
   {%- assign ranked = ordered -%}
 {%- endif -%}
 {%- assign domain = ranked | map: "category" -%}
-{%- comment -%} Plot doesn't measure labels, so the left margin follows the longest one: 0.7 em per character and
-12 px for the tick, at least 80 px and at most half the width. {%- endcomment -%}
-{%- assign longest = 0 -%}
-{%- for label in domain -%}
-  {%- assign longest = label | size | at_least: longest -%}
-{%- endfor -%}
-{%- assign widest = parameters.width | divided_by: 2 | at_least: 80 -%}
-{%- assign marginLeft = longest | times: style.fontSize | times: 0.7 | plus: 12 | ceil | at_least: 80 | at_most: widest -%}
+{%- comment -%} Plot doesn't measure labels, so the left margin follows the widest one. {%- endcomment -%}
+{%- assign marginLeft = domain | label_margin: style.fontSize, 80, parameters.width -%}
 {
   "width": {{ parameters.width }},
   "height": {{ parameters.height }},
