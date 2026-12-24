@@ -269,7 +269,7 @@ extension DiagramError {
 /// with real text.
 ///
 /// The document style sets font, ink, lines, accent and background. The
-/// drawing is as large as the tree; ``DiagramRequest/chartSize`` is not used.
+/// drawing is as large as the tree; `DiagramRequest.chartSize` is not used.
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
