@@ -23,14 +23,15 @@ public struct Catalog: Sendable {
     }
 
     /// Loads the catalogue: what this package says about each type, with the
-    /// types' contracts from Swift-Diagram-Catalog. Keep the result: it reads
+    /// types' names, purposes and contracts from Swift-Diagram-Catalog. Keep the result: it reads
     /// several hundred small files.
     public static func bundled() throws -> Catalog {
         let realized = try decode(RealizationFile.self, resource: "realizations")
+        let catalogue = try DiagramCatalogue.bundled()
         return try Catalog(
-            taxonomy: decode(Taxonomy.self, resource: "taxonomy"),
+            taxonomy: .joined(decode(JSONValue.self, resource: "taxonomy"), names: catalogue.models),
             engineScope: decode(EngineScope.self, resource: "engines"),
-            specimens: specimens(contracts: DiagramCatalogue.bundled().contracts),
+            specimens: specimens(contracts: catalogue.contracts),
             realizations: realized.realizations, examples: realized.examples
         )
     }

@@ -85,6 +85,20 @@ let bundled = Result { try Catalog.bundled() }
     }
 
     /// Swift-Diagram-Catalog can add types that this package doesn't know yet, but none may lose its contract.
+    /// Swift-Diagram-Catalog names the types; this package's file holds no copy.
+    @Test func namesComeFromSwiftDiagramCatalog() throws {
+        let facts = try Catalog.decode(JSONValue.self, resource: "taxonomy")
+        for model in facts["models"]?.arrayValue ?? [] where model["classification"]?.stringValue == "semantic-model" {
+            for part in [model] + (model["families"]?.arrayValue ?? []).flatMap({ [$0] + ($0["profiles"]?.arrayValue ?? []) }) {
+                #expect(part["name"] == nil && part["purpose"] == nil && part["relations"] == nil && part["selectionBoundary"] == nil, "\(part["id"]?.stringValue ?? "?")")
+            }
+        }
+        let bars = try #require(catalog.model("keyed-measures"))
+        #expect(bars.name == "Values & Keyed Measures" && bars.relations != nil && bars.selectionBoundary != nil)
+        #expect(catalog.models.allSatisfy { !$0.name.isEmpty && $0.families.allSatisfy { !$0.name.isEmpty && $0.profiles.allSatisfy { !$0.purpose.isEmpty } } })
+        #expect(throws: CatalogError.self, "a model that nobody names") { try Taxonomy.joined(facts, names: []) }
+    }
+
     @Test func aTypeWithoutAContractIsNamed() {
         #expect(throws: CatalogError.self) { try Catalog.specimens(contracts: [:]) }
     }

@@ -8,21 +8,14 @@ groups:
   classification: semantic-model
   definition:
     id: composition
-    name: Composition
-    purpose: Show labelled facts, records, states and figures as one static arrangement.
-    relations: Named parts, their order and their grouping within one static composition.
     qualification: Every fact, role and order comes from the caller; the arrangement adds no statement of its own.
     carrierCandidates:
     - Scalar
     - Record
     - List<Record>
     - Scene
-    selectionBoundary: Not a chart of a dataset and not an application interface. Use a data model when the drawing
-      encodes values by position, length or colour.
   families:
   - id: scalar
-    name: Scalar
-    purpose: Labeled scalar, domain or baseline facts.
     qualification: Explicit value, unit and domain; nothing is computed except a declared difference.
     origin: portfolio-2026-12
     profiles:
@@ -31,15 +24,11 @@ groups:
     - composition.progress-card
     - composition.range-card
   - id: series
-    name: Series
-    purpose: Ordered observations.
     qualification: Ordered observations; gaps stay gaps.
     origin: portfolio-2026-12
     profiles:
     - composition.trend-card
   - id: comparison
-    name: Comparison
-    purpose: Explicit comparison relationships.
     qualification: Both sides are named by the caller and comparable; no inferred difference.
     origin: portfolio-2026-12
     profiles:
@@ -48,24 +37,18 @@ groups:
     - composition.before-after
     - composition.scorecard
   - id: record
-    name: Record
-    purpose: Ordered named fields or grouped record.
     qualification: Ordered named fields; a missing value is shown as missing.
     origin: portfolio-2026-12
     profiles:
     - composition.key-value-card
     - composition.fact-sheet
   - id: status
-    name: Status
-    purpose: Explicit static state.
     qualification: The state is given, never inferred from values.
     origin: portfolio-2026-12
     profiles:
     - composition.status-card
     - composition.checklist-card
   - id: text
-    name: Text
-    purpose: Semantic textual content.
     qualification: Text and attribution come from the caller.
     origin: portfolio-2026-12
     profiles:
@@ -73,15 +56,11 @@ groups:
     - composition.definition-card
     - composition.callout-card
   - id: media
-    name: Media
-    purpose: Caller-bound media.
     qualification: The picture or graphic comes from the caller; nothing is fetched.
     origin: portfolio-2026-12
     profiles:
     - composition.figure-card
   - id: collection
-    name: Collection
-    purpose: Ordered repeated components.
     qualification: Order comes from the caller; items keep their own meaning.
     origin: portfolio-2026-12
     profiles:
@@ -89,8 +68,6 @@ groups:
     - composition.metric-grid
     - composition.card-collection
   - id: editorial
-    name: Editorial
-    purpose: Role-defined editorial composites.
     qualification: Each part has a named role; conclusions come from the caller.
     origin: portfolio-2026-12
     profiles:
@@ -99,8 +76,6 @@ groups:
     - composition.profile-sheet
     - composition.explanatory-figure
   - id: multi-figure
-    name: Multi-Figure
-    purpose: Multiple panels or named sections.
     qualification: Panels stay independent unless a shared contract is declared.
     origin: portfolio-2026-12
     profiles:
@@ -109,8 +84,6 @@ groups:
     - composition.multi-panel-figure
     - composition.dashboard-board
   - id: authored-composition
-    name: Authored Composition
-    purpose: Explicit declarative graphic tree.
     qualification: The scene is fully authored and carries no data projection.
     origin: portfolio-2026-12
     profiles:
@@ -124,8 +97,6 @@ extensions:
     - typography.identity.alphabet
     - typography.identity.pangram
     - typography.identity.numerals
-    name: Type Identity
-    purpose: Introduce one exact font face by its characters.
     qualification: One exact face; characters from its own repertoire, no substitution.
     origin: portfolio-2026-12
   - id: type-comparison
@@ -135,8 +106,6 @@ extensions:
     - typography.comparison.superfamily
     - typography.comparison.waterfall
     - typography.comparison.type-scale
-    name: Type Comparison
-    purpose: Compare exact faces, sizes or roles with the same text.
     qualification: Same sample and an explicit normalization; every face is exact.
     origin: portfolio-2026-12
   - id: glyph-geometry
@@ -156,8 +125,6 @@ extensions:
     - typography.shaping.numeral-styles
     - typography.shaping.diacritics
     - typography.shaping.feature-proof
-    name: Text Shaping
-    purpose: Show how a face shapes sequences with its features.
     qualification: Shaped by the exact face; the applied features are reported, not assumed.
     origin: portfolio-2026-12
   - id: font-variation
@@ -165,8 +132,6 @@ extensions:
     - typography.variation.axis-strip
     - typography.variation.axis-matrix
     - typography.variation.named-instances
-    name: Font Variation
-    purpose: Show the design space of a variable face.
     qualification: Axes and instances come from the face; none are invented.
     origin: portfolio-2026-12
 - model: graphs
@@ -179,8 +144,6 @@ extensions:
   - id: assessment-matrix
     profiles:
     - criteria-rating-matrix
-    name: Assessment matrix
-    purpose: Show judgements on an ordered scale at the intersections of assessed items and criteria.
     qualification: Ratings are judgements on one declared, ordered scale; nothing is added or averaged.
     origin: portfolio-2026-12
 - model: keyed-measures
@@ -193,7 +156,5 @@ extensions:
   - id: responsibility
     profiles:
     - responsibility-assignment-matrix
-    name: Responsibility assignment
-    purpose: Expose which roles take which declared part in each task.
     qualification: The kinds of involvement are fixed and have one meaning each.
     origin: portfolio-2026-12
