@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramCatalog
+import Foundation
+import Liquid
+
+/// Filters for recipes that draw maps. They work on rows with `lon` and `lat`,
+/// with `west`, `south`, `east` and `north`, or with a GeoJSON `geometry`.
+enum MapFilters {
+    static let all = [frame, features, boxes, cells, extent, mix, sqrt]
+
+    private static func json(_ value: LiquidValue) throws -> JSONValue {
+        try JSONValue(json: JSONFilter.encode(value))
+    }
+
+    private static func liquid(_ value: JSONValue) throws -> LiquidValue {
+        try Projector.liquid(value)
+    }
+
+    // MARK: Frame
+
+    /// `geo_frame`: the part of the globe that the rows cover, with a margin:
+    /// its edges, its centre `lon` and `lat`, `corners` to fit a projection to,
+    /// `wide` if it is more than half the globe, and `crosses` if it contains
+    /// the 180th meridian. Rows on both sides of that meridian stay together.
+    static let frame = LiquidFilter("geo_frame") { value, _, _ in
+        try liquid(frame(around: covers(try json(value))))
+    }
+
+    /// What a row covers: a point, a box or a ring.
+    typealias Cover = (west: Double, east: Double, south: Double, north: Double)
+
+    static func frame(around covers: [Cover]) -> JSONValue {
+        let around = (covers.isEmpty ? [(west: 0, east: 0, south: 0, north: 0)] : covers).sorted { $0.west < $1.west }
+        // The frame leaves out the widest gap between two neighbours.
+        var west = around[0].west, reach = around[0].east
+        var span = around.map(\.east).max()! - west
+        for next in around.dropFirst() {
+            if 360 - (next.west - reach) < span { (west, span) = (next.west, 360 - (next.west - reach)) }
+            reach = max(reach, next.east)
+        }
+        var south = around.map(\.south).min()!, north = around.map(\.north).max()!
+        // A single place still needs surroundings.
+        let margin = max(max(span, north - south) * 0.06, 1)
+        south = max(south - margin, -90)
+        north = min(north + margin, 90)
+        let aside = min(margin, (360 - span) / 2)
+        west -= aside
+        span += 2 * aside
+        let middle = (west + span / 2, (south + north) / 2)
+        let corners = [south, middle.1, north].flatMap { lat in
+            (0...4).map { JSONValue.array([.number(wrapped(west + span * Double($0) / 4)), .number(rounded(lat))]) }
+        }
+        let (left, right) = (wrapped(west), wrapped(west + span))
+        return .object([
+            "west": .number(left), "east": .number(right), "south": .number(rounded(south)), "north": .number(rounded(north)),
+            "lon": .number(wrapped(middle.0)), "lat": .number(rounded(middle.1)), "corners": .array(corners),
+            "wide": .bool(span > 180 || north - south > 150), "crosses": .bool(left > right),
+        ])
+    }
+
+    private static func covers(_ rows: JSONValue) -> [Cover] {
+        (rows.arrayValue ?? [rows]).flatMap { row -> [Cover] in
+            if let lon = row["lon"]?.numberValue, let lat = row["lat"]?.numberValue { return [(lon, lon, lat, lat)] }
+            if let west = row["west"]?.numberValue, let east = row["east"]?.numberValue,
+               let south = row["south"]?.numberValue, let north = row["north"]?.numberValue { return [(west, east, south, north)] }
+            return (row["geometry"].map(polygons) ?? []).joined().compactMap { ring in
+                let (lons, lats) = (ring.map(\.lon), ring.map(\.lat))
+                guard let west = lons.min(), let east = lons.max(), let south = lats.min(), let north = lats.max() else { return nil }
+                return (west, east, south, north)
+            }
+        }
+    }
+
+    // MARK: Shapes
+
+    /// `geo_features`: rows with a `geometry` as a GeoJSON feature collection
+    /// whose properties are the other fields. The renderers read a ring as the
+    /// area on its right-hand side, so outer rings are written clockwise and
+    /// holes the other way round, whatever the direction of the data.
+    static let features = LiquidFilter("geo_features") { value, _, _ in
+        let input = try json(value)
+        let rows = input.arrayValue ?? [input]
+        return try liquid(.object(["type": .string("FeatureCollection"), "features": .array(rows.map { row in
+            var properties = row.objectValue ?? [:]
+            let geometry = properties.removeValue(forKey: "geometry") ?? .null
+            return .object(["type": .string("Feature"), "properties": .object(properties), "geometry": wound(geometry)])
+        })]))
+    }
+
+    private static func polygons(_ geometry: JSONValue) -> [[[(lon: Double, lat: Double)]]] {
+        let coordinates = geometry["coordinates"]?.arrayValue ?? []
+        let polygons = geometry["type"]?.stringValue == "MultiPolygon" ? coordinates.map { $0.arrayValue ?? [] } : [coordinates]
+        return polygons.map { rings in
+            rings.map { ring in
+                (ring.arrayValue ?? []).compactMap { position in
+                    guard let pair = position.arrayValue, pair.count == 2, let lon = pair[0].numberValue, let lat = pair[1].numberValue else { return nil }
+                    return (lon, lat)
+                }
+            }
+        }
+    }
+
+    private static func wound(_ geometry: JSONValue) -> JSONValue {
+        let polygons = polygons(geometry).map { rings in
+            JSONValue.array(rings.enumerated().map { index, ring in
+                // Twice the area, positive if the ring runs clockwise.
+                let area = zip(ring, ring.dropFirst()).reduce(0) { $0 + ($1.1.lon - $1.0.lon) * ($1.1.lat + $1.0.lat) }
+                return .array(((area > 0) == (index == 0) ? ring : ring.reversed()).map { .array([.number($0.lon), .number($0.lat)]) })
+            })
+        }
+        return .object(["type": .string("MultiPolygon"), "coordinates": .array(polygons)])
+    }
+
+    /// `geo_boxes`: gives rows with `west`, `south`, `east` and `north` a
+    /// `geometry`. Its northern and southern edges follow the parallels, which
+    /// a line with two ends would not.
+    static let boxes = LiquidFilter("geo_boxes") { value, _, _ in
+        let rows = try json(value).arrayValue ?? []
+        return try liquid(.array(rows.map { row in
+            guard var fields = row.objectValue, let west = row["west"]?.numberValue, let east = row["east"]?.numberValue,
+                  let south = row["south"]?.numberValue, let north = row["north"]?.numberValue else { return row }
+            fields["geometry"] = box(west: west, south: south, east: east, north: north)
+            return .object(fields)
+        }))
+    }
+
+    private static func box(west: Double, south: Double, east: Double, north: Double) -> JSONValue {
+        let steps = max(Int(((east - west) / 2).rounded(.up)), 1)
+        // No edge may be half the globe long, or its way would be ambiguous.
+        let heights = max(Int(((north - south) / 60).rounded(.up)), 1)
+        let along = (0...steps).map { rounded(west + (east - west) * Double($0) / Double(steps)) }
+        let up = (0...heights).map { rounded(south + (north - south) * Double($0) / Double(heights)) }
+        let ring = up.map { (west, $0) } + along.dropFirst().map { ($0, north) }
+            + up.reversed().dropFirst().map { (east, $0) } + along.reversed().dropFirst().map { ($0, south) }
+        return .object(["type": .string("Polygon"), "coordinates": .array([.array(ring.map { .array([.number($0.0), .number($0.1)]) })])])
+    }
+
+    /// `geo_cells: grid`: gives rows with `column` and `row` the edges of their
+    /// cell and its centre `lon` and `lat`. Row 0 is in the north.
+    static let cells = LiquidFilter("geo_cells") { value, arguments, _ in
+        let rows = try json(value).arrayValue ?? []
+        guard let grid = try arguments.first.map(json), let west = grid["west"]?.numberValue, let east = grid["east"]?.numberValue,
+              let south = grid["south"]?.numberValue, let north = grid["north"]?.numberValue else { return value }
+        let width = (east - west) / ((rows.compactMap { $0["column"]?.numberValue }.max() ?? 0) + 1)
+        let height = (north - south) / ((rows.compactMap { $0["row"]?.numberValue }.max() ?? 0) + 1)
+        return try liquid(.array(rows.map { row in
+            guard var fields = row.objectValue, let column = row["column"]?.numberValue, let line = row["row"]?.numberValue else { return row }
+            fields["west"] = .number(rounded(west + column * width))
+            fields["east"] = .number(rounded(west + (column + 1) * width))
+            fields["north"] = .number(rounded(north - line * height))
+            fields["south"] = .number(rounded(north - (line + 1) * height))
+            fields["lon"] = .number(rounded(west + (column + 0.5) * width))
+            fields["lat"] = .number(rounded(north - (line + 0.5) * height))
+            return .object(fields)
+        }))
+    }
+
+    /// `geo_extent`: the box around the `lon` and `lat` of the rows, as a shape.
+    static let extent = LiquidFilter("geo_extent") { value, _, _ in
+        let places = (try json(value).arrayValue ?? []).compactMap { row in
+            row["lon"]?.numberValue.flatMap { lon in row["lat"]?.numberValue.map { (lon: lon, lat: $0) } }
+        }
+        let lons = places.map(\.lon), lats = places.map(\.lat)
+        guard let west = lons.min(), let east = lons.max(), let south = lats.min(), let north = lats.max() else { return .null }
+        return try liquid(box(west: west, south: south, east: east, north: north))
+    }
+
+    // MARK: Colours
+
+    /// `mix: color, share`: a colour with a share of another, both `#RRGGBB`.
+    static let mix = LiquidFilter("mix") { value, arguments, _ in
+        guard case .string(let first) = value, let a = ColorFilter.components(first),
+              arguments.count == 2, case .string(let second) = arguments[0], let b = ColorFilter.components(second),
+              let share = try json(arguments[1]).numberValue else { return value }
+        let hex = zip(a, b).map { String(format: "%02X", Int((($0 + ($1 - $0) * min(max(share, 0), 1)) * 255).rounded())) }
+        return .string("#" + hex.joined())
+    }
+
+    // MARK: Numbers
+
+    /// `sqrt`: the radius of a circle grows with the root of its area.
+    static let sqrt = LiquidFilter("sqrt") { value, _, _ in
+        try json(value).numberValue.map { .number($0 > 0 ? $0.squareRoot() : 0) } ?? value
+    }
+
+    /// A millionth of a degree is about ten centimetres.
+    private static func rounded(_ degrees: Double) -> Double { (degrees * 1e6).rounded() / 1e6 }
+
+    /// A longitude from -180 to 180.
+    private static func wrapped(_ lon: Double) -> Double {
+        rounded(lon > 180 ? lon - 360 : lon < -180 ? lon + 360 : lon)
+    }
+}

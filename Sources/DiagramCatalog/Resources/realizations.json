@@ -9155,6 +9155,12 @@
    "type": "graphs/workflow/swimlane-process"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/choropleth/bivariate-region-choropleth"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
@@ -9163,7 +9169,7 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/choropleth/region-choropleth"
   },
   {
@@ -9174,9 +9180,51 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-density/geographic-density-contours"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-density/geographic-hexbin"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-extent/geographic-bounding-boxes"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-field/geographic-grid-contours"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-field/geographic-grid-raster"
+  },
+  {
+   "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/geo-tessellation/projected-voronoi-map"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-vector/geographic-valued-route"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-vector/geographic-vector-arrows"
   },
   {
    "engine": "plot",
@@ -9227,15 +9275,21 @@
    "type": "geography/map/geographic-place-outline"
   },
   {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/map/geographic-point-map"
+  },
+  {
    "engine": "cartography",
    "examples": 5,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-point-map"
   },
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/map/geographic-route-line"
   },
   {
@@ -9247,7 +9301,7 @@
   {
    "engine": "cartography",
    "examples": 3,
-   "route": "native",
+   "route": "recipe",
    "type": "geography/map/geographic-route-line"
   },
   {
@@ -9271,13 +9325,13 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/symbol-map/geographic-spike-map"
   },
   {
    "engine": "plot",
    "examples": 2,
-   "route": "example",
+   "route": "recipe",
    "type": "geography/symbol-map/proportional-symbol-map"
   },
   {

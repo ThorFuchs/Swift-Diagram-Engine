@@ -20,6 +20,7 @@ direction	presentation	direction	Changes the drawing, not what is read from the 
 dotRadius	presentation	dotRadius	Changes the drawing, not what is read from the data.
 emSize	presentation	emSize	Changes the drawing, not what is read from the data.
 equalityReference	presentation	equalityReference	Changes the drawing, not what is read from the data.
+extent	presentation	extent	Changes the drawing, not what is read from the data.
 fields	presentation	fields	Changes the drawing, not what is read from the data.
 firstWeekday	presentation	firstWeekday	Changes the drawing, not what is read from the data.
 frame	projection	frame	Selects the rows that are drawn.
@@ -72,7 +73,6 @@ showPairs	presentation	pairs	Changes the drawing, not what is read from the data
 showPopulation	presentation	population	Changes the drawing, not what is read from the data.
 showRange	presentation	range	Changes the drawing, not what is read from the data.
 showReference	presentation	reference	Changes the drawing, not what is read from the data.
-showRegionBorders	presentation	regionBorders	Changes the drawing, not what is read from the data.
 showRegression	presentation	regression	Changes the drawing, not what is read from the data.
 showSampleSites	presentation	sampleSites	Changes the drawing, not what is read from the data.
 showSamples	presentation	samples	Changes the drawing, not what is read from the data.

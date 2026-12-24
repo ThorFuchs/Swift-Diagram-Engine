@@ -105,6 +105,34 @@ struct RecipeRenderingTests {
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
     }
 
+    nonisolated static var mapCases: [String] {
+        let catalog = try? Catalog.bundled()
+        let book = (try? RecipeBook.bundled())?.recipes ?? []
+        return book.filter { catalog?.specimen($0.specimen)?.group == "geography" }.map { "\($0.specimen) \($0.engine)" }
+    }
+
+    /// Maps at their requested size, around the data and for the whole world.
+    @Test(arguments: mapCases, ["editorial", "midnight"])
+    func rendersMaps(name: String, theme: String) async throws {
+        let parts = name.split(separator: " ").map(String.init)
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(parts[0]))
+        let runtime = DiagramRuntime.standard()
+        for extent in ["data", "world"] {
+            let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                        parameters: .object(["extent": .string(extent)]), theme: ["theme": theme])
+            let projection = try await projector.project(input, engine: parts[1])
+            guard case .available = runtime.availability(of: projection.request.language) else {
+                #expect(DiagramPlatform.current == .visionOS, "\(parts[1]) draws on macOS and iOS")
+                return
+            }
+            let artwork = try await runtime.render(projection.request)
+            #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.svg != nil)
+            #expect(artwork.width == 640 && artwork.height == 440, "\(name): requested outer size")
+            Evidence.record("recipe \(name) \(extent) \(theme)", artwork)
+        }
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test func plotDrawsLongRowLabelsInFull() async throws {

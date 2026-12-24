@@ -9,6 +9,8 @@ since. `tools/build_swift_resources.py` applies it after `catalog/typography-w1`
 - `families.tsv`, `profiles.tsv`: one row each, in the columns of X06.
 - `specimens/`: the contracts of the colour, calendar and first graph profiles, whose types
   X06 already has.
+- `contracts/`: `input`, `parameters`, `semantics` and `example` that replace those of a
+  draft in `catalog/specimens/`, one file per type. The drafts keep their recorded bytes.
 - `engines.yaml`: `engines` are new records; `updates` change members of existing
   ones, and `null` removes one.
 

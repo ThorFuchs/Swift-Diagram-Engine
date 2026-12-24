@@ -252,6 +252,7 @@ geographic-route-line	lat	geometry	quantitative
 geographic-route-line	lon	geometry	quantitative		
 geographic-route-line	order	dimension	ordinal		
 geographic-route-line	route	dimension	nominal		
+geographic-spike-map	label	dimension	nominal		
 geographic-spike-map	lat	geometry	quantitative		
 geographic-spike-map	lon	geometry	quantitative		
 geographic-spike-map	value	measure	quantitative	unit	
@@ -470,6 +471,7 @@ projected-voronoi-map	site	dimension	nominal
 proportional-area-bubble	size	measure	quantitative	sizeUnit	
 proportional-area-bubble	x	measure	quantitative	xUnit	
 proportional-area-bubble	y	measure	quantitative	yUnit	
+proportional-symbol-map	label	dimension	nominal		
 proportional-symbol-map	lat	geometry	quantitative		
 proportional-symbol-map	lon	geometry	quantitative		
 proportional-symbol-map	magnitude	measure	quantitative	unit	

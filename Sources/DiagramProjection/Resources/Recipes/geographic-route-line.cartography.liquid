@@ -1,0 +1,63 @@
+{%- comment -%}
+geography/map/geographic-route-line → Swift-Cartography. One path along great circles per route. The legend is a box of at most half the map, so long
+names are shortened there, and it is left out if there are too many routes for the height.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
+colours, whatever the theme.
+{%- endcomment -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign lon = frame.lon -%}
+{%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- assign points = data | sort: "order" -%}
+{%- assign routes = data | map: "route" | uniq -%}
+{%- assign colors = "#B23A48,#2F5F8F,#4F7A3A,#8A5A00,#6B4C9A,#1F6F78" | split: "," -%}
+{%- assign rows = routes.size | times: 22 | plus: 60 -%}
+{%- assign legend = false -%}
+{%- if parameters.showLegend and routes.size > 1 and rows < parameters.height %}{% assign legend = true %}{% endif -%}
+{%- assign letters = parameters.width | divided_by: 2 | minus: 70 | divided_by: 8 | at_least: 4 -%}
+{
+  "schemaVersion": 1,
+  "preset": {"id": "S11", "version": 1},
+  "subject": {"kind": "world"},
+{%- if parameters.projection == "orthographic" and world %}
+  "extent": {"kind": "hemisphere", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- elsif world %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ frame.west }}, "south": {{ frame.south }}, "east": {{ frame.east }}, "north": {{ frame.north }}, "longitudeMode": "{% if frame.crosses %}crossesAntimeridian{% else %}normal{% endif %}"}},
+{%- endif %}
+{%- case parameters.projection %}
+{%- when "orthographic" %}
+  "projection": {"kind": "orthographic", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- when "equirectangular" %}
+  "projection": {"kind": "equirectangular", "centralMeridian": {{ lon }}},
+{%- else %}
+  {%- if world %}
+  "projection": {"kind": "equalEarth", "centralMeridian": {{ lon }}},
+  {%- else %}
+  "projection": {"kind": "azimuthalEqualArea", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+  {%- endif %}
+{%- endcase %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}},
+    {%- for route in routes %}
+    {%- assign color = forloop.index0 | modulo: colors.size %}
+    {"id": "route-{{ forloop.index0 }}", "source": {"kind": "input", "id": "route-{{ forloop.index0 }}"}, "portrayal": "line", "style": {"stroke": "{{ colors[color] }}", "strokeWidth": 2}, "legend": {"mode": "label", "label": {{ route | truncate: letters, "…" | to_json }}}}{% if parameters.showWaypoints %},
+    {"id": "stops-{{ forloop.index0 }}", "source": {"kind": "input", "id": "stops-{{ forloop.index0 }}"}, "portrayal": "point", "style": {"fill": "{{ colors[color] }}"}, "legend": {"mode": "hidden"}}{% endif %}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "labels": {"mode": "off"},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if legend %}, {"kind": "legend", "corner": "bottomLeft"}{% endif %}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
+  "inputs": {
+    {%- for route in routes %}
+    {%- assign stops = points | where: "route", route %}
+    "route-{{ forloop.index0 }}": [{"id": "way-{{ forloop.index0 }}", "geometry": {"type": "path", "edge": "greatCircle", "coordinates": [{% for stop in stops %}[{{ stop.lon }}, {{ stop.lat }}]{% unless forloop.last %}, {% endunless %}{% endfor %}]}}]{% if parameters.showWaypoints %},
+    {%- assign index = forloop.index0 %}
+    "stops-{{ forloop.index0 }}": [{% for stop in stops %}{"id": "stop-{{ index }}-{{ forloop.index0 }}", "geometry": {"type": "point", "coordinate": [{{ stop.lon }}, {{ stop.lat }}]}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  }
+}

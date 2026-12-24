@@ -1,0 +1,47 @@
+{%- comment -%}
+geography/geo-tessellation/projected-voronoi-map → Observable Plot (Swift-Plot specification).
+Areas by the nearest site on the drawn map, in the palette colours in turn; the lines tell neighbours of one colour apart.
+{%- endcomment -%}
+{%- capture fills -%}
+[{%- for row in data -%}{%- assign color = forloop.index0 | modulo: style.palette.size -%}{{ style.palette[color] | to_json }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}]
+{%- endcapture -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign projection = parameters.projection -%}
+{%- assign lon = frame.lon -%}
+{%- assign lat = 0 -%}
+{%- if projection == "orthographic" -%}
+  {%- comment -%} A hair off, because a cell whose corner is a pole exactly on the horizon would fill the globe. {%- endcomment -%}
+  {%- assign lat = frame.lat | plus: 0.001 -%}
+{%- elsif projection == "equal-area" and world == false -%}
+  {%- assign projection = "azimuthal-equal-area" -%}
+  {%- assign lat = frame.lat -%}
+{%- else -%}
+  {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+  {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- endif -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], "inset": 4,
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  "color": {"type": "identity"},
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {"mark": "voronoi", "data": {{ data | to_json }}, "options": {"x": "lon", "y": "lat", "fill": {{ fills }}, "fillOpacity": 0.3, "stroke": {{ style.labelColor | to_json }}, "strokeOpacity": 0.6, "clip": "sphere"}},
+    {"mark": "dot", "data": {{ data | to_json }}, "options": {"x": "lon", "y": "lat", "r": 3, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1}},
+    {%- if parameters.showLabels %}
+    {"mark": "text", "data": {{ data | to_json }}, "options": {"x": "lon", "y": "lat", "text": "site", "lineAnchor": "bottom", "dy": -6, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16}},
+    {%- endif %}
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

@@ -55,11 +55,24 @@
 - Recipes for text languages have the filters `mermaid_text`, `mermaid_c4_text`,
   `plantuml_text` and `dot_string`, which keep names from being read as syntax, and `alias`,
   `endpoints` and `outline` for ids, links and trees.
+- Fourteen maps take data (16 recipes): regions coloured by one value or by two
+  classes, points, routes, routes with values, spikes, circles, arrows, density
+  contours, hexagons, boxes, grids as cells or contours, and nearest-site areas.
+  Observable Plot draws all of them; Swift-Cartography draws points and routes
+  over Natural Earth's coasts and borders. Shapes come as GeoJSON on WGS 84 and
+  `context.outlines` adds land below the data: nothing is looked up. A map frames
+  its data, also across the 180th meridian, or shows the world, in an equal-area,
+  equirectangular or orthographic projection.
+- The rules of maps are checked: rings that are open, cross themselves or cross
+  the 180th meridian, holes outside their shape, missing cells of a grid, route
+  points that repeat or lie opposite each other, and others.
+- Recipes for maps have the filters `geo_frame`, `geo_features`, `geo_boxes`,
+  `geo_cells`, `geo_extent`, `mix` and `sqrt`.
 - `Engine.language` is set for Composition, Temporal, Colour and Cartography.
 - Swift-Chart-Graphics 0.1 (`swift-charts`, 133 chart types) and
   Swift-Graph-Graphics 0.1 (`graph`: indented, tidy and radial trees, mind maps)
   are linked on macOS and iOS. 105 of the charts and all four trees draw from a
-  document, so 175 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
+  document; with the maps, 189 types do. Swift-Styles 0.1.1 is required: Swift-Chart-Graphics
   takes exactly that version.
 
 ## 0.7.0 — 2026-12-23

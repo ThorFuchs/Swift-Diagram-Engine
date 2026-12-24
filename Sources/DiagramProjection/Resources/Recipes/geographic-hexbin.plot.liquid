@@ -1,0 +1,41 @@
+{%- comment -%}
+geography/geo-density/geographic-hexbin → Observable Plot (Swift-Plot specification).
+Hexagons on the drawn map, coloured by the number of points they cover.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign projection = parameters.projection -%}
+{%- assign lon = frame.lon -%}
+{%- assign lat = 0 -%}
+{%- if projection == "orthographic" -%}
+  {%- comment -%} A hair off, because a cell whose corner is a pole exactly on the horizon would fill the globe. {%- endcomment -%}
+  {%- assign lat = frame.lat | plus: 0.001 -%}
+{%- elsif projection == "equal-area" and world == false -%}
+  {%- assign projection = "azimuthal-equal-area" -%}
+  {%- assign lat = frame.lat -%}
+{%- else -%}
+  {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+  {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- endif -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 55 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], "inset": 4,
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  "color": {"type": "linear", "zero": true, "marginLeft": 16, "marginRight": 16, "width": 272, "range": [{{ style.background | mix: accent, 0.2 | to_json }}, {{ accent | to_json }}], "label": {{ context.unit | to_json }}, "legend": {{ parameters.showLegend }}},
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {"mark": "hexagon", "data": {{ data | to_json }}, "transform": {"hexbin": {"fill": "count"}}, "options": {"x": "lon", "y": "lat", "binWidth": {{ parameters.binWidth }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1}},
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

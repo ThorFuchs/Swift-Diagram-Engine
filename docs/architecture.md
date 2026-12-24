@@ -66,6 +66,9 @@ and the coverage page; `--check` fails when they are stale.
 - **A gallery example**: sync it, then add its line to
   `catalog/examples/example-types.tsv`. The build fails for an example without one.
 - **A recipe**: add it to `DiagramProjection`; the route changes by itself.
+- **A contract for a type that has only a draft**: put its `input`, `parameters`,
+  `semantics` and `example` into `catalog/portfolio/contracts/<id>.yaml`. The
+  draft in `catalog/specimens/` stays, because the frozen census records its bytes.
 - **A type**: add it to an overlay, never to the frozen base.
 - **A released package**: link its adapter, give it a language in
   `Engine+DiagramLanguage.swift` and remove its lines from

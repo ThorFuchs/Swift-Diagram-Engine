@@ -1873,8 +1873,16 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "classA": "declared low,high",
-     "classB": "declared low,high",
+     "classA": {
+      "high": "1,000 mm and more",
+      "low": "below 1,000 mm",
+      "name": "Rain"
+     },
+     "classB": {
+      "high": "6 m/s and more",
+      "low": "below 6 m/s",
+      "name": "Wind"
+     },
      "coordinateSystem": "WGS84"
     },
     "data": [
@@ -1885,30 +1893,54 @@
        "coordinates": [
         [
          [
-          -5,
-          45
+          -24.3,
+          65.6
          ],
          [
-          -5,
-          48
+          -23.2,
+          66.3
          ],
          [
-          0,
-          48
+          -22.4,
+          66.4
          ],
          [
-          0,
-          45
+          -21.4,
+          65.9
          ],
          [
-          -5,
-          45
+          -21.6,
+          65.4
+         ],
+         [
+          -18.8,
+          64.8
+         ],
+         [
+          -21.9,
+          64.4
+         ],
+         [
+          -23.8,
+          64.8
+         ],
+         [
+          -22.2,
+          65.1
+         ],
+         [
+          -22.4,
+          65.5
+         ],
+         [
+          -24.3,
+          65.6
          ]
         ]
        ],
        "type": "Polygon"
       },
-      "region": "A"
+      "region": "West"
      },
      {
       "a": 1,
@@ -1917,30 +1949,50 @@
        "coordinates": [
         [
          [
-          0,
-          45
+          -21.6,
+          65.4
          ],
          [
-          0,
-          48
+          -20.3,
+          65.7
          ],
          [
-          5,
-          48
+          -20.2,
+          66.1
          ],
          [
-          5,
-          45
+          -19.0,
+          66.05
          ],
          [
-          0,
-          45
+          -18.3,
+          66.1
+         ],
+         [
+          -17.0,
+          66.15
+         ],
+         [
+          -16.2,
+          66.5
+         ],
+         [
+          -16.2,
+          65.3
+         ],
+         [
+          -18.8,
+          64.8
+         ],
+         [
+          -21.6,
+          65.4
          ]
         ]
        ],
        "type": "Polygon"
       },
-      "region": "B"
+      "region": "North"
      },
      {
       "a": 1,
@@ -1949,41 +2001,101 @@
        "coordinates": [
         [
          [
-          5,
-          45
+          -16.2,
+          66.5
          ],
          [
-          5,
-          48
+          -14.9,
+          66.3
          ],
          [
-          10,
-          48
+          -14.6,
+          65.7
          ],
          [
-          10,
-          45
+          -13.6,
+          65.1
          ],
          [
-          5,
-          45
+          -14.6,
+          64.4
+         ],
+         [
+          -16.4,
+          63.9
+         ],
+         [
+          -16.2,
+          65.3
+         ],
+         [
+          -16.2,
+          66.5
          ]
         ]
        ],
        "type": "Polygon"
       },
-      "region": "C"
+      "region": "East"
+     },
+     {
+      "a": 0,
+      "b": 0,
+      "geometry": {
+       "coordinates": [
+        [
+         [
+          -18.8,
+          64.8
+         ],
+         [
+          -16.2,
+          65.3
+         ],
+         [
+          -16.4,
+          63.9
+         ],
+         [
+          -18.0,
+          63.5
+         ],
+         [
+          -19.1,
+          63.4
+         ],
+         [
+          -20.3,
+          63.6
+         ],
+         [
+          -21.4,
+          63.9
+         ],
+         [
+          -22.6,
+          63.85
+         ],
+         [
+          -21.9,
+          64.4
+         ],
+         [
+          -18.8,
+          64.8
+         ]
+        ]
+       ],
+       "type": "Polygon"
+      },
+      "region": "South"
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv.",
-     "Two-dimensional legend and declared classification breaks are required for production; not rendered by the sketch."
+     "Illustrative values; the regions are invented parts of a simplified outline."
     ],
-    "parameters": {
-     "showRegionBorders": true
-    },
+    "parameters": {},
     "plotCode": "const palette=[[\"#e0e5e9\",\"#8caab9\"],[\"#c7988a\",\"#4d5f86\"]];\nconst geo=data.map(d=>({type:\"Feature\",properties:{a:d.a,b:d.b},geometry:d.geometry}));\nPlot.plot({projection:{type:\"equal-earth\"},marks:[Plot.geo(geo,{fill:d=>palette[d.properties.a][d.properties.b],stroke:\"#fff\"})]})"
    },
    "family": "choropleth",
@@ -1998,25 +2110,74 @@
    },
    "input": {
     "constraints": [
-     "Classification breakpoints and two-axis palette explicitly declared; stable region join.",
-     "WGS84 polygon rings must be valid and closed, with explicit winding and antimeridian policy; MultiPolygon adapter pending."
+     "Each region appears once.",
+     "The two classes of a measure have different names.",
+     "Every ring is closed, has at least three corners and does not cross itself.",
+     "A hole lies inside its outer ring.",
+     "A shape that crosses the 180th meridian is split there."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "classA": {
-       "description": "Explicit classA identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
+       "additionalProperties": false,
+       "description": "The first measure and its two classes.",
+       "properties": {
+        "high": {
+         "description": "What class 1 means, such as 20 and more.",
+         "minLength": 1,
+         "type": "string"
+        },
+        "low": {
+         "description": "What class 0 means, such as below 20.",
+         "minLength": 1,
+         "type": "string"
+        },
+        "name": {
+         "description": "What is measured.",
+         "minLength": 1,
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "low",
+        "high"
+       ],
+       "type": "object"
       },
       "classB": {
-       "description": "Explicit classB identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
+       "additionalProperties": false,
+       "description": "The second measure and its two classes.",
+       "properties": {
+        "high": {
+         "description": "What class 1 means, such as 20 and more.",
+         "minLength": 1,
+         "type": "string"
+        },
+        "low": {
+         "description": "What class 0 means, such as below 20.",
+         "minLength": 1,
+         "type": "string"
+        },
+        "name": {
+         "description": "What is measured.",
+         "minLength": 1,
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "low",
+        "high"
+       ],
+       "type": "object"
       },
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       }
      },
@@ -2044,42 +2205,89 @@
         "type": "integer"
        },
        "geometry": {
-        "additionalProperties": false,
-        "properties": {
-         "coordinates": {
-          "items": {
-           "items": {
-            "maxItems": 2,
-            "minItems": 2,
-            "prefixItems": [
-             {
-              "maximum": 180,
-              "minimum": -180,
-              "type": "number"
+        "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+        "oneOf": [
+         {
+          "additionalProperties": false,
+          "properties": {
+           "coordinates": {
+            "items": {
+             "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+               {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+               },
+               {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+               }
+              ],
+              "type": "array"
              },
-             {
-              "maximum": 90,
-              "minimum": -90,
-              "type": "number"
-             }
-            ],
+             "minItems": 4,
+             "type": "array"
+            },
+            "minItems": 1,
             "type": "array"
            },
-           "minItems": 4,
-           "type": "array"
+           "type": {
+            "const": "Polygon"
+           }
           },
-          "minItems": 1,
-          "type": "array"
+          "required": [
+           "type",
+           "coordinates"
+          ],
+          "type": "object"
          },
-         "type": {
-          "const": "Polygon"
+         {
+          "additionalProperties": false,
+          "properties": {
+           "coordinates": {
+            "items": {
+             "items": {
+              "items": {
+               "maxItems": 2,
+               "minItems": 2,
+               "prefixItems": [
+                {
+                 "maximum": 180,
+                 "minimum": -180,
+                 "type": "number"
+                },
+                {
+                 "maximum": 90,
+                 "minimum": -90,
+                 "type": "number"
+                }
+               ],
+               "type": "array"
+              },
+              "minItems": 4,
+              "type": "array"
+             },
+             "minItems": 1,
+             "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+           },
+           "type": {
+            "const": "MultiPolygon"
+           }
+          },
+          "required": [
+           "type",
+           "coordinates"
+          ],
+          "type": "object"
          }
-        },
-        "required": [
-         "type",
-         "coordinates"
-        ],
-        "type": "object"
+        ]
        },
        "region": {
         "description": "Region identity",
@@ -2098,8 +2306,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Adjacent D3 bivariate example plus native Plot geo primitive; caller provides classified data, valid geometry and paired legend. Sketch is incomplete without bivariate legend.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -2155,30 +2363,58 @@
    },
    "name": "Bivariate Region Choropleth",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
-     "regionBorders": "showRegionBorders",
+     "labels": "showLabels",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
-      "showRegionBorders": {
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
        "default": true,
-       "description": "showRegionBorders; presentation option.",
+       "description": "Write the names into the regions.",
+       "type": "boolean"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the four colours mean.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -2186,7 +2422,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/choropleth/bivariate-region-choropleth",
@@ -2204,7 +2440,7 @@
      "bivariate color"
     ]
    },
-   "sourcePath": "catalog/specimens/geography/choropleth/bivariate-region-choropleth.yaml",
+   "sourcePath": "catalog/portfolio/contracts/bivariate-region-choropleth.yaml",
    "status": "draft"
   },
   {
@@ -2442,9 +2678,9 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "coordinateSystem": "WGS84 longitude latitude",
-     "denominator": "population",
-     "unit": "per 1000"
+     "coordinateSystem": "WGS84",
+     "denominator": "land area",
+     "unit": "campsites per 1,000 km²"
     },
     "data": [
      {
@@ -2452,72 +2688,207 @@
        "coordinates": [
         [
          [
-          -5,
-          45
+          -24.3,
+          65.6
          ],
          [
-          -5,
-          48
+          -23.2,
+          66.3
          ],
          [
-          0,
-          48
+          -22.4,
+          66.4
          ],
          [
-          0,
-          45
+          -21.4,
+          65.9
          ],
          [
-          -5,
-          45
+          -21.6,
+          65.4
+         ],
+         [
+          -18.8,
+          64.8
+         ],
+         [
+          -21.9,
+          64.4
+         ],
+         [
+          -23.8,
+          64.8
+         ],
+         [
+          -22.2,
+          65.1
+         ],
+         [
+          -22.4,
+          65.5
+         ],
+         [
+          -24.3,
+          65.6
          ]
         ]
        ],
        "type": "Polygon"
       },
-      "region": "A",
-      "value": 3
+      "region": "West",
+      "value": 12
      },
      {
       "geometry": {
        "coordinates": [
         [
          [
-          0,
-          45
+          -21.6,
+          65.4
          ],
          [
-          0,
-          48
+          -20.3,
+          65.7
          ],
          [
-          5,
-          48
+          -20.2,
+          66.1
          ],
          [
-          5,
-          45
+          -19.0,
+          66.05
          ],
          [
-          0,
-          45
+          -18.3,
+          66.1
+         ],
+         [
+          -17.0,
+          66.15
+         ],
+         [
+          -16.2,
+          66.5
+         ],
+         [
+          -16.2,
+          65.3
+         ],
+         [
+          -18.8,
+          64.8
+         ],
+         [
+          -21.6,
+          65.4
          ]
         ]
        ],
        "type": "Polygon"
       },
-      "region": "B",
-      "value": 7
+      "region": "North",
+      "value": 31
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         [
+          -16.2,
+          66.5
+         ],
+         [
+          -14.9,
+          66.3
+         ],
+         [
+          -14.6,
+          65.7
+         ],
+         [
+          -13.6,
+          65.1
+         ],
+         [
+          -14.6,
+          64.4
+         ],
+         [
+          -16.4,
+          63.9
+         ],
+         [
+          -16.2,
+          65.3
+         ],
+         [
+          -16.2,
+          66.5
+         ]
+        ]
+       ],
+       "type": "Polygon"
+      },
+      "region": "East",
+      "value": 24
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         [
+          -18.8,
+          64.8
+         ],
+         [
+          -16.2,
+          65.3
+         ],
+         [
+          -16.4,
+          63.9
+         ],
+         [
+          -18.0,
+          63.5
+         ],
+         [
+          -19.1,
+          63.4
+         ],
+         [
+          -20.3,
+          63.6
+         ],
+         [
+          -21.4,
+          63.9
+         ],
+         [
+          -22.6,
+          63.85
+         ],
+         [
+          -21.9,
+          64.4
+         ],
+         [
+          -18.8,
+          64.8
+         ]
+        ]
+       ],
+       "type": "Polygon"
+      },
+      "region": "South",
+      "value": 18
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values; the regions are invented parts of a simplified outline."
     ],
-    "parameters": {
-     "showLegend": true
-    },
+    "parameters": {},
     "plotCode": "const features=data.map(d=>({type:\"Feature\",properties:{value:d.value},geometry:d.geometry}));\nPlot.plot({projection:{type:\"equal-earth\"},color:{legend:true},marks:[Plot.geo(features,{fill:d=>d.properties.value,stroke:\"#fff\"})]})"
    },
    "family": "choropleth",
@@ -2532,32 +2903,35 @@
    },
    "input": {
     "constraints": [
-     "WGS84 polygon rings must be closed, non-self-intersecting, consistently wound for the selected renderer; hole containment and antimeridian policy explicit.",
-     "Each stable region identity has exactly one joined statistic and a common denominator; absent is not zero.",
-     "Polygon only in this draft; MultiPolygon and the native Place/GeoPath carrier need a future explicit adapter."
+     "Each region appears once.",
+     "Every ring is closed, has at least three corners and does not cross itself.",
+     "A hole lies inside its outer ring.",
+     "A shape that crosses the 180th meridian is split there."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
       "denominator": {
-       "description": "Explicit denominator identity; not inferred from labels or values.",
+       "description": "What the values are relative to, such as residents or area.",
        "minLength": 1,
        "type": "string"
       },
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "The unit of the values.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "unit",
       "coordinateSystem",
+      "unit",
       "denominator"
      ],
      "type": "object"
@@ -2567,42 +2941,89 @@
       "additionalProperties": false,
       "properties": {
        "geometry": {
-        "additionalProperties": false,
-        "properties": {
-         "coordinates": {
-          "items": {
-           "items": {
-            "maxItems": 2,
-            "minItems": 2,
-            "prefixItems": [
-             {
-              "maximum": 180,
-              "minimum": -180,
-              "type": "number"
+        "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+        "oneOf": [
+         {
+          "additionalProperties": false,
+          "properties": {
+           "coordinates": {
+            "items": {
+             "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+               {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+               },
+               {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+               }
+              ],
+              "type": "array"
              },
-             {
-              "maximum": 90,
-              "minimum": -90,
-              "type": "number"
-             }
-            ],
+             "minItems": 4,
+             "type": "array"
+            },
+            "minItems": 1,
             "type": "array"
            },
-           "minItems": 4,
-           "type": "array"
+           "type": {
+            "const": "Polygon"
+           }
           },
-          "minItems": 1,
-          "type": "array"
+          "required": [
+           "type",
+           "coordinates"
+          ],
+          "type": "object"
          },
-         "type": {
-          "const": "Polygon"
+         {
+          "additionalProperties": false,
+          "properties": {
+           "coordinates": {
+            "items": {
+             "items": {
+              "items": {
+               "maxItems": 2,
+               "minItems": 2,
+               "prefixItems": [
+                {
+                 "maximum": 180,
+                 "minimum": -180,
+                 "type": "number"
+                },
+                {
+                 "maximum": 90,
+                 "minimum": -90,
+                 "type": "number"
+                }
+               ],
+               "type": "array"
+              },
+              "minItems": 4,
+              "type": "array"
+             },
+             "minItems": 1,
+             "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+           },
+           "type": {
+            "const": "MultiPolygon"
+           }
+          },
+          "required": [
+           "type",
+           "coordinates"
+          ],
+          "type": "object"
          }
-        },
-        "required": [
-         "type",
-         "coordinates"
-        ],
-        "type": "object"
+        ]
        },
        "region": {
         "description": "Stable feature identity",
@@ -2624,8 +3045,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Caller owns topology validation, winding, coordinate conversion and stable region-statistic join. No implicit geospatial data download.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -2669,30 +3090,58 @@
    },
    "name": "Region Choropleth",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "labels": "showLabels",
      "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names into the regions.",
+       "type": "boolean"
+      },
       "showLegend": {
        "default": true,
-       "description": "showLegend; presentation option.",
+       "description": "Show what the colours mean.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -2700,7 +3149,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "geography/choropleth/region-choropleth",
@@ -2718,7 +3167,7 @@
      "geographic extent"
     ]
    },
-   "sourcePath": "catalog/specimens/geography/choropleth/region-choropleth.yaml",
+   "sourcePath": "catalog/portfolio/contracts/region-choropleth.yaml",
    "status": "draft"
   },
   {
@@ -2736,39 +3185,332 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "coordinateSystem": "WGS84 longitude latitude",
-     "estimator": "projected KDE"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "whale sightings"
     },
     "data": [
      {
-      "lat": 49,
-      "lon": 1
+      "lat": 66.44,
+      "lon": -17.58
      },
      {
-      "lat": 49.1,
-      "lon": 1.1
+      "lat": 66.42,
+      "lon": -17.83
      },
      {
-      "lat": 50,
-      "lon": 2
+      "lat": 66.43,
+      "lon": -17.14
      },
      {
-      "lat": 48,
-      "lon": 4
+      "lat": 66.17,
+      "lon": -16.82
      },
      {
-      "lat": 48.2,
-      "lon": 4.1
+      "lat": 66.21,
+      "lon": -17.57
+     },
+     {
+      "lat": 66.31,
+      "lon": -17.99
+     },
+     {
+      "lat": 66.43,
+      "lon": -17.49
+     },
+     {
+      "lat": 66.8,
+      "lon": -17.35
+     },
+     {
+      "lat": 66.03,
+      "lon": -17.17
+     },
+     {
+      "lat": 66.23,
+      "lon": -17.5
+     },
+     {
+      "lat": 66.61,
+      "lon": -17.86
+     },
+     {
+      "lat": 65.96,
+      "lon": -17.71
+     },
+     {
+      "lat": 66.29,
+      "lon": -17.44
+     },
+     {
+      "lat": 66.17,
+      "lon": -18.19
+     },
+     {
+      "lat": 66.35,
+      "lon": -17.91
+     },
+     {
+      "lat": 66.36,
+      "lon": -17.81
+     },
+     {
+      "lat": 66.19,
+      "lon": -16.68
+     },
+     {
+      "lat": 66.3,
+      "lon": -18.0
+     },
+     {
+      "lat": 66.21,
+      "lon": -17.05
+     },
+     {
+      "lat": 66.09,
+      "lon": -16.88
+     },
+     {
+      "lat": 66.34,
+      "lon": -18.12
+     },
+     {
+      "lat": 66.23,
+      "lon": -18.03
+     },
+     {
+      "lat": 66.49,
+      "lon": -17.37
+     },
+     {
+      "lat": 66.3,
+      "lon": -17.54
+     },
+     {
+      "lat": 66.43,
+      "lon": -16.93
+     },
+     {
+      "lat": 66.59,
+      "lon": -17.72
+     },
+     {
+      "lat": 64.64,
+      "lon": -23.34
+     },
+     {
+      "lat": 64.6,
+      "lon": -22.4
+     },
+     {
+      "lat": 64.68,
+      "lon": -23.14
+     },
+     {
+      "lat": 64.46,
+      "lon": -23.12
+     },
+     {
+      "lat": 64.91,
+      "lon": -23.41
+     },
+     {
+      "lat": 64.88,
+      "lon": -23.13
+     },
+     {
+      "lat": 64.54,
+      "lon": -22.57
+     },
+     {
+      "lat": 64.67,
+      "lon": -22.4
+     },
+     {
+      "lat": 64.27,
+      "lon": -22.72
+     },
+     {
+      "lat": 64.81,
+      "lon": -22.76
+     },
+     {
+      "lat": 64.84,
+      "lon": -22.51
+     },
+     {
+      "lat": 64.7,
+      "lon": -21.91
+     },
+     {
+      "lat": 64.24,
+      "lon": -21.62
+     },
+     {
+      "lat": 63.99,
+      "lon": -22.94
+     },
+     {
+      "lat": 63.32,
+      "lon": -19.99
+     },
+     {
+      "lat": 63.23,
+      "lon": -19.56
+     },
+     {
+      "lat": 63.56,
+      "lon": -21.41
+     },
+     {
+      "lat": 63.05,
+      "lon": -21.07
+     },
+     {
+      "lat": 63.43,
+      "lon": -20.49
+     },
+     {
+      "lat": 63.34,
+      "lon": -20.65
+     },
+     {
+      "lat": 63.65,
+      "lon": -21.34
+     },
+     {
+      "lat": 63.32,
+      "lon": -20.43
+     },
+     {
+      "lat": 63.33,
+      "lon": -20.11
+     },
+     {
+      "lat": 63.11,
+      "lon": -20.3
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values; the outline is simplified."
     ],
-    "parameters": {
-     "bandwidth": 20
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({projection:{type:\"equal-earth\"},marks:[Plot.sphere(),Plot.density(data,{x:\"lon\",y:\"lat\",fill:\"density\",bandwidth:20})]})"
    },
    "family": "geo-density",
@@ -2783,26 +3525,133 @@
    },
    "input": {
     "constraints": [
-     "Projection and bandwidth in screen coordinates fixed; not physical population density.",
-     "Only location events with common observation intensity."
+     "At least two points differ, or there is no density to estimate.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "estimator": {
-       "description": "Explicit estimator identity; not inferred from labels or values.",
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      },
+      "unit": {
+       "description": "What one point is, such as an observation.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
       "coordinateSystem",
-      "estimator"
+      "unit"
      ],
      "type": "object"
     },
@@ -2832,8 +3681,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Projected density runtime compatibility and physical meaning require qualification.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -2867,9 +3716,11 @@
    "name": "Geographic Density Contours",
    "parameters": {
     "options": [
-     "bandwidth"
+     "bandwidth",
+     "projection"
     ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
      "width": "width"
     },
@@ -2878,20 +3729,40 @@
      "properties": {
       "bandwidth": {
        "default": 20,
-       "description": "bandwidth; numeric drawing or estimator setting.",
+       "description": "How far one point spreads, in points of the drawing.",
        "exclusiveMinimum": 0,
+       "maximum": 512,
        "type": "number"
       },
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -2899,7 +3770,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "geography/geo-density/geographic-density-contours",
@@ -2912,12 +3783,11 @@
      "Reveal geographic concentrations of event locations under a declared projection."
     ],
     "relations": [
-     "location",
-     "spatial concentration",
-     "smoothed density"
+     "One row is one observation.",
+     "The density is estimated on the drawn map; it is no number per square kilometre."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-density/geographic-density-contours.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-density-contours.yaml",
    "status": "draft"
   },
   {
@@ -2935,35 +3805,332 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "coordinateSystem": "WGS84 longitude latitude",
-     "unit": "count"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "whale sightings"
     },
     "data": [
      {
-      "lat": 49,
-      "lon": 0
+      "lat": 66.44,
+      "lon": -17.58
      },
      {
-      "lat": 49.2,
-      "lon": 0.2
+      "lat": 66.42,
+      "lon": -17.83
      },
      {
-      "lat": 50,
-      "lon": 1
+      "lat": 66.43,
+      "lon": -17.14
      },
      {
-      "lat": 47,
-      "lon": 5
+      "lat": 66.17,
+      "lon": -16.82
+     },
+     {
+      "lat": 66.21,
+      "lon": -17.57
+     },
+     {
+      "lat": 66.31,
+      "lon": -17.99
+     },
+     {
+      "lat": 66.43,
+      "lon": -17.49
+     },
+     {
+      "lat": 66.8,
+      "lon": -17.35
+     },
+     {
+      "lat": 66.03,
+      "lon": -17.17
+     },
+     {
+      "lat": 66.23,
+      "lon": -17.5
+     },
+     {
+      "lat": 66.61,
+      "lon": -17.86
+     },
+     {
+      "lat": 65.96,
+      "lon": -17.71
+     },
+     {
+      "lat": 66.29,
+      "lon": -17.44
+     },
+     {
+      "lat": 66.17,
+      "lon": -18.19
+     },
+     {
+      "lat": 66.35,
+      "lon": -17.91
+     },
+     {
+      "lat": 66.36,
+      "lon": -17.81
+     },
+     {
+      "lat": 66.19,
+      "lon": -16.68
+     },
+     {
+      "lat": 66.3,
+      "lon": -18.0
+     },
+     {
+      "lat": 66.21,
+      "lon": -17.05
+     },
+     {
+      "lat": 66.09,
+      "lon": -16.88
+     },
+     {
+      "lat": 66.34,
+      "lon": -18.12
+     },
+     {
+      "lat": 66.23,
+      "lon": -18.03
+     },
+     {
+      "lat": 66.49,
+      "lon": -17.37
+     },
+     {
+      "lat": 66.3,
+      "lon": -17.54
+     },
+     {
+      "lat": 66.43,
+      "lon": -16.93
+     },
+     {
+      "lat": 66.59,
+      "lon": -17.72
+     },
+     {
+      "lat": 64.64,
+      "lon": -23.34
+     },
+     {
+      "lat": 64.6,
+      "lon": -22.4
+     },
+     {
+      "lat": 64.68,
+      "lon": -23.14
+     },
+     {
+      "lat": 64.46,
+      "lon": -23.12
+     },
+     {
+      "lat": 64.91,
+      "lon": -23.41
+     },
+     {
+      "lat": 64.88,
+      "lon": -23.13
+     },
+     {
+      "lat": 64.54,
+      "lon": -22.57
+     },
+     {
+      "lat": 64.67,
+      "lon": -22.4
+     },
+     {
+      "lat": 64.27,
+      "lon": -22.72
+     },
+     {
+      "lat": 64.81,
+      "lon": -22.76
+     },
+     {
+      "lat": 64.84,
+      "lon": -22.51
+     },
+     {
+      "lat": 64.7,
+      "lon": -21.91
+     },
+     {
+      "lat": 64.24,
+      "lon": -21.62
+     },
+     {
+      "lat": 63.99,
+      "lon": -22.94
+     },
+     {
+      "lat": 63.32,
+      "lon": -19.99
+     },
+     {
+      "lat": 63.23,
+      "lon": -19.56
+     },
+     {
+      "lat": 63.56,
+      "lon": -21.41
+     },
+     {
+      "lat": 63.05,
+      "lon": -21.07
+     },
+     {
+      "lat": 63.43,
+      "lon": -20.49
+     },
+     {
+      "lat": 63.34,
+      "lon": -20.65
+     },
+     {
+      "lat": 63.65,
+      "lon": -21.34
+     },
+     {
+      "lat": 63.32,
+      "lon": -20.43
+     },
+     {
+      "lat": 63.33,
+      "lon": -20.11
+     },
+     {
+      "lat": 63.11,
+      "lon": -20.3
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values; the outline is simplified."
     ],
-    "parameters": {
-     "binWidth": 18
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({projection:{type:\"equal-earth\"},color:{legend:true},marks:[Plot.sphere(),Plot.dot(data,Plot.hexbin({fill:\"count\"},{x:\"lon\",y:\"lat\",binWidth:18,symbol:\"hexagon\"}))]})"
    },
    "family": "geo-density",
@@ -2978,19 +4145,125 @@
    },
    "input": {
     "constraints": [
-     "Same projection, viewport and binWidth required for comparison.",
-     "Counts per screen-space bin do not constitute area-normalized geographic density."
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      },
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "What one point is, such as an observation.",
        "minLength": 1,
        "type": "string"
       }
@@ -3027,8 +4300,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Explicit projection and screen-space aggregation; runtime projection compatibility needs qualification.",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -3067,31 +4340,59 @@
    "name": "Geographic Hexbin Count",
    "parameters": {
     "options": [
-     "binWidth"
+     "binWidth",
+     "projection"
     ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
       "binWidth": {
-       "default": 18,
-       "description": "binWidth; numeric drawing or estimator setting.",
-       "exclusiveMinimum": 0,
+       "default": 24,
+       "description": "The distance between two hexagons, in points of the drawing.",
+       "maximum": 512,
+       "minimum": 4,
        "type": "number"
       },
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -3099,7 +4400,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "geography/geo-density/geographic-hexbin",
@@ -3112,11 +4413,11 @@
      "Aggregate projected geographic observations into visible spatial bins."
     ],
     "relations": [
-     "geographic neighborhood",
-     "local point count"
+     "One row is one observation.",
+     "A hexagon counts the observations it covers on the drawn map; it is no number per square kilometre."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-density/geographic-hexbin.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-hexbin.yaml",
    "status": "draft"
   },
   {
@@ -3137,30 +4438,150 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "antimeridianPolicy": "split-before-render",
-     "crs": "WGS84 longitude/latitude",
-     "projection": "equirectangular"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ]
     },
     "data": [
      {
-      "east": -20,
-      "north": 26,
-      "place": "Survey A",
-      "south": 12,
-      "west": -33
+      "east": -16.0,
+      "north": 67.0,
+      "place": "Whale survey",
+      "south": 65.9,
+      "west": -19.2
      },
      {
-      "east": -9,
-      "north": 34,
-      "place": "Survey B",
-      "south": 18,
-      "west": -25
+      "east": -15.2,
+      "north": 64.8,
+      "place": "Glacier survey",
+      "south": 63.8,
+      "west": -18.4
+     },
+     {
+      "east": -21.6,
+      "north": 66.6,
+      "place": "Bird survey",
+      "south": 65.3,
+      "west": -24.8
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values; the outline is simplified."
     ],
     "parameters": {},
     "plotCode": "Plot.plot({projection:\"equirectangular\",marks:[Plot.sphere(),Plot.rect(data,{x1:\"west\",x2:\"east\",y1:\"south\",y2:\"north\",stroke:\"place\",fillOpacity:0,tip:true})]})"
@@ -3177,33 +4598,128 @@
    },
    "input": {
     "constraints": [
-     "west < east and south < north; antimeridian-crossing extents must be split before rendering.",
-     "Bounds are not administrative polygons or area estimates.",
-     "Common longitude/latitude degrees and fixed projection; exact bounds derivation is supplied."
+     "Each place appears once.",
+     "West is less than east and south less than north; a box across the 180th meridian is given as two places.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "antimeridianPolicy": {
-       "description": "Declared antimeridianPolicy",
-       "minLength": 1,
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "crs": {
-       "description": "Declared crs",
-       "minLength": 1,
-       "type": "string"
-      },
-      "projection": {
-       "description": "Declared projection",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       }
      },
      "required": [
-      "crs",
-      "antimeridianPolicy",
-      "projection"
+      "coordinateSystem"
      ],
      "type": "object"
     },
@@ -3253,8 +4769,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Host Geo authority derives/splits bounds; Plot renders declared extent.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -3311,22 +4827,52 @@
    },
    "name": "Geographic Bounding Boxes",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "labels": "showLabels",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names above the boxes.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -3334,7 +4880,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/geo-extent/geographic-bounding-boxes",
@@ -3352,7 +4898,7 @@
      "overlap"
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-extent/geographic-bounding-boxes.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-bounding-boxes.yaml",
    "status": "draft"
   },
   {
@@ -3371,17 +4917,136 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "crs": "WGS84 longitude/latitude",
-     "gridConvention": "cell centers, north-to-south",
-     "missingPolicy": "reject missing grid cells",
-     "projection": "equal-earth",
-     "unit": "synthetic scalar"
+     "coordinateSystem": "WGS84",
+     "grid": {
+      "east": -13,
+      "north": 67,
+      "south": 63,
+      "west": -25
+     },
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "°C"
     },
     "data": [
      {
       "column": 0,
       "row": 0,
-      "value": 1
+      "value": 3
      },
      {
       "column": 1,
@@ -3391,61 +5056,120 @@
      {
       "column": 2,
       "row": 0,
+      "value": 1
+     },
+     {
+      "column": 3,
+      "row": 0,
+      "value": 1
+     },
+     {
+      "column": 4,
+      "row": 0,
+      "value": 2
+     },
+     {
+      "column": 5,
+      "row": 0,
+      "value": 3
+     },
+     {
+      "column": 0,
+      "row": 1,
+      "value": 2
+     },
+     {
+      "column": 1,
+      "row": 1,
+      "value": -1
+     },
+     {
+      "column": 2,
+      "row": 1,
+      "value": -3
+     },
+     {
+      "column": 3,
+      "row": 1,
+      "value": -2
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "value": 0
+     },
+     {
+      "column": 5,
+      "row": 1,
+      "value": 3
+     },
+     {
+      "column": 0,
+      "row": 2,
       "value": 4
      },
      {
-      "column": 3,
-      "row": 0,
-      "value": 3
-     },
-     {
-      "column": 0,
-      "row": 1,
-      "value": 2
-     },
-     {
-      "column": 1,
-      "row": 1,
-      "value": 5
-     },
-     {
-      "column": 2,
-      "row": 1,
-      "value": 7
-     },
-     {
-      "column": 3,
-      "row": 1,
-      "value": 5
-     },
-     {
-      "column": 0,
-      "row": 2,
-      "value": 1
-     },
-     {
       "column": 1,
       "row": 2,
-      "value": 3
+      "value": 0
      },
      {
       "column": 2,
       "row": 2,
-      "value": 6
+      "value": -4
      },
      {
       "column": 3,
       "row": 2,
+      "value": -5
+     },
+     {
+      "column": 4,
+      "row": 2,
+      "value": 0
+     },
+     {
+      "column": 5,
+      "row": 2,
+      "value": 4
+     },
+     {
+      "column": 0,
+      "row": 3,
+      "value": 5
+     },
+     {
+      "column": 1,
+      "row": 3,
+      "value": 5
+     },
+     {
+      "column": 2,
+      "row": 3,
+      "value": 3
+     },
+     {
+      "column": 3,
+      "row": 3,
       "value": 2
+     },
+     {
+      "column": 4,
+      "row": 3,
+      "value": 4
+     },
+     {
+      "column": 5,
+      "row": 3,
+      "value": 5
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values; the outline is simplified."
     ],
     "parameters": {},
-    "plotCode": "const values=data.slice().sort((a,b)=>a.row-b.row||a.column-b.column).map(d=>d.value);\nPlot.plot({projection:\"equal-earth\",color:{legend:true},marks:[Plot.contour(values,{width:4,height:3,x1:-180,x2:180,y1:90,y2:-90,fill:Plot.identity,clip:\"sphere\",thresholds:[2,4,6],stroke:\"gray\"}),Plot.sphere()]})"
+    "plotCode": "const g={west:-25,south:63,east:-13,north:67},w=(g.east-g.west)/6,h=(g.north-g.south)/4;\nPlot.plot({projection:\"equal-earth\",color:{legend:true},marks:[Plot.contour(data,{x:d=>g.west+(d.column+.5)*w,y:d=>g.north-(d.row+.5)*h,fill:\"value\",interpolate:\"barycentric\"}),Plot.sphere()]})"
    },
    "family": "geo-field",
    "group": "geography",
@@ -3459,45 +5183,174 @@
    },
    "input": {
     "constraints": [
-     "Rectangular complete row-major grid; unique row/column and declared width 4 height 3 in fixture.",
-     "Cell-center sampling with extent interpreted as outer edges; row zero north. No implicit GeoTIFF reprojection or missing-value fill.",
-     "One field unit, fixed color scale; numerical interpolation and contour topology not yet qualified."
+     "The grid has at least two rows and two columns.",
+     "At least two cells have different values, or there is no contour.",
+     "Each cell appears once, and no cell is missing.",
+     "West is less than east and south less than north.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "crs": {
-       "description": "Declared crs",
-       "minLength": 1,
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "gridConvention": {
-       "description": "Declared gridConvention",
-       "minLength": 1,
-       "type": "string"
+      "grid": {
+       "additionalProperties": false,
+       "description": "The outer edges of the grid. Row 0 is in the north, column 0 in the west; every cell covers the same number of degrees.",
+       "properties": {
+        "east": {
+         "description": "Eastern edge.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        "north": {
+         "description": "Northern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "south": {
+         "description": "Southern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "west": {
+         "description": "Western edge.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+       ],
+       "type": "object"
       },
-      "missingPolicy": {
-       "description": "Declared missingPolicy",
-       "minLength": 1,
-       "type": "string"
-      },
-      "projection": {
-       "description": "Declared projection",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       },
       "unit": {
-       "description": "Declared unit",
+       "description": "The unit of the values.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "crs",
+      "coordinateSystem",
       "unit",
-      "gridConvention",
-      "missingPolicy",
-      "projection"
+      "grid"
      ],
      "type": "object"
     },
@@ -3530,8 +5383,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Host decodes geospatial raster/irregular samples, validates grid geometry and declares resampling. Plot uses grid and projection.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -3595,22 +5448,60 @@
    },
    "name": "Geographic Grid Contours",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection",
+     "thresholdCount"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
+      "thresholdCount": {
+       "default": 8,
+       "description": "About how many levels are drawn; the levels are round numbers.",
+       "maximum": 64,
        "minimum": 1,
        "type": "integer"
       },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -3618,7 +5509,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/geo-field/geographic-grid-contours",
@@ -3636,7 +5527,7 @@
      "threshold topology"
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-field/geographic-grid-contours.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-grid-contours.yaml",
    "status": "draft"
   },
   {
@@ -3655,17 +5546,136 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "crs": "WGS84 longitude/latitude",
-     "gridConvention": "cell centers, north-to-south",
-     "missingPolicy": "reject missing grid cells",
-     "projection": "equal-earth",
-     "unit": "synthetic scalar"
+     "coordinateSystem": "WGS84",
+     "grid": {
+      "east": -13,
+      "north": 67,
+      "south": 63,
+      "west": -25
+     },
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "°C"
     },
     "data": [
      {
       "column": 0,
       "row": 0,
-      "value": 1
+      "value": 3
      },
      {
       "column": 1,
@@ -3675,61 +5685,120 @@
      {
       "column": 2,
       "row": 0,
+      "value": 1
+     },
+     {
+      "column": 3,
+      "row": 0,
+      "value": 1
+     },
+     {
+      "column": 4,
+      "row": 0,
+      "value": 2
+     },
+     {
+      "column": 5,
+      "row": 0,
+      "value": 3
+     },
+     {
+      "column": 0,
+      "row": 1,
+      "value": 2
+     },
+     {
+      "column": 1,
+      "row": 1,
+      "value": -1
+     },
+     {
+      "column": 2,
+      "row": 1,
+      "value": -3
+     },
+     {
+      "column": 3,
+      "row": 1,
+      "value": -2
+     },
+     {
+      "column": 4,
+      "row": 1,
+      "value": 0
+     },
+     {
+      "column": 5,
+      "row": 1,
+      "value": 3
+     },
+     {
+      "column": 0,
+      "row": 2,
       "value": 4
      },
      {
-      "column": 3,
-      "row": 0,
-      "value": 3
-     },
-     {
-      "column": 0,
-      "row": 1,
-      "value": 2
-     },
-     {
-      "column": 1,
-      "row": 1,
-      "value": 5
-     },
-     {
-      "column": 2,
-      "row": 1,
-      "value": 7
-     },
-     {
-      "column": 3,
-      "row": 1,
-      "value": 5
-     },
-     {
-      "column": 0,
-      "row": 2,
-      "value": 1
-     },
-     {
       "column": 1,
       "row": 2,
-      "value": 3
+      "value": 0
      },
      {
       "column": 2,
       "row": 2,
-      "value": 6
+      "value": -4
      },
      {
       "column": 3,
       "row": 2,
+      "value": -5
+     },
+     {
+      "column": 4,
+      "row": 2,
+      "value": 0
+     },
+     {
+      "column": 5,
+      "row": 2,
+      "value": 4
+     },
+     {
+      "column": 0,
+      "row": 3,
+      "value": 5
+     },
+     {
+      "column": 1,
+      "row": 3,
+      "value": 5
+     },
+     {
+      "column": 2,
+      "row": 3,
+      "value": 3
+     },
+     {
+      "column": 3,
+      "row": 3,
       "value": 2
+     },
+     {
+      "column": 4,
+      "row": 3,
+      "value": 4
+     },
+     {
+      "column": 5,
+      "row": 3,
+      "value": 5
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values; the outline is simplified."
     ],
     "parameters": {},
-    "plotCode": "const values=data.slice().sort((a,b)=>a.row-b.row||a.column-b.column).map(d=>d.value);\nPlot.plot({projection:\"equal-earth\",color:{legend:true},marks:[Plot.raster(values,{width:4,height:3,x1:-180,x2:180,y1:90,y2:-90,fill:Plot.identity,clip:\"sphere\"}),Plot.sphere()]})"
+    "plotCode": "const g={west:-25,south:63,east:-13,north:67},w=(g.east-g.west)/6,h=(g.north-g.south)/4;\nPlot.plot({projection:\"equal-earth\",color:{legend:true},marks:[Plot.raster(data,{x:d=>g.west+(d.column+.5)*w,y:d=>g.north-(d.row+.5)*h,fill:\"value\",interpolate:\"nearest\"}),Plot.sphere()]})"
    },
    "family": "geo-field",
    "group": "geography",
@@ -3743,45 +5812,172 @@
    },
    "input": {
     "constraints": [
-     "Rectangular complete row-major grid; unique row/column and declared width 4 height 3 in fixture.",
-     "Cell-center sampling with extent interpreted as outer edges; row zero north. No implicit GeoTIFF reprojection or missing-value fill.",
-     "One field unit, fixed color scale; numerical interpolation and contour topology not yet qualified."
+     "Each cell appears once, and no cell is missing.",
+     "West is less than east and south less than north.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "crs": {
-       "description": "Declared crs",
-       "minLength": 1,
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "gridConvention": {
-       "description": "Declared gridConvention",
-       "minLength": 1,
-       "type": "string"
+      "grid": {
+       "additionalProperties": false,
+       "description": "The outer edges of the grid. Row 0 is in the north, column 0 in the west; every cell covers the same number of degrees.",
+       "properties": {
+        "east": {
+         "description": "Eastern edge.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        "north": {
+         "description": "Northern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "south": {
+         "description": "Southern edge.",
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        "west": {
+         "description": "Western edge.",
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        }
+       },
+       "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+       ],
+       "type": "object"
       },
-      "missingPolicy": {
-       "description": "Declared missingPolicy",
-       "minLength": 1,
-       "type": "string"
-      },
-      "projection": {
-       "description": "Declared projection",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       },
       "unit": {
-       "description": "Declared unit",
+       "description": "The unit of the values.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "crs",
+      "coordinateSystem",
       "unit",
-      "gridConvention",
-      "missingPolicy",
-      "projection"
+      "grid"
      ],
      "type": "object"
     },
@@ -3814,8 +6010,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Host decodes geospatial raster/irregular samples, validates grid geometry and declares resampling. Plot uses grid and projection.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -3855,22 +6051,52 @@
    },
    "name": "Geographic Grid Raster",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -3878,7 +6104,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/geo-field/geographic-grid-raster",
@@ -3896,7 +6122,7 @@
      "continuous color"
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-field/geographic-grid-raster.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-grid-raster.yaml",
    "status": "draft"
   },
   {
@@ -3915,37 +6141,164 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "clip": "sphere",
-     "crs": "WGS84 longitude/latitude",
-     "distanceMetric": "projected screen Euclidean",
-     "projection": "equal-earth"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ]
     },
     "data": [
      {
-      "lat": 20,
-      "lon": -42,
-      "site": "A"
+      "lat": 64.15,
+      "lon": -21.94,
+      "site": "Reykjavík"
      },
      {
-      "lat": 52,
-      "lon": -10,
-      "site": "B"
+      "lat": 66.07,
+      "lon": -23.12,
+      "site": "Ísafjörður"
      },
      {
-      "lat": 30,
-      "lon": 23,
-      "site": "C"
+      "lat": 65.68,
+      "lon": -18.09,
+      "site": "Akureyri"
      },
      {
-      "lat": -12,
-      "lon": 8,
-      "site": "D"
+      "lat": 66.04,
+      "lon": -17.34,
+      "site": "Húsavík"
+     },
+     {
+      "lat": 65.26,
+      "lon": -14.39,
+      "site": "Egilsstaðir"
+     },
+     {
+      "lat": 64.25,
+      "lon": -15.21,
+      "site": "Höfn"
+     },
+     {
+      "lat": 63.42,
+      "lon": -19.0,
+      "site": "Vík"
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values; the outline is simplified."
     ],
     "parameters": {},
     "plotCode": "Plot.plot({projection:\"equal-earth\",color:{legend:true},marks:[Plot.sphere(),Plot.voronoi(data,{x:\"lon\",y:\"lat\",fill:\"site\",fillOpacity:0.35,clip:\"sphere\"}),Plot.dot(data,{x:\"lon\",y:\"lat\",fill:\"site\",r:4})]})"
@@ -3962,39 +6315,128 @@
    },
    "input": {
     "constraints": [
-     "Distinct sites after projection; fixed projection, viewport and clip.",
-     "Metric is Euclidean distance after projection, not great-circle, driving time or actual service area.",
-     "Projection changes may change nearest membership."
+     "Each site appears once.",
+     "No two sites are at the same place.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "clip": {
-       "description": "Declared clip",
-       "minLength": 1,
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "crs": {
-       "description": "Declared crs",
-       "minLength": 1,
-       "type": "string"
-      },
-      "distanceMetric": {
-       "description": "Declared distanceMetric",
-       "minLength": 1,
-       "type": "string"
-      },
-      "projection": {
-       "description": "Declared projection",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       }
      },
      "required": [
-      "crs",
-      "distanceMetric",
-      "projection",
-      "clip"
+      "coordinateSystem"
      ],
      "type": "object"
     },
@@ -4030,8 +6472,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Plot computes display-space partition. Native Geo must supply true spherical or network-distance regions separately.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -4102,22 +6544,52 @@
    },
    "name": "Projected Voronoi Map",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "labels": "showLabels",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names beside the sites.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -4125,7 +6597,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/geo-tessellation/projected-voronoi-map",
@@ -4138,12 +6610,11 @@
      "Show nearest-site regions under the declared display-space metric of a geographic projection."
     ],
     "relations": [
-     "projected distance",
-     "geographic site",
-     "nearest region"
+     "One row is one site.",
+     "An area holds the places whose nearest site on the drawn map is the one inside; the map projection can change which one that is."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-tessellation/projected-voronoi-map.yaml",
+   "sourcePath": "catalog/portfolio/contracts/projected-voronoi-map.yaml",
    "status": "draft"
   },
   {
@@ -4164,45 +6635,186 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "crs": "WGS84 longitude/latitude",
-     "projection": "equal-earth",
-     "segmentPolicy": "outgoing-vertex",
-     "unit": "measurement-units"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "wind in m/s"
     },
     "data": [
      {
-      "lat": 18,
-      "lon": -65,
+      "lat": 64.15,
+      "lon": -21.94,
       "order": 0,
-      "route": "survey",
-      "value": 3
+      "route": "Ring road",
+      "value": 8
      },
      {
-      "lat": 31,
-      "lon": -42,
+      "lat": 64.54,
+      "lon": -21.92,
       "order": 1,
-      "route": "survey",
+      "route": "Ring road",
+      "value": 5
+     },
+     {
+      "lat": 65.68,
+      "lon": -18.09,
+      "order": 2,
+      "route": "Ring road",
+      "value": 6
+     },
+     {
+      "lat": 66.04,
+      "lon": -17.34,
+      "order": 3,
+      "route": "Ring road",
       "value": 9
      },
      {
-      "lat": 37,
-      "lon": -17,
-      "order": 2,
-      "route": "survey",
-      "value": 5
+      "lat": 65.26,
+      "lon": -14.39,
+      "order": 4,
+      "route": "Ring road",
+      "value": 7
      },
      {
-      "lat": 42,
-      "lon": 4,
-      "order": 3,
-      "route": "survey",
-      "value": 5
+      "lat": 64.25,
+      "lon": -15.21,
+      "order": 5,
+      "route": "Ring road",
+      "value": 14
+     },
+     {
+      "lat": 63.42,
+      "lon": -19.0,
+      "order": 6,
+      "route": "Ring road",
+      "value": 11
+     },
+     {
+      "lat": 64.15,
+      "lon": -21.94,
+      "order": 7,
+      "route": "Ring road",
+      "value": 8
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
+     "Illustrative values between real towns; the outline is simplified."
     ],
     "parameters": {},
     "plotCode": "const sorted=data.slice().sort((a,b)=>a.route.localeCompare(b.route)||a.order-b.order);\nPlot.plot({projection:\"equal-earth\",color:{legend:true},marks:[Plot.graticule(),Plot.line(sorted,{x:\"lon\",y:\"lat\",z:\"route\",stroke:\"value\",strokeWidth:3}),Plot.dot(sorted,{x:\"lon\",y:\"lat\",r:2})]})"
@@ -4219,39 +6831,134 @@
    },
    "input": {
     "constraints": [
-     "At least two distinct ordered waypoints per route; unique order.",
-     "Value associates with outgoing segment; terminal value retained but does not assert another segment.",
-     "Declare shortest spherical segment interpolation and missing/antimeridian policy."
+     "A route has each order once and at least two points.",
+     "Two points in a row differ and are not opposite each other on the globe.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "crs": {
-       "description": "Declared crs",
-       "minLength": 1,
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "projection": {
-       "description": "Declared projection",
-       "minLength": 1,
-       "type": "string"
-      },
-      "segmentPolicy": {
-       "description": "Declared segmentPolicy",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       },
       "unit": {
-       "description": "Declared unit",
+       "description": "The unit of the values.",
        "minLength": 1,
        "type": "string"
       }
      },
      "required": [
-      "crs",
-      "unit",
-      "segmentPolicy",
-      "projection"
+      "coordinateSystem",
+      "unit"
      ],
      "type": "object"
     },
@@ -4298,8 +7005,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "Host supplies validated ordered route; Plot handles projected geodesic line and stroke segmentation.",
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -4357,22 +7064,52 @@
    },
    "name": "Value-Colored Geographic Route",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Show what the colours mean.",
+       "type": "boolean"
+      },
       "width": {
        "default": 640,
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -4380,7 +7117,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/geo-vector/geographic-valued-route",
@@ -4393,12 +7130,12 @@
      "Reveal how a scalar quantity changes along an ordered route on a map."
     ],
     "relations": [
-     "geographic path",
-     "ordered segment",
-     "scalar color"
+     "One row is one point of a route.",
+     "A value belongs to the way from its point to the next; the value of the last point is not drawn.",
+     "Two points are joined by the shortest way on the globe, not by a road."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-vector/geographic-valued-route.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-valued-route.yaml",
    "status": "draft"
   },
   {
@@ -4418,38 +7155,175 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "coordinateSystem": "WGS84 longitude latitude",
-     "directionConvention": "clockwise from north",
-     "magnitudeUnit": "m/s"
+     "coordinateSystem": "WGS84",
+     "directionConvention": "from",
+     "magnitudeUnit": "m/s",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ]
     },
     "data": [
      {
+      "direction": 120,
+      "lat": 64.15,
+      "lon": -21.94,
+      "magnitude": 8
+     },
+     {
       "direction": 45,
-      "lat": 49,
-      "lon": 1,
+      "lat": 66.07,
+      "lon": -23.12,
+      "magnitude": 12
+     },
+     {
+      "direction": 170,
+      "lat": 65.68,
+      "lon": -18.09,
       "magnitude": 4
      },
      {
-      "direction": 180,
-      "lat": 50,
-      "lon": 4,
-      "magnitude": 7
+      "direction": 200,
+      "lat": 66.04,
+      "lon": -17.34,
+      "magnitude": 6
      },
      {
-      "direction": 300,
-      "lat": 48,
-      "lon": 6,
-      "magnitude": 3
+      "direction": 240,
+      "lat": 65.26,
+      "lon": -14.39,
+      "magnitude": 5
+     },
+     {
+      "direction": 80,
+      "lat": 64.25,
+      "lon": -15.21,
+      "magnitude": 11
+     },
+     {
+      "direction": 95,
+      "lat": 63.42,
+      "lon": -19.0,
+      "magnitude": 15
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values; the outline is simplified."
     ],
-    "parameters": {
-     "vectorScale": 1
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({projection:{type:\"equirectangular\"},marks:[Plot.sphere(),Plot.vector(data,{x:\"lon\",y:\"lat\",rotate:\"direction\",length:\"magnitude\",stroke:\"#45879c\"})]})"
    },
    "family": "geo-vector",
@@ -4464,32 +7338,142 @@
    },
    "input": {
     "constraints": [
-     "Direction within [0,360); magnitude common unit.",
-     "Projection rotation and local vector orientation require explicit host correction; fixture is schematic and not geodesic."
+     "No point is beyond 85 degrees north or south, where a Mercator map ends.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
       "directionConvention": {
-       "description": "Explicit directionConvention identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Whether a direction says where something goes, as for currents, or where it comes from, as for wind.",
+       "enum": [
+        "towards",
+        "from"
+       ],
        "type": "string"
       },
       "magnitudeUnit": {
-       "description": "Explicit magnitudeUnit identity; not inferred from labels or values.",
+       "description": "The unit of the magnitudes.",
        "minLength": 1,
        "type": "string"
+      },
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       }
      },
      "required": [
       "coordinateSystem",
-      "directionConvention",
-      "magnitudeUnit"
+      "magnitudeUnit",
+      "directionConvention"
      ],
      "type": "object"
     },
@@ -4532,8 +7516,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "none",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "measure",
@@ -4591,6 +7575,7 @@
    "parameters": {
     "options": [],
     "presentation": {
+     "extent": "extent",
      "height": "height",
      "vectorScale": "vectorScale",
      "width": "width"
@@ -4598,22 +7583,32 @@
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "vectorScale": {
        "default": 1,
-       "description": "vectorScale; numeric drawing or estimator setting.",
+       "description": "How long the arrows are; at 1, the longest has 32 points.",
        "exclusiveMinimum": 0,
+       "maximum": 16,
        "type": "number"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -4621,7 +7616,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "geography/geo-vector/geographic-vector-arrows",
@@ -4634,12 +7629,11 @@
      "Indicate local direction and magnitude for georeferenced vector observations."
     ],
     "relations": [
-     "geographic location",
-     "direction",
-     "magnitude"
+     "One row is one arrow, centred on its place.",
+     "A direction is an angle clockwise from north; the map is a Mercator map, which keeps angles."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/geo-vector/geographic-vector-arrows.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-vector-arrows.yaml",
    "status": "draft"
   },
   {
@@ -4658,35 +7652,161 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "centroidPolicy": "not applicable",
-     "coordinateSystem": "WGS84 longitude latitude"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ]
     },
     "data": [
      {
-      "label": "West",
-      "lat": 45,
-      "lon": -8
+      "label": "Reykjavík",
+      "lat": 64.15,
+      "lon": -21.94
      },
      {
-      "label": "East",
-      "lat": 52,
-      "lon": 11
+      "label": "Ísafjörður",
+      "lat": 66.07,
+      "lon": -23.12
      },
      {
-      "label": "South",
-      "lat": 42,
-      "lon": 2
+      "label": "Akureyri",
+      "lat": 65.68,
+      "lon": -18.09
+     },
+     {
+      "label": "Egilsstaðir",
+      "lat": 65.26,
+      "lon": -14.39
+     },
+     {
+      "label": "Höfn",
+      "lat": 64.25,
+      "lon": -15.21
+     },
+     {
+      "label": "Vík",
+      "lat": 63.42,
+      "lon": -19.0
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Towns at their real places; the outline is simplified."
     ],
-    "parameters": {
-     "projection": "equal-earth",
-     "showLabels": true
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({projection:{type:\"equal-earth\"},marks:[Plot.sphere(),Plot.dot(data,{x:\"lon\",y:\"lat\",r:4,fill:\"#287c91\"}),Plot.text(data,{x:\"lon\",y:\"lat\",text:\"label\",dy:-9})]})"
    },
    "family": "map",
@@ -4701,26 +7821,126 @@
    },
    "input": {
     "constraints": [
-     "Geographic coordinates are WGS84; geographic projection and clipping explicit.",
-     "Labels identify points; centroids require declared derivation."
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "centroidPolicy": {
-       "description": "Explicit centroidPolicy identity; not inferred from labels or values.",
-       "minLength": 1,
+      "coordinateSystem": {
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       }
      },
      "required": [
-      "coordinateSystem",
-      "centroidPolicy"
+      "coordinateSystem"
      ],
      "type": "object"
     },
@@ -4756,8 +7976,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "none",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "dimension",
@@ -4825,6 +8045,7 @@
      "projection"
     ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
      "labels": "showLabels",
      "width": "width"
@@ -4832,31 +8053,40 @@
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "projection": {
-       "default": "equal-earth",
-       "description": "projection; chosen presentation mode.",
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
        "enum": [
-        "equal-earth",
-        "mercator",
+        "equal-area",
+        "equirectangular",
         "orthographic"
        ],
        "type": "string"
       },
       "showLabels": {
        "default": true,
-       "description": "showLabels; presentation option.",
+       "description": "Write the names beside the places.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -4864,7 +8094,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "geography/map/geographic-point-map",
@@ -4882,7 +8112,7 @@
      "spatial distribution"
     ]
    },
-   "sourcePath": "catalog/specimens/geography/map/geographic-point-map.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-point-map.yaml",
    "status": "draft"
   },
   {
@@ -4902,50 +8132,191 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "antimeridian": "projection clipping",
      "coordinateSystem": "WGS84",
-     "segmentModel": "great-circle"
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ]
     },
     "data": [
      {
-      "lat": 45,
-      "lon": -10,
+      "lat": 64.15,
+      "lon": -21.94,
       "order": 0,
-      "route": "A"
+      "route": "Ring road"
      },
      {
-      "lat": 51,
-      "lon": 15,
+      "lat": 64.54,
+      "lon": -21.92,
       "order": 1,
-      "route": "A"
+      "route": "Ring road"
      },
      {
-      "lat": 39,
-      "lon": 30,
+      "lat": 65.68,
+      "lon": -18.09,
       "order": 2,
-      "route": "A"
+      "route": "Ring road"
      },
      {
-      "lat": 20,
-      "lon": 0,
+      "lat": 66.04,
+      "lon": -17.34,
+      "order": 3,
+      "route": "Ring road"
+     },
+     {
+      "lat": 65.26,
+      "lon": -14.39,
+      "order": 4,
+      "route": "Ring road"
+     },
+     {
+      "lat": 64.25,
+      "lon": -15.21,
+      "order": 5,
+      "route": "Ring road"
+     },
+     {
+      "lat": 63.42,
+      "lon": -19.0,
+      "order": 6,
+      "route": "Ring road"
+     },
+     {
+      "lat": 64.15,
+      "lon": -21.94,
+      "order": 7,
+      "route": "Ring road"
+     },
+     {
+      "lat": 64.15,
+      "lon": -21.94,
       "order": 0,
-      "route": "B"
+      "route": "Flight"
      },
      {
-      "lat": 25,
-      "lon": 30,
+      "lat": 66.07,
+      "lon": -23.12,
       "order": 1,
-      "route": "B"
+      "route": "Flight"
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative routes between real towns; the outline is simplified."
     ],
-    "parameters": {
-     "showWaypoints": true
-    },
+    "parameters": {},
     "plotCode": "const points=data.slice().sort((a,b)=>a.route.localeCompare(b.route)||a.order-b.order);\nPlot.plot({projection:{type:\"equal-earth\"},marks:[Plot.sphere(),Plot.line(points,{x:\"lon\",y:\"lat\",z:\"route\",stroke:\"route\"}),Plot.dot(points,{x:\"lon\",y:\"lat\",fill:\"route\",r:3})]})"
    },
    "family": "map",
@@ -4960,32 +8331,128 @@
    },
    "input": {
     "constraints": [
-     "Unique ordered waypoint per route; declare geodesic interpolation, projection and antimeridian policy.",
-     "Route follows supplied coordinates and does not infer a road/network route."
+     "A route has each order once and at least two points.",
+     "Two points in a row differ and are not opposite each other on the globe.",
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
-      "antimeridian": {
-       "description": "Explicit antimeridian identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
-      },
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
-      "segmentModel": {
-       "description": "Explicit segmentModel identity; not inferred from labels or values.",
-       "minLength": 1,
-       "type": "string"
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
       }
      },
      "required": [
-      "coordinateSystem",
-      "segmentModel",
-      "antimeridian"
+      "coordinateSystem"
      ],
      "type": "object"
     },
@@ -5027,8 +8494,8 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "none",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
      {
       "kind": "geometry",
@@ -5091,30 +8558,58 @@
    },
    "name": "Geographic Route Line",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "legend": "showLegend",
      "waypoints": "showWaypoints",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Name the routes if there are several.",
+       "type": "boolean"
+      },
       "showWaypoints": {
        "default": true,
-       "description": "showWaypoints; presentation option.",
+       "description": "Mark the points of the routes.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -5122,7 +8617,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/map/geographic-route-line",
@@ -5135,12 +8630,11 @@
      "Trace ordered geographic waypoints with explicit geodesic segment interpretation."
     ],
     "relations": [
-     "geographic location",
-     "ordered route",
-     "path"
+     "One row is one point of a route.",
+     "Two points are joined by the shortest way on the globe, not by a road."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/map/geographic-route-line.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-route-line.yaml",
    "status": "draft"
   },
   {
@@ -5160,33 +8654,167 @@
     "codeLanguage": "javascript",
     "context": {
      "coordinateSystem": "WGS84",
-     "unit": "count"
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "thousand overnight stays"
     },
     "data": [
      {
-      "lat": 48,
-      "lon": -5,
-      "value": 3
+      "label": "Reykjavík",
+      "lat": 64.15,
+      "lon": -21.94,
+      "value": 52
      },
      {
-      "lat": 50,
-      "lon": 10,
+      "label": "Ísafjörður",
+      "lat": 66.07,
+      "lon": -23.12,
+      "value": 6
+     },
+     {
+      "label": "Akureyri",
+      "lat": 65.68,
+      "lon": -18.09,
+      "value": 21
+     },
+     {
+      "label": "Egilsstaðir",
+      "lat": 65.26,
+      "lon": -14.39,
+      "value": 9
+     },
+     {
+      "label": "Höfn",
+      "lat": 64.25,
+      "lon": -15.21,
       "value": 12
      },
      {
-      "lat": 44,
-      "lon": 18,
-      "value": 7
+      "label": "Vík",
+      "lat": 63.42,
+      "lon": -19.0,
+      "value": 17
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values; the outline is simplified."
     ],
-    "parameters": {
-     "showLegend": true
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({projection:{type:\"equal-earth\"},marks:[Plot.sphere(),Plot.spike(data,{x:\"lon\",y:\"lat\",length:\"value\",fill:\"#538ca0\",stroke:\"#375e6f\"})]})"
    },
    "family": "symbol-map",
@@ -5201,19 +8829,125 @@
    },
    "input": {
     "constraints": [
-     "Geographic coordinate and projection explicit; magnitude uses fixed common unit.",
-     "Spike length is screen-space, not physical geographic altitude."
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      },
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "The unit of the values.",
        "minLength": 1,
        "type": "string"
       }
@@ -5228,6 +8962,11 @@
      "items": {
       "additionalProperties": false,
       "properties": {
+       "label": {
+        "description": "The name of the place.",
+        "minLength": 1,
+        "type": "string"
+       },
        "lat": {
         "description": "WGS84 latitude",
         "maximum": 90,
@@ -5256,9 +8995,15 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "none",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
      {
       "kind": "geometry",
       "name": "lat",
@@ -5297,30 +9042,58 @@
    },
    "name": "Geographic Spike Map",
    "parameters": {
-    "options": [],
+    "options": [
+     "projection"
+    ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "labels": "showLabels",
      "legend": "showLegend",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
+      "projection": {
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+       "enum": [
+        "equal-area",
+        "equirectangular",
+        "orthographic"
+       ],
+       "type": "string"
+      },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names below the places.",
+       "type": "boolean"
+      },
       "showLegend": {
        "default": true,
-       "description": "showLegend; presentation option.",
+       "description": "Say what the largest spike stands for.",
        "type": "boolean"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -5328,7 +9101,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
    "selector": "geography/symbol-map/geographic-spike-map",
@@ -5341,12 +9114,11 @@
      "Compare nonnegative site magnitudes by height above projected geographic anchors."
     ],
     "relations": [
-     "position",
-     "screen-space length",
-     "magnitude"
+     "One row is one place.",
+     "The length of a spike is its value; it is no height in the landscape."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/symbol-map/geographic-spike-map.yaml",
+   "sourcePath": "catalog/portfolio/contracts/geographic-spike-map.yaml",
    "status": "draft"
   },
   {
@@ -5365,35 +9137,168 @@
    "example": {
     "codeLanguage": "javascript",
     "context": {
-     "coordinateSystem": "WGS84 longitude latitude",
-     "unit": "count"
+     "coordinateSystem": "WGS84",
+     "outlines": [
+      {
+       "geometry": {
+        "coordinates": [
+         [
+          [
+           -24.3,
+           65.6
+          ],
+          [
+           -23.2,
+           66.3
+          ],
+          [
+           -22.4,
+           66.4
+          ],
+          [
+           -21.4,
+           65.9
+          ],
+          [
+           -21.6,
+           65.4
+          ],
+          [
+           -20.3,
+           65.7
+          ],
+          [
+           -20.2,
+           66.1
+          ],
+          [
+           -19.0,
+           66.05
+          ],
+          [
+           -18.3,
+           66.1
+          ],
+          [
+           -17.0,
+           66.15
+          ],
+          [
+           -16.2,
+           66.5
+          ],
+          [
+           -14.9,
+           66.3
+          ],
+          [
+           -14.6,
+           65.7
+          ],
+          [
+           -13.6,
+           65.1
+          ],
+          [
+           -14.6,
+           64.4
+          ],
+          [
+           -16.4,
+           63.9
+          ],
+          [
+           -18.0,
+           63.5
+          ],
+          [
+           -19.1,
+           63.4
+          ],
+          [
+           -20.3,
+           63.6
+          ],
+          [
+           -21.4,
+           63.9
+          ],
+          [
+           -22.6,
+           63.85
+          ],
+          [
+           -21.9,
+           64.4
+          ],
+          [
+           -23.8,
+           64.8
+          ],
+          [
+           -22.2,
+           65.1
+          ],
+          [
+           -22.4,
+           65.5
+          ],
+          [
+           -24.3,
+           65.6
+          ]
+         ]
+        ],
+        "type": "Polygon"
+       },
+       "place": "Iceland, simplified"
+      }
+     ],
+     "unit": "thousand overnight stays"
     },
     "data": [
      {
-      "lat": 48,
-      "lon": -5,
-      "magnitude": 4
+      "label": "Reykjavík",
+      "lat": 64.15,
+      "lon": -21.94,
+      "magnitude": 52
      },
      {
-      "lat": 51,
-      "lon": 12,
+      "label": "Ísafjörður",
+      "lat": 66.07,
+      "lon": -23.12,
+      "magnitude": 6
+     },
+     {
+      "label": "Akureyri",
+      "lat": 65.68,
+      "lon": -18.09,
+      "magnitude": 21
+     },
+     {
+      "label": "Egilsstaðir",
+      "lat": 65.26,
+      "lon": -14.39,
       "magnitude": 9
      },
      {
-      "lat": 44,
-      "lon": 20,
-      "magnitude": 16
+      "label": "Höfn",
+      "lat": 64.25,
+      "lon": -15.21,
+      "magnitude": 12
+     },
+     {
+      "label": "Vík",
+      "lat": 63.42,
+      "lon": -19.0,
+      "magnitude": 17
      }
     ],
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
+     "Illustrative values; the outline is simplified."
     ],
-    "parameters": {
-     "projection": "equal-earth",
-     "symbolOpacity": 0.65
-    },
+    "parameters": {},
     "plotCode": "Plot.plot({projection:{type:\"equal-earth\"},r:{type:\"sqrt\",domain:[0,16]},marks:[Plot.sphere(),Plot.dot(data,{x:\"lon\",y:\"lat\",r:\"magnitude\",fill:\"#28849b\",fillOpacity:.65})]})"
    },
    "family": "symbol-map",
@@ -5408,19 +9313,125 @@
    },
    "input": {
     "constraints": [
-     "WGS84 longitude/latitude; magnitude is nonnegative and common unit.",
-     "Symbol area proportional to magnitude; projection explicit; overlap does not imply area density."
+     "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
     ],
     "contextSchema": {
      "additionalProperties": false,
      "properties": {
       "coordinateSystem": {
-       "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-       "minLength": 1,
+       "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+       "enum": [
+        "WGS84"
+       ],
        "type": "string"
       },
+      "outlines": {
+       "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+       "items": {
+        "additionalProperties": false,
+        "properties": {
+         "geometry": {
+          "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+          "oneOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                 {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                 },
+                 {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                 }
+                ],
+                "type": "array"
+               },
+               "minItems": 4,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "Polygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           },
+           {
+            "additionalProperties": false,
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": {
+                "items": {
+                 "maxItems": 2,
+                 "minItems": 2,
+                 "prefixItems": [
+                  {
+                   "maximum": 180,
+                   "minimum": -180,
+                   "type": "number"
+                  },
+                  {
+                   "maximum": 90,
+                   "minimum": -90,
+                   "type": "number"
+                  }
+                 ],
+                 "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+               },
+               "minItems": 1,
+               "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+             },
+             "type": {
+              "const": "MultiPolygon"
+             }
+            },
+            "required": [
+             "type",
+             "coordinates"
+            ],
+            "type": "object"
+           }
+          ]
+         },
+         "place": {
+          "description": "What the shape is.",
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "geometry"
+        ],
+        "type": "object"
+       },
+       "maxItems": 512,
+       "minItems": 1,
+       "type": "array"
+      },
       "unit": {
-       "description": "Explicit unit identity; not inferred from labels or values.",
+       "description": "The unit of the magnitudes.",
        "minLength": 1,
        "type": "string"
       }
@@ -5435,6 +9446,11 @@
      "items": {
       "additionalProperties": false,
       "properties": {
+       "label": {
+        "description": "The name of the place.",
+        "minLength": 1,
+        "type": "string"
+       },
        "lat": {
         "description": "Latitude in decimal degrees",
         "maximum": 90,
@@ -5463,9 +9479,15 @@
      "minItems": 1,
      "type": "array"
     },
-    "derivationBoundary": "none",
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
+    "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "roles": [
+     {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+     },
      {
       "kind": "geometry",
       "name": "lat",
@@ -5518,40 +9540,62 @@
      "projection"
     ],
     "presentation": {
+     "extent": "extent",
      "height": "height",
+     "labels": "showLabels",
+     "legend": "showLegend",
      "symbolOpacity": "symbolOpacity",
      "width": "width"
     },
     "schema": {
      "additionalProperties": false,
      "properties": {
+      "extent": {
+       "default": "data",
+       "description": "Show the surroundings of the data, or the whole world.",
+       "enum": [
+        "data",
+        "world"
+       ],
+       "type": "string"
+      },
       "height": {
-       "default": 360,
-       "description": "Plot outer height in pixels.",
+       "default": 440,
+       "description": "Outer height in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
       },
       "projection": {
-       "default": "equal-earth",
-       "description": "projection; chosen presentation mode.",
+       "default": "equal-area",
+       "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
        "enum": [
-        "equal-earth",
-        "mercator",
+        "equal-area",
+        "equirectangular",
         "orthographic"
        ],
        "type": "string"
       },
+      "showLabels": {
+       "default": true,
+       "description": "Write the names below the places.",
+       "type": "boolean"
+      },
+      "showLegend": {
+       "default": true,
+       "description": "Say what the largest symbol stands for.",
+       "type": "boolean"
+      },
       "symbolOpacity": {
        "default": 0.65,
-       "description": "symbolOpacity; numeric drawing or estimator setting.",
+       "description": "How opaque the symbols are, from 0 to 1.",
        "maximum": 1,
        "minimum": 0,
        "type": "number"
       },
       "width": {
        "default": 640,
-       "description": "Plot outer width in pixels.",
+       "description": "Outer width in points.",
        "maximum": 8192,
        "minimum": 1,
        "type": "integer"
@@ -5559,7 +9603,7 @@
      },
      "type": "object"
     },
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.1.0",
    "selector": "geography/symbol-map/proportional-symbol-map",
@@ -5572,12 +9616,11 @@
      "Encode comparable site-level magnitude at geographic positions."
     ],
     "relations": [
-     "geographic location",
-     "symbol area",
-     "magnitude"
+     "One row is one place.",
+     "The area of a symbol is its magnitude."
     ]
    },
-   "sourcePath": "catalog/specimens/geography/symbol-map/proportional-symbol-map.yaml",
+   "sourcePath": "catalog/portfolio/contracts/proportional-symbol-map.yaml",
    "status": "draft"
   },
   {
