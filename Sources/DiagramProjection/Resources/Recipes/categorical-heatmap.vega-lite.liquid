@@ -18,8 +18,8 @@ stroke colour (the rule role, distinct from the background) to the first palette
           "axis": {"labelAngle": 0, "orient": "top"}},
     "y": {"field": "row", "type": "nominal", "sort": {{ rows | to_json }}, "title": null},
     "color": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
-              "scale": {"range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}]},
-              "legend": {% if parameters.showLegend %}{"orient": "right"}{% else %}null{% endif %}}
+              "scale": {"range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}], "interpolate": "rgb"},
+              "legend": {% if parameters.showLegend %}{"orient": "right", "titleLimit": 0}{% else %}null{% endif %}}
   },
   "config": {
     "font": {{ style.fontStack | to_json }},

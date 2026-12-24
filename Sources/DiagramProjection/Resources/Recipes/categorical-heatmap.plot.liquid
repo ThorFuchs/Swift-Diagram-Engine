@@ -18,7 +18,7 @@ its SVG height (50) plus 5 pt, so the plot gets the requested outer height minus
   "x": {"domain": {{ columns | to_json }}, "label": null, "axis": "top"},
   "y": {"domain": {{ rows | to_json }}, "label": null},
   "color": {"type": "linear", "range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}],
-            "label": {{ context.unit | to_json }}, "legend": {{ parameters.showLegend }}},
+            "label": {{ context.unit | to_json }}, "legend": {{ parameters.showLegend }}, "marginLeft": 10},
   "data": {"cells": {{ data | to_json }}},
   "marks": [
     {"mark": "cell", "data": "cells", "options": {"x": "column", "y": "row", "fill": "value", "inset": {% if style.markGap > 0 %}{{ style.markGap | divided_by: 2.0 }}{% else %}0.5{% endif %}}}

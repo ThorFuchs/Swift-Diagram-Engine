@@ -165,6 +165,18 @@ import Testing
         #expect(try await filtered(window, "geo_window") == JSONValue(json: expected))
     }
 
+    /// Plot's own graticule stands at 10 degrees, whatever the step.
+    @Test(arguments: [10, 15, 20, 30, 45]) func theGridHasTheStepThatWasAskedFor(step: Int) async throws {
+        let drawing = try await map("geographic-graticule-map", parameters: #"{"step": \#(step)}"#)
+        #expect(marks(drawing, "graticule").isEmpty)
+        let lines = try #require(marks(drawing, "geo").first?["data"]?.arrayValue)
+        let parallels = 89 / step * 2 + 1
+        #expect(lines.count == 360 / step + parallels)
+        #expect(lines.first?["coordinates"]?.arrayValue?.first?.arrayValue?.first?.numberValue == Double(step - 180))
+        let north = try #require(lines.last?["coordinates"]?.arrayValue?.first?.arrayValue?.last?.numberValue)
+        #expect(north == Double(89 / step * step))
+    }
+
     @Test func distancesAndDirectionsStartAtTheCentre() async throws {
         let quarter = try await filtered(#"[{"lon":90,"lat":0},{"lon":0,"lat":-90},{"lon":-90,"lat":0},{"lon":180,"lat":0}]"#, "geo_distances: center, 'km'", center: #"{"lon":0,"lat":0}"#).arrayValue ?? []
         #expect(quarter.compactMap { $0["distance"]?.numberValue } == [10007.6, 10007.6, 10007.6, 20015.1])

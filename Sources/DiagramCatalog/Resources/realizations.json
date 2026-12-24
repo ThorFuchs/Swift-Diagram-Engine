@@ -6616,7 +6616,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "keyed-measures/gauge/bounded-value-gauge"
   },
   {
@@ -6640,7 +6640,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "keyed-measures/gauge/concentric-progress-rings"
   },
   {
@@ -8800,7 +8800,7 @@
   {
    "engine": "chart-graphics",
    "examples": 1,
-   "route": "native",
+   "route": "recipe",
    "type": "trees/hierarchy-layout/radial-hierarchy"
   },
   {
