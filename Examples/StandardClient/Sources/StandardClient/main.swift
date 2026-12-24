@@ -13,6 +13,17 @@ import Foundation
 func run() async throws {
     let output = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? ".")
     let wanted = Set(CommandLine.arguments.dropFirst(2))
+    // The look of the themes: DIAGRAM_PROFILE=diagram-v1 is the classic one, without it they are rounded.
+    let profile = ProcessInfo.processInfo.environment["DIAGRAM_PROFILE"].map { ["profile": $0] } ?? [:]
+    let font = ProcessInfo.processInfo.environment["DIAGRAM_FONT"]
+    /// The request with the theme's font replaced by DIAGRAM_FONT, in its style and in its source.
+    func dressed(_ request: DiagramRequest) -> DiagramRequest {
+        guard let font, let family = request.style?.fontFamily else { return request }
+        var dressed = request
+        dressed.style?.fontFamily = font
+        dressed.source = request.source.replacingOccurrences(of: family, with: font)
+        return dressed
+    }
     let runtime = DiagramRuntime.standard()
     func save(_ name: String, _ artwork: DiagramArtwork) throws {
         try artwork.pdf.write(to: output.appendingPathComponent("\(name).pdf"))
@@ -36,9 +47,9 @@ func run() async throws {
     let flowchart = "flowchart LR\n  A[Draft] -->|approved| B[Published]\n"
     for theme in ["editorial", "midnight"] {
         for (name, source) in [("themed", flowchart), ("override", flowchart + "  style B fill:#AA0011,color:#FFFFFF\n")] {
-            let request = try projector.themedRequest(DiagramRequest(language: .mermaid, source: source), theme: ["theme": theme])
+            let request = try projector.themedRequest(DiagramRequest(language: .mermaid, source: source), theme: profile.merging(["theme": theme]) { $1 })
             do {
-                try save("\(name)-mermaid.\(theme)", try await runtime.render(request))
+                try save("\(name)-mermaid.\(theme)", try await runtime.render(dressed(request)))
             } catch let error as DiagramRenderError {
                 print("\(name)-mermaid.\(theme): \(error.failure)")
             }
@@ -51,10 +62,11 @@ func run() async throws {
     for engine in projector.engines(for: selector) where wanted.isEmpty || wanted.contains(engine) {
         for theme in ["editorial", "midnight"] {
             let input = ProjectionInput(selector: selector, data: specimen.example.data, context: specimen.example.context,
-                                        parameters: specimen.example.parameters, theme: ["theme": theme])
+                                        parameters: specimen.example.parameters,
+                                        theme: profile.merging(["theme": theme]) { $1 })
             let projection = try await projector.project(input, engine: engine)
             do {
-                try save("grouped-column.\(engine).\(theme)", try await runtime.render(projection.request))
+                try save("grouped-column.\(engine).\(theme)", try await runtime.render(dressed(projection.request)))
             } catch let error as DiagramRenderError {
                 print("grouped-column.\(engine).\(theme): \(error.failure)")
             }

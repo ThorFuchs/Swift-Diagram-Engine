@@ -68,9 +68,11 @@ cannot resolve this version. It moves to Swift-Styles in the same change.
 - `Examples/CoreClient` has a second client that imports only `Diagrams`.
 - `DocumentThemeTests` covers the conversion, the cache key, contrast and, on
   Apple platforms, the drawn labels, colours and source overrides.
-- `Scripts/CI/compare-baseline.sh` runs the same clients on 0.5.0
-  (`0c1e411`), the release before the migration, and on the checkout, and compares text, SVG and
-  the PDF drawn to PNG byte for byte.
+- `Scripts/CI/compare-baseline.sh` runs the same clients on an earlier release and
+  on the checkout, and compares text, SVG and the PDF drawn to PNG byte for byte.
+  Up to 0.8.0 that release was 0.5.0 (`0c1e411`), the last one before the
+  migration. Since the rounded look became the default it is 0.8.0, and the
+  checkout draws the classic look in the font of 0.8.0.
 
 ## Going back
 
