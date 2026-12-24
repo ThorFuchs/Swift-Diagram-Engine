@@ -73,6 +73,47 @@ extension Specimen {
     }
 }
 
+extension Taxonomy {
+    /// This package's own facts about each model, family and type, with the names,
+    /// purposes and relations that Swift-Diagram-Catalog defines. The
+    /// accounting lanes aren't part of the catalogue and keep their own.
+    static func joined(_ facts: JSONValue, names models: [DiagramModel]) throws -> Taxonomy {
+        func join(_ part: JSONValue, _ key: String, _ transform: (JSONValue) throws -> JSONValue) rethrows -> JSONValue {
+            guard case .object(var fields) = part, case .array(let items)? = fields[key] else { return part }
+            fields[key] = .array(try items.map(transform))
+            return .object(fields)
+        }
+        func add(_ part: JSONValue, _ name: String, _ purpose: String, _ more: [String: String?] = [:]) -> JSONValue {
+            guard case .object(var fields) = part else { return part }
+            fields["name"] = .string(name)
+            fields["purpose"] = .string(purpose)
+            for (key, text) in more { fields[key] = text.map { .string($0) } }
+            return .object(fields)
+        }
+        func find<Part>(_ parts: [Part], _ id: (Part) -> String, _ fact: JSONValue, in path: String = "") throws -> Part {
+            let name = fact["id"]?.stringValue ?? ""
+            guard let part = parts.first(where: { id($0) == name }) else {
+                throw CatalogError.missingResource("Swift-Diagram-Catalog: taxonomy.json has no \(path)\(name)")
+            }
+            return part
+        }
+        let joined = try join(facts, "models") { model in
+            guard model["classification"]?.stringValue == SemanticModel.Classification.semanticModel.rawValue else { return model }
+            let named = try find(models, \.id, model)
+            let families = try join(model, "families") { family in
+                let known = try find(named.families, \.id, family, in: "\(named.id)/")
+                let profiles = try join(family, "profiles") { profile in
+                    let type = try find(known.profiles, \.id, profile, in: "\(named.id)/\(known.id)/")
+                    return add(profile, type.name, type.purpose)
+                }
+                return add(profiles, known.name, known.purpose)
+            }
+            return add(families, named.name, named.purpose, ["relations": named.relations, "selectionBoundary": named.selectionBoundary])
+        }
+        return try JSONDecoder().decode(Taxonomy.self, from: JSONEncoder().encode(joined))
+    }
+}
+
 extension DataRole {
     init(_ role: DiagramProfiles.DataRole) {
         let kind: Kind = switch role.kind {

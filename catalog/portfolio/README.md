@@ -16,7 +16,8 @@ since. `tools/build_swift_resources.py` applies it after `catalog/typography-w1`
 - `engines.yaml`: `engines` are new records; `updates` change members of existing
   ones, and `null` removes one.
 
-No file here holds a contract. Schemas, constraints, roles, semantics and example data are
+No file here names a type or says what it is for, and none holds a contract. Names, purposes,
+relations, selection boundaries, schemas, constraints, roles, semantics and example data are
 written in [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog), and
 `Catalog.bundled()` joins them.
 

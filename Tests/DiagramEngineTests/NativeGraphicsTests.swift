@@ -69,7 +69,8 @@ struct NativeGraphicsTests {
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
         #expect(fromDocuments.count == 133)
-        #expect(Self.specimens("graph-graphics").sorted() == ["indented-tree", "mindmap", "radial-node-tree", "tidy-tree"])
+        let graphs = catalog.realizations.filter { $0.engine == "graph-graphics" && $0.route == .recipe }
+        #expect(Set(graphs.map(\.type.description)) == Set(GraphGraphicsSource.Layout.allCases.map(\.rawValue)))
     }
 
     // MARK: - Charts
@@ -146,7 +147,7 @@ struct NativeGraphicsTests {
         #expect(rows[2]["label"]?.stringValue == "2003: First concert")
     }
 
-    // MARK: - Trees
+    // MARK: - Trees and networks
 
     /// Fixed letter sizes, so that the placement is the same on every platform.
     nonisolated static func measure(_ id: NodeID, _ label: String) throws -> MeasuredNode {
@@ -161,15 +162,19 @@ struct NativeGraphicsTests {
         let source = try GraphGraphicsSource(request)
         let scene = try source.scene(measure: Self.measure)
         let rows = try #require(projector.catalog.specimen(id)?.example.data.arrayValue)
-        #expect(scene.nodes.count == rows.count && scene.edges.count == rows.count - 1)
+        #expect(scene.edges.count == (source.layout.isTree ? rows.count - 1 : rows.count))
+        #expect(scene.nodes.count == source.nodes.count && (!source.layout.isTree || rows.count == source.nodes.count))
+        #expect(!scene.diagnostics.contains { $0.code == .missingRoute || $0.code == .overlap })
+        #expect(try source.scene(measure: Self.measure) == scene, "the same drawing every time")
         let svg = SVGExporter(style: source.style(for: request)).svg(scene)
+        if let folder = ProcessInfo.processInfo.environment["GRAPH_EVIDENCE"] { try svg.write(toFile: "\(folder)/\(id).svg", atomically: true, encoding: .utf8) }
         for node in source.nodes { #expect(svg.contains(">\(node.label)</text>"), "\(node.label)") }
         let ink = try #require(request.style?.ink)
         #expect(svg.lowercased().contains(String(ink.hex.prefix(7)).lowercased()), "the document's ink")
     }
 
     /// The same tree as parents and as paths, in every layout.
-    @Test(arguments: GraphGraphicsSource.Layout.allCases)
+    @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree))
     func readsParentsAndPaths(layout: GraphGraphicsSource.Layout) throws {
         let parents = try graph("""
             {"selector": "\(layout.rawValue)", "context": {"rootSentinel": "-"},
@@ -202,6 +207,18 @@ struct NativeGraphicsTests {
         (#"{"selector": "trees/mindmap/mindmap", "data": []}"#, "/data"),
         (#"{"selector": "graphs/network/force", "data": [{"node": "a"}]}"#, "/selector"),
         (#"{"selector": "trees/mindmap/mindmap", "data": [{"node": "a", "colour": "red"}]}"#, "colour"),
+        (#"{"selector": "graphs/network/force-network", "data": []}"#, "/data"),
+        (#"{"selector": "graphs/network/force-network", "data": [{"source": "a"}]}"#, "'target'"),
+        (#"{"selector": "graphs/network/force-network", "data": [{"source": "a", "target": "b"}], "context": {"center": "a"}}"#, "'center'"),
+        (#"{"selector": "graphs/network/radial-network", "data": [{"source": "a", "target": "b"}]}"#, "'center'"),
+        (#"{"selector": "graphs/network/radial-network", "data": [{"source": "a", "target": "b"}, {"source": "c", "target": "d"}], "context": {"center": "a"}}"#, "'c' has no way"),
+        (#"{"selector": "graphs/network/clustered-network", "data": [{"source": "a", "target": "b"}], "context": {"nodes": [{"node": "a", "group": "g"}]}}"#, "'b' is not a node"),
+        (#"{"selector": "graphs/network/clustered-network", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "group": "g"}]}, "parameters": {"direction": "right"}}"#, "direction"),
+        (#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "b"}], "context": {"levels": ["1"], "nodes": [{"node": "a", "level": "1"}, {"node": "b", "level": "2"}]}}"#, "level of 'b'"),
+        (#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "a"}], "context": {"levels": ["1", "2"], "nodes": [{"node": "a", "level": "1"}]}}"#, "'2' has no node"),
+        (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1}]}"#, "y2"),
+        (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1, "y2": 1}, {"source": "a", "target": "c", "x1": 5, "y1": 0, "x2": 2, "y2": 2}]}"#, "two positions"),
+        (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 0, "y2": 0}]}"#, "overlap"),
         (#"{"selector": "trees/mindmap/mindmap", "data": [{"node": 1}]}"#, "/data/0/node"),
         (#"{"selector": "trees/mindmap/mindmap", "data": [{"node": "a"}, {"path": "a/b"}], "context": {"pathDelimiter": "/"}}"#, "/data/0"),
         (#"{"selector": "trees/mindmap/mindmap", "data": [{"path": "a"}]}"#, "pathDelimiter"),
@@ -214,9 +231,58 @@ struct NativeGraphicsTests {
         (#"{"selector": "trees/mindmap/mindmap", "data": [{"node": "a"}, {"node": "b", "parent": "c"}, {"node": "c", "parent": "b"}]}"#, "below itself"),
         ("{", "JSON"),
     ])
-    func reportsWhatIsWrongWithATree(source: String, message: String) throws {
+    func reportsWhatIsWrongWithAGraph(source: String, message: String) throws {
         let found = parseError { try graph(source).scene(measure: Self.measure) }
         #expect(found?.contains(message) == true, "\(found ?? "accepted")")
+    }
+
+    @Test func keepsGivenPositions() throws {
+        // A square with y up, and three links between the same two corners.
+        let source = try graph("""
+            {"selector": "graphs/network/prepared-directed-network", "context": {"layout": "given"}, "parameters": {"width": 400, "height": 300},
+             "data": [{"source": "low", "target": "top", "x1": 0, "y1": 0, "x2": 10, "y2": 10}, {"source": "low", "target": "top", "x1": 0, "y1": 0, "x2": 10, "y2": 10},
+                      {"source": "top", "target": "low", "x1": 10, "y1": 10, "x2": 0, "y2": 0}, {"source": "low", "target": "mid", "x1": 0, "y1": 0, "x2": 5, "y2": 0}]}
+            """)
+        let scene = try source.scene(measure: Self.measure)
+        let place = Dictionary(uniqueKeysWithValues: scene.nodes.map { ($0.id, $0.frame.center) })
+        let low = try #require(place["low"]), top = try #require(place["top"]), mid = try #require(place["mid"])
+        #expect(top.y < low.y && mid.y == low.y && abs(mid.x - (low.x + top.x) / 2) < 1e-9)
+        #expect(abs(scene.width - 384) < 1e-9 && abs(scene.height - 284) < 1e-9, "the size with the margin of the style")
+        #expect(scene.edges.count == 4 && Set(scene.edges.map(\.id)).count == 4)
+        #expect(Set(scene.edges.prefix(3).flatMap { $0.sections.map(\.start) } + scene.edges.prefix(3).flatMap { $0.sections.map(\.end) }).count == 6, "side by side")
+        #expect(scene.edges.allSatisfy { $0.arrows == .forward })
+        let again = try source.scene { try Self.measure($0, $1) }
+        #expect(again == scene)
+    }
+
+    @Test func aNetworkKeepsLoopsGroupsAndTheDirectionOfItsLinks() throws {
+        func rows(_ context: String) -> String {
+            #"{"selector": "graphs/network/clustered-network", "data": [{"source": "a", "target": "b", "label": "über 北京 🚀"}, {"source": "b", "target": "a"}, {"source": "c", "target": "c"}], "context": {"nodes": [{"node": "c"}, {"node": "a", "group": "G"}, {"node": "b", "group": "G", "label": "Bé"}]\#(context)}}"#
+        }
+        let scene = try graph(rows("")).scene(measure: Self.measure)
+        #expect(scene.nodes.map(\.id) == ["c", "a", "b"], "the declared order")
+        #expect(scene.edges.map(\.arrows) == [.none, .none, .none] && scene.edges.allSatisfy { !$0.sections.isEmpty })
+        #expect(scene.edges[0].label?.text == "über 北京 🚀")
+        let group = try #require(scene.groups.first)
+        for node in scene.nodes { #expect(group.frame.contains(node.frame.center) == (node.value.group == "G")) }
+        #expect(try graph(rows(#", "directed": true"#)).scene(measure: Self.measure).edges.allSatisfy { $0.arrows == .forward })
+    }
+
+    @Test(arguments: ["down", "right"])
+    func writesTheLevels(direction: String) throws {
+        func scene(_ show: Bool) throws -> GraphScene {
+            try graph(#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "c"}, {"source": "b", "target": "c"}], "context": {"levels": ["A rather long name", "2"], "nodes": [{"node": "a", "level": "A rather long name"}, {"node": "b", "level": "A rather long name"}, {"node": "c", "level": "2"}]}, "parameters": {"direction": "\#(direction)", "showLevels": \#(show)}}"#)
+                .scene(measure: Self.measure)
+        }
+        #expect(try scene(false).groups.isEmpty)
+        let bands = try scene(true).groups, nodes = try scene(true).nodes
+        #expect(bands.map { $0.label?.text } == ["A rather long name", "2"])
+        #expect(!bands[0].frame.intersects(bands[1].frame))
+        for band in bands {
+            let name = try #require(band.label?.frame)
+            #expect(band.frame.contains(name.center) && !nodes.contains { $0.frame.intersects(name) })
+            for node in nodes { #expect(band.frame.contains(node.frame.center) == (node.value.group == band.id)) }
+        }
     }
 
     // MARK: - Drawing
@@ -246,7 +312,18 @@ struct NativeGraphicsTests {
         } catch DiagramError.invalidOptions {}
     }
 
-    @Test(arguments: GraphGraphicsSource.Layout.allCases, [DiagramAppearance.light, .dark])
+    @Test(arguments: specimens("graph-graphics"))
+    func drawsTheCatalogueGraph(id: String) async throws {
+        let request = try await project(id, "graph-graphics")
+        let artwork = try await DiagramRuntime.standard().render(request)
+        let page = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0))
+        for node in try GraphGraphicsSource(request).nodes {
+            #expect(page.string?.contains(node.label) == true && artwork.svg?.contains(node.label) == true, "\(node.label)")
+        }
+        Evidence.record("native \(id)", artwork)
+    }
+
+    @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree), [DiagramAppearance.light, .dark])
     func drawsEveryTreeLayout(layout: GraphGraphicsSource.Layout, appearance: DiagramAppearance) async throws {
         let source = #"{"selector": "\#(layout.rawValue)", "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}, {"node": "Tools", "parent": "Garden"}]}"#
         let registry = DiagramRegistry.standard()

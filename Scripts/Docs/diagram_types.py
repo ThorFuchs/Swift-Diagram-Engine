@@ -1,7 +1,7 @@
 """The diagram types of the documentation site: what each needs and who draws it.
 
 Everything comes from the resources of DiagramCatalog in the documented commit
-and from the contracts of Swift-Diagram-Catalog, the same files the package
+and from the names and contracts of Swift-Diagram-Catalog, the same files the package
 reads, so a page can't say more than the API does.
 """
 import json
@@ -32,7 +32,7 @@ def read(source):
         if entry.get('type'):
             examples.setdefault(entry['type'], []).append(entry['path'])
     models = []
-    for model in load('taxonomy.json')['models']:
+    for model in contracts.name(load('taxonomy.json')['models'], source):
         if model['classification'] != 'semantic-model':
             continue
         families = []

@@ -8924,6 +8924,12 @@
    "type": "trees/work-breakdown/work-breakdown"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/work-breakdown/work-breakdown"
+  },
+  {
    "engine": "mermaid",
    "examples": 4,
    "route": "recipe",
@@ -9074,6 +9080,12 @@
    "type": "graphs/network/circular-network"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/circular-network"
+  },
+  {
    "engine": "mermaid",
    "examples": 0,
    "route": "recipe",
@@ -9082,6 +9094,12 @@
   {
    "engine": "graphviz",
    "examples": 7,
+   "route": "recipe",
+   "type": "graphs/network/clustered-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
    "route": "recipe",
    "type": "graphs/network/clustered-network"
   },
@@ -9100,6 +9118,12 @@
   {
    "engine": "graphviz",
    "examples": 7,
+   "route": "recipe",
+   "type": "graphs/network/force-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
    "route": "recipe",
    "type": "graphs/network/force-network"
   },
@@ -9140,14 +9164,32 @@
    "type": "graphs/network/prepared-directed-network"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/prepared-directed-network"
+  },
+  {
    "engine": "graphviz",
    "examples": 2,
    "route": "recipe",
    "type": "graphs/network/radial-network"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/radial-network"
+  },
+  {
    "engine": "graphviz",
    "examples": 3,
+   "route": "recipe",
+   "type": "graphs/network/rank-constrained-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
    "route": "recipe",
    "type": "graphs/network/rank-constrained-network"
   },

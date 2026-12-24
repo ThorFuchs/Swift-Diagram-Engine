@@ -130,7 +130,14 @@ trees/hierarchy-layout/prepared-circle-packing	chart-graphics
 trees/hierarchy-layout/prepared-icicle	chart-graphics
 trees/hierarchy-layout/prepared-treemap	chart-graphics
 trees/tree/cluster-dendrogram	chart-graphics
+graphs/network/circular-network	graph-graphics
+graphs/network/clustered-network	graph-graphics
+graphs/network/force-network	graph-graphics
+graphs/network/prepared-directed-network	graph-graphics
+graphs/network/radial-network	graph-graphics
+graphs/network/rank-constrained-network	graph-graphics
 trees/mindmap/mindmap	graph-graphics
 trees/tree/indented-tree	graph-graphics
 trees/tree/radial-node-tree	graph-graphics
 trees/tree/tidy-tree	graph-graphics
+trees/work-breakdown/work-breakdown	graph-graphics

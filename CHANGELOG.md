@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Swift-Graph-Graphics draws prepared, circular, force, clustered, radial and
+  rank-constrained networks and work breakdowns from their documents.
+  `GraphGraphicsSource` has `links`, and its `Layout` has seven new cases: a
+  `switch` over all of them needs those.
+- Row labels in Observable Plot keep their room in every script. A name that would
+  take more than two thirds of the drawing is an error that says how wide the
+  drawing has to be; it was cut before.
+- The names and purposes of the types come from Swift-Diagram-Catalog, like their
+  contracts. This package holds no copy any more.
+
 ## 0.9.0 — 2026-12-25
 
 - **A new default look.** Themes now draw with rounded marks, small gaps, light

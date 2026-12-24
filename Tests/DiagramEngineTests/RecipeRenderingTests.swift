@@ -249,19 +249,24 @@ struct RecipeRenderingTests {
 
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
-    @Test func plotDrawsLongRowLabelsInFull() async throws {
-        let labels = ["München", "Hamburg", "Mecklenburg-Vorpommern"]
+    @Test(arguments: [
+        (["München", "Hamburg", "Mecklenburg-Vorpommern"], 640.0),
+        (["北海道札幌市中央区", "东京", "München"], 640),
+        (["北海道札幌市中央区", "東京"], 320),
+        (["Wie zufrieden sind Sie mit der Beratung im Laden?", "Ja"], 640),
+    ])
+    func plotDrawsLongRowLabelsInFull(labels: [String], width: Double) async throws {
         let projector = try projectorResult.get()
         let heatmap = try #require(projector.catalog.specimen("categorical-heatmap"))
         let bar = try #require(projector.catalog.specimen("horizontal-ranked-bar"))
         let inputs = [
             ProjectionInput(selector: heatmap.selector,
                             data: .array(labels.map { .object(["row": .string($0), "column": .string("Q"), "value": .number(4)]) }),
-                            context: heatmap.example.context, parameters: nil, theme: ["theme": "editorial"]),
+                            context: heatmap.example.context, parameters: .object(["width": .number(width)]), theme: ["theme": "editorial"]),
             ProjectionInput(selector: bar.selector,
                             data: .array(labels.map { .object(["category": .string($0), "value": .number(4)]) }),
                             context: .object(["unit": .string("h"), "categoryOrder": .array(labels.map(JSONValue.string))]),
-                            parameters: nil, theme: ["theme": "editorial"]),
+                            parameters: .object(["width": .number(width)]), theme: ["theme": "editorial"]),
         ]
         let runtime = DiagramRuntime.standard()
         for input in inputs {
