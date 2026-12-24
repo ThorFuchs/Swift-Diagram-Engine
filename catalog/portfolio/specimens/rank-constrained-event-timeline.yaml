@@ -3,98 +3,10 @@ id: rank-constrained-event-timeline
 group: indexed-series
 family: timeline
 name: Rank Constrained Event Timeline
-status: draft
-semantics:
-  purpose: Show which event led to which, along ordered periods.
-  relations:
-  - One row is one event.
-  - The events of one period stand side by side.
-  - Their distance has no meaning.
-  recommendWhen:
-  - Events depend on each other across several periods.
-  avoidWhen:
-  - Events have no links; use an ordered timeline.
 input:
   sourceShape: List<Record> with declared links
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 300
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - event
-      - period
-      properties:
-        event:
-          type: string
-          minLength: 1
-          description: What happened.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        period:
-          type: string
-          minLength: 1
-          description: When it happened.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      periods:
-        type: array
-        minItems: 1
-        uniqueItems: true
-        items:
-          type: string
-          minLength: 1
-        description: The periods in their order. Without it, they appear in the order of the rows.
-        maxItems: 64
-      links:
-        type: array
-        maxItems: 512
-        description: Which event led to which.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - source
-          - target
-          properties:
-            source:
-              type: string
-              minLength: 1
-              description: The earlier event.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            target:
-              type: string
-              minLength: 1
-              description: The later one.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-  constraints:
-  - Each event appears once.
-  - periods lists every period of the rows.
-  - Links name events of the rows and appear once.
-  - No link leads back to an earlier period.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: down
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: indexed-series
@@ -112,42 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - event: First preview
-    period: '2023'
-  - event: Plugins
-    period: '2023'
-  - event: Stable version
-    period: '2024'
-  - event: Language server
-    period: '2024'
-  - event: Themes
-    period: '2025'
-  - event: Tablet app
-    period: '2025'
-  - event: New core
-    period: '2026'
-  context:
-    periods:
-    - '2023'
-    - '2024'
-    - '2025'
-    - '2026'
-    links:
-    - source: First preview
-      target: Plugins
-    - source: Plugins
-      target: Stable version
-    - source: Plugins
-      target: Language server
-    - source: Stable version
-      target: Themes
-    - source: Themes
-      target: Tablet app
-    - source: Themes
-      target: New core
-    - source: Language server
-      target: New core
-  parameters: {}
   notes:
   - Illustrative releases.

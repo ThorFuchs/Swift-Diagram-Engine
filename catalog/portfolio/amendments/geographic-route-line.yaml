@@ -1,0 +1,14 @@
+id: geographic-route-line
+input:
+  sourceShape: Place-associated List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const points=data.slice().sort((a,b)=>a.route.localeCompare(b.route)||a.order-b.order);
+
+    Plot.plot({projection:{type:"equal-earth"},marks:[Plot.sphere(),Plot.line(points,{x:"lon",y:"lat",z:"route",stroke:"route"}),Plot.dot(points,{x:"lon",y:"lat",fill:"route",r:3})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative routes between real towns; the outline is simplified.

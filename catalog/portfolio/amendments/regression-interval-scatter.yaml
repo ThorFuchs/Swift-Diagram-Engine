@@ -1,0 +1,12 @@
+id: regression-interval-scatter
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'Plot.plot({marks: [Plot.dot(data,{x:"x",y:"y",fill:"#648998"}),Plot.linearRegressionY(data,{x:"x",y:"y",ci:0.95,stroke:"#21697e"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

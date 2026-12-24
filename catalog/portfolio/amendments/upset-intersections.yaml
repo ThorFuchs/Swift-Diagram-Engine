@@ -1,0 +1,18 @@
+id: upset-intersections
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const order=[...new Set(data.map(d=>d.intersection))], counts=Array.from(new Map(data.map(d=>[d.intersection,d])).values());
+
+    const upper=Plot.plot({width:480,height:180,marginLeft:80,marginRight:20,x:{domain:order,axis:null},marks:[Plot.barY(counts,{x:"intersection",y:"count",fill:"#54879d"})]});
+
+    const lower=Plot.plot({width:480,height:180,marginLeft:80,marginRight:20,x:{domain:order},marks:[Plot.dot(data,{x:"intersection",y:"set",fill:d=>d.included?"#214f64":"#d8dee1",r:5})]});
+
+    const composite=document.createElement("div");composite.append(upper,lower);'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

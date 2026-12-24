@@ -3,111 +3,10 @@ id: composition.range-card
 group: composition
 family: scalar
 name: Range Card
-status: draft
-semantics:
-  purpose: Show an interval on a scale.
-  relations:
-  - The one row is one interval.
-  recommendWhen:
-  - A usual or allowed range is explained.
-  avoidWhen:
-  - Several intervals are compared; use an interval chart.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - title
-      - lower
-      - upper
-      properties:
-        title:
-          type: string
-          description: What the interval is.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        lower:
-          type: number
-          description: Where the interval starts.
-        upper:
-          type: number
-          description: Where it ends.
-        reference:
-          type: number
-          description: A value to compare with, such as today.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - minimum
-    - maximum
-    properties:
-      minimum:
-        type: number
-        description: Where the scale starts.
-      maximum:
-        type: number
-        description: Where the scale ends.
-      unit:
-        type: string
-        description: The unit, written behind the number.
-        minLength: 1
-        maxLength: 40
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - The scale and the interval end above their start.
-  - The interval and the reference are on the scale.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points. The height follows from the content.
-        minimum: 200
-        maximum: 4096
-        default: 320
-      variant:
-        type: string
-        description: How the card stands out from the page.
-        enum:
-        - plain
-        - outlined
-        - filled
-        default: outlined
-      numberFormat:
-        type: string
-        description: How numbers are written.
-        enum:
-        - decimal
-        - integer
-        - scientific
-        default: decimal
-      locale:
-        type: string
-        description: The language whose separators and words the numbers use.
-        enum:
-        - en
-        - de
-        - fr
-        - es
-        - it
-        - nl
-        - pt
-        default: en
-      showReference:
-        type: boolean
-        description: Mark the reference.
-        default: true
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: composition
@@ -126,15 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - title: Comfortable room temperature
-    lower: 19
-    upper: 23
-    reference: 21.5
-  context:
-    minimum: 10
-    maximum: 35
-    unit: °C
-  parameters: {}
   notes:
   - Illustrative facts.

@@ -3,67 +3,10 @@ id: text-scatter
 group: multivariate-observations
 family: scatter
 name: Text Scatterplot
-status: draft
-semantics:
-  purpose: Place names by two measures.
-  relations:
-  - One row is one name.
-  - A name stays at its place, even when it touches another.
-  recommendWhen:
-  - The names matter more than the exact places.
-  avoidWhen:
-  - There are many names; use points.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - label
-      - x
-      - y
-      properties:
-        label:
-          type: string
-          description: The name, written at its place.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        x:
-          type: number
-          description: The horizontal position.
-        y:
-          type: number
-          description: The vertical position.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - axisUnits
-    properties:
-      axisUnits:
-        type: array
-        description: What x and what y measure, each with its unit.
-        minItems: 2
-        maxItems: 2
-        items:
-          type: string
-          description: The title of one axis.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints: []
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: multivariate-observations
@@ -82,29 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - label: Hare
-    x: 4
-    y: 70
-  - label: Fox
-    x: 6
-    y: 50
-  - label: Deer
-    x: 30
-    y: 76
-  - label: Wolf
-    x: 45
-    y: 60
-  - label: Horse
-    x: 62
-    y: 71
-  - label: Bear
-    x: 70
-    y: 48
-  context:
-    axisUnits:
-    - weight as a rank
-    - top speed in km/h
-  parameters: {}
   notes:
   - Illustrative values.

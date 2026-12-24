@@ -1,0 +1,14 @@
+id: geographic-valued-route
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const sorted=data.slice().sort((a,b)=>a.route.localeCompare(b.route)||a.order-b.order);
+
+    Plot.plot({projection:"equal-earth",color:{legend:true},marks:[Plot.graticule(),Plot.line(sorted,{x:"lon",y:"lat",z:"route",stroke:"value",strokeWidth:3}),Plot.dot(sorted,{x:"lon",y:"lat",r:2})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values between real towns; the outline is simplified.

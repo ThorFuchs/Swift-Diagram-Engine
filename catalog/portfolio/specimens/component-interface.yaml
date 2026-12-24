@@ -3,100 +3,10 @@ id: component-interface
 group: graphs
 family: component-diagram
 name: Component Interface
-status: draft
-semantics:
-  purpose: Show which component offers an interface and which needs it.
-  relations:
-  - One row says that a component provides or requires an interface.
-  recommendWhen:
-  - Parts are to be exchangeable behind interfaces.
-  avoidWhen:
-  - The members of classes matter; use a class diagram.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 500
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - component
-      - interface
-      - role
-      properties:
-        component:
-          type: string
-          minLength: 1
-          description: The component.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        interface:
-          type: string
-          minLength: 1
-          description: The interface.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        role:
-          type: string
-          enum:
-          - provides
-          - requires
-          description: Whether the component provides or requires the interface.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      components:
-        type: array
-        maxItems: 512
-        description: What the components are. Only those with a kind or a package of their own have to
-          be listed.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - component
-          properties:
-            component:
-              type: string
-              minLength: 1
-              description: The component, as the rows name it.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            kind:
-              type: string
-              enum:
-              - component
-              - database
-              - queue
-              description: component if left out.
-            package:
-              type: string
-              minLength: 1
-              description: The package it belongs to.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-  constraints:
-  - A component either provides or requires an interface, once.
-  - components lists a component once, and only ones of the rows.
-  - Every required interface is provided by a component.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: right
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -115,36 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - component: Recipe service
-    interface: Recipes
-    role: provides
-  - component: Search service
-    interface: Search
-    role: provides
-  - component: Recipe store
-    interface: Storage
-    role: provides
-  - component: App
-    interface: Recipes
-    role: requires
-  - component: App
-    interface: Search
-    role: requires
-  - component: Recipe service
-    interface: Storage
-    role: requires
-  - component: Search service
-    interface: Storage
-    role: requires
-  context:
-    components:
-    - component: Recipe service
-      package: Services
-    - component: Search service
-      package: Services
-    - component: Recipe store
-      kind: database
-  parameters: {}
   notes:
   - Illustrative components.

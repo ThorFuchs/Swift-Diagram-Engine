@@ -1,0 +1,21 @@
+id: raincloud-distribution
+input:
+  sourceShape: One quantitative sample distribution with prepared density grid and explicit summary; normalized
+    mixed records with separate sample, density and summary roles.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: "const density=data.filter(d=>d.kind===\"density\").sort((a,b)=>a.x-b.x);\nconst summary=data.filter(d=>d.kind===\"\
+    summary\");\nconst samples=data.filter(d=>d.kind===\"sample\").map((d,i)=>({...d,lane:-.39-.075*(i%2)}));\n\
+    Plot.plot({width:560,height:290,x:{label:\"Measurement\"},y:{axis:null,domain:[-.6,.6]},marks:[\n\
+    \  Plot.ruleY([0],{stroke:\"#aaa\"}),\n  Plot.areaY(density,{x:\"x\",y:\"density\",fill:\"#5b91ae\"\
+    ,fillOpacity:.6}),\n  Plot.line(density,{x:\"x\",y:\"density\",stroke:\"#386a8d\"}),\n  Plot.ruleY(summary,{y:-.22,x1:\"\
+    q1\",x2:\"q3\",strokeWidth:6,stroke:\"#45576c\"}),\n  Plot.dot(summary,{x:\"median\",y:-.22,r:4,fill:\"\
+    white\",stroke:\"#45576c\"}),\n  Plot.dot(samples,{x:\"value\",y:\"lane\",r:4,fill:\"#386a8d\",tip:true}),\n\
+    \  Plot.text([{x:-2,y:.53,label:\"Density (prepared)\"},{x:-2,y:-.22,label:\"IQR\"},{x:-2,y:-.51,label:\"\
+    Samples\"}],{x:\"x\",y:\"y\",text:\"label\",textAnchor:\"start\"})\n]});"
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

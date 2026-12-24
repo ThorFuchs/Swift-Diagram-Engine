@@ -3,99 +3,10 @@ id: state-transition
 group: graphs
 family: state-machine
 name: State Transition
-status: draft
-semantics:
-  purpose: Show the states of a thing and what moves it from one to another.
-  relations:
-  - One row is one transition.
-  - The machine starts in the initial state and may end in a final one.
-  recommendWhen:
-  - Something is always in exactly one state.
-  avoidWhen:
-  - Steps are done by people one after the other; use a control flow.
 input:
   sourceShape: Graph (links as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 2000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - source
-      - target
-      properties:
-        source:
-          type: string
-          minLength: 1
-          description: The state before.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        target:
-          type: string
-          minLength: 1
-          description: The state after.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        event:
-          type: string
-          minLength: 1
-          description: What triggers the transition.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        guard:
-          type: string
-          minLength: 1
-          description: The condition under which it happens.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        action:
-          type: string
-          minLength: 1
-          description: What is done on the way.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - initial
-    properties:
-      initial:
-        type: string
-        minLength: 1
-        description: The state it starts in.
-        maxLength: 200
-        pattern: ^[^\r\n]+$
-      final:
-        type: array
-        minItems: 1
-        uniqueItems: true
-        items:
-          type: string
-          minLength: 1
-        description: States in which it ends.
-        maxItems: 64
-  constraints:
-  - initial and final name states of the rows.
-  - No transition leaves a final state.
-  - One state, event and guard lead to one transition.
-  - Every state can be reached from the initial one.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: down
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -113,25 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - source: Draft
-    target: In review
-    event: submit
-  - source: In review
-    target: Draft
-    event: request changes
-  - source: In review
-    target: Published
-    event: approve
-    guard: two reviewers
-    action: notify authors
-  - source: Published
-    target: Archived
-    event: withdraw
-  context:
-    initial: Draft
-    final:
-    - Archived
-  parameters: {}
   notes:
   - Illustrative life cycle of an article.

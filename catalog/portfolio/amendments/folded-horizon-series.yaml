@@ -1,0 +1,16 @@
+id: folded-horizon-series
+input:
+  sourceShape: Ordered List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const W=3, K=3;
+
+    const layers=data.flatMap(d=>Array.from({length:K},(_,k)=>({x:d.x,k,positive:Math.min(W,Math.max(0,d.value-k*W)),negative:Math.min(W,Math.max(0,-d.value-k*W))})));
+
+    Plot.plot({y:{domain:[0,W],axis:null},marks:Array.from({length:K},(_,k)=>[Plot.areaY(layers.filter(d=>d.k===k),{x:"x",y:"positive",fill:["#a8dadc","#5799a3","#206071"][k]}),Plot.areaY(layers.filter(d=>d.k===k),{x:"x",y:"negative",fill:["#f2c5bd","#cf8174","#9d4541"][k]})]).flat()})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

@@ -25,7 +25,7 @@ Start from [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams/blob/8a7
 | Product | Responsibility | Keep outside |
 |---|---|---|
 | [Diagrams](https://github.com/ThorFuchs/Swift-Diagrams/blob/8a766534ba3a009bad378cebc789ea5b3deeacd0/Sources/Diagrams/Diagrams.swift) | Lightweight access to [DiagramKit requests](https://github.com/ThorFuchs/Swift-DiagramKit/blob/7ea94f9776be2a2f4d5bfcfc119bc9c83c0b0b75/Sources/DiagramKit/DiagramRequest.swift), [artwork](https://github.com/ThorFuchs/Swift-DiagramKit/blob/7ea94f9776be2a2f4d5bfcfc119bc9c83c0b0b75/Sources/DiagramKit/DiagramArtwork.swift) and [registry](https://github.com/ThorFuchs/Swift-DiagramKit/blob/7ea94f9776be2a2f4d5bfcfc119bc9c83c0b0b75/Sources/DiagramKit/DiagramRegistry.swift) | Catalog data, Liquid and backend registration |
-| DiagramCatalog | Families, selectors, schemas, specimens and validation rules | Renderer implementations and application state |
+| DiagramCatalog | Families, selectors, specimens and validation rules. The schemas come from [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog) | Renderer implementations and application state |
 | [DiagramProjection](https://github.com/ThorFuchs/Swift-Diagrams/blob/8a766534ba3a009bad378cebc789ea5b3deeacd0/Sources/DiagramProjection/Projector.swift) | Map valid input, parameters and semantic styles to a renderer request using a recipe | Rendering, file IO and document-specific behavior |
 | [DiagramEngines](https://github.com/ThorFuchs/Swift-Diagrams/blob/8a766534ba3a009bad378cebc789ea5b3deeacd0/Sources/DiagramEngines/StandardEngines.swift) | Adapters and explicit registrations for the linked backends | Grammar ownership and UI navigation |
 

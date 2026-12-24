@@ -1,0 +1,12 @@
+id: proportional-symbol-map
+input:
+  sourceShape: Place-associated List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: Plot.plot({projection:{type:"equal-earth"},r:{type:"sqrt",domain:[0,16]},marks:[Plot.sphere(),Plot.dot(data,{x:"lon",y:"lat",r:"magnitude",fill:"#28849b",fillOpacity:.65})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values; the outline is simplified.

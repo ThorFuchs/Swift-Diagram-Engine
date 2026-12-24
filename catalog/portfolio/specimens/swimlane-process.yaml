@@ -3,109 +3,10 @@ id: swimlane-process
 group: graphs
 family: workflow
 name: Swimlane Process
-status: draft
-semantics:
-  purpose: Show the steps of a process and who does them.
-  relations:
-  - One row is one way from a step to the next.
-  - Each step is in the lane of whoever does it.
-  recommendWhen:
-  - Work is handed over between people or systems.
-  avoidWhen:
-  - Only the order of messages matters; use a sequence.
 input:
   sourceShape: Graph (links as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - source
-      - target
-      properties:
-        source:
-          type: string
-          minLength: 1
-          description: The step the way starts at.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        target:
-          type: string
-          minLength: 1
-          description: The step it leads to.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        label:
-          type: string
-          minLength: 1
-          description: When the way is taken, such as yes or no.
-          maxLength: 500
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - nodes
-    properties:
-      nodes:
-        type: array
-        maxItems: 512
-        description: Every step with its lane. The lanes follow the order in which they appear here.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - node
-          - lane
-          properties:
-            node:
-              type: string
-              minLength: 1
-              description: The step, as the rows name it.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            lane:
-              type: string
-              minLength: 1
-              description: Who does it.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            label:
-              type: string
-              minLength: 1
-              description: The text in the drawing; without it, the name.
-              maxLength: 500
-            kind:
-              type: string
-              enum:
-              - start
-              - end
-              - step
-              - decision
-              - data
-              description: The role of the step; step if left out.
-        minItems: 1
-  constraints:
-  - Each way appears once.
-  - nodes lists each step once, and every source and target.
-  - No way leads into a start or out of an end.
-  - A decision has at least two ways out, each with its own label.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: right
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -123,42 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - source: Bring a lamp
-    target: Register
-  - source: Register
-    target: Find the fault
-  - source: Find the fault
-    target: Parts needed?
-  - source: Parts needed?
-    target: Order parts
-    label: 'yes'
-  - source: Parts needed?
-    target: Repair
-    label: 'no'
-  - source: Order parts
-    target: Repair
-  - source: Repair
-    target: Take it home
-  context:
-    nodes:
-    - node: Bring a lamp
-      lane: Visitor
-      kind: start
-    - node: Register
-      lane: Host
-    - node: Find the fault
-      lane: Fixer
-    - node: Parts needed?
-      lane: Fixer
-      kind: decision
-    - node: Order parts
-      lane: Host
-    - node: Repair
-      lane: Fixer
-    - node: Take it home
-      lane: Visitor
-      kind: end
-  parameters: {}
   notes:
   - Illustrative repair café.

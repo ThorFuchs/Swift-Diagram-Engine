@@ -3,59 +3,10 @@ id: ordered-event-timeline
 group: indexed-series
 family: timeline
 name: Ordered Event Timeline
-status: draft
-semantics:
-  purpose: Show what happened in which period, in order.
-  relations:
-  - One row is one event.
-  - The periods follow the order of the rows; their distance has no meaning.
-  recommendWhen:
-  - A story or a history is told.
-  avoidWhen:
-  - The distance in time matters; use a time axis.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 200
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - period
-      - event
-      properties:
-        period:
-          type: string
-          minLength: 1
-          description: When it happened, such as 1998 or Morning.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        event:
-          type: string
-          minLength: 1
-          description: What happened.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        section:
-          type: string
-          minLength: 1
-          description: The larger part the period belongs to.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-  constraints:
-  - The events of a period follow one another.
-  - The periods of a section follow one another.
-  - A period has each event once.
-  - Either every event has a section or none has.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: indexed-series
@@ -73,25 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - section: Founding
-    period: '1998'
-    event: Club meets in a garage
-  - section: Founding
-    period: '2003'
-    event: Land donated
-  - section: Founding
-    period: '2003'
-    event: First concert
-  - section: Building
-    period: '2006'
-    event: Dome built
-  - section: Building
-    period: '2008'
-    event: Telescope installed
-  - section: Growing
-    period: '2014'
-    event: School programme
-  parameters: {}
   notes:
   - Illustrative observatory.

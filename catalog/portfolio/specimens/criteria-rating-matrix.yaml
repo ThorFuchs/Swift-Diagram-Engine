@@ -3,108 +3,10 @@ id: criteria-rating-matrix
 group: indexed-grids
 family: assessment-matrix
 name: Criteria rating matrix
-status: draft
-semantics:
-  purpose: Compare options by their rating on several criteria, all on one ordered scale.
-  relations:
-  - A cell is one item on one criterion; a missing one was not assessed, which is not the lowest rating.
-  - Ratings are ordered steps. Their distances are unknown, so they are neither added nor averaged.
-  recommendWhen:
-  - Several options are judged on the same criteria with a few named steps.
-  avoidWhen:
-  - The cells hold measured numbers.
-  - The criteria use different scales.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    items:
-      additionalProperties: false
-      properties:
-        criterion:
-          description: What it is assessed on.
-          minLength: 1
-          type: string
-        item:
-          description: What is assessed.
-          minLength: 1
-          type: string
-        rating:
-          description: A step of the rating scale.
-          minLength: 1
-          type: string
-      required:
-      - item
-      - criterion
-      - rating
-      type: object
-    minItems: 1
-    type: array
-  contextSchema:
-    additionalProperties: false
-    properties:
-      criterionOrder:
-        description: Criteria in the order of the columns.
-        items:
-          minLength: 1
-          type: string
-        minItems: 1
-        type: array
-        uniqueItems: true
-      itemOrder:
-        description: Items in the order of the rows.
-        items:
-          minLength: 1
-          type: string
-        minItems: 1
-        type: array
-        uniqueItems: true
-      ratingScale:
-        description: The steps of the scale, from lowest to highest.
-        items:
-          minLength: 1
-          type: string
-        minItems: 2
-        type: array
-        uniqueItems: true
-    required:
-    - itemOrder
-    - criterionOrder
-    - ratingScale
-    type: object
-  constraints:
-  - At most one rating per pair of item and criterion.
-  - itemOrder, criterionOrder and ratingScale list every item, criterion and rating of the rows.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: None; the ratings are judgements made beforehand. No total is calculated.
 parameters:
-  schema:
-    additionalProperties: false
-    properties:
-      height:
-        default: 360
-        description: Outer height in pixels.
-        maximum: 8192
-        minimum: 1
-        type: integer
-      showLegend:
-        default: true
-        description: Explain the circles. The other symbols carry the name of the step.
-        type: boolean
-      symbol:
-        default: filled-circle
-        description: 'How a step is drawn: as a circle that fills up, as a traffic light or as its name.'
-        enum:
-        - filled-circle
-        - traffic-light
-        - text
-        type: string
-      width:
-        default: 640
-        description: Outer width in pixels.
-        maximum: 8192
-        minimum: 1
-        type: integer
-    type: object
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: indexed-grids
@@ -123,46 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - item: Rail
-    criterion: Travel time
-    rating: partly
-  - item: Rail
-    criterion: Emissions
-    rating: fully
-  - item: Rail
-    criterion: Luggage
-    rating: mostly
-  - item: Car
-    criterion: Travel time
-    rating: mostly
-  - item: Car
-    criterion: Emissions
-    rating: not
-  - item: Car
-    criterion: Luggage
-    rating: fully
-  - item: Coach
-    criterion: Travel time
-    rating: not
-  - item: Coach
-    criterion: Emissions
-    rating: mostly
-  context:
-    itemOrder:
-    - Rail
-    - Car
-    - Coach
-    criterionOrder:
-    - Travel time
-    - Emissions
-    - Luggage
-    ratingScale:
-    - not
-    - partly
-    - mostly
-    - fully
-  parameters:
-    symbol: filled-circle
   notes:
   - Illustrative values.

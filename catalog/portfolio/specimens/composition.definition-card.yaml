@@ -3,81 +3,10 @@ id: composition.definition-card
 group: composition
 family: text
 name: Definition Card
-status: draft
-semantics:
-  purpose: Explain one term.
-  relations:
-  - The one row is one term.
-  recommendWhen:
-  - Readers need a word before they go on.
-  avoidWhen:
-  - Many terms are explained; use a table.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - term
-      - definition
-      properties:
-        term:
-          type: string
-          description: The term.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        definition:
-          type: string
-          description: What it means.
-          minLength: 1
-          maxLength: 2000
-          pattern: \S
-        context:
-          type: string
-          description: Where it has this meaning.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties: {}
-  constraints: []
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points. The height follows from the content.
-        minimum: 200
-        maximum: 4096
-        default: 320
-      variant:
-        type: string
-        description: How the card stands out from the page.
-        enum:
-        - plain
-        - outlined
-        - filled
-        default: outlined
-      alignment:
-        type: string
-        description: Which edge the text starts at.
-        enum:
-        - leading
-        - center
-        - trailing
-        default: leading
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: composition
@@ -95,11 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - term: Isochrone
-    definition: A line through all places that can be reached in the same time.
-    context: Transport planning
-  context: {}
-  parameters: {}
   notes:
   - Illustrative facts.

@@ -3,101 +3,10 @@ id: typed-data-table
 group: indexed-grids
 family: indexed-table
 name: Typed Data Table
-status: draft
-semantics:
-  purpose: Show records as a table in which every column is written as what it is.
-  relations:
-  - One row is one line of the table.
-  - Numbers stand to the right, so that their digits can be compared.
-  recommendWhen:
-  - Exact values are looked up.
-  avoidWhen:
-  - A pattern is to be seen; use a heatmap or lines.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 60
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - cells
-      properties:
-        cells:
-          type: array
-          description: The cells of the row, one for each column; null is an empty cell.
-          items:
-            type:
-            - string
-            - number
-            - boolean
-            - 'null'
-            maxLength: 200
-          minItems: 1
-          maxItems: 12
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - columns
-    properties:
-      columns:
-        type: array
-        description: The columns from left to right.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - name
-          - type
-          properties:
-            name:
-              type: string
-              description: The heading.
-              minLength: 1
-              maxLength: 200
-              pattern: ^[^\r\n]*\S[^\r\n]*$
-            type:
-              type: string
-              description: What the column holds.
-              enum:
-              - text
-              - number
-              - percent
-              - flag
-            decimals:
-              type: integer
-              description: Digits after the point; without it, a number is written as it is.
-              minimum: 0
-              maximum: 6
-        minItems: 1
-        maxItems: 12
-  constraints:
-  - A column occurs once.
-  - A row has a cell for each column.
-  - 'A cell is what its column holds: text, a number, or true or false; a percentage is a share, so 0.25
-    is 25 %.'
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The drawing rounds numbers to the declared digits.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points.
-        minimum: 1
-        maximum: 8192
-        default: 640
-      height:
-        type: integer
-        description: Outer height in points.
-        minimum: 1
-        maximum: 8192
-        default: 360
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: indexed-grids
@@ -114,52 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - cells:
-    - Apples
-    - 1.8
-    - 3.49
-    - 0.12
-    - true
-  - cells:
-    - Bread
-    - 0.75
-    - 4.2
-    - -0.03
-    - true
-  - cells:
-    - Coffee
-    - 0.5
-    - 12.99
-    - 0.271
-    - false
-  - cells:
-    - Olive oil
-    - 1
-    - 9.5
-    - null
-    - true
-  - cells:
-    - Rice
-    - 2.25
-    - 3.1
-    - 0
-    - false
-  context:
-    columns:
-    - name: Item
-      type: text
-    - name: Kilograms
-      type: number
-      decimals: 2
-    - name: Euro
-      type: number
-      decimals: 2
-    - name: Change
-      type: percent
-      decimals: 1
-    - name: In stock
-      type: flag
-  parameters: {}
   notes:
   - Illustrative prices.

@@ -29,16 +29,23 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # taxonomy.yaml (new model groups), profiles.tsv and families.tsv (X06
 # columns), engines.yaml (engine entries, updates of an engine's state and
 # exclusion amendments), specimens/*.yaml (specimens that carry their own
-# `binding`) and contracts/*.yaml (parts that replace those of a specimen in
+# `binding`) and amendments/*.yaml (parts that replace those of a specimen in
 # SPECIMENS, whose files stay as the X04 census recorded them). `extensions` in taxonomy.yaml adds families and profiles to a
 # model that already exists, also to one of X06, whose own files stay unchanged.
 OVERLAYS = [ROOT / "catalog/typography-w1", ROOT / "catalog/portfolio"]
-CONTRACT_PARTS = {"semantics", "input", "parameters", "example"}
-# What the data fields and parameters of every specimen mean (README there).
-INPUT_ROLES = ROOT / "catalog/input-roles"
-KINDS = {"dimension", "measure", "geometry", "layout", "asset", "color"}
-SCALES = {"nominal", "ordinal", "quantitative", "temporal"}
-SECTIONS = {"projection", "presentation"}
+AMENDED_PARTS = {"input", "parameters", "example"}
+# A type's contract is written in Swift-Diagram-Catalog. `Catalog.bundled()` joins
+# it at run time, so none of these members goes into specimens.json. The waves
+# X04 and W1 keep the contracts they recorded; they are history and not read.
+CONTRACT = {
+    "status": None, "semantics": None,
+    "input": {"dataSchema", "contextSchema", "constraints", "derivationBoundary", "roles"},
+    "parameters": {"schema", "options", "presentation"},
+    "example": {"data", "context", "parameters"},
+}
+# The conditions that SemanticRules can't check (README there).
+JUDGEMENTS = ROOT / "catalog/judgements/judgements.tsv"
+RECORDED = [SPECIMENS, ROOT / "catalog/typography-w1/specimens"]
 
 # Which type each gallery example shows, and what draws a type.
 EXAMPLE_TYPES = ROOT / "catalog/examples/example-types.tsv"
@@ -234,6 +241,24 @@ def build_engines() -> dict:
     }
 
 
+def without_contract(record: dict, path: Path) -> dict:
+    """The record without the members that Swift-Diagram-Catalog defines. Only
+    the recorded waves may still hold some."""
+    kept, found = {}, []
+    for name, value in record.items():
+        if name not in CONTRACT:
+            kept[name] = value
+        elif CONTRACT[name] is None:
+            found.append(name)
+        else:
+            found += [f"{name}.{key}" for key in sorted(CONTRACT[name] & value.keys())]
+            if rest := {key: item for key, item in value.items() if key not in CONTRACT[name]}:
+                kept[name] = rest
+    if found and not any(path.is_relative_to(folder) for folder in RECORDED):
+        raise SystemExit(f"{path}: {', '.join(found)}: a contract belongs in Swift-Diagram-Catalog")
+    return kept
+
+
 def build_specimens(taxonomy: dict) -> dict:
     bare: dict[str, list[str]] = {}
     for model in taxonomy["models"]:
@@ -244,7 +269,7 @@ def build_specimens(taxonomy: dict) -> dict:
 
     specimens = []
     for path in sorted(SPECIMENS.rglob("*.yaml")):
-        record = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
+        record = without_contract(plain(yaml.safe_load(path.read_text(encoding="utf-8"))), path)
         binding = bindings.get(record["id"])
         if binding is None:
             raise SystemExit(f"{path}: no R3A.1 binding")
@@ -266,15 +291,18 @@ def build_specimens(taxonomy: dict) -> dict:
         specimens.append(record)
     known = {record["id"]: record for record in specimens}
     for overlay in OVERLAYS:
-        for path in sorted((overlay / "contracts").glob("*.yaml")):
-            contract = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
-            record = known.get(contract.pop("id"))
-            if record is None or not contract or not contract.keys() <= CONTRACT_PARTS:
-                raise SystemExit(f"{path}: needs the id of a specimen and some of {sorted(CONTRACT_PARTS)}")
-            record.update(contract)
+        for path in sorted((overlay / "amendments").glob("*.yaml")):
+            amendment = without_contract(plain(yaml.safe_load(path.read_text(encoding="utf-8"))), path)
+            record = known.get(amendment.pop("id"))
+            if record is None or not amendment or not amendment.keys() <= AMENDED_PARTS:
+                raise SystemExit(f"{path}: needs the id of a specimen and some of {sorted(AMENDED_PARTS)}")
+            record.update(amendment)
+            # The binding of X04 describes the rows that the contract replaced;
+            # `Catalog.bundled()` reads the required columns from the contract.
+            del record["binding"]["requiredRoles"]
             record["sourcePath"] = path.relative_to(ROOT).as_posix()
         for path in sorted((overlay / "specimens").glob("*.yaml")):
-            record = plain(yaml.safe_load(path.read_text(encoding="utf-8")))
+            record = without_contract(plain(yaml.safe_load(path.read_text(encoding="utf-8"))), path)
             # A profile id with two placements needs a selector and a specimen id of its own.
             selector = record.pop("selector", None)
             candidates = [c for c in bare.get((selector or record["id"]).split("/")[-1], []) if selector in (None, c)]
@@ -285,7 +313,7 @@ def build_specimens(taxonomy: dict) -> dict:
             record["selector"] = candidates[0]
             record["sourcePath"] = path.relative_to(ROOT).as_posix()
             specimens.append(record)
-    add_input_roles(specimens)
+    add_judgements(specimens)
     return {"source": "catalog/specimens", "specimens": specimens}
 
 
@@ -392,86 +420,18 @@ def coverage_page(taxonomy: dict, specimens: dict, engines: dict, realized: dict
     return "\n".join(lines + body) + "\n"
 
 
-def schema_members(schema: dict) -> tuple[dict[str, dict], set[str]]:
-    """The members of a schema's records (or of its one object) and the names
-    every record must have. Several record shapes are read as their union."""
-    record = schema.get("items", schema)
-    shapes = record.get("oneOf") or record.get("anyOf") or [record]
-    fields: dict[str, dict] = {}
-    for shape in shapes:
-        for name, field in shape.get("properties", {}).items():
-            fields.setdefault(name, field)
-    required = set.intersection(*(set(shape.get("required", [])) for shape in shapes))
-    return fields, required
-
-
-def add_input_roles(specimens: list[dict]) -> None:
-    """Join catalog/input-roles into the specimens, completely or not at all."""
-    roles: dict[str, dict[str, dict]] = {}
-    for row in tsv(INPUT_ROLES / "roles.tsv"):
-        if row["role"] in roles.setdefault(row["specimen"], {}):
-            raise SystemExit(f"roles.tsv: {row['specimen']}.{row['role']} appears twice")
-        if row["kind"] not in KINDS or (row["scale"] and row["scale"] not in SCALES):
-            raise SystemExit(f"roles.tsv: {row['specimen']}.{row['role']}: {row['kind']}/{row['scale']}")
-        roles[row["specimen"]][row["role"]] = row
-    sections: dict[str, dict] = {}
-    for row in tsv(INPUT_ROLES / "parameters.tsv"):
-        if row["section"] not in SECTIONS or row["parameter"] in sections:
-            raise SystemExit(f"parameters.tsv: {row['parameter']}")
-        sections[row["parameter"]] = row
+def add_judgements(specimens: list[dict]) -> None:
     judgements: dict[str, list[str]] = {}
-    for row in tsv(INPUT_ROLES / "judgements.tsv"):
+    for row in tsv(JUDGEMENTS):
         listed = judgements.setdefault(row["specimen"], [])
         if not row["statement"] or row["statement"] in listed:
             raise SystemExit(f"judgements.tsv: {row['specimen']}: empty or repeated statement")
         listed.append(row["statement"])
-    used: set[str] = set()
     for record in specimens:
-        name = record["id"]
-        if name in judgements:
-            record["input"]["judgements"] = judgements.pop(name)
-        fields, required = schema_members(record["input"]["dataSchema"])
-        rows = roles.pop(name, {})
-        if set(rows) != set(fields):
-            raise SystemExit(f"roles.tsv: {name}: fields differ: {sorted(set(rows) ^ set(fields))}")
-        context = (record["input"].get("contextSchema") or {}).get("properties", {})
-        entries = []
-        for field, row in sorted(rows.items()):
-            for column in ("unit", "order"):
-                if row[column] and row[column] not in context:
-                    raise SystemExit(f"roles.tsv: {name}.{field}: no context member {row[column]}")
-            if row["order"] and context[row["order"]].get("type") != "array":
-                raise SystemExit(f"roles.tsv: {name}.{field}: {row['order']} is not a list")
-            entry = {"name": field, "kind": row["kind"], "required": field in required}
-            for column in ("scale", "unit", "order"):
-                if row[column]:
-                    entry[column] = row[column]
-            entries.append(entry)
-        record["input"]["roles"] = entries
-        # The binding of X04 describes the rows that a rewritten contract replaced.
-        if "/contracts/" in record["sourcePath"]:
-            record["binding"]["requiredRoles"] = sorted(e["name"] for e in entries if e["required"])
-        presentation: dict[str, str] = {}
-        options = []
-        for parameter in sorted(schema_members(record["parameters"]["schema"])[0]):
-            if parameter not in sections:
-                raise SystemExit(f"parameters.tsv: {name}.{parameter} is missing")
-            used.add(parameter)
-            section = sections[parameter]
-            if section["section"] == "projection":
-                options.append(parameter)
-            elif section["name"] in presentation:
-                raise SystemExit(f"parameters.tsv: {name}: two parameters named {section['name']}")
-            else:
-                presentation[section["name"]] = parameter
-        record["parameters"]["options"] = options
-        record["parameters"]["presentation"] = presentation
-    if roles:
-        raise SystemExit(f"roles.tsv: unknown specimens {sorted(roles)}")
+        if record["id"] in judgements:
+            record["input"]["judgements"] = judgements.pop(record["id"])
     if judgements:
         raise SystemExit(f"judgements.tsv: unknown specimens {sorted(judgements)}")
-    if set(sections) - used:
-        raise SystemExit(f"parameters.tsv: unused {sorted(set(sections) - used)}")
 
 
 def dump(value) -> str:

@@ -8,7 +8,9 @@ The catalogue describes diagrams without drawing them. A *profile*, such as
 `keyed-measures/bar/grouped-column`, names a kind of data (the model), a family of
 drawings and one member of that family. A ``Specimen`` documents a profile: what
 it is good for, when to avoid it, JSON Schemas for data, context and parameters,
-and a complete example.
+and a complete example. This contract comes from
+[Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog), which
+other packages can read without this one.
 
 ```swift
 import DiagramCatalog

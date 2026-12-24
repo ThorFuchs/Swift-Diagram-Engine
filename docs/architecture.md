@@ -53,8 +53,9 @@ derives it from the recipes, the gallery's examples and
 | --- | --- |
 | `catalog/unified-x06/` | the frozen base classification |
 | `catalog/typography-w1/`, `catalog/portfolio/` | overlays: type design, composition, engines added since |
-| `catalog/specimens/` | the contracts: schemas and an example per type |
-| `catalog/input-roles/` | what each field and parameter means |
+| [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog) | the contracts: schemas, rules, roles and an example per type |
+| `catalog/specimens/` | the drafts of the first census, kept as they were recorded; only their origin and engine notes are read |
+| `catalog/judgements/` | the conditions of a contract that no rule here can check |
 | `catalog/examples/` | which type each gallery example shows |
 | `catalog/realizations/` | what engines draw from a contract as it is, and what packages without a release draw |
 
@@ -66,10 +67,13 @@ and the coverage page; `--check` fails when they are stale.
 - **A gallery example**: sync it, then add its line to
   `catalog/examples/example-types.tsv`. The build fails for an example without one.
 - **A recipe**: add it to `DiagramProjection`; the route changes by itself.
-- **A contract for a type that has only a draft**: put its `input`, `parameters`,
-  `semantics` and `example` into `catalog/portfolio/contracts/<id>.yaml`. The
-  draft in `catalog/specimens/` stays, because the frozen census records its bytes.
-- **A type**: add it to an overlay, never to the frozen base.
+- **A contract, new or changed**: write it in Swift-Diagram-Catalog and release
+  that package. `Catalog.bundled()` joins it with the records here. When a change
+  here needs it, raise the lower bound in `Package.swift`. The build fails for a
+  file in `catalog/portfolio/` that holds a part of a contract.
+- **A type**: write its contract and card in Swift-Diagram-Catalog first. Then add
+  the type to an overlay here, never to the frozen base, with a specimen that says
+  what draws it.
 - **A released package**: link its adapter, give it a language in
   `Engine+DiagramLanguage.swift` and remove its lines from
   `catalog/realizations/unreleased.tsv`; if it takes the contracts as they are, add

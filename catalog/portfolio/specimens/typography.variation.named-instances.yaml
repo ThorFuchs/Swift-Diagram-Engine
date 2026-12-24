@@ -3,131 +3,11 @@ id: typography.variation.named-instances
 group: type-design
 family: font-variation
 name: Named Instances
-status: draft
-semantics:
-  purpose: Show the instances that a variable face names.
-  relations:
-  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
-    a missing character.
-  - The names come from the face.
-  recommendWhen:
-  - The cuts within a variable face are listed.
-  avoidWhen:
-  - Free values matter; use an axis strip.
 input:
   sourceShape: Record<font, sample, instances>
-  dataSchema:
-    type: object
-    properties:
-      font:
-        description: 'The exact face: its name in the font library, the SHA-256 of its file, and its place
-          in the file.'
-        type: object
-        properties:
-          ref:
-            description: The name of the face in the font library.
-            type: string
-            minLength: 1
-            maxLength: 120
-          sha256:
-            description: The SHA-256 of the font file.
-            type: string
-            pattern: ^[0-9a-f]{64}$
-          faceIndex:
-            description: The place of the face in the file, counted from 0.
-            type: integer
-            minimum: 0
-            maximum: 65535
-        required:
-        - ref
-        - sha256
-        - faceIndex
-        additionalProperties: false
-      sample:
-        description: The words that are set.
-        oneOf:
-        - type: object
-          properties:
-            kind:
-              description: Whether the words are given, or named by a preset.
-              const: text
-            value:
-              description: The value.
-              type: string
-              minLength: 1
-              maxLength: 512
-            language:
-              description: The language as a BCP 47 tag.
-              type: string
-              pattern: ^[A-Za-z0-9-]{1,32}$
-            script:
-              description: The script.
-              enum:
-              - Latn
-              - Grek
-          required:
-          - kind
-          - value
-          additionalProperties: false
-        - type: object
-          properties:
-            kind:
-              description: Whether the words are given, or named by a preset.
-              const: preset
-            value:
-              description: The value.
-              enum:
-              - sample.pangram.en
-              - sample.pangram.de
-              - sample.mixed-case
-              - sample.confusables
-              - sample.financial
-              - sample.greek
-              - sample.math-inline
-              - sample.kerning
-            language:
-              description: The language as a BCP 47 tag.
-              type: string
-              pattern: ^[A-Za-z0-9-]{1,32}$
-            script:
-              description: The script.
-              enum:
-              - Latn
-              - Grek
-          required:
-          - kind
-          - value
-          additionalProperties: false
-      instances:
-        description: Which named instances are shown, counted from 0; all without it.
-        type: array
-        items:
-          type: integer
-          minimum: 0
-          maximum: 255
-        minItems: 1
-        maxItems: 32
-        uniqueItems: true
-    required:
-    - font
-    - sample
-    additionalProperties: false
-  constraints:
-  - The words have Latin or Greek characters, numbers and signs, at most 96 bytes.
   qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
     The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
-  derivationBoundary: The drawing takes outlines, widths and heights from the face.
 parameters:
-  schema:
-    type: object
-    properties:
-      emSize:
-        description: The size of the letters in points.
-        type: number
-        minimum: 16
-        maximum: 512
-    required: []
-    additionalProperties: false
   semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
     the choice of the engine; the theme does not reach this drawing.
 binding:
@@ -146,21 +26,6 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-    font:
-      ref: sans.source
-      sha256: 042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9
-      faceIndex: 0
-    sample:
-      kind: text
-      value: Slow boats
-    instances:
-    - 0
-    - 2
-    - 4
-    - 6
-  parameters:
-    emSize: 56
   notes:
   - The app hands prepared snapshots of the face to the engine; the bundled fonts of Swift-Typography
     do not offer this yet.

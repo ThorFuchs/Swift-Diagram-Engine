@@ -3,67 +3,10 @@ id: faceted-category-column
 group: keyed-measures
 family: bar
 name: Faceted Category Column
-status: draft
-semantics:
-  purpose: Compare the same categories in several panels on one scale.
-  relations:
-  - One row is one column.
-  - All panels share the scale and the order of the categories.
-  - A category without a row in a panel keeps an empty place; it is not zero.
-  recommendWhen:
-  - The pattern within each panel matters more than single values.
-  avoidWhen:
-  - Single categories are compared across panels; use grouped columns.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - panel
-      - category
-      - value
-      properties:
-        panel:
-          type: string
-          description: The panel, such as a place or a year.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        category:
-          type: string
-          description: The category; every panel has the same places for them.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        value:
-          type: number
-          description: The value, from zero.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - unit
-    properties:
-      unit:
-        type: string
-        description: What is measured, with its unit.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - A category occurs once in a panel.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: keyed-measures
@@ -82,36 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - panel: City
-    category: On foot
-    value: 42
-  - panel: City
-    category: Bicycle
-    value: 18
-  - panel: City
-    category: Car
-    value: 31
-  - panel: Suburb
-    category: On foot
-    value: 25
-  - panel: Suburb
-    category: Bicycle
-    value: 9
-  - panel: Suburb
-    category: Car
-    value: 58
-  - panel: Village
-    category: On foot
-    value: 12
-  - panel: Village
-    category: Bicycle
-    value: 14
-  - panel: Village
-    category: Car
-    value: 71
-  context:
-    unit: trips out of 100
-  parameters: {}
   notes:
   - Illustrative values.

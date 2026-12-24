@@ -1,10 +1,13 @@
 """The diagram types of the documentation site: what each needs and who draws it.
 
-Everything comes from the resources of DiagramCatalog in the documented commit,
-the same files the package reads, so a page can't say more than the API does.
+Everything comes from the resources of DiagramCatalog in the documented commit
+and from the contracts of Swift-Diagram-Catalog, the same files the package
+reads, so a page can't say more than the API does.
 """
 import json
 import os
+
+import contracts
 
 RESOURCES = 'Sources/DiagramCatalog/Resources'
 ROUTES = {'recipe': 'from a document', 'native': 'from its own typed input', 'example': 'from hand-written source',
@@ -20,7 +23,7 @@ def read(source):
     if not os.path.isfile(os.path.join(source, RESOURCES, 'realizations.json')):
         return None
     names = {e['id']: e['name'] for e in load('engines.json')['engines']}
-    specimens = {s['selector']: s for s in load('specimens.json')['specimens']}
+    specimens = {s['selector']: s for s in contracts.join(load('specimens.json')['specimens'], source)}
     realized = load('realizations.json')
     engines, examples = {}, {}
     for entry in realized['realizations']:

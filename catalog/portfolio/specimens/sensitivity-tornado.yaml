@@ -3,99 +3,10 @@ id: sensitivity-tornado
 group: keyed-measures
 family: bar
 name: Sensitivity tornado
-status: draft
-semantics:
-  purpose: Compare how far each assumption, varied alone, moves a result away from its baseline.
-  relations:
-  - An outcome is the result when one assumption takes its low or high value and all others stay at their baseline.
-  - Low and high refer to the input. A higher input can lower the outcome.
-  - The widest span is the assumption that matters most.
-  recommendWhen:
-  - One result depends on several uncertain assumptions, each varied while the others stay at their baseline.
-  avoidWhen:
-  - The assumptions influence each other strongly.
-  - The bars would stand for groups of people rather than for assumptions.
-  - The outcomes come from different models or units.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    items:
-      additionalProperties: false
-      properties:
-        factor:
-          description: The assumption that is varied.
-          minLength: 1
-          type: string
-        highInput:
-          description: The high assumption with its unit, for the label.
-          minLength: 1
-          type: string
-        lowInput:
-          description: The low assumption with its unit, for the label.
-          minLength: 1
-          type: string
-        outcomeAtHigh:
-          description: Result with the high assumption.
-          type: number
-        outcomeAtLow:
-          description: Result with the low assumption.
-          type: number
-      required:
-      - factor
-      - outcomeAtLow
-      - outcomeAtHigh
-      type: object
-    minItems: 1
-    type: array
-  contextSchema:
-    additionalProperties: false
-    properties:
-      baseline:
-        description: Result with every assumption at its baseline value.
-        type: number
-      outcome:
-        description: Name of the result.
-        minLength: 1
-        type: string
-      unit:
-        description: Unit of the baseline and all outcomes.
-        minLength: 1
-        type: string
-    required:
-    - unit
-    - baseline
-    - outcome
-    type: object
-  constraints:
-  - Exactly one record per factor.
-  - Records are sorted by the distance between the two outcomes, widest first.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller's model calculates the outcomes. Preparation calculates the span and sorts by it.
 parameters:
-  schema:
-    additionalProperties: false
-    properties:
-      grid:
-        default: true
-        description: Display value-axis grid lines.
-        type: boolean
-      height:
-        default: 360
-        description: Outer height in pixels.
-        maximum: 8192
-        minimum: 1
-        type: integer
-      showLegend:
-        default: true
-        description: Display which colour stands for the low and which for the high assumption.
-        type: boolean
-      width:
-        default: 640
-        description: Outer width in pixels.
-        maximum: 8192
-        minimum: 1
-        type: integer
-    type: object
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: keyed-measures
@@ -114,31 +25,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - factor: Price
-    lowInput: 45 EUR
-    highInput: 55 EUR
-    outcomeAtLow: 50000
-    outcomeAtHigh: 150000
-  - factor: Unit cost
-    lowInput: 27 EUR
-    highInput: 33 EUR
-    outcomeAtLow: 130000
-    outcomeAtHigh: 70000
-  - factor: Units sold
-    lowInput: '9000'
-    highInput: '11000'
-    outcomeAtLow: 80000
-    outcomeAtHigh: 120000
-  - factor: Fixed cost
-    lowInput: 90000 EUR
-    highInput: 110000 EUR
-    outcomeAtLow: 110000
-    outcomeAtHigh: 90000
-  context:
-    unit: EUR
-    baseline: 100000
-    outcome: Annual profit
-  parameters: {}
   notes:
   - Illustrative values.

@@ -1,0 +1,12 @@
+id: bivariate-density-contours
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: Plot.plot({color:{legend:true},marks:[Plot.density(data,{x:"x",y:"y",fill:"density",bandwidth:20}),Plot.dot(data,{x:"x",y:"y",r:2,fill:"#333"})]})
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values in the manner of a geyser.

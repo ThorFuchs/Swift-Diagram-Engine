@@ -3,97 +3,10 @@ id: color-tone-scale
 group: color-design
 family: color-tone-scale
 name: Color Tone Scale
-status: draft
-semantics:
-  purpose: Show the numbered steps of one colour family.
-  relations:
-  - Each index has one colour; indices increase.
-  recommendWhen:
-  - A scale such as 100 to 900 is documented.
-  avoidWhen:
-  - The colours have no order; use a palette.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 512
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - index
-      - color
-      properties:
-        index:
-          type: number
-          description: Number of the step.
-        color:
-          type: string
-          pattern: ^#[0-9A-Fa-f]{6}$
-          description: 'The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.'
-        name:
-          type: string
-          minLength: 1
-          description: Name of the colour.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - scaleName
-    - indexMeaning
-    properties:
-      scaleName:
-        type: string
-        minLength: 1
-        description: Name of the colour family.
-      indexMeaning:
-        type: string
-        minLength: 1
-        description: What the numbers mean; no lightness is concluded from them.
-        maxLength: 256
-  constraints:
-  - Index values increase from row to row.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        default: 640
-        description: Outer width in points.
-      height:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        default: 400
-        description: Outer height in points.
-      orientation:
-        type: string
-        enum:
-        - horizontal
-        - vertical
-        description: Which way the drawing runs.
-        default: horizontal
-      labelFields:
-        type: array
-        uniqueItems: true
-        items:
-          type: string
-          enum:
-          - index
-          - name
-          - hex
-          - rgb
-        default:
-        - index
-        - hex
-        description: The texts beside each colour, in this order.
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: color-design
@@ -111,18 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - index: 100
-    color: '#EAF1F8'
-  - index: 300
-    color: '#679DCC'
-  - index: 500
-    color: '#1F5287'
-  - index: 700
-    color: '#143357'
-  context:
-    scaleName: Ocean
-    indexMeaning: Author-defined levels
-  parameters: {}
   notes:
   - Colours are opaque sRGB values; a reference to a colour catalogue is not resolved here.

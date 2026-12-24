@@ -3,102 +3,10 @@ id: control-flow
 group: graphs
 family: workflow
 name: Control Flow
-status: draft
-semantics:
-  purpose: Show the steps of a process and the ways between them.
-  relations:
-  - One row is one way from a step to the next.
-  - A label says when a way is taken.
-  recommendWhen:
-  - The order of steps and the decisions between them matter.
-  avoidWhen:
-  - Messages between participants matter; use a sequence.
-  - The steps have durations; use a timeline.
 input:
   sourceShape: Graph (links as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 2000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - source
-      - target
-      properties:
-        source:
-          type: string
-          minLength: 1
-          description: The step the way starts at.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        target:
-          type: string
-          minLength: 1
-          description: The step it leads to.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        label:
-          type: string
-          minLength: 1
-          description: When the way is taken, such as yes or no.
-          maxLength: 500
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      nodes:
-        type: array
-        maxItems: 512
-        description: What the steps are. Without it, every step is an ordinary one under its own name.
-          If it is given, it lists every step.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - node
-          properties:
-            node:
-              type: string
-              minLength: 1
-              description: The step, as the rows name it.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-            label:
-              type: string
-              minLength: 1
-              description: The text in the drawing; without it, the name.
-              maxLength: 500
-            kind:
-              type: string
-              enum:
-              - start
-              - end
-              - step
-              - decision
-              - data
-              description: The role of the step; step if left out.
-  constraints:
-  - Each way appears once.
-  - nodes lists each step once, and every source and target.
-  - No way leads into a start or out of an end.
-  - A decision has at least two ways out, each with its own label.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: down
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -116,29 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - source: Order arrives
-    target: In stock?
-  - source: In stock?
-    target: Pack
-    label: 'yes'
-  - source: In stock?
-    target: Reorder
-    label: 'no'
-  - source: Reorder
-    target: Pack
-  - source: Pack
-    target: Ship
-  context:
-    nodes:
-    - node: Order arrives
-      kind: start
-    - node: In stock?
-      kind: decision
-    - node: Pack
-    - node: Reorder
-    - node: Ship
-      kind: end
-  parameters: {}
   notes:
   - Illustrative process.

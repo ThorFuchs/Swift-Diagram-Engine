@@ -1,0 +1,14 @@
+id: geographic-grid-raster
+input:
+  sourceShape: Rank-2 scalar grid with geographic extent; normalized indexed records
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const g={west:-25,south:63,east:-13,north:67},w=(g.east-g.west)/6,h=(g.north-g.south)/4;
+
+    Plot.plot({projection:"equal-earth",color:{legend:true},marks:[Plot.raster(data,{x:d=>g.west+(d.column+.5)*w,y:d=>g.north-(d.row+.5)*h,fill:"value",interpolate:"nearest"}),Plot.sphere()]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values; the outline is simplified.

@@ -1,0 +1,23 @@
+id: frequency-sequence-logo
+input:
+  sourceShape: Ordered sequence of discrete symbol distributions; normalized records (position, symbol,
+    fraction) from aligned sequences or prepared frequency matrix.
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: "// Original fixed-fixture sketch: glyph outlines in a unit square.\nconst outlines = {\n\
+    \  I: [[0,0],[1,0],[1,.18],[.65,.18],[.65,.82],[1,.82],[1,1],[0,1],[0,.82],[.35,.82],[.35,.18],[0,.18],[0,0]],\n\
+    \  L: [[0,0],[1,0],[1,.23],[.30,.23],[.30,1],[0,1],[0,0]],\n  T: [[.35,0],[.65,0],[.65,.77],[1,.77],[1,1],[0,1],[0,.77],[.35,.77],[.35,0]]\n\
+    };\nconst features = [];\nfor (const position of [...new Set(data.map(d=>d.position))].sort((a,b)=>a-b))\
+    \ {\n  let base = 0;\n  for (const d of data.filter(d=>d.position===position&&d.fraction>0).sort((a,b)=>a.fraction-b.fraction||a.symbol.localeCompare(b.symbol)))\
+    \ {\n    const ring = outlines[d.symbol].map(([u,v])=>[position-.4+.8*u,base+d.fraction*v]);\n   \
+    \ features.push({type:\"Feature\",properties:{symbol:d.symbol},geometry:{type:\"Polygon\",coordinates:[ring]}});\n\
+    \    base += d.fraction;\n  }\n}\nconst labels = [{x:1,y:-.09,label:\"1\"},{x:2,y:-.09,label:\"2\"\
+    },{x:3,y:-.09,label:\"3\"},{x:.46,y:0,label:\"0%\"},{x:.46,y:1,label:\"100%\"}];\nPlot.plot({width:540,height:270,projection:{type:\"\
+    reflect-y\",domain:{type:\"MultiPoint\",coordinates:[[.2,-.18],[3.6,1.1]]}},color:{legend:true},marks:[Plot.geo(features,{fill:d=>d.properties.symbol}),Plot.text(labels,{x:\"\
+    x\",y:\"y\",text:\"label\"})]});"
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values in the manner of a TATA box.

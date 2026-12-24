@@ -3,93 +3,10 @@ id: commit-history
 group: graphs
 family: version-history
 name: Commit History
-status: draft
-semantics:
-  purpose: Show how the branches of a repository part and meet.
-  relations:
-  - One row is one commit.
-  - The order of the rows is the order in time.
-  recommendWhen:
-  - A way of working with branches is explained.
-  avoidWhen:
-  - The real history is long; show a section of it.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 300
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - commit
-      - branch
-      properties:
-        commit:
-          type: string
-          minLength: 1
-          description: The commit, such as its number or subject.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        branch:
-          type: string
-          minLength: 1
-          maxLength: 100
-          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]*$
-          description: 'The branch it is on: letters, digits and . _ / -.'
-        merges:
-          type: string
-          minLength: 1
-          maxLength: 100
-          pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]*$
-          description: The branch it brings in, if it is a merge.
-        tag:
-          type: string
-          minLength: 1
-          description: A tag on it, such as a version.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      branches:
-        type: array
-        maxItems: 512
-        description: Where the branches begin. The branch of the first row is the main one and isn't listed.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - branch
-          - from
-          properties:
-            branch:
-              type: string
-              minLength: 1
-              maxLength: 100
-              pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]*$
-              description: The new branch.
-            from:
-              type: string
-              minLength: 1
-              maxLength: 100
-              pattern: ^[A-Za-z0-9][A-Za-z0-9._/-]*$
-              description: The branch it leaves, at the last commit before its own first one.
-  constraints:
-  - Each commit appears once.
-  - branches lists every branch but that of the first row, once.
-  - A branch leaves and merges only branches that have a commit already.
-  - No branch merges itself.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -107,37 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - commit: Start
-    branch: main
-    tag: '1.0'
-  - commit: New theme
-    branch: develop
-  - commit: Export PDF
-    branch: feature/export
-  - commit: Export PNG
-    branch: feature/export
-  - commit: Take in export
-    branch: develop
-    merges: feature/export
-  - commit: Fix crash
-    branch: hotfix
-  - commit: Take in fix
-    branch: main
-    merges: hotfix
-    tag: 1.0.1
-  - commit: Release
-    branch: main
-    merges: develop
-    tag: '1.1'
-  context:
-    branches:
-    - branch: develop
-      from: main
-    - branch: feature/export
-      from: develop
-    - branch: hotfix
-      from: main
-  parameters: {}
   notes:
   - Illustrative history.

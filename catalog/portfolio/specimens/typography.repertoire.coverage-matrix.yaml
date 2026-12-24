@@ -3,100 +3,11 @@ id: typography.repertoire.coverage-matrix
 group: type-design
 family: glyph-repertoire
 name: Coverage Matrix
-status: draft
-semantics:
-  purpose: Compare how many characters of each block several faces have.
-  relations:
-  - The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for
-    a missing character.
-  - The drawing counts the characters that a face has.
-  recommendWhen:
-  - A face is chosen by the languages it can write.
-  avoidWhen:
-  - Single characters matter; use a Unicode block.
 input:
   sourceShape: Record<fonts, blocks, unicodeVersion>
-  dataSchema:
-    type: object
-    properties:
-      fonts:
-        description: The exact faces, in the order of the drawing.
-        type: array
-        items:
-          type: object
-          properties:
-            ref:
-              description: The name of the face in the font library.
-              type: string
-              minLength: 1
-              maxLength: 120
-            sha256:
-              description: The SHA-256 of the font file.
-              type: string
-              pattern: ^[0-9a-f]{64}$
-            faceIndex:
-              description: The place of the face in the file, counted from 0.
-              type: integer
-              minimum: 0
-              maximum: 65535
-          required:
-          - ref
-          - sha256
-          - faceIndex
-          additionalProperties: false
-        minItems: 1
-        maxItems: 8
-        uniqueItems: true
-      blocks:
-        description: The blocks of Unicode, one column for each.
-        type: array
-        items:
-          enum:
-          - basic-latin
-          - latin-1-supplement
-          - latin-extended-a
-          - latin-extended-b
-          - combining-diacritical-marks
-          - greek-and-coptic
-          - latin-extended-additional
-          - greek-extended
-          - general-punctuation
-          - superscripts-and-subscripts
-          - currency-symbols
-          - letterlike-symbols
-          - number-forms
-          - arrows
-          - mathematical-operators
-          - miscellaneous-technical
-          - box-drawing
-          - block-elements
-          - geometric-shapes
-          - miscellaneous-symbols
-          - dingbats
-          - supplemental-arrows-a
-          - supplemental-mathematical-operators
-          - geometric-shapes-extended
-        minItems: 1
-        maxItems: 24
-        uniqueItems: true
-      unicodeVersion:
-        description: The version of Unicode that lists the characters.
-        const: 15.0.0
-    required:
-    - fonts
-    - blocks
-    - unicodeVersion
-    additionalProperties: false
-  constraints: []
   qualification: The schema and every listed constraint are checked before a projection (SemanticRules).
     The schema is the one of Swift-Typography-Graphics 0.3.0, with descriptions.
-  derivationBoundary: The drawing takes outlines, widths and heights from the face.
 parameters:
-  schema:
-    type: object
-    properties: {}
-    required: []
-    additionalProperties: false
   semantics: Passed through unchanged as the properties of the request. A parameter that is left out keeps
     the choice of the engine; the theme does not reach this drawing.
 binding:
@@ -116,22 +27,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-    fonts:
-    - ref: sans.source
-      sha256: 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6
-      faceIndex: 0
-    - ref: mono.default
-      sha256: 7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1
-      faceIndex: 0
-    blocks:
-    - basic-latin
-    - latin-1-supplement
-    - latin-extended-a
-    - greek-and-coptic
-    - currency-symbols
-    - box-drawing
-    unicodeVersion: 15.0.0
-  parameters: {}
   notes:
   - The bundled fonts draw it.

@@ -68,7 +68,6 @@ let bundled = Result { try Catalog.bundled() }
         #expect(catalog.profile(grouped)?.name == "Grouped column")
     }
 
-    /// catalog/input-roles classifies every field and parameter.
     /// Strict JSON Schema readers reject a schema with an empty description.
     @Test func descriptionsAreTexts() {
         func check(_ schema: JSONValue, in specimen: Specimen, areNames: Bool = false) {
@@ -85,6 +84,12 @@ let bundled = Result { try Catalog.bundled() }
         }
     }
 
+    /// Swift-Diagram-Catalog can add types that this package doesn't know yet, but none may lose its contract.
+    @Test func aTypeWithoutAContractIsNamed() {
+        #expect(throws: CatalogError.self) { try Catalog.specimens(contracts: [:]) }
+    }
+
+    /// The contracts classify every field and parameter.
     @Test func everyFieldAndParameterHasAMeaning() throws {
         for specimen in catalog.specimens {
             let schema = specimen.input.dataSchema

@@ -3,140 +3,10 @@ id: geographic-locator-inset
 group: geography
 family: map
 name: Map with Locator Inset
-status: draft
-semantics:
-  purpose: Show countries with their neighbours, and a small globe that says where they are.
-  relations:
-  - One row is one country with all its parts, islands and overseas ones too.
-  - The small globe shows the same countries.
-  recommendWhen:
-  - A map of a less known place needs its position.
-  avoidWhen:
-  - Only the position matters, or the countries lie far apart; use a locator map.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 60
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - country
-      properties:
-        country:
-          type: string
-          description: The country as its two-letter code of ISO 3166-1, such as DE; Kosovo is XK.
-          pattern: ^[A-Z]{2}$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties:
-      window:
-        type: object
-        additionalProperties: false
-        required:
-        - west
-        - south
-        - east
-        - north
-        properties:
-          west:
-            type: number
-            description: Its western edge, in degrees.
-            minimum: -180
-            maximum: 180
-          south:
-            type: number
-            description: Its southern edge.
-            minimum: -90
-            maximum: 90
-          east:
-            type: number
-            description: Its eastern edge. It is smaller than the western one if the window crosses the
-              180th meridian.
-            minimum: -180
-            maximum: 180
-          north:
-            type: number
-            description: Its northern edge.
-            minimum: -90
-            maximum: 90
-        description: The part of the earth that is shown. Without it, the map picks one that fits.
-  constraints:
-  - Every code is a country of Natural Earth, and it occurs once.
-  - The southern edge is below the northern one, and the western and the eastern edge differ.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: Shapes and names come from Natural Earth, which the map engine contains; the caller
-    names the countries.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        description: Outer width in points.
-        minimum: 1
-        maximum: 8192
-        default: 640
-      height:
-        type: integer
-        description: Outer height in points.
-        minimum: 1
-        maximum: 8192
-        default: 440
-      corner:
-        type: string
-        description: Where the small globe stands.
-        enum:
-        - topLeft
-        - topRight
-        - bottomLeft
-        - bottomRight
-        default: bottomRight
-      showPlaces:
-        type: boolean
-        description: Mark the larger cities.
-        default: true
-      showLabels:
-        type: boolean
-        description: Write the names where there is room.
-        default: true
-      locale:
-        type: string
-        description: The language of the names, as a language tag. A name that is missing in it stays
-          in its original form.
-        enum:
-        - ar
-        - bn
-        - de
-        - el
-        - en
-        - es
-        - fa
-        - fr
-        - he
-        - hi
-        - hu
-        - id
-        - it
-        - ja
-        - ko
-        - nl
-        - pl
-        - pt
-        - ru
-        - sv
-        - tr
-        - uk
-        - ur
-        - vi
-        - zh-Hans
-        - zh-Hant
-        default: en
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: geography
@@ -153,9 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - country: JP
-  context: {}
-  parameters: {}
   notes:
   - Countries of Natural Earth.

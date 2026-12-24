@@ -3,71 +3,10 @@ id: pictorial-magnitude-bar
 group: keyed-measures
 family: bar
 name: Pictorial Magnitude Bar
-status: draft
-semantics:
-  purpose: Show small counts as rows of symbols, one for each thing.
-  relations:
-  - One symbol is one thing.
-  - A category with the value 0 has no symbol.
-  recommendWhen:
-  - Counts are small and shall be read by eye.
-  avoidWhen:
-  - Values are large, negative or not whole; use columns.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 10000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - category
-      - value
-      properties:
-        category:
-          type: string
-          description: What is counted.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        value:
-          type: integer
-          description: How many there are.
-          minimum: 0
-          maximum: 2000
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - symbol
-    - unit
-    properties:
-      symbol:
-        type: string
-        description: The shape of one symbol.
-        enum:
-        - circle
-        - diamond
-        - square
-        - triangle
-      unit:
-        type: string
-        description: What one symbol stands for, in the plural.
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-  constraints:
-  - A category occurs once.
-  - All rows together have at most 2000 symbols.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: The drawing has no settings of its own.
 binding:
   primaryModel: keyed-measures
@@ -85,20 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - category: Monday
-    value: 4
-  - category: Tuesday
-    value: 7
-  - category: Wednesday
-    value: 5
-  - category: Thursday
-    value: 9
-  - category: Friday
-    value: 12
-  context:
-    symbol: circle
-    unit: visitors
-  parameters: {}
   notes:
   - Illustrative values.

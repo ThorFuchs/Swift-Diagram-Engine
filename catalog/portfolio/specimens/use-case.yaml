@@ -3,97 +3,10 @@ id: use-case
 group: graphs
 family: use-case
 name: Use Case
-status: draft
-semantics:
-  purpose: Show what people can do with a system.
-  relations:
-  - One row is one link.
-  - Every name that is not an actor is a use case of the system.
-  recommendWhen:
-  - The scope of a system is agreed.
-  avoidWhen:
-  - The order of steps matters; use a control flow.
 input:
   sourceShape: Graph (links as rows)
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 500
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - source
-      - target
-      properties:
-        source:
-          type: string
-          minLength: 1
-          description: An actor or a use case.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        target:
-          type: string
-          minLength: 1
-          description: An actor or a use case.
-          maxLength: 200
-          pattern: ^[^\r\n]+$
-        kind:
-          type: string
-          enum:
-          - association
-          - include
-          - extend
-          description: 'association: an actor takes part in a use case. include: the source always runs
-            the target too. extend: the source adds to the target at times. association if left out.'
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - actors
-    properties:
-      actors:
-        type: array
-        maxItems: 512
-        description: Who uses the system, or is used by it.
-        items:
-          type: object
-          additionalProperties: false
-          required:
-          - actor
-          properties:
-            actor:
-              type: string
-              minLength: 1
-              description: The actor, as the rows name it.
-              maxLength: 200
-              pattern: ^[^\r\n]+$
-        minItems: 1
-      system:
-        type: string
-        minLength: 1
-        description: The name of the system.
-        maxLength: 200
-        pattern: ^[^\r\n]+$
-  constraints:
-  - Each link appears once.
-  - actors lists each actor once.
-  - An association joins an actor and a use case.
-  - include and extend join two different use cases.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: none
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      direction:
-        type: string
-        enum:
-        - down
-        - right
-        description: Which way the drawing runs.
-        default: right
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: graphs
@@ -111,27 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - source: Member
-    target: Reserve a tool
-  - source: Member
-    target: Pay the fee
-  - source: Volunteer
-    target: Check a return
-  - source: Pay the fee
-    target: Payment service
-  - source: Reserve a tool
-    target: Sign in
-    kind: include
-  - source: Report damage
-    target: Check a return
-    kind: extend
-  context:
-    system: Tool library
-    actors:
-    - actor: Member
-    - actor: Volunteer
-    - actor: Payment service
-  parameters: {}
   notes:
   - Illustrative scope.

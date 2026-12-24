@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+internal import DiagramProfiles
 import Foundation
 
 /// The engine-independent diagram catalogue: taxonomy, engine scope,
@@ -21,13 +22,15 @@ public struct Catalog: Sendable {
         self.examples = examples
     }
 
-    /// Loads the catalogue bundled with this package.
+    /// Loads the catalogue: what this package says about each type, with the
+    /// types' contracts from Swift-Diagram-Catalog. Keep the result: it reads
+    /// several hundred small files.
     public static func bundled() throws -> Catalog {
         let realized = try decode(RealizationFile.self, resource: "realizations")
         return try Catalog(
             taxonomy: decode(Taxonomy.self, resource: "taxonomy"),
             engineScope: decode(EngineScope.self, resource: "engines"),
-            specimens: decode(SpecimenFile.self, resource: "specimens").specimens,
+            specimens: specimens(contracts: DiagramCatalogue.bundled().contracts),
             realizations: realized.realizations, examples: realized.examples
         )
     }
@@ -104,7 +107,18 @@ public struct Catalog: Sendable {
     // MARK: Resources
 
     private struct SpecimenFile: Decodable {
-        var specimens: [Specimen]
+        var specimens: [SpecimenRecord]
+    }
+
+    static func specimens(contracts: [DiagramType: DiagramContract]) throws -> [Specimen] {
+        try decode(SpecimenFile.self, resource: "specimens").specimens.map { record in
+            let selector = record.selector
+            let type = DiagramType(model: selector.model, family: selector.family, profile: selector.profile)
+            guard let contract = contracts[type] else {
+                throw CatalogError.missingResource("Swift-Diagram-Catalog: contracts/\(type).json")
+            }
+            return try Specimen(record, contract: contract)
+        }
     }
 
     static func resourceData(_ name: String, subdirectory: String? = nil) throws -> Data {

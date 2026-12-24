@@ -3,101 +3,10 @@ id: calendar.day-hour-grid
 group: civil-temporal-structure
 family: calendar-clock-grid
 name: Day Hour Grid
-status: draft
-semantics:
-  purpose: Show the 24 hours of a day as cells.
-  relations:
-  - The hours are those of a plain day; a day with a clock change has the same 24.
-  - What does not fit the size is an error; nothing is shortened or left out.
-  recommendWhen:
-  - Whole hours of a day are marked.
-  avoidWhen:
-  - Entries begin within an hour; use a day agenda.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 0
-    maxItems: 4096
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - hour
-      properties:
-        hour:
-          type: integer
-          minimum: 0
-          maximum: 23
-          description: The hour from 0 to 23, or the first one of a range.
-        end:
-          type: integer
-          minimum: 0
-          maximum: 23
-          description: The last hour of a highlighted range, which counts.
-        mark:
-          type: string
-          description: A small mark in one of three colours.
-          enum:
-          - accent
-          - warm
-          - secondary
-        text:
-          type: string
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-          description: One line of text.
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required:
-    - period
-    properties:
-      period:
-        description: The day, such as 2026-12-16, or nominal for a day without a date.
-        oneOf:
-        - type: string
-          pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
-        - const: nominal
-      title:
-        type: string
-        minLength: 1
-        maxLength: 200
-        pattern: ^[^\r\n]*\S[^\r\n]*$
-        description: The headline; without it, the drawing names its period.
-  constraints:
-  - A range ends on or after its first hour.
-  - 'All rows are of one kind: highlighted hours and ranges, marks, or text.'
-  - A hour has at most 3 marks.
-  - A hour has at most 2 lines of text.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every date and time; the drawing converts and computes none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties:
-      width:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        description: Outer width in points. Without width and height the calendar takes the size that
-          suits it.
-      height:
-        type: integer
-        minimum: 1
-        maximum: 8192
-        description: Outer height in points.
-      locale:
-        type: string
-        enum:
-        - en_US
-        - en_GB
-        - de_DE
-        - fr_FR
-        description: Language and customs of names and week start.
-        default: en_GB
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: civil-temporal-structure
@@ -114,14 +23,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - hour: 9
-    end: 11
-  - hour: 14
-  - hour: 18
-    end: 20
-  context:
-    period: '2026-12-16'
-  parameters: {}
   notes:
   - Illustrative entries.

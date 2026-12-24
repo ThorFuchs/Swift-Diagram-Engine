@@ -1,0 +1,14 @@
+id: prepared-parallel-sets
+input:
+  sourceShape: List<Record> weighted categorical paths plus prepared stage intervals
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'const ordered=data.slice().sort((a,b)=>a.path.localeCompare(b.path)||a.stage-b.stage);
+
+    Plot.plot({x:{ticks:[0,1,2],label:"Stage"},y:{axis:null},marks:[Plot.areaY(ordered,{x:"stage",y1:"lower",y2:"upper",z:"path",fill:"path",fillOpacity:0.65}),Plot.text(ordered,{x:"stage",y:d=>(d.lower+d.upper)/2,text:"category",fontSize:10})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.

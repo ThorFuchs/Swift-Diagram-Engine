@@ -3,78 +3,10 @@ id: railroad-grammar
 group: role-structured
 family: railroad
 name: Railroad Grammar
-status: draft
-semantics:
-  purpose: Show what a language allows as tracks that can be followed.
-  relations:
-  - One row is one part of a rule.
-  - The parts of a rule, a sequence, an option or a repetition follow each other in the order of the rows;
-    those of a choice are alternatives.
-  recommendWhen:
-  - A notation or a file format is explained.
-  avoidWhen:
-  - Only examples matter; show them.
 input:
   sourceShape: List<Record>
-  dataSchema:
-    type: array
-    minItems: 1
-    maxItems: 1000
-    items:
-      type: object
-      additionalProperties: false
-      required:
-      - node
-      - kind
-      properties:
-        node:
-          type: string
-          description: A name for the part, only used by `parent`.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        parent:
-          type: string
-          description: The part it belongs to; a rule has none.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-        kind:
-          type: string
-          description: What the part is.
-          enum:
-          - rule
-          - sequence
-          - choice
-          - optional
-          - zeroOrMore
-          - oneOrMore
-          - terminal
-          - reference
-        text:
-          type: string
-          description: The name of a rule or of a reference, or the characters of a terminal.
-          minLength: 1
-          maxLength: 200
-          pattern: ^[^\r\n]*\S[^\r\n]*$
-  contextSchema:
-    type: object
-    additionalProperties: false
-    required: []
-    properties: {}
-  constraints:
-  - Every part has a name of its own, and its parent is a part.
-  - A rule has no parent, and everything else has one.
-  - A rule has a name of its own that starts with a letter and has only letters, digits, `-` and `_`.
-  - A terminal and a reference have a text and no parts; the others have at least one part and, except
-    for rules, no text.
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
-  derivationBoundary: The caller supplies every value; the drawing derives none.
 parameters:
-  schema:
-    type: object
-    additionalProperties: false
-    properties: {}
   semantics: A default is what the drawing uses when the parameter is left out.
 binding:
   primaryModel: role-structured
@@ -92,72 +24,5 @@ implementation:
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:
-  data:
-  - node: quantity
-    kind: rule
-    text: quantity
-  - node: q1
-    parent: quantity
-    kind: reference
-    text: number
-  - node: q2
-    parent: quantity
-    kind: optional
-  - node: q3
-    parent: q2
-    kind: reference
-    text: unit
-  - node: q4
-    parent: quantity
-    kind: reference
-    text: ingredient
-  - node: number
-    kind: rule
-    text: number
-  - node: n1
-    parent: number
-    kind: choice
-  - node: n2
-    parent: n1
-    kind: oneOrMore
-  - node: n3
-    parent: n2
-    kind: reference
-    text: digit
-  - node: n4
-    parent: n1
-    kind: sequence
-  - node: n5
-    parent: n4
-    kind: reference
-    text: digit
-  - node: n6
-    parent: n4
-    kind: terminal
-    text: /
-  - node: n7
-    parent: n4
-    kind: reference
-    text: digit
-  - node: unit
-    kind: rule
-    text: unit
-  - node: u1
-    parent: unit
-    kind: choice
-  - node: u2
-    parent: u1
-    kind: terminal
-    text: g
-  - node: u3
-    parent: u1
-    kind: terminal
-    text: ml
-  - node: u4
-    parent: u1
-    kind: terminal
-    text: cup
-  context: {}
-  parameters: {}
   notes:
   - Illustrative grammar of quantities in a recipe.

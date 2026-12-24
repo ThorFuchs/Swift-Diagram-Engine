@@ -1,0 +1,12 @@
+id: delaunay-neighborhood
+input:
+  sourceShape: Sampled field; explicitly indexed records
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+example:
+  plotCode: 'Plot.plot({marks: [Plot.delaunayLink(data,{x:"x",y:"y",stroke:"#7ca2b4"}),Plot.dot(data,{x:"x",y:"y",fill:"#235e73"})]})'
+  executionStatus: not-run
+  codeLanguage: javascript
+  notes:
+  - Illustrative values.
