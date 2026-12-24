@@ -83,10 +83,10 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
-        // 0.4.0 is the first version with `DiagramStyle.parts`.
+        // 0.3.3 is the first version with `DiagramStyle.parts`.
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.3"),
         // ECharts 0.3.1, Vega-Lite 0.2.1 and AntV 0.2.1 are the first versions on Swift-JSON 2.
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.4.3"),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.3.1"),
