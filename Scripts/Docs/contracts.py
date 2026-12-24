@@ -1,4 +1,4 @@
-"""The contracts of the diagram types, from Swift-Diagram-Catalog.
+"""The contracts and names of the diagram types, from Swift-Diagram-Catalog.
 
 A documented commit doesn't hold them: its Package.swift says from which
 version on it takes them. A checkout that SwiftPM resolved is used as it is;
@@ -27,6 +27,28 @@ def checkout(source):
     if not os.path.isdir(os.path.join(clone, FOLDER)):
         subprocess.run(['git', 'clone', '-q', '--depth', '1', '--branch', required[1], URL, clone], check=True)
     return os.path.join(clone, FOLDER)
+
+
+def name(models, source):
+    """Adds names and purposes to the models, families and types of taxonomy.json.
+    A commit that still has them in its own file keeps those."""
+    if all('name' in model for model in models):
+        return models
+    with open(os.path.join(os.path.dirname(checkout(source)), 'taxonomy.json'), encoding='utf-8') as f:
+        named = json.load(f)['models']
+
+    def add(parts, known, inner=()):
+        by_id = {part['id']: part for part in known}
+        joined = []
+        for part in parts:
+            if 'name' not in part:
+                found = by_id[part['id']]
+                part = {**part, 'name': found['name'], 'purpose': found['purpose']}
+                if inner:
+                    part[inner[0]] = add(part[inner[0]], found[inner[0]], inner[1:])
+            joined.append(part)
+        return joined
+    return add(models, named, ('families', 'profiles'))
 
 
 def join(specimens, source):

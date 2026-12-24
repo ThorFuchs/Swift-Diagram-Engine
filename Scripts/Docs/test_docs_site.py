@@ -11,6 +11,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -287,6 +288,22 @@ class Drawings(unittest.TestCase):
         self.assertEqual(check.path_box('M0,196h50v98h-50Z'), (0, 196, 50, 98))
         self.assertEqual(check.path_box('M310.9 388.1l82.2 0l0 -174.1l-82.2 0Z')[3], 174.1)
         self.assertIsNone(check.path_box('M0,0L10,10L0,20Z'))
+
+    def test_round_corners_are_read(self):
+        # Plot, ECharts, and Plot for a zero, whose corners have no radius.
+        self.assertEqual(check.path_box('M60,20A8,8 0 0 1 68,12H132A8,8 0 0 1 140,20V92A8,8 0 0 1 132,100H68A8,8 0 0 1 60,92Z'), (60, 12, 80, 88))
+        self.assertEqual(check.path_box('M8 0L22 0A8 8 0 0 1 30 8L30 40A8 8 0 0 1 22 48L8 48A8 8 0 0 1 0 40L0 8A8 8 0 0 1 8 0Z'), (0, 0, 30, 48))
+        self.assertEqual(check.path_box('M60,90A0,0 0 0 1 60,90H140A0,0 0 0 1 140,90V90A0,0 0 0 1 140,90H60A0,0 0 0 1 60,90Z'), (60, 90, 80, 0))
+        self.assertIsNone(check.path_box('M0,10A10,10 0 0 1 10,0A10,10 0 0 1 20,10A10,10 0 0 1 10,20A10,10 0 0 1 0,10Z'))
+
+    def test_a_gap_in_a_stack_is_not_a_wrong_value(self):
+        # Each bar is 2.5 shorter than its value, so the bars of a stack stand 2.5 apart.
+        def spaced(rows):
+            return re.sub(r'height="(\d+)"', lambda m: f'height="{int(m.group(1)) - 2.5}"', bar_chart(True, rows))
+        self.assertEqual(self.chart(spaced(ROWS), stacked=True), [])
+        wrong = [dict(r) for r in ROWS]
+        wrong[0]['value'] = 44
+        self.assertIn('no bars with the heights', self.chart(spaced(wrong), stacked=True)[0])
 
 
 class Sheets(unittest.TestCase):

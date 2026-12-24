@@ -302,8 +302,10 @@ def charts(repo):
     target = fresh("charts")
     contracts = json.loads((repo / "Sources/ChartGraphicsCore/Contracts.json").read_text(encoding="utf-8"))
     taxonomy = json.loads((ROOT.parents[1] / "Sources/DiagramCatalog/Resources/taxonomy.json").read_text(encoding="utf-8"))
+    sys.path.insert(0, str(ROOT.parents[1] / "Scripts/Docs"))
+    import contracts as catalogue
     sections, drawn = [], set()
-    for model in taxonomy["models"]:
+    for model in catalogue.name(taxonomy["models"], str(ROOT.parents[1])):
         entries = []
         for family in model["families"]:
             for profile in family["profiles"]:

@@ -32,7 +32,8 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # `binding`) and amendments/*.yaml (parts that replace those of a specimen in
 # SPECIMENS, whose files stay as the X04 census recorded them). `extensions` in taxonomy.yaml adds families and profiles to a
 # model that already exists, also to one of X06, whose own files stay unchanged.
-OVERLAYS = [ROOT / "catalog/typography-w1", ROOT / "catalog/portfolio"]
+PORTFOLIO = ROOT / "catalog/portfolio"
+OVERLAYS = [ROOT / "catalog/typography-w1", PORTFOLIO]
 AMENDED_PARTS = {"input", "parameters", "example"}
 # A type's contract is written in Swift-Diagram-Catalog. `Catalog.bundled()` joins
 # it at run time, so none of these members goes into specimens.json. The waves
@@ -106,12 +107,22 @@ def display_name(profile_id: str) -> str:
     return text[0].upper() + text[1:]
 
 
+def refuse_names(additions: dict) -> None:
+    """The portfolio still grows, so its types are named in Swift-Diagram-Catalog only."""
+    definitions = [group["definition"] for group in additions["groups"]]
+    families = [f for part in additions["groups"] + additions.get("extensions", []) for f in part["families"]]
+    if any({"name", "purpose", "relations", "selectionBoundary"} & part.keys() for part in definitions + families):
+        raise SystemExit("catalog/portfolio/taxonomy.yaml: names and purposes belong in Swift-Diagram-Catalog")
+
+
 def build_taxonomy() -> dict:
     taxonomy = yaml.safe_load((X06 / "taxonomy.yaml").read_text(encoding="utf-8"))
     families_tsv = {row["qualified_family_id"]: row for row in tsv(X06 / "families.tsv")}
     profiles_tsv = {row["qualified_profile_id"]: row for row in tsv(X06 / "profiles.tsv")}
     for overlay in OVERLAYS:
         additions = yaml.safe_load((overlay / "taxonomy.yaml").read_text(encoding="utf-8"))
+        if overlay == PORTFOLIO:
+            refuse_names(additions)
         groups = additions["groups"]
         known = {group["model"] for group in taxonomy["groups"]}
         if any(group["model"] in known for group in groups):
@@ -135,8 +146,12 @@ def build_taxonomy() -> dict:
                 table[row[key]] = row
     seen: set[str] = set()
 
+    # Swift-Diagram-Catalog names the semantic models, their families and types and
+    # says what they are for; `Catalog.bundled()` joins that. The frozen X06 files
+    # still hold the wording of their time.
     models = []
     for group in taxonomy["groups"]:
+        semantic = group["classification"] == "semantic-model"
         definition = group["definition"]
         model_id = group["model"]
         families = []
@@ -152,8 +167,7 @@ def build_taxonomy() -> dict:
                 seen.add(qualified)
                 profiles.append({
                     "id": profile_id,
-                    "name": display_name(profile_id),
-                    "purpose": row["purpose"],
+                    **({} if semantic else {"name": display_name(profile_id), "purpose": row["purpose"]}),
                     "contract": opt(row["contract"]),
                     "status": row["status"],
                     "parameters": opt(row["parameters"]),
@@ -170,8 +184,7 @@ def build_taxonomy() -> dict:
                 })
             families.append({
                 "id": family["id"],
-                "name": family["name"],
-                "purpose": family["purpose"],
+                **({} if semantic else {"name": family["name"], "purpose": family["purpose"]}),
                 "qualification": family["qualification"],
                 "origin": family["origin"],
                 "contextualIntent": opt(family_row.get("contextual_intent", "")),
@@ -180,12 +193,12 @@ def build_taxonomy() -> dict:
         models.append({
             "id": model_id,
             "classification": group["classification"],
-            "name": definition["name"],
-            "purpose": definition["purpose"],
-            "relations": definition.get("relations"),
+            **({} if semantic else {
+                "name": definition["name"], "purpose": definition["purpose"], "relations": definition.get("relations"),
+                "selectionBoundary": definition.get("selectionBoundary"),
+            }),
             "qualification": definition.get("qualification"),
             "carrierCandidates": definition.get("carrierCandidates", []),
-            "selectionBoundary": definition.get("selectionBoundary"),
             "families": families,
         })
 
@@ -406,8 +419,8 @@ def coverage_page(taxonomy: dict, specimens: dict, engines: dict, realized: dict
         counts += [sum(route in by_type.get(t, {}) for t in types) for route in ("recipe", "native", "example", "unreleased")]
         counts.append(sum(t not in by_type for t in types))
         totals = [a + b for a, b in zip(totals, counts)]
-        lines.append(f"| {model['name']} | " + " | ".join(map(str, counts)) + " |")
-        body += ["", f"## {model['name']}", "", "| Type | Contract | Recipe | Native | Example | Unreleased |", "| --- " * 6 + "|"]
+        lines.append(f"| {display_name(model['id'])} | " + " | ".join(map(str, counts)) + " |")
+        body += ["", f"## {display_name(model['id'])}", "", "| Type | Contract | Recipe | Native | Example | Unreleased |", "| --- " * 6 + "|"]
         for family in model["families"]:
             for profile in family["profiles"]:
                 selector = f"{model['id']}/{family['id']}/{profile['id']}"
@@ -415,7 +428,7 @@ def coverage_page(taxonomy: dict, specimens: dict, engines: dict, realized: dict
                 for route in ("recipe", "native", "example", "unreleased"):
                     found = by_type.get(selector, {}).get(route, [])
                     cells.append(", ".join(names[e["engine"]] + (f" ({e['examples']})" if route == "example" else "") for e in found))
-                body.append(f"| {profile['name']}<br>`{selector}` | {'yes' if selector in contracts else ''} | " + " | ".join(cells) + " |")
+                body.append(f"| {display_name(profile['id'])}<br>`{selector}` | {'yes' if selector in contracts else ''} | " + " | ".join(cells) + " |")
     lines.append("| **All** | " + " | ".join(f"**{n}**" for n in totals) + " |")
     return "\n".join(lines + body) + "\n"
 

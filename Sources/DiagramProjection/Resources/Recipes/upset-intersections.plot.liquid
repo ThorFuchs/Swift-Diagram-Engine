@@ -9,12 +9,8 @@ set it belongs to. The sets stand in order of appearance; beside the names, a ba
 {%- if parameters.sortByCount %}{% assign columns = columns | reverse | sort: "count" | reverse %}{% endif -%}
 {%- assign highest = data | map: "count" | sort | last | at_least: 1 | times: 1.0 -%}
 {%- assign plane = parameters.height | minus: 20 | at_least: 1 -%}
-{%- assign longest = 0 -%}
-{%- for set in sets -%}
-  {%- assign longest = set | size | at_least: longest -%}
-{%- endfor -%}
 {%- assign third = parameters.width | divided_by: 3 -%}
-{%- assign names = longest | times: style.fontSize | times: 0.62 | plus: 20 | ceil | at_most: third -%}
+{%- assign names = sets | label_width: style.fontSize | plus: 20 | ceil | at_most: third -%}
 {%- assign panel = 0 -%}
 {%- if parameters.showMarginalTotals %}{% assign panel = parameters.width | divided_by: 6 | at_most: 100 %}{% endif -%}
 {%- assign left = names | plus: panel -%}

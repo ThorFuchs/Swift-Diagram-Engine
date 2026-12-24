@@ -603,10 +603,23 @@ private let shared = Result { try Projector.bundled() }
         }
         #expect(try await margin(heatmap: "B") == 60, "short labels keep the margin")
         let size = try await project("categorical-heatmap", "plot").0.style.fontSize
-        #expect(try await margin(heatmap: "München") >= 7 * size * 0.65 + 9)
+        #expect(try await margin(heatmap: "München") >= 4.62 * size + 9, "its width in Inter")
         #expect(try await margin(heatmap: "Mecklenburg-Vorpommern") > margin(heatmap: "München"))
-        #expect(try await margin(heatmap: String(repeating: "n", count: 200)) == 320, "never more than half the width")
-        #expect(try await margin(heatmap: "München", width: 90) == 60)
+        #expect(try await margin(heatmap: "北海道札幌市中央区") >= 9 * size + 9, "a wide character takes a whole em")
+        #expect(try await margin(heatmap: "とうきょう") > margin(heatmap: "Tokyo"))
+
+        // What can't be shown in full is reported, with a width that is enough.
+        for (label, width) in [(String(repeating: "n", count: 200), 640.0), ("München", 90), ("北海道札幌市中央区", 160)] {
+            let error = await #expect(throws: ProjectionError.self) { try await margin(heatmap: label, width: width) }
+            guard case .semanticViolations(let found)? = error, let finding = found.first else {
+                Issue.record("\(label): \(String(describing: error))")
+                continue
+            }
+            #expect(finding.path == "parameters.width")
+            #expect(finding.message.contains(label.prefix(40)))
+            let enough = try #require(finding.suggestion.split(separator: " ").compactMap { Double($0) }.first)
+            #expect(try await margin(heatmap: label, width: enough) <= enough * 2 / 3)
+        }
 
         func bar(_ label: String) async throws -> Double {
             let rows: JSONValue = .array([.object(["category": .string(label), "value": .number(4)])])
@@ -615,6 +628,6 @@ private let shared = Result { try Projector.bundled() }
             return try #require(plot["marginLeft"]?.numberValue)
         }
         #expect(try await bar("Delivery") >= 80)
-        #expect(try await bar("Customer support") > 16 * size * 0.65)
+        #expect(try await bar("Customer support") >= 8.55 * size + 9)
     }
 }

@@ -3,9 +3,9 @@ import DiagramCatalog
 import Foundation
 import Liquid
 
-/// Filters for recipes that count, set numbers in columns or place circles.
+/// Filters for recipes that count, set numbers in columns, make room for labels or place circles.
 enum LayoutFilters {
-    static let all = [bins, decimals, pack]
+    static let all = [bins, decimals, labelWidth, labelMargin, pack]
 
     private static func number(_ value: LiquidValue?) throws -> Double? {
         try value.flatMap { try JSONValue(json: JSONFilter.encode($0)).numberValue }
@@ -66,6 +66,71 @@ enum LayoutFilters {
         let rest = parts.count > 1 ? "." + parts[1] : ""
         let zero = (grouped + rest).allSatisfy { "0.,".contains($0) }
         return (text.hasPrefix("-") && !zero ? "\u{2212}" : "") + grouped + rest
+    }
+
+    // MARK: Labels
+
+    /// The room beside a label for its tick and a little air, in pixels.
+    static let labelGap = 12.0
+    /// The most a margin may take from the width of a drawing.
+    static let labelShare = 2.0 / 3
+
+    /// `names | label_width: fontSize`: the room that the widest name needs, in pixels.
+    static let labelWidth = LiquidFilter("label_width") { value, arguments, _ in
+        guard arguments.count == 1, let size = try number(arguments[0]) else { throw LiquidFilterFailure("label_width: needs the font size") }
+        return .number((try names(value).map(ems).max() ?? 0) * size)
+    }
+
+    private static func names(_ value: LiquidValue) throws -> [String] {
+        try JSONValue(json: JSONFilter.encode(value)).arrayValue?.compactMap(\.stringValue) ?? []
+    }
+
+    /// `names | label_margin: fontSize, least, width`: the margin that shows
+    /// every name in full, in whole pixels, and at least `least`.
+    ///
+    /// Observable Plot draws a label past the edge without a warning. So names
+    /// that would take more than two thirds of the width are an error.
+    static let labelMargin = LiquidFilter("label_margin") { value, arguments, _ in
+        guard arguments.count == 3, let size = try number(arguments[0]), let least = try number(arguments[1]),
+              let width = try number(arguments[2]) else {
+            throw LiquidFilterFailure("label_margin: needs the font size, the least margin and the width")
+        }
+        return .number(try labelMargin(names(value), size: size, least: least, width: width))
+    }
+
+    static func labelMargin(_ names: [String], size: Double, least: Double, width: Double) throws(ProjectionError) -> Double {
+        guard let widest = names.max(by: { ems($0) < ems($1) }) else { return least }
+        let needed = (ems(widest) * size + labelGap).rounded(.up)
+        guard needed > max(least, width * labelShare) else { return max(needed, least) }
+        let enough = Int((needed / labelShare).rounded(.up))
+        throw .semanticViolations([SemanticDiagnostic(
+            kind: .contradiction, severity: .violation, path: "parameters.width",
+            message: "The name \"\(widest.prefix(40))\(widest.count > 40 ? "…" : "")\" needs about \(Int(needed)) px beside the drawing, more than two thirds of its width.",
+            suggestion: "Make the drawing at least \(enough) px wide, shorten the name, or choose an engine that measures its labels.")])
+    }
+
+    /// The width of a text in ems, rather too wide than too narrow: the widest
+    /// of the common sans-serif fonts, by kind of character.
+    static func ems(_ text: String) -> Double {
+        text.reduce(0) { $0 + ems($1) }
+    }
+
+    private static func ems(_ character: Character) -> Double {
+        // An accent takes no room of its own, and a flag or a family is one picture.
+        guard let scalar = String(character).decomposedStringWithCanonicalMapping.unicodeScalars.first else { return 0 }
+        if character.unicodeScalars.contains(where: { $0.properties.isEmojiPresentation || $0.value == 0xFE0F }) { return 1.4 }
+        switch scalar.value {
+        case 0x1100...0x115F, 0x2E80...0xA4CF, 0xA960...0xA97F, 0xAC00...0xD7FF, 0xF900...0xFAFF, 0xFE30...0xFE6F,
+             0xFF01...0xFF60, 0xFFE0...0xFFE6, 0x1F000...0x1FAFF, 0x20000...0x3FFFF: return 1.05
+        case 0x80...: return scalar.properties.isUppercase ? 1.05 : 0.9
+        default: break
+        }
+        switch Character(scalar) {
+        case "i", "j", "l", "t", "f", "r", "I", ".", ",", ":", ";", "'", "|", "!", "(", ")", "[", "]", "/", " ": return 0.38
+        case "m", "w", "M", "W", "@", "%", "&": return 1
+        case "A"..."Z": return 0.78
+        default: return 0.66
+        }
     }
 
     // MARK: Circles

@@ -478,7 +478,8 @@ def bars(svg):
     """(x, top, width, height, fill) of every bar, whatever engine drew it.
 
     Vega and ECharts write a bar as a closed path of horizontal and vertical
-    lines, Plot as a rect inside a group that is moved to its facet."""
+    lines, Plot as a rect inside a group that is moved to its facet. With round
+    corners ECharts and Plot write a path whose corners are arcs."""
     found = []
     root = xml.etree.ElementTree.fromstring(svg)
 
@@ -505,10 +506,10 @@ def bars(svg):
 
 
 def path_box(d):
-    """The box of a path that draws one closed upright rectangle, or None."""
+    """The box of a path that draws one closed upright rectangle, or None. Its corners may be quarter circles."""
     tokens = re.findall(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?', d)
     x = y = 0.0
-    points, index = [], 0
+    points, index, rounded = [], 0, False
     if not tokens or tokens[0] != 'M' or tokens[-1].upper() != 'Z':
         return None
     command = ''
@@ -518,7 +519,7 @@ def path_box(d):
             index += 1
             if command in 'zZ':
                 break
-        count = {'M': 2, 'L': 2, 'H': 1, 'V': 1}.get(command.upper())
+        count = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'A': 7}.get(command.upper())
         if not count or index + count > len(tokens):
             return None
         try:
@@ -529,6 +530,13 @@ def path_box(d):
         relative = command.islower()
         if command.upper() in 'ML':
             x, y = (x + values[0], y + values[1]) if relative else values
+        elif command.upper() == 'A':
+            end = (x + values[5], y + values[6]) if relative else tuple(values[5:])
+            # A corner goes as far across as down, by its radius.
+            if values[0] != values[1] or any(abs(abs(a - b) - values[0]) > 0.01 for a, b in zip(end, (x, y))):
+                return None
+            rounded = True
+            x, y = end
         elif command.upper() == 'H':
             x = x + values[0] if relative else values[0]
         else:
@@ -536,9 +544,21 @@ def path_box(d):
         points.append((x, y))
         command = {'M': 'L', 'm': 'l'}.get(command, command)
     xs, ys = {round(p[0], 2) for p in points}, {round(p[1], 2) for p in points}
-    if len(xs) != 2 or len(ys) not in (1, 2) or len(points) < 4:
+    if rounded:
+        # Round corners add points, but every point stays on the edge of the box.
+        if len(xs) < 2 or len(points) < 8 or any(round(px, 2) not in (min(xs), max(xs)) and round(py, 2) not in (min(ys), max(ys)) for px, py in points):
+            return None
+    elif len(xs) != 2 or len(ys) not in (1, 2) or len(points) < 4:
         return None
     return min(xs), min(ys), round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2)
+
+
+def stack_gap(drawn):
+    """The distance between the bars of a stack, or 0. A style may take a few points off each bar for it."""
+    boxes = [b for color in drawn.values() for b in color if b[2] > 12 and b[3] > 0.5]
+    gaps = [below[1] - above[1] - above[3] for above in boxes for below in boxes
+            if abs(above[0] - below[0]) < 0.1 and abs(above[2] - below[2]) < 0.1]
+    return min((gap for gap in gaps if 0 < gap <= 4), default=0)
 
 
 def chart_problems(svg, specification, rows, context, stacked):
@@ -554,6 +574,7 @@ def chart_problems(svg, specification, rows, context, stacked):
         if label not in text:
             problems.append(f'the label {label} is missing')
     drawn = bars(svg)
+    gap = stack_gap(drawn) if stacked else 0
     # The bars of a segment share a colour with the legend's swatch, which is
     # smaller. A zero draws a bar without height, which some engines leave out; find the
     # segments by their proportions rather than by a fixed count.
@@ -566,7 +587,7 @@ def chart_problems(svg, specification, rows, context, stacked):
             tall = sorted(sorted(boxes, key=lambda b: -b[3])[:len(expected)])
             if len(tall) != len(expected) or segment in matched:
                 continue
-            ratios = [b[3] / v for b, (_, v) in zip(tall, expected)]
+            ratios = [(b[3] + gap) / v for b, (_, v) in zip(tall, expected)]
             if max(ratios) - min(ratios) > 0.03 * max(ratios) or (scale and abs(ratios[0] - scale) > 0.03 * scale):
                 continue
             scale = scale or ratios[0]
@@ -580,7 +601,7 @@ def chart_problems(svg, specification, rows, context, stacked):
         if not (first and second):
             continue
         same = abs(first[0] - second[0]) < 1
-        if stacked and not (same and min(abs(first[1] + first[3] - second[1]), abs(second[1] + second[3] - first[1])) < 1.5):
+        if stacked and not (same and min(abs(first[1] + first[3] + gap - second[1]), abs(second[1] + second[3] + gap - first[1])) < 1.5):
             problems.append(f'the bars of {category} are not stacked')
         if not stacked and (same or second[0] < first[0] or abs(first[1] + first[3] - second[1] - second[3]) > 1.5):
             problems.append(f'the bars of {category} do not stand side by side in the declared order')
