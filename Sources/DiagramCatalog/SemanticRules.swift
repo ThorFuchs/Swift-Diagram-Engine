@@ -92,7 +92,9 @@ public struct SemanticDiagnostic: Hashable, Sendable, CustomStringConvertible {
 
 /// How much of a specimen's input contract the engine checks.
 public enum RuleCoverage: Hashable, Sendable {
-    /// The schemas and every listed constraint are executable rules.
+    /// The schemas and every constraint that the data can show are
+    /// executable rules. What only a person can judge is listed in
+    /// ``Specimen/Input/judgements``.
     case checked
     /// Only the schemas are checked; these constraints are prose so far.
     case schemaOnly(unchecked: [String])
@@ -109,9 +111,7 @@ public struct SemanticCheck: Hashable, Sendable {
 
 /// Executable forms of the prose constraints in `Specimen.Input.constraints`.
 ///
-/// Rules exist for the keyed category × segment measures, the histogram of
-/// supplied bins, colours, calendars, graphs, plans, maps, samples, assessments, charts and cards. Every
-/// other specimen reports
+/// Every specimen of the catalogue has rules. One without any would report
 /// ``RuleCoverage/schemaOnly(unchecked:)``, so a client can say that a
 /// candidate is only partly checked.
 public enum SemanticRules {
@@ -154,6 +154,9 @@ public enum SemanticRules {
         found = found ?? compositionFindings(id, rows: rows, context: context, parameters: parameters)
             ?? typographyFindings(id, data: data, parameters: parameters)
             ?? calendarFigureFindings(id, rows: rows, context: context, parameters: parameters)
+        found = found ?? comparisonFindings(id, rows: rows, context: context, parameters: parameters, qualifications: qualifications)
+            ?? seriesFindings(id, rows: rows, context: context, parameters: parameters, qualifications: qualifications)
+            ?? structureFindings(id, rows: rows, context: context, parameters: parameters)
         if let found {
             return SemanticCheck(coverage: .checked, diagnostics: found)
         }

@@ -1,0 +1,179 @@
+specimen	statement
+categorical-field-raster	Each place has the class of the nearest sample; no class was averaged.
+sampled-field-raster	All samples measure the same thing in the declared units.
+sampled-field-raster	Places without a sample are left out, not filled in.
+sampled-function-curve	All values come from the function named in functionIdentity.
+sampled-function-curve	The step is small enough for the shape, and jumps of the function are stated.
+group-convex-hull	Both axes have the same scale, so distances compare.
+group-convex-hull	The reader knows that a hull also covers places without a sample and is no confidence region.
+vector-field	Both components have the declared unit.
+vector-field	Both axes have the same scale, so directions are true.
+grid-choropleth	All regions use the same statistic with the same denominator.
+grid-choropleth	The tiles are a schematic arrangement, not a map of distances.
+arc-network	The links have no direction, or the direction is told elsewhere.
+prepared-directed-network	The places come from a layout and measure nothing.
+weighted-adjacency-matrix	A weight of 0 means that there is no link, not that it is unknown.
+paired-displacement-arrows	Both ends of an arrow are the same thing under the two conditions named in pairMeaning.
+paired-displacement-arrows	Both ends use the same units.
+centered-streamgraph	The series are disjoint parts of one total.
+centered-streamgraph	All values are in the declared unit.
+gapped-area	A null means that nothing was observed.
+gapped-area	All values are in the declared unit, and zero means none.
+overlapping-area-series	All values are in the declared unit, and zero means none.
+overlapping-area-series	The areas aren't read as parts of a total.
+rank-ribbon	The thickness is either a quantity or a constant width, and the text says which.
+stacked-absolute-area	The series are disjoint parts of one total.
+stacked-absolute-area	All values are in the declared unit.
+stacked-proportion-area	The series are disjoint and together make up the whole at each place.
+zero-baseline-area	All values are in the declared unit, and zero means none.
+zero-baseline-area	The area isn't read as a total unless that is defined.
+connected-scatter	The order is that of the observations, as named in orderMeaning.
+connected-scatter	Every observation uses the declared units.
+difference-area	Both values of a row are in the same unit and belong to the same place.
+difference-area	It is stated what the reference is.
+line-with-band	bandMeaning says what the band is and how it was estimated.
+line-with-band	All values are in the declared unit.
+ohlc-candlestick	All prices are quoted in the declared unit.
+ohlc-candlestick	The sessions are in the order of time.
+renko-price-chart	The bricks were built from the named price by the named reversal rule.
+renko-price-chart	The reader knows that a brick stands for no fixed time.
+relative-index-line	No base value was zero before the series was divided by it.
+relative-index-line	A ratio to the base makes sense for this measure.
+cumulative-sum-line	All changes are in the declared unit.
+cumulative-sum-line	The initial total belongs to the moment before the first step.
+gapped-line	Places without an observation have a row with null, so that the line breaks there.
+numeric-line	All values are in the declared unit.
+numeric-line	A straight line between two observations is a fair reading.
+numeric-multiseries-line	x means the same for every series.
+numeric-multiseries-line	All values are in the declared unit.
+numeric-multiseries-line	Places missing in one series are told to the reader.
+residual-over-time	Observed and fitted value of a row belong together and share the unit.
+residual-over-time	model names the model and whether it has seen these observations.
+seasonal-cycle-plot	A season means the same in every period.
+seasonal-cycle-plot	All values are in the declared unit.
+seasonal-cycle-plot	Periods without a row were not observed; they aren't zero.
+series-with-reference	referenceMethod says where the reference comes from.
+series-with-reference	Both values of a row are in the declared unit.
+rank-bump-series	Rank 1 means the same at every stage.
+rank-bump-series	The distance between ranks isn't read as a difference in value.
+slope-comparison	Both stages were measured the same way, in the declared unit.
+ranked-bar-sequence	A value of 0 was measured; it doesn't stand for a missing one.
+ranked-bar-sequence	The frames are in their order.
+ranked-bar-sequence	The app that shows the frames respects reduced motion.
+ordered-signal-ridgeline	All signals were sampled together and have the declared unit.
+ordered-signal-ridgeline	The reader knows that the lanes are spread apart and may overlap.
+interval-timeline	All days belong to the declared calendar and time zone.
+route-time-diagram	All distances are measured along the same route from the same origin.
+route-time-diagram	Transfers and directions are told in a text where they matter.
+temporal-period-column	All days belong to the declared calendar and time zone.
+temporal-period-column	All values are in the declared unit.
+waterfall-contributions	The steps are in the intended order.
+waterfall-contributions	All steps are in the same unit, and none counts twice.
+diverging-bar	All values are in the declared unit.
+diverging-bar	Being above or below zero has a meaning for this measure.
+diverging-stacked-bar	All values are in the declared unit.
+diverging-stacked-bar	The components are disjoint on each side of zero.
+horizontal-ranked-bar	All values are in the declared unit, and zero means none.
+horizontal-ranked-bar	Equal values may stay in the order of the data.
+horizontal-stacked-composition	The components are disjoint and in the declared unit.
+horizontal-stacked-composition	Each category is a whole that its components fill.
+horizontal-stacked-proportion	The components are disjoint and fill each category.
+horizontal-stacked-proportion	The reader knows that the categories may differ in size.
+ordinal-period-column	The periods are in the order of time.
+ordinal-period-column	The reader knows that equal widths may stand for unequal durations.
+overlapping-category-bars	The groups aren't read as parts of a total.
+overlapping-category-bars	All values are in the declared unit, and zero means none.
+population-pyramid	Both sides count the same kind of thing at the same time.
+stacked-proportion-column	The segments are disjoint and fill each category.
+stacked-proportion-column	The total of each category is told next to the shares.
+vertical-category-column	All values are in the declared unit, and zero means none.
+grouped-sample-boxplot	Equal observations were made separately; none is a copy.
+grouped-sample-boxplot	Nothing missing was replaced by a value.
+target-bullet	Actual value, target and capacity of a category have the same unit.
+target-bullet	All categories share that unit when they share an axis.
+concentric-ring-composition	The categories are disjoint and fill each ring.
+concentric-ring-composition	The reader knows that a larger ring doesn't stand for a larger total.
+radial-part-to-whole	The categories are disjoint and make up one whole.
+radial-part-to-whole	Categories with the value 0 are told in a text, because they aren't visible.
+overlapping-density-curves	All curves were estimated the same way, as named in method.
+overlapping-density-curves	There were enough observations for each curve.
+ridgeline-density	All curves were estimated the same way, as named in estimator.
+ridgeline-density	The curves don't hide each other where they are compared.
+directional-frequency-rose	Bearings count clockwise from north.
+directional-frequency-rose	A sector without a row wasn't observed; it isn't zero.
+directional-line-profile	Bearings count clockwise from north.
+directional-line-profile	All magnitudes share the declared unit, and zero means none.
+directional-line-profile	missingPolicy says whether bearings are missing.
+category-change-arrow	Before and after were measured the same way, in the declared unit.
+category-dot	All values are in the declared unit.
+category-dot	Each value was summarized before, and the text says how.
+category-range-comparison	All measures of a category are in the declared unit.
+category-range-comparison	The reader knows that the range is that of the measures, not an uncertainty.
+grouped-strip-with-summary	Equal observations were made separately; none is a copy.
+grouped-strip-with-summary	The chosen summary suits the distribution.
+lollipop-comparison	All values are in the declared unit, and zero means none.
+ordinal-strip-plot	Each row is one observation.
+ordinal-strip-plot	The categories appear in their intended order.
+point-interval-estimate	intervalMeaning says what the interval is, such as a 95% confidence interval.
+point-interval-estimate	All values are in the declared unit.
+categorical-heatmap	All values are in the declared unit.
+categorical-heatmap	A missing cell wasn't observed; it isn't zero.
+temporal-heatmap	periodMeaning and slotMeaning describe the rows correctly, in the declared calendar and time zone.
+temporal-heatmap	A missing cell wasn't observed; it isn't zero.
+barcode-distribution	Each row is one observation.
+barcode-distribution	The reader knows that equal values lie on each other.
+cumulative-distribution	All fractions refer to the same population.
+empirical-cdf	Each row is one observation.
+empirical-cdf	Groups are compared by shares, not by counts.
+overlapping-frequency-histogram	The groups have the same number of observations, or the text says how many.
+relative-frequency-histogram	All groups count a value on an edge into the same bin.
+relative-frequency-histogram	The fractions refer to the group they stand in.
+sample-frequency-histogram	Each row is one observation, and none is missing.
+stacked-frequency-histogram	Each observation was counted for one component only.
+variable-width-density-histogram	The bins cover all observations.
+marimekko	All widths are shares of one total.
+marimekko	The components are disjoint and fill each group.
+empirical-theoretical-density	estimator and referenceModel name the bandwidth and the parameters used.
+empirical-theoretical-density	x is standardized the same way for both curves.
+roc-curve	Both rates come from the same population with the same labels.
+roc-curve	Ties and missing scores were treated as the text says.
+parallel-coordinate-profile	normalization says from which range each axis was scaled, and which end is better.
+radial-rose-area	All values are in the declared unit, and zero means none.
+quantile-quantile	Both quantiles are in the same unit, so that the line of equality has a meaning.
+radar-profile	normalization says what 0 and 1 mean on each axis.
+radar-profile	A higher value means the same kind of thing on every axis.
+diverging-color-scatter	All deviations are measured from the named reference, in the declared unit.
+grouped-scatter	All observations use the declared units.
+grouped-scatter	The groups have no order.
+ordinal-bubble-matrix	All magnitudes are in the declared unit.
+ordinal-bubble-matrix	A missing cell wasn't observed; it isn't zero.
+proportional-area-bubble	All sizes are in the declared unit.
+proportional-area-bubble	Observations with the size 0 are told in a text, because they aren't visible.
+quadrant-reference-scatter	Both thresholds are documented, with the side to which a value on them belongs.
+quadrant-reference-scatter	The quadrants aren't read as causes.
+rectangular-binned-bubble	A cell without a row had no observation, or the text says otherwise.
+xy-scatter	Each row is one observation; equal rows were observed separately.
+xy-scatter	All values of an axis are in its declared unit.
+prepared-semicircular-seat-map	The seats of each group match its true allocation.
+prepared-semicircular-seat-map	The reader knows that the order isn't a ranking or the real seating.
+ternary-composition	The three parts are all there is, in the denominator named in the context.
+isotype-unit	Each symbol stands for the amount named in unitPerGlyph.
+stacked-observation-dots	Each dot stands for one observation.
+waffle-composition	allocation and rounding say how the shares became whole cells.
+count-proportion-unit-strip	The positive units belong to the total of the same group.
+count-proportion-unit-strip	The reader knows that the places of the dots measure nothing.
+continuous-grid-heatmap	All values are in the declared unit.
+continuous-grid-heatmap	A missing cell wasn't observed; it isn't zero.
+correlation-matrix	All coefficients use the named estimator and treatment of missing data.
+correlation-matrix	Coefficients that aren't defined are left out and told in a text.
+diverging-value-stripes	The periods are in the order of time.
+diverging-value-stripes	Zero stands for the named reference.
+diverging-value-stripes	Missing periods are told in a text.
+prepared-circle-packing	The reader knows that the circle of a parent is larger than the sum of its children.
+prepared-icicle	All weights are in the declared unit.
+prepared-treemap	All weights are in the declared unit.
+cluster-dendrogram	The length of a branch isn't read as a distance unless branchMeaning says so.
+indented-tree	Everything stands below the right parent.
+tidy-tree	A delimiter that belongs to a name was replaced before the paths were written.
+typography.geometry.glyph-anatomy	The file with this hash is the typeface that is meant.
+typography.repertoire.glyph-grid	The file with this hash is the typeface that is meant.

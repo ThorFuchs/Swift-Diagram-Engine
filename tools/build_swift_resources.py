@@ -419,9 +419,17 @@ def add_input_roles(specimens: list[dict]) -> None:
         if row["section"] not in SECTIONS or row["parameter"] in sections:
             raise SystemExit(f"parameters.tsv: {row['parameter']}")
         sections[row["parameter"]] = row
+    judgements: dict[str, list[str]] = {}
+    for row in tsv(INPUT_ROLES / "judgements.tsv"):
+        listed = judgements.setdefault(row["specimen"], [])
+        if not row["statement"] or row["statement"] in listed:
+            raise SystemExit(f"judgements.tsv: {row['specimen']}: empty or repeated statement")
+        listed.append(row["statement"])
     used: set[str] = set()
     for record in specimens:
         name = record["id"]
+        if name in judgements:
+            record["input"]["judgements"] = judgements.pop(name)
         fields, required = schema_members(record["input"]["dataSchema"])
         rows = roles.pop(name, {})
         if set(rows) != set(fields):
@@ -460,6 +468,8 @@ def add_input_roles(specimens: list[dict]) -> None:
         record["parameters"]["presentation"] = presentation
     if roles:
         raise SystemExit(f"roles.tsv: unknown specimens {sorted(roles)}")
+    if judgements:
+        raise SystemExit(f"judgements.tsv: unknown specimens {sorted(judgements)}")
     if set(sections) - used:
         raise SystemExit(f"parameters.tsv: unused {sorted(set(sections) - used)}")
 
