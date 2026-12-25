@@ -306,9 +306,9 @@ run uploads them as `evidence-apple` and `evidence-linux`.
     version contains the system version, because Swift Charts belongs to it.
   - `graph` (`*.graph.json`) draws indented, tidy and radial trees and mind maps
     from rows with a parent or with a path. PDF and SVG, with the document
-    style. A drawing is as large as its tree. Networks and control flow are
-    left out: they need the package trait `Graphviz`, and the adapter does not
-    map them yet.
+    style. A drawing is as large as its tree. Later releases of the
+    package also draw networks, process chains, control flows and swimlanes,
+    without its trait `Graphviz`.
   - `Projector.bundled()` adds a recipe for each contract that these packages take
     as it is (`catalog/realizations/adapters.tsv`): 103 charts and 4 trees. The
     ordered event timeline and the state timing traces have a recipe file,
