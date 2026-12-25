@@ -46,7 +46,7 @@ SOURCES = {
     "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.5.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.1.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.4.0"},
-    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "claude/project-thread-2cojml"},
+    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "claude/project-thread-75ys74"},
 }
 
 FAMILY_SYMBOLS = {
@@ -295,8 +295,6 @@ CHART_SYMBOLS = {
     "indexed-series": "chart.xyaxis.line", "indexed-grids": "square.grid.3x3", "trees": "square.split.2x2",
     "graphs": "point.3.connected.trianglepath.dotted", "geography": "map", "fields": "function",
 }
-# The adapter takes no images.
-WITHOUT_ADAPTER = {"multivariate-observations/scatter/image-scatter"}
 
 
 def charts(repo):
@@ -313,7 +311,7 @@ def charts(repo):
         for family in model["families"]:
             for profile in family["profiles"]:
                 selector = f"{model['id']}/{family['id']}/{profile['id']}"
-                if selector not in qualified or selector in WITHOUT_ADAPTER or selector in drawn:
+                if selector not in qualified or selector in drawn:
                     continue
                 drawn.add(selector)
                 example = json.loads((contracts / f"{selector}.json").read_text(encoding="utf-8"))["example"]
@@ -324,7 +322,7 @@ def charts(repo):
                 entries.append({"file": file, "title": profile["name"], "summary": profile["purpose"], "size": [640, 400]})
         if entries:
             sections.append({"title": model["name"], "symbol": CHART_SYMBOLS[model["id"]], "examples": entries})
-    missing = qualified - drawn - WITHOUT_ADAPTER
+    missing = qualified - drawn
     if missing:
         sys.exit(f"not in the catalogue: {sorted(missing)}")
     (target / "sections.json").write_text(json.dumps({"sections": sections}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

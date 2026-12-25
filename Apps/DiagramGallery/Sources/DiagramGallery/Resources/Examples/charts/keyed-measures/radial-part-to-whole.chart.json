@@ -1,20 +1,20 @@
 {
  "selector": "keyed-measures/composition/radial-part-to-whole",
  "context": {
-  "unit": "count"
+  "unit": "votes"
  },
  "data": [
   {
-   "category": "Support",
-   "value": 3
+   "category": "Town list",
+   "value": 3150
   },
   {
-   "category": "Build",
-   "value": 7
+   "category": "Harbour party",
+   "value": 3820
   },
   {
-   "category": "Research",
-   "value": 5
+   "category": "Independents",
+   "value": 2940
   }
  ],
  "parameters": {

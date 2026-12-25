@@ -2,42 +2,193 @@
  "selector": "indexed-series/line/numeric-multiseries-line",
  "context": {
   "seriesOrder": [
-   "Amber",
-   "Slate"
+   "Recipes",
+   "Travel",
+   "Garden"
   ],
-  "xUnit": "day-index",
-  "yUnit": "count"
+  "xUnit": "month",
+  "yUnit": "thousand visitors"
  },
  "data": [
   {
-   "series": "Amber",
+   "series": "Recipes",
    "x": 1,
-   "y": 6
+   "y": 31
   },
   {
-   "series": "Amber",
+   "series": "Recipes",
    "x": 2,
-   "y": 9
+   "y": 34
   },
   {
-   "series": "Amber",
+   "series": "Recipes",
    "x": 3,
+   "y": 33
+  },
+  {
+   "series": "Recipes",
+   "x": 4,
+   "y": 38
+  },
+  {
+   "series": "Recipes",
+   "x": 5,
+   "y": 41
+  },
+  {
+   "series": "Recipes",
+   "x": 6,
+   "y": 39
+  },
+  {
+   "series": "Recipes",
+   "x": 7,
+   "y": 36
+  },
+  {
+   "series": "Recipes",
+   "x": 8,
+   "y": 37
+  },
+  {
+   "series": "Recipes",
+   "x": 9,
+   "y": 44
+  },
+  {
+   "series": "Recipes",
+   "x": 10,
+   "y": 49
+  },
+  {
+   "series": "Recipes",
+   "x": 11,
+   "y": 58
+  },
+  {
+   "series": "Recipes",
+   "x": 12,
+   "y": 71
+  },
+  {
+   "series": "Travel",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "series": "Travel",
+   "x": 2,
+   "y": 24
+  },
+  {
+   "series": "Travel",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "series": "Travel",
+   "x": 4,
+   "y": 39
+  },
+  {
+   "series": "Travel",
+   "x": 5,
+   "y": 52
+  },
+  {
+   "series": "Travel",
+   "x": 6,
+   "y": 68
+  },
+  {
+   "series": "Travel",
+   "x": 7,
+   "y": 74
+  },
+  {
+   "series": "Travel",
+   "x": 8,
+   "y": 66
+  },
+  {
+   "series": "Travel",
+   "x": 9,
+   "y": 41
+  },
+  {
+   "series": "Travel",
+   "x": 10,
+   "y": 30
+  },
+  {
+   "series": "Travel",
+   "x": 11,
+   "y": 24
+  },
+  {
+   "series": "Travel",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "series": "Garden",
+   "x": 1,
    "y": 8
   },
   {
-   "series": "Slate",
-   "x": 1,
-   "y": 11
-  },
-  {
-   "series": "Slate",
+   "series": "Garden",
    "x": 2,
-   "y": 10
+   "y": 12
   },
   {
-   "series": "Slate",
+   "series": "Garden",
    "x": 3,
-   "y": 14
+   "y": 27
+  },
+  {
+   "series": "Garden",
+   "x": 4,
+   "y": 46
+  },
+  {
+   "series": "Garden",
+   "x": 5,
+   "y": 49
+  },
+  {
+   "series": "Garden",
+   "x": 6,
+   "y": 44
+  },
+  {
+   "series": "Garden",
+   "x": 7,
+   "y": 35
+  },
+  {
+   "series": "Garden",
+   "x": 8,
+   "y": 28
+  },
+  {
+   "series": "Garden",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "series": "Garden",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "series": "Garden",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "series": "Garden",
+   "x": 12,
+   "y": 6
   }
  ],
  "parameters": {}

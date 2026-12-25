@@ -2,40 +2,40 @@
  "selector": "multivariate-observations/scatter/text-scatter",
  "context": {
   "axisUnits": [
-   "weight as a rank",
+   "typical weight in kg",
    "top speed in km/h"
   ]
  },
  "data": [
-  {
-   "label": "Hare",
-   "x": 4,
-   "y": 70
-  },
-  {
-   "label": "Fox",
-   "x": 6,
-   "y": 50
-  },
-  {
-   "label": "Deer",
-   "x": 30,
-   "y": 76
-  },
   {
    "label": "Wolf",
    "x": 45,
    "y": 60
   },
   {
-   "label": "Horse",
-   "x": 62,
-   "y": 71
+   "label": "Deer",
+   "x": 160,
+   "y": 72
+  },
+  {
+   "label": "Lion",
+   "x": 190,
+   "y": 80
   },
   {
    "label": "Bear",
-   "x": 70,
-   "y": 48
+   "x": 250,
+   "y": 50
+  },
+  {
+   "label": "Moose",
+   "x": 400,
+   "y": 56
+  },
+  {
+   "label": "Horse",
+   "x": 480,
+   "y": 70
   }
  ],
  "parameters": {}

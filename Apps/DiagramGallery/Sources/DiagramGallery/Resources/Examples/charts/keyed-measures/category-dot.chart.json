@@ -2,24 +2,59 @@
  "selector": "keyed-measures/dot/category-dot",
  "context": {
   "categoryOrder": [
-   "Research",
-   "Design",
-   "Delivery"
+   "Bat",
+   "Tiger",
+   "Cat",
+   "Dog",
+   "Rabbit",
+   "Pig",
+   "Human",
+   "Seal",
+   "Cow",
+   "Horse"
   ],
-  "unit": "count"
+  "unit": "hours of sleep per day"
  },
  "data": [
   {
-   "category": "Research",
-   "value": 27
+   "category": "Bat",
+   "value": 19
   },
   {
-   "category": "Design",
-   "value": 18
+   "category": "Tiger",
+   "value": 16
   },
   {
-   "category": "Delivery",
-   "value": 34
+   "category": "Cat",
+   "value": 13
+  },
+  {
+   "category": "Dog",
+   "value": 12
+  },
+  {
+   "category": "Rabbit",
+   "value": 11
+  },
+  {
+   "category": "Pig",
+   "value": 9
+  },
+  {
+   "category": "Human",
+   "value": 8
+  },
+  {
+   "category": "Seal",
+   "value": 6
+  },
+  {
+   "category": "Cow",
+   "value": 4
+  },
+  {
+   "category": "Horse",
+   "value": 3
   }
  ],
  "parameters": {}

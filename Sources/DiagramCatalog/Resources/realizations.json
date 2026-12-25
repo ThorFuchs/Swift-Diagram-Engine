@@ -7359,6 +7359,12 @@
    "type": "multivariate-observations/scatter/image-scatter"
   },
   {
+   "engine": "chart-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "multivariate-observations/scatter/image-scatter"
+  },
+  {
    "engine": "echarts",
    "examples": 1,
    "route": "example",

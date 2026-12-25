@@ -2,24 +2,44 @@
  "selector": "keyed-measures/bar/diverging-bar",
  "context": {
   "categoryOrder": [
-   "Service A",
-   "Service B",
-   "Service C"
+   "Old Town",
+   "Harbour",
+   "University",
+   "Riverside",
+   "Garden Suburb",
+   "Mill Quarter",
+   "Eastfield"
   ],
-  "unit": "count"
+  "unit": "% above or below the average rent of the city"
  },
  "data": [
   {
-   "category": "Service A",
-   "value": -8
+   "category": "Old Town",
+   "value": 18
   },
   {
-   "category": "Service B",
-   "value": 5
+   "category": "Harbour",
+   "value": 11
   },
   {
-   "category": "Service C",
-   "value": 12
+   "category": "University",
+   "value": 7
+  },
+  {
+   "category": "Riverside",
+   "value": 2
+  },
+  {
+   "category": "Garden Suburb",
+   "value": -4
+  },
+  {
+   "category": "Mill Quarter",
+   "value": -9
+  },
+  {
+   "category": "Eastfield",
+   "value": -14
   }
  ],
  "parameters": {}

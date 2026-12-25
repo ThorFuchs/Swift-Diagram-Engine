@@ -1,27 +1,87 @@
 {
  "selector": "indexed-series/difference/line-with-band",
  "context": {
-  "bandMeaning": "observed min/max",
-  "unit": "score"
+  "bandMeaning": "middle half of all rents",
+  "unit": "euros per square metre"
  },
  "data": [
   {
-   "center": 4,
-   "lower": 3,
-   "upper": 6,
-   "x": 0
+   "center": 6.8,
+   "lower": 5.8,
+   "upper": 8.1,
+   "x": 2012
   },
   {
-   "center": 5,
-   "lower": 2,
-   "upper": 7,
-   "x": 1
+   "center": 7.0,
+   "lower": 6,
+   "upper": 8.4,
+   "x": 2013
   },
   {
-   "center": 6,
-   "lower": 5,
-   "upper": 8,
-   "x": 2
+   "center": 7.3,
+   "lower": 6.2,
+   "upper": 8.8,
+   "x": 2014
+  },
+  {
+   "center": 7.7,
+   "lower": 6.5,
+   "upper": 9.4,
+   "x": 2015
+  },
+  {
+   "center": 8.1,
+   "lower": 6.9,
+   "upper": 9.9,
+   "x": 2016
+  },
+  {
+   "center": 8.6,
+   "lower": 7.3,
+   "upper": 10.5,
+   "x": 2017
+  },
+  {
+   "center": 9.2,
+   "lower": 7.9,
+   "upper": 11.2,
+   "x": 2018
+  },
+  {
+   "center": 9.7,
+   "lower": 8.3,
+   "upper": 11.8,
+   "x": 2019
+  },
+  {
+   "center": 10.1,
+   "lower": 8.7,
+   "upper": 12.4,
+   "x": 2020
+  },
+  {
+   "center": 10.4,
+   "lower": 9,
+   "upper": 12.8,
+   "x": 2021
+  },
+  {
+   "center": 10.9,
+   "lower": 9.4,
+   "upper": 13.4,
+   "x": 2022
+  },
+  {
+   "center": 11.6,
+   "lower": 10,
+   "upper": 14.2,
+   "x": 2023
+  },
+  {
+   "center": 12.2,
+   "lower": 10.6,
+   "upper": 14.9,
+   "x": 2024
   }
  ],
  "parameters": {

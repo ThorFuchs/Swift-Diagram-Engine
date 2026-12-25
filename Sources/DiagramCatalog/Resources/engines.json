@@ -158,7 +158,7 @@
    "technicalDispatch": "linked"
   },
   {
-   "holds": "At most three categories by colour. The adapter takes no images, so it leaves out the image scatter.",
+   "holds": "At most three categories by colour.",
    "id": "chart-graphics",
    "input": "Selector, data, context and parameters in the form of this catalogue’s contracts",
    "lane": "native-specialist",

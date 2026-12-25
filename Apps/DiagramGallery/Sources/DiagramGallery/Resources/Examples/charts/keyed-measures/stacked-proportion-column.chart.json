@@ -2,35 +2,94 @@
  "selector": "keyed-measures/bar/stacked-proportion-column",
  "context": {
   "categoryOrder": [
-   "North",
-   "South"
+   "2005",
+   "2010",
+   "2015",
+   "2020",
+   "2025"
   ],
   "segmentOrder": [
-   "Direct",
-   "Partner"
+   "Coal and gas",
+   "Wind and sun",
+   "Other"
   ],
-  "unit": "count"
+  "unit": "TWh"
  },
  "data": [
   {
-   "category": "North",
-   "segment": "Direct",
-   "value": 14
+   "category": "2005",
+   "segment": "Coal and gas",
+   "value": 341
   },
   {
-   "category": "North",
-   "segment": "Partner",
-   "value": 9
+   "category": "2005",
+   "segment": "Wind and sun",
+   "value": 28
   },
   {
-   "category": "South",
-   "segment": "Direct",
-   "value": 11
+   "category": "2005",
+   "segment": "Other",
+   "value": 96
   },
   {
-   "category": "South",
-   "segment": "Partner",
-   "value": 17
+   "category": "2010",
+   "segment": "Coal and gas",
+   "value": 318
+  },
+  {
+   "category": "2010",
+   "segment": "Wind and sun",
+   "value": 61
+  },
+  {
+   "category": "2010",
+   "segment": "Other",
+   "value": 92
+  },
+  {
+   "category": "2015",
+   "segment": "Coal and gas",
+   "value": 272
+  },
+  {
+   "category": "2015",
+   "segment": "Wind and sun",
+   "value": 118
+  },
+  {
+   "category": "2015",
+   "segment": "Other",
+   "value": 85
+  },
+  {
+   "category": "2020",
+   "segment": "Coal and gas",
+   "value": 191
+  },
+  {
+   "category": "2020",
+   "segment": "Wind and sun",
+   "value": 184
+  },
+  {
+   "category": "2020",
+   "segment": "Other",
+   "value": 78
+  },
+  {
+   "category": "2025",
+   "segment": "Coal and gas",
+   "value": 124
+  },
+  {
+   "category": "2025",
+   "segment": "Wind and sun",
+   "value": 263
+  },
+  {
+   "category": "2025",
+   "segment": "Other",
+   "value": 71
   }
  ],
  "parameters": {

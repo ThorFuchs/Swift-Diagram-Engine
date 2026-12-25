@@ -2,38 +2,188 @@
  "selector": "sample-populations/dot/grouped-strip-with-summary",
  "context": {
   "summary": "median",
-  "unit": "milliseconds"
+  "unit": "cm of growth in two weeks"
  },
  "data": [
   {
-   "group": "Bench A",
-   "sample": "a1",
-   "value": 2
+   "group": "None",
+   "sample": "n1",
+   "value": 2.8
   },
   {
-   "group": "Bench A",
-   "sample": "a2",
+   "group": "None",
+   "sample": "n2",
+   "value": 2.9
+  },
+  {
+   "group": "None",
+   "sample": "n3",
+   "value": 3.4
+  },
+  {
+   "group": "None",
+   "sample": "n4",
+   "value": 3.6
+  },
+  {
+   "group": "None",
+   "sample": "n5",
+   "value": 4.1
+  },
+  {
+   "group": "None",
+   "sample": "n6",
+   "value": 4.3
+  },
+  {
+   "group": "None",
+   "sample": "n7",
+   "value": 4.6
+  },
+  {
+   "group": "None",
+   "sample": "n8",
+   "value": 4.9
+  },
+  {
+   "group": "None",
+   "sample": "n9",
+   "value": 5.3
+  },
+  {
+   "group": "Compost",
+   "sample": "c1",
+   "value": 4.5
+  },
+  {
+   "group": "Compost",
+   "sample": "c2",
+   "value": 4.6
+  },
+  {
+   "group": "Compost",
+   "sample": "c3",
    "value": 5
   },
   {
-   "group": "Bench A",
-   "sample": "a3",
+   "group": "Compost",
+   "sample": "c4",
+   "value": 5.5
+  },
+  {
+   "group": "Compost",
+   "sample": "c5",
    "value": 6
   },
   {
-   "group": "Bench B",
+   "group": "Compost",
+   "sample": "c6",
+   "value": 6.7
+  },
+  {
+   "group": "Compost",
+   "sample": "c7",
+   "value": 7.1
+  },
+  {
+   "group": "Compost",
+   "sample": "c8",
+   "value": 7.8
+  },
+  {
+   "group": "Compost",
+   "sample": "c9",
+   "value": 7.9
+  },
+  {
+   "group": "Mineral",
+   "sample": "m1",
+   "value": 5.3
+  },
+  {
+   "group": "Mineral",
+   "sample": "m2",
+   "value": 7.1
+  },
+  {
+   "group": "Mineral",
+   "sample": "m3",
+   "value": 7.6
+  },
+  {
+   "group": "Mineral",
+   "sample": "m4",
+   "value": 8.8
+  },
+  {
+   "group": "Mineral",
+   "sample": "m5",
+   "value": 8.9
+  },
+  {
+   "group": "Mineral",
+   "sample": "m6",
+   "value": 9.1
+  },
+  {
+   "group": "Mineral",
+   "sample": "m7",
+   "value": 9.2
+  },
+  {
+   "group": "Mineral",
+   "sample": "m8",
+   "value": 9.9
+  },
+  {
+   "group": "Mineral",
+   "sample": "m9",
+   "value": 10
+  },
+  {
+   "group": "Both",
    "sample": "b1",
-   "value": 1
+   "value": 7.2
   },
   {
-   "group": "Bench B",
+   "group": "Both",
    "sample": "b2",
-   "value": 2
+   "value": 7.7
   },
   {
-   "group": "Bench B",
+   "group": "Both",
    "sample": "b3",
-   "value": 9
+   "value": 10
+  },
+  {
+   "group": "Both",
+   "sample": "b4",
+   "value": 10
+  },
+  {
+   "group": "Both",
+   "sample": "b5",
+   "value": 10
+  },
+  {
+   "group": "Both",
+   "sample": "b6",
+   "value": 10.1
+  },
+  {
+   "group": "Both",
+   "sample": "b7",
+   "value": 10.5
+  },
+  {
+   "group": "Both",
+   "sample": "b8",
+   "value": 10.8
+  },
+  {
+   "group": "Both",
+   "sample": "b9",
+   "value": 11.2
   }
  ],
  "parameters": {

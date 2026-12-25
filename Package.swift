@@ -87,8 +87,7 @@ let package = Package(
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         // The contracts of the diagram types. They are written there and nowhere else.
-        // From "1.0.0" on, once it is released; until then its branch.
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", branch: "claude/project-thread-2cojml"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // 0.3.3 is the first version with `DiagramStyle.parts`.
@@ -113,7 +112,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.4.0"),
         // From "0.5.0" on, the first version on the catalogue's 1.0.0.
-        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", branch: "claude/project-thread-2cojml"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", branch: "claude/project-thread-75ys74"),
         .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.2.0"),
     ],
     targets: [

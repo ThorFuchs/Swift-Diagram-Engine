@@ -1,41 +1,171 @@
 {
  "selector": "indexed-series/rank-frames/ranked-bar-sequence",
  "context": {
-  "unit": "units"
+  "unit": "thousand inhabitants"
  },
  "data": [
   {
    "frame": 0,
-   "id": "Cedar",
-   "value": 6
+   "id": "Port Allen",
+   "value": 38
   },
   {
    "frame": 0,
-   "id": "Birch",
-   "value": 3
+   "id": "Lakeside",
+   "value": 41
   },
   {
    "frame": 0,
-   "id": "Pine",
-   "value": 4
+   "id": "Stonebridge",
+   "value": 55
   },
   {
-   "frame": 1,
-   "id": "Cedar",
-   "value": 5
+   "frame": 0,
+   "id": "Hillford",
+   "value": 12
   },
   {
-   "frame": 1,
-   "id": "Birch",
+   "frame": 0,
+   "id": "Marlow",
+   "value": 29
+  },
+  {
+   "frame": 0,
+   "id": "Ashby",
+   "value": 18
+  },
+  {
+   "frame": 0,
+   "id": "Eastfield",
    "value": 9
   },
   {
+   "frame": 0,
+   "id": "Millbrook",
+   "value": 22
+  },
+  {
    "frame": 1,
-   "id": "Pine",
-   "value": 4
+   "id": "Port Allen",
+   "value": 52
+  },
+  {
+   "frame": 1,
+   "id": "Lakeside",
+   "value": 47
+  },
+  {
+   "frame": 1,
+   "id": "Stonebridge",
+   "value": 61
+  },
+  {
+   "frame": 1,
+   "id": "Hillford",
+   "value": 24
+  },
+  {
+   "frame": 1,
+   "id": "Marlow",
+   "value": 33
+  },
+  {
+   "frame": 1,
+   "id": "Ashby",
+   "value": 40
+  },
+  {
+   "frame": 1,
+   "id": "Eastfield",
+   "value": 14
+  },
+  {
+   "frame": 1,
+   "id": "Millbrook",
+   "value": 20
+  },
+  {
+   "frame": 2,
+   "id": "Port Allen",
+   "value": 210
+  },
+  {
+   "frame": 2,
+   "id": "Lakeside",
+   "value": 160
+  },
+  {
+   "frame": 2,
+   "id": "Stonebridge",
+   "value": 130
+  },
+  {
+   "frame": 2,
+   "id": "Hillford",
+   "value": 185
+  },
+  {
+   "frame": 2,
+   "id": "Marlow",
+   "value": 74
+  },
+  {
+   "frame": 2,
+   "id": "Ashby",
+   "value": 95
+  },
+  {
+   "frame": 2,
+   "id": "Eastfield",
+   "value": 58
+  },
+  {
+   "frame": 2,
+   "id": "Millbrook",
+   "value": 31
+  },
+  {
+   "frame": 3,
+   "id": "Port Allen",
+   "value": 1240
+  },
+  {
+   "frame": 3,
+   "id": "Lakeside",
+   "value": 890
+  },
+  {
+   "frame": 3,
+   "id": "Stonebridge",
+   "value": 410
+  },
+  {
+   "frame": 3,
+   "id": "Hillford",
+   "value": 1020
+  },
+  {
+   "frame": 3,
+   "id": "Marlow",
+   "value": 320
+  },
+  {
+   "frame": 3,
+   "id": "Ashby",
+   "value": 560
+  },
+  {
+   "frame": 3,
+   "id": "Eastfield",
+   "value": 730
+  },
+  {
+   "frame": 3,
+   "id": "Millbrook",
+   "value": 95
   }
  ],
  "parameters": {
-  "frame": 1
+  "frame": 3
  }
 }
