@@ -23,7 +23,7 @@ jobs:
           X=$(ls -d /Applications/Xcode_2[67]*.app | sort -V | tail -1); echo "$X"
           export DEVELOPER_DIR="$X/Contents/Developer"
           swiftc -parse-as-library Apps/StyleAudit/Probe/swift-charts.swift -o "$RUNNER_TEMP/probe"
-          "$RUNNER_TEMP/probe" | tee "$RUNNER_TEMP/audit/swift-charts-26.txt"
+          "$RUNNER_TEMP/probe" "$RUNNER_TEMP/audit" | tee "$RUNNER_TEMP/audit/swift-charts-26.txt"
       - name: Swift 6.4 toolchain
         run: |
           swift --version 2>&1 | grep -q "6\.[4-9]" && exit 0
@@ -34,7 +34,7 @@ jobs:
         run: |
           swift --version
           swift build --package-path Apps/StyleAudit
-          swift run --package-path Apps/StyleAudit StyleAudit Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples "$RUNNER_TEMP/audit"
+          swift run --package-path Apps/StyleAudit StyleAudit Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples "$RUNNER_TEMP/audit" --only antv,echarts,vegalite
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: "!cancelled()"
         with:

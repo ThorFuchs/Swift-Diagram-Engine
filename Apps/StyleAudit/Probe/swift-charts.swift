@@ -49,11 +49,50 @@ import SwiftUI
     }
 }
 
+/// Plain charts without any style of their own, as pictures: what Apple does at the zero line, with stacks, lines and sectors.
+@MainActor func pictures(_ scheme: ColorScheme, to folder: URL) throws {
+    let names = ["North", "South", "West", "East", "Centre"], values = [12.0, -7, 18, -3, 9]
+    let parts = ["A", "B", "C", "D", "E", "F", "G"]
+    func save(_ name: String, _ chart: some View) throws {
+        let renderer = ImageRenderer(content: chart.padding().frame(width: 420, height: 280)
+            .background(scheme == .dark ? Color.black : .white).environment(\.colorScheme, scheme))
+        renderer.scale = 2
+        guard let image = renderer.cgImage, let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else { return }
+        try data.write(to: folder.appending(path: "swift-charts-\(name)-\(scheme).png"))
+    }
+    try save("bars", Chart(0..<5, id: \.self) { BarMark(x: .value("Region", names[$0]), y: .value("Value", abs(values[$0]))) })
+    try save("bars-zero-line", Chart(0..<5, id: \.self) { BarMark(x: .value("Region", names[$0]), y: .value("Change", values[$0])) })
+    try save("bars-horizontal-zero-line", Chart(0..<5, id: \.self) { BarMark(x: .value("Change", values[$0]), y: .value("Region", names[$0])) })
+    try save("bars-labelled", Chart(0..<5, id: \.self) { index in
+        BarMark(x: .value("Region", names[index]), y: .value("Value", abs(values[index])))
+            .annotation(position: .overlay) { Text(abs(values[index]), format: .number).foregroundStyle(.white) }
+    })
+    try save("stack", Chart(0..<35, id: \.self) { index in
+        BarMark(x: .value("Region", names[index % 5]), y: .value("Value", Double(index * 7 % 11 + 3))).foregroundStyle(by: .value("Part", parts[index / 5]))
+    })
+    try save("grouped", Chart(0..<15, id: \.self) { index in
+        BarMark(x: .value("Region", names[index % 5]), y: .value("Value", Double(index * 7 % 11 + 3))).foregroundStyle(by: .value("Part", parts[index / 5]))
+            .position(by: .value("Part", parts[index / 5]))
+    })
+    try save("lines", Chart(0..<56, id: \.self) { index in
+        LineMark(x: .value("Day", index % 8), y: .value("Value", sin(Double(index % 8) / 2 + Double(index / 8)) * 4 + Double(index / 8)))
+            .foregroundStyle(by: .value("Part", parts[index / 8]))
+    })
+    try save("sectors", Chart(0..<7, id: \.self) { index in
+        SectorMark(angle: .value("Value", Double(7 - index)), innerRadius: .ratio(0.6), angularInset: 1.5).cornerRadius(4)
+            .foregroundStyle(by: .value("Part", parts[index]))
+    })
+}
+
 @main struct Probe {
     @MainActor static func main() {
         _ = NSApplication.shared
         print(ProcessInfo.processInfo.operatingSystemVersionString)
         measure(.light)
         measure(.dark)
+        if let path = CommandLine.arguments.dropFirst().first {
+            let folder = URL(filePath: path, directoryHint: .isDirectory)
+            do { for scheme in [ColorScheme.light, .dark] { try pictures(scheme, to: folder) } } catch { print(error) }
+        }
     }
 }

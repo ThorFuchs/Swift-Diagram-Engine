@@ -38,7 +38,7 @@ func sentinel() throws -> (DTCGResolver, StyleBindings) {
 }
 
 let arguments = CommandLine.arguments
-guard arguments.count == 3 else { fatalError("usage: StyleAudit <examples> <output>") }
+guard arguments.count == 3 || arguments.count == 5 else { fatalError("usage: StyleAudit <examples> <output>") }
 let examples = URL(filePath: arguments[1], directoryHint: .isDirectory)
 let output = URL(filePath: arguments[2], directoryHint: .isDirectory)
 let rounded = try Projector.bundled(), classic = try Projector.bundled(profile: .v1)
@@ -48,6 +48,8 @@ let variants: [(name: String, projector: Projector, theme: [String: String])] = 
     ("light", rounded, ["theme": "editorial"]), ("dark", rounded, ["theme": "midnight"]),
     ("classic", classic, ["theme": "editorial"]), ("sentinel", custom, ["theme": "editorial"]),
 ]
+/// `--only antv,echarts` draws only the examples of these folders.
+let only = arguments.count == 5 && arguments[3] == "--only" ? Set(arguments[4].split(separator: ",").map(String.init)) : nil
 let runtime = DiagramRuntime.standard()
 var log = "kind\tengine\tname\tvariant\tresult\n"
 
@@ -66,7 +68,7 @@ var log = "kind\tengine\tname\tvariant\tresult\n"
     }
 }
 
-for recipe in rounded.recipes.recipes {
+for recipe in only == nil ? rounded.recipes.recipes : [] {
     guard let specimen = rounded.catalog.specimens.first(where: { $0.id == recipe.specimen }) else { continue }
     let name = specimen.selector.description.replacingOccurrences(of: "/", with: "~")
     for variant in variants {
@@ -81,10 +83,14 @@ for recipe in rounded.recipes.recipes {
     }
 }
 print("types done")
-for folder in try FileManager.default.contentsOfDirectory(at: examples, includingPropertiesForKeys: nil).sorted(by: { $0.path < $1.path }) {
+for folder in try FileManager.default.contentsOfDirectory(at: examples, includingPropertiesForKeys: nil).sorted(by: { $0.path < $1.path }) where only?.contains(folder.lastPathComponent) ?? true {
     let files = (FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)?.allObjects as? [URL] ?? []).sorted { $0.path < $1.path }
     for file in files {
-        guard let language = runtime.registry.language(forFileName: file.lastPathComponent),
+        // The folders of the JSON engines have files without the engine's own extension.
+        let folders: [String: DiagramLanguage] = ["antv": .g2, "echarts": .echarts, "vegalite": .vegaLite]
+        let isManifest = ["SOURCE.json", "catalog.json", "sections.json", "assets.json"].contains(file.lastPathComponent)
+        guard !isManifest, let language = runtime.registry.language(forFileName: file.lastPathComponent)
+                ?? (file.pathExtension == "json" ? folders[folder.lastPathComponent] : nil),
               let source = try? String(contentsOf: file, encoding: .utf8) else { continue }
         let name = file.path.replacingOccurrences(of: folder.path + "/", with: "").replacingOccurrences(of: "/", with: "~")
         let request = DiagramRequest(language: language, source: source, appearance: .light)
