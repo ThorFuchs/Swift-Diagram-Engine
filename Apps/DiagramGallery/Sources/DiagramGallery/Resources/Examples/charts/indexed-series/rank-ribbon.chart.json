@@ -1,32 +1,84 @@
 {
  "selector": "indexed-series/area/rank-ribbon",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "loans in thousands",
+  "xUnit": "year"
  },
  "data": [
   {
-   "lower": 0,
-   "series": "A",
-   "upper": 1,
-   "x": 0
+   "series": "Novels",
+   "value": 52,
+   "x": 2021
   },
   {
-   "lower": 1,
-   "series": "A",
-   "upper": 2,
-   "x": 1
+   "series": "Comics",
+   "value": 18,
+   "x": 2021
   },
   {
-   "lower": 1,
-   "series": "B",
-   "upper": 2,
-   "x": 0
+   "series": "Travel",
+   "value": 24,
+   "x": 2021
   },
   {
-   "lower": 0,
-   "series": "B",
-   "upper": 1,
-   "x": 1
+   "series": "Novels",
+   "value": 49,
+   "x": 2022
+  },
+  {
+   "series": "Comics",
+   "value": 27,
+   "x": 2022
+  },
+  {
+   "series": "Travel",
+   "value": 22,
+   "x": 2022
+  },
+  {
+   "series": "Novels",
+   "value": 44,
+   "x": 2023
+  },
+  {
+   "series": "Comics",
+   "value": 39,
+   "x": 2023
+  },
+  {
+   "series": "Travel",
+   "value": 31,
+   "x": 2023
+  },
+  {
+   "series": "Novels",
+   "value": 40,
+   "x": 2024
+  },
+  {
+   "series": "Comics",
+   "value": 47,
+   "x": 2024
+  },
+  {
+   "series": "Travel",
+   "value": 33,
+   "x": 2024
+  },
+  {
+   "series": "Novels",
+   "value": 38,
+   "x": 2025
+  },
+  {
+   "series": "Comics",
+   "value": 55,
+   "x": 2025
+  },
+  {
+   "series": "Travel",
+   "value": 29,
+   "x": 2025
   }
  ],
  "parameters": {

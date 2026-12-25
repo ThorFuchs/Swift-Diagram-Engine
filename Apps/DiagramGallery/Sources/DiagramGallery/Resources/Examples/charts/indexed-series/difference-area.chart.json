@@ -1,23 +1,48 @@
 {
  "selector": "indexed-series/difference/difference-area",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "mean temperature in °C"
  },
  "data": [
   {
    "actual": 3,
    "reference": 4,
-   "x": 0
-  },
-  {
-   "actual": 5,
-   "reference": 4,
    "x": 1
   },
   {
-   "actual": 2,
-   "reference": 4,
+   "actual": 4,
+   "reference": 5,
    "x": 2
+  },
+  {
+   "actual": 8,
+   "reference": 7,
+   "x": 3
+  },
+  {
+   "actual": 11,
+   "reference": 10,
+   "x": 4
+  },
+  {
+   "actual": 16,
+   "reference": 14,
+   "x": 5
+  },
+  {
+   "actual": 18,
+   "reference": 17,
+   "x": 6
+  },
+  {
+   "actual": 21,
+   "reference": 20,
+   "x": 7
+  },
+  {
+   "actual": 19,
+   "reference": 20,
+   "x": 8
   }
  ],
  "parameters": {

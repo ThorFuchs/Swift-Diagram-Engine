@@ -1,9 +1,6 @@
 {
  "selector": "indexed-series/rank-frames/ranked-bar-sequence",
  "context": {
-  "frameSemantics": "ordered snapshots",
-  "missingPolicy": "complete identity set",
-  "tiePolicy": "identity ascending",
   "unit": "units"
  },
  "data": [

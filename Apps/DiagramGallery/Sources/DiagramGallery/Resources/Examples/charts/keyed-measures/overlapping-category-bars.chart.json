@@ -1,28 +1,48 @@
 {
  "selector": "keyed-measures/bar/overlapping-category-bars",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "trees planted"
  },
  "data": [
   {
-   "category": "A",
+   "category": "North",
    "group": "Plan",
-   "value": 5
+   "value": 80
   },
   {
-   "category": "A",
+   "category": "North",
    "group": "Actual",
-   "value": 7
+   "value": 95
   },
   {
-   "category": "B",
+   "category": "Centre",
    "group": "Plan",
-   "value": 8
+   "value": 120
   },
   {
-   "category": "B",
+   "category": "Centre",
    "group": "Actual",
-   "value": 3
+   "value": 88
+  },
+  {
+   "category": "South",
+   "group": "Plan",
+   "value": 60
+  },
+  {
+   "category": "South",
+   "group": "Actual",
+   "value": 64
+  },
+  {
+   "category": "Harbour",
+   "group": "Plan",
+   "value": 40
+  },
+  {
+   "category": "Harbour",
+   "group": "Actual",
+   "value": 22
   }
  ],
  "parameters": {

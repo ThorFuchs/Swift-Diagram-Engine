@@ -1,39 +1,74 @@
 {
  "selector": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
  "context": {
-  "axisOrder": "Speed,Yield,Quality",
-  "normalization": "independent declared 0–1 ranges"
+  "axisOrder": [
+   "Price",
+   "Range",
+   "Comfort",
+   "Service"
+  ],
+  "normalization": "0 is the worst and 1 the best of all models"
  },
  "data": [
   {
-   "axis": 0,
-   "entity": "A",
-   "normalized": 0.1
+   "axis": "Price",
+   "entity": "City bike",
+   "normalized": 0.9
   },
   {
-   "axis": 1,
-   "entity": "A",
-   "normalized": 0.6
-  },
-  {
-   "axis": 2,
-   "entity": "A",
-   "normalized": 0.8
-  },
-  {
-   "axis": 0,
-   "entity": "B",
-   "normalized": 0.6
-  },
-  {
-   "axis": 1,
-   "entity": "B",
+   "axis": "Range",
+   "entity": "City bike",
    "normalized": 0.3
   },
   {
-   "axis": 2,
-   "entity": "B",
+   "axis": "Comfort",
+   "entity": "City bike",
+   "normalized": 0.5
+  },
+  {
+   "axis": "Service",
+   "entity": "City bike",
+   "normalized": 0.8
+  },
+  {
+   "axis": "Price",
+   "entity": "Touring bike",
    "normalized": 0.4
+  },
+  {
+   "axis": "Range",
+   "entity": "Touring bike",
+   "normalized": 0.9
+  },
+  {
+   "axis": "Comfort",
+   "entity": "Touring bike",
+   "normalized": 0.7
+  },
+  {
+   "axis": "Service",
+   "entity": "Touring bike",
+   "normalized": 0.6
+  },
+  {
+   "axis": "Price",
+   "entity": "Cargo bike",
+   "normalized": 0.2
+  },
+  {
+   "axis": "Range",
+   "entity": "Cargo bike",
+   "normalized": 0.5
+  },
+  {
+   "axis": "Comfort",
+   "entity": "Cargo bike",
+   "normalized": 0.4
+  },
+  {
+   "axis": "Service",
+   "entity": "Cargo bike",
+   "normalized": 0.9
   }
  ],
  "parameters": {

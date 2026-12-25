@@ -1,0 +1,37 @@
+{
+ "selector": "graphs/network/directed-network",
+ "context": {},
+ "data": [
+  {
+   "source": "Idea",
+   "target": "Draft"
+  },
+  {
+   "source": "Draft",
+   "target": "Review"
+  },
+  {
+   "source": "Review",
+   "target": "Draft"
+  },
+  {
+   "source": "Review",
+   "target": "Layout"
+  },
+  {
+   "source": "Draft",
+   "target": "Pictures"
+  },
+  {
+   "source": "Pictures",
+   "target": "Layout"
+  },
+  {
+   "source": "Layout",
+   "target": "Print"
+  }
+ ],
+ "parameters": {
+  "nodeRadius": 7
+ }
+}

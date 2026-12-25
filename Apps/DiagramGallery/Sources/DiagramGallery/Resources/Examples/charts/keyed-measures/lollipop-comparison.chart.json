@@ -1,20 +1,28 @@
 {
  "selector": "keyed-measures/dot/lollipop-comparison",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "trees per hectare"
  },
  "data": [
   {
-   "category": "Alpha",
-   "value": 3
+   "category": "Oak",
+   "value": 31
   },
   {
-   "category": "Beta",
-   "value": 8
+   "category": "Beech",
+   "value": 24
   },
   {
-   "category": "Gamma",
-   "value": 5
+   "category": "Birch",
+   "value": 19
+  },
+  {
+   "category": "Pine",
+   "value": 12
+  },
+  {
+   "category": "Larch",
+   "value": 7
   }
  ],
  "parameters": {

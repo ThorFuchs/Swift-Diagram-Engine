@@ -34,6 +34,8 @@ BINDINGS = ROOT / "catalog/ontology/specimen-bindings-r3a1.tsv"
 # model that already exists, also to one of X06, whose own files stay unchanged.
 PORTFOLIO = ROOT / "catalog/portfolio"
 OVERLAYS = [ROOT / "catalog/typography-w1", PORTFOLIO]
+# The keys that Swift-Diagram-Catalog has changed since, and the types whose rows it has.
+FORWARDS = PORTFOLIO / "forwards.yaml"
 AMENDED_PARTS = {"input", "parameters", "example"}
 # A type's contract is written in Swift-Diagram-Catalog. `Catalog.bundled()` joins
 # it at run time, so none of these members goes into specimens.json. The waves
@@ -115,6 +117,26 @@ def refuse_names(additions: dict) -> None:
         raise SystemExit("catalog/portfolio/taxonomy.yaml: names and purposes belong in Swift-Diagram-Catalog")
 
 
+def forwards() -> dict:
+    return yaml.safe_load(FORWARDS.read_text(encoding="utf-8"))
+
+
+def move_profiles(taxonomy: dict, profiles_tsv: dict[str, dict]) -> None:
+    """Give the recorded profiles their key of today. One whose new key is taken was merged and goes."""
+    families = {f"{group['model']}/{family['id']}": family for group in taxonomy["groups"] for family in group["families"]}
+    for old, new in forwards()["moved"].items():
+        (old_family, old_id), (new_family, new_id) = old.rsplit("/", 1), new.rsplit("/", 1)
+        if old not in profiles_tsv or old_id not in families[old_family]["profiles"] or new_family not in families:
+            raise SystemExit(f"forwards.yaml: {old} -> {new}")
+        row = profiles_tsv.pop(old)
+        families[old_family]["profiles"] = [p for p in families[old_family]["profiles"] if p != old_id]
+        if new not in profiles_tsv:
+            profiles_tsv[new] = row
+            families[new_family]["profiles"] = families[new_family]["profiles"] + [new_id]
+    for group in taxonomy["groups"]:
+        group["families"] = [family for family in group["families"] if family["profiles"]]
+
+
 def build_taxonomy() -> dict:
     taxonomy = yaml.safe_load((X06 / "taxonomy.yaml").read_text(encoding="utf-8"))
     families_tsv = {row["qualified_family_id"]: row for row in tsv(X06 / "families.tsv")}
@@ -144,6 +166,7 @@ def build_taxonomy() -> dict:
                 if row[key] in table:
                     raise SystemExit(f"{overlay / name}: {row[key]} is already in X06")
                 table[row[key]] = row
+    move_profiles(taxonomy, profiles_tsv)
     seen: set[str] = set()
 
     # Swift-Diagram-Catalog names the semantic models, their families and types and
@@ -280,28 +303,45 @@ def build_specimens(taxonomy: dict) -> dict:
                 bare.setdefault(profile["id"], []).append(f"{model['id']}/{family['id']}/{profile['id']}")
     bindings = {row["specimen_id"]: row for row in tsv(BINDINGS)}
 
+    moved, rewritten = forwards()["moved"], set(forwards()["rewritten"])
+    recorded_keys = {row["qualified_profile_id"] for row in tsv(X06 / "profiles.tsv")}
     specimens = []
     for path in sorted(SPECIMENS.rglob("*.yaml")):
         record = without_contract(plain(yaml.safe_load(path.read_text(encoding="utf-8"))), path)
         binding = bindings.get(record["id"])
         if binding is None:
             raise SystemExit(f"{path}: no R3A.1 binding")
-        candidates = bare.get(record["id"], [])
-        if len(candidates) > 1:
-            candidates = [c for c in candidates if c.startswith(binding["primary_model"] + "/")]
-        if len(candidates) != 1:
-            raise SystemExit(f"{path}: cannot resolve profile selector from {candidates}")
-        record["selector"] = candidates[0]
+        # The recorded model tells the two placements of a profile id apart.
+        model = binding["primary_model"]
+        old = next((key for key in moved if key.startswith(model + "/") and key.endswith("/" + record["id"])), None)
+        if old is not None:
+            if next(key for key, new in moved.items() if new == moved[old]) != old or moved[old] in recorded_keys:
+                continue
+            record["selector"] = moved[old]
+            record["id"] = moved[old].rsplit("/", 1)[1]
+            model = moved[old].split("/", 1)[0]
+        else:
+            candidates = [c for c in bare.get(record["id"], []) if c.startswith(model + "/")]
+            if len(candidates) != 1:
+                raise SystemExit(f"{path}: cannot resolve profile selector from {candidates}")
+            record["selector"] = candidates[0]
+        # `Catalog.bundled()` reads the required columns from the contract.
         record["binding"] = {
-            "primaryModel": binding["primary_model"],
+            "primaryModel": model,
             "domainPolicy": binding["domain_policy"],
             "normalizedWire": binding["normalized_wire"],
-            "requiredRoles": [r for r in binding["normalized_required_roles"].split("+") if r],
             "reason": binding["binding_reason"],
             "status": binding["status"],
         }
         record["sourcePath"] = path.relative_to(ROOT).as_posix()
+        if record["id"] in rewritten:
+            rewritten.remove(record["id"])
+            record["input"]["sourceShape"] = "List<Record>"
+            for member in ("plotCode", "codeLanguage", "executionStatus"):
+                record["example"].pop(member, None)
         specimens.append(record)
+    if rewritten:
+        raise SystemExit(f"forwards.yaml: no recorded specimens {sorted(rewritten)}")
     known = {record["id"]: record for record in specimens}
     for overlay in OVERLAYS:
         for path in sorted((overlay / "amendments").glob("*.yaml")):
@@ -310,9 +350,6 @@ def build_specimens(taxonomy: dict) -> dict:
             if record is None or not amendment or not amendment.keys() <= AMENDED_PARTS:
                 raise SystemExit(f"{path}: needs the id of a specimen and some of {sorted(AMENDED_PARTS)}")
             record.update(amendment)
-            # The binding of X04 describes the rows that the contract replaced;
-            # `Catalog.bundled()` reads the required columns from the contract.
-            del record["binding"]["requiredRoles"]
             record["sourcePath"] = path.relative_to(ROOT).as_posix()
         for path in sorted((overlay / "specimens").glob("*.yaml")):
             record = without_contract(plain(yaml.safe_load(path.read_text(encoding="utf-8"))), path)

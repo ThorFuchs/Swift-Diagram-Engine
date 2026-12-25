@@ -56,12 +56,18 @@ func run() async throws {
         }
     }
 
-    // 3. The grouped-column specimen through catalogue, projection and the same runtime.
+    // 3. A grouped column through catalogue, projection and the same runtime. Its rows are written here: compare-baseline.sh
+    // compares the drawing with an earlier commit, and the example of the catalogue may change in between.
     let selector = ProfileSelector("keyed-measures/bar/grouped-column")!
     let specimen = projector.catalog.specimens(for: selector).first!
+    let data = try JSONValue(json: """
+        [{"category": "North", "segment": "Direct", "value": 14}, {"category": "North", "segment": "Partner", "value": 9},
+         {"category": "South", "segment": "Direct", "value": 11}, {"category": "South", "segment": "Partner", "value": 17}]
+        """)
+    let context = try JSONValue(json: #"{"categoryOrder": ["North", "South"], "segmentOrder": ["Direct", "Partner"], "unit": "count"}"#)
     for engine in projector.engines(for: selector) where wanted.isEmpty || wanted.contains(engine) {
         for theme in ["editorial", "midnight"] {
-            let input = ProjectionInput(selector: selector, data: specimen.example.data, context: specimen.example.context,
+            let input = ProjectionInput(selector: selector, data: data, context: context,
                                         parameters: specimen.example.parameters,
                                         theme: profile.merging(["theme": theme]) { $1 })
             let projection = try await projector.project(input, engine: engine)

@@ -11,9 +11,9 @@ parameters:
 binding:
   primaryModel: sample-populations
   domainPolicy: open
-  normalizedWire: List<Record<groupID, estimate, lower, upper>>
+  normalizedWire: List<Record<group, estimate, lower, upper>>
   requiredRoles:
-  - groupID
+  - group
   - estimate
   - lower
   - upper

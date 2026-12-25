@@ -1,29 +1,69 @@
 {
  "selector": "indexed-series/index/relative-index-line",
  "context": {
-  "baseCoordinate": "0",
-  "unit": "dimensionless ratio"
+  "baseCoordinate": 2020,
+  "unit": "2020 = 1"
  },
  "data": [
   {
    "index": 1,
-   "series": "A",
-   "x": 0
+   "series": "Rents",
+   "x": 2020
   },
   {
-   "index": 1.3,
-   "series": "A",
-   "x": 1
+   "index": 1.03,
+   "series": "Rents",
+   "x": 2021
+  },
+  {
+   "index": 1.08,
+   "series": "Rents",
+   "x": 2022
+  },
+  {
+   "index": 1.15,
+   "series": "Rents",
+   "x": 2023
+  },
+  {
+   "index": 1.21,
+   "series": "Rents",
+   "x": 2024
+  },
+  {
+   "index": 1.26,
+   "series": "Rents",
+   "x": 2025
   },
   {
    "index": 1,
-   "series": "B",
-   "x": 0
+   "series": "Wages",
+   "x": 2020
   },
   {
-   "index": 0.8,
-   "series": "B",
-   "x": 1
+   "index": 1.02,
+   "series": "Wages",
+   "x": 2021
+  },
+  {
+   "index": 1.04,
+   "series": "Wages",
+   "x": 2022
+  },
+  {
+   "index": 1.09,
+   "series": "Wages",
+   "x": 2023
+  },
+  {
+   "index": 1.14,
+   "series": "Wages",
+   "x": 2024
+  },
+  {
+   "index": 1.19,
+   "series": "Wages",
+   "x": 2025
   }
  ],
  "parameters": {

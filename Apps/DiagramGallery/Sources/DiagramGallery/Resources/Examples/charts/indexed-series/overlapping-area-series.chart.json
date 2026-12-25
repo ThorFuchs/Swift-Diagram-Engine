@@ -1,38 +1,78 @@
 {
  "selector": "indexed-series/area/overlapping-area-series",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "cyclists per hour in hundreds"
  },
  "data": [
   {
-   "series": "A",
-   "value": 3,
-   "x": 0
-  },
-  {
-   "series": "A",
-   "value": 7,
-   "x": 1
-  },
-  {
-   "series": "A",
+   "series": "Weekday",
    "value": 5,
-   "x": 2
+   "x": 6
   },
   {
-   "series": "B",
-   "value": 5,
-   "x": 0
+   "series": "Weekday",
+   "value": 14,
+   "x": 7
   },
   {
-   "series": "B",
-   "value": 3,
-   "x": 1
+   "series": "Weekday",
+   "value": 32,
+   "x": 8
   },
   {
-   "series": "B",
-   "value": 6,
-   "x": 2
+   "series": "Weekday",
+   "value": 24,
+   "x": 9
+  },
+  {
+   "series": "Weekday",
+   "value": 18,
+   "x": 10
+  },
+  {
+   "series": "Weekday",
+   "value": 16,
+   "x": 11
+  },
+  {
+   "series": "Weekday",
+   "value": 20,
+   "x": 12
+  },
+  {
+   "series": "Weekend",
+   "value": 2,
+   "x": 6
+  },
+  {
+   "series": "Weekend",
+   "value": 4,
+   "x": 7
+  },
+  {
+   "series": "Weekend",
+   "value": 9,
+   "x": 8
+  },
+  {
+   "series": "Weekend",
+   "value": 18,
+   "x": 9
+  },
+  {
+   "series": "Weekend",
+   "value": 27,
+   "x": 10
+  },
+  {
+   "series": "Weekend",
+   "value": 33,
+   "x": 11
+  },
+  {
+   "series": "Weekend",
+   "value": 30,
+   "x": 12
   }
  ],
  "parameters": {

@@ -1,23 +1,63 @@
 {
  "selector": "sample-populations/quantile/quantile-quantile",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "journey in minutes"
  },
  "data": [
   {
+   "probability": 0.05,
+   "x": 12,
+   "y": 13
+  },
+  {
    "probability": 0.1,
-   "x": 1,
-   "y": 1.3
+   "x": 14,
+   "y": 15
+  },
+  {
+   "probability": 0.2,
+   "x": 17,
+   "y": 17.5
+  },
+  {
+   "probability": 0.3,
+   "x": 19,
+   "y": 19.5
+  },
+  {
+   "probability": 0.4,
+   "x": 21,
+   "y": 22
   },
   {
    "probability": 0.5,
-   "x": 4,
-   "y": 3.8
+   "x": 23,
+   "y": 24.5
+  },
+  {
+   "probability": 0.6,
+   "x": 25,
+   "y": 27.5
+  },
+  {
+   "probability": 0.7,
+   "x": 28,
+   "y": 31
+  },
+  {
+   "probability": 0.8,
+   "x": 31,
+   "y": 36
   },
   {
    "probability": 0.9,
-   "x": 7,
-   "y": 9
+   "x": 37,
+   "y": 45
+  },
+  {
+   "probability": 0.95,
+   "x": 43,
+   "y": 55
   }
  ],
  "parameters": {

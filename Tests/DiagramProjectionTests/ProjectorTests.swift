@@ -8,6 +8,16 @@ import Testing
 private let shared = Result { try Projector.bundled(profile: .v1) }
 private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")!
 
+/// Two regions with two segments each. The tests name these values, so they don't take them from the example of the catalogue.
+enum GroupedColumns {
+    static let data: JSONValue = .array([("North", "Direct", 14), ("North", "Partner", 9), ("South", "Direct", 11), ("South", "Partner", 17)].map {
+        .object(["category": .string($0.0), "segment": .string($0.1), "value": .number(Double($0.2))])
+    })
+    static let context: JSONValue = .object([
+        "categoryOrder": .array([.string("North"), .string("South")]), "segmentOrder": .array([.string("Direct"), .string("Partner")]), "unit": .string("count"),
+    ])
+}
+
 @Suite struct ProjectorTests {
     let projector: Projector
 
@@ -17,7 +27,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
 
     func example(theme: String = "midnight", parameters: JSONValue? = nil) throws -> ProjectionInput {
         let specimen = try #require(projector.catalog.specimens(for: groupedColumn).first)
-        return ProjectionInput(selector: groupedColumn, data: specimen.example.data, context: specimen.example.context,
+        return ProjectionInput(selector: groupedColumn, data: GroupedColumns.data, context: GroupedColumns.context,
                                parameters: parameters ?? specimen.example.parameters, theme: ["theme": theme])
     }
 
@@ -32,7 +42,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         let spec = try JSONValue(json: projection.request.source)
         #expect(spec["background"] == .string("#222D36"))
         #expect(spec["width"] == .number(640), "default filled in")
-        #expect(spec["data"]?["values"] == projector.catalog.specimen("grouped-column")?.example.data)
+        #expect(spec["data"]?["values"] == GroupedColumns.data)
         let color = try #require(spec["encoding"]?["color"])
         #expect(color["scale"]?["domain"] == .array([.string("Direct"), .string("Partner")]))
         #expect(color["scale"]?["range"] == .array(["#ACD2BD", "#B5D2F0", "#E9C382"].map(JSONValue.string)))
@@ -69,7 +79,7 @@ private let groupedColumn = ProfileSelector("keyed-measures/bar/grouped-column")
         let size = try #require(spec["style"]?["fontSize"]?.stringValue)
         #expect(size.hasSuffix("px"))
         #expect(Double(size.dropLast(2)) == projection.style.fontSize)
-        #expect(spec["data"]?["rows"] == projector.catalog.specimen("grouped-column")?.example.data)
+        #expect(spec["data"]?["rows"] == GroupedColumns.data)
         #expect(spec["marks"]?.arrayValue?.first?["mark"] == .string("barY"))
     }
 

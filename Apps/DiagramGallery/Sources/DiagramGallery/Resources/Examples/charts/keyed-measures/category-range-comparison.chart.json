@@ -1,28 +1,48 @@
 {
  "selector": "keyed-measures/dot/category-range-comparison",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "price of a ticket in EUR"
  },
  "data": [
   {
-   "category": "A",
-   "measure": "X",
-   "value": 4
+   "category": "Theatre",
+   "measure": "Lowest",
+   "value": 12
   },
   {
-   "category": "A",
-   "measure": "Y",
-   "value": 7
+   "category": "Theatre",
+   "measure": "Highest",
+   "value": 48
   },
   {
-   "category": "B",
-   "measure": "X",
+   "category": "Concert",
+   "measure": "Lowest",
+   "value": 18
+  },
+  {
+   "category": "Concert",
+   "measure": "Highest",
+   "value": 75
+  },
+  {
+   "category": "Cinema",
+   "measure": "Lowest",
    "value": 8
   },
   {
-   "category": "B",
-   "measure": "Y",
+   "category": "Cinema",
+   "measure": "Highest",
+   "value": 14
+  },
+  {
+   "category": "Museum",
+   "measure": "Lowest",
    "value": 5
+  },
+  {
+   "category": "Museum",
+   "measure": "Highest",
+   "value": 11
   }
  ],
  "parameters": {

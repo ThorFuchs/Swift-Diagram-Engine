@@ -2,20 +2,32 @@
  "selector": "indexed-series/bar/consecutive-period-change",
  "context": {
   "stride": 1,
-  "unit": "items"
+  "unit": "concerts"
  },
  "data": [
   {
-   "period": 1,
-   "value": 2
+   "period": 2019,
+   "value": 128
   },
   {
-   "period": 2,
-   "value": 5
+   "period": 2020,
+   "value": 94
   },
   {
-   "period": 3,
-   "value": 4
+   "period": 2021,
+   "value": 103
+  },
+  {
+   "period": 2022,
+   "value": 137
+  },
+  {
+   "period": 2023,
+   "value": 151
+  },
+  {
+   "period": 2024,
+   "value": 146
   }
  ],
  "parameters": {}

@@ -1,32 +1,68 @@
 {
  "selector": "sample-populations/histogram/stacked-frequency-histogram",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "age of the visitors in years"
  },
  "data": [
   {
-   "component": "A",
-   "count": 3,
-   "hi": 1,
-   "lo": 0
-  },
-  {
-   "component": "B",
-   "count": 2,
-   "hi": 1,
-   "lo": 0
-  },
-  {
-   "component": "A",
+   "component": "Members",
    "count": 4,
-   "hi": 2,
-   "lo": 1
+   "hi": 10,
+   "lo": 0
   },
   {
-   "component": "B",
-   "count": 5,
-   "hi": 2,
-   "lo": 1
+   "component": "Members",
+   "count": 12,
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "component": "Members",
+   "count": 20,
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "component": "Members",
+   "count": 26,
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "component": "Members",
+   "count": 17,
+   "hi": 50,
+   "lo": 40
+  },
+  {
+   "component": "Guests",
+   "count": 9,
+   "hi": 10,
+   "lo": 0
+  },
+  {
+   "component": "Guests",
+   "count": 21,
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "component": "Guests",
+   "count": 25,
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "component": "Guests",
+   "count": 14,
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "component": "Guests",
+   "count": 8,
+   "hi": 50,
+   "lo": 40
   }
  ],
  "parameters": {

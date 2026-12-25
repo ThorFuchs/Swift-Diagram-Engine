@@ -2,17 +2,22 @@
 sample-populations/stem-and-leaf/stem-and-leaf → Observable Plot (Swift-Plot specification).
 One line per stem, also for stems without leaves; the leaves stand in ascending order. The caption reads the first one.
 {%- endcomment -%}
-{%- assign sorted = data | sort: "leaf" | sort: "stem" -%}
-{%- assign least = sorted | first -%}
-{%- assign most = sorted | last -%}
+{%- comment -%} The last digit is the leaf, the digits before it the stem. {%- endcomment -%}
+{%- assign values = data | map: "value" | sort -%}
+{%- assign least = values | first | divided_by: context.leafUnit | round -%}
+{%- assign leastStem = least | divided_by: 10.0 | floor -%}
+{%- assign leastLeaf = least | modulo: 10 -%}
+{%- assign mostStem = values | last | divided_by: context.leafUnit | round | divided_by: 10.0 | floor -%}
 {%- assign longest = 1 -%}
 {%- capture leaves -%}
 [{%- assign stem = -1 -%}
-{%- for row in sorted -%}
-  {%- if row.stem == stem %}{% assign place = place | plus: 1 %}{% else %}{% assign place = 1 %}{% endif -%}
-  {%- assign stem = row.stem -%}
+{%- for value in values -%}
+  {%- assign steps = value | divided_by: context.leafUnit | round -%}
+  {%- assign own = steps | divided_by: 10.0 | floor -%}
+  {%- if own == stem %}{% assign place = place | plus: 1 %}{% else %}{% assign place = 1 %}{% endif -%}
+  {%- assign stem = own -%}
   {%- assign longest = longest | at_least: place -%}
-  {"stem": {{ row.stem }}, "place": {{ place }}, "leaf": "{{ row.leaf }}"}{% unless forloop.last %}, {% endunless %}
+  {"stem": {{ stem }}, "place": {{ place }}, "leaf": "{{ steps | modulo: 10 }}"}{% unless forloop.last %}, {% endunless %}
 {%- endfor -%}]
 {%- endcapture -%}
 {%- assign step = parameters.width | minus: 100 | divided_by: longest | at_most: 18 -%}
@@ -27,8 +32,8 @@ One line per stem, also for stems without leaves; the leaves stand in ascending 
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
   "x": {"axis": null, "domain": [0.5, {{ longest | plus: 0.5 }}]},
-  "y": {"type": "band", "domain": [{% for stem in (least.stem..most.stem) %}{{ stem }}{% unless forloop.last %}, {% endunless %}{% endfor %}], "label": null, "tickSize": 0},
-  "caption": {% capture text %}{{ least.stem }} | {{ least.leaf }} = {{ least.stem | times: 10 | plus: least.leaf | times: context.leafUnit | round: 9 }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "y": {"type": "band", "domain": [{% for stem in (leastStem..mostStem) %}{{ stem }}{% unless forloop.last %}, {% endunless %}{% endfor %}], "label": null, "tickSize": 0},
+  "caption": {% capture text %}{{ leastStem }} | {{ leastLeaf }} = {{ least | times: context.leafUnit | round: 9 }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
   "marks": [
     {"mark": "ruleX", "data": [0.5], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}},
     {"mark": "text", "data": {{ leaves }}, "options": {"x": "place", "y": "stem", "text": "leaf"}}

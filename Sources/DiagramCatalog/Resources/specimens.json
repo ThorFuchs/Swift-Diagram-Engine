@@ -89,11 +89,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "fields",
     "reason": "Nominal field over domain; sampling and class interpolation contract.",
-    "requiredRoles": [
-     "class",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -150,11 +145,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "fields",
     "reason": "Continuous field approximation and grid sampling; numeric interpolation qualified.",
-    "requiredRoles": [
-     "value",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -222,10 +212,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "fields",
     "reason": "Explicit function source and sampling authority, not merely observed ordered response.",
-    "requiredRoles": [
-     "value",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -346,11 +332,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "fields",
     "reason": "Convex enclosure of geometric sites, not a confidence region or category aggregate.",
-    "requiredRoles": [
-     "group",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -460,12 +441,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "fields",
     "reason": "Local vector components interpreted in declared field basis and units.",
-    "requiredRoles": [
-     "u",
-     "v",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -580,69 +555,6 @@
    "schemaVersion": "0.2.0",
    "selector": "geography/choropleth/bivariate-region-choropleth",
    "sourcePath": "catalog/portfolio/amendments/bivariate-region-choropleth.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "declared-domain",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "geography",
-    "reason": "Region identity is geographic; proxy tiles are schematic layout.",
-    "requiredRoles": [
-     "column",
-     "region",
-     "row",
-     "value"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({aspectRatio:1,color:{legend:true},marks:[Plot.cell(data,{x:\"column\",y:\"row\",fill:\"value\",inset:2}),Plot.text(data,{x:\"column\",y:\"row\",text:\"region\"})]})"
-   },
-   "family": "choropleth",
-   "group": "geography",
-   "id": "grid-choropleth",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "choropleth.grid-choropleth",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "judgements": [
-     "All regions use the same statistic with the same denominator.",
-     "The tiles are a schematic arrangement, not a map of distances."
-    ],
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Place-associated List<Record>"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.github.io/plot/marks/cell"
-    ],
-    "gallery": [
-     {
-      "galleryId": "PG-084",
-      "gallerySectionUrl": "https://observablehq.com/@observablehq/plot-gallery#bar-cell-rect",
-      "title": "Grid choropleth"
-     }
-    ],
-    "notebookUrl": "https://observablehq.com/@observablehq/observable-plot-grid-choropleth",
-    "reusePolicy": "Gallery target reference only. Original synthetic fixture and independently authored illustrative code; no upstream notebook code or dataset copied."
-   },
-   "name": "Grid Tile Choropleth",
-   "parameters": {
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "geography/choropleth/grid-choropleth",
-   "sourcePath": "catalog/specimens/geography/choropleth/grid-choropleth.yaml"
   },
   {
    "binding": {
@@ -1527,22 +1439,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "graphs",
     "reason": "Graph edges and fixed node order; arc layout is rendering.",
-    "requiredRoles": [
-     "a",
-     "b",
-     "source",
-     "target"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({axis:null,marks:[Plot.line(data.flatMap(d=>Array.from({length:21},(_,i)=>({edge:d.source+\"→\"+d.target,x:(d.a+d.b)/2+(d.b-d.a)/2*Math.cos(i*Math.PI/20),y:Math.abs(d.b-d.a)/2*Math.sin(i*Math.PI/20)}))),{x:\"x\",y:\"y\",z:\"edge\",stroke:\"#397e92\"})]})"
+    ]
    },
    "family": "network",
    "group": "graphs",
@@ -1559,7 +1462,7 @@
      "The links have no direction, or the direction is told elsewhere."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Graph (prepared edge records)"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -1589,28 +1492,17 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "graphs",
     "reason": "Explicit identity and directed edge incidence.",
-    "requiredRoles": [
-     "source",
-     "target",
-     "x1",
-     "x2",
-     "y1",
-     "y2"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "const nodes=Array.from(new Map(data.flatMap(d=>[[d.source,{id:d.source,x:d.x1,y:d.y1}],[d.target,{id:d.target,x:d.x2,y:d.y2}]])).values());\nPlot.plot({axis:null,marks:[Plot.arrow(data,{x1:\"x1\",y1:\"y1\",x2:\"x2\",y2:\"y2\",inset:8}),Plot.dot(nodes,{x:\"x\",y:\"y\",r:7,fill:\"#fff\",stroke:\"#245b6e\"}),Plot.text(nodes,{x:\"x\",y:\"y\",text:\"id\",dy:-12})]})"
+    ]
    },
    "family": "network",
    "group": "graphs",
-   "id": "prepared-directed-network",
+   "id": "directed-network",
    "implementation": {
     "apiVersion": "0.6.19",
     "engine": "observable-plot",
@@ -1620,10 +1512,10 @@
    },
    "input": {
     "judgements": [
-     "The places come from a layout and measure nothing."
+     "The reader knows that the places measure nothing."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Graph (prepared edge records)"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -1644,7 +1536,7 @@
     "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.1.0",
-   "selector": "graphs/network/prepared-directed-network",
+   "selector": "graphs/network/directed-network",
    "sourcePath": "catalog/specimens/graphs/network/prepared-directed-network.yaml"
   },
   {
@@ -1653,11 +1545,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "graphs",
     "reason": "Matrix encodes incidence of graph entities; axis roles derived from nodes.",
-    "requiredRoles": [
-     "source",
-     "target",
-     "weight"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -1721,13 +1608,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Two matched quantitative states per entity; lacks graph endpoint incidence, so semantic model changes but stable family/path retained.",
-    "requiredRoles": [
-     "id",
-     "x1",
-     "x2",
-     "y1",
-     "y2"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -1795,25 +1675,19 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Additive components along domain; symmetric display offset not measured baseline.",
-    "requiredRoles": [
-     "series",
-     "value",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
     "codeLanguage": "javascript",
     "executionStatus": "not-run",
     "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
+     "Illustrative values."
     ],
-    "plotCode": "Plot.plot({y:{axis:null},color:{legend:true},marks:[Plot.areaY(data,Plot.stackY({x:\"x\",y:\"value\",fill:\"series\",offset:\"center\"}))]})"
+    "plotCode": "Plot.plot({y: {axis: null}, color: {legend: true}, marks: [\n  Plot.areaY(data, Plot.stackY({offset: \"wiggle\"}, {x: \"x\", y: \"value\", z: \"series\", fill: \"series\"}))\n]})"
    },
    "family": "area",
    "group": "ordered-series",
-   "id": "centered-streamgraph",
+   "id": "streamgraph",
    "implementation": {
     "apiVersion": "0.6.19",
     "engine": "observable-plot",
@@ -1826,8 +1700,8 @@
      "The series are disjoint parts of one total.",
      "All values are in the declared unit."
     ],
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Ordered List<Record>"
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -1852,72 +1726,11 @@
    },
    "name": "Centered Streamgraph",
    "parameters": {
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
+    "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
-   "selector": "indexed-series/area/centered-streamgraph",
-   "sourcePath": "catalog/specimens/ordered-series/area/centered-streamgraph.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "declared-domain",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "indexed-series",
-    "reason": "Ordered magnitudes; null marks gaps rather than zero fill.",
-    "requiredRoles": [
-     "x",
-     "y"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.areaY(data,{x:\"x\",y:d=>d.y===null?NaN:d.y,fill:\"#85b6c8\"}),Plot.ruleY([0])]})"
-   },
-   "family": "area",
-   "group": "ordered-series",
-   "id": "gapped-area",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "area.gapped-area",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "judgements": [
-     "A null means that nothing was observed.",
-     "All values are in the declared unit, and zero means none."
-    ],
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Ordered List<Record>"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.github.io/plot/marks/area"
-    ],
-    "gallery": [
-     {
-      "galleryId": "PG-126",
-      "gallerySectionUrl": "https://observablehq.com/@observablehq/plot-gallery#area-line",
-      "title": "Area chart, missing data"
-     }
-    ],
-    "notebookUrl": "https://observablehq.com/@observablehq/plot-area-chart-missing-data",
-    "reusePolicy": "Gallery target reference only. Original synthetic fixture and independently authored illustrative code; no upstream notebook code or dataset copied."
-   },
-   "name": "Gap-Preserving Area",
-   "parameters": {
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "indexed-series/area/gapped-area",
-   "sourcePath": "catalog/specimens/ordered-series/area/gapped-area.yaml"
+   "selector": "indexed-series/area/streamgraph",
+   "sourcePath": "catalog/portfolio/amendments/streamgraph.yaml"
   },
   {
    "binding": {
@@ -1925,11 +1738,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Multiple independent ordered measures; no additive implication.",
-    "requiredRoles": [
-     "series",
-     "value",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -1987,22 +1795,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Series bounds by meaningful domain; ribbon rank or thickness authority explicit.",
-    "requiredRoles": [
-     "lower",
-     "series",
-     "upper",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.areaY(data,{x:\"x\",y1:\"lower\",y2:\"upper\",fill:\"series\",z:\"series\",fillOpacity:.7})]})"
+    ]
    },
    "family": "area",
    "group": "ordered-series",
@@ -2016,10 +1815,10 @@
    },
    "input": {
     "judgements": [
-     "The thickness is either a quantity or a constant width, and the text says which."
+     "All amounts are in the declared unit, and zero means none."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Ordered List<Record>"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -2049,11 +1848,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Additive components over independent aligned domain.",
-    "requiredRoles": [
-     "series",
-     "value",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2121,11 +1915,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Within-domain normalized shares; order still carries meaning.",
-    "requiredRoles": [
-     "series",
-     "value",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2186,64 +1975,7 @@
     "domainPolicy": "declared-domain",
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
-    "reason": "Shared independent grid and aligned series; stack offset is layout.",
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Illustrative values."
-    ],
-    "plotCode": "Plot.plot({y: {axis: null}, color: {legend: true}, marks: [\n  Plot.areaY(data, Plot.stackY({offset: \"wiggle\"}, {x: \"x\", y: \"y\", z: \"series\", fill: \"series\"}))\n]})"
-   },
-   "family": "area",
-   "group": "ordered-series",
-   "id": "wiggle-streamgraph",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "area.stacked",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
-    "sourceShape": "List<Record>"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.github.io/plot/marks/area",
-     "https://observablehq.github.io/plot/transforms/stack"
-    ],
-    "gallery": [
-     {
-      "galleryId": "PG-111",
-      "gallerySectionUrl": "https://observablehq.com/@observablehq/plot-gallery#area-line",
-      "title": "Wiggle streamgraph"
-     }
-    ],
-    "notebookUrl": "https://observablehq.com/d/4a3e4f5743489f6f",
-    "reusePolicy": "Reference only; example code and fixture are newly authored, not copied from a notebook."
-   },
-   "name": "Wiggle Streamgraph",
-   "parameters": {
-    "semantics": "A default is what the drawing uses when the parameter is left out."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "indexed-series/area/wiggle-streamgraph",
-   "sourcePath": "catalog/portfolio/amendments/wiggle-streamgraph.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "declared-domain",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "indexed-series",
     "reason": "Response magnitude versus zero along meaningful numeric x.",
-    "requiredRoles": [
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2266,6 +1998,7 @@
    },
    "input": {
     "judgements": [
+     "A null means that nothing was observed.",
      "All values are in the declared unit, and zero means none.",
      "The area isn't read as a total unless that is defined."
     ],
@@ -2305,11 +2038,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Explicit evolution index governs paired state trajectory, not sort by x.",
-    "requiredRoles": [
-     "order",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2367,11 +2095,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Two aligned series; signed deviation over domain.",
-    "requiredRoles": [
-     "actual",
-     "reference",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2434,12 +2157,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Center and bounds at each meaningful x; band role not fixed framework slot.",
-    "requiredRoles": [
-     "center",
-     "lower",
-     "upper",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2507,13 +2224,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Four quote roles per ordered session; role names are measurement fields, not independent layout regions.",
-    "requiredRoles": [
-     "close",
-     "high",
-     "low",
-     "open",
-     "period"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2571,11 +2281,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Event order and threshold brick size, not equal clock intervals.",
-    "requiredRoles": [
-     "brick",
-     "close",
-     "open"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2703,11 +2408,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Series values relative to a base on common domain.",
-    "requiredRoles": [
-     "index",
-     "series",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2770,10 +2470,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Ordered increments with initial total; cumulative quantity is a derived signal.",
-    "requiredRoles": [
-     "delta",
-     "step"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2830,76 +2526,7 @@
     "domainPolicy": "declared-domain",
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
-    "reason": "Meaningful x order and explicit missing markers; no ordinary row order inference.",
-    "requiredRoles": [
-     "x",
-     "y"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.line(data,{x:\"x\",y:d=>d.y===null?NaN:d.y,stroke:\"#267d91\"}),Plot.dot(data.filter(d=>d.y!==null),{x:\"x\",y:\"y\",r:3})]})"
-   },
-   "family": "line",
-   "group": "ordered-series",
-   "id": "gapped-line",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "line.gapped-line",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "judgements": [
-     "Places without an observation have a row with null, so that the line breaks there."
-    ],
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Ordered List<Record>"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.github.io/plot/marks/line"
-    ],
-    "gallery": [
-     {
-      "galleryId": "PG-100",
-      "gallerySectionUrl": "https://observablehq.com/@observablehq/plot-gallery#area-line",
-      "title": "Line with missing data"
-     },
-     {
-      "galleryId": "PG-101",
-      "gallerySectionUrl": "https://observablehq.com/@observablehq/plot-gallery#area-line",
-      "title": "Line with sparse data"
-     }
-    ],
-    "notebookUrl": "https://observablehq.com/@observablehq/plot-line-chart-with-gaps",
-    "reusePolicy": "Gallery target reference only. Original synthetic fixture and independently authored illustrative code; no upstream notebook code or dataset copied."
-   },
-   "name": "Gap-Preserving Line",
-   "parameters": {
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "indexed-series/line/gapped-line",
-   "sourcePath": "catalog/specimens/ordered-series/line/gapped-line.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "declared-domain",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "indexed-series",
     "reason": "Numerical independent domain x and measured response; order and interpolation policy required.",
-    "requiredRoles": [
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -2922,6 +2549,7 @@
    },
    "input": {
     "judgements": [
+     "Places without an observation have a row with null, so that the line breaks there.",
      "All values are in the declared unit.",
      "A straight line between two observations is a fair reading."
     ],
@@ -2961,11 +2589,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Shared numeric domain and multiple series identities; no implicit grid reshaping.",
-    "requiredRoles": [
-     "series",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3028,11 +2651,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Residual of observed/fitted values on ordered domain; model diagnostics are purpose.",
-    "requiredRoles": [
-     "fitted",
-     "observed",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3090,11 +2708,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Cyclic phase order with repeated periods; calendar/season convention required.",
-    "requiredRoles": [
-     "period",
-     "season",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3159,11 +2772,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Observed and reference values aligned on independent domain.",
-    "requiredRoles": [
-     "actual",
-     "reference",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3226,11 +2834,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Entity ranks through a declared stage order; rank not scalar magnitude.",
-    "requiredRoles": [
-     "entity",
-     "rank",
-     "stage"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3288,11 +2891,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Two caller-defined ordered states per entity; stage roles positional, not named framework slot.",
-    "requiredRoles": [
-     "entity",
-     "stage",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3354,11 +2952,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Repeated frame order and identity with comparable rank and magnitude.",
-    "requiredRoles": [
-     "frame",
-     "id",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3482,12 +3075,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Repeated ordered measured profiles with offsets, not probability distributions.",
-    "requiredRoles": [
-     "amplitude",
-     "lane",
-     "position",
-     "profile"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3575,11 +3162,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Variable named intervals in temporal domain; overlaps and duration meaningful.",
-    "requiredRoles": [
-     "end",
-     "label",
-     "start"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3636,11 +3218,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Trip distances along declared time and route; not geographic coordinates alone.",
-    "requiredRoles": [
-     "distance",
-     "minute",
-     "trip"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3698,11 +3275,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Interval endpoints convey actual extent; no categorical equal spacing.",
-    "requiredRoles": [
-     "end",
-     "start",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3751,7 +3323,7 @@
     "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.1.0",
-   "selector": "indexed-series/timeline/temporal-period-column",
+   "selector": "indexed-series/bar/temporal-period-column",
    "sourcePath": "catalog/specimens/ordered-series/timeline/temporal-period-column.yaml"
   },
   {
@@ -3760,22 +3332,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Order of signed increments and subtotal state is essential to reconciliation.",
-    "requiredRoles": [
-     "end",
-     "kind",
-     "start",
-     "step"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
-    ],
-    "plotCode": "Plot.plot({x:{domain:data.map(d=>d.step)},marks:[Plot.barY(data,{x:\"step\",y1:\"start\",y2:\"end\",fill:d=>d.kind===\"total\"?\"#527697\":d.end>=d.start?\"#448b78\":\"#be7062\"}),Plot.ruleY([0])]})"
+    ]
    },
    "family": "waterfall",
    "group": "ordered-series",
@@ -3793,7 +3356,7 @@
      "All steps are in the same unit, and none counts twice."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Ordered List<Record>"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -3835,10 +3398,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Category keys and signed quantity; zero is a reference, not a required category.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3894,11 +3453,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Category/component keys and signed additive values; component labels are supplied.",
-    "requiredRoles": [
-     "category",
-     "component",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -3956,11 +3510,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Category and subgroup keys with common measure; product of domains is data-defined.",
-    "requiredRoles": [
-     "category",
-     "segment",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4017,10 +3566,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Variable category set; ranking is computed from measures, not source sequence.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4083,11 +3628,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Category/component totals; common additive measure, no fixed component names.",
-    "requiredRoles": [
-     "category",
-     "component",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4150,11 +3690,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Category/component shares; denominator per category rather than slot schema.",
-    "requiredRoles": [
-     "category",
-     "component",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4212,10 +3747,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Declared meaningful period order is the independent domain, even without elapsed duration.",
-    "requiredRoles": [
-     "period",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4273,11 +3804,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Two arbitrary comparable groups per category; fixed group count is not fixed domain identities.",
-    "requiredRoles": [
-     "category",
-     "group",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4335,11 +3861,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Two caller-designated cohorts, variable ordered strata; mirror direction is positional not a named framework role.",
-    "requiredRoles": [
-     "count",
-     "side",
-     "stratum"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4396,11 +3917,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Additive component keys per category define magnitude comparison.",
-    "requiredRoles": [
-     "category",
-     "segment",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4459,11 +3975,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Component shares within category; category/segment domain supplied.",
-    "requiredRoles": [
-     "category",
-     "segment",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4525,10 +4036,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "One value per category; presentation order does not imply continuity.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4589,10 +4096,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Variable sample identities grouped for quartiles/whiskers.",
-    "requiredRoles": [
-     "group",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4649,12 +4152,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "One actual/target/context range per arbitrary category; named measurement fields not named domain slots.",
-    "requiredRoles": [
-     "actual",
-     "capacity",
-     "category",
-     "target"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4775,11 +4272,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Whole identity and component identity with independent denominator per ring; ring order is presentation.",
-    "requiredRoles": [
-     "category",
-     "ring",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -4838,10 +4330,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Variable mutually exclusive parts of a whole; angle is a measure rather than a slot identity.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5114,11 +4602,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Prepared density function for a population on shared support; series is rendering relation.",
-    "requiredRoles": [
-     "density",
-     "series",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5253,11 +4736,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Quantitative population density functions ordered by group; offsets are layout.",
-    "requiredRoles": [
-     "density",
-     "group",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5372,20 +4850,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Prepared cyclic bearing-frequency distribution; bearing convention and sector widths define statistical bins.",
-    "requiredRoles": [
-     "bearing",
-     "count"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
      "See deep-occurrence-review-r2b.tsv for source evidence."
-    ],
-    "plotCode": "const M=Math.max(...data.map(d=>d.count));const w=2*Math.PI/data.length;const shapes=data.map(d=>{const a=d.bearing*Math.PI/180,r=Math.sqrt(d.count/M);const q=Array.from({length:25},(_,i)=>{const t=a-w/2+w*i/24;return [r*Math.sin(t),-r*Math.cos(t)]});return {type:\"Polygon\",coordinates:[[[0,0],...q,[0,0]]]}});Plot.plot({projection:{type:\"identity\",domain:{type:\"MultiPoint\",coordinates:[[-1,-1],[1,1]]}},marks:[Plot.geo(shapes,{fill:\"#4b91a0\",stroke:\"#fff\"})]})"
+    ]
    },
    "family": "directional",
    "group": "records",
@@ -5433,10 +4904,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Continuous cyclic ordered bearing and magnitude; angle is domain not nominal category.",
-    "requiredRoles": [
-     "bearing",
-     "magnitude"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5461,8 +4928,7 @@
    "input": {
     "judgements": [
      "Bearings count clockwise from north.",
-     "All magnitudes share the declared unit, and zero means none.",
-     "missingPolicy says whether bearings are missing."
+     "All magnitudes share the declared unit, and zero means none."
     ],
     "qualification": "Structural role validation only; analytical and cross-record predicates pending.",
     "sourceShape": "List<Record>"
@@ -5495,11 +4961,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "One before/after pair per arbitrary category; comparative state roles, not a graph.",
-    "requiredRoles": [
-     "after",
-     "before",
-     "category"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5556,10 +5017,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "One common measure per arbitrary category.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5616,11 +5073,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Named measures per category; span compares supplied measures and is not a statistical interval by default.",
-    "requiredRoles": [
-     "category",
-     "measure",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5702,11 +5154,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Individual sample identity and distribution within each group; summary is derived from sample population.",
-    "requiredRoles": [
-     "group",
-     "sample",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5776,10 +5223,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Category keyed measure from common zero baseline.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5841,10 +5284,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Repeated individual measurements remain distinct within ordered categories.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -5898,84 +5337,10 @@
   },
   {
    "binding": {
-    "domainPolicy": "open",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "keyed-measures",
-    "reason": "One estimate plus lower/upper per category; supplied intervals, not a raw sample distribution.",
-    "requiredRoles": [
-     "category",
-     "estimate",
-     "lower",
-     "upper"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
-     "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.ruleY(data,{y:\"category\",x1:\"lower\",x2:\"upper\",stroke:\"#7f9aa8\",strokeWidth:2}),Plot.dot(data,{x:\"estimate\",y:\"category\",fill:\"#2d748c\",r:5})]})"
-   },
-   "family": "dot",
-   "group": "records",
-   "id": "point-interval-estimate",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "dot.point-interval-estimate",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "judgements": [
-     "intervalMeaning says what the interval is, such as a 95% confidence interval.",
-     "All values are in the declared unit."
-    ],
-    "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "List<Record>"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.github.io/plot/marks/rule"
-    ],
-    "reusePolicy": "Inspiration references only. Original synthetic fixture and independently authored illustrative code; no upstream notebook code, assets or dataset copied.",
-    "sources": [
-     {
-      "occurrenceId": "C-026",
-      "role": "direct-inspiration",
-      "sourceId": "plot-example-collection",
-      "sourceUrl": "https://observablehq.com/@observablehq/-/collection/plot-examples"
-     },
-     {
-      "occurrenceId": "D-marks-rule-004",
-      "role": "supporting-primitive",
-      "sourceId": "api-marks",
-      "sourceUrl": "https://observablehq.github.io/plot/marks/rule"
-     }
-    ]
-   },
-   "name": "Point and Interval Estimate",
-   "parameters": {
-    "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
-   },
-   "schemaVersion": "0.2.0",
-   "selector": "keyed-measures/dot/point-interval-estimate",
-   "sourcePath": "catalog/specimens/records/dot/point-interval-estimate.yaml"
-  },
-  {
-   "binding": {
     "domainPolicy": "declared-domain",
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-grids",
     "reason": "Row and column keys define cell identity; missing cells require explicit policy.",
-    "requiredRoles": [
-     "column",
-     "row",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6053,11 +5418,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-grids",
     "reason": "Period and slot axes jointly identify cells; calendar semantics must be declared.",
-    "requiredRoles": [
-     "period",
-     "slot",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6114,58 +5474,6 @@
     "domainPolicy": "derived-domain",
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
-    "reason": "Raw joint samples and class reducer yield density/concentration bins; lattice generated.",
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Illustrative values."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.dot(data,Plot.hexbin({r:\"count\",fill:\"mode\"},{x:\"x\",y:\"y\",fill:\"class\",binWidth:24,symbol:\"hexagon\",stroke:\"#666\"}))]})"
-   },
-   "family": "hexbin",
-   "group": "records",
-   "id": "bivariate-hexbin",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "hexbin.bivariate-hexbin",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
-    "sourceShape": "List<Record>"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.github.io/plot/transforms/hexbin"
-    ],
-    "reusePolicy": "Inspiration references only. Original synthetic fixture and independently authored illustrative code; no upstream notebook code, assets or dataset copied.",
-    "sources": [
-     {
-      "occurrenceId": "D-transforms-hexbin-004",
-      "role": "direct-inspiration",
-      "sourceId": "api-transforms",
-      "sourceUrl": "https://observablehq.github.io/plot/transforms/hexbin"
-     }
-    ]
-   },
-   "name": "Bivariate Hexbin",
-   "parameters": {
-    "semantics": "A default is what the drawing uses when the parameter is left out."
-   },
-   "schemaVersion": "0.2.0",
-   "selector": "sample-populations/hexbin/bivariate-hexbin",
-   "sourcePath": "catalog/portfolio/amendments/bivariate-hexbin.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "derived-domain",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "sample-populations",
     "reason": "Population-level joint concentration on a common projection grid.",
     "status": "proposed-not-admitted"
    },
@@ -6179,7 +5487,7 @@
    },
    "family": "hexbin",
    "group": "records",
-   "id": "grouped-hexbin-overlap",
+   "id": "grouped-hexbin",
    "implementation": {
     "apiVersion": "0.6.19",
     "engine": "observable-plot",
@@ -6210,8 +5518,8 @@
     "semantics": "A default is what the drawing uses when the parameter is left out."
    },
    "schemaVersion": "0.2.0",
-   "selector": "sample-populations/hexbin/grouped-hexbin-overlap",
-   "sourcePath": "catalog/portfolio/amendments/grouped-hexbin-overlap.yaml"
+   "selector": "sample-populations/hexbin/grouped-hexbin",
+   "sourcePath": "catalog/portfolio/amendments/grouped-hexbin.yaml"
   },
   {
    "binding": {
@@ -6328,10 +5636,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Each sample value retained; ticks are not bins or category totals.",
-    "requiredRoles": [
-     "group",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6389,10 +5693,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Prepared cumulative fractions over thresholds represent a population distribution, not arbitrary line measurements.",
-    "requiredRoles": [
-     "fraction",
-     "threshold"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6454,10 +5754,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Raw repeated values yield an empirical cumulative distribution per group.",
-    "requiredRoles": [
-     "group",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6521,12 +5817,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Prepared population frequencies over common bins; groups have independent counts.",
-    "requiredRoles": [
-     "count",
-     "group",
-     "hi",
-     "lo"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6583,11 +5873,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Prepared bin extents and counts represent distribution summaries.",
-    "requiredRoles": [
-     "count",
-     "lower",
-     "upper"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6640,12 +5925,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Per-group normalized frequency across declared bins.",
-    "requiredRoles": [
-     "fraction",
-     "group",
-     "hi",
-     "lo"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6703,9 +5982,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Raw quantitative samples with repeat multiplicity; binning is an explicit derivation.",
-    "requiredRoles": [
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6763,12 +6039,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Common bin intervals and component frequency, not independent category measures.",
-    "requiredRoles": [
-     "component",
-     "count",
-     "hi",
-     "lo"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6825,11 +6095,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Interval masses normalized by width; bin geometry expresses distribution.",
-    "requiredRoles": [
-     "hi",
-     "lo",
-     "mass"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -6886,24 +6151,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Group/category additive population shares; prepared geometry is not the semantic carrier.",
-    "requiredRoles": [
-     "component",
-     "group",
-     "x1",
-     "x2",
-     "y1",
-     "y2"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({color:{legend:true},marks:[Plot.rect(data,{x1:\"x1\",x2:\"x2\",y1:\"y1\",y2:\"y2\",fill:\"component\",inset:1})]})"
+    ]
    },
    "family": "marimekko",
    "group": "records",
@@ -6951,11 +6205,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Statistical empirical and reference densities share evaluation support; not arbitrary independent series.",
-    "requiredRoles": [
-     "empirical",
-     "reference",
-     "x"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7013,11 +6262,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-series",
     "reason": "Paired rates in threshold order; the operating path has defined monotonicity and population provenance.",
-    "requiredRoles": [
-     "fpr",
-     "order",
-     "tpr"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7081,21 +6325,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Each identity has multiple independently normalized measurement axes.",
-    "requiredRoles": [
-     "axis",
-     "entity",
-     "normalized"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({x:{domain:[0,1,2],tickFormat:i=>[\"Speed\",\"Yield\",\"Quality\"][i]},y:{domain:[0,1]},marks:[Plot.ruleX([0,1,2]),Plot.line(data,{x:\"axis\",y:\"normalized\",z:\"entity\",stroke:\"entity\"})]})"
+    ]
    },
    "family": "parallel-coordinates",
    "group": "records",
@@ -7142,21 +6378,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Nominal category sectors with weights; angle order presentation, not physical bearings.",
-    "requiredRoles": [
-     "category",
-     "sector",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in extended-discovery-r2.tsv."
-    ],
-    "plotCode": "function sector(a,b,inner,outer) {\n  const N=Math.max(2,Math.ceil((b-a)*40)), xy=(t,r)=>[r*Math.sin(t),-r*Math.cos(t)];\n  const outside=Array.from({length:N+1},(_,i)=>xy(a+(b-a)*i/N,outer));\n  const inside=inner===0?[[0,0]]:Array.from({length:N+1},(_,i)=>xy(b-(b-a)*i/N,inner));\n  return {type:\"Polygon\",coordinates:[[...outside,...inside,outside[0]]]};\n}\nconst frame={type:\"MultiPoint\",coordinates:[[-1,-1],[1,1]]};\nconst max=Math.max(...data.map(d=>d.value)), step=2*Math.PI/data.length;\nconst features=data.filter(d=>d.value>0).map(d=>({type:\"Feature\",properties:{category:d.category},geometry:sector(d.sector*step,(d.sector+1)*step,0,Math.sqrt(d.value/max))}));\nPlot.plot({width:320,height:320,projection:{type:\"identity\",domain:frame},color:{legend:true},marks:[Plot.geo(features,{fill:\"category\",stroke:\"#fff\"})]})"
+    ]
    },
    "family": "polar-area",
    "group": "records",
@@ -7204,11 +6432,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Matched statistical probabilities compare population quantiles; paired coordinates do not imply generic scatter.",
-    "requiredRoles": [
-     "probability",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7265,21 +6488,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Caller-selected axis identities per profile; arbitrary dimensions unlike fixed framework slots.",
-    "requiredRoles": [
-     "axis",
-     "series",
-     "value"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "const a = data.map(d=>({...d,px:Math.sin(d.axis*2*Math.PI/3)*d.value,py:Math.cos(d.axis*2*Math.PI/3)*d.value}));\nPlot.plot({aspectRatio:1,x:{domain:[-1,1],axis:null},y:{domain:[-1,1],axis:null},marks:[Plot.line(a,{x:\"px\",y:\"py\",z:\"series\",stroke:\"series\",curve:\"linear-closed\"}),Plot.dot(a,{x:\"px\",y:\"py\",stroke:\"series\"})]})"
+    ]
    },
    "family": "radar",
    "group": "records",
@@ -7453,11 +6668,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Paired coordinates plus signed-reference deviation per observation.",
-    "requiredRoles": [
-     "deviation",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7519,11 +6729,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Paired quantitative coordinates and optional nominal group; no required ordering.",
-    "requiredRoles": [
-     "group",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7652,11 +6857,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-grids",
     "reason": "Row/column identity and one magnitude per cell; glyph area is the cell encoding.",
-    "requiredRoles": [
-     "column",
-     "magnitude",
-     "row"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7710,7 +6910,7 @@
     "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.1.0",
-   "selector": "indexed-grids/scatter/ordinal-bubble-matrix",
+   "selector": "indexed-grids/heatmap-records/ordinal-bubble-matrix",
    "sourcePath": "catalog/specimens/records/scatter/ordinal-bubble-matrix.yaml"
   },
   {
@@ -7719,11 +6919,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Independent quantitative x/y and magnitude per observation; no grid identity.",
-    "requiredRoles": [
-     "size",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7781,11 +6976,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Independent coordinates and thresholds; arbitrary groups, no mandated semantic names for four quadrants.",
-    "requiredRoles": [
-     "group",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7843,11 +7033,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Prepared joint frequency cells encode aggregated samples, not individual tuples or a supplied semantic matrix.",
-    "requiredRoles": [
-     "count",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -7895,7 +7080,7 @@
     "semantics": "Draft controls; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.2.0",
-   "selector": "sample-populations/scatter/rectangular-binned-bubble",
+   "selector": "sample-populations/hexbin/rectangular-binned-bubble",
    "sourcePath": "catalog/specimens/records/scatter/rectangular-binned-bubble.yaml"
   },
   {
@@ -7904,10 +7089,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Paired numerical observations without required row or temporal order.",
-    "requiredRoles": [
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -8039,26 +7220,17 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "One equal unit per seat, grouped membership; position is prepared layout not fixed ideological frame.",
-    "requiredRoles": [
-     "group",
-     "seat",
-     "x",
-     "y"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
      "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
-    ],
-    "plotCode": "Plot.plot({width:480,height:260,aspectRatio:1,x:{axis:null,domain:[-1,1]},y:{axis:null,domain:[0,1]},color:{legend:true},marks:[Plot.dot(data,{x:\"x\",y:\"y\",fill:\"group\",r:8,tip:true})]})"
+    ]
    },
    "family": "seat-layout",
    "group": "records",
-   "id": "prepared-semicircular-seat-map",
+   "id": "semicircular-seat-map",
    "implementation": {
     "apiVersion": "0.6.19",
     "engine": "observable-plot",
@@ -8099,7 +7271,7 @@
     "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
    },
    "schemaVersion": "0.2.0",
-   "selector": "keyed-measures/seat-layout/prepared-semicircular-seat-map",
+   "selector": "keyed-measures/seat-layout/semicircular-seat-map",
    "sourcePath": "catalog/specimens/records/seat-layout/prepared-semicircular-seat-map.yaml"
   },
   {
@@ -8163,12 +7335,9 @@
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Illustrative values."
-    ],
-    "plotCode": "const ordered=data.slice().sort((a,b)=>a.stem-b.stem||a.leaf-b.leaf);const counts=new Map();const items=ordered.map(d=>({...d,index:(counts.set(d.stem,(counts.get(d.stem)||0)+1),counts.get(d.stem))}));\nPlot.plot({x:{axis:null},y:{type:\"band\",reverse:true},marks:[Plot.text(items,{x:\"index\",y:\"stem\",text:\"leaf\",fontFamily:\"monospace\"})]})"
+    ]
    },
    "family": "stem-and-leaf",
    "group": "records",
@@ -8212,12 +7381,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "multivariate-observations",
     "reason": "Three caller-named mutually constrained components per mixture; simplex arity fixed, perspective identities not fixed.",
-    "requiredRoles": [
-     "a",
-     "b",
-     "c",
-     "id"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -8326,20 +7489,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Repeated glyphs encode finite count per supplied category; layout position is not a dimension.",
-    "requiredRoles": [
-     "category",
-     "position"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.text(data,{x:\"position\",y:\"category\",text:()=>\"●\",fontSize:18,fill:\"#317c88\"})]})"
+    ]
    },
    "family": "unit",
    "group": "records",
@@ -8353,7 +7509,7 @@
    },
    "input": {
     "judgements": [
-     "Each symbol stands for the amount named in unitPerGlyph."
+     "All amounts are in the declared unit."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
@@ -8396,20 +7552,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "sample-populations",
     "reason": "Bin-level glyph stacks retain multiplicity of observations; not independent keyed amounts.",
-    "requiredRoles": [
-     "bin",
-     "level"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.dot(data,{x:\"bin\",y:\"level\",r:5,fill:\"#527a9b\"})]})"
+    ]
    },
    "family": "unit",
    "group": "records",
@@ -8452,7 +7601,7 @@
     "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.1.0",
-   "selector": "sample-populations/unit/stacked-observation-dots",
+   "selector": "sample-populations/dot/stacked-observation-dots",
    "sourcePath": "catalog/specimens/records/unit/stacked-observation-dots.yaml"
   },
   {
@@ -8461,21 +7610,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Cell coordinates are generated layout for part-to-whole count, not measured grid axes.",
-    "requiredRoles": [
-     "column",
-     "component",
-     "row"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({aspectRatio:1,color:{legend:true},marks:[Plot.cell(data,{x:\"column\",y:\"row\",fill:\"component\",inset:1})]})"
+    ]
    },
    "family": "unit",
    "group": "records",
@@ -8489,7 +7630,7 @@
    },
    "input": {
     "judgements": [
-     "allocation and rounding say how the shares became whole cells."
+     "The parts are disjoint and make up one whole."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
     "sourceShape": "List<Record>"
@@ -8527,11 +7668,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "keyed-measures",
     "reason": "Total and bounded subset per group; positions purely glyph layout.",
-    "requiredRoles": [
-     "group",
-     "positive",
-     "total"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -8589,13 +7725,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-grids",
     "reason": "Discrete numeric cell extents and two meaningful axes; no inferred interpolation.",
-    "requiredRoles": [
-     "value",
-     "x1",
-     "x2",
-     "y1",
-     "y2"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -8663,11 +7792,6 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "indexed-grids",
     "reason": "Matching labeled axes and one coefficient per pair; dimension count supplied, no fixed semantic region names.",
-    "requiredRoles": [
-     "column",
-     "correlation",
-     "row"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -8716,19 +7840,15 @@
     "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.1.0",
-   "selector": "indexed-grids/tensor-heatmap/correlation-matrix",
+   "selector": "indexed-grids/heatmap-records/correlation-matrix",
    "sourcePath": "catalog/specimens/tensors/tensor-heatmap/correlation-matrix.yaml"
   },
   {
    "binding": {
     "domainPolicy": "declared-domain",
     "normalizedWire": "List<Record>",
-    "primaryModel": "indexed-series",
+    "primaryModel": "indexed-grids",
     "reason": "One anomaly per ordered period; stripes generated from signal, not rank-two grid.",
-    "requiredRoles": [
-     "anomaly",
-     "period"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
@@ -8778,7 +7898,7 @@
     "semantics": "Draft presentation and transform controls. Defaults are not implicitly materialized; fixed example illustrates one configuration, not the generic recipe."
    },
    "schemaVersion": "0.1.0",
-   "selector": "indexed-series/tensor-heatmap/diverging-value-stripes",
+   "selector": "indexed-grids/heatmap-records/diverging-value-stripes",
    "sourcePath": "catalog/specimens/tensors/tensor-heatmap/diverging-value-stripes.yaml"
   },
   {
@@ -8786,124 +7906,18 @@
     "domainPolicy": "declared-domain",
     "normalizedWire": "List<Record>",
     "primaryModel": "trees",
-    "reason": "Rooted weighted ancestry and containment; circles are prepared geometry.",
-    "requiredRoles": [
-     "depth",
-     "node",
-     "parent",
-     "r",
-     "weight",
-     "x",
-     "y"
-    ],
+    "reason": "Hierarchy levels and weight interval containment; not a generic grid.",
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
      "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
-    ],
-    "plotCode": "const sorted=data.slice().sort((a,b)=>a.depth-b.depth);\nPlot.plot({width:320,height:320,margin:0,x:{axis:null,domain:[0,320]},y:{axis:null,domain:[320,0]},r:{type:\"identity\"},marks:[Plot.dot(sorted,{x:\"x\",y:\"y\",r:\"r\",fill:\"depth\",stroke:\"white\",tip:true}),Plot.text(sorted.filter(d=>d.depth>0),{x:\"x\",y:\"y\",text:\"node\"})]})"
-   },
-   "family": "hierarchy-layout",
-   "group": "trees",
-   "id": "prepared-circle-packing",
-   "implementation": {
-    "apiVersion": "0.6.19",
-    "engine": "observable-plot",
-    "qualification": "not-runtime-tested",
-    "recipeGroupCandidate": "hierarchy-layout.prepared-circle-packing",
-    "recipeStatus": "not-authored"
-   },
-   "input": {
-    "judgements": [
-     "The reader knows that the circle of a parent is larger than the sum of its children."
-    ],
-    "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
-    "sourceShape": "Tree with positive weights plus prepared circle geometry"
-   },
-   "inspiration": {
-    "documentation": [
-     "https://observablehq.com/plot/marks/dot"
-    ],
-    "reusePolicy": "References only; independently authored synthetic fixture and Plot illustration; no source code/data copied.",
-    "sources": [
-     {
-      "occurrenceId": "C-B-K-022",
-      "role": "adjacent-inspiration",
-      "sourceId": "notebook-kit-gallery",
-      "sourceUrl": "https://observablehq.github.io/notebook-kit/gallery"
-     },
-     {
-      "occurrenceId": "C-B-K-049",
-      "role": "adjacent-inspiration",
-      "sourceId": "notebook-kit-gallery",
-      "sourceUrl": "https://observablehq.github.io/notebook-kit/gallery"
-     },
-     {
-      "occurrenceId": "C-B-K-080",
-      "role": "adjacent-inspiration",
-      "sourceId": "notebook-kit-gallery",
-      "sourceUrl": "https://observablehq.github.io/notebook-kit/gallery"
-     },
-     {
-      "occurrenceId": "C-B-N-020",
-      "role": "adjacent-inspiration",
-      "sourceId": "observable-notebooks-2",
-      "sourceUrl": "https://observablehq.com/@observablehq/-/collection/notebooks-2-0"
-     },
-     {
-      "occurrenceId": "C-B-N-025",
-      "role": "adjacent-inspiration",
-      "sourceId": "observable-notebooks-2",
-      "sourceUrl": "https://observablehq.com/@observablehq/-/collection/notebooks-2-0"
-     },
-     {
-      "occurrenceId": "C-S-PACK",
-      "role": "adjacent-inspiration",
-      "sourceId": "r2c-pack-doc",
-      "sourceUrl": "https://d3js.org/d3-hierarchy/pack"
-     }
     ]
    },
-   "name": "Prepared Circle Packing",
-   "parameters": {
-    "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
-   },
-   "schemaVersion": "0.2.0",
-   "selector": "trees/hierarchy-layout/prepared-circle-packing",
-   "sourcePath": "catalog/specimens/trees/hierarchy-layout/prepared-circle-packing.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "declared-domain",
-    "normalizedWire": "List<Record>",
-    "primaryModel": "trees",
-    "reason": "Hierarchy levels and weight interval containment; not a generic grid.",
-    "requiredRoles": [
-     "depth",
-     "node",
-     "parent",
-     "weight",
-     "x0",
-     "x1"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
-    "notes": [
-     "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
-     "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
-    ],
-    "plotCode": "Plot.plot({x:{domain:[0,1],axis:null},y:{reverse:true,axis:null},marks:[Plot.rect(data,{x1:\"x0\",x2:\"x1\",y1:\"depth\",y2:d=>d.depth+0.9,fill:\"depth\",stroke:\"white\",tip:true}),Plot.text(data,{x:d=>(d.x0+d.x1)/2,y:d=>d.depth+0.45,text:\"node\",clip:true})]})"
-   },
    "family": "hierarchy-layout",
    "group": "trees",
-   "id": "prepared-icicle",
+   "id": "icicle",
    "implementation": {
     "apiVersion": "0.6.19",
     "engine": "observable-plot",
@@ -8916,7 +7930,7 @@
      "All weights are in the declared unit."
     ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
-    "sourceShape": "Tree plus prepared interval-per-node records"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -8937,7 +7951,7 @@
     "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
    },
    "schemaVersion": "0.2.0",
-   "selector": "trees/hierarchy-layout/prepared-icicle",
+   "selector": "trees/hierarchy-layout/icicle",
    "sourcePath": "catalog/specimens/trees/hierarchy-layout/prepared-icicle.yaml"
   },
   {
@@ -8946,30 +7960,17 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "trees",
     "reason": "Rooted weighted nesting; rectangle areas express hierarchy.",
-    "requiredRoles": [
-     "depth",
-     "node",
-     "parent",
-     "weight",
-     "x0",
-     "x1",
-     "y0",
-     "y1"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Illustrative fixed invocation, assumes host supplies Plot and data; semantic/runtime qualification pending.",
      "See deep-occurrence-closure-r2c.tsv and deep-search-attempts-r2c.tsv for source evidence."
-    ],
-    "plotCode": "const sorted=data.slice().sort((a,b)=>a.depth-b.depth);\nPlot.plot({x:{axis:null,domain:[0,1]},y:{axis:null,domain:[0,1]},marks:[Plot.rect(sorted,{x1:\"x0\",x2:\"x1\",y1:\"y0\",y2:\"y1\",fill:\"depth\",stroke:\"white\",tip:true}),Plot.text(sorted.filter(d=>d.depth>0&&!sorted.some(q=>q.parent===d.node)),{x:d=>(d.x0+d.x1)/2,y:d=>(d.y0+d.y1)/2,text:\"node\"})]})"
+    ]
    },
    "family": "hierarchy-layout",
    "group": "trees",
-   "id": "prepared-treemap",
+   "id": "treemap",
    "implementation": {
     "apiVersion": "0.6.19",
     "engine": "observable-plot",
@@ -8982,7 +7983,7 @@
      "All weights are in the declared unit."
     ],
     "qualification": "Structural validation only; cross-record, semantic and geometry predicates not executed.",
-    "sourceShape": "Tree with positive leaf weights plus prepared hierarchy rectangle records"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -9027,7 +8028,7 @@
     "semantics": "Draft controls; fixed example illustrates one configuration, not a generic recipe."
    },
    "schemaVersion": "0.2.0",
-   "selector": "trees/hierarchy-layout/prepared-treemap",
+   "selector": "trees/hierarchy-layout/treemap",
    "sourcePath": "catalog/specimens/trees/hierarchy-layout/prepared-treemap.yaml"
   },
   {
@@ -9036,24 +8037,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "trees",
     "reason": "Rooted clustering ancestry; linkage metric only when declared.",
-    "requiredRoles": [
-     "child",
-     "parent",
-     "x1",
-     "x2",
-     "y1",
-     "y2"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.link(data,{x1:\"x1\",y1:\"y1\",x2:\"x2\",y2:\"y2\",curve:\"step-after\"}),Plot.dot(data,{x:\"x2\",y:\"y2\",r:3})]})"
+    ]
    },
    "family": "tree",
    "group": "trees",
@@ -9070,7 +8060,7 @@
      "The length of a branch isn't read as a distance unless branchMeaning says so."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Tree (prepared node records)"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -9100,23 +8090,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "trees",
     "reason": "Explicit rooted preorder and ancestry depth.",
-    "requiredRoles": [
-     "depth",
-     "label",
-     "node",
-     "parent",
-     "row"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({x:{axis:null},y:{reverse:true,axis:null},marks:[Plot.text(data,{x:\"depth\",y:\"row\",text:\"label\",textAnchor:\"start\"})]})"
+    ]
    },
    "family": "tree",
    "group": "trees",
@@ -9133,7 +8113,7 @@
      "Everything stands below the right parent."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Tree (prepared node records)"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -9163,19 +8143,13 @@
     "normalizedWire": "List<Record>",
     "primaryModel": "trees",
     "reason": "Unique rooted paths and explicit hierarchical branching.",
-    "requiredRoles": [
-     "path"
-    ],
     "status": "proposed-not-admitted"
    },
    "example": {
-    "codeLanguage": "javascript",
-    "executionStatus": "not-run",
     "notes": [
      "Assumes Plot and data are supplied by the host. Illustrative invocation only; runtime and semantics are not qualified.",
      "Source evidence level for each inspiration appears in official-gallery-r1.tsv."
-    ],
-    "plotCode": "Plot.plot({marks: [Plot.tree(data,{path:\"path\",delimiter:\"/\",text:d=>d.path.split(\"/\").at(-1)})]})"
+    ]
    },
    "family": "tree",
    "group": "trees",
@@ -9189,10 +8163,10 @@
    },
    "input": {
     "judgements": [
-     "A delimiter that belongs to a name was replaced before the paths were written."
+     "Everything stands below the right parent."
     ],
     "qualification": "Structural role validation only; listed cross-record and analytical constraints require later executable validation.",
-    "sourceShape": "Tree (prepared node records)"
+    "sourceShape": "List<Record>"
    },
    "inspiration": {
     "documentation": [
@@ -13052,46 +12026,6 @@
   },
   {
    "binding": {
-    "domainPolicy": "cyclic",
-    "normalizedWire": "List<Record<startDeg, endDeg, weight>>",
-    "primaryModel": "keyed-measures",
-    "reason": "A measure keyed by ranges of a full turn.",
-    "requiredRoles": [
-     "startDeg",
-     "endDeg",
-     "weight"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "notes": [
-     "Illustrative values."
-    ]
-   },
-   "family": "polar-area",
-   "group": "keyed-measures",
-   "id": "direction-bin-rose",
-   "implementation": {
-    "apiVersion": "0.1.0",
-    "engine": "chart-graphics",
-    "qualification": "projected-and-rendered-tested",
-    "recipeGroupCandidate": "direction-bin-rose",
-    "recipeStatus": "authored"
-   },
-   "input": {
-    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
-    "sourceShape": "List<Record>"
-   },
-   "name": "Directional Frequency Rose",
-   "parameters": {
-    "semantics": "The drawing has no settings of its own."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "keyed-measures/polar-area/directional-frequency-rose",
-   "sourcePath": "catalog/portfolio/specimens/direction-bin-rose.yaml"
-  },
-  {
-   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, label?>>",
     "primaryModel": "graphs",
@@ -13491,11 +12425,11 @@
   {
    "binding": {
     "domainPolicy": "open",
-    "normalizedWire": "List<Record<groupID, estimate, lower, upper>>",
+    "normalizedWire": "List<Record<group, estimate, lower, upper>>",
     "primaryModel": "sample-populations",
     "reason": "An estimate with its interval keyed by group.",
     "requiredRoles": [
-     "groupID",
+     "group",
      "estimate",
      "lower",
      "upper"
@@ -13802,47 +12736,6 @@
    "schemaVersion": "0.1.0",
    "selector": "geography/map/geographic-place-outline",
    "sourcePath": "catalog/portfolio/specimens/geographic-place-outline.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "open",
-    "normalizedWire": "List<Record<groupID, estimate, lower, upper>>",
-    "primaryModel": "sample-populations",
-    "reason": "An estimate with its interval keyed by group.",
-    "requiredRoles": [
-     "groupID",
-     "estimate",
-     "lower",
-     "upper"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "notes": [
-     "Illustrative values."
-    ]
-   },
-   "family": "estimate-interval",
-   "group": "sample-populations",
-   "id": "group-interval-estimate",
-   "implementation": {
-    "apiVersion": "0.1.0",
-    "engine": "chart-graphics",
-    "qualification": "projected-and-rendered-tested",
-    "recipeGroupCandidate": "group-interval-estimate",
-    "recipeStatus": "authored"
-   },
-   "input": {
-    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
-    "sourceShape": "List<Record>"
-   },
-   "name": "Point Interval Estimate",
-   "parameters": {
-    "semantics": "The drawing has no settings of its own."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "sample-populations/estimate-interval/point-interval-estimate",
-   "sourcePath": "catalog/portfolio/specimens/group-interval-estimate.yaml"
   },
   {
    "binding": {
@@ -14595,45 +13488,6 @@
   },
   {
    "binding": {
-    "domainPolicy": "open",
-    "normalizedWire": "List<Record<category, value>>",
-    "primaryModel": "keyed-measures",
-    "reason": "A whole measure keyed by category.",
-    "requiredRoles": [
-     "category",
-     "value"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "notes": [
-     "Illustrative values."
-    ]
-   },
-   "family": "bar",
-   "group": "keyed-measures",
-   "id": "pictorial-magnitude-bar",
-   "implementation": {
-    "apiVersion": "0.1.0",
-    "engine": "chart-graphics",
-    "qualification": "projected-and-rendered-tested",
-    "recipeGroupCandidate": "pictorial-magnitude-bar",
-    "recipeStatus": "authored"
-   },
-   "input": {
-    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
-    "sourceShape": "List<Record>"
-   },
-   "name": "Pictorial Magnitude Bar",
-   "parameters": {
-    "semantics": "The drawing has no settings of its own."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "keyed-measures/bar/pictorial-magnitude-bar",
-   "sourcePath": "catalog/portfolio/specimens/pictorial-magnitude-bar.yaml"
-  },
-  {
-   "binding": {
     "domainPolicy": "closed",
     "normalizedWire": "List<Record<region, value>>",
     "primaryModel": "fields",
@@ -14711,6 +13565,51 @@
    "schemaVersion": "0.1.0",
    "selector": "fields/planar-path/planar-route-paths",
    "sourcePath": "catalog/portfolio/specimens/planar-route-paths.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<group, estimate, lower, upper>>",
+    "primaryModel": "sample-populations",
+    "reason": "An estimate with its interval keyed by group.",
+    "requiredRoles": [
+     "group",
+     "estimate",
+     "lower",
+     "upper"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "estimate-interval",
+   "group": "sample-populations",
+   "id": "point-interval-estimate",
+   "implementation": {
+    "apiVersion": "0.1.0",
+    "engine": "chart-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "point-interval-estimate",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "intervalMeaning says what the interval is, such as a 95% confidence interval.",
+     "All values are in the declared unit."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Point Interval Estimate",
+   "parameters": {
+    "semantics": "The drawing has no settings of its own."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "sample-populations/estimate-interval/point-interval-estimate",
+   "sourcePath": "catalog/portfolio/specimens/point-interval-estimate.yaml"
   },
   {
    "binding": {
@@ -14830,47 +13729,6 @@
    "schemaVersion": "0.1.0",
    "selector": "graphs/network/positioned-network",
    "sourcePath": "catalog/portfolio/specimens/positioned-network.yaml"
-  },
-  {
-   "binding": {
-    "domainPolicy": "open",
-    "normalizedWire": "List<Record<route, sequence, x, y>>",
-    "primaryModel": "graphs",
-    "reason": "Ordered places for each route.",
-    "requiredRoles": [
-     "route",
-     "sequence",
-     "x",
-     "y"
-    ],
-    "status": "proposed-not-admitted"
-   },
-   "example": {
-    "notes": [
-     "Illustrative values."
-    ]
-   },
-   "family": "schematic-route",
-   "group": "graphs",
-   "id": "positioned-routes",
-   "implementation": {
-    "apiVersion": "0.1.0",
-    "engine": "chart-graphics",
-    "qualification": "projected-and-rendered-tested",
-    "recipeGroupCandidate": "positioned-routes",
-    "recipeStatus": "authored"
-   },
-   "input": {
-    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
-    "sourceShape": "List<Record>"
-   },
-   "name": "Positioned Routes",
-   "parameters": {
-    "semantics": "The drawing has no settings of its own."
-   },
-   "schemaVersion": "0.1.0",
-   "selector": "graphs/schematic-route/positioned-routes",
-   "sourcePath": "catalog/portfolio/specimens/positioned-routes.yaml"
   },
   {
    "binding": {
@@ -15964,6 +14822,10 @@
     "recipeStatus": "authored"
    },
    "input": {
+    "judgements": [
+     "All regions use the same statistic with the same denominator.",
+     "The tiles are a schematic arrangement, not a map of distances."
+    ],
     "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "sourceShape": "List<Record>"
    },
@@ -17292,6 +16154,9 @@
     "recipeStatus": "authored"
    },
    "input": {
+    "judgements": [
+     "The reader knows that the circle of a parent is larger than the sum of its children."
+    ],
     "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
     "sourceShape": "List<Record>"
    },

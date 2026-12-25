@@ -25,7 +25,7 @@
         {
           "file": "keyed-measures/faceted-category-column.chart.json",
           "title": "Faceted category column",
-          "summary": "Compare category magnitude across repeated subgroup panels.",
+          "summary": "Compare the same categories in several panels on one scale.",
           "size": [
             640,
             400
@@ -71,15 +71,6 @@
           "file": "keyed-measures/overlapping-category-bars.chart.json",
           "title": "Overlapping category bars",
           "summary": "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "keyed-measures/pictorial-magnitude-bar.chart.json",
-          "title": "Pictorial magnitude bar",
-          "summary": "Compare category magnitude by the extent or repetition of pictorial marks.",
           "size": [
             640,
             400
@@ -185,18 +176,9 @@
           ]
         },
         {
-          "file": "keyed-measures/point-interval-estimate.chart.json",
-          "title": "Point interval estimate",
-          "summary": "Compare point estimates and their asymmetric uncertainty/range intervals across named categories.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
           "file": "keyed-measures/bounded-value-gauge.chart.json",
           "title": "Bounded value gauge",
-          "summary": "Show one value relative to its declared reference range.",
+          "summary": "Show one value within the range it can have.",
           "size": [
             640,
             400
@@ -205,7 +187,7 @@
         {
           "file": "keyed-measures/concentric-progress-rings.chart.json",
           "title": "Concentric progress rings",
-          "summary": "Compare independently bounded progress values using concentric rings.",
+          "summary": "Show how far several goals are reached, each on a ring of its own.",
           "size": [
             640,
             400
@@ -214,16 +196,7 @@
         {
           "file": "keyed-measures/marimekko.chart.json",
           "title": "Marimekko",
-          "summary": "Compare relative sizes of category populations and composition within them.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "keyed-measures/directional-frequency-rose.chart.json",
-          "title": "Directional frequency rose",
-          "summary": "Compare prepared frequencies or weights by direction and optional component.",
+          "summary": "Compare the sizes of groups and what each consists of.",
           "size": [
             640,
             400
@@ -239,9 +212,9 @@
           ]
         },
         {
-          "file": "keyed-measures/prepared-semicircular-seat-map.chart.json",
-          "title": "Prepared semicircular seat map",
-          "summary": "Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat.",
+          "file": "keyed-measures/semicircular-seat-map.chart.json",
+          "title": "Semicircular seat map",
+          "summary": "Show how the seats of an assembly divide among groups, one dot for each seat.",
           "size": [
             640,
             400
@@ -250,7 +223,7 @@
         {
           "file": "keyed-measures/isotype-unit.chart.json",
           "title": "ISOTYPE unit",
-          "summary": "Show a finite quantity as repeated identical symbols for intuitive counting.",
+          "summary": "Show amounts as rows of equal symbols that can be counted.",
           "size": [
             640,
             400
@@ -259,7 +232,7 @@
         {
           "file": "keyed-measures/waffle-composition.chart.json",
           "title": "Waffle composition",
-          "summary": "Show part-to-whole in an equal-area finite grid of unit cells.",
+          "summary": "Show the parts of a whole as equal cells of a grid.",
           "size": [
             640,
             400
@@ -292,7 +265,7 @@
         {
           "file": "sample-populations/prepared-boxplot.chart.json",
           "title": "Prepared boxplot",
-          "summary": "Compare prepared quartile and whisker summaries, without implying raw-sample computation.",
+          "summary": "Compare distributions by quartiles that were computed before.",
           "size": [
             640,
             400
@@ -319,7 +292,7 @@
         {
           "file": "sample-populations/violin-density.chart.json",
           "title": "Violin density",
-          "summary": "Compare distributions through mirrored density estimates and optional summary marks.",
+          "summary": "Compare the shapes of distributions whose densities were estimated before.",
           "size": [
             640,
             400
@@ -328,7 +301,7 @@
         {
           "file": "sample-populations/directional-frequency-rose.chart.json",
           "title": "Directional frequency rose",
-          "summary": "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction.",
+          "summary": "Compare how much falls into each range of directions.",
           "size": [
             640,
             400
@@ -353,9 +326,18 @@
           ]
         },
         {
+          "file": "sample-populations/stacked-observation-dots.chart.json",
+          "title": "Stacked observation dots",
+          "summary": "Show every observation as one dot, with equal ones stacked.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "sample-populations/forest-effect-interval.chart.json",
           "title": "Forest effect interval",
-          "summary": "Compare effect estimates and stated uncertainty intervals against a no-effect reference.",
+          "summary": "Compare the effects that several studies found with the line of no effect.",
           "size": [
             640,
             400
@@ -364,7 +346,7 @@
         {
           "file": "sample-populations/mean-error-band.chart.json",
           "title": "Mean error band",
-          "summary": "Communicate estimated population means and sampling uncertainty over a domain.",
+          "summary": "Show an estimated mean and its uncertainty along a scale.",
           "size": [
             640,
             400
@@ -373,7 +355,16 @@
         {
           "file": "sample-populations/point-interval-estimate.chart.json",
           "title": "Point interval estimate",
-          "summary": "Compare point estimates and explicit uncertainty bounds across groups or indexed observations.",
+          "summary": "Compare the estimates of several groups or categories with their intervals.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "sample-populations/rectangular-binned-bubble.chart.json",
+          "title": "Rectangular binned bubble",
+          "summary": "Show how many observations fall into each cell of a rectangular grid, as circles.",
           "size": [
             640,
             400
@@ -436,7 +427,7 @@
         {
           "file": "sample-populations/repeated-histograms.chart.json",
           "title": "Repeated histograms",
-          "summary": "Compare frequency distributions across groups via repetition.",
+          "summary": "Compare the distributions of several groups in panels.",
           "size": [
             640,
             400
@@ -486,24 +477,6 @@
             640,
             400
           ]
-        },
-        {
-          "file": "sample-populations/rectangular-binned-bubble.chart.json",
-          "title": "Rectangular binned bubble",
-          "summary": "Compare joint numeric-bin frequencies by circle area rather than point-level count or hexagonal bins.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "sample-populations/stacked-observation-dots.chart.json",
-          "title": "Stacked observation dots",
-          "summary": "Show the multiplicity of individual observations by stacking their glyphs.",
-          "size": [
-            640,
-            400
-          ]
         }
       ]
     },
@@ -532,7 +505,7 @@
         {
           "file": "multivariate-observations/bounded-observation-zones.chart.json",
           "title": "Bounded observation zones",
-          "summary": "Relate observations to explicit admissible or reference zones.",
+          "summary": "Show which observations lie inside a rectangle of allowed values.",
           "size": [
             640,
             400
@@ -550,7 +523,7 @@
         {
           "file": "multivariate-observations/faceted-scatter.chart.json",
           "title": "Faceted scatter",
-          "summary": "Compare paired associations across subgroups.",
+          "summary": "Compare how two measures belong together in several groups.",
           "size": [
             640,
             400
@@ -568,7 +541,7 @@
         {
           "file": "multivariate-observations/polar-position-scatter.chart.json",
           "title": "Polar position scatter",
-          "summary": "Show paired radial and angular observations in a declared polar domain.",
+          "summary": "Show observations by direction and distance from a centre.",
           "size": [
             640,
             400
@@ -595,7 +568,7 @@
         {
           "file": "multivariate-observations/text-scatter.chart.json",
           "title": "Text scatter",
-          "summary": "Locate labeled observations primarily by their paired coordinate values.",
+          "summary": "Place names by two measures.",
           "size": [
             640,
             400
@@ -635,27 +608,9 @@
       "symbol": "chart.xyaxis.line",
       "examples": [
         {
-          "file": "indexed-series/centered-streamgraph.chart.json",
-          "title": "Centered streamgraph",
-          "summary": "Show additive components over time around a symmetric silhouette rather than a fixed baseline.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
           "file": "indexed-series/faceted-area-series.chart.json",
           "title": "Faceted area series",
-          "summary": "Compare area-encoded indexed responses across repeated subgroup panels.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "indexed-series/gapped-area.chart.json",
-          "title": "Gapped area",
-          "summary": "Show magnitude over an ordered domain while preserving explicit missing intervals.",
+          "summary": "Compare the courses of several series as areas in panels.",
           "size": [
             640,
             400
@@ -673,7 +628,7 @@
         {
           "file": "indexed-series/rank-ribbon.chart.json",
           "title": "Rank ribbon",
-          "summary": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position.",
+          "summary": "Show how amounts and their ranks change, as ribbons that cross.",
           "size": [
             640,
             400
@@ -707,9 +662,18 @@
           ]
         },
         {
+          "file": "indexed-series/streamgraph.chart.json",
+          "title": "Streamgraph",
+          "summary": "Show how many layers swell and shrink, stacked without a fixed baseline.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "indexed-series/consecutive-period-change.chart.json",
           "title": "Consecutive period change",
-          "summary": "Compare period magnitudes and annotate changes between observed periods.",
+          "summary": "Show periods with the change from each to the next.",
           "size": [
             640,
             400
@@ -727,7 +691,16 @@
         {
           "file": "indexed-series/radial-seasonal-bars.chart.json",
           "title": "Radial seasonal bars",
-          "summary": "Compare indexed magnitudes across a cyclical seasonal domain.",
+          "summary": "Compare the phases of a cycle around a circle.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/temporal-period-column.chart.json",
+          "title": "Temporal period column",
+          "summary": "Compare the amounts of periods of different length along a true time axis.",
           "size": [
             640,
             400
@@ -754,7 +727,7 @@
         {
           "file": "indexed-series/forecast-interval-bands.chart.json",
           "title": "Forecast interval bands",
-          "summary": "Compare a forecast trajectory and its stated prediction or uncertainty bounds.",
+          "summary": "Show a forecast and how uncertain it is.",
           "size": [
             640,
             400
@@ -763,7 +736,7 @@
         {
           "file": "indexed-series/interval-range-series.chart.json",
           "title": "Interval range series",
-          "summary": "Show lower and upper response values along an indexed domain.",
+          "summary": "Show the lowest and the highest value along a scale.",
           "size": [
             640,
             400
@@ -808,7 +781,7 @@
         {
           "file": "indexed-series/ordered-stage-funnel.chart.json",
           "title": "Ordered stage funnel",
-          "summary": "Compare magnitudes across an explicitly ordered sequence of stages.",
+          "summary": "Show how much is left at each stage of a process.",
           "size": [
             640,
             400
@@ -817,7 +790,7 @@
         {
           "file": "indexed-series/stage-funnel-comparison.chart.json",
           "title": "Stage funnel comparison",
-          "summary": "Compare observed stage values to a reference funnel.",
+          "summary": "Compare each stage of a process with what was planned.",
           "size": [
             640,
             400
@@ -844,16 +817,7 @@
         {
           "file": "indexed-series/faceted-series.chart.json",
           "title": "Faceted series",
-          "summary": "Compare indexed responses across repeated panels with a common domain convention.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "indexed-series/gapped-line.chart.json",
-          "title": "Gapped line",
-          "summary": "Show an ordered series without implying continuity through missing observations.",
+          "summary": "Compare the courses of several series as lines in panels.",
           "size": [
             640,
             400
@@ -907,7 +871,7 @@
         {
           "file": "indexed-series/weighted-series-path.chart.json",
           "title": "Weighted series path",
-          "summary": "Trace ordered movement or response while encoding a second measure along the path.",
+          "summary": "Show a second measure as the width of a line.",
           "size": [
             640,
             400
@@ -961,16 +925,7 @@
         {
           "file": "indexed-series/state-timing-traces.chart.json",
           "title": "State timing traces",
-          "summary": "Compare state transitions and durations across aligned traces.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "indexed-series/diverging-value-stripes.chart.json",
-          "title": "Diverging value stripes",
-          "summary": "Make broad signed trends in an ordered scalar array visible using color rather than length.",
+          "summary": "Show which state several things have at the same time.",
           "size": [
             640,
             400
@@ -988,7 +943,7 @@
         {
           "file": "indexed-series/ordered-event-timeline.chart.json",
           "title": "Ordered event timeline",
-          "summary": "Locate dated or ordinal events in meaningful order.",
+          "summary": "Show what happened in which period, in order.",
           "size": [
             640,
             400
@@ -1004,18 +959,9 @@
           ]
         },
         {
-          "file": "indexed-series/temporal-period-column.chart.json",
-          "title": "Temporal period column",
-          "summary": "Compare interval-specific magnitudes while retaining their actual time extent.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
           "file": "indexed-series/waterfall-contributions.chart.json",
           "title": "Waterfall contributions",
-          "summary": "Explain how signed intermediate contributions reconcile an initial total to a final total.",
+          "summary": "Show how gains and losses lead from one total to another.",
           "size": [
             640,
             400
@@ -1046,9 +992,36 @@
           ]
         },
         {
+          "file": "indexed-grids/ordinal-bubble-matrix.chart.json",
+          "title": "Ordinal bubble matrix",
+          "summary": "Compare amounts at the crossings of two sets of categories, as circles.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/correlation-matrix.chart.json",
+          "title": "Correlation matrix",
+          "summary": "Show how strongly every two of several measures go together.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-grids/diverging-value-stripes.chart.json",
+          "title": "Diverging value stripes",
+          "summary": "Show the deviations of an ordered series as stripes of colour.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "indexed-grids/matrix-of-views.chart.json",
           "title": "Matrix of views",
-          "summary": "Compare child charts at indexed row/column intersections.",
+          "summary": "Compare many short courses in the cells of a table.",
           "size": [
             640,
             400
@@ -1064,27 +1037,9 @@
           ]
         },
         {
-          "file": "indexed-grids/ordinal-bubble-matrix.chart.json",
-          "title": "Ordinal bubble matrix",
-          "summary": "Encode quantities at intersections of two discrete dimensions by glyph area.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
           "file": "indexed-grids/seat-grid.chart.json",
           "title": "Seat grid",
-          "summary": "Show seat states and spatial adjacency including aisle gaps.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "indexed-grids/correlation-matrix.chart.json",
-          "title": "Correlation matrix",
-          "summary": "Expose pairwise signed associations between dimensions of one multivariate dataset.",
+          "summary": "Show the state of every seat in a room with aisles.",
           "size": [
             640,
             400
@@ -1097,36 +1052,36 @@
       "symbol": "square.split.2x2",
       "examples": [
         {
-          "file": "trees/prepared-circle-packing.chart.json",
-          "title": "Prepared circle packing",
-          "summary": "Show nested membership and relative leaf weights as packed circles.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "trees/prepared-icicle.chart.json",
-          "title": "Prepared icicle",
-          "summary": "Compare nested weighted hierarchy as consecutive depth bands.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "trees/prepared-treemap.chart.json",
-          "title": "Prepared treemap",
-          "summary": "Reveal nested hierarchy and relative leaf weights using rectangular areas.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
           "file": "trees/radial-hierarchy.chart.json",
           "title": "Radial hierarchy",
-          "summary": "Expose nested hierarchy and relative weights with radial sectors.",
+          "summary": "Show how a whole divides into parts and those into smaller ones, as rings.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/weighted-packed-containment.chart.json",
+          "title": "Weighted packed containment",
+          "summary": "Show what is in what, with circles as large as their value.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/icicle.chart.json",
+          "title": "Icicle",
+          "summary": "Show how a whole divides into parts and those into smaller ones, as bands.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "trees/treemap.chart.json",
+          "title": "Treemap",
+          "summary": "Show how a whole divides into parts and those into smaller ones, as rectangles.",
           "size": [
             640,
             400
@@ -1135,7 +1090,7 @@
         {
           "file": "trees/cluster-dendrogram.chart.json",
           "title": "Cluster dendrogram",
-          "summary": "Show rooted clustering with aligned leaves and branching topology.",
+          "summary": "Show which groups join to larger ones, with all leaves in one line.",
           "size": [
             640,
             400
@@ -1150,7 +1105,7 @@
         {
           "file": "graphs/arc-network.chart.json",
           "title": "Arc network",
-          "summary": "Expose relationships between entities along a fixed linear ordering.",
+          "summary": "Show links between things in a row, as arcs.",
           "size": [
             640,
             400
@@ -1159,16 +1114,7 @@
         {
           "file": "graphs/positioned-network.chart.json",
           "title": "Positioned network",
-          "summary": "Expose graph links at externally supplied node positions.",
-          "size": [
-            640,
-            400
-          ]
-        },
-        {
-          "file": "graphs/prepared-directed-network.chart.json",
-          "title": "Prepared directed network",
-          "summary": "Show the explicitly directed transition relationships between entities.",
+          "summary": "Show links between things whose places are given.",
           "size": [
             640,
             400
@@ -1184,24 +1130,9 @@
           ]
         },
         {
-          "file": "graphs/positioned-routes.chart.json",
-          "title": "Positioned routes",
-          "summary": "Show route topology or transfer points in a supplied schematic frame.",
-          "size": [
-            640,
-            400
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Places & Geography",
-      "symbol": "map",
-      "examples": [
-        {
-          "file": "geography/grid-choropleth.chart.json",
-          "title": "Grid choropleth",
-          "summary": "Compare region attributes with equal-size geographic proxy tiles.",
+          "file": "graphs/directed-network.chart.json",
+          "title": "Directed network",
+          "summary": "Show what leads to what, with the arrows running mostly one way.",
           "size": [
             640,
             400
@@ -1243,7 +1174,7 @@
         {
           "file": "fields/planar-route-paths.chart.json",
           "title": "Planar route paths",
-          "summary": "Trace supplied routes through a planar reference frame.",
+          "summary": "Show ways through a plane and, where wanted, where one can change between them.",
           "size": [
             640,
             400
@@ -1261,7 +1192,7 @@
         {
           "file": "fields/tile-grid-map.chart.json",
           "title": "Tile grid map",
-          "summary": "Compare region values using equally prominent schematic tiles with approximate spatial adjacency.",
+          "summary": "Compare regions as equal tiles that lie roughly as on a map.",
           "size": [
             640,
             400

@@ -23,7 +23,7 @@ import Testing
     }
 
     @Test func theExamplesFollowTheirRules() throws {
-        let maps = catalog.specimens.filter { $0.group == "geography" && $0.id != "grid-choropleth" }
+        let maps = catalog.specimens.filter { $0.group == "geography" }
         #expect(maps.count == 24)
         for map in maps {
             let check = catalog.checkSemantics(data: map.example.data, context: map.example.context, parameters: map.example.parameters, for: map)

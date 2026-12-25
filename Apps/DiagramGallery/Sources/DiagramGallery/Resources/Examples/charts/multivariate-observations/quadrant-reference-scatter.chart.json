@@ -1,31 +1,51 @@
 {
  "selector": "multivariate-observations/scatter/quadrant-reference-scatter",
  "context": {
-  "xReference": "5",
-  "xUnit": "score",
-  "yReference": "5",
-  "yUnit": "score"
+  "xReference": 5,
+  "xUnit": "effort from 0 to 10",
+  "yReference": 5,
+  "yUnit": "benefit from 0 to 10"
  },
  "data": [
   {
-   "group": "A",
-   "x": 1,
-   "y": 2
-  },
-  {
-   "group": "A",
-   "x": 7,
-   "y": 3
-  },
-  {
-   "group": "B",
+   "group": "Running",
    "x": 3,
    "y": 8
   },
   {
-   "group": "B",
-   "x": 9,
+   "group": "Running",
+   "x": 7,
    "y": 9
+  },
+  {
+   "group": "Running",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "group": "Running",
+   "x": 5.5,
+   "y": 6.5
+  },
+  {
+   "group": "Planned",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "group": "Planned",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "group": "Planned",
+   "x": 9,
+   "y": 7.5
+  },
+  {
+   "group": "Planned",
+   "x": 6,
+   "y": 2
   }
  ],
  "parameters": {

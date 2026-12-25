@@ -74,7 +74,8 @@ public struct ChartGraphicsSource: Sendable {
                 throw ChartIssue(.malformed, "selector, data and context are required")
             }
             // Only profiles that the package has evidence for. A planned or preview profile is not drawn.
-            guard try Self.qualified.get().contains(selector) else {
+            // A key of an earlier version leads to the type of today.
+            guard try Self.qualified.get().contains(ChartContract.forward(from: selector)?.selector ?? selector) else {
                 throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified chart", path: "/selector")
             }
             plan = try ChartPlan(ChartRequest(selector: selector, data: data, context: context, parameters: parameters))

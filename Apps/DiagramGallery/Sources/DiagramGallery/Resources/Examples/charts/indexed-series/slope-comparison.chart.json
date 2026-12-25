@@ -1,29 +1,42 @@
 {
  "selector": "indexed-series/rank-change/slope-comparison",
  "context": {
-  "stageOrder": "before,after",
-  "unit": "score"
+  "stageOrder": [
+   "Before",
+   "After"
+  ],
+  "unit": "test score in points"
  },
  "data": [
   {
-   "entity": "A",
-   "stage": "before",
-   "value": 3
+   "entity": "Reading",
+   "stage": "Before",
+   "value": 61
   },
   {
-   "entity": "A",
-   "stage": "after",
-   "value": 5
+   "entity": "Reading",
+   "stage": "After",
+   "value": 74
   },
   {
-   "entity": "B",
-   "stage": "before",
-   "value": 6
+   "entity": "Writing",
+   "stage": "Before",
+   "value": 58
   },
   {
-   "entity": "B",
-   "stage": "after",
-   "value": 4
+   "entity": "Writing",
+   "stage": "After",
+   "value": 62
+  },
+  {
+   "entity": "Arithmetic",
+   "stage": "Before",
+   "value": 66
+  },
+  {
+   "entity": "Arithmetic",
+   "stage": "After",
+   "value": 60
   }
  ],
  "parameters": {

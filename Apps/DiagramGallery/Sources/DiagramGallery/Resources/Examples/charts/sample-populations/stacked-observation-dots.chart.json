@@ -1,27 +1,99 @@
 {
- "selector": "sample-populations/unit/stacked-observation-dots",
+ "selector": "sample-populations/dot/stacked-observation-dots",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "books read in a month"
  },
  "data": [
   {
-   "bin": "2",
-   "level": 0
+   "value": 0
   },
   {
-   "bin": "2",
-   "level": 1
+   "value": 0
   },
   {
-   "bin": "3",
-   "level": 0
+   "value": 0
   },
   {
-   "bin": "4",
-   "level": 0
+   "value": 1
+  },
+  {
+   "value": 1
+  },
+  {
+   "value": 1
+  },
+  {
+   "value": 1
+  },
+  {
+   "value": 1
+  },
+  {
+   "value": 1
+  },
+  {
+   "value": 1
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 2
+  },
+  {
+   "value": 3
+  },
+  {
+   "value": 3
+  },
+  {
+   "value": 3
+  },
+  {
+   "value": 3
+  },
+  {
+   "value": 3
+  },
+  {
+   "value": 4
+  },
+  {
+   "value": 4
+  },
+  {
+   "value": 4
+  },
+  {
+   "value": 4
+  },
+  {
+   "value": 5
+  },
+  {
+   "value": 7
   }
  ],
- "parameters": {
-  "dotRadius": 5
- }
+ "parameters": {}
 }

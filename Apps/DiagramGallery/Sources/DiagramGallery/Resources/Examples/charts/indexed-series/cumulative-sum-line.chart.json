@@ -1,25 +1,33 @@
 {
  "selector": "indexed-series/line/cumulative-sum-line",
  "context": {
-  "initialTotal": "0",
-  "unit": "count"
+  "initialTotal": 120,
+  "unit": "members"
  },
  "data": [
   {
-   "delta": 5,
-   "step": 0
-  },
-  {
-   "delta": -2,
+   "delta": 14,
    "step": 1
   },
   {
-   "delta": 6,
+   "delta": -6,
    "step": 2
   },
   {
-   "delta": -1,
+   "delta": 22,
    "step": 3
+  },
+  {
+   "delta": 9,
+   "step": 4
+  },
+  {
+   "delta": -11,
+   "step": 5
+  },
+  {
+   "delta": 17,
+   "step": 6
   }
  ],
  "parameters": {

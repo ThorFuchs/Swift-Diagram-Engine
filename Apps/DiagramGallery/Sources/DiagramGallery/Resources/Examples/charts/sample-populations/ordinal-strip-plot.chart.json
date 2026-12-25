@@ -1,24 +1,96 @@
 {
  "selector": "sample-populations/dot/ordinal-strip-plot",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "hours of sleep"
  },
  "data": [
   {
-   "category": "early",
-   "value": 2
+   "category": "Child",
+   "value": 9.1
   },
   {
-   "category": "early",
-   "value": 3
+   "category": "Child",
+   "value": 9.8
   },
   {
-   "category": "later",
-   "value": 5
+   "category": "Child",
+   "value": 10.2
   },
   {
-   "category": "later",
-   "value": 7
+   "category": "Child",
+   "value": 10.4
+  },
+  {
+   "category": "Child",
+   "value": 11.0
+  },
+  {
+   "category": "Teen",
+   "value": 8.0
+  },
+  {
+   "category": "Teen",
+   "value": 8.6
+  },
+  {
+   "category": "Teen",
+   "value": 8.9
+  },
+  {
+   "category": "Teen",
+   "value": 9.2
+  },
+  {
+   "category": "Teen",
+   "value": 9.3
+  },
+  {
+   "category": "Teen",
+   "value": 9.9
+  },
+  {
+   "category": "Adult",
+   "value": 5.9
+  },
+  {
+   "category": "Adult",
+   "value": 6.8
+  },
+  {
+   "category": "Adult",
+   "value": 7.1
+  },
+  {
+   "category": "Adult",
+   "value": 7.2
+  },
+  {
+   "category": "Adult",
+   "value": 7.6
+  },
+  {
+   "category": "Adult",
+   "value": 8.1
+  },
+  {
+   "category": "Senior",
+   "value": 5.2
+  },
+  {
+   "category": "Senior",
+   "value": 5.8
+  },
+  {
+   "category": "Senior",
+   "value": 6.4
+  },
+  {
+   "category": "Senior",
+   "value": 6.6
+  },
+  {
+   "category": "Senior",
+   "value": 7.3
   }
  ],
  "parameters": {

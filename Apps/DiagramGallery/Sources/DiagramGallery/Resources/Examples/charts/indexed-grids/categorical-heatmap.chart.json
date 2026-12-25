@@ -1,28 +1,88 @@
 {
  "selector": "indexed-grids/heatmap-records/categorical-heatmap",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "visitors"
  },
  "data": [
   {
-   "column": "N",
-   "row": "A",
-   "value": 5
+   "column": "Morning",
+   "row": "Mon",
+   "value": 12
   },
   {
-   "column": "S",
-   "row": "A",
-   "value": 2
+   "column": "Noon",
+   "row": "Mon",
+   "value": 25
   },
   {
-   "column": "N",
-   "row": "B",
-   "value": 8
+   "column": "Afternoon",
+   "row": "Mon",
+   "value": 31
   },
   {
-   "column": "S",
-   "row": "B",
+   "column": "Evening",
+   "row": "Mon",
+   "value": 18
+  },
+  {
+   "column": "Morning",
+   "row": "Wed",
+   "value": 10
+  },
+  {
+   "column": "Noon",
+   "row": "Wed",
+   "value": 28
+  },
+  {
+   "column": "Afternoon",
+   "row": "Wed",
+   "value": 36
+  },
+  {
+   "column": "Evening",
+   "row": "Wed",
+   "value": 22
+  },
+  {
+   "column": "Morning",
+   "row": "Fri",
+   "value": 14
+  },
+  {
+   "column": "Noon",
+   "row": "Fri",
+   "value": 33
+  },
+  {
+   "column": "Afternoon",
+   "row": "Fri",
+   "value": 47
+  },
+  {
+   "column": "Evening",
+   "row": "Fri",
+   "value": 29
+  },
+  {
+   "column": "Morning",
+   "row": "Sun",
    "value": 3
+  },
+  {
+   "column": "Noon",
+   "row": "Sun",
+   "value": 21
+  },
+  {
+   "column": "Afternoon",
+   "row": "Sun",
+   "value": 52
+  },
+  {
+   "column": "Evening",
+   "row": "Sun",
+   "value": 16
   }
  ],
  "parameters": {

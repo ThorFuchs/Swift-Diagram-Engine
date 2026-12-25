@@ -1,29 +1,84 @@
 {
  "selector": "multivariate-observations/scatter/grouped-scatter",
  "context": {
-  "xUnit": "seconds",
-  "yUnit": "count"
+  "xUnit": "trunk diameter in cm",
+  "yUnit": "height in m"
  },
  "data": [
   {
-   "group": "A",
-   "x": 1,
-   "y": 3
+   "group": "Oak",
+   "x": 22,
+   "y": 14
   },
   {
-   "group": "A",
-   "x": 2,
-   "y": 5
+   "group": "Oak",
+   "x": 31,
+   "y": 18
   },
   {
-   "group": "B",
-   "x": 1,
-   "y": 6
+   "group": "Oak",
+   "x": 38,
+   "y": 19
   },
   {
-   "group": "B",
-   "x": 3,
-   "y": 8
+   "group": "Oak",
+   "x": 45,
+   "y": 23
+  },
+  {
+   "group": "Oak",
+   "x": 52,
+   "y": 24
+  },
+  {
+   "group": "Birch",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "group": "Birch",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "group": "Birch",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "group": "Birch",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "group": "Birch",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "group": "Pine",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "group": "Pine",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "group": "Pine",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "group": "Pine",
+   "x": 41,
+   "y": 25
+  },
+  {
+   "group": "Pine",
+   "x": 47,
+   "y": 27
   }
  ],
  "parameters": {

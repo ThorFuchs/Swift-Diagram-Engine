@@ -1,29 +1,93 @@
 {
  "selector": "graphs/network/weighted-adjacency-matrix",
  "context": {
-  "nodeOrder": "A,B",
-  "selfEdgePolicy": "allowed",
-  "unit": "edge weight"
+  "nodeOrder": [
+   "North",
+   "Centre",
+   "South",
+   "Harbour"
+  ],
+  "unit": "bus trips per day"
  },
  "data": [
   {
-   "source": "A",
-   "target": "A",
+   "source": "North",
+   "target": "North",
    "weight": 0
   },
   {
-   "source": "A",
-   "target": "B",
-   "weight": 5
+   "source": "North",
+   "target": "Centre",
+   "weight": 42
   },
   {
-   "source": "B",
-   "target": "A",
-   "weight": 2
+   "source": "North",
+   "target": "South",
+   "weight": 18
   },
   {
-   "source": "B",
-   "target": "B",
+   "source": "North",
+   "target": "Harbour",
+   "weight": 6
+  },
+  {
+   "source": "Centre",
+   "target": "North",
+   "weight": 38
+  },
+  {
+   "source": "Centre",
+   "target": "Centre",
+   "weight": 0
+  },
+  {
+   "source": "Centre",
+   "target": "South",
+   "weight": 55
+  },
+  {
+   "source": "Centre",
+   "target": "Harbour",
+   "weight": 24
+  },
+  {
+   "source": "South",
+   "target": "North",
+   "weight": 15
+  },
+  {
+   "source": "South",
+   "target": "Centre",
+   "weight": 61
+  },
+  {
+   "source": "South",
+   "target": "South",
+   "weight": 0
+  },
+  {
+   "source": "South",
+   "target": "Harbour",
+   "weight": 9
+  },
+  {
+   "source": "Harbour",
+   "target": "North",
+   "weight": 8
+  },
+  {
+   "source": "Harbour",
+   "target": "Centre",
+   "weight": 27
+  },
+  {
+   "source": "Harbour",
+   "target": "South",
+   "weight": 12
+  },
+  {
+   "source": "Harbour",
+   "target": "Harbour",
    "weight": 0
   }
  ],

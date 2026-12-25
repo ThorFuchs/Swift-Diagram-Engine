@@ -9,10 +9,12 @@ since. `tools/build_swift_resources.py` applies it after `catalog/typography-w1`
   `process-cycle`, is added here.
 - `families.tsv`, `profiles.tsv`: one row each, in the columns of X06.
 - `specimens/`: what draws a type that X06 has without a contract, how its contract binds
-  to the model, and notes on the example. A type whose profile id has two placements names
-  its `selector` and has a specimen id of its own.
+  to the model, and notes on the example.
 - `amendments/`: members of `input`, `parameters` and `example` that replace those of a
   draft in `catalog/specimens/`, one file per type. The drafts keep their recorded bytes.
+- `forwards.yaml`: the types that Swift-Diagram-Catalog has renamed, moved or merged since X06.
+  The recorded files keep the old keys, and the build leads them to the ones of today. A test
+  compares the result with the catalogue. Specimen ids are always the profile ids.
 - `engines.yaml`: `engines` are new records; `updates` change members of existing
   ones, and `null` removes one.
 

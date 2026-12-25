@@ -59,7 +59,7 @@ struct NativeGraphicsTests {
         let catalog = projector.catalog
         let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
         // The adapter takes no images, so the catalogue doesn't list the image scatter.
-        #expect(drawn.count == 136)
+        #expect(drawn.count == 129)
         let images = "multivariate-observations/scatter/image-scatter"
         let listed = Set(drawn.map(\.type.description))
         #expect(!listed.contains(images))
@@ -67,9 +67,10 @@ struct NativeGraphicsTests {
         #expect(listed.subtracting(try ChartGraphicsSource.qualifiedSelectors()) == [])
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
-        #expect(fromDocuments.count == 136)
+        #expect(fromDocuments.count == 129)
         let graphs = catalog.realizations.filter { $0.engine == "graph-graphics" && $0.route == .recipe }
-        #expect(Set(graphs.map(\.type.description)) == Set(GraphGraphicsSource.Layout.allCases.map(\.rawValue)))
+        #expect(Set(graphs.map(\.type.description)) == Set(GraphGraphicsSource.Layout.allCases.map(\.rawValue)).subtracting(["graphs/network/prepared-directed-network"]),
+                "that one is read only for earlier sources")
     }
 
     // MARK: - Charts
@@ -215,6 +216,7 @@ struct NativeGraphicsTests {
         (#"{"selector": "graphs/network/clustered-network", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "group": "g"}]}, "parameters": {"direction": "right"}}"#, "direction"),
         (#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "b"}], "context": {"levels": ["1"], "nodes": [{"node": "a", "level": "1"}, {"node": "b", "level": "2"}]}}"#, "level of 'b'"),
         (#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "a"}], "context": {"levels": ["1", "2"], "nodes": [{"node": "a", "level": "1"}]}}"#, "'2' has no node"),
+        (#"{"selector": "graphs/network/directed-network", "data": [{"source": "a", "target": "a"}]}"#, "two different"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1}]}"#, "y2"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1, "y2": 1}, {"source": "a", "target": "c", "x1": 5, "y1": 0, "x2": 2, "y2": 2}]}"#, "two positions"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 0, "y2": 0}]}"#, "overlap"),
@@ -252,6 +254,25 @@ struct NativeGraphicsTests {
         #expect(scene.edges.allSatisfy { $0.arrows == .forward })
         let again = try source.scene { try Self.measure($0, $1) }
         #expect(again == scene)
+    }
+
+    /// A thing stands behind all those that lead to it; only a link that closes a circle runs back.
+    @Test func aDirectedNetworkRunsFromLeftToRight() throws {
+        let source = try graph("""
+            {"selector": "graphs/network/directed-network", "context": {}, "parameters": {"nodeRadius": 40},
+             "data": [{"source": "a", "target": "b"}, {"source": "b", "target": "c"}, {"source": "a", "target": "c"}, {"source": "c", "target": "a"}, {"source": "d", "target": "c"}]}
+            """)
+        let scene = try source.scene(measure: Self.measure)
+        let frame = Dictionary(uniqueKeysWithValues: scene.nodes.map { ($0.id.rawValue, $0.frame) })
+        let a = try #require(frame["a"]), b = try #require(frame["b"]), c = try #require(frame["c"]), d = try #require(frame["d"])
+        #expect(a.maxX < b.x && b.maxX < c.x && d.center.x == a.center.x)
+        #expect(scene.edges.count == 5 && scene.edges.allSatisfy { $0.arrows == .forward })
+        #expect(scene.nodes.allSatisfy { $0.frame.width >= 80 && $0.frame.height >= 80 })
+    }
+
+    @Test func aChartTakesAnEarlierKey() throws {
+        let source = #"{"selector": "keyed-measures/bar/pictorial-magnitude-bar", "data": [{"category": "A", "value": 3}], "context": {"unit": "cups"}}"#
+        #expect(try chart(source).plan.selector == "keyed-measures/unit/isotype-unit")
     }
 
     @Test func aNetworkKeepsLoopsGroupsAndTheDirectionOfItsLinks() throws {

@@ -171,8 +171,12 @@ public struct Selection: Hashable, Sendable {
     /// they make every candidate unsuitable.
     public var inputFindings: [SelectionFinding]
 
+    /// The keys that types had in earlier versions, from the catalogue.
+    var forwards: [ProfileSelector: ProfileSelector] = [:]
+
     public func candidate(_ selector: ProfileSelector) -> SelectionCandidate? {
-        candidates.first { $0.selector == selector }
+        let selector = forwards[selector] ?? selector
+        return candidates.first { $0.selector == selector }
     }
 }
 
@@ -203,7 +207,7 @@ extension Projector {
         let ordered = candidates.enumerated().sorted {
             (rank[$0.element.suitability]!, $0.offset) < (rank[$1.element.suitability]!, $1.offset)
         }.map(\.element)
-        return Selection(candidates: ordered, inputFindings: inputFindings)
+        return Selection(candidates: ordered, inputFindings: inputFindings, forwards: catalog.forwards)
     }
 
     /// Projects one view of `dataset`: the profile, the engine's recipe, the

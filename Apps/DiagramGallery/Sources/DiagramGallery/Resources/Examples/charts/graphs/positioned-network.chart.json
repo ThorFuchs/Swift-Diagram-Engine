@@ -3,30 +3,65 @@
  "context": {
   "nodes": [
    {
-    "id": "a",
+    "id": "Harbour",
     "x": 0,
     "y": 0
    },
    {
-    "id": "b",
-    "x": 1,
-    "y": 1
+    "id": "Market",
+    "x": 2,
+    "y": 1.2
    },
    {
-    "id": "c",
-    "x": 2,
-    "y": 0
+    "id": "Station",
+    "x": 4,
+    "y": 0.6
+   },
+   {
+    "id": "Park",
+    "x": 3,
+    "y": 2.8
+   },
+   {
+    "id": "Museum",
+    "x": 5.4,
+    "y": 2.2
+   },
+   {
+    "id": "School",
+    "x": 1,
+    "y": 2.6
    }
   ]
  },
  "data": [
   {
-   "source": "a",
-   "target": "b"
+   "source": "Harbour",
+   "target": "Market"
   },
   {
-   "source": "b",
-   "target": "c"
+   "source": "Market",
+   "target": "Station"
+  },
+  {
+   "source": "Market",
+   "target": "Park"
+  },
+  {
+   "source": "Park",
+   "target": "Museum"
+  },
+  {
+   "source": "Station",
+   "target": "Museum"
+  },
+  {
+   "source": "School",
+   "target": "Market"
+  },
+  {
+   "source": "School",
+   "target": "Park"
   }
  ],
  "parameters": {}

@@ -1,32 +1,68 @@
 {
  "selector": "sample-populations/histogram/relative-frequency-histogram",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "journey in minutes"
  },
  "data": [
   {
-   "fraction": 0.4,
-   "group": "A",
-   "hi": 1,
-   "lo": 0
-  },
-  {
-   "fraction": 0.6,
-   "group": "A",
-   "hi": 2,
-   "lo": 1
-  },
-  {
-   "fraction": 0.7,
-   "group": "B",
-   "hi": 1,
+   "fraction": 0.1,
+   "group": "Bicycle",
+   "hi": 10,
    "lo": 0
   },
   {
    "fraction": 0.3,
-   "group": "B",
-   "hi": 2,
-   "lo": 1
+   "group": "Bicycle",
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "fraction": 0.4,
+   "group": "Bicycle",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "fraction": 0.15,
+   "group": "Bicycle",
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "fraction": 0.05,
+   "group": "Bicycle",
+   "hi": 50,
+   "lo": 40
+  },
+  {
+   "fraction": 0.02,
+   "group": "Bus",
+   "hi": 10,
+   "lo": 0
+  },
+  {
+   "fraction": 0.1,
+   "group": "Bus",
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "fraction": 0.3,
+   "group": "Bus",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "fraction": 0.4,
+   "group": "Bus",
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "fraction": 0.18,
+   "group": "Bus",
+   "hi": 50,
+   "lo": 40
   }
  ],
  "parameters": {

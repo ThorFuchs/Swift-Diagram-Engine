@@ -136,10 +136,10 @@ struct RecipeRenderingTests {
     }
 
     nonisolated static let sampleCases = [
-        "beeswarm", "bivariate-density-contours", "bivariate-hexbin", "delaunay-neighborhood", "image-beeswarm", "image-scatter",
-        "folded-horizon-series", "grouped-hexbin-overlap", "hexbin-count", "hexbin-size",
+        "beeswarm", "bivariate-density-contours", "delaunay-neighborhood", "image-beeswarm", "image-scatter",
+        "folded-horizon-series", "grouped-hexbin", "hexbin-count", "hexbin-size",
         "hypothetical-outcome-swarm", "planar-voronoi", "regression-interval-scatter", "sampled-contours",
-        "stem-and-leaf", "stratified-regression", "weighted-density-contours", "wiggle-streamgraph",
+        "stem-and-leaf", "stratified-regression", "weighted-density-contours", "streamgraph",
         "raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets",
         "upset-intersections", "prepared-sankey",
     ]
@@ -254,7 +254,7 @@ struct RecipeRenderingTests {
         (["北海道札幌市中央区", "东京", "München"], 640),
         (["北海道札幌市中央区", "東京"], 320),
         (["Wie zufrieden sind Sie mit der Beratung im Laden?", "Ja"], 640),
-    ])
+    ] as [([String], Double)])
     func plotDrawsLongRowLabelsInFull(labels: [String], width: Double) async throws {
         let projector = try projectorResult.get()
         let heatmap = try #require(projector.catalog.specimen("categorical-heatmap"))

@@ -17,7 +17,7 @@ def checkout(source):
     """The folder of the contracts for the package in `source`, or None for a
     commit that still has them in its own specimens."""
     with open(os.path.join(source, 'Package.swift'), encoding='utf-8') as f:
-        required = re.search(re.escape(URL) + r'", from: "([0-9.]+)"', f.read())
+        required = re.search(re.escape(URL) + r'", (?:from|branch): "([^"]+)"', f.read())
     if not required:
         return None
     resolved = os.path.join(source, '.build/checkouts/Swift-Diagram-Catalog', FOLDER)

@@ -5,19 +5,75 @@
  },
  "data": [
   {
-   "column": "A",
-   "row": "R",
+   "column": "2023",
+   "row": "Bakery",
    "values": [
-    1,
+    4,
+    5,
+    5,
+    6,
+    7,
+    6
+   ]
+  },
+  {
+   "column": "2024",
+   "row": "Bakery",
+   "values": [
+    6,
+    7,
+    8,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "column": "2023",
+   "row": "Café",
+   "values": [
+    9,
+    8,
+    8,
+    7,
+    6,
+    6
+   ]
+  },
+  {
+   "column": "2024",
+   "row": "Café",
+   "values": [
+    6,
+    6,
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "column": "2023",
+   "row": "Market",
+   "values": [
+    3,
+    4,
+    8,
+    9,
+    5,
     3
    ]
   },
   {
-   "column": "B",
-   "row": "R",
+   "column": "2024",
+   "row": "Market",
    "values": [
     2,
-    4
+    5,
+    9,
+    11,
+    6,
+    3
    ]
   }
  ],

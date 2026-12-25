@@ -1,32 +1,37 @@
 {
  "selector": "indexed-series/waterfall/waterfall-contributions",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "EUR in thousands"
  },
  "data": [
   {
-   "end": 10,
    "kind": "total",
-   "start": 0,
-   "step": "Opening"
+   "step": "Budget 2025",
+   "value": 420
   },
   {
-   "end": 17,
    "kind": "change",
-   "start": 10,
-   "step": "Service"
+   "step": "Grants",
+   "value": 85
   },
   {
-   "end": 14,
    "kind": "change",
-   "start": 17,
-   "step": "Returns"
+   "step": "Ticket sales",
+   "value": 40
   },
   {
-   "end": 14,
+   "kind": "change",
+   "step": "Repairs",
+   "value": -110
+  },
+  {
+   "kind": "change",
+   "step": "Staff",
+   "value": -35
+  },
+  {
    "kind": "total",
-   "start": 0,
-   "step": "Closing"
+   "step": "Budget 2026"
   }
  ],
  "parameters": {

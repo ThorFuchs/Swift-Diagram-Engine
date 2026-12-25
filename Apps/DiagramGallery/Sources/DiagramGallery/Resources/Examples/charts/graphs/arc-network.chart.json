@@ -1,26 +1,39 @@
 {
  "selector": "graphs/network/arc-network",
  "context": {
-  "layout": "ordinal endpoints"
+  "nodeOrder": [
+   "Prologue",
+   "Chapter 1",
+   "Chapter 2",
+   "Chapter 3",
+   "Chapter 4",
+   "Chapter 5"
+  ]
  },
  "data": [
   {
-   "a": 0,
-   "b": 1,
-   "source": "A",
-   "target": "B"
+   "source": "Prologue",
+   "target": "Chapter 1"
   },
   {
-   "a": 0,
-   "b": 3,
-   "source": "A",
-   "target": "D"
+   "source": "Chapter 1",
+   "target": "Chapter 2"
   },
   {
-   "a": 1,
-   "b": 2,
-   "source": "B",
-   "target": "C"
+   "source": "Chapter 1",
+   "target": "Chapter 4"
+  },
+  {
+   "source": "Chapter 2",
+   "target": "Chapter 3"
+  },
+  {
+   "source": "Chapter 3",
+   "target": "Chapter 5"
+  },
+  {
+   "source": "Prologue",
+   "target": "Chapter 5"
   }
  ],
  "parameters": {

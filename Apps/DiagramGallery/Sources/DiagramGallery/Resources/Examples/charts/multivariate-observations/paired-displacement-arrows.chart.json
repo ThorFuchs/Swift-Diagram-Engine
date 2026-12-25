@@ -1,24 +1,38 @@
 {
  "selector": "multivariate-observations/vector-arrows/paired-displacement-arrows",
  "context": {
-  "pairMeaning": "before/after",
-  "xUnit": "score",
-  "yUnit": "score"
+  "pairMeaning": "2015 and 2025",
+  "xUnit": "share of green space in percent",
+  "yUnit": "satisfaction in points"
  },
  "data": [
   {
-   "id": "A",
-   "x1": 1,
-   "x2": 3,
-   "y1": 2,
-   "y2": 3
+   "id": "Oslo",
+   "x1": 32,
+   "x2": 41,
+   "y1": 58,
+   "y2": 66
   },
   {
-   "id": "B",
-   "x1": 3,
-   "x2": 2,
-   "y1": 5,
-   "y2": 4
+   "id": "Porto",
+   "x1": 24,
+   "x2": 30,
+   "y1": 61,
+   "y2": 72
+  },
+  {
+   "id": "Kyoto",
+   "x1": 45,
+   "x2": 43,
+   "y1": 70,
+   "y2": 78
+  },
+  {
+   "id": "Quito",
+   "x1": 18,
+   "x2": 29,
+   "y1": 44,
+   "y2": 51
   }
  ],
  "parameters": {

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import DiagramProfiles
 import Diagrams
 import Testing
 @testable import DiagramCatalog
@@ -17,22 +18,23 @@ let bundled = Result { try Catalog.bundled() }
     /// two families, two profiles, one engine and two specimens. The portfolio
     /// overlay adds composition (11 families, 29 profiles), 23 typography
     /// profiles in four new families, three engines, and four profiles (two of
-    /// them in new families) beside those of X06.
+    /// them in new families) beside those of X06. `forwards.yaml` then merges
+    /// ten profiles into others, and five families go with their last profile.
     @Test func censusMatchesX06SummaryAndOverlays() {
         #expect(catalog.semanticModels.count == 12 + 1 + 1)
         #expect(catalog.models.count - catalog.semanticModels.count == 3, "accounting lanes")
 
         let semanticFamilies = catalog.semanticModels.flatMap(\.families)
-        #expect(semanticFamilies.count == 130 + 2 + 15 + 2, "scoped family placements")
-        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15 + 2, "distinct family IDs")
+        #expect(semanticFamilies.count == 130 + 2 + 15 + 2 - 5, "scoped family placements")
+        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15 + 2 - 1, "distinct family IDs")
 
         let semanticProfiles = semanticFamilies.flatMap(\.profiles)
-        #expect(semanticProfiles.count == 294 + 2 + 52 + 4)
-        #expect(Set(semanticProfiles.map(\.id)).count == 292 + 2 + 52 + 4)
-        #expect(catalog.selectors.count == 307 + 2 + 52 + 4, "352 semantic + 13 auxiliary placements")
+        #expect(semanticProfiles.count == 294 + 2 + 52 + 4 - 10)
+        #expect(Set(semanticProfiles.map(\.id)).count == semanticProfiles.count, "every profile id occurs once")
+        #expect(catalog.selectors.count == 307 + 2 + 52 + 4 - 10, "342 semantic + 13 auxiliary placements")
 
         #expect(catalog.engines.count == 10 + 1 + 3)
-        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22 + 10 + 29 + 23 + 23 + 4)
+        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22 + 10 + 29 + 23 + 23 + 4 - 10)
     }
 
     @Test func typographySpecimensAreTheirProfiles() throws {
@@ -77,7 +79,7 @@ let bundled = Result { try Catalog.bundled() }
             #expect(catalog.examples(of: entry.type).filter { $0.engine == entry.engine }.count == entry.examples, "\(entry)")
             if entry.route == .recipe { #expect(!catalog.specimens(for: entry.type).isEmpty, "\(entry)") }
         }
-        #expect(catalog.examples.count >= 1222 && Set(catalog.examples.map(\.path)).count == catalog.examples.count)
+        #expect(catalog.examples.count >= 1215 && Set(catalog.examples.map(\.path)).count == catalog.examples.count)
         #expect(catalog.examples.allSatisfy { ($0.type == nil) != ($0.note == nil) })
         let grouped = try #require(ProfileSelector("keyed-measures/bar/grouped-column"))
         #expect(catalog.realizations(of: grouped).filter { $0.route == .recipe }.map(\.engine) == ["plot", "vega-lite", "echarts", "chart-graphics"])
@@ -154,19 +156,36 @@ let bundled = Result { try Catalog.bundled() }
         #expect(ProfileSelector("a//b") == nil)
     }
 
-    @Test func bareProfileIDsCanBeAmbiguous() {
-        #expect(Set(catalog.selectors(forProfileID: "point-interval-estimate").map(\.description))
-            == ["keyed-measures/dot/point-interval-estimate", "sample-populations/estimate-interval/point-interval-estimate"])
-        #expect(catalog.selectors(forProfileID: "directional-frequency-rose").count == 2)
+    /// The taxonomy is built from the recorded one and `forwards.yaml`; the
+    /// types and their earlier keys are those of Swift-Diagram-Catalog.
+    @Test func theTypesAreThoseOfTheCatalogue() throws {
+        let catalogue = try DiagramCatalogue.bundled()
+        let types = Set(catalog.selectors.filter { catalog.model($0.model)?.classification == .semanticModel }.map(\.description))
+        #expect(types == Set(catalogue.contracts.keys.map(\.description)))
+        #expect(catalog.forwards.count == catalogue.forwards.count)
+    }
+
+    /// An earlier key leads to the type of today, wherever it is asked for.
+    @Test func earlierKeysLeadToTheTypeOfToday() throws {
+        #expect(!catalog.forwards.isEmpty)
+        for (old, new) in catalog.forwards {
+            #expect(catalog.current(old) == new && catalog.current(new) == new)
+            #expect(!catalog.selectors.contains(old))
+            #expect(try #require(catalog.profile(old)).id == new.profile)
+            #expect(catalog.specimens(for: old).map(\.selector) == [new])
+            #expect(catalog.realizations(of: old) == catalog.realizations(of: new))
+            #expect(catalog.examples(of: old) == catalog.examples(of: new))
+            #expect(catalog.specimen(old.profile) != nil, "\(old)")
+        }
+        #expect(catalog.specimen("wiggle-streamgraph")?.id == "streamgraph")
+        #expect(catalog.specimen("no-such-type") == nil)
     }
 
     @Test func everySpecimenResolvesToItsProfileAndModel() {
         for specimen in catalog.specimens {
             #expect(catalog.profile(specimen.selector) != nil, "\(specimen.id) → \(specimen.selector)")
             #expect(specimen.selector.model == specimen.binding.primaryModel, "\(specimen.id)")
-            // The second placement of a profile id has a specimen id of its own.
-            let own = ["direction-bin-rose": "directional-frequency-rose", "group-interval-estimate": "point-interval-estimate"]
-            #expect(specimen.selector.profile == (own[specimen.id] ?? specimen.id))
+            #expect(specimen.selector.profile == specimen.id)
         }
     }
 

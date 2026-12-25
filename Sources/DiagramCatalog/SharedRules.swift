@@ -115,16 +115,6 @@ extension SemanticRules {
         return groups
     }
 
-    /// `field` counts 0, 1, 2 … within each name of `key`, in any row order.
-    static func counted(_ rows: [JSONValue], _ field: String, within key: String) -> [SemanticDiagnostic] {
-        named(rows, by: key).compactMap { group in
-            let used = Set(group.rows.compactMap { $0.row[field]?.numberValue })
-            guard let gap = (0..<used.count).first(where: { !used.contains(Double($0)) }) else { return nil }
-            return chartFinding(.incompleteRange, "data[\(group.rows[0].index)].\(field)", "\(group.name) has no \(field) \(gap), but higher ones.",
-                                "Number the \(field)s of \(group.name) from 0 without a gap.")
-        }
-    }
-
     // MARK: Sums
 
     /// The values of each whole add up to more than zero, over at least
@@ -208,33 +198,6 @@ extension SemanticRules {
             return (one, other - one)
         }
         return nil
-    }
-
-    /// One place for each name. `ends` are the fields of the name and its place.
-    static func onePlace(_ rows: [JSONValue], _ ends: [(name: String, place: [String])]) -> [SemanticDiagnostic] {
-        var places: [String: (place: [Double], path: String)] = [:]
-        var owners: [[Double]: (name: String, path: String)] = [:]
-        var found: [SemanticDiagnostic] = []
-        for (index, row) in rows.enumerated() {
-            for end in ends {
-                let place = end.place.compactMap { row[$0]?.numberValue.map { $0 + 0 } }
-                guard let name = row[end.name]?.stringValue, place.count == end.place.count else { continue }
-                let path = "data[\(index)].\(end.place[0])", text = place.map(format).joined(separator: ", ")
-                if let known = places[name] {
-                    guard known.place != place else { continue }
-                    found.append(chartFinding(.contradiction, path, related: [known.path],
-                                              "\(name) is at \(text) here and at \(known.place.map(format).joined(separator: ", ")) in \(known.path).", "Give \(name) the same place in every row."))
-                    continue
-                }
-                places[name] = (place, path)
-                if let owner = owners[place] {
-                    found.append(chartFinding(.contradiction, path, related: [owner.path], "\(name) is at \(text), where \(owner.name) already is.", "Give each its own place."))
-                } else {
-                    owners[place] = (name, path)
-                }
-            }
-        }
-        return found
     }
 
     /// Links from a node to itself, which need a shape that isn't drawn.

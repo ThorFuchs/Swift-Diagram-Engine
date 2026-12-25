@@ -1,29 +1,89 @@
 {
- "selector": "indexed-grids/tensor-heatmap/correlation-matrix",
+ "selector": "indexed-grids/heatmap-records/correlation-matrix",
  "context": {
   "estimator": "Pearson",
-  "missingData": "complete pairs"
+  "missingData": "trees with all four measures"
  },
  "data": [
   {
-   "column": "X",
+   "column": "Height",
    "correlation": 1,
-   "row": "X"
+   "row": "Height"
   },
   {
-   "column": "Y",
-   "correlation": -0.6,
-   "row": "X"
+   "column": "Age",
+   "correlation": 0.72,
+   "row": "Height"
   },
   {
-   "column": "X",
-   "correlation": -0.6,
-   "row": "Y"
+   "column": "Girth",
+   "correlation": 0.81,
+   "row": "Height"
   },
   {
-   "column": "Y",
+   "column": "Crown",
+   "correlation": 0.55,
+   "row": "Height"
+  },
+  {
+   "column": "Height",
+   "correlation": 0.72,
+   "row": "Age"
+  },
+  {
+   "column": "Age",
    "correlation": 1,
-   "row": "Y"
+   "row": "Age"
+  },
+  {
+   "column": "Girth",
+   "correlation": 0.77,
+   "row": "Age"
+  },
+  {
+   "column": "Crown",
+   "correlation": 0.41,
+   "row": "Age"
+  },
+  {
+   "column": "Height",
+   "correlation": 0.81,
+   "row": "Girth"
+  },
+  {
+   "column": "Age",
+   "correlation": 0.77,
+   "row": "Girth"
+  },
+  {
+   "column": "Girth",
+   "correlation": 1,
+   "row": "Girth"
+  },
+  {
+   "column": "Crown",
+   "correlation": 0.63,
+   "row": "Girth"
+  },
+  {
+   "column": "Height",
+   "correlation": 0.55,
+   "row": "Crown"
+  },
+  {
+   "column": "Age",
+   "correlation": 0.41,
+   "row": "Crown"
+  },
+  {
+   "column": "Girth",
+   "correlation": 0.63,
+   "row": "Crown"
+  },
+  {
+   "column": "Crown",
+   "correlation": 1,
+   "row": "Crown"
   }
  ],
  "parameters": {

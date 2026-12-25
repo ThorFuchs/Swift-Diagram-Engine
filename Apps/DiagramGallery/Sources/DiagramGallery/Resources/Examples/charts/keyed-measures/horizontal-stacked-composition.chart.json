@@ -1,28 +1,53 @@
 {
  "selector": "keyed-measures/bar/horizontal-stacked-composition",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "EUR in thousands"
  },
  "data": [
   {
-   "category": "Plan A",
-   "component": "labor",
+   "category": "Bridge",
+   "component": "Labour",
+   "value": 61
+  },
+  {
+   "category": "Bridge",
+   "component": "Material",
+   "value": 48
+  },
+  {
+   "category": "Bridge",
+   "component": "Transport",
+   "value": 12
+  },
+  {
+   "category": "Library",
+   "component": "Labour",
+   "value": 44
+  },
+  {
+   "category": "Library",
+   "component": "Material",
+   "value": 39
+  },
+  {
+   "category": "Library",
+   "component": "Transport",
    "value": 6
   },
   {
-   "category": "Plan A",
-   "component": "material",
-   "value": 4
+   "category": "School",
+   "component": "Labour",
+   "value": 72
   },
   {
-   "category": "Plan B",
-   "component": "labor",
-   "value": 4
+   "category": "School",
+   "component": "Material",
+   "value": 51
   },
   {
-   "category": "Plan B",
-   "component": "material",
-   "value": 5
+   "category": "School",
+   "component": "Transport",
+   "value": 9
   }
  ],
  "parameters": {}

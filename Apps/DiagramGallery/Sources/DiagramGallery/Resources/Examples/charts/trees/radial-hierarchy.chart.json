@@ -1,57 +1,61 @@
 {
  "selector": "trees/hierarchy-layout/radial-hierarchy",
  "context": {
-  "rootSentinel": "-",
-  "weightUnit": "visits"
+  "unit": "books lent"
  },
  "data": [
   {
-   "depth": 0,
-   "node": "All",
-   "parent": "-",
-   "weight": 20
+   "node": "Fiction"
   },
   {
-   "depth": 1,
-   "node": "Search",
-   "parent": "All",
-   "weight": 9
+   "node": "Crime",
+   "parent": "Fiction",
+   "value": 34
   },
   {
-   "depth": 1,
-   "node": "Library",
-   "parent": "All",
-   "weight": 7
+   "node": "Fantasy",
+   "parent": "Fiction",
+   "value": 28
   },
   {
-   "depth": 1,
-   "node": "Share",
-   "parent": "All",
-   "weight": 4
+   "node": "Poetry",
+   "parent": "Fiction",
+   "value": 9
   },
   {
-   "depth": 2,
-   "node": "Text",
-   "parent": "Search",
-   "weight": 5
+   "node": "Knowledge"
   },
   {
-   "depth": 2,
-   "node": "Image",
-   "parent": "Search",
-   "weight": 4
+   "node": "History",
+   "parent": "Knowledge",
+   "value": 22
   },
   {
-   "depth": 2,
-   "node": "Books",
-   "parent": "Library",
-   "weight": 4
+   "node": "Nature",
+   "parent": "Knowledge"
   },
   {
-   "depth": 2,
-   "node": "Maps",
-   "parent": "Library",
-   "weight": 3
+   "node": "Birds",
+   "parent": "Nature",
+   "value": 8
+  },
+  {
+   "node": "Trees",
+   "parent": "Nature",
+   "value": 11
+  },
+  {
+   "node": "Children"
+  },
+  {
+   "node": "Picture books",
+   "parent": "Children",
+   "value": 26
+  },
+  {
+   "node": "Comics",
+   "parent": "Children",
+   "value": 17
   }
  ],
  "parameters": {}

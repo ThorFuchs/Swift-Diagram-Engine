@@ -1,24 +1,49 @@
 {
  "selector": "indexed-series/line/series-with-reference",
  "context": {
-  "referenceMethod": "declared plan",
-  "unit": "count"
+  "referenceMethod": "planned course",
+  "unit": "open tasks"
  },
  "data": [
   {
-   "actual": 10,
-   "reference": 10,
+   "actual": 60,
+   "reference": 60,
    "x": 0
   },
   {
-   "actual": 8,
-   "reference": 7,
+   "actual": 55,
+   "reference": 52,
    "x": 1
   },
   {
-   "actual": 5,
-   "reference": 4,
+   "actual": 52,
+   "reference": 44,
    "x": 2
+  },
+  {
+   "actual": 43,
+   "reference": 36,
+   "x": 3
+  },
+  {
+   "actual": 38,
+   "reference": 28,
+   "x": 4
+  },
+  {
+   "actual": 31,
+   "reference": 20,
+   "x": 5
+  },
+  {
+   "actual": 20,
+   "reference": 12,
+   "x": 6
+  },
+  {
+   "actual": 14,
+   "reference": 4,
+   "x": 7
   }
  ],
  "parameters": {

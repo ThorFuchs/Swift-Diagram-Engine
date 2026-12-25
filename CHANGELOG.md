@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- **The types of Swift-Diagram-Catalog 1.0.** There are 342 instead of 352: ten were
+  the same chart twice and are one type now, six moved to the family where they belong,
+  and four lost `prepared-` or a similar word in their name. An earlier key still leads
+  to the type of today, in documents, in `Catalog` and in `Projector`;
+  `Catalog.forwards` lists them and `Catalog.current(_:)` resolves one.
+- **Data instead of drawings.** Many types took finished geometry: corners of a treemap,
+  seats with their places, cells of a waffle chart. They now take the data, and the
+  drawing works the rest out. Orders are lists, thresholds are numbers, and trees are
+  rows of `node`, `parent` and `value` everywhere. A document with the earlier columns
+  is refused, and the message names the column. The
+  [forwards of the catalogue](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/forwards.json)
+  say what changed for each renamed type.
+- The streamgraph has the parameter `baseline` (`wiggle` or `center`), the grouped
+  hexagons have `count` (`each` or `majority`). Areas and lines break where `y` is null.
+- `GraphGraphicsSource.Layout` has the case `directedNetwork`: a thing stands behind
+  those that lead to it, and only a link that closes a circle runs back. A network
+  with given positions is still read under its earlier key.
+- `Specimen.id` is always the profile id. `group-interval-estimate` and
+  `direction-bin-rose` are `point-interval-estimate` and `directional-frequency-rose`.
+- In ECharts, the name of the vertical axis no longer leaves the drawing when the
+  numbers beside it are short.
 - Calendars, clocks, widgets and compositions take the rounded look too. Calendars
   draw the themes `rounded` and `rounded-midnight`, compositions a second look of
   Swift-Composition-Graphics when the request has a style of the rounded profile.

@@ -1,44 +1,50 @@
 {
  "selector": "trees/tree/cluster-dendrogram",
- "context": {
-  "branchMeaning": "topological depth",
-  "layout": "aligned-leaf"
- },
+ "context": {},
  "data": [
   {
-   "child": "A",
-   "parent": "root",
-   "x1": 0,
-   "x2": 1,
-   "y1": 1,
-   "y2": 0.5
+   "node": "Instruments"
   },
   {
-   "child": "B",
-   "parent": "root",
-   "x1": 0,
-   "x2": 2,
-   "y1": 1,
-   "y2": 1.5
+   "node": "Strings",
+   "parent": "Instruments"
   },
   {
-   "child": "a",
-   "parent": "A",
-   "x1": 1,
-   "x2": 2,
-   "y1": 0.5,
-   "y2": 0
+   "node": "Wind",
+   "parent": "Instruments"
   },
   {
-   "child": "b",
-   "parent": "A",
-   "x1": 1,
-   "x2": 2,
-   "y1": 0.5,
-   "y2": 1
+   "node": "Bowed",
+   "parent": "Strings"
+  },
+  {
+   "node": "Plucked",
+   "parent": "Strings"
+  },
+  {
+   "node": "Violin",
+   "parent": "Bowed"
+  },
+  {
+   "node": "Cello",
+   "parent": "Bowed"
+  },
+  {
+   "node": "Harp",
+   "parent": "Plucked"
+  },
+  {
+   "node": "Guitar",
+   "parent": "Plucked"
+  },
+  {
+   "node": "Flute",
+   "parent": "Wind"
+  },
+  {
+   "node": "Oboe",
+   "parent": "Wind"
   }
  ],
- "parameters": {
-  "showEndpointDots": true
- }
+ "parameters": {}
 }

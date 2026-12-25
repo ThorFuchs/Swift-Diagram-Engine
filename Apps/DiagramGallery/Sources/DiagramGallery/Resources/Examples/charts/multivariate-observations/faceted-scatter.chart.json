@@ -2,20 +2,223 @@
  "selector": "multivariate-observations/scatter/faceted-scatter",
  "context": {
   "panels": [
-   "P",
-   "Q"
-  ]
+   "Beech",
+   "Oak",
+   "Pine"
+  ],
+  "xUnit": "trunk diameter in cm",
+  "yUnit": "height in m"
  },
  "data": [
   {
-   "panel": "P",
-   "x": 1,
-   "y": 3
+   "panel": "Beech",
+   "x": 16.3,
+   "y": 21.5
   },
   {
-   "panel": "Q",
-   "x": 1,
-   "y": 6
+   "panel": "Beech",
+   "x": 18.5,
+   "y": 12.6
+  },
+  {
+   "panel": "Beech",
+   "x": 21.4,
+   "y": 20.0
+  },
+  {
+   "panel": "Beech",
+   "x": 16.1,
+   "y": 21.8
+  },
+  {
+   "panel": "Beech",
+   "x": 24.6,
+   "y": 21.7
+  },
+  {
+   "panel": "Beech",
+   "x": 19.2,
+   "y": 27.7
+  },
+  {
+   "panel": "Beech",
+   "x": 17.6,
+   "y": 13.6
+  },
+  {
+   "panel": "Beech",
+   "x": 20.4,
+   "y": 16.5
+  },
+  {
+   "panel": "Beech",
+   "x": 20.8,
+   "y": 23.0
+  },
+  {
+   "panel": "Beech",
+   "x": 20.6,
+   "y": 12.2
+  },
+  {
+   "panel": "Beech",
+   "x": 15.7,
+   "y": 14.4
+  },
+  {
+   "panel": "Beech",
+   "x": 20.0,
+   "y": 15.3
+  },
+  {
+   "panel": "Beech",
+   "x": 29.9,
+   "y": 19.5
+  },
+  {
+   "panel": "Beech",
+   "x": 16.0,
+   "y": 18.2
+  },
+  {
+   "panel": "Oak",
+   "x": 27.7,
+   "y": 22.7
+  },
+  {
+   "panel": "Oak",
+   "x": 25.0,
+   "y": 21.6
+  },
+  {
+   "panel": "Oak",
+   "x": 33.6,
+   "y": 20.4
+  },
+  {
+   "panel": "Oak",
+   "x": 28.0,
+   "y": 23.6
+  },
+  {
+   "panel": "Oak",
+   "x": 31.0,
+   "y": 23.0
+  },
+  {
+   "panel": "Oak",
+   "x": 29.9,
+   "y": 20.0
+  },
+  {
+   "panel": "Oak",
+   "x": 30.3,
+   "y": 26.2
+  },
+  {
+   "panel": "Oak",
+   "x": 26.9,
+   "y": 24.2
+  },
+  {
+   "panel": "Oak",
+   "x": 28.8,
+   "y": 22.2
+  },
+  {
+   "panel": "Oak",
+   "x": 26.2,
+   "y": 16.1
+  },
+  {
+   "panel": "Oak",
+   "x": 29.8,
+   "y": 29.0
+  },
+  {
+   "panel": "Oak",
+   "x": 31.2,
+   "y": 25.5
+  },
+  {
+   "panel": "Oak",
+   "x": 28.6,
+   "y": 27.6
+  },
+  {
+   "panel": "Oak",
+   "x": 27.0,
+   "y": 22.1
+  },
+  {
+   "panel": "Pine",
+   "x": 24.7,
+   "y": 31.6
+  },
+  {
+   "panel": "Pine",
+   "x": 20.6,
+   "y": 39.3
+  },
+  {
+   "panel": "Pine",
+   "x": 24.5,
+   "y": 29.3
+  },
+  {
+   "panel": "Pine",
+   "x": 21.3,
+   "y": 26.3
+  },
+  {
+   "panel": "Pine",
+   "x": 27.3,
+   "y": 29.0
+  },
+  {
+   "panel": "Pine",
+   "x": 28.1,
+   "y": 24.5
+  },
+  {
+   "panel": "Pine",
+   "x": 27.3,
+   "y": 21.3
+  },
+  {
+   "panel": "Pine",
+   "x": 21.3,
+   "y": 28.0
+  },
+  {
+   "panel": "Pine",
+   "x": 28.6,
+   "y": 22.0
+  },
+  {
+   "panel": "Pine",
+   "x": 25.9,
+   "y": 20.6
+  },
+  {
+   "panel": "Pine",
+   "x": 26.4,
+   "y": 37.3
+  },
+  {
+   "panel": "Pine",
+   "x": 21.2,
+   "y": 24.8
+  },
+  {
+   "panel": "Pine",
+   "x": 31.5,
+   "y": 28.7
+  },
+  {
+   "panel": "Pine",
+   "x": 28.7,
+   "y": 29.4
   }
  ],
  "parameters": {}

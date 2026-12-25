@@ -1,0 +1,50 @@
+{
+ "selector": "trees/hierarchy-layout/treemap",
+ "context": {
+  "unit": "visits per week"
+ },
+ "data": [
+  {
+   "node": "Library"
+  },
+  {
+   "node": "Reading",
+   "parent": "Library"
+  },
+  {
+   "node": "Services",
+   "parent": "Library"
+  },
+  {
+   "node": "Novels",
+   "parent": "Reading",
+   "value": 310
+  },
+  {
+   "node": "Children",
+   "parent": "Reading",
+   "value": 240
+  },
+  {
+   "node": "Comics",
+   "parent": "Reading",
+   "value": 95
+  },
+  {
+   "node": "Workshops",
+   "parent": "Services",
+   "value": 120
+  },
+  {
+   "node": "Copy shop",
+   "parent": "Services",
+   "value": 45
+  },
+  {
+   "node": "Café",
+   "parent": "Services",
+   "value": 80
+  }
+ ],
+ "parameters": {}
+}
