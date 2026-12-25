@@ -110,6 +110,24 @@ import Testing
         #expect(try inputs?["route-0"]?.arrayValue?[0]["geometry"]?["coordinates"] == JSONValue(json: "[[1,0],[2,0],[3,0]]"))
     }
 
+    @Test func aFlowRunsFromItsOriginAsWideAsItsValue() async throws {
+        let data = #"[{"origin":"A","destination":"B","value":5},{"origin":"B","destination":"A","value":20},{"origin":"A","destination":"C","value":0}]"#
+        let context = #"{"coordinateSystem":"WGS84","unit":"t","places":[{"place":"A","lon":1,"lat":10},{"place":"B","lon":2,"lat":20},{"place":"C","lon":3,"lat":30}]}"#
+        let source = try await map("geographic-flow-map", data: data, context: context)
+        let arrows = marks(source, "arrow")
+        // The widest comes first, and nothing is drawn where nothing moves.
+        let rows = arrows.compactMap { $0["data"]?.arrayValue?[0] }
+        #expect(rows.map { $0["value"]?.numberValue } == [20, 5])
+        #expect(rows.map { $0["lat1"]?.numberValue } == [20, 10] && rows.map { $0["lat2"]?.numberValue } == [10, 20])
+        #expect(rows.map { $0["lon1"]?.numberValue } == [2, 1] && rows.map { $0["lon2"]?.numberValue } == [1, 2])
+        let widths = arrows.compactMap { $0["options"]?["strokeWidth"]?.numberValue }
+        #expect(widths.count == 2 && abs(widths[0] / widths[1] - 4) < 1e-9)
+        #expect(source["caption"]?.stringValue == "Widest arrow: 20 t")
+        // A name stands on the side where no arrow arrives: B and C above, A below.
+        #expect(marks(source, "text").map { $0["data"]?.arrayValue?.map { $0["place"]?.stringValue } } == [["B", "C"], ["A"]])
+        #expect(marks(try await map("geographic-flow-map", data: data, context: context, parameters: #"{"showLabels":false}"#), "text").isEmpty)
+    }
+
     @Test func anArrowPointsWhereTheAirGoes() async throws {
         let data = #"[{"lon":0,"lat":0,"direction":90,"magnitude":2},{"lon":1,"lat":0,"direction":270,"magnitude":4}]"#
         for (convention, turns) in [("towards", [90.0, 270]), ("from", [270, 90])] {

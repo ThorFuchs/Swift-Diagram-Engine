@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- **Three new types** of Swift-Diagram-Catalog 1.2:
+  - `indexed-series/bar/period-column-with-line`: an amount per period as columns and a
+    rate with its own unit as a line, each on its own scale. Drawn by Vega-Lite.
+  - `indexed-series/timeline/dated-event-timeline`: events at their true place in time,
+    in lanes and with a size if they have them. Every label looks for a free place.
+    Drawn by Observable Plot.
+  - `geography/geo-vector/geographic-flow-map`: how much moves between places, as arrows
+    whose width is the amount. Drawn by Observable Plot.
+- Recipes have the filter `event_layout`, which places events and their labels on a time axis.
+- Five examples of columns with a line in the gallery now belong to their new type.
+
 ## 0.10.0 — 2026-12-25
 
 - `diagram-engine project <type>` without `--data` draws examples with decimals such

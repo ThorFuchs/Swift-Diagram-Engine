@@ -158,3 +158,16 @@ extensions:
     - responsibility-assignment-matrix
     qualification: The kinds of involvement are fixed and have one meaning each.
     origin: portfolio-2026-12
+- model: indexed-series
+  families:
+  - id: bar
+    profiles:
+    - period-column-with-line
+  - id: timeline
+    profiles:
+    - dated-event-timeline
+- model: geography
+  families:
+  - id: geo-vector
+    profiles:
+    - geographic-flow-map
