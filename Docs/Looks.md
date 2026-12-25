@@ -53,6 +53,8 @@ In a diagram document, `style` takes the same two members. The command line has
   have fixed colours.
 - Calendars and clocks take the themes `rounded` and `rounded-midnight` of
   Swift-Temporal-Graphics. A document that names a `theme` keeps it.
+  Tokens of your own go to them as the document style and appearance of the
+  request, which Swift-Temporal-Graphics draws in versions after 0.4.
 - Widgets and compositions draw rounded when the request has a style of the
   rounded profile. On visionOS they stay classic, because the pack with Inter is
   linked for macOS and iOS only.

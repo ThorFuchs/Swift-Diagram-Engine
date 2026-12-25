@@ -103,6 +103,20 @@ private let shared = Result { try Projector.bundled(profile: .v1) }
         #expect(try json(try #require(ThemedSource.temporalSource("{}", themeName: "editorial")))["theme"] as? String == "editorial")
     }
 
+    /// A theme name in the document would win over the style that carries the tokens of your own.
+    @Test func ownTokensReachCalendarsAsDocumentStyle() throws {
+        let bundled = try Projector.bundled()
+        let own = Projector(catalog: bundled.catalog, recipes: bundled.recipes, resolver: bundled.resolver, bindings: bundled.bindings)
+        #expect(own.profile == nil)
+        let request = DiagramRequest(language: DiagramLanguage(id: "temporal")!, source: #"{"period": "2026-12"}"#)
+        for (theme, appearance) in [("editorial", DiagramAppearance.light), ("midnight", .dark)] {
+            let themed = try own.themedRequest(request, theme: ["theme": theme])
+            #expect(themed.source == request.source)
+            #expect(themed.appearance == appearance)
+            #expect(themed.style == (try DiagramStyle(roles: own.roles(theme: ["theme": theme]))))
+        }
+    }
+
     /// The classic profile keeps the calendar themes of the same name; the rounded one has its own.
     @Test func temporalDrawsRoundedInTheRoundedProfile() throws {
         let request = DiagramRequest(language: DiagramLanguage(id: "temporal")!, source: #"{"profile": "calendar.month-grid", "period": "2026-12"}"#)
