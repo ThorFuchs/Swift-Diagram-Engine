@@ -1,29 +1,59 @@
 {
  "selector": "indexed-series/line/residual-over-time",
  "context": {
-  "model": "declared synthetic reference",
-  "unit": "score"
+  "model": "straight line through ten weeks",
+  "unit": "visitors in hundreds"
  },
  "data": [
   {
-   "fitted": 4,
-   "observed": 5,
-   "x": 0
-  },
-  {
-   "fitted": 5,
-   "observed": 4,
+   "fitted": 20.5,
+   "observed": 21,
    "x": 1
   },
   {
-   "fitted": 7,
-   "observed": 8,
+   "fitted": 22.2,
+   "observed": 24,
    "x": 2
   },
   {
-   "fitted": 6,
-   "observed": 6,
+   "fitted": 23.9,
+   "observed": 22,
    "x": 3
+  },
+  {
+   "fitted": 25.6,
+   "observed": 27,
+   "x": 4
+  },
+  {
+   "fitted": 27.3,
+   "observed": 29,
+   "x": 5
+  },
+  {
+   "fitted": 29,
+   "observed": 28,
+   "x": 6
+  },
+  {
+   "fitted": 30.7,
+   "observed": 33,
+   "x": 7
+  },
+  {
+   "fitted": 32.4,
+   "observed": 31,
+   "x": 8
+  },
+  {
+   "fitted": 34.1,
+   "observed": 36,
+   "x": 9
+  },
+  {
+   "fitted": 35.8,
+   "observed": 35,
+   "x": 10
   }
  ],
  "parameters": {}

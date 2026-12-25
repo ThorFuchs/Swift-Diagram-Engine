@@ -181,10 +181,9 @@ private let shared = Result { try Projector.bundled() }
         "image-beeswarm": ["plot"],
         "image-scatter": ["plot"],
         "bivariate-density-contours": ["plot"],
-        "bivariate-hexbin": ["plot"],
         "delaunay-neighborhood": ["plot"],
         "folded-horizon-series": ["plot"],
-        "grouped-hexbin-overlap": ["plot"],
+        "grouped-hexbin": ["plot"],
         "hexbin-count": ["plot"],
         "hexbin-size": ["plot"],
         "hypothetical-outcome-swarm": ["plot"],
@@ -200,7 +199,7 @@ private let shared = Result { try Projector.bundled() }
         "stem-and-leaf": ["plot"],
         "stratified-regression": ["plot"],
         "weighted-density-contours": ["plot"],
-        "wiggle-streamgraph": ["plot"],
+        "streamgraph": ["plot"],
         "bounded-value-gauge": ["echarts"],
         "chord-flow": ["echarts"],
         "concentric-progress-rings": ["echarts"],
@@ -438,14 +437,14 @@ private let shared = Result { try Projector.bundled() }
 
     /// Stacks run in declared segment order, whatever the row order.
     @Test func stacksFollowTheSegmentOrder() async throws {
-        let (_, vega) = try await project("stacked-absolute-column", "vega-lite")
+        let (_, vega) = try await project("stacked-absolute-column", "vega-lite", data: GroupedColumns.data, context: GroupedColumns.context)
         #expect(vega["transform"]?.arrayValue?.first?["calculate"] == .string(#"indexof(["Direct","Partner"], datum.segment)"#))
         #expect(vega["encoding"]?["order"]?["field"] == .string("segmentRank"))
-        let (_, option) = try await project("stacked-absolute-column", "echarts")
+        let (_, option) = try await project("stacked-absolute-column", "echarts", data: GroupedColumns.data, context: GroupedColumns.context)
         let series = try #require(option["series"]?.arrayValue)
         #expect(series.map { $0["stack"] } == [.string("total"), .string("total")])
         #expect(series.map { $0["data"] } == [.array([.number(14), .number(11)]), .array([.number(9), .number(17)])])
-        let (_, plot) = try await project("stacked-absolute-column", "plot")
+        let (_, plot) = try await project("stacked-absolute-column", "plot", data: GroupedColumns.data, context: GroupedColumns.context)
         #expect(plot["marks"]?.arrayValue?.first?["options"]?["order"] == .array([.string("Direct"), .string("Partner")]))
         #expect(plot["height"] == .number(322), "one legend row taken off")
     }
@@ -557,12 +556,13 @@ private let shared = Result { try Projector.bundled() }
     // MARK: - Composition and grids
 
     @Test func ringKeepsInputOrderAndInnerRadius() async throws {
-        let (_, option) = try await project("radial-part-to-whole", "echarts", parameters: ["innerRadius": .number(0.5)])
+        let shares: JSONValue = .array([("Support", 24), ("Build", 46), ("Research", 30)].map { .object(["category": .string($0.0), "value": .number(Double($0.1))]) })
+        let (_, option) = try await project("radial-part-to-whole", "echarts", parameters: ["innerRadius": .number(0.5)], data: shares)
         let pie = try #require(option["series"]?.arrayValue?.first)
         let radius = try #require(pie["radius"]?.arrayValue?.compactMap { $0.stringValue })
         #expect(radius.map { Double($0.dropLast()) } == [35, 70] && radius.allSatisfy { $0.hasSuffix("%") }, "\(radius)")
         #expect(pie["data"]?.arrayValue?.map { $0["name"] } == ["Support", "Build", "Research"].map(JSONValue.string))
-        let (_, vega) = try await project("radial-part-to-whole", "vega-lite", parameters: ["innerRadius": .number(0)])
+        let (_, vega) = try await project("radial-part-to-whole", "vega-lite", parameters: ["innerRadius": .number(0)], data: shares)
         // The rounded look draws the sectors twice: in their colours, and in a white that fades.
         let layers = try #require(vega["layer"]?.arrayValue)
         #expect(layers.count == 2)

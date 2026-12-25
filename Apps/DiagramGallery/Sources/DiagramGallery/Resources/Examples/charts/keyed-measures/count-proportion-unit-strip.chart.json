@@ -1,7 +1,6 @@
 {
  "selector": "keyed-measures/unit-subset/count-proportion-unit-strip",
  "context": {
-  "placement": "deterministic illustrative layout",
   "subsetDefinition": "qualifying units",
   "unit": "items"
  },

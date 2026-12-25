@@ -2,28 +2,31 @@
  "selector": "trees/tree/indented-tree",
  "data": [
   {
-   "path": "Podcast"
+   "node": "Podcast"
   },
   {
-   "path": "Podcast/Episodes"
+   "node": "Episodes",
+   "parent": "Podcast"
   },
   {
-   "path": "Podcast/Episodes/01 Harbour.wav"
+   "node": "01 Harbour.wav",
+   "parent": "Episodes"
   },
   {
-   "path": "Podcast/Episodes/02 Market.wav"
+   "node": "02 Market.wav",
+   "parent": "Episodes"
   },
   {
-   "path": "Podcast/Music"
+   "node": "Music",
+   "parent": "Podcast"
   },
   {
-   "path": "Podcast/Music/Intro.aiff"
+   "node": "Intro.aiff",
+   "parent": "Music"
   },
   {
-   "path": "Podcast/Notes.md"
+   "node": "Notes.md",
+   "parent": "Podcast"
   }
- ],
- "context": {
-  "pathDelimiter": "/"
- }
+ ]
 }

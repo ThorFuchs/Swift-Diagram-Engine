@@ -1,9 +1,8 @@
 {
  "selector": "indexed-series/model-diagnostic/roc-curve",
  "context": {
-  "population": "synthetic held-out population",
-  "positiveLabel": "positive",
-  "thresholdOrder": "descending"
+  "population": "2,000 mails that were kept back for the test",
+  "positiveLabel": "spam"
  },
  "data": [
   {

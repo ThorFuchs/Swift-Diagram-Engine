@@ -1,26 +1,48 @@
 {
  "selector": "sample-populations/directional/directional-frequency-rose",
  "context": {
-  "bearingConvention": "north clockwise degrees",
-  "sectorWidthDeg": "90",
-  "weightUnit": "count"
+  "unit": "hours"
  },
  "data": [
   {
-   "bearing": 0,
-   "count": 9
+   "endDeg": 45,
+   "startDeg": 0,
+   "weight": 14
   },
   {
-   "bearing": 90,
-   "count": 4
+   "endDeg": 90,
+   "startDeg": 45,
+   "weight": 9
   },
   {
-   "bearing": 180,
-   "count": 1
+   "endDeg": 135,
+   "startDeg": 90,
+   "weight": 6
   },
   {
-   "bearing": 270,
-   "count": 6
+   "endDeg": 180,
+   "startDeg": 135,
+   "weight": 11
+  },
+  {
+   "endDeg": 225,
+   "startDeg": 180,
+   "weight": 18
+  },
+  {
+   "endDeg": 270,
+   "startDeg": 225,
+   "weight": 37
+  },
+  {
+   "endDeg": 315,
+   "startDeg": 270,
+   "weight": 42
+  },
+  {
+   "endDeg": 360,
+   "startDeg": 315,
+   "weight": 23
   }
  ],
  "parameters": {}

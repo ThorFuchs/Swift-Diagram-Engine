@@ -1,6 +1,7 @@
 {%- comment -%}
-sample-populations/hexbin/grouped-hexbin-overlap → Observable Plot (Swift-Plot specification).
-Outlined hexagons per group whose area is the number of its observations; groups in order of appearance.
+sample-populations/hexbin/grouped-hexbin → Observable Plot (Swift-Plot specification).
+Hexagons whose area is the number of observations; groups in order of appearance. Either each group has its own,
+outlined because they overlap, or a hexagon counts all groups and has the colour of the most frequent one.
 {%- endcomment -%}
 {%- assign all = data | map: "x" | sort -%}
 {%- assign x0 = all | first -%}
@@ -63,6 +64,7 @@ Outlined hexagons per group whose area is the number of its observations; groups
   "r": {"range": [0, {{ parameters.binWidth | divided_by: 2.0 }}]},
   "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
   "marks": [
-    {"mark": "dot", "data": {{ rows }}, "transform": {"hexbin": {"r": "count"}}, "options": {"x": "x", "y": "y", "binWidth": {{ parameters.binWidth }}, "z": "group", "stroke": "color", "fill": "color", "fillOpacity": 0.15, "strokeWidth": 2, "symbol": "hexagon"}}
+    {% if parameters.count == "majority" %}{"mark": "dot", "data": {{ rows }}, "transform": {"hexbin": {"r": "count", "fill": "mode"}}, "options": {"x": "x", "y": "y", "binWidth": {{ parameters.binWidth }}, "fill": "color", "symbol": "hexagon", "stroke": {{ style.background | to_json }}}}
+    {%- else %}{"mark": "dot", "data": {{ rows }}, "transform": {"hexbin": {"r": "count"}}, "options": {"x": "x", "y": "y", "binWidth": {{ parameters.binWidth }}, "z": "group", "stroke": "color", "fill": "color", "fillOpacity": 0.15, "strokeWidth": 2, "symbol": "hexagon"}}{% endif %}
   ]
 }

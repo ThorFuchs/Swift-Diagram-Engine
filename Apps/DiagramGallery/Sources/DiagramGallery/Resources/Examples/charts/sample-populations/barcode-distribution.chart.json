@@ -1,28 +1,92 @@
 {
  "selector": "sample-populations/histogram/barcode-distribution",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "time of the first visit in hours"
  },
  "data": [
   {
-   "group": "A",
-   "value": 1
+   "group": "Weekday",
+   "value": 4
   },
   {
-   "group": "A",
-   "value": 1.2
+   "group": "Weekday",
+   "value": 5
   },
   {
-   "group": "A",
-   "value": 2
+   "group": "Weekday",
+   "value": 5.5
   },
   {
-   "group": "B",
-   "value": 1.5
+   "group": "Weekday",
+   "value": 6
   },
   {
-   "group": "B",
-   "value": 3
+   "group": "Weekday",
+   "value": 6.2
+  },
+  {
+   "group": "Weekday",
+   "value": 6.4
+  },
+  {
+   "group": "Weekday",
+   "value": 7
+  },
+  {
+   "group": "Weekday",
+   "value": 7.1
+  },
+  {
+   "group": "Weekday",
+   "value": 8
+  },
+  {
+   "group": "Weekday",
+   "value": 9.5
+  },
+  {
+   "group": "Weekday",
+   "value": 12
+  },
+  {
+   "group": "Weekend",
+   "value": 9
+  },
+  {
+   "group": "Weekend",
+   "value": 10.5
+  },
+  {
+   "group": "Weekend",
+   "value": 11
+  },
+  {
+   "group": "Weekend",
+   "value": 12
+  },
+  {
+   "group": "Weekend",
+   "value": 12.4
+  },
+  {
+   "group": "Weekend",
+   "value": 13
+  },
+  {
+   "group": "Weekend",
+   "value": 13.2
+  },
+  {
+   "group": "Weekend",
+   "value": 14
+  },
+  {
+   "group": "Weekend",
+   "value": 15.5
+  },
+  {
+   "group": "Weekend",
+   "value": 18
   }
  ],
  "parameters": {

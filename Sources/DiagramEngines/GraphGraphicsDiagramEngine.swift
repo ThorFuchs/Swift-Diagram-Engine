@@ -16,23 +16,25 @@ extension DiagramLanguage {
 /// A validated `graph` source: one tree or network, not measured or placed yet. Works on
 /// every platform.
 ///
-/// The rows of a tree name each node and its parent, or give the path from the
-/// root. The rows of a network are its links:
+/// The rows of a tree name each node and its parent. The rows of a network are
+/// its links:
 ///
 /// ```json
 /// {"selector": "trees/mindmap/mindmap",
 ///  "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}]}
 /// {"selector": "trees/tree/tidy-tree",
-///  "data": [{"path": "root"}, {"path": "root/A"}],
-///  "context": {"pathDelimiter": "/", "rootIdentity": "root"}}
+///  "data": [{"node": "root"}, {"node": "a", "parent": "root", "label": "A"}]}
 /// {"selector": "graphs/network/radial-network",
 ///  "data": [{"source": "Router", "target": "Laptop", "label": "Wi-Fi"}],
 ///  "context": {"center": "Router"}}
 /// ```
 ///
 /// The selector chooses the layout and nothing replaces it. Rows keep their
-/// order: siblings are never sorted. A network with given positions is drawn at
-/// these positions; no layout runs.
+/// order: siblings are never sorted.
+///
+/// Sources of earlier versions are still read: the rows of a tree with a path
+/// from the root or with a depth, and `graphs/network/prepared-directed-network`
+/// with given positions, where no layout runs.
 public struct GraphGraphicsSource: Sendable {
     /// The types this engine draws, by selector.
     public enum Layout: String, Sendable, CaseIterable {
@@ -41,6 +43,7 @@ public struct GraphGraphicsSource: Sendable {
         case radialTree = "trees/tree/radial-node-tree"
         case mindmap = "trees/mindmap/mindmap"
         case workBreakdown = "trees/work-breakdown/work-breakdown"
+        case directedNetwork = "graphs/network/directed-network"
         case preparedNetwork = "graphs/network/prepared-directed-network"
         case circularNetwork = "graphs/network/circular-network"
         case forceNetwork = "graphs/network/force-network"
@@ -428,6 +431,13 @@ private struct NetworkPayload: Decodable {
             if network.showLevels, let empty = levels.first(where: { !network.group.values.contains($0) }) {
                 throw Problem("the level '\(empty)' has no node", at: "/context/levels")
             }
+        case .directedNetwork:
+            network.directed = true
+            network.direction = .right
+            network.smallest = 2 * (parameters?.nodeRadius ?? 0)
+            if let index = data.firstIndex(where: { $0.source == $0.target }) {
+                throw Problem("a link joins two different nodes here", at: "/data/\(index)")
+            }
         case .preparedNetwork:
             network.directed = true
             network.size = (parameters?.width ?? 640, parameters?.height ?? 360)
@@ -494,9 +504,40 @@ private struct Network: Sendable {
             let ranks = levels.map { level in nodes.filter { group[$0.id] == level }.map { NodeID($0.id) } }
             let scene = try RankedNetworkLayout().layout(RankedGraph(graph, ranks: ranks))
             return showLevels ? try withLevels(scene, text: text) : scene
+        case .directedNetwork: return try RankedNetworkLayout().layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
         case .preparedNetwork: return try prepared(graph)
         default: return try ForceNetworkLayout().layout(graph)
         }
+    }
+
+    /// Every node behind all those that lead to it. A link that closes a circle
+    /// doesn't count: it is found in the order of the rows and runs back.
+    private static func ranks(_ nodes: [String], _ links: [GraphGraphicsSource.Link]) -> [[NodeID]] {
+        let index = Dictionary(uniqueKeysWithValues: nodes.enumerated().map { ($1, $0) })
+        var next = [[Int]](repeating: [], count: nodes.count)
+        for link in links { if let from = index[link.source], let to = index[link.target] { next[from].append(to) } }
+        enum Visit { case new, open, done }
+        var visit = nodes.map { _ in Visit.new }, forward = next.map { _ in [Int]() }, finished: [Int] = []
+        for start in nodes.indices where visit[start] == .new {
+            visit[start] = .open
+            var path = [(node: start, step: 0)]
+            while let top = path.last {
+                guard top.step < next[top.node].count else {
+                    visit[top.node] = .done
+                    finished.append(top.node)
+                    path.removeLast()
+                    continue
+                }
+                path[path.count - 1].step += 1
+                let to = next[top.node][top.step]
+                if visit[to] == .open { continue }
+                forward[top.node].append(to)
+                if visit[to] == .new { visit[to] = .open; path.append((to, 0)) }
+            }
+        }
+        var rank = nodes.map { _ in 0 }
+        for node in finished.reversed() { for to in forward[node] { rank[to] = max(rank[to], rank[node] + 1) } }
+        return (0...(rank.max() ?? 0)).map { level in nodes.indices.filter { rank[$0] == level }.map { NodeID(nodes[$0]) } }
     }
 
     /// A band behind the nodes of each level, with its name before them.

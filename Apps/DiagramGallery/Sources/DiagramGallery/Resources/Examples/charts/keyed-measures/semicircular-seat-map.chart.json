@@ -1,0 +1,21 @@
+{
+ "selector": "keyed-measures/seat-layout/semicircular-seat-map",
+ "context": {
+  "unit": "seats"
+ },
+ "data": [
+  {
+   "group": "Green list",
+   "seats": 19
+  },
+  {
+   "group": "Citizens",
+   "seats": 27
+  },
+  {
+   "group": "Harbour party",
+   "seats": 14
+  }
+ ],
+ "parameters": {}
+}

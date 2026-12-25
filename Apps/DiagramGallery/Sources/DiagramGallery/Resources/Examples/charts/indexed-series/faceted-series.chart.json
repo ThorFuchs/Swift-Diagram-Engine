@@ -1,29 +1,84 @@
 {
  "selector": "indexed-series/line/faceted-series",
  "context": {
-  "baseline": 0,
-  "unit": "items"
+  "baseline": 30,
+  "unit": "members"
  },
  "data": [
   {
-   "panel": "P",
-   "x": 1,
-   "y": 2
+   "panel": "North",
+   "x": 2016,
+   "y": 31
   },
   {
-   "panel": "P",
-   "x": 2,
-   "y": 5
+   "panel": "North",
+   "x": 2018,
+   "y": 34
   },
   {
-   "panel": "Q",
-   "x": 1,
-   "y": 3
+   "panel": "North",
+   "x": 2020,
+   "y": 33
   },
   {
-   "panel": "Q",
-   "x": 2,
-   "y": 4
+   "panel": "North",
+   "x": 2022,
+   "y": 39
+  },
+  {
+   "panel": "North",
+   "x": 2024,
+   "y": 44
+  },
+  {
+   "panel": "South",
+   "x": 2016,
+   "y": 22
+  },
+  {
+   "panel": "South",
+   "x": 2018,
+   "y": 21
+  },
+  {
+   "panel": "South",
+   "x": 2020,
+   "y": 27
+  },
+  {
+   "panel": "South",
+   "x": 2022,
+   "y": 26
+  },
+  {
+   "panel": "South",
+   "x": 2024,
+   "y": 30
+  },
+  {
+   "panel": "West",
+   "x": 2016,
+   "y": 40
+  },
+  {
+   "panel": "West",
+   "x": 2018,
+   "y": 37
+  },
+  {
+   "panel": "West",
+   "x": 2020,
+   "y": 35
+  },
+  {
+   "panel": "West",
+   "x": 2022,
+   "y": 31
+  },
+  {
+   "panel": "West",
+   "x": 2024,
+   "y": 28
   }
  ],
  "parameters": {}

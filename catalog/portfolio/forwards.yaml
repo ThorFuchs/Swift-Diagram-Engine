@@ -1,0 +1,53 @@
+# What Swift-Diagram-Catalog has changed since X06 was recorded. The recorded
+# files keep the old keys; `tools/build_swift_resources.py` applies this last.
+#
+# `moved` leads a key of X06 to the one of today. The first key that leads to a
+# type becomes it, with its specimen. Every further one was merged into it, and
+# its specimen is not read. `Catalog.forwards` has the same list from the
+# catalogue, and a test compares the two.
+#
+# `rewritten` names the types whose rows have other columns than X04 recorded,
+# so the recorded Plot call no longer fits them.
+schemaVersion: 1
+moved:
+  indexed-series/area/centered-streamgraph: indexed-series/area/streamgraph
+  sample-populations/hexbin/grouped-hexbin-overlap: sample-populations/hexbin/grouped-hexbin
+  geography/choropleth/grid-choropleth: fields/tile-map/tile-grid-map
+  graphs/network/prepared-directed-network: graphs/network/directed-network
+  graphs/schematic-route/positioned-routes: fields/planar-path/planar-route-paths
+  indexed-grids/scatter/ordinal-bubble-matrix: indexed-grids/heatmap-records/ordinal-bubble-matrix
+  indexed-grids/tensor-heatmap/correlation-matrix: indexed-grids/heatmap-records/correlation-matrix
+  indexed-series/area/gapped-area: indexed-series/area/zero-baseline-area
+  indexed-series/area/wiggle-streamgraph: indexed-series/area/streamgraph
+  indexed-series/line/gapped-line: indexed-series/line/numeric-line
+  indexed-series/tensor-heatmap/diverging-value-stripes: indexed-grids/heatmap-records/diverging-value-stripes
+  indexed-series/timeline/temporal-period-column: indexed-series/bar/temporal-period-column
+  keyed-measures/bar/pictorial-magnitude-bar: keyed-measures/unit/isotype-unit
+  keyed-measures/dot/point-interval-estimate: sample-populations/estimate-interval/point-interval-estimate
+  keyed-measures/polar-area/directional-frequency-rose: sample-populations/directional/directional-frequency-rose
+  keyed-measures/seat-layout/prepared-semicircular-seat-map: keyed-measures/seat-layout/semicircular-seat-map
+  sample-populations/hexbin/bivariate-hexbin: sample-populations/hexbin/grouped-hexbin
+  sample-populations/scatter/rectangular-binned-bubble: sample-populations/hexbin/rectangular-binned-bubble
+  sample-populations/unit/stacked-observation-dots: sample-populations/dot/stacked-observation-dots
+  trees/hierarchy-layout/prepared-circle-packing: trees/hierarchy-layout/weighted-packed-containment
+  trees/hierarchy-layout/prepared-icicle: trees/hierarchy-layout/icicle
+  trees/hierarchy-layout/prepared-treemap: trees/hierarchy-layout/treemap
+rewritten:
+- arc-network
+- directed-network
+- rank-ribbon
+- waterfall-contributions
+- marimekko
+- radial-rose-area
+- semicircular-seat-map
+- isotype-unit
+- waffle-composition
+- parallel-coordinate-profile
+- radar-profile
+- directional-frequency-rose
+- stacked-observation-dots
+- icicle
+- treemap
+- cluster-dendrogram
+- indented-tree
+- tidy-tree

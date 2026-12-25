@@ -1,26 +1,40 @@
 {
  "selector": "indexed-series/directional/directional-line-profile",
  "context": {
-  "bearingConvention": "north clockwise degrees",
-  "missingPolicy": "no missing values in fixture",
-  "unit": "speed"
+  "unit": "mean wind speed in m/s"
  },
  "data": [
   {
    "bearing": 0,
-   "magnitude": 3
+   "magnitude": 3.1
+  },
+  {
+   "bearing": 45,
+   "magnitude": 2.4
   },
   {
    "bearing": 90,
-   "magnitude": 7
+   "magnitude": 2.0
+  },
+  {
+   "bearing": 135,
+   "magnitude": 3.6
   },
   {
    "bearing": 180,
-   "magnitude": 4
+   "magnitude": 5.8
+  },
+  {
+   "bearing": 225,
+   "magnitude": 7.4
   },
   {
    "bearing": 270,
-   "magnitude": 6
+   "magnitude": 6.9
+  },
+  {
+   "bearing": 315,
+   "magnitude": 4.2
   }
  ],
  "parameters": {}

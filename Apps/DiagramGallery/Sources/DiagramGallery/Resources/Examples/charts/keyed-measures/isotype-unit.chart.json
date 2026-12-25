@@ -1,31 +1,31 @@
 {
  "selector": "keyed-measures/unit/isotype-unit",
  "context": {
-  "unitPerGlyph": "1 item"
+  "perSymbol": 10,
+  "symbol": "circle",
+  "unit": "visitors"
  },
  "data": [
   {
-   "category": "A",
-   "position": 0
+   "category": "Monday",
+   "value": 40
   },
   {
-   "category": "A",
-   "position": 1
+   "category": "Tuesday",
+   "value": 70
   },
   {
-   "category": "B",
-   "position": 0
+   "category": "Wednesday",
+   "value": 50
   },
   {
-   "category": "B",
-   "position": 1
+   "category": "Thursday",
+   "value": 90
   },
   {
-   "category": "B",
-   "position": 2
+   "category": "Friday",
+   "value": 120
   }
  ],
- "parameters": {
-  "glyphSize": 18
- }
+ "parameters": {}
 }

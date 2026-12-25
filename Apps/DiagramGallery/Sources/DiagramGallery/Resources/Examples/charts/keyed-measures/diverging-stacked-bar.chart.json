@@ -1,28 +1,38 @@
 {
  "selector": "keyed-measures/bar/diverging-stacked-bar",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "residents in thousands"
  },
  "data": [
   {
-   "category": "A",
-   "component": "loss",
-   "value": -2
+   "category": "City",
+   "component": "Left",
+   "value": -14
   },
   {
-   "category": "A",
-   "component": "gain",
+   "category": "City",
+   "component": "Arrived",
+   "value": 21
+  },
+  {
+   "category": "Suburb",
+   "component": "Left",
+   "value": -9
+  },
+  {
+   "category": "Suburb",
+   "component": "Arrived",
+   "value": 16
+  },
+  {
+   "category": "Village",
+   "component": "Left",
+   "value": -6
+  },
+  {
+   "category": "Village",
+   "component": "Arrived",
    "value": 4
-  },
-  {
-   "category": "B",
-   "component": "loss",
-   "value": -3
-  },
-  {
-   "category": "B",
-   "component": "gain",
-   "value": 2
   }
  ],
  "parameters": {

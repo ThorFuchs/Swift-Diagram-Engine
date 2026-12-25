@@ -1,12 +1,12 @@
 {%- comment -%}
-indexed-series/area/wiggle-streamgraph → Observable Plot (Swift-Plot specification).
-Layers in declared order on a moving baseline. The caption gives the thickness of the stream where it is largest.
+indexed-series/area/streamgraph → Observable Plot (Swift-Plot specification).
+Layers in declared order, on a baseline that moves so that they stay calm or around the middle. The caption gives the thickness of the stream where it is largest.
 {%- endcomment -%}
 {%- assign names = context.seriesOrder -%}
 {%- assign places = data | map: "x" | uniq | sort -%}
 {%- assign peak = 0 -%}
 {%- for place in places -%}
-  {%- assign total = data | where: "x", place | map: "y" | sum -%}
+  {%- assign total = data | where: "x", place | map: "value" | sum -%}
   {%- if total >= peak %}{% assign peak = total %}{% assign at = place %}{% endif -%}
 {%- endfor -%}
 {%- comment -%} Few places get a tick each; whole numbers such as years get no thousands separator. {%- endcomment -%}
@@ -46,8 +46,8 @@ Layers in declared order on a moving baseline. The caption gives the thickness o
   "x": {"label": {{ context.xUnit | to_json }}{% if whole %}, "tickFormat": "d"{% endif %}{% if places.size <= 12 %}, "ticks": {{ places | to_json }}{% endif %}},
   "y": {"axis": null},
   "color": {"type": "categorical", "domain": {{ names | to_json }}, "range": {{ colors }}, "legend": {{ parameters.showLegend }}},
-  "caption": {% capture text %}Largest total: {{ peak }} {{ context.yUnit }}, at {{ at }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
+  "caption": {% capture text %}Largest total: {{ peak }} {{ context.unit }}, at {{ at }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},
   "marks": [
-    {"mark": "areaY", "data": {{ data | sort: "x" | to_json }}, "transform": {"stackY": {"offset": "wiggle", "order": {{ names | to_json }}}}, "options": {"x": "x", "y": "y", "z": "series", "fill": {"value": "series", "scale": "color"}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1}}
+    {"mark": "areaY", "data": {{ data | sort: "x" | to_json }}, "transform": {"stackY": {"offset": {{ parameters.baseline | to_json }}, "order": {{ names | to_json }}}}, "options": {"x": "x", "y": "value", "z": "series", "fill": {"value": "series", "scale": "color"}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1}}
   ]
 }

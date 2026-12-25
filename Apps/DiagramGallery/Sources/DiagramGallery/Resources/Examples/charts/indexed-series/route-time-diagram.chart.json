@@ -2,39 +2,99 @@
  "selector": "indexed-series/timeline/route-time-diagram",
  "context": {
   "distanceUnit": "km",
-  "routeIdentity": "synthetic route A",
+  "routeIdentity": "Harbour to Lakeside",
   "timeUnit": "minutes"
  },
  "data": [
   {
    "distance": 0,
    "minute": 0,
-   "trip": "A"
+   "trip": "Train 101"
   },
   {
-   "distance": 10,
-   "minute": 15,
-   "trip": "A"
+   "distance": 12,
+   "minute": 14,
+   "trip": "Train 101"
   },
   {
-   "distance": 20,
-   "minute": 30,
-   "trip": "A"
+   "distance": 12,
+   "minute": 17,
+   "trip": "Train 101"
+  },
+  {
+   "distance": 28,
+   "minute": 33,
+   "trip": "Train 101"
+  },
+  {
+   "distance": 28,
+   "minute": 36,
+   "trip": "Train 101"
+  },
+  {
+   "distance": 45,
+   "minute": 52,
+   "trip": "Train 101"
   },
   {
    "distance": 0,
-   "minute": 5,
-   "trip": "B"
+   "minute": 10,
+   "trip": "Train 103"
   },
   {
-   "distance": 10,
-   "minute": 20,
-   "trip": "B"
+   "distance": 12,
+   "minute": 22,
+   "trip": "Train 103"
   },
   {
-   "distance": 20,
-   "minute": 35,
-   "trip": "B"
+   "distance": 12,
+   "minute": 24,
+   "trip": "Train 103"
+  },
+  {
+   "distance": 28,
+   "minute": 38,
+   "trip": "Train 103"
+  },
+  {
+   "distance": 28,
+   "minute": 40,
+   "trip": "Train 103"
+  },
+  {
+   "distance": 45,
+   "minute": 54,
+   "trip": "Train 103"
+  },
+  {
+   "distance": 0,
+   "minute": 30,
+   "trip": "Train 105"
+  },
+  {
+   "distance": 12,
+   "minute": 44,
+   "trip": "Train 105"
+  },
+  {
+   "distance": 12,
+   "minute": 47,
+   "trip": "Train 105"
+  },
+  {
+   "distance": 28,
+   "minute": 63,
+   "trip": "Train 105"
+  },
+  {
+   "distance": 28,
+   "minute": 66,
+   "trip": "Train 105"
+  },
+  {
+   "distance": 45,
+   "minute": 82,
+   "trip": "Train 105"
   }
  ],
  "parameters": {

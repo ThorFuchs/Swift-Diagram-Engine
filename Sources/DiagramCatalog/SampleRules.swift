@@ -7,7 +7,7 @@ extension SemanticRules {
     /// The findings for a type of this group, or nil for any other specimen.
     static func sampleFindings(_ id: String, rows: [JSONValue], context: JSONValue?, parameters: JSONValue?) -> [SemanticDiagnostic]? {
         switch id {
-        case "beeswarm", "hexbin-count", "hexbin-size", "bivariate-hexbin", "grouped-hexbin-overlap":
+        case "beeswarm", "hexbin-count", "hexbin-size", "grouped-hexbin":
             return []
         case "bivariate-density-contours":
             return spread(rows)
@@ -18,15 +18,13 @@ extension SemanticRules {
         case "scatterplot-matrix":
             return dimensions(rows)
         case "stem-and-leaf":
-            return stems(rows)
+            return stems(rows, leafUnit: context?["leafUnit"]?.numberValue ?? 1)
         case "hypothetical-outcome-swarm":
             return frames(rows, chosen: parameters?["frameIndex"]?.numberValue)
         case "regression-interval-scatter":
             return line(rows, least: 3, name: nil)
         case "stratified-regression":
             return grouped(rows, by: "group").flatMap { line($0.rows, least: 2, name: $0.name) }
-        case "wiggle-streamgraph":
-            return layers(rows, order: context?["seriesOrder"]?.arrayValue?.compactMap(\.stringValue) ?? [])
         case "folded-horizon-series":
             return folds(rows, parameters: parameters)
         case "sampled-contours":
@@ -129,11 +127,24 @@ extension SemanticRules {
         return [sampleFinding(.contradiction, "data", "\(who) the same x everywhere, so no line can be fitted.", "Add observations at other values of x.")]
     }
 
-    private static func stems(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        let stems = rows.compactMap { $0["stem"]?.numberValue }
-        guard let first = stems.min(), let last = stems.max(), last - first >= 100 else { return [] }
-        return [sampleFinding(.outsideDomain, "data", "The stems run from \(format(first)) to \(format(last)); every one between them gets a line.",
-                              "Round the values to fewer digits, or show them as a histogram.")]
+    /// A leaf is one digit, so no digit may be left behind it.
+    private static func stems(_ rows: [JSONValue], leafUnit: Double) -> [SemanticDiagnostic] {
+        guard leafUnit > 0 else { return [] }
+        var found: [SemanticDiagnostic] = []
+        var stems: [Double] = []
+        for (index, row) in rows.enumerated() {
+            guard let value = row["value"]?.numberValue else { continue }
+            let leaves = value / leafUnit
+            if near(leaves, leaves.rounded(), scale: leaves) {
+                stems.append((leaves.rounded() / 10).rounded(.down))
+            } else {
+                found.append(sampleFinding(.contradiction, "data[\(index)].value", related: ["context.leafUnit"], "\(format(value)) isn't a whole number of leaf units of \(format(leafUnit)).",
+                                           "Round it, or choose a smaller leaf unit."))
+            }
+        }
+        guard let first = stems.min(), let last = stems.max(), last - first >= 100 else { return found }
+        return found + [sampleFinding(.outsideDomain, "data", "The stems run from \(format(first)) to \(format(last)); every one between them gets a line.",
+                                      "Choose a larger leaf unit, or show the values as a histogram.")]
     }
 
     private static func frames(_ rows: [JSONValue], chosen: Double?) -> [SemanticDiagnostic] {
@@ -153,34 +164,6 @@ extension SemanticRules {
     }
 
     // MARK: Series
-
-    private static func layers(_ rows: [JSONValue], order: [String]) -> [SemanticDiagnostic] {
-        var found: [SemanticDiagnostic] = []
-        let groups = grouped(rows, by: "series")
-        let declared = Set(order)
-        for group in groups where !declared.contains(group.name) {
-            found.append(sampleFinding(.unknownReference, "context.seriesOrder", "\(group.name) is not in the declared order.", "Add it to the order, or remove its rows."))
-        }
-        let names = Set(groups.map(\.name))
-        for name in order where !names.contains(name) {
-            found.append(sampleFinding(.emptySegment, "context.seriesOrder", "\(name) has no values.", "Add its values, or remove it from the order."))
-        }
-        let places = Set(rows.compactMap { $0["x"]?.numberValue })
-        if places.count < 2 {
-            found.append(sampleFinding(.contradiction, "data", "All values are at one x; a stream runs from one to the next.", "Add values at other places, or show a stacked column."))
-        }
-        for group in groups {
-            let values = group.rows.compactMap { $0["x"]?.numberValue }
-            let own = Set(values)
-            if own.count < values.count {
-                found.append(sampleFinding(.duplicateKey, "data", "\(group.name) has two values at one x.", "Keep one of them."))
-            }
-            if let missing = places.subtracting(own).min() {
-                found.append(sampleFinding(.missingPair, "data", "\(group.name) has no value at \(format(missing)).", "Add it. Zero is a value; a missing one isn't."))
-            }
-        }
-        return found
-    }
 
     private static func folds(_ rows: [JSONValue], parameters: JSONValue?) -> [SemanticDiagnostic] {
         var found: [SemanticDiagnostic] = []

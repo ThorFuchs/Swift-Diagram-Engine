@@ -1,28 +1,53 @@
 {
  "selector": "keyed-measures/bar/horizontal-stacked-proportion",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "commuters in thousands"
  },
  "data": [
   {
-   "category": "A",
-   "component": "labor",
+   "category": "City",
+   "component": "Rail",
+   "value": 38
+  },
+  {
+   "category": "City",
+   "component": "Car",
+   "value": 21
+  },
+  {
+   "category": "City",
+   "component": "Bicycle",
+   "value": 9
+  },
+  {
+   "category": "Suburb",
+   "component": "Rail",
+   "value": 16
+  },
+  {
+   "category": "Suburb",
+   "component": "Car",
+   "value": 30
+  },
+  {
+   "category": "Suburb",
+   "component": "Bicycle",
    "value": 6
   },
   {
-   "category": "A",
-   "component": "material",
-   "value": 4
+   "category": "Village",
+   "component": "Rail",
+   "value": 3
   },
   {
-   "category": "B",
-   "component": "labor",
-   "value": 4
+   "category": "Village",
+   "component": "Car",
+   "value": 17
   },
   {
-   "category": "B",
-   "component": "material",
-   "value": 5
+   "category": "Village",
+   "component": "Bicycle",
+   "value": 4
   }
  ],
  "parameters": {

@@ -50,11 +50,13 @@ struct RealizationFile: Codable, Sendable {
 extension Catalog {
     /// What draws `type` today, in the catalogue's engine order. Empty: nothing yet.
     public func realizations(of type: ProfileSelector) -> [Realization] {
-        realizations.filter { $0.type == type }
+        let type = current(type)
+        return realizations.filter { $0.type == type }
     }
 
     /// The gallery's examples of `type`, from every engine.
     public func examples(of type: ProfileSelector) -> [CatalogExample] {
-        examples.filter { $0.type == type }
+        let type = current(type)
+        return examples.filter { $0.type == type }
     }
 }

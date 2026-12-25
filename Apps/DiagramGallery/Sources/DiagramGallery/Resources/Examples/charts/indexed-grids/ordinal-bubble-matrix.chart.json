@@ -1,23 +1,88 @@
 {
- "selector": "indexed-grids/scatter/ordinal-bubble-matrix",
+ "selector": "indexed-grids/heatmap-records/ordinal-bubble-matrix",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "visitors"
  },
  "data": [
   {
-   "column": "A",
+   "column": "Morning",
    "magnitude": 4,
-   "row": "X"
+   "row": "Mon"
   },
   {
-   "column": "B",
+   "column": "Noon",
    "magnitude": 9,
-   "row": "X"
+   "row": "Mon"
   },
   {
-   "column": "A",
+   "column": "Afternoon",
    "magnitude": 16,
-   "row": "Y"
+   "row": "Mon"
+  },
+  {
+   "column": "Evening",
+   "magnitude": 6,
+   "row": "Mon"
+  },
+  {
+   "column": "Morning",
+   "magnitude": 3,
+   "row": "Wed"
+  },
+  {
+   "column": "Noon",
+   "magnitude": 8,
+   "row": "Wed"
+  },
+  {
+   "column": "Afternoon",
+   "magnitude": 21,
+   "row": "Wed"
+  },
+  {
+   "column": "Evening",
+   "magnitude": 11,
+   "row": "Wed"
+  },
+  {
+   "column": "Morning",
+   "magnitude": 5,
+   "row": "Fri"
+  },
+  {
+   "column": "Noon",
+   "magnitude": 12,
+   "row": "Fri"
+  },
+  {
+   "column": "Afternoon",
+   "magnitude": 30,
+   "row": "Fri"
+  },
+  {
+   "column": "Evening",
+   "magnitude": 18,
+   "row": "Fri"
+  },
+  {
+   "column": "Morning",
+   "magnitude": 1,
+   "row": "Sun"
+  },
+  {
+   "column": "Noon",
+   "magnitude": 14,
+   "row": "Sun"
+  },
+  {
+   "column": "Afternoon",
+   "magnitude": 24,
+   "row": "Sun"
+  },
+  {
+   "column": "Evening",
+   "magnitude": 7,
+   "row": "Sun"
   }
  ],
  "parameters": {

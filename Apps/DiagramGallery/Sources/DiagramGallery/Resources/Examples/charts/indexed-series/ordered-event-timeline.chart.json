@@ -1,16 +1,36 @@
 {
  "selector": "indexed-series/timeline/ordered-event-timeline",
- "context": {
-  "domain": "ordinal"
- },
+ "context": {},
  "data": [
   {
-   "index": 1,
-   "label": "A"
+   "event": "Club meets in a garage",
+   "period": "1998",
+   "section": "Founding"
   },
   {
-   "index": 2,
-   "label": "B"
+   "event": "Land donated",
+   "period": "2003",
+   "section": "Founding"
+  },
+  {
+   "event": "First concert",
+   "period": "2003",
+   "section": "Founding"
+  },
+  {
+   "event": "Dome built",
+   "period": "2006",
+   "section": "Building"
+  },
+  {
+   "event": "Telescope installed",
+   "period": "2008",
+   "section": "Building"
+  },
+  {
+   "event": "School programme",
+   "period": "2014",
+   "section": "Growing"
   }
  ],
  "parameters": {}

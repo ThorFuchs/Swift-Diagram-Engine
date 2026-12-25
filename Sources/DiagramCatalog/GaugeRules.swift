@@ -27,7 +27,7 @@ extension SemanticRules {
             let size = context?["size"]?.numberValue ?? .infinity
             return repeats(rows, by: ["key"]) + repeats(list("nodes"), by: ["position"], at: "context.nodes")
                 + onRing(rows, "data", size) + onRing(list("nodes"), "context.nodes", size)
-        case "radial-hierarchy", "weighted-packed-containment":
+        case "radial-hierarchy", "weighted-packed-containment", "icicle", "treemap":
             return repeats(rows, by: ["node"]) + parents(rows) + leaves(rows)
         case "chord-flow":
             return repeats(rows, by: ["source", "target"]) + loops(rows)

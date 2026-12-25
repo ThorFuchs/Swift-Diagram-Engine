@@ -5,28 +5,94 @@
  },
  "data": [
   {
-   "count": 2,
-   "group": "A",
-   "hi": 1,
+   "count": 4,
+   "group": "Year 1",
+   "hi": 10,
    "lo": 0
   },
   {
-   "count": 6,
-   "group": "A",
-   "hi": 2,
-   "lo": 1
+   "count": 9,
+   "group": "Year 1",
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "count": 15,
+   "group": "Year 1",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "count": 8,
+   "group": "Year 1",
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "count": 2,
+   "group": "Year 1",
+   "hi": 50,
+   "lo": 40
+  },
+  {
+   "count": 1,
+   "group": "Year 2",
+   "hi": 10,
+   "lo": 0
+  },
+  {
+   "count": 5,
+   "group": "Year 2",
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "count": 12,
+   "group": "Year 2",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "count": 16,
+   "group": "Year 2",
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "count": 9,
+   "group": "Year 2",
+   "hi": 50,
+   "lo": 40
+  },
+  {
+   "count": 0,
+   "group": "Year 3",
+   "hi": 10,
+   "lo": 0
   },
   {
    "count": 3,
-   "group": "B",
-   "hi": 1,
-   "lo": 0
+   "group": "Year 3",
+   "hi": 20,
+   "lo": 10
   },
   {
-   "count": 4,
-   "group": "B",
-   "hi": 2,
-   "lo": 1
+   "count": 7,
+   "group": "Year 3",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "count": 13,
+   "group": "Year 3",
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "count": 17,
+   "group": "Year 3",
+   "hi": 50,
+   "lo": 40
   }
  ],
  "parameters": {}

@@ -1,28 +1,28 @@
 schemaVersion: 0.1.0
-id: direction-bin-rose
-selector: keyed-measures/polar-area/directional-frequency-rose
-group: keyed-measures
-family: polar-area
-name: Directional Frequency Rose
+id: point-interval-estimate
+group: sample-populations
+family: estimate-interval
+name: Point Interval Estimate
 input:
   sourceShape: List<Record>
   qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
 parameters:
   semantics: The drawing has no settings of its own.
 binding:
-  primaryModel: keyed-measures
-  domainPolicy: cyclic
-  normalizedWire: List<Record<startDeg, endDeg, weight>>
+  primaryModel: sample-populations
+  domainPolicy: open
+  normalizedWire: List<Record<group, estimate, lower, upper>>
   requiredRoles:
-  - startDeg
-  - endDeg
-  - weight
-  reason: A measure keyed by ranges of a full turn.
+  - group
+  - estimate
+  - lower
+  - upper
+  reason: An estimate with its interval keyed by group.
   status: proposed-not-admitted
 implementation:
   engine: chart-graphics
   apiVersion: 0.1.0
-  recipeGroupCandidate: direction-bin-rose
+  recipeGroupCandidate: point-interval-estimate
   recipeStatus: authored
   qualification: projected-and-rendered-tested
 example:

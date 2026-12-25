@@ -1,32 +1,68 @@
 {
  "selector": "sample-populations/histogram/overlapping-frequency-histogram",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "journey in minutes"
  },
  "data": [
   {
-   "count": 4,
-   "group": "A",
-   "hi": 1,
+   "count": 6,
+   "group": "Bicycle",
+   "hi": 10,
    "lo": 0
   },
   {
+   "count": 18,
+   "group": "Bicycle",
+   "hi": 20,
+   "lo": 10
+  },
+  {
+   "count": 24,
+   "group": "Bicycle",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "count": 9,
+   "group": "Bicycle",
+   "hi": 40,
+   "lo": 30
+  },
+  {
    "count": 2,
-   "group": "B",
-   "hi": 1,
+   "group": "Bicycle",
+   "hi": 50,
+   "lo": 40
+  },
+  {
+   "count": 1,
+   "group": "Bus",
+   "hi": 10,
    "lo": 0
   },
   {
-   "count": 2,
-   "group": "A",
-   "hi": 2,
-   "lo": 1
+   "count": 7,
+   "group": "Bus",
+   "hi": 20,
+   "lo": 10
   },
   {
-   "count": 5,
-   "group": "B",
-   "hi": 2,
-   "lo": 1
+   "count": 19,
+   "group": "Bus",
+   "hi": 30,
+   "lo": 20
+  },
+  {
+   "count": 26,
+   "group": "Bus",
+   "hi": 40,
+   "lo": 30
+  },
+  {
+   "count": 12,
+   "group": "Bus",
+   "hi": 50,
+   "lo": 40
   }
  ],
  "parameters": {

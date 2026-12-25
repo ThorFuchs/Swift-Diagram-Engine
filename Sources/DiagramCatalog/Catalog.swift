@@ -12,14 +12,19 @@ public struct Catalog: Sendable {
     public var realizations: [Realization]
     /// The type of every example in the Diagram Gallery.
     public var examples: [CatalogExample]
+    /// The types that had another key in an earlier version, with their key of
+    /// today. Every lookup of this type takes both.
+    public var forwards: [ProfileSelector: ProfileSelector]
 
     public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen],
-                realizations: [Realization] = [], examples: [CatalogExample] = []) {
+                realizations: [Realization] = [], examples: [CatalogExample] = [],
+                forwards: [ProfileSelector: ProfileSelector] = [:]) {
         self.taxonomy = taxonomy
         self.engineScope = engineScope
         self.specimens = specimens
         self.realizations = realizations
         self.examples = examples
+        self.forwards = forwards
     }
 
     /// Loads the catalogue: what this package says about each type, with the
@@ -32,7 +37,8 @@ public struct Catalog: Sendable {
             taxonomy: .joined(decode(JSONValue.self, resource: "taxonomy"), names: catalogue.models),
             engineScope: decode(EngineScope.self, resource: "engines"),
             specimens: specimens(contracts: catalogue.contracts),
-            realizations: realized.realizations, examples: realized.examples
+            realizations: realized.realizations, examples: realized.examples,
+            forwards: Dictionary(uniqueKeysWithValues: catalogue.forwards.map { (ProfileSelector($0), ProfileSelector($1.to)) })
         )
     }
 
@@ -55,8 +61,15 @@ public struct Catalog: Sendable {
         self.model(model)?.families.first { $0.id == family }
     }
 
+    /// The key that a type has today: that of its successor if the type was
+    /// renamed, moved or merged into another one, or else the same.
+    public func current(_ selector: ProfileSelector) -> ProfileSelector {
+        forwards[selector] ?? selector
+    }
+
     public func profile(_ selector: ProfileSelector) -> Profile? {
-        family(model: selector.model, family: selector.family)?.profiles.first { $0.id == selector.profile }
+        let selector = current(selector)
+        return family(model: selector.model, family: selector.family)?.profiles.first { $0.id == selector.profile }
     }
 
     /// Every profile placement as its canonical selector.
@@ -82,11 +95,15 @@ public struct Catalog: Sendable {
     // MARK: Specimens
 
     public func specimen(_ id: String) -> Specimen? {
-        specimens.first { $0.id == id }
+        if let specimen = specimens.first(where: { $0.id == id }) { return specimen }
+        // The id was that of a type which has another one today.
+        let successors = Set(forwards.filter { $0.key.profile == id }.values)
+        return successors.count == 1 ? successors.first.flatMap { specimens(for: $0).first } : nil
     }
 
     public func specimens(for selector: ProfileSelector) -> [Specimen] {
-        specimens.filter { $0.selector == selector }
+        let selector = current(selector)
+        return specimens.filter { $0.selector == selector }
     }
 
     /// Validates a request payload against a specimen's data, context and
@@ -132,6 +149,12 @@ public struct Catalog: Sendable {
 
     static func decode<T: Decodable>(_ type: T.Type, resource: String, subdirectory: String? = nil) throws -> T {
         try JSONDecoder().decode(T.self, from: resourceData(resource, subdirectory: subdirectory))
+    }
+}
+
+private extension ProfileSelector {
+    init(_ type: DiagramType) {
+        self.init(model: type.model, family: type.family, profile: type.profile)
     }
 }
 

@@ -22,9 +22,10 @@ gallery's manifests:
   (the qualified waves listed in MAP) and `Examples/MapDiagrams`: one
   `*.map.json` per declaration, a sibling `*.inputs.json` merged in as
   `inputs`, the frame as its size.
-- `charts/sections.json` from Swift-Chart-Graphics' `Contracts.json`: the
-  contract example of every chart the adapter draws, one `*.chart.json` per
-  type, in the order and with the names of this package's catalogue.
+- `charts/sections.json` from Swift-Chart-Graphics' `Profiles.json`: the
+  example of every chart the adapter draws, one `*.chart.json` per type. The
+  examples, names and purposes are those of Swift-Diagram-Catalog, in the
+  version that this package takes.
 
 `SOURCE.json` records repository, ref and commit, as `sync-examples.py` does.
 
@@ -45,7 +46,7 @@ SOURCES = {
     "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.5.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.1.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.4.0"},
-    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "0.3.0"},
+    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "claude/project-thread-2cojml"},
 }
 
 FAMILY_SYMBOLS = {
@@ -300,27 +301,30 @@ WITHOUT_ADAPTER = {"multivariate-observations/scatter/image-scatter"}
 
 def charts(repo):
     target = fresh("charts")
-    contracts = json.loads((repo / "Sources/ChartGraphicsCore/Contracts.json").read_text(encoding="utf-8"))
+    profiles = json.loads((repo / "Sources/ChartGraphicsCore/Profiles.json").read_text(encoding="utf-8"))
+    qualified = {profile["id"] for profile in profiles if profile["state"] == "qualified"}
     taxonomy = json.loads((ROOT.parents[1] / "Sources/DiagramCatalog/Resources/taxonomy.json").read_text(encoding="utf-8"))
     sys.path.insert(0, str(ROOT.parents[1] / "Scripts/Docs"))
     import contracts as catalogue
+    contracts = pathlib.Path(catalogue.checkout(str(ROOT.parents[1])))
     sections, drawn = [], set()
     for model in catalogue.name(taxonomy["models"], str(ROOT.parents[1])):
         entries = []
         for family in model["families"]:
             for profile in family["profiles"]:
                 selector = f"{model['id']}/{family['id']}/{profile['id']}"
-                if selector not in contracts or selector in WITHOUT_ADAPTER or selector in drawn:
+                if selector not in qualified or selector in WITHOUT_ADAPTER or selector in drawn:
                     continue
                 drawn.add(selector)
-                document = {"selector": selector, **contracts[selector]["example"]}
+                example = json.loads((contracts / f"{selector}.json").read_text(encoding="utf-8"))["example"]
+                document = {"selector": selector, "context": {}, **example}
                 file = f"{model['id']}/{profile['id']}.chart.json"
                 (target / model["id"]).mkdir(exist_ok=True)
                 (target / file).write_text(json.dumps(document, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-                entries.append({"file": file, "title": profile["name"], "summary": contracts[selector]["purpose"], "size": [640, 400]})
+                entries.append({"file": file, "title": profile["name"], "summary": profile["purpose"], "size": [640, 400]})
         if entries:
             sections.append({"title": model["name"], "symbol": CHART_SYMBOLS[model["id"]], "examples": entries})
-    missing = contracts.keys() - drawn - WITHOUT_ADAPTER
+    missing = qualified - drawn - WITHOUT_ADAPTER
     if missing:
         sys.exit(f"not in the catalogue: {sorted(missing)}")
     (target / "sections.json").write_text(json.dumps({"sections": sections}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

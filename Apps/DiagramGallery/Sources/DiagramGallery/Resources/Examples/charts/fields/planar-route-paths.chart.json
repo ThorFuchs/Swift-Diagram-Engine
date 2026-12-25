@@ -1,26 +1,66 @@
 {
  "selector": "fields/planar-path/planar-route-paths",
- "context": {
-  "frame": "cartesian"
- },
+ "context": {},
  "data": [
   {
-   "route": "L",
-   "sequence": 0,
-   "x": 0,
-   "y": 0
-  },
-  {
-   "route": "L",
+   "route": "Visitor A",
    "sequence": 1,
    "x": 1,
-   "y": 2
+   "y": 1
   },
   {
-   "route": "L",
+   "route": "Visitor A",
    "sequence": 2,
    "x": 3,
-   "y": 2
+   "y": 1.5
+  },
+  {
+   "route": "Visitor A",
+   "sequence": 3,
+   "x": 4,
+   "y": 4
+  },
+  {
+   "route": "Visitor A",
+   "sequence": 4,
+   "x": 7,
+   "y": 4.5
+  },
+  {
+   "route": "Visitor A",
+   "sequence": 5,
+   "x": 9,
+   "y": 7
+  },
+  {
+   "route": "Visitor B",
+   "sequence": 1,
+   "x": 1,
+   "y": 1
+  },
+  {
+   "route": "Visitor B",
+   "sequence": 2,
+   "x": 1.5,
+   "y": 4
+  },
+  {
+   "route": "Visitor B",
+   "sequence": 3,
+   "x": 3,
+   "y": 6.5
+  },
+  {
+   "route": "Visitor B",
+   "sequence": 4,
+   "x": 6,
+   "y": 7
+  },
+  {
+   "route": "Visitor B",
+   "sequence": 5,
+   "x": 9,
+   "y": 7
   }
  ],
  "parameters": {}

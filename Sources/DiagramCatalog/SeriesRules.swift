@@ -15,26 +15,27 @@ extension SemanticRules {
 
     private static func lineFindings(_ id: String, rows: [JSONValue], context: JSONValue?, qualifications: DataQualifications) -> [SemanticDiagnostic]? {
         switch id {
-        // The recipes of the next two sort the rows by x.
-        case "zero-baseline-area":
-            return once(rows, by: ["x"])
+        // Its recipe sorts the rows by x.
         case "numeric-multiseries-line":
             return once(rows, by: ["series", "x"]) + short(rows) + covers(rows, "series", context, "seriesOrder")
-        case "numeric-line", "gapped-line", "difference-area", "series-with-reference", "residual-over-time":
+        case "numeric-line", "zero-baseline-area":
+            return rising(rows, "x") + observed(rows)
+        case "difference-area", "series-with-reference", "residual-over-time":
             return rising(rows, "x")
-        case "gapped-area":
-            return rising(rows, "x") + belowZero(rows)
         case "line-with-band":
             return rising(rows, "x") + ascending(rows, ["lower", "center", "upper"])
         case "sampled-function-curve":
             return rising(rows, "x") + regularStep(rows, context: context)
         case "rank-ribbon":
-            return rising(rows, "x", within: "series") + ascending(rows, ["lower", "upper"])
+            return rising(rows, "x", within: "series", least: 2) + complete(rows, "series", "x")
         case "overlapping-area-series":
             return rising(rows, "x", within: "series")
         case "relative-index-line":
             return rising(rows, "x", within: "series") + bases(rows, context: context)
-        case "centered-streamgraph", "stacked-absolute-area":
+        case "streamgraph":
+            return additivity(qualifications, "a stacked area") + rising(rows, "x", within: "series", least: 2) + complete(rows, "series", "x")
+                + covers(rows, "series", context, "seriesOrder")
+        case "stacked-absolute-area":
             return additivity(qualifications, "a stacked area") + aligned(rows, "x", within: "series")
         case "stacked-proportion-area":
             return additivity(qualifications, "a stacked area") + aligned(rows, "x", within: "series") + totals(rows)
@@ -56,11 +57,10 @@ extension SemanticRules {
         }
     }
 
-    private static func belowZero(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        rows.enumerated().compactMap { index, row in
-            guard let y = row["y"]?.numberValue, y < 0 else { return nil }
-            return chartFinding(.contradiction, "data[\(index)].y", "y is \(format(y)); an area stands on zero.", "Correct the value, or draw a line.")
-        }
+    /// A gap is a row without a value; without any value there is no line.
+    private static func observed(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        guard !rows.isEmpty, rows.allSatisfy({ $0["y"] == .null }) else { return [] }
+        return [chartFinding(.contradiction, "data", "Every y is null, so nothing was observed.", "Supply a value, or say so in a text.")]
     }
 
     private static func regularStep(_ rows: [JSONValue], context: JSONValue?) -> [SemanticDiagnostic] {
@@ -130,7 +130,7 @@ extension SemanticRules {
         case "ohlc-candlestick":
             return once(rows, by: ["period"]) + covers(rows, "period", context, "sessionOrder") + sessions(rows)
         case "waterfall-contributions":
-            return once(rows, by: ["step"]) + waterfall(rows)
+            return once(rows, by: ["step"]) + steps(rows)
         case "seasonal-cycle-plot":
             return once(rows, by: ["season", "period"]) + covers(rows, "season", context, "seasonOrder")
         case "rank-bump-series":
@@ -183,31 +183,19 @@ extension SemanticRules {
         }
     }
 
-    /// Changes start where the row before ended; totals stand on zero and end there.
-    private static func waterfall(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        var running: Double?
-        var found: [SemanticDiagnostic] = []
-        for (index, row) in rows.enumerated() {
-            guard let start = row["start"]?.numberValue, let end = row["end"]?.numberValue, let kind = row["kind"]?.stringValue else { return found }
-            let before = index > 0 ? ["data[\(index - 1)].end"] : []
-            switch kind {
-            case "total":
-                if start != 0 {
-                    found.append(chartFinding(.contradiction, "data[\(index)].start", "A total starts at \(format(start)), not at 0.", "Let it start at 0, or make the row a change."))
-                }
-                if let running, !near(running, end, scale: end) {
-                    found.append(chartFinding(.contradiction, "data[\(index)].end", related: before, "The total is \(format(end)), but the changes lead to \(rounded(running)).", "Correct the total, or add the missing change."))
-                }
-            case "change":
-                if let running, !near(running, start, scale: start) {
-                    found.append(chartFinding(.contradiction, "data[\(index)].start", related: before, "The change starts at \(format(start)), but the row before ends at \(rounded(running)).", "Let it start there, or add the missing change."))
-                }
+    /// A change adds its value. A total is the sum so far, and only the first row can bring one along.
+    private static func steps(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        rows.enumerated().compactMap { index, row in
+            let value = row["value"]?.numberValue
+            switch row["kind"]?.stringValue {
+            case "change" where value == nil && row["value"] == nil:
+                return chartFinding(.missingPair, "data[\(index)].value", "The change \(row["step"]?.stringValue ?? "") has no value.", "Add it, or make the row a total.")
+            case "total" where value != nil && index > 0:
+                return chartFinding(.contradiction, "data[\(index)].value", "The total \(row["step"]?.stringValue ?? "") has a value, but it is the sum of the rows before it.", "Leave the value out.")
             default:
-                found.append(chartFinding(.outsideDomain, "data[\(index)].kind", "\(kind) is neither total nor change.", "Write total for a sum that stands on zero, and change for what adds to it."))
+                return nil
             }
-            running = end
         }
-        return found
     }
 
     private static func spans(_ rows: [JSONValue]) -> (spans: [(index: Int, start: Int, end: Int)], found: [SemanticDiagnostic]) {
@@ -280,8 +268,6 @@ extension SemanticRules {
             return thresholds(rows, parameters?["thresholds"]?.arrayValue?.compactMap(\.numberValue) ?? [])
         case "directional-line-profile":
             return rising(rows, "bearing")
-        case "directional-frequency-rose":
-            return once(rows, by: ["bearing"]) + compass(rows, context: context) + positive(rows, ["count"])
         default:
             return nil
         }
@@ -341,14 +327,5 @@ extension SemanticRules {
             guard let value = row["value"]?.numberValue, value < low || value > high else { return nil }
             return chartFinding(.outsideDomain, "data[\(index)].value", related: ["parameters.thresholds"], "\(format(value)) lies outside the thresholds \(format(low)) to \(format(high)) and wouldn't be counted.", "Extend the thresholds, or correct the value.")
         }
-    }
-
-    private static func compass(_ rows: [JSONValue], context: JSONValue?) -> [SemanticDiagnostic] {
-        let declared = declaredNumber(context, "sectorWidthDeg", above: 0)
-        guard let width = declared.value else { return declared.found }
-        guard width <= 360, near(360 / width, (360 / width).rounded(), scale: 360) else {
-            return [chartFinding(.contradiction, "context.sectorWidthDeg", "Sectors of \(format(width)) degrees don't fill a circle.", "Choose a width that divides 360, such as 45.")]
-        }
-        return offGrid(rows, "bearing", width: width, "sectorWidthDeg")
     }
 }

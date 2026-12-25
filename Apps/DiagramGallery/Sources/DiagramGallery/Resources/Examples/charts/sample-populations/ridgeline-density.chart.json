@@ -1,40 +1,830 @@
 {
  "selector": "sample-populations/density/ridgeline-density",
  "context": {
-  "densityUnit": "1/score",
-  "estimator": "declared bandwidth",
-  "xUnit": "score"
+  "densityUnit": "density per °C",
+  "estimator": "kernel estimate, bandwidth 1 °C",
+  "xUnit": "daily temperature in °C"
  },
  "data": [
   {
-   "density": 0,
-   "group": "A",
+   "density": 0.0005,
+   "group": "January",
+   "x": -9
+  },
+  {
+   "density": 0.0015,
+   "group": "January",
+   "x": -8
+  },
+  {
+   "density": 0.0038,
+   "group": "January",
+   "x": -7
+  },
+  {
+   "density": 0.0087,
+   "group": "January",
+   "x": -6
+  },
+  {
+   "density": 0.018,
+   "group": "January",
+   "x": -5
+  },
+  {
+   "density": 0.0332,
+   "group": "January",
+   "x": -4
+  },
+  {
+   "density": 0.0547,
+   "group": "January",
+   "x": -3
+  },
+  {
+   "density": 0.0807,
+   "group": "January",
+   "x": -2
+  },
+  {
+   "density": 0.1065,
+   "group": "January",
+   "x": -1
+  },
+  {
+   "density": 0.1258,
+   "group": "January",
    "x": 0
   },
   {
-   "density": 0.7,
-   "group": "A",
+   "density": 0.133,
+   "group": "January",
    "x": 1
   },
   {
-   "density": 0,
-   "group": "A",
+   "density": 0.1258,
+   "group": "January",
    "x": 2
   },
   {
-   "density": 0,
-   "group": "B",
+   "density": 0.1065,
+   "group": "January",
+   "x": 3
+  },
+  {
+   "density": 0.0807,
+   "group": "January",
+   "x": 4
+  },
+  {
+   "density": 0.0547,
+   "group": "January",
+   "x": 5
+  },
+  {
+   "density": 0.0332,
+   "group": "January",
+   "x": 6
+  },
+  {
+   "density": 0.018,
+   "group": "January",
+   "x": 7
+  },
+  {
+   "density": 0.0087,
+   "group": "January",
+   "x": 8
+  },
+  {
+   "density": 0.0038,
+   "group": "January",
+   "x": 9
+  },
+  {
+   "density": 0.0015,
+   "group": "January",
+   "x": 10
+  },
+  {
+   "density": 0.0005,
+   "group": "January",
+   "x": 11
+  },
+  {
+   "density": 0.0002,
+   "group": "January",
+   "x": 12
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 13
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 14
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 15
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 16
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 17
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 18
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 19
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 20
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 21
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 22
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 23
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 24
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 25
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 26
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 27
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 28
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 29
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 30
+  },
+  {
+   "density": 0.0,
+   "group": "January",
+   "x": 31
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": -9
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": -8
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": -7
+  },
+  {
+   "density": 0.0001,
+   "group": "April",
+   "x": -6
+  },
+  {
+   "density": 0.0002,
+   "group": "April",
+   "x": -5
+  },
+  {
+   "density": 0.0005,
+   "group": "April",
+   "x": -4
+  },
+  {
+   "density": 0.0011,
+   "group": "April",
+   "x": -3
+  },
+  {
+   "density": 0.0023,
+   "group": "April",
+   "x": -2
+  },
+  {
+   "density": 0.0044,
+   "group": "April",
+   "x": -1
+  },
+  {
+   "density": 0.0079,
+   "group": "April",
    "x": 0
   },
   {
-   "density": 0.4,
-   "group": "B",
+   "density": 0.0135,
+   "group": "April",
    "x": 1
   },
   {
-   "density": 0.3,
-   "group": "B",
+   "density": 0.0216,
+   "group": "April",
    "x": 2
+  },
+  {
+   "density": 0.0324,
+   "group": "April",
+   "x": 3
+  },
+  {
+   "density": 0.0457,
+   "group": "April",
+   "x": 4
+  },
+  {
+   "density": 0.0605,
+   "group": "April",
+   "x": 5
+  },
+  {
+   "density": 0.0753,
+   "group": "April",
+   "x": 6
+  },
+  {
+   "density": 0.088,
+   "group": "April",
+   "x": 7
+  },
+  {
+   "density": 0.0967,
+   "group": "April",
+   "x": 8
+  },
+  {
+   "density": 0.0997,
+   "group": "April",
+   "x": 9
+  },
+  {
+   "density": 0.0967,
+   "group": "April",
+   "x": 10
+  },
+  {
+   "density": 0.088,
+   "group": "April",
+   "x": 11
+  },
+  {
+   "density": 0.0753,
+   "group": "April",
+   "x": 12
+  },
+  {
+   "density": 0.0605,
+   "group": "April",
+   "x": 13
+  },
+  {
+   "density": 0.0457,
+   "group": "April",
+   "x": 14
+  },
+  {
+   "density": 0.0324,
+   "group": "April",
+   "x": 15
+  },
+  {
+   "density": 0.0216,
+   "group": "April",
+   "x": 16
+  },
+  {
+   "density": 0.0135,
+   "group": "April",
+   "x": 17
+  },
+  {
+   "density": 0.0079,
+   "group": "April",
+   "x": 18
+  },
+  {
+   "density": 0.0044,
+   "group": "April",
+   "x": 19
+  },
+  {
+   "density": 0.0023,
+   "group": "April",
+   "x": 20
+  },
+  {
+   "density": 0.0011,
+   "group": "April",
+   "x": 21
+  },
+  {
+   "density": 0.0005,
+   "group": "April",
+   "x": 22
+  },
+  {
+   "density": 0.0002,
+   "group": "April",
+   "x": 23
+  },
+  {
+   "density": 0.0001,
+   "group": "April",
+   "x": 24
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 25
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 26
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 27
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 28
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 29
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 30
+  },
+  {
+   "density": 0.0,
+   "group": "April",
+   "x": 31
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -9
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -8
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -7
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -6
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -5
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -4
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -3
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -2
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": -1
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": 0
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": 1
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": 2
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": 3
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": 4
+  },
+  {
+   "density": 0.0,
+   "group": "July",
+   "x": 5
+  },
+  {
+   "density": 0.0001,
+   "group": "July",
+   "x": 6
+  },
+  {
+   "density": 0.0003,
+   "group": "July",
+   "x": 7
+  },
+  {
+   "density": 0.0008,
+   "group": "July",
+   "x": 8
+  },
+  {
+   "density": 0.0019,
+   "group": "July",
+   "x": 9
+  },
+  {
+   "density": 0.0042,
+   "group": "July",
+   "x": 10
+  },
+  {
+   "density": 0.0084,
+   "group": "July",
+   "x": 11
+  },
+  {
+   "density": 0.0154,
+   "group": "July",
+   "x": 12
+  },
+  {
+   "density": 0.0262,
+   "group": "July",
+   "x": 13
+  },
+  {
+   "density": 0.0411,
+   "group": "July",
+   "x": 14
+  },
+  {
+   "density": 0.0593,
+   "group": "July",
+   "x": 15
+  },
+  {
+   "density": 0.0789,
+   "group": "July",
+   "x": 16
+  },
+  {
+   "density": 0.0968,
+   "group": "July",
+   "x": 17
+  },
+  {
+   "density": 0.1094,
+   "group": "July",
+   "x": 18
+  },
+  {
+   "density": 0.114,
+   "group": "July",
+   "x": 19
+  },
+  {
+   "density": 0.1094,
+   "group": "July",
+   "x": 20
+  },
+  {
+   "density": 0.0968,
+   "group": "July",
+   "x": 21
+  },
+  {
+   "density": 0.0789,
+   "group": "July",
+   "x": 22
+  },
+  {
+   "density": 0.0593,
+   "group": "July",
+   "x": 23
+  },
+  {
+   "density": 0.0411,
+   "group": "July",
+   "x": 24
+  },
+  {
+   "density": 0.0262,
+   "group": "July",
+   "x": 25
+  },
+  {
+   "density": 0.0154,
+   "group": "July",
+   "x": 26
+  },
+  {
+   "density": 0.0084,
+   "group": "July",
+   "x": 27
+  },
+  {
+   "density": 0.0042,
+   "group": "July",
+   "x": 28
+  },
+  {
+   "density": 0.0019,
+   "group": "July",
+   "x": 29
+  },
+  {
+   "density": 0.0008,
+   "group": "July",
+   "x": 30
+  },
+  {
+   "density": 0.0003,
+   "group": "July",
+   "x": 31
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -9
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -8
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -7
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -6
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -5
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -4
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": -3
+  },
+  {
+   "density": 0.0001,
+   "group": "October",
+   "x": -2
+  },
+  {
+   "density": 0.0003,
+   "group": "October",
+   "x": -1
+  },
+  {
+   "density": 0.0008,
+   "group": "October",
+   "x": 0
+  },
+  {
+   "density": 0.0019,
+   "group": "October",
+   "x": 1
+  },
+  {
+   "density": 0.0042,
+   "group": "October",
+   "x": 2
+  },
+  {
+   "density": 0.0084,
+   "group": "October",
+   "x": 3
+  },
+  {
+   "density": 0.0154,
+   "group": "October",
+   "x": 4
+  },
+  {
+   "density": 0.0262,
+   "group": "October",
+   "x": 5
+  },
+  {
+   "density": 0.0411,
+   "group": "October",
+   "x": 6
+  },
+  {
+   "density": 0.0593,
+   "group": "October",
+   "x": 7
+  },
+  {
+   "density": 0.0789,
+   "group": "October",
+   "x": 8
+  },
+  {
+   "density": 0.0968,
+   "group": "October",
+   "x": 9
+  },
+  {
+   "density": 0.1094,
+   "group": "October",
+   "x": 10
+  },
+  {
+   "density": 0.114,
+   "group": "October",
+   "x": 11
+  },
+  {
+   "density": 0.1094,
+   "group": "October",
+   "x": 12
+  },
+  {
+   "density": 0.0968,
+   "group": "October",
+   "x": 13
+  },
+  {
+   "density": 0.0789,
+   "group": "October",
+   "x": 14
+  },
+  {
+   "density": 0.0593,
+   "group": "October",
+   "x": 15
+  },
+  {
+   "density": 0.0411,
+   "group": "October",
+   "x": 16
+  },
+  {
+   "density": 0.0262,
+   "group": "October",
+   "x": 17
+  },
+  {
+   "density": 0.0154,
+   "group": "October",
+   "x": 18
+  },
+  {
+   "density": 0.0084,
+   "group": "October",
+   "x": 19
+  },
+  {
+   "density": 0.0042,
+   "group": "October",
+   "x": 20
+  },
+  {
+   "density": 0.0019,
+   "group": "October",
+   "x": 21
+  },
+  {
+   "density": 0.0008,
+   "group": "October",
+   "x": 22
+  },
+  {
+   "density": 0.0003,
+   "group": "October",
+   "x": 23
+  },
+  {
+   "density": 0.0001,
+   "group": "October",
+   "x": 24
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 25
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 26
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 27
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 28
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 29
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 30
+  },
+  {
+   "density": 0.0,
+   "group": "October",
+   "x": 31
   }
  ],
  "parameters": {

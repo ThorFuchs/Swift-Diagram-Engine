@@ -8,25 +8,24 @@ group-convex-hull	Both axes have the same scale, so distances compare.
 group-convex-hull	The reader knows that a hull also covers places without a sample and is no confidence region.
 vector-field	Both components have the declared unit.
 vector-field	Both axes have the same scale, so directions are true.
-grid-choropleth	All regions use the same statistic with the same denominator.
-grid-choropleth	The tiles are a schematic arrangement, not a map of distances.
+tile-grid-map	All regions use the same statistic with the same denominator.
+tile-grid-map	The tiles are a schematic arrangement, not a map of distances.
 arc-network	The links have no direction, or the direction is told elsewhere.
-prepared-directed-network	The places come from a layout and measure nothing.
+directed-network	The reader knows that the places measure nothing.
 weighted-adjacency-matrix	A weight of 0 means that there is no link, not that it is unknown.
 paired-displacement-arrows	Both ends of an arrow are the same thing under the two conditions named in pairMeaning.
 paired-displacement-arrows	Both ends use the same units.
-centered-streamgraph	The series are disjoint parts of one total.
-centered-streamgraph	All values are in the declared unit.
-gapped-area	A null means that nothing was observed.
-gapped-area	All values are in the declared unit, and zero means none.
+streamgraph	The series are disjoint parts of one total.
+streamgraph	All values are in the declared unit.
+zero-baseline-area	A null means that nothing was observed.
+zero-baseline-area	All values are in the declared unit, and zero means none.
+zero-baseline-area	The area isn't read as a total unless that is defined.
 overlapping-area-series	All values are in the declared unit, and zero means none.
 overlapping-area-series	The areas aren't read as parts of a total.
-rank-ribbon	The thickness is either a quantity or a constant width, and the text says which.
+rank-ribbon	All amounts are in the declared unit, and zero means none.
 stacked-absolute-area	The series are disjoint parts of one total.
 stacked-absolute-area	All values are in the declared unit.
 stacked-proportion-area	The series are disjoint and together make up the whole at each place.
-zero-baseline-area	All values are in the declared unit, and zero means none.
-zero-baseline-area	The area isn't read as a total unless that is defined.
 connected-scatter	The order is that of the observations, as named in orderMeaning.
 connected-scatter	Every observation uses the declared units.
 difference-area	Both values of a row are in the same unit and belong to the same place.
@@ -41,7 +40,7 @@ relative-index-line	No base value was zero before the series was divided by it.
 relative-index-line	A ratio to the base makes sense for this measure.
 cumulative-sum-line	All changes are in the declared unit.
 cumulative-sum-line	The initial total belongs to the moment before the first step.
-gapped-line	Places without an observation have a row with null, so that the line breaks there.
+numeric-line	Places without an observation have a row with null, so that the line breaks there.
 numeric-line	All values are in the declared unit.
 numeric-line	A straight line between two observations is a fair reading.
 numeric-multiseries-line	x means the same for every series.
@@ -103,7 +102,6 @@ directional-frequency-rose	Bearings count clockwise from north.
 directional-frequency-rose	A sector without a row wasn't observed; it isn't zero.
 directional-line-profile	Bearings count clockwise from north.
 directional-line-profile	All magnitudes share the declared unit, and zero means none.
-directional-line-profile	missingPolicy says whether bearings are missing.
 category-change-arrow	Before and after were measured the same way, in the declared unit.
 category-dot	All values are in the declared unit.
 category-dot	Each value was summarized before, and the text says how.
@@ -154,12 +152,12 @@ quadrant-reference-scatter	The quadrants aren't read as causes.
 rectangular-binned-bubble	A cell without a row had no observation, or the text says otherwise.
 xy-scatter	Each row is one observation; equal rows were observed separately.
 xy-scatter	All values of an axis are in its declared unit.
-prepared-semicircular-seat-map	The seats of each group match its true allocation.
-prepared-semicircular-seat-map	The reader knows that the order isn't a ranking or the real seating.
+semicircular-seat-map	The seats of each group match its true allocation.
+semicircular-seat-map	The reader knows that the order isn't a ranking or the real seating.
 ternary-composition	The three parts are all there is, in the denominator named in the context.
-isotype-unit	Each symbol stands for the amount named in unitPerGlyph.
+isotype-unit	All amounts are in the declared unit.
 stacked-observation-dots	Each dot stands for one observation.
-waffle-composition	allocation and rounding say how the shares became whole cells.
+waffle-composition	The parts are disjoint and make up one whole.
 count-proportion-unit-strip	The positive units belong to the total of the same group.
 count-proportion-unit-strip	The reader knows that the places of the dots measure nothing.
 continuous-grid-heatmap	All values are in the declared unit.
@@ -169,11 +167,11 @@ correlation-matrix	Coefficients that aren't defined are left out and told in a t
 diverging-value-stripes	The periods are in the order of time.
 diverging-value-stripes	Zero stands for the named reference.
 diverging-value-stripes	Missing periods are told in a text.
-prepared-circle-packing	The reader knows that the circle of a parent is larger than the sum of its children.
-prepared-icicle	All weights are in the declared unit.
-prepared-treemap	All weights are in the declared unit.
+weighted-packed-containment	The reader knows that the circle of a parent is larger than the sum of its children.
+icicle	All weights are in the declared unit.
+treemap	All weights are in the declared unit.
 cluster-dendrogram	The length of a branch isn't read as a distance unless branchMeaning says so.
 indented-tree	Everything stands below the right parent.
-tidy-tree	A delimiter that belongs to a name was replaced before the paths were written.
 typography.geometry.glyph-anatomy	The file with this hash is the typeface that is meant.
 typography.repertoire.glyph-grid	The file with this hash is the typeface that is meant.
+tidy-tree	Everything stands below the right parent.

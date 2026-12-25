@@ -1,23 +1,38 @@
 {
  "selector": "sample-populations/histogram/variable-width-density-histogram",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "waiting time in minutes"
  },
  "data": [
   {
-   "hi": 1,
+   "hi": 5,
    "lo": 0,
+   "mass": 0.05
+  },
+  {
+   "hi": 10,
+   "lo": 5,
+   "mass": 0.15
+  },
+  {
+   "hi": 15,
+   "lo": 10,
    "mass": 0.25
   },
   {
-   "hi": 3,
-   "lo": 1,
-   "mass": 0.5
+   "hi": 20,
+   "lo": 15,
+   "mass": 0.2
   },
   {
-   "hi": 4,
-   "lo": 3,
-   "mass": 0.25
+   "hi": 30,
+   "lo": 20,
+   "mass": 0.2
+  },
+  {
+   "hi": 60,
+   "lo": 30,
+   "mass": 0.15
   }
  ],
  "parameters": {

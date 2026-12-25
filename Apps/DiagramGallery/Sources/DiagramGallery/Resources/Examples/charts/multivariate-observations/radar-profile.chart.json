@@ -1,39 +1,65 @@
 {
  "selector": "multivariate-observations/radar/radar-profile",
  "context": {
-  "axisOrder": "0: speed; 1: quality; 2: reliability",
-  "normalization": "share of independently declared reference"
+  "axisOrder": [
+   "Speed",
+   "Quality",
+   "Safety",
+   "Cost",
+   "Morale"
+  ],
+  "normalization": "share of the target"
  },
  "data": [
   {
-   "axis": 0,
-   "series": "A",
-   "value": 0.4
-  },
-  {
-   "axis": 1,
-   "series": "A",
-   "value": 0.8
-  },
-  {
-   "axis": 2,
-   "series": "A",
-   "value": 0.6
-  },
-  {
-   "axis": 0,
-   "series": "B",
+   "axis": "Speed",
+   "series": "Team North",
    "value": 0.7
   },
   {
-   "axis": 1,
-   "series": "B",
+   "axis": "Quality",
+   "series": "Team North",
    "value": 0.5
   },
   {
-   "axis": 2,
-   "series": "B",
+   "axis": "Safety",
+   "series": "Team North",
    "value": 0.9
+  },
+  {
+   "axis": "Cost",
+   "series": "Team North",
+   "value": 0.6
+  },
+  {
+   "axis": "Morale",
+   "series": "Team North",
+   "value": 0.8
+  },
+  {
+   "axis": "Speed",
+   "series": "Team South",
+   "value": 0.5
+  },
+  {
+   "axis": "Quality",
+   "series": "Team South",
+   "value": 0.8
+  },
+  {
+   "axis": "Safety",
+   "series": "Team South",
+   "value": 0.6
+  },
+  {
+   "axis": "Cost",
+   "series": "Team South",
+   "value": 0.9
+  },
+  {
+   "axis": "Morale",
+   "series": "Team South",
+   "value": 0.4
   }
  ],
  "parameters": {

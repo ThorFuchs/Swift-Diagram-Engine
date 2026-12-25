@@ -1,28 +1,98 @@
 {
  "selector": "indexed-series/area/stacked-proportion-area",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "journeys in millions"
  },
  "data": [
   {
-   "series": "A",
-   "value": 2,
-   "x": 0
+   "series": "Rail",
+   "value": 22,
+   "x": 2020
   },
   {
-   "series": "B",
-   "value": 3,
-   "x": 0
+   "series": "Rail",
+   "value": 24,
+   "x": 2021
   },
   {
-   "series": "A",
-   "value": 4,
-   "x": 1
+   "series": "Rail",
+   "value": 27,
+   "x": 2022
   },
   {
-   "series": "B",
-   "value": 2,
-   "x": 1
+   "series": "Rail",
+   "value": 31,
+   "x": 2023
+  },
+  {
+   "series": "Rail",
+   "value": 34,
+   "x": 2024
+  },
+  {
+   "series": "Rail",
+   "value": 36,
+   "x": 2025
+  },
+  {
+   "series": "Car",
+   "value": 61,
+   "x": 2020
+  },
+  {
+   "series": "Car",
+   "value": 58,
+   "x": 2021
+  },
+  {
+   "series": "Car",
+   "value": 54,
+   "x": 2022
+  },
+  {
+   "series": "Car",
+   "value": 49,
+   "x": 2023
+  },
+  {
+   "series": "Car",
+   "value": 45,
+   "x": 2024
+  },
+  {
+   "series": "Car",
+   "value": 42,
+   "x": 2025
+  },
+  {
+   "series": "Bicycle",
+   "value": 9,
+   "x": 2020
+  },
+  {
+   "series": "Bicycle",
+   "value": 11,
+   "x": 2021
+  },
+  {
+   "series": "Bicycle",
+   "value": 13,
+   "x": 2022
+  },
+  {
+   "series": "Bicycle",
+   "value": 15,
+   "x": 2023
+  },
+  {
+   "series": "Bicycle",
+   "value": 18,
+   "x": 2024
+  },
+  {
+   "series": "Bicycle",
+   "value": 20,
+   "x": 2025
   }
  ],
  "parameters": {

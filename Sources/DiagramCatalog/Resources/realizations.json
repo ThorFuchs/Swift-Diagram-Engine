@@ -43,7 +43,7 @@
   {
    "engine": "plot",
    "path": "plot/dot/variation-punch-card.plot.json",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
   },
   {
    "engine": "plot",
@@ -118,7 +118,7 @@
   {
    "engine": "plot",
    "path": "plot/line/variation-missing-data.plot.json",
-   "type": "indexed-series/line/gapped-line"
+   "type": "indexed-series/line/numeric-line"
   },
   {
    "engine": "plot",
@@ -173,7 +173,7 @@
   {
    "engine": "plot",
    "path": "plot/area/showcase-birdsong-streamgraph.plot.json",
-   "type": "indexed-series/area/wiggle-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "plot",
@@ -228,7 +228,7 @@
   {
    "engine": "plot",
    "path": "plot/histogram/variation-two-dimensional.plot.json",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
   },
   {
    "engine": "plot",
@@ -238,7 +238,7 @@
   {
    "engine": "plot",
    "path": "plot/cell/advanced-correlation.plot.json",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
   },
   {
    "engine": "plot",
@@ -248,7 +248,7 @@
   {
    "engine": "plot",
    "path": "plot/cell/variation-warming-stripes.plot.json",
-   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
+   "type": "indexed-grids/heatmap-records/diverging-value-stripes"
   },
   {
    "engine": "plot",
@@ -373,7 +373,7 @@
   {
    "engine": "plot",
    "path": "plot/beeswarm/variation-dot-histogram.plot.json",
-   "type": "sample-populations/unit/stacked-observation-dots"
+   "type": "sample-populations/dot/stacked-observation-dots"
   },
   {
    "engine": "plot",
@@ -718,7 +718,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/bar/variation-by-month-heat.json",
-   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
+   "type": "indexed-grids/heatmap-records/diverging-value-stripes"
   },
   {
    "engine": "vega-lite",
@@ -763,7 +763,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/line/variation-missing-data.json",
-   "type": "indexed-series/line/gapped-line"
+   "type": "indexed-series/line/numeric-line"
   },
   {
    "engine": "vega-lite",
@@ -793,7 +793,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/area/variation-streamgraph.json",
-   "type": "indexed-series/area/centered-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "vega-lite",
@@ -893,7 +893,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/rect/variation-binned-scatter.json",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
   },
   {
    "engine": "vega-lite",
@@ -903,7 +903,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/rect/variation-correlation.json",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
   },
   {
    "engine": "vega-lite",
@@ -983,7 +983,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/circle/advanced-espresso-punchcard.json",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
   },
   {
    "engine": "vega-lite",
@@ -998,12 +998,12 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/circle/variation-events.json",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
   },
   {
    "engine": "vega-lite",
    "path": "vegalite/circle/variation-dot-plot.json",
-   "type": "sample-populations/unit/stacked-observation-dots"
+   "type": "sample-populations/dot/stacked-observation-dots"
   },
   {
    "engine": "vega-lite",
@@ -1313,7 +1313,7 @@
   {
    "engine": "echarts",
    "path": "echarts/line/variation-missing-data.json",
-   "type": "indexed-series/line/gapped-line"
+   "type": "indexed-series/line/numeric-line"
   },
   {
    "engine": "echarts",
@@ -1453,12 +1453,12 @@
   {
    "engine": "echarts",
    "path": "echarts/scatter/variation-punch-card.json",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
   },
   {
    "engine": "echarts",
    "path": "echarts/scatter/variation-single-axis.json",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
   },
   {
    "engine": "echarts",
@@ -1578,7 +1578,7 @@
   {
    "engine": "echarts",
    "path": "echarts/heatmap/showcase-soil-correlation.json",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
   },
   {
    "engine": "echarts",
@@ -1708,27 +1708,27 @@
   {
    "engine": "echarts",
    "path": "echarts/treemap/simple-pantry-stock.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "echarts",
    "path": "echarts/treemap/advanced-project-disk-usage.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "echarts",
    "path": "echarts/treemap/showcase-museum-collection.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "echarts",
    "path": "echarts/treemap/variation-show-parent.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "echarts",
    "path": "echarts/treemap/variation-change-colours.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "echarts",
@@ -1918,22 +1918,22 @@
   {
    "engine": "echarts",
    "path": "echarts/pictorial-bar/simple-cups-of-tea.json",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
+   "type": "keyed-measures/unit/isotype-unit"
   },
   {
    "engine": "echarts",
    "path": "echarts/pictorial-bar/advanced-trees-planted.json",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
+   "type": "keyed-measures/unit/isotype-unit"
   },
   {
    "engine": "echarts",
    "path": "echarts/pictorial-bar/showcase-water-saved.json",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
+   "type": "keyed-measures/unit/isotype-unit"
   },
   {
    "engine": "echarts",
    "path": "echarts/pictorial-bar/variation-hills.json",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
+   "type": "keyed-measures/unit/isotype-unit"
   },
   {
    "engine": "echarts",
@@ -1943,7 +1943,7 @@
   {
    "engine": "echarts",
    "path": "echarts/pictorial-bar/variation-fill-level.json",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
+   "type": "keyed-measures/unit/isotype-unit"
   },
   {
    "engine": "echarts",
@@ -1968,32 +1968,32 @@
   {
    "engine": "echarts",
    "path": "echarts/theme-river/simple-farm-shop.json",
-   "type": "indexed-series/area/centered-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "echarts",
    "path": "echarts/theme-river/advanced-newsroom-topics.json",
-   "type": "indexed-series/area/centered-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "echarts",
    "path": "echarts/theme-river/showcase-garden-birdsong.json",
-   "type": "indexed-series/area/centered-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "echarts",
    "path": "echarts/theme-river/variation-labelled.json",
-   "type": "indexed-series/area/centered-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "echarts",
    "path": "echarts/lines/simple-ferry-routes.json",
-   "type": "graphs/schematic-route/positioned-routes"
+   "type": "fields/planar-path/planar-route-paths"
   },
   {
    "engine": "echarts",
    "path": "echarts/lines/advanced-bus-network.json",
-   "type": "graphs/schematic-route/positioned-routes"
+   "type": "fields/planar-path/planar-route-paths"
   },
   {
    "engine": "echarts",
@@ -2043,7 +2043,7 @@
   {
    "engine": "echarts",
    "path": "echarts/matrix/variation-correlation.json",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
   },
   {
    "engine": "echarts",
@@ -2188,7 +2188,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/line/variation-missing-data.json",
-   "type": "indexed-series/line/gapped-line"
+   "type": "indexed-series/line/numeric-line"
   },
   {
    "engine": "antv-g2",
@@ -2218,7 +2218,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/area/showcase-birdsong-streamgraph.json",
-   "type": "indexed-series/area/centered-streamgraph"
+   "type": "indexed-series/area/streamgraph"
   },
   {
    "engine": "antv-g2",
@@ -2363,7 +2363,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/histogram/variation-two-dimensional.json",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
   },
   {
    "engine": "antv-g2",
@@ -2378,7 +2378,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/cell/showcase-ingredient-pairings.json",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
   },
   {
    "engine": "antv-g2",
@@ -2503,7 +2503,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/link/simple-ferry-routes.json",
-   "type": "graphs/schematic-route/positioned-routes"
+   "type": "fields/planar-path/planar-route-paths"
   },
   {
    "engine": "antv-g2",
@@ -2573,37 +2573,37 @@
   {
    "engine": "antv-g2",
    "path": "antv/treemap/simple-garden-beds.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "antv-g2",
    "path": "antv/treemap/advanced-household-budget.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "antv-g2",
    "path": "antv/treemap/showcase-open-source-code.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "antv-g2",
    "path": "antv/pack/simple-fruit-bowl.json",
-   "type": "trees/hierarchy-layout/prepared-circle-packing"
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
   },
   {
    "engine": "antv-g2",
    "path": "antv/pack/advanced-orchestra-sections.json",
-   "type": "trees/hierarchy-layout/prepared-circle-packing"
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
   },
   {
    "engine": "antv-g2",
    "path": "antv/pack/showcase-city-trees.json",
-   "type": "trees/hierarchy-layout/prepared-circle-packing"
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
   },
   {
    "engine": "antv-g2",
    "path": "antv/partition/simple-kitchen-cupboard.json",
-   "type": "trees/hierarchy-layout/prepared-icicle"
+   "type": "trees/hierarchy-layout/icicle"
   },
   {
    "engine": "antv-g2",
@@ -3098,17 +3098,17 @@
   {
    "engine": "graphviz",
    "path": "graphviz/patchwork/simple-monthly-budget.dot",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "graphviz",
    "path": "graphviz/patchwork/advanced-disk-usage.dot",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "graphviz",
    "path": "graphviz/patchwork/showcase-photo-editor-codebase.dot",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "mermaid",
@@ -3538,17 +3538,17 @@
   {
    "engine": "mermaid",
    "path": "mermaid/treemap/simple-pantry.mmd",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "mermaid",
    "path": "mermaid/treemap/advanced-club-budget.mmd",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "mermaid",
    "path": "mermaid/treemap/showcase-creative-week.mmd",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "mermaid",
@@ -5462,11 +5462,6 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/keyed-measures/pictorial-magnitude-bar.chart.json",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/keyed-measures/population-pyramid.chart.json",
    "type": "keyed-measures/bar/population-pyramid"
   },
@@ -5522,8 +5517,13 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/keyed-measures/point-interval-estimate.chart.json",
-   "type": "keyed-measures/dot/point-interval-estimate"
+   "path": "charts/keyed-measures/bounded-value-gauge.chart.json",
+   "type": "keyed-measures/gauge/bounded-value-gauge"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/concentric-progress-rings.chart.json",
+   "type": "keyed-measures/gauge/concentric-progress-rings"
   },
   {
    "engine": "chart-graphics",
@@ -5532,18 +5532,13 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/keyed-measures/directional-frequency-rose.chart.json",
-   "type": "keyed-measures/polar-area/directional-frequency-rose"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/keyed-measures/radial-rose-area.chart.json",
    "type": "keyed-measures/polar-area/radial-rose-area"
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/keyed-measures/prepared-semicircular-seat-map.chart.json",
-   "type": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+   "path": "charts/keyed-measures/semicircular-seat-map.chart.json",
+   "type": "keyed-measures/seat-layout/semicircular-seat-map"
   },
   {
    "engine": "chart-graphics",
@@ -5602,6 +5597,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/sample-populations/stacked-observation-dots.chart.json",
+   "type": "sample-populations/dot/stacked-observation-dots"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/sample-populations/forest-effect-interval.chart.json",
    "type": "sample-populations/estimate-interval/forest-effect-interval"
   },
@@ -5614,6 +5614,11 @@
    "engine": "chart-graphics",
    "path": "charts/sample-populations/point-interval-estimate.chart.json",
    "type": "sample-populations/estimate-interval/point-interval-estimate"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/sample-populations/rectangular-binned-bubble.chart.json",
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
   },
   {
    "engine": "chart-graphics",
@@ -5674,16 +5679,6 @@
    "engine": "chart-graphics",
    "path": "charts/sample-populations/quantile-quantile.chart.json",
    "type": "sample-populations/quantile/quantile-quantile"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/sample-populations/rectangular-binned-bubble.chart.json",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/sample-populations/stacked-observation-dots.chart.json",
-   "type": "sample-populations/unit/stacked-observation-dots"
   },
   {
    "engine": "chart-graphics",
@@ -5752,18 +5747,8 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/indexed-series/centered-streamgraph.chart.json",
-   "type": "indexed-series/area/centered-streamgraph"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/indexed-series/faceted-area-series.chart.json",
    "type": "indexed-series/area/faceted-area-series"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/indexed-series/gapped-area.chart.json",
-   "type": "indexed-series/area/gapped-area"
   },
   {
    "engine": "chart-graphics",
@@ -5792,6 +5777,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/indexed-series/streamgraph.chart.json",
+   "type": "indexed-series/area/streamgraph"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/indexed-series/consecutive-period-change.chart.json",
    "type": "indexed-series/bar/consecutive-period-change"
   },
@@ -5804,6 +5794,11 @@
    "engine": "chart-graphics",
    "path": "charts/indexed-series/radial-seasonal-bars.chart.json",
    "type": "indexed-series/bar/radial-seasonal-bars"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/temporal-period-column.chart.json",
+   "type": "indexed-series/bar/temporal-period-column"
   },
   {
    "engine": "chart-graphics",
@@ -5872,11 +5867,6 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/indexed-series/gapped-line.chart.json",
-   "type": "indexed-series/line/gapped-line"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/indexed-series/numeric-line.chart.json",
    "type": "indexed-series/line/numeric-line"
   },
@@ -5937,11 +5927,6 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/indexed-series/diverging-value-stripes.chart.json",
-   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/indexed-series/interval-timeline.chart.json",
    "type": "indexed-series/timeline/interval-timeline"
   },
@@ -5954,11 +5939,6 @@
    "engine": "chart-graphics",
    "path": "charts/indexed-series/route-time-diagram.chart.json",
    "type": "indexed-series/timeline/route-time-diagram"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/indexed-series/temporal-period-column.chart.json",
-   "type": "indexed-series/timeline/temporal-period-column"
   },
   {
    "engine": "chart-graphics",
@@ -5977,6 +5957,21 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/indexed-grids/ordinal-bubble-matrix.chart.json",
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/correlation-matrix.chart.json",
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-grids/diverging-value-stripes.chart.json",
+   "type": "indexed-grids/heatmap-records/diverging-value-stripes"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/indexed-grids/matrix-of-views.chart.json",
    "type": "indexed-grids/matrix-of-views/matrix-of-views"
   },
@@ -5987,33 +5982,28 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/indexed-grids/ordinal-bubble-matrix.chart.json",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/indexed-grids/seat-grid.chart.json",
    "type": "indexed-grids/seat-grid/seat-grid"
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/indexed-grids/correlation-matrix.chart.json",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
+   "path": "charts/trees/radial-hierarchy.chart.json",
+   "type": "trees/hierarchy-layout/radial-hierarchy"
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/trees/prepared-circle-packing.chart.json",
-   "type": "trees/hierarchy-layout/prepared-circle-packing"
+   "path": "charts/trees/weighted-packed-containment.chart.json",
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/trees/prepared-icicle.chart.json",
-   "type": "trees/hierarchy-layout/prepared-icicle"
+   "path": "charts/trees/icicle.chart.json",
+   "type": "trees/hierarchy-layout/icicle"
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/trees/prepared-treemap.chart.json",
-   "type": "trees/hierarchy-layout/prepared-treemap"
+   "path": "charts/trees/treemap.chart.json",
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "chart-graphics",
@@ -6032,23 +6022,13 @@
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/graphs/prepared-directed-network.chart.json",
-   "type": "graphs/network/prepared-directed-network"
-  },
-  {
-   "engine": "chart-graphics",
    "path": "charts/graphs/weighted-adjacency-matrix.chart.json",
    "type": "graphs/network/weighted-adjacency-matrix"
   },
   {
    "engine": "chart-graphics",
-   "path": "charts/graphs/positioned-routes.chart.json",
-   "type": "graphs/schematic-route/positioned-routes"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/geography/grid-choropleth.chart.json",
-   "type": "geography/choropleth/grid-choropleth"
+   "path": "charts/graphs/directed-network.chart.json",
+   "type": "graphs/network/directed-network"
   },
   {
    "engine": "chart-graphics",
@@ -6084,21 +6064,6 @@
    "engine": "chart-graphics",
    "path": "charts/fields/vector-field.chart.json",
    "type": "fields/vector-field/vector-field"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/keyed-measures/bounded-value-gauge.chart.json",
-   "type": "keyed-measures/gauge/bounded-value-gauge"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/keyed-measures/concentric-progress-rings.chart.json",
-   "type": "keyed-measures/gauge/concentric-progress-rings"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/trees/radial-hierarchy.chart.json",
-   "type": "trees/hierarchy-layout/radial-hierarchy"
   },
   {
    "engine": "graph-graphics",
@@ -6294,18 +6259,6 @@
    "examples": 1,
    "route": "recipe",
    "type": "keyed-measures/bar/overlapping-category-bars"
-  },
-  {
-   "engine": "echarts",
-   "examples": 5,
-   "route": "example",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "keyed-measures/bar/pictorial-magnitude-bar"
   },
   {
    "engine": "plot",
@@ -6596,12 +6549,6 @@
    "type": "keyed-measures/dot/lollipop-comparison"
   },
   {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "keyed-measures/dot/point-interval-estimate"
-  },
-  {
    "engine": "echarts",
    "examples": 7,
    "route": "recipe",
@@ -6674,12 +6621,6 @@
    "type": "keyed-measures/marimekko/marimekko"
   },
   {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "keyed-measures/polar-area/directional-frequency-rose"
-  },
-  {
    "engine": "vega-lite",
    "examples": 1,
    "route": "example",
@@ -6707,13 +6648,19 @@
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
-   "type": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+   "type": "keyed-measures/seat-layout/semicircular-seat-map"
   },
   {
    "engine": "echarts",
    "examples": 0,
    "route": "recipe",
    "type": "keyed-measures/tile-composition/proportional-tile-composition"
+  },
+  {
+   "engine": "echarts",
+   "examples": 5,
+   "route": "example",
+   "type": "keyed-measures/unit/isotype-unit"
   },
   {
    "engine": "chart-graphics",
@@ -6956,6 +6903,24 @@
    "type": "sample-populations/dot/ordinal-strip-plot"
   },
   {
+   "engine": "plot",
+   "examples": 1,
+   "route": "example",
+   "type": "sample-populations/dot/stacked-observation-dots"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 1,
+   "route": "example",
+   "type": "sample-populations/dot/stacked-observation-dots"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "sample-populations/dot/stacked-observation-dots"
+  },
+  {
    "engine": "vega-lite",
    "examples": 1,
    "route": "example",
@@ -6993,18 +6958,6 @@
   },
   {
    "engine": "plot",
-   "examples": 0,
-   "route": "recipe",
-   "type": "sample-populations/hexbin/bivariate-hexbin"
-  },
-  {
-   "engine": "plot",
-   "examples": 0,
-   "route": "recipe",
-   "type": "sample-populations/hexbin/grouped-hexbin-overlap"
-  },
-  {
-   "engine": "plot",
    "examples": 3,
    "route": "recipe",
    "type": "sample-populations/hexbin/hexbin-count"
@@ -7014,6 +6967,36 @@
    "examples": 1,
    "route": "recipe",
    "type": "sample-populations/hexbin/hexbin-size"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "sample-populations/hexbin/grouped-hexbin"
+  },
+  {
+   "engine": "plot",
+   "examples": 1,
+   "route": "example",
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 1,
+   "route": "example",
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "sample-populations/hexbin/rectangular-binned-bubble"
   },
   {
    "engine": "plot",
@@ -7204,30 +7187,6 @@
   {
    "engine": "plot",
    "examples": 1,
-   "route": "example",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
-  },
-  {
-   "engine": "vega-lite",
-   "examples": 1,
-   "route": "example",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 1,
-   "route": "example",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "sample-populations/scatter/rectangular-binned-bubble"
-  },
-  {
-   "engine": "plot",
-   "examples": 1,
    "route": "recipe",
    "type": "sample-populations/stem-and-leaf/stem-and-leaf"
   },
@@ -7236,24 +7195,6 @@
    "examples": 0,
    "route": "recipe",
    "type": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm"
-  },
-  {
-   "engine": "plot",
-   "examples": 1,
-   "route": "example",
-   "type": "sample-populations/unit/stacked-observation-dots"
-  },
-  {
-   "engine": "vega-lite",
-   "examples": 1,
-   "route": "example",
-   "type": "sample-populations/unit/stacked-observation-dots"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "sample-populations/unit/stacked-observation-dots"
   },
   {
    "engine": "plot",
@@ -7598,30 +7539,6 @@
    "type": "multivariate-observations/vector-arrows/paired-displacement-arrows"
   },
   {
-   "engine": "vega-lite",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/area/centered-streamgraph"
-  },
-  {
-   "engine": "echarts",
-   "examples": 4,
-   "route": "example",
-   "type": "indexed-series/area/centered-streamgraph"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/area/centered-streamgraph"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-series/area/centered-streamgraph"
-  },
-  {
    "engine": "plot",
    "examples": 1,
    "route": "example",
@@ -7638,12 +7555,6 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-series/area/faceted-area-series"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-series/area/gapped-area"
   },
   {
    "engine": "chart-graphics",
@@ -7715,12 +7626,6 @@
    "engine": "plot",
    "examples": 1,
    "route": "recipe",
-   "type": "indexed-series/area/wiggle-streamgraph"
-  },
-  {
-   "engine": "plot",
-   "examples": 1,
-   "route": "recipe",
    "type": "indexed-series/area/zero-baseline-area"
   },
   {
@@ -7754,6 +7659,36 @@
    "type": "indexed-series/area/zero-baseline-area"
   },
   {
+   "engine": "plot",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-series/area/streamgraph"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-series/area/streamgraph"
+  },
+  {
+   "engine": "echarts",
+   "examples": 4,
+   "route": "example",
+   "type": "indexed-series/area/streamgraph"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-series/area/streamgraph"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-series/area/streamgraph"
+  },
+  {
    "engine": "antv-g2",
    "examples": 3,
    "route": "example",
@@ -7782,6 +7717,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-series/bar/radial-seasonal-bars"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-series/bar/temporal-period-column"
   },
   {
    "engine": "plot",
@@ -8019,55 +7960,25 @@
   },
   {
    "engine": "plot",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/line/gapped-line"
-  },
-  {
-   "engine": "vega-lite",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/line/gapped-line"
-  },
-  {
-   "engine": "echarts",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/line/gapped-line"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/line/gapped-line"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-series/line/gapped-line"
-  },
-  {
-   "engine": "plot",
-   "examples": 2,
-   "route": "example",
-   "type": "indexed-series/line/numeric-line"
-  },
-  {
-   "engine": "vega-lite",
    "examples": 3,
    "route": "example",
    "type": "indexed-series/line/numeric-line"
   },
   {
+   "engine": "vega-lite",
+   "examples": 4,
+   "route": "example",
+   "type": "indexed-series/line/numeric-line"
+  },
+  {
    "engine": "echarts",
-   "examples": 5,
+   "examples": 6,
    "route": "example",
    "type": "indexed-series/line/numeric-line"
   },
   {
    "engine": "antv-g2",
-   "examples": 7,
+   "examples": 8,
    "route": "example",
    "type": "indexed-series/line/numeric-line"
   },
@@ -8273,24 +8184,6 @@
    "engine": "plot",
    "examples": 1,
    "route": "example",
-   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
-  },
-  {
-   "engine": "vega-lite",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-series/tensor-heatmap/diverging-value-stripes"
-  },
-  {
-   "engine": "plot",
-   "examples": 1,
-   "route": "example",
    "type": "indexed-series/timeline/gantt-task-schedule"
   },
   {
@@ -8390,12 +8283,6 @@
    "type": "indexed-series/timeline/route-time-diagram"
   },
   {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-series/timeline/temporal-period-column"
-  },
-  {
    "engine": "plot",
    "examples": 1,
    "route": "example",
@@ -8481,6 +8368,78 @@
   },
   {
    "engine": "plot",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 2,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+  },
+  {
+   "engine": "echarts",
+   "examples": 2,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+  },
+  {
+   "engine": "plot",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
+  },
+  {
+   "engine": "echarts",
+   "examples": 2,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-grids/heatmap-records/correlation-matrix"
+  },
+  {
+   "engine": "plot",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/diverging-value-stripes"
+  },
+  {
+   "engine": "vega-lite",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-grids/heatmap-records/diverging-value-stripes"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-grids/heatmap-records/diverging-value-stripes"
+  },
+  {
+   "engine": "plot",
    "examples": 0,
    "route": "recipe",
    "type": "indexed-grids/indexed-table/hierarchical-index-table"
@@ -8534,30 +8493,6 @@
    "type": "indexed-grids/raster-grid/continuous-grid-heatmap"
   },
   {
-   "engine": "plot",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
-  },
-  {
-   "engine": "vega-lite",
-   "examples": 2,
-   "route": "example",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
-  },
-  {
-   "engine": "echarts",
-   "examples": 2,
-   "route": "example",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-grids/scatter/ordinal-bubble-matrix"
-  },
-  {
    "engine": "vega-lite",
    "examples": 1,
    "route": "example",
@@ -8568,36 +8503,6 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-grids/seat-grid/seat-grid"
-  },
-  {
-   "engine": "plot",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
-  },
-  {
-   "engine": "vega-lite",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
-  },
-  {
-   "engine": "echarts",
-   "examples": 2,
-   "route": "example",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 1,
-   "route": "example",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "indexed-grids/tensor-heatmap/correlation-matrix"
   },
   {
    "engine": "echarts",
@@ -8732,60 +8637,6 @@
    "type": "trees/containment-layout/packed-containment"
   },
   {
-   "engine": "antv-g2",
-   "examples": 3,
-   "route": "example",
-   "type": "trees/hierarchy-layout/prepared-circle-packing"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "trees/hierarchy-layout/prepared-circle-packing"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 1,
-   "route": "example",
-   "type": "trees/hierarchy-layout/prepared-icicle"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "trees/hierarchy-layout/prepared-icicle"
-  },
-  {
-   "engine": "echarts",
-   "examples": 5,
-   "route": "example",
-   "type": "trees/hierarchy-layout/prepared-treemap"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 3,
-   "route": "example",
-   "type": "trees/hierarchy-layout/prepared-treemap"
-  },
-  {
-   "engine": "mermaid",
-   "examples": 3,
-   "route": "example",
-   "type": "trees/hierarchy-layout/prepared-treemap"
-  },
-  {
-   "engine": "graphviz",
-   "examples": 3,
-   "route": "example",
-   "type": "trees/hierarchy-layout/prepared-treemap"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "trees/hierarchy-layout/prepared-treemap"
-  },
-  {
    "engine": "echarts",
    "examples": 5,
    "route": "recipe",
@@ -8808,6 +8659,60 @@
    "examples": 0,
    "route": "recipe",
    "type": "trees/hierarchy-layout/weighted-packed-containment"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 3,
+   "route": "example",
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "trees/hierarchy-layout/weighted-packed-containment"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "trees/hierarchy-layout/icicle"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "trees/hierarchy-layout/icicle"
+  },
+  {
+   "engine": "echarts",
+   "examples": 5,
+   "route": "example",
+   "type": "trees/hierarchy-layout/treemap"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 3,
+   "route": "example",
+   "type": "trees/hierarchy-layout/treemap"
+  },
+  {
+   "engine": "mermaid",
+   "examples": 3,
+   "route": "example",
+   "type": "trees/hierarchy-layout/treemap"
+  },
+  {
+   "engine": "graphviz",
+   "examples": 3,
+   "route": "example",
+   "type": "trees/hierarchy-layout/treemap"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "trees/hierarchy-layout/treemap"
   },
   {
    "engine": "mermaid",
@@ -9158,18 +9063,6 @@
    "type": "graphs/network/positioned-network"
   },
   {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "graphs/network/prepared-directed-network"
-  },
-  {
-   "engine": "graph-graphics",
-   "examples": 0,
-   "route": "recipe",
-   "type": "graphs/network/prepared-directed-network"
-  },
-  {
    "engine": "graphviz",
    "examples": 2,
    "route": "recipe",
@@ -9206,28 +9099,22 @@
    "type": "graphs/network/weighted-adjacency-matrix"
   },
   {
+   "engine": "chart-graphics",
+   "examples": 1,
+   "route": "recipe",
+   "type": "graphs/network/directed-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/directed-network"
+  },
+  {
    "engine": "mermaid",
    "examples": 4,
    "route": "recipe",
    "type": "graphs/requirement-graph/requirement-traceability"
-  },
-  {
-   "engine": "echarts",
-   "examples": 2,
-   "route": "example",
-   "type": "graphs/schematic-route/positioned-routes"
-  },
-  {
-   "engine": "antv-g2",
-   "examples": 1,
-   "route": "example",
-   "type": "graphs/schematic-route/positioned-routes"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "graphs/schematic-route/positioned-routes"
   },
   {
    "engine": "plot",
@@ -9378,12 +9265,6 @@
    "examples": 0,
    "route": "recipe",
    "type": "geography/choropleth/bivariate-region-choropleth"
-  },
-  {
-   "engine": "chart-graphics",
-   "examples": 1,
-   "route": "recipe",
-   "type": "geography/choropleth/grid-choropleth"
   },
   {
    "engine": "plot",
@@ -9618,6 +9499,18 @@
    "examples": 1,
    "route": "recipe",
    "type": "fields/function-curve/sampled-function-curve"
+  },
+  {
+   "engine": "echarts",
+   "examples": 2,
+   "route": "example",
+   "type": "fields/planar-path/planar-route-paths"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "fields/planar-path/planar-route-paths"
   },
   {
    "engine": "chart-graphics",

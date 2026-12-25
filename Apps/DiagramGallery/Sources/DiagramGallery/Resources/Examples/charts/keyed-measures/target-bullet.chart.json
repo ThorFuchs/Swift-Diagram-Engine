@@ -1,20 +1,26 @@
 {
  "selector": "keyed-measures/bullet/target-bullet",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "visitors at noon"
  },
  "data": [
   {
    "actual": 61,
    "capacity": 100,
-   "category": "Intake",
+   "category": "Reading room",
    "target": 75
   },
   {
-   "actual": 82,
-   "capacity": 100,
-   "category": "Review",
-   "target": 80
+   "actual": 44,
+   "capacity": 60,
+   "category": "Café",
+   "target": 40
+  },
+  {
+   "actual": 18,
+   "capacity": 24,
+   "category": "Workshop",
+   "target": 20
   }
  ],
  "parameters": {

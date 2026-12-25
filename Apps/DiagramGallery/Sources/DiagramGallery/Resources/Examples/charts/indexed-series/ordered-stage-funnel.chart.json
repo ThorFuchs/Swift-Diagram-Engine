@@ -2,19 +2,29 @@
  "selector": "indexed-series/funnel/ordered-stage-funnel",
  "context": {
   "order": [
-   "A",
-   "B"
+   "Visited",
+   "Tried",
+   "Ordered",
+   "Came back"
   ],
-  "unit": "items"
+  "unit": "people"
  },
  "data": [
   {
-   "stage": "A",
-   "value": 12
+   "stage": "Visited",
+   "value": 1200
   },
   {
-   "stage": "B",
-   "value": 8
+   "stage": "Tried",
+   "value": 640
+  },
+  {
+   "stage": "Ordered",
+   "value": 210
+  },
+  {
+   "stage": "Came back",
+   "value": 95
   }
  ],
  "parameters": {}

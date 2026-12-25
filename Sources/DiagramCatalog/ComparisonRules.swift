@@ -17,8 +17,6 @@ extension SemanticRules {
             return once(rows, by: ["period"])
         case "target-bullet":
             return once(rows, by: ["category"]) + capacities(rows)
-        case "point-interval-estimate":
-            return once(rows, by: ["category"]) + ascending(rows, ["lower", "estimate", "upper"])
         case "count-proportion-unit-strip":
             return once(rows, by: ["group"]) + ascending(rows, ["positive", "total"])
         case "category-range-comparison":
@@ -42,13 +40,12 @@ extension SemanticRules {
             return additivity(qualifications, "a ring of parts") + once(rows, by: ["ring", "category"]) + covers(rows, "ring", context, "ringOrder")
                 + complete(rows, "ring", "category") + wholes(rows, "value", of: "ring", parts: 2)
         case "marimekko":
-            return once(rows, by: ["group", "component"]) + mosaic(rows)
+            return once(rows, by: ["group", "component"]) + wholes(rows, "value", of: "group")
         case "waffle-composition":
-            return once(rows, by: ["column", "row"]) + filled(rows)
-        case "isotype-unit":
-            return once(rows, by: ["category", "position"]) + counted(rows, "position", within: "category")
+            return once(rows, by: ["component"]) + positive(rows, ["value"])
+        // Equal observations are data.
         case "stacked-observation-dots":
-            return once(rows, by: ["bin", "level"]) + counted(rows, "level", within: "bin")
+            return []
         case "categorical-heatmap", "ordinal-bubble-matrix":
             return once(rows, by: ["row", "column"])
         case "temporal-heatmap":
@@ -60,11 +57,11 @@ extension SemanticRules {
         case "radar-profile":
             return profiles(rows, of: "series", context: context, least: 3)
         case "radial-rose-area":
-            return once(rows, by: ["category"]) + once(rows, by: ["sector"]) + sectors(rows, context: context) + positive(rows, ["value"])
+            return once(rows, by: ["category"]) + sectors(rows, context: context) + positive(rows, ["value"])
         case "ternary-composition":
             return once(rows, by: ["id"]) + mixtures(rows)
-        case "prepared-semicircular-seat-map":
-            return once(rows, by: ["seat"]) + once(rows, by: ["x", "y"]) + belowBase(rows)
+        case "semicircular-seat-map":
+            return once(rows, by: ["group"]) + seats(rows)
         default:
             return nil
         }
@@ -108,64 +105,14 @@ extension SemanticRules {
         return found.isEmpty ? complete(rows, "entity", "stage", seconds: stages) : found
     }
 
-    // MARK: Units and mosaics
+    // MARK: Units
 
-    /// Columns follow each other from 0 to 1, and so do the parts of each.
-    private static func mosaic(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        struct Part { var index: Int; var x1: Double; var x2: Double; var y1: Double; var y2: Double }
-        var found: [SemanticDiagnostic] = []
-        var columns: [(name: String, first: Part)] = []
-        /// Pieces of 0 to 1 without gaps or overlaps.
-        func partition(_ pieces: [(index: Int, from: Double, to: Double)], _ fields: (String, String), _ what: String) {
-            var edge = 0.0
-            let sorted = pieces.sorted { ($0.from, $0.to) < ($1.from, $1.to) }
-            for piece in sorted {
-                if piece.from > piece.to || !near(piece.from, edge) {
-                    found.append(chartFinding(.contradiction, "data[\(piece.index)].\(fields.0)", "\(what) go from \(rounded(piece.from)) to \(rounded(piece.to)) after \(rounded(edge)).",
-                                              "Let each start where the one before ends, from 0 to 1."))
-                    return
-                }
-                edge = piece.to
-            }
-            if let last = sorted.last, !near(edge, 1) {
-                found.append(chartFinding(.contradiction, "data[\(last.index)].\(fields.1)", "\(what) end at \(rounded(edge)), not at 1.", "Add what is missing, or divide by the total again."))
-            }
+    private static func seats(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        let total = rows.reduce(0) { $0 + ($1["seats"]?.numberValue ?? 0) }
+        if total > 2000 {
+            return [chartFinding(.outsideDomain, "data", "The groups have \(format(total)) seats together; at most 2000 are drawn.", "Compare the groups in bars.")]
         }
-        for group in named(rows, by: "group") {
-            let parts = group.rows.compactMap { index, row -> Part? in
-                guard let x1 = row["x1"]?.numberValue, let x2 = row["x2"]?.numberValue, let y1 = row["y1"]?.numberValue, let y2 = row["y2"]?.numberValue else { return nil }
-                return Part(index: index, x1: x1, x2: x2, y1: y1, y2: y2)
-            }
-            guard parts.count == group.rows.count, let first = parts.first else { return found }
-            if let odd = parts.first(where: { !near($0.x1, first.x1) || !near($0.x2, first.x2) }) {
-                found.append(chartFinding(.contradiction, "data[\(odd.index)].x1", related: ["data[\(first.index)].x1"], "The parts of \(group.name) aren't equally wide.", "Give all parts of a group the same x1 and x2."))
-            }
-            partition(parts.map { ($0.index, $0.y1, $0.y2) }, ("y1", "y2"), "The parts of \(group.name)")
-            columns.append((group.name, first))
-        }
-        if let flat = columns.first(where: { $0.first.x1 >= $0.first.x2 }) {
-            found.append(chartFinding(.contradiction, "data[\(flat.first.index)].x2", "\(flat.name) has no width.", "Let x2 be above x1, or leave the group out."))
-        } else {
-            partition(columns.map { ($0.first.index, $0.first.x1, $0.first.x2) }, ("x1", "x2"), "The groups")
-        }
-        return found
-    }
-
-    private static func filled(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        let cells = Set(rows.compactMap { row in row["column"]?.numberValue.flatMap { x in row["row"]?.numberValue.map { [x, $0] } } })
-        let columns = cells.map { $0[0] }, lines = cells.map { $0[1] }
-        guard let left = columns.min(), let right = columns.max(), let top = lines.min(), let bottom = lines.max() else { return [] }
-        let total = (right - left + 1) * (bottom - top + 1)
-        guard Double(cells.count) < total else { return [] }
-        return [chartFinding(.incompleteRange, "data", "\(cells.count) cells don't fill the grid from column \(format(left)), row \(format(top)) to column \(format(right)), row \(format(bottom)), which has \(format(total)).",
-                             "Assign every cell to a component, or use a smaller grid.")]
-    }
-
-    private static func belowBase(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        rows.enumerated().compactMap { index, row in
-            guard let y = row["y"]?.numberValue, y < 0 else { return nil }
-            return chartFinding(.contradiction, "data[\(index)].y", "The seat is at y \(format(y)), below the base of the half circle.", "Place it at 0 or above.")
-        }
+        return positive(rows, ["seats"])
     }
 
     // MARK: Matrices and profiles
@@ -209,13 +156,11 @@ extension SemanticRules {
         if axes.count < least {
             found.append(chartFinding(.contradiction, "context.axisOrder", "A radar has at least \(least) axes, not \(axes.count).", "Add axes, or compare the values in bars."))
         }
-        let outside = rows.enumerated().compactMap { index, row -> SemanticDiagnostic? in
-            guard let axis = row["axis"]?.numberValue, axis >= Double(axes.count) else { return nil }
-            return chartFinding(.outsideDomain, "data[\(index)].axis", related: ["context.axisOrder"], "There is no axis \(format(axis)); context.axisOrder names \(axes.count), counted from 0.", "Correct the number, or name the axis there.")
-        }
-        return found + (outside.isEmpty ? complete(rows, entity, "axis", seconds: axes.indices.map(String.init)) : outside)
+        let outside = unlisted(rows, "axis", in: axes, at: "context.axisOrder")
+        return found + (outside.isEmpty ? complete(rows, entity, "axis", seconds: axes) : outside)
     }
 
+    /// The rows stand in the declared order, which names each of them.
     private static func sectors(_ rows: [JSONValue], context: JSONValue?) -> [SemanticDiagnostic] {
         var found: [SemanticDiagnostic] = []
         if rows.count < 3 {
@@ -223,11 +168,10 @@ extension SemanticRules {
         }
         guard let order = declaredOrder(context, "sectorOrder") else { return found }
         found += covers(rows, "category", context, "sectorOrder")
-        guard found.isEmpty else { return found }
-        return rows.enumerated().compactMap { index, row in
-            guard let sector = row["sector"]?.numberValue, let name = row["category"]?.stringValue, let place = order.firstIndex(of: name), Double(place) != sector else { return nil }
-            return chartFinding(.contradiction, "data[\(index)].sector", related: ["context.sectorOrder"], "\(name) has the sector \(format(sector)), but is number \(place) in context.sectorOrder, counted from 0.", "Correct one of the two.")
-        }
+        guard found.isEmpty, order.count == rows.count else { return found }
+        guard let index = rows.indices.first(where: { rows[$0]["category"]?.stringValue != order[$0] }) else { return [] }
+        return [chartFinding(.outOfOrder, "data[\(index)].category", related: ["context.sectorOrder"], "\(rows[index]["category"]?.stringValue ?? "") stands where context.sectorOrder has \(order[index]).",
+                             "Sort the rows, or correct context.sectorOrder.")]
     }
 
     private static func mixtures(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
