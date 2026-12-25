@@ -8,7 +8,7 @@ authors:
     family-names: Fuchs
 repository-code: https://github.com/ThorFuchs/Swift-Diagram-Engine
 license: Apache-2.0
-version: 0.9.0
+version: 0.10.0
 date-released: 2026-12-25
 keywords:
   - swift
