@@ -83,7 +83,8 @@ let package = Package(
         // The only provider of the module `DesignTokens`, which `DiagramCatalog` re-exports. The trait
         // carries the published API: without it `Theme`, `TokenValue` and `resolve(context:)` are absent.
         // 0.2.1 is the first version with the rounded profile, `diagram-rounded-v1`.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.2.1",
+        // The range includes Swift-Styles 1, so that its first stable release fits this package.
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0",
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         // The contracts of the diagram types. They are written there and nowhere else.
