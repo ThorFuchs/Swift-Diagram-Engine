@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 — 2026-12-25
 
 - `diagram-engine project <type>` without `--data` draws examples with decimals such
   as 14.2 again. Numbers in files of your own are still read exactly.
@@ -34,7 +34,8 @@
   without a theme draw as before. A host with its own pictures registers
   `CompositionLookEngine.registrations(options:)` in place of the registrations of
   `CompositionDiagramEngine`, so that both looks get them.
-- Swift-Composition-Graphics from 0.5.0 and Swift-Temporal-Graphics from 0.4.0.
+- Swift-Diagram-Catalog from 1.0.0, Swift-Chart-Graphics from 0.5.0,
+  Swift-Composition-Graphics from 0.5.0 and Swift-Temporal-Graphics from 0.4.0.
 - Swift-Graph-Graphics draws prepared, circular, force, clustered, radial and
   rank-constrained networks and work breakdowns from their documents.
   `GraphGraphicsSource` has `links`, and its `Layout` has seven new cases: a
