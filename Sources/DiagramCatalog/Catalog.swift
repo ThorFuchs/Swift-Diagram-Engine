@@ -7,7 +7,9 @@ import Foundation
 public struct Catalog: Sendable {
     public var taxonomy: Taxonomy
     public var engineScope: EngineScope
-    public var specimens: [Specimen]
+    public var specimens: [Specimen] {
+        didSet { index = SpecimenIndex(specimens) }
+    }
     /// Which engine draws which type today, and how.
     public var realizations: [Realization]
     /// The type of every example in the Diagram Gallery.
@@ -15,6 +17,8 @@ public struct Catalog: Sendable {
     /// The types that had another key in an earlier version, with their key of
     /// today. Every lookup of this type takes both.
     public var forwards: [ProfileSelector: ProfileSelector]
+    /// Judging a selection asks for every type, so a lookup must not go through all specimens.
+    private var index: SpecimenIndex
 
     public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen],
                 realizations: [Realization] = [], examples: [CatalogExample] = [],
@@ -25,6 +29,7 @@ public struct Catalog: Sendable {
         self.realizations = realizations
         self.examples = examples
         self.forwards = forwards
+        index = SpecimenIndex(specimens)
     }
 
     /// Loads the catalogue: what this package says about each type, with the
@@ -95,7 +100,7 @@ public struct Catalog: Sendable {
     // MARK: Specimens
 
     public func specimen(_ id: String) -> Specimen? {
-        if let specimen = specimens.first(where: { $0.id == id }) { return specimen }
+        if let specimen = index.byID[id].map({ specimens[$0] }) { return specimen }
         // The id was that of a type which has another one today.
         let successors = Set(forwards.filter { $0.key.profile == id }.values)
         return successors.count == 1 ? successors.first.flatMap { specimens(for: $0).first } : nil
@@ -103,7 +108,7 @@ public struct Catalog: Sendable {
 
     public func specimens(for selector: ProfileSelector) -> [Specimen] {
         let selector = current(selector)
-        return specimens.filter { $0.selector == selector }
+        return index.bySelector[selector, default: []].map { specimens[$0] }
     }
 
     /// Validates a request payload against a specimen's data, context and
@@ -149,6 +154,19 @@ public struct Catalog: Sendable {
 
     static func decode<T: Decodable>(_ type: T.Type, resource: String, subdirectory: String? = nil) throws -> T {
         try JSONDecoder().decode(T.self, from: resourceData(resource, subdirectory: subdirectory))
+    }
+}
+
+/// Where a specimen stands in ``Catalog/specimens``.
+private struct SpecimenIndex: Sendable {
+    var byID: [String: Int] = [:]
+    var bySelector: [ProfileSelector: [Int]] = [:]
+
+    init(_ specimens: [Specimen]) {
+        for (position, specimen) in specimens.enumerated() {
+            if byID[specimen.id] == nil { byID[specimen.id] = position }
+            bySelector[specimen.selector, default: []].append(position)
+        }
     }
 }
 

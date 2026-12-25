@@ -53,6 +53,22 @@ let bundled = Result { try Catalog.bundled() }
         }
     }
 
+    /// Lookups use an index. It has to follow a changed list of specimens.
+    @Test func lookupsFindWhatTheListHolds() throws {
+        func check(_ catalog: Catalog) {
+            for specimen in self.catalog.specimens {
+                #expect(catalog.specimen(specimen.id)?.selector == catalog.specimens.first { $0.id == specimen.id }?.selector)
+                #expect(catalog.specimens(for: specimen.selector).map(\.id)
+                    == catalog.specimens.filter { $0.selector == specimen.selector }.map(\.id))
+            }
+        }
+        check(catalog)
+        var changed = catalog
+        changed.specimens.removeFirst()
+        changed.specimens.append(changed.specimens[3])
+        check(changed)
+    }
+
     /// The build derives realizations; these are the promises they make.
     @Test func realizationsAndExamplesMatchTheCatalogue() throws {
         let selectors = Set(catalog.selectors)

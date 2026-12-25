@@ -128,4 +128,15 @@ enum GroupedColumns {
             try await projector.project(ProjectionInput(selector: ProfileSelector("a/b/c")!, data: .array([])), engine: "echarts")
         }
     }
+
+    @Test func anAddedRecipeReplacesTheOneForItsEngine() throws {
+        var book = RecipeBook([try Recipe(specimen: "a", engine: "plot", source: "1"),
+                               try Recipe(specimen: "a", engine: "mermaid", source: "2")])
+        try book.add(Recipe(specimen: "a", engine: "plot", source: "3"))
+        try book.add(Recipe(specimen: "b", engine: "plot", source: "4"))
+        #expect(book.recipe(specimen: "a", engine: "plot")?.source == "3")
+        #expect(book.recipe(specimen: "b", engine: "mermaid") == nil)
+        #expect(book.engines(for: "a") == ["mermaid", "plot"])
+        #expect(book.recipes.map(\.source) == ["2", "3", "4"])
+    }
 }
