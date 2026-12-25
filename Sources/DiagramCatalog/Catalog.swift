@@ -7,11 +7,15 @@ import Foundation
 public struct Catalog: Sendable {
     public var taxonomy: Taxonomy
     public var engineScope: EngineScope
-    public var specimens: [Specimen]
+    public var specimens: [Specimen] {
+        didSet { index = SpecimenIndex(specimens) }
+    }
     /// Which engine draws which type today, and how.
     public var realizations: [Realization]
     /// The type of every example in the Diagram Gallery.
     public var examples: [CatalogExample]
+    /// Judging a selection asks for every type, so a lookup must not go through all specimens.
+    private var index: SpecimenIndex
 
     public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen],
                 realizations: [Realization] = [], examples: [CatalogExample] = []) {
@@ -20,6 +24,7 @@ public struct Catalog: Sendable {
         self.specimens = specimens
         self.realizations = realizations
         self.examples = examples
+        index = SpecimenIndex(specimens)
     }
 
     /// Loads the catalogue: what this package says about each type, with the
@@ -82,11 +87,11 @@ public struct Catalog: Sendable {
     // MARK: Specimens
 
     public func specimen(_ id: String) -> Specimen? {
-        specimens.first { $0.id == id }
+        index.byID[id].map { specimens[$0] }
     }
 
     public func specimens(for selector: ProfileSelector) -> [Specimen] {
-        specimens.filter { $0.selector == selector }
+        index.bySelector[selector, default: []].map { specimens[$0] }
     }
 
     /// Validates a request payload against a specimen's data, context and
@@ -132,6 +137,19 @@ public struct Catalog: Sendable {
 
     static func decode<T: Decodable>(_ type: T.Type, resource: String, subdirectory: String? = nil) throws -> T {
         try JSONDecoder().decode(T.self, from: resourceData(resource, subdirectory: subdirectory))
+    }
+}
+
+/// Where a specimen stands in ``Catalog/specimens``.
+private struct SpecimenIndex: Sendable {
+    var byID: [String: Int] = [:]
+    var bySelector: [ProfileSelector: [Int]] = [:]
+
+    init(_ specimens: [Specimen]) {
+        for (position, specimen) in specimens.enumerated() {
+            if byID[specimen.id] == nil { byID[specimen.id] = position }
+            bySelector[specimen.selector, default: []].append(position)
+        }
     }
 }
 

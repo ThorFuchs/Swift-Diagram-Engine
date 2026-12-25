@@ -40,9 +40,12 @@ public struct Recipe: Sendable {
 /// The recipes known to a ``Projector``, by specimen and engine.
 public struct RecipeBook: Sendable {
     public private(set) var recipes: [Recipe]
+    /// The same recipes for lookups, in the same order.
+    private var bySpecimen: [String: [Recipe]]
 
     public init(_ recipes: [Recipe] = []) {
         self.recipes = recipes
+        bySpecimen = Dictionary(grouping: recipes, by: \.specimen)
     }
 
     /// The recipes bundled with this module: every `<specimen>.<engine>.liquid`
@@ -67,17 +70,21 @@ public struct RecipeBook: Sendable {
     }
 
     public mutating func add(_ recipe: Recipe) {
-        recipes.removeAll { $0.specimen == recipe.specimen && $0.engine == recipe.engine }
+        if self.recipe(specimen: recipe.specimen, engine: recipe.engine) != nil {
+            recipes.removeAll { $0.specimen == recipe.specimen && $0.engine == recipe.engine }
+            bySpecimen[recipe.specimen]?.removeAll { $0.engine == recipe.engine }
+        }
         recipes.append(recipe)
+        bySpecimen[recipe.specimen, default: []].append(recipe)
     }
 
     public func recipe(specimen: String, engine: String) -> Recipe? {
-        recipes.first { $0.specimen == specimen && $0.engine == engine }
+        bySpecimen[specimen]?.first { $0.engine == engine }
     }
 
     /// Catalogue engine ids that have a recipe for `specimen`.
     public func engines(for specimen: String) -> [String] {
-        recipes.filter { $0.specimen == specimen }.map(\.engine).sorted()
+        bySpecimen[specimen, default: []].map(\.engine).sorted()
     }
 }
 

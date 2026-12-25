@@ -27,6 +27,8 @@
   runs into the last numbers, and the first number of a heatmap's legend is whole.
   A heatmap in Vega-Lite has the same colours as in Plot, without a hint of
   purple in the middle, and the whole name of its unit.
+- Finding a type's specimen or recipe no longer goes through the whole catalogue.
+  Judging data for every type takes a fraction of the time.
 
 ## 0.9.0 — 2026-12-25
 
