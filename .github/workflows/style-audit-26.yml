@@ -1,0 +1,42 @@
+name: Style audit on macOS 26
+
+on:
+  push:
+    branches: [claude/project-thread-wdlq6o]
+    paths: ['.github/workflows/style-audit-26.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ls -d /Applications/Xcode*; swift --version
+      - name: What Swift Charts does by itself
+        run: |
+          mkdir -p "$RUNNER_TEMP/audit"
+          X=$(ls -d /Applications/Xcode_2[67]*.app | sort -V | tail -1); echo "$X"
+          export DEVELOPER_DIR="$X/Contents/Developer"
+          swiftc -parse-as-library Apps/StyleAudit/Probe/swift-charts.swift -o "$RUNNER_TEMP/probe"
+          "$RUNNER_TEMP/probe" | tee "$RUNNER_TEMP/audit/swift-charts-26.txt"
+      - name: Swift 6.4 toolchain
+        run: |
+          swift --version 2>&1 | grep -q "6\.[4-9]" && exit 0
+          curl -fsSL https://download.swift.org/swift-6.4.2-release/xcode/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-osx.pkg -o "$RUNNER_TEMP/swift.pkg"
+          installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
+          echo "TOOLCHAINS=$(plutil -extract CFBundleIdentifier raw ~/Library/Developer/Toolchains/swift-latest.xctoolchain/Info.plist)" >> "$GITHUB_ENV"
+      - name: Draw
+        run: |
+          swift --version
+          swift build --package-path Apps/StyleAudit
+          swift run --package-path Apps/StyleAudit StyleAudit Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples "$RUNNER_TEMP/audit"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: "!cancelled()"
+        with:
+          name: style-audit-26
+          path: ${{ runner.temp }}/audit
