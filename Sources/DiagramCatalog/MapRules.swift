@@ -30,6 +30,8 @@ extension SemanticRules {
             return repeats(rows, by: ["site"]) + samePlace(rows) + outlines
         case "geographic-route-line", "geographic-valued-route":
             return routes(rows) + outlines
+        case "geographic-flow-map":
+            return flows(rows, context) + outlines
         case "geographic-vector-arrows":
             return rows.enumerated().compactMap { index, row in
                 guard let lat = row["lat"]?.numberValue, abs(lat) > 85 else { return nil }
@@ -193,6 +195,34 @@ extension SemanticRules {
                                             "Add a point between them."))
                 }
             }
+        }
+        return found
+    }
+
+    private static func flows(_ rows: [JSONValue], _ context: JSONValue?) -> [SemanticDiagnostic] {
+        let places = context?["places"]?.arrayValue ?? []
+        let names = Set(places.compactMap { $0["place"]?.stringValue })
+        var found = repeats(rows, by: ["origin", "destination"]) + repeats(places, by: ["place"], at: "context.places")
+        for (index, row) in rows.enumerated() {
+            for end in ["origin", "destination"] {
+                guard let name = row[end]?.stringValue, !names.contains(name) else { continue }
+                found.append(mapFinding(.unknownReference, "data[\(index)].\(end)", related: ["context.places"], "\(name) is not in context.places.", "Add it there with its position, or correct the name."))
+            }
+            if let name = row["origin"]?.stringValue, row["destination"]?.stringValue == name {
+                found.append(mapFinding(.contradiction, "data[\(index)].destination", "\(name) is both origin and destination; there is no arrow to draw.", "Correct one end, or tell it in a text."))
+            }
+        }
+        var first: [Place: Int] = [:]
+        for (index, entry) in places.enumerated() {
+            guard let position = place(entry) else { continue }
+            guard let earlier = first[position] else { first[position] = index; continue }
+            // A place that is declared twice is reported as repeated.
+            guard places[earlier]["place"] != entry["place"] else { continue }
+            found.append(mapFinding(.contradiction, "context.places[\(index)]", related: ["context.places[\(earlier)]"], "Two places are at the same position, so no arrow can join them.", "Join the two places, or correct a position."))
+        }
+        let values = rows.compactMap { $0["value"]?.numberValue }
+        if !values.isEmpty, values.count == rows.count, values.allSatisfy({ $0 == 0 }) {
+            found.append(mapFinding(.contradiction, "data", "Every value is 0, so nothing moves.", "Supply a value above zero, or say so in a text."))
         }
         return found
     }

@@ -1,0 +1,29 @@
+schemaVersion: 0.1.0
+id: geographic-flow-map
+group: geography
+family: geo-vector
+name: Geographic flow map
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: geography
+  domainPolicy: open
+  normalizedWire: List<Record<origin, destination, value>>
+  requiredRoles:
+  - origin
+  - destination
+  - value
+  reason: Amounts between places whose positions the context declares.
+  status: proposed-not-admitted
+implementation:
+  engine: plot
+  apiVersion: 0.1.1
+  recipeGroupCandidate: geographic-flow-map
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative passengers; the outline of Iceland is simplified.

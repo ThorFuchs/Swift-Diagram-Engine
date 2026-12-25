@@ -1133,7 +1133,7 @@
   {
    "engine": "vega-lite",
    "path": "vegalite/layer/advanced-climate-chart.json",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
+   "type": "indexed-series/bar/period-column-with-line"
   },
   {
    "engine": "vega-lite",
@@ -1488,7 +1488,7 @@
   {
    "engine": "echarts",
    "path": "echarts/grids/simple-ice-cream-and-heat.json",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
+   "type": "indexed-series/bar/period-column-with-line"
   },
   {
    "engine": "echarts",
@@ -1503,7 +1503,7 @@
   {
    "engine": "echarts",
    "path": "echarts/grids/variation-rain-and-level.json",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
+   "type": "indexed-series/bar/period-column-with-line"
   },
   {
    "engine": "echarts",
@@ -2193,7 +2193,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/line/variation-dual-axes.json",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
+   "type": "indexed-series/bar/period-column-with-line"
   },
   {
    "engine": "antv-g2",
@@ -4083,7 +4083,7 @@
   {
    "engine": "plantuml",
    "path": "plantuml/chart/advanced-cafe-weather.puml",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
+   "type": "indexed-series/bar/period-column-with-line"
   },
   {
    "engine": "plantuml",
@@ -7730,6 +7730,30 @@
    "type": "indexed-series/bar/radial-seasonal-bars"
   },
   {
+   "engine": "vega-lite",
+   "examples": 1,
+   "route": "recipe",
+   "type": "indexed-series/bar/period-column-with-line"
+  },
+  {
+   "engine": "echarts",
+   "examples": 2,
+   "route": "example",
+   "type": "indexed-series/bar/period-column-with-line"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-series/bar/period-column-with-line"
+  },
+  {
+   "engine": "plantuml",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-series/bar/period-column-with-line"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
@@ -8298,6 +8322,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-series/timeline/route-time-diagram"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/timeline/dated-event-timeline"
   },
   {
    "engine": "plot",
@@ -9449,6 +9479,12 @@
    "engine": "plot",
    "examples": 0,
    "route": "recipe",
+   "type": "geography/geo-vector/geographic-flow-map"
+  },
+  {
+   "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
    "type": "geography/map/geographic-centered-distance-map"
   },
   {
@@ -10088,25 +10124,13 @@
    "type": "cross-model-composition/coordinated-views/coordinated-chart-panels"
   },
   {
-   "engine": "vega-lite",
+   "engine": "echarts",
    "examples": 1,
    "route": "example",
    "type": "cross-model-composition/dual-axis/dual-axis-chart"
   },
   {
-   "engine": "echarts",
-   "examples": 3,
-   "route": "example",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
-  },
-  {
    "engine": "antv-g2",
-   "examples": 2,
-   "route": "example",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
-  },
-  {
-   "engine": "plantuml",
    "examples": 1,
    "route": "example",
    "type": "cross-model-composition/dual-axis/dual-axis-chart"

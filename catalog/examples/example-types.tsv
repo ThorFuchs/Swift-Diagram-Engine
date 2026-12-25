@@ -225,7 +225,7 @@ vegalite	geoshape/showcase-ferry-routes.json	geography/map/geographic-route-line
 vegalite	geoshape/variation-projections.json	geography/map/geographic-graticule-map	
 vegalite	geoshape/variation-bubble-map.json	geography/symbol-map/proportional-symbol-map	
 vegalite	layer/simple-bars-with-labels.json	keyed-measures/bar/vertical-category-column	
-vegalite	layer/advanced-climate-chart.json	cross-model-composition/dual-axis/dual-axis-chart	
+vegalite	layer/advanced-climate-chart.json	indexed-series/bar/period-column-with-line	
 vegalite	layer/showcase-observatory-visitors.json	indexed-series/line/series-with-reference	
 vegalite	layer/variation-shaded-periods.json	indexed-series/line/numeric-line	
 vegalite	layer/variation-vector-field.json	fields/vector-field/vector-field	
@@ -296,10 +296,10 @@ echarts	scatter/variation-regression.json	multivariate-observations/regression/r
 echarts	scatter/variation-jitter.json	sample-populations/dot/ordinal-strip-plot	
 echarts	scatter/variation-same-statistics.json	multivariate-observations/scatter/faceted-scatter	
 echarts	scatter/variation-log-bubbles.json	multivariate-observations/scatter/proportional-area-bubble	
-echarts	grids/simple-ice-cream-and-heat.json	cross-model-composition/dual-axis/dual-axis-chart	
+echarts	grids/simple-ice-cream-and-heat.json	indexed-series/bar/period-column-with-line	
 echarts	grids/advanced-long-run.json	cross-model-composition/coordinated-views/coordinated-chart-panels	
 echarts	grids/showcase-weather-station.json	cross-model-composition/metric-panels/metric-dashboard	
-echarts	grids/variation-rain-and-level.json	cross-model-composition/dual-axis/dual-axis-chart	
+echarts	grids/variation-rain-and-level.json	indexed-series/bar/period-column-with-line	
 echarts	grids/variation-marginal-histograms.json	sample-populations/distribution-association/regression-with-marginals	
 echarts	grids/variation-scatter-matrix.json	multivariate-observations/scatter-matrix/scatterplot-matrix	
 echarts	grids/variation-small-multiples.json	indexed-grids/matrix-of-views/matrix-of-views	
@@ -437,7 +437,7 @@ antv	line/variation-bump.json	indexed-series/rank-change/rank-bump-series
 antv	line/variation-step.json	indexed-series/line/numeric-multiseries-line	
 antv	line/variation-gradient.json	indexed-series/line/numeric-line	
 antv	line/variation-missing-data.json	indexed-series/line/numeric-line	
-antv	line/variation-dual-axes.json	cross-model-composition/dual-axis/dual-axis-chart	
+antv	line/variation-dual-axes.json	indexed-series/bar/period-column-with-line	
 antv	line/variation-curve.json	fields/function-curve/sampled-function-curve	
 antv	line/variation-forecast.json	indexed-series/line/series-with-reference	
 antv	area/simple-solar-day.json	indexed-series/area/zero-baseline-area	
@@ -815,7 +815,7 @@ plantuml	archimate/simple-bike-rental.puml	graphs/architecture/enterprise-archit
 plantuml	archimate/advanced-library-services.puml	graphs/architecture/enterprise-architecture	
 plantuml	archimate/showcase-solar-cooperative.puml	graphs/architecture/enterprise-architecture	
 plantuml	chart/simple-library-visits.puml	keyed-measures/bar/vertical-category-column	
-plantuml	chart/advanced-cafe-weather.puml	cross-model-composition/dual-axis/dual-axis-chart	
+plantuml	chart/advanced-cafe-weather.puml	indexed-series/bar/period-column-with-line	
 plantuml	chart/showcase-solar-garden.puml	keyed-measures/bar/stacked-absolute-column	
 plantuml	chart/variation-horizontal.puml	keyed-measures/bar/horizontal-ranked-bar	
 plantuml	chart/variation-scatter.puml	multivariate-observations/scatter/xy-scatter	

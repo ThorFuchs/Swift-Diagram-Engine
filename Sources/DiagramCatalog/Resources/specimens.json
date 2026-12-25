@@ -11948,6 +11948,48 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<date, label, lane?, size?>>",
+    "primaryModel": "indexed-series",
+    "reason": "Events at their dates; the distance between two is the time between them.",
+    "requiredRoles": [
+     "date",
+     "label"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative donations."
+    ]
+   },
+   "family": "timeline",
+   "group": "indexed-series",
+   "id": "dated-event-timeline",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "dated-event-timeline",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All days belong to the declared calendar and time zone."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Dated event timeline",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/timeline/dated-event-timeline",
+   "sourcePath": "catalog/portfolio/specimens/dated-event-timeline.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<node, parent?, kind, label?>>",
     "primaryModel": "graphs",
     "reason": "Nodes with what they run in; the connections are declared.",
@@ -12541,6 +12583,46 @@
    "schemaVersion": "0.1.0",
    "selector": "geography/map/geographic-centered-distance-map",
    "sourcePath": "catalog/portfolio/specimens/geographic-centered-distance-map.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<origin, destination, value>>",
+    "primaryModel": "geography",
+    "reason": "Amounts between places whose positions the context declares.",
+    "requiredRoles": [
+     "origin",
+     "destination",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative passengers; the outline of Iceland is simplified."
+    ]
+   },
+   "family": "geo-vector",
+   "group": "geography",
+   "id": "geographic-flow-map",
+   "implementation": {
+    "apiVersion": "0.1.1",
+    "engine": "plot",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "geographic-flow-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Geographic flow map",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "geography/geo-vector/geographic-flow-map",
+   "sourcePath": "catalog/portfolio/specimens/geographic-flow-map.yaml"
   },
   {
    "binding": {
@@ -13444,6 +13526,50 @@
    "schemaVersion": "0.1.0",
    "selector": "role-structured/packet/packet-layout",
    "sourcePath": "catalog/portfolio/specimens/packet-layout.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<period, amount, rate?>>",
+    "primaryModel": "indexed-series",
+    "reason": "Two measures with units of their own over the same ordered periods.",
+    "requiredRoles": [
+     "period",
+     "amount",
+     "rate"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative figures of a town."
+    ]
+   },
+   "family": "bar",
+   "group": "indexed-series",
+   "id": "period-column-with-line",
+   "implementation": {
+    "apiVersion": "0.2.1",
+    "engine": "vega-lite",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "period-column-with-line",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All amounts and all rates are in their declared unit, and zero means none for the amounts.",
+     "Every period lasts equally long, or the reader knows that it does not."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Period column with line",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/bar/period-column-with-line",
+   "sourcePath": "catalog/portfolio/specimens/period-column-with-line.yaml"
   },
   {
    "binding": {

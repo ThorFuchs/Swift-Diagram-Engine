@@ -162,6 +162,7 @@ private let shared = Result { try Projector.bundled() }
         "bivariate-region-choropleth": ["cartography", "plot"],
         "geographic-bounding-boxes": ["cartography", "plot"],
         "geographic-density-contours": ["cartography", "plot"],
+        "geographic-flow-map": ["plot"],
         "geographic-grid-contours": ["cartography", "plot"],
         "geographic-grid-raster": ["cartography", "plot"],
         "geographic-hexbin": ["cartography", "plot"],
@@ -215,9 +216,11 @@ private let shared = Result { try Projector.bundled() }
         "weighted-schematic-routes": ["plot"],
     ]
 
-    /// Ratings, responsibilities, cycles and sensitivities.
+    /// Ratings, responsibilities, cycles, sensitivities, and events and measures over time.
     static let assessmentRecipes: [String: [String]] = [
         "criteria-rating-matrix": ["echarts"],
+        "dated-event-timeline": ["plot"],
+        "period-column-with-line": ["vega-lite"],
         "process-cycle": ["echarts"],
         "responsibility-assignment-matrix": ["echarts"],
         "sensitivity-tornado": ["vega-lite"],

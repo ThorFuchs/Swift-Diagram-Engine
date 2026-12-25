@@ -71,6 +71,7 @@ A list of numbers has two filters: `density: from, to, bandwidth` gives the rows
 `letter: x0, x1, y0, y1` outlines a capital letter as a GeoJSON geometry that fills this box.
 `bins: 12` counts a list of numbers in about twelve bins with round borders, and `decimals: 2` writes a number with a
 comma between thousands. `pack: width, height` places the rows of a tree as circles in circles.
+`event_layout: laneOrder, width, height, fontSize` places events with a `date` on a time axis and finds a free place for each `label`.
 
 In a Plot recipe, write a categorical colour as `{"value": "group", "scale": "color"}`. Plot takes a
 plain `"group"` for literal colours when every name is one, such as `Red` and `Blue`.
