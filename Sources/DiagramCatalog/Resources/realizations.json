@@ -8228,6 +8228,12 @@
    "type": "indexed-series/timeline/gantt-task-schedule"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/timeline/gantt-task-schedule"
+  },
+  {
    "engine": "plot",
    "examples": 1,
    "route": "example",
@@ -8570,8 +8576,20 @@
    "type": "role-structured/journey/user-journey"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/journey/user-journey"
+  },
+  {
    "engine": "mermaid",
    "examples": 3,
+   "route": "recipe",
+   "type": "role-structured/kanban/kanban-workflow"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
    "route": "recipe",
    "type": "role-structured/kanban/kanban-workflow"
   },
@@ -9287,6 +9305,12 @@
    "engine": "plantuml",
    "examples": 1,
    "route": "example",
+   "type": "graphs/workflow/swimlane-process"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
    "type": "graphs/workflow/swimlane-process"
   },
   {

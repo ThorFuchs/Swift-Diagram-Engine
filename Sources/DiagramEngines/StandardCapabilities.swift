@@ -54,7 +54,8 @@ extension DiagramRegistry {
                 package: "Swift-Composition-Graphics", platforms: apple, outputs: [.pdf, .svg],
                 supportsDarkAppearance: true, sourceFormat: .json,
                 limitations: ["Pictures come from the host; the standard registration has none.",
-                              "A table is as high as its rows; at most 24 columns and 500 rows."]),
+                              "A table is as high as its rows; at most 24 columns and 500 rows.",
+                              "A Kanban board has at most 24 columns."]),
             BackendCapability(
                 language: language("temporal"), displayName: "Temporal graphics", package: "Swift-Temporal-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
@@ -95,7 +96,7 @@ extension DiagramRegistry {
             BackendCapability(
                 language: language("graph"), displayName: "Graph Graphics", package: "Swift-Graph-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
-                limitations: ["Every node is a box, and a label has one line: the owner of a step stands behind it.",
+                limitations: ["Outside of swimlanes every node is a box, and a label has one line: the owner of a step stands behind it.",
                               "No control flow: its steps differ by shape.",
                               "The drawing is as large as its content; the request's chart size is not used.",
                               "A font the system doesn't have is replaced by the system font."]),

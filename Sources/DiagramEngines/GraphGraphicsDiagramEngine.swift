@@ -39,6 +39,14 @@ extension DiagramLanguage {
 ///  "data": [{"step": "Order"}, {"step": "Ship", "after": ["Order"], "owner": "Warehouse"}]}
 /// ```
 ///
+/// The steps of a process with lanes are its nodes, each with who does it:
+///
+/// ```json
+/// {"selector": "graphs/workflow/swimlane-process",
+///  "data": [{"source": "Ask", "target": "Known?"}],
+///  "context": {"nodes": [{"node": "Ask", "lane": "Guest"}, {"node": "Known?", "lane": "Host", "kind": "decision"}]}}
+/// ```
+///
 /// The selector chooses the layout and nothing replaces it. Rows keep their
 /// order: siblings are never sorted.
 ///
@@ -62,6 +70,7 @@ public struct GraphGraphicsSource: Sendable {
         case rankedNetwork = "graphs/network/rank-constrained-network"
         case networkTopology = "graphs/network/network-topology"
         case processChain = "graphs/workflow/process-chain"
+        case swimlaneProcess = "graphs/workflow/swimlane-process"
 
         /// Whether the rows name nodes with their parents. The rows of the others give links.
         public var isTree: Bool { rawValue.hasPrefix("trees/") }
@@ -106,6 +115,9 @@ public struct GraphGraphicsSource: Sendable {
                 return
             case .processChain:
                 (nodes, links, network) = try JSONDecoder().decode(ProcessPayload.self, from: source).graph()
+                return
+            case .swimlaneProcess:
+                (nodes, links, network) = try JSONDecoder().decode(SwimlanePayload.self, from: source).graph()
                 return
             default: break
             }
@@ -673,13 +685,116 @@ private struct ProcessPayload: Decodable {
     }
 }
 
+/// Steps in the lanes of those who do them, and the ways between them.
+private struct SwimlanePayload: Decodable {
+    struct Row: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case source, target, label }
+        let source, target: String
+        let label: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            source = try values.decode(String.self, forKey: .source)
+            target = try values.decode(String.self, forKey: .target)
+            label = try values.decodeIfPresent(String.self, forKey: .label)
+        }
+    }
+
+    struct Node: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case node, lane, kind, label }
+        enum Kind: String, Decodable { case start, end, step, decision, data }
+        let node, lane: String
+        let kind: Kind
+        let label: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            node = try values.decode(String.self, forKey: .node)
+            lane = try values.decode(String.self, forKey: .lane)
+            kind = try values.decodeIfPresent(Kind.self, forKey: .kind) ?? .step
+            label = try values.decodeIfPresent(String.self, forKey: .label)
+        }
+
+        var shape: GraphNodeShape {
+            switch kind {
+            case .start, .end: .capsule
+            case .decision: .diamond
+            case .data: .parallelogram
+            case .step: .box
+            }
+        }
+    }
+
+    struct Context: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case nodes }
+        let nodes: [Node]
+
+        init(from decoder: any Decoder) throws {
+            nodes = try decoder.allow(only: Key.self).decode([Node].self, forKey: .nodes)
+        }
+    }
+
+    /// The drawing is as large as its content.
+    struct Parameters: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case direction, width, height }
+        let direction: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            direction = try values.decodeIfPresent(String.self, forKey: .direction)
+            _ = try values.decodeIfPresent(Double.self, forKey: .width)
+            _ = try values.decodeIfPresent(Double.self, forKey: .height)
+        }
+    }
+
+    enum Key: String, CodingKey, CaseIterable { case selector, data, context, parameters }
+    let data: [Row]
+    let context: Context
+    let parameters: Parameters?
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.allow(only: Key.self)
+        data = try values.decode([Row].self, forKey: .data)
+        context = try values.decode(Context.self, forKey: .context)
+        parameters = try values.decodeIfPresent(Parameters.self, forKey: .parameters)
+    }
+
+    func graph() throws -> ([GraphGraphicsSource.Node], [GraphGraphicsSource.Link], Network) {
+        guard !data.isEmpty else { throw Problem("a process has at least one way", at: "/data") }
+        let name = parameters?.direction ?? "right"
+        guard let direction = GraphDirection(rawValue: name), [.down, .right].contains(direction) else {
+            throw Problem("'\(name)' is not one of down, right", at: "/parameters/direction")
+        }
+        var network = Network(directed: true)
+        network.direction = direction
+        for (index, node) in context.nodes.enumerated() {
+            guard !node.lane.isEmpty else { throw Problem("a lane has a name", at: "/context/nodes/\(index)/lane") }
+            guard network.group.updateValue(node.lane, forKey: node.node) == nil else {
+                throw Problem("the step '\(node.node)' is there twice", at: "/context/nodes/\(index)/node")
+            }
+            network.shape[node.node] = node.shape
+        }
+        var ways: Set<[String]> = []
+        for (index, row) in data.enumerated() {
+            for (end, step) in [("source", row.source), ("target", row.target)] where network.group[step] == nil {
+                throw Problem("'\(step)' is not one of nodes", at: "/data/\(index)/\(end)")
+            }
+            guard ways.insert([row.source, row.target, row.label ?? ""]).inserted else {
+                throw Problem("the way from '\(row.source)' to '\(row.target)' is there twice", at: "/data/\(index)")
+            }
+        }
+        return (context.nodes.map { .init(id: $0.node, label: $0.label ?? $0.node, parent: nil) },
+                data.map { .init(source: $0.source, target: $0.target, label: $0.label ?? "") }, network)
+    }
+}
+
 // MARK: - Networks
 
 /// What a network declares besides its nodes and links.
 private struct Network: Sendable {
     var directed: Bool
     var center = ""
-    /// The group or level of each node.
+    /// The group, level or lane of each node.
     var group: [String: String] = [:]
     var levels: [String] = []
     var showLevels = false
@@ -689,15 +804,23 @@ private struct Network: Sendable {
     var size = (width: 0.0, height: 0.0)
     /// The least width and height of a box.
     var smallest = 0.0
+    /// The outline of each node that is no box.
+    var shape: [String: GraphNodeShape] = [:]
     /// The nodes with a cloud before their label.
     var clouds: Set<String> = []
 
     func scene(_ layout: GraphGraphicsSource.Layout, nodes: [GraphGraphicsSource.Node], links: [GraphGraphicsSource.Link],
                measure: (NodeID, String) throws -> MeasuredNode, text: (String) throws -> MeasuredLabel) throws -> GraphScene {
-        let clustered = layout == .clusteredNetwork
+        let clustered = layout == .clusteredNetwork || layout == .swimlaneProcess
         // Beside each other, levels are as wide as their boxes. So a box is at least as wide as the name above it.
         let wide = showLevels && (direction == .right || direction == .left)
         let boxes = try nodes.map { node in
+            if let shape = shape[node.id], shape != .box {
+                // The outline fits the text itself, not the box that would be around it.
+                let label = try text(node.label), size = shape.size(for: label.width, height: label.height)
+                return try MeasuredNode(id: .init(node.id), label: node.label, width: size.width, height: size.height,
+                                        group: group[node.id].map { .init($0) }, shape: shape)
+            }
             let box = try measure(.init(node.id), node.label)
             let name = wide ? try group[node.id].map { try text($0).width } ?? 0 : 0
             let cloud = clouds.contains(node.id)
@@ -716,6 +839,7 @@ private struct Network: Sendable {
             })
         switch layout {
         case .circularNetwork: return try CircularNetworkLayout().layout(graph)
+        case .swimlaneProcess: return try SwimlaneLayout().layout(graph)
         case .clusteredNetwork: return try ClusteredNetworkLayout().layout(graph)
         case .radialNetwork: return try RadialNetworkLayout().layout(RootedGraph(graph, root: .init(center)))
         case .rankedNetwork:
@@ -870,7 +994,7 @@ extension DiagramError {
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
-        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.3",
+        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.4",
         upstreamVersion: "1", package: "Swift-Graph-Graphics", fenceNames: ["graph"], fileExtensions: ["graph.json"],
         sourceFormat: .json, maximumSourceLength: GraphGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 
