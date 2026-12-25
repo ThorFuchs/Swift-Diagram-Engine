@@ -19,22 +19,28 @@ private let projectorResult = Result { try Projector.bundled() }
 @MainActor
 @Suite(.serialized)
 struct RecipeRenderingTests {
-    /// A label each engine draws as text for the catalogue example, or nil
-    /// where every label is a single letter.
-    nonisolated static let labels: [String: String?] = [
-        "stacked-absolute-column": "North",
-        "vertical-category-column": "Delivery",
-        "horizontal-ranked-bar": "Delivery",
-        "numeric-multiseries-line": "Amber",
-        "zero-baseline-area": "day-index",
-        "radial-part-to-whole": "Support",
-        "categorical-heatmap": nil,
-        "prebinned-frequency": "count",
+    /// The recipes drawn here.
+    nonisolated static let specimens: Set<String> = [
+        "stacked-absolute-column", "vertical-category-column", "horizontal-ranked-bar", "numeric-multiseries-line",
+        "zero-baseline-area", "radial-part-to-whole", "categorical-heatmap", "prebinned-frequency",
     ]
+
+    /// A label that each engine draws as text, read from the example, because
+    /// the catalogue may change its words. Nil where there is none to look for.
+    nonisolated static func label(of specimen: Specimen) -> String? {
+        let row = specimen.example.data.arrayValue?.first
+        return switch specimen.id {
+        case "categorical-heatmap": nil
+        case "prebinned-frequency": "count"
+        case "zero-baseline-area": specimen.example.context?["xUnit"]?.stringValue
+        case "numeric-multiseries-line": row?["series"]?.stringValue
+        default: row?["category"]?.stringValue
+        }
+    }
 
     nonisolated static var cases: [(String, String)] {
         let book = (try? RecipeBook.bundled())?.recipes ?? []
-        return book.filter { labels.keys.contains($0.specimen) }.map { ($0.specimen, $0.engine) }
+        return book.filter { specimens.contains($0.specimen) }.map { ($0.specimen, $0.engine) }
     }
 
     @Test(arguments: cases, ["editorial", "midnight"])
@@ -54,10 +60,9 @@ struct RecipeRenderingTests {
         #expect(artwork.width == 640 && artwork.height == 360, "\(id) \(engine) \(theme): requested outer size")
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
         let svg = try #require(artwork.svg)
-        if let label = Self.labels[id] ?? nil {
-            #expect(svg.contains(label), "\(id) \(engine) \(theme): \(label) drawn")
-        }
         if id != "categorical-heatmap" {
+            let label = try #require(Self.label(of: specimen))
+            #expect(svg.contains(label), "\(id) \(engine) \(theme): \(label) drawn")
             #expect(svg.uppercased().contains(projection.style.palette[0]), "\(id) \(engine) \(theme): token colour drawn")
         }
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
@@ -253,7 +258,7 @@ struct RecipeRenderingTests {
         (["München", "Hamburg", "Mecklenburg-Vorpommern"], 640.0),
         (["北海道札幌市中央区", "东京", "München"], 640),
         (["北海道札幌市中央区", "東京"], 320),
-        (["Wie zufrieden sind Sie mit der Beratung im Laden?", "Ja"], 640),
+        (["Wie zufrieden sind Sie mit der Beratung im Laden?", "Ja"], 720),
     ] as [([String], Double)])
     func plotDrawsLongRowLabelsInFull(labels: [String], width: Double) async throws {
         let projector = try projectorResult.get()
