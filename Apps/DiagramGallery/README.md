@@ -55,6 +55,11 @@ takes, so a change to the engine shows up here at once.
   that no engine draws stays in the list and says what is missing: the contract, a
   recipe, an engine or a release. New recipes, contracts and examples appear
   without a change to the app.
+- **What to Show.** The same types by what a reader wants to know, such as
+  *Share* (“What is the whole made of?”) or *Change*. A type can answer several
+  questions. The questions come from Swift-Diagram-Catalog, and so do the common
+  names that the search knows: “pie chart” finds the type the catalogue calls
+  something else, and the result says so.
 - **Your Data.** Starts from data instead of an example. Open a JSON file of
   rows (a `context.json` next to it comes along) or load the sample on request;
   nothing is filled in silently. The engine's `Projector.select` lists every

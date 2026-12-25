@@ -183,6 +183,19 @@ let bundled = Result { try Catalog.bundled() }
         #expect(catalog.specimen("no-such-type") == nil)
     }
 
+    /// Questions and common names are a second way to the same types.
+    @Test func typesAreFoundByQuestionAndCommonName() throws {
+        let catalogue = try DiagramCatalogue.bundled()
+        #expect(!catalog.questions.isEmpty && catalog.questions.map(\.id) == catalogue.questions.map(\.id))
+        for question in catalog.questions {
+            let found = catalog.selectors(answering: question.id)
+            #expect(!found.isEmpty && Set(found).count == found.count, "\(question.id)")
+            #expect(found.allSatisfy { catalog.questionsByType[$0]?.contains(question.id) == true })
+        }
+        #expect(catalog.selectors(answering: "no-such-question").isEmpty)
+        #expect(catalog.commonNames.values.contains { $0.contains { $0.localizedCaseInsensitiveContains("pie chart") } })
+    }
+
     @Test func everySpecimenResolvesToItsProfileAndModel() {
         for specimen in catalog.specimens {
             #expect(catalog.profile(specimen.selector) != nil, "\(specimen.id) → \(specimen.selector)")

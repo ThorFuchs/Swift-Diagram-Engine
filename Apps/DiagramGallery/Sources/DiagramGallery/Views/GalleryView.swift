@@ -18,7 +18,7 @@ public struct GalleryView: View {
         } detail: {
             DetailColumn(model: model)
         }
-        .searchable(text: $model.search, placement: .sidebar, prompt: "Search examples")
+        .searchable(text: $model.search, placement: .sidebar, prompt: "Search types and examples")
         .focusedSceneValue(\.galleryModel, model)
         .task { await GalleryRenderer.prewarm() }
     }
@@ -92,8 +92,16 @@ private struct Sidebar: View {
         }
     }
 
-    /// The models, each opening to its families.
-    private var types: some View {
+    /// The questions, then the models, each opening to its families.
+    @ViewBuilder private var types: some View {
+        Section("What to Show") {
+            ForEach(model.types.questions) { question in
+                Label(question.name, systemImage: question.symbol)
+                    .badge(question.types.count)
+                    .help(question.asks)
+                    .tag(SidebarItem.question(question.id))
+            }
+        }
         Section("Diagram Types") {
             ForEach(model.types.models) { entry in
                 DisclosureGroup(isExpanded: expansion(of: entry.id)) {
@@ -140,8 +148,11 @@ private struct ContentColumn: View {
                 if !types.isEmpty {
                     Section("Diagram Types") {
                         ForEach(types) { type in
-                            Button { model.show(type) } label: { TypeRow(model: model, type: type) }
-                                .buttonStyle(.plain)
+                            Button { model.show(type) } label: {
+                                TypeRow(model: model, type: type,
+                                        foundAs: type.commonName(matching: model.search.trimmingCharacters(in: .whitespaces)))
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -169,6 +180,8 @@ private struct ContentColumn: View {
                 DatasetCandidateList(model: model)
             case .model(let id):
                 TypeList(model: model, item: .model(id), title: model.types.model(id)?.name ?? id, showsExamples: false)
+            case .question(let id):
+                TypeList(model: model, item: .question(id), title: model.types.question(id)?.asks ?? id, showsExamples: false)
             case .family(let id):
                 TypeList(model: model, item: .family(id), title: model.types.family(id)?.name ?? id, showsExamples: true)
             case .styles:
@@ -204,6 +217,8 @@ private struct DetailColumn: View {
             DatasetDetail(model: model)
         case .model(let id):
             typeDetail(in: .model(id))
+        case .question(let id):
+            typeDetail(in: .question(id))
         case .family(let id):
             typeDetail(in: .family(id))
         case .styles:

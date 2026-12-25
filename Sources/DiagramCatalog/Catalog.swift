@@ -17,18 +17,30 @@ public struct Catalog: Sendable {
     /// The types that had another key in an earlier version, with their key of
     /// today. Every lookup of this type takes both.
     public var forwards: [ProfileSelector: ProfileSelector]
+    /// What someone may want to show, in the order to offer it. A model says
+    /// what the data is, a question what the diagram is for.
+    public var questions: [ReaderQuestion]
+    /// The questions that each type answers, its main one first.
+    public var questionsByType: [ProfileSelector: [ReaderQuestion.ID]]
+    /// What people call a type besides its own name, such as "pie chart".
+    public var commonNames: [ProfileSelector: [String]]
     /// Judging a selection asks for every type, so a lookup must not go through all specimens.
     private var index: SpecimenIndex
 
     public init(taxonomy: Taxonomy, engineScope: EngineScope, specimens: [Specimen],
                 realizations: [Realization] = [], examples: [CatalogExample] = [],
-                forwards: [ProfileSelector: ProfileSelector] = [:]) {
+                forwards: [ProfileSelector: ProfileSelector] = [:], questions: [ReaderQuestion] = [],
+                questionsByType: [ProfileSelector: [ReaderQuestion.ID]] = [:],
+                commonNames: [ProfileSelector: [String]] = [:]) {
         self.taxonomy = taxonomy
         self.engineScope = engineScope
         self.specimens = specimens
         self.realizations = realizations
         self.examples = examples
         self.forwards = forwards
+        self.questions = questions
+        self.questionsByType = questionsByType
+        self.commonNames = commonNames
         index = SpecimenIndex(specimens)
     }
 
@@ -43,7 +55,10 @@ public struct Catalog: Sendable {
             engineScope: decode(EngineScope.self, resource: "engines"),
             specimens: specimens(contracts: catalogue.contracts),
             realizations: realized.realizations, examples: realized.examples,
-            forwards: Dictionary(uniqueKeysWithValues: catalogue.forwards.map { (ProfileSelector($0), ProfileSelector($1.to)) })
+            forwards: Dictionary(uniqueKeysWithValues: catalogue.forwards.map { (ProfileSelector($0), ProfileSelector($1.to)) }),
+            questions: catalogue.questions.map { ReaderQuestion(id: $0.id, name: $0.name, asks: $0.asks) },
+            questionsByType: Dictionary(uniqueKeysWithValues: catalogue.questionsByType.map { (ProfileSelector($0), $1) }),
+            commonNames: Dictionary(uniqueKeysWithValues: catalogue.commonNames.map { (ProfileSelector($0), $1) })
         )
     }
 
@@ -95,6 +110,15 @@ public struct Catalog: Sendable {
     /// Profiles an engine may realize, by historical evidence or proposal.
     public func selectors(realizableBy engine: String) -> [ProfileSelector] {
         selectors.filter { profile($0)?.engines.contains(engine) == true }
+    }
+
+    // MARK: Questions and common names
+
+    /// The types of this catalogue that answer a question: first those whose
+    /// main question it is, then the others, each in the catalogue's order.
+    public func selectors(answering question: ReaderQuestion.ID) -> [ProfileSelector] {
+        let found = selectors.filter { questionsByType[$0]?.contains(question) == true }
+        return found.filter { questionsByType[$0]?.first == question } + found.filter { questionsByType[$0]?.first != question }
     }
 
     // MARK: Specimens

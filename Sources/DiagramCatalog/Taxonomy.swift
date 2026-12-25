@@ -36,6 +36,23 @@ public struct Family: Codable, Sendable, Identifiable {
     public var profiles: [Profile]
 }
 
+/// Something people want to show, such as a share or a change over time. It
+/// crosses the models: columns, a tree and areas can all show a share.
+public struct ReaderQuestion: Codable, Hashable, Sendable, Identifiable {
+    /// Such as `share`.
+    public var id: String
+    /// Such as "Share".
+    public var name: String
+    /// The question in full, such as "What is the whole made of?"
+    public var asks: String
+
+    public init(id: String, name: String, asks: String) {
+        self.id = id
+        self.name = name
+        self.asks = asks
+    }
+}
+
 public struct Profile: Codable, Sendable, Identifiable {
     public var id: String
     /// The id as words, such as `Grouped column`.

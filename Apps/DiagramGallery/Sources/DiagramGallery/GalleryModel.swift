@@ -15,6 +15,8 @@ public enum SidebarItem: Hashable, Sendable {
     case engine(GalleryEngine)
     /// A model of the classification, such as values by key, with all its types.
     case model(String)
+    /// Something people want to show, such as a share, with the types that answer it.
+    case question(String)
     /// A family, `model/family`, with its types and their examples.
     case family(String)
 }
@@ -33,7 +35,7 @@ public enum Entrance: String, CaseIterable, Identifiable, Hashable, Sendable {
     }
 }
 
-/// What the middle column selects below a model or family.
+/// What the middle column selects below a model, question or family.
 enum TypeSelection: Hashable, Sendable {
     /// A diagram type, by its `model/family/profile`.
     case type(String)
@@ -148,6 +150,7 @@ enum DrawingState: Sendable {
             switch selection {
             case .engine: entrance = .engines
             case .model(let id): entrance = .types; expandedModels.insert(id)
+            case .question: entrance = .types
             case .family(let id): entrance = .types; expandedModels.insert(String(id.prefix { $0 != "/" }))
             default: break
             }
@@ -157,7 +160,7 @@ enum DrawingState: Sendable {
     private(set) var entrance: Entrance = .engines
     /// The models whose families the sidebar shows.
     var expandedModels: Set<String> = []
-    /// The type or example shown in the detail column, per model and family.
+    /// The type or example shown in the detail column, per model, question and family.
     private var selectedType: [SidebarItem: TypeSelection] = [:]
     /// The example shown in the detail column, per engine.
     var selectedExample: [GalleryEngine: GalleryExample.ID] = [:]
@@ -247,7 +250,7 @@ enum DrawingState: Sendable {
         }
     }
 
-    /// Diagram types whose name, purpose or key contains the search text.
+    /// Diagram types whose name, common name, purpose or key contains the search text.
     var typeResults: [DiagramTypes.Kind] {
         let needle = search.trimmingCharacters(in: .whitespaces)
         return needle.isEmpty ? [] : types.search(needle)
@@ -277,12 +280,13 @@ enum DrawingState: Sendable {
     func families(of item: SidebarItem) -> [DiagramTypes.Family] {
         switch item {
         case .model(let id): types.model(id)?.families ?? []
+        case .question(let id): types.question(id)?.families ?? []
         case .family(let id): types.family(id).map { [$0] } ?? []
         default: []
         }
     }
 
-    /// What is shown below a model or family: the person's choice, or its first type.
+    /// What is shown below a model, question or family: the person's choice, or its first type.
     func typeSelection(in item: SidebarItem) -> TypeSelection? {
         selectedType[item] ?? families(of: item).first?.types.first.map { .type($0.id) }
     }
@@ -302,7 +306,7 @@ enum DrawingState: Sendable {
             } else {
                 selection = types.models.first.map { .model($0.id) }
             }
-        case (.engines, .some(.model)), (.engines, .some(.family)):
+        case (.engines, .some(.model)), (.engines, .some(.question)), (.engines, .some(.family)):
             let shown = selection.flatMap(typeSelection(in:))
             let example: GalleryExample? = switch shown {
             case .example(let id)?: catalogue.example(id: id)
