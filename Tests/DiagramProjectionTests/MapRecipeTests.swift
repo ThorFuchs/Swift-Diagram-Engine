@@ -120,6 +120,58 @@ import Testing
         }
     }
 
+    // MARK: Maps of Swift-Cartography
+
+    private let wgs84 = #""coordinateSystem":"WGS84""#
+
+    /// The package takes a grid as its values alone, from north-west to south-east.
+    @Test(arguments: ["geographic-grid-raster", "geographic-grid-contours"]) func aGridIsWrittenRowByRow(id: String) async throws {
+        let cells = (0..<4).flatMap { row in (0..<12).map { (column: $0, row: row) } }
+        // 5 and 48 have no common divisor, so this visits every cell once.
+        let rows = cells.indices.map { cells[$0 * 5 % cells.count] }.map { #"{"column":\#($0.column),"row":\#($0.row),"value":\#($0.row * 12 + $0.column)}"# }
+        let source = try await map(id, "cartography", data: "[\(rows.joined(separator: ","))]",
+                                   context: #"{\#(wgs84),"unit":"m","grid":{"west":0,"south":40,"east":24,"north":60}}"#)
+        #expect(source["data"]?["columns"]?.numberValue == 12 && source["data"]?["rows"]?.numberValue == 4)
+        #expect(source["data"]?["values"]?.arrayValue?.compactMap(\.numberValue) == (0..<48).map(Double.init))
+    }
+
+    @Test func cartographyArrowsPointWhereTheAirGoes() async throws {
+        let data = #"[{"lon":0,"lat":0,"direction":90,"magnitude":2},{"lon":1,"lat":0,"direction":270,"magnitude":4}]"#
+        for (convention, bearings) in [("towards", [90.0, 270]), ("from", [270, 90])] {
+            let source = try await map("geographic-vector-arrows", "cartography", data: data,
+                                       context: #"{\#(wgs84),"magnitudeUnit":"m/s","directionConvention":"\#(convention)"}"#)
+            #expect(source["data"]?["rows"]?.arrayValue?.compactMap { $0["direction"]?.numberValue } == bearings, "\(convention)")
+        }
+    }
+
+    /// A place inside the largest part of a region, also when the region is hollow or lies in parts.
+    @Test func aNameStandsInsideItsRegion() async throws {
+        let ring = #"[[0,0],[10,0],[10,10],[0,10],[0,0]]"#, hole = #"[[1,1],[1,9],[9,9],[9,1],[1,1]]"#, islet = #"[[20,0],[21,0],[21,1],[20,1],[20,0]]"#
+        let place = try await filtered(#"{"geometry":{"type":"MultiPolygon","coordinates":[[\#(islet)],[\#(ring),\#(hole)]]}}"#, "geo_inside")
+        let lon = try #require(place["lon"]?.numberValue), lat = try #require(place["lat"]?.numberValue)
+        #expect((0...10).contains(lon) && (0...10).contains(lat))
+        #expect(!((1...9).contains(lon) && (1...9).contains(lat)), "not in the hole")
+        // A crescent does not hold its own middle.
+        let bay = try await filtered(#"{"geometry":{"type":"Polygon","coordinates":[[[0,0],[10,0],[10,10],[9,10],[9,1],[1,1],[1,10],[0,10],[0,0]]]}}"#, "geo_inside")
+        let x = try #require(bay["lon"]?.numberValue), y = try #require(bay["lat"]?.numberValue)
+        #expect(x < 1 || x > 9 || y < 1)
+    }
+
+    /// The package measures in kilometres; other units and bare maps are drawn from places and circles.
+    @Test func distancesAreInTheUnitOfTheDocument() async throws {
+        let data = #"[{"label":"Oslo","lon":10.75,"lat":59.91}]"#
+        func drawing(_ unit: String, _ parameters: String = "{}", rings: String = #","rings":[500,1000]"#) async throws -> String {
+            let source = try await map("geographic-centered-distance-map", "cartography", data: data,
+                                       context: #"{\#(wgs84),"center":{"label":"Zurich","lon":8.54,"lat":47.37},"unit":"\#(unit)"\#(rings)}"#, parameters: parameters)
+            return try JSONFilter.encode(Projector.liquid(source))
+        }
+        #expect(try await drawing("km").contains("distanceRings"))
+        let miles = try await drawing("mi")
+        #expect(!miles.contains("distanceRings") && miles.contains("Oslo, 871 mi") && miles.contains("1,000 mi"))
+        #expect(try await drawing("km", #"{"showDistances":false}"#).contains("Oslo, ") == false)
+        #expect(try await drawing("km", rings: "").contains("Oslo, 1,402 km"))
+    }
+
     @Test func outlinesAndNamesAppearOnlyWhenAsked() async throws {
         let bare = try await map("geographic-point-map", context: #"{"coordinateSystem":"WGS84"}"#, parameters: #"{"showLabels":false}"#)
         #expect(marks(bare, "geo").isEmpty && marks(bare, "text").isEmpty)

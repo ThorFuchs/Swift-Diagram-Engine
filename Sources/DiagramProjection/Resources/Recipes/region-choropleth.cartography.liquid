@@ -1,0 +1,58 @@
+{%- comment -%}
+geography/choropleth/region-choropleth → Swift-Cartography. Each region in the colour of its value, with its name
+beside a dot inside it. Give the shapes themselves; the codes of countries are not looked up.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
+colours, whatever the theme.
+{%- endcomment -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign lon = frame.lon -%}
+{%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "subject": {"kind": "world"},
+{%- if parameters.projection == "orthographic" and world %}
+  "extent": {"kind": "hemisphere", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- elsif world %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ frame.west }}, "south": {{ frame.south }}, "east": {{ frame.east }}, "north": {{ frame.north }}, "longitudeMode": "{% if frame.crosses %}crossesAntimeridian{% else %}normal{% endif %}"}},
+{%- endif %}
+{%- case parameters.projection %}
+{%- when "orthographic" %}
+  "projection": {"kind": "orthographic", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- when "equirectangular" %}
+  "projection": {"kind": "equirectangular", "centralMeridian": {{ lon }}},
+{%- else %}
+  {%- if world %}
+  "projection": {"kind": "equalEarth", "centralMeridian": {{ lon }}},
+  {%- else %}
+  "projection": {"kind": "azimuthalEqualArea", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+  {%- endif %}
+{%- endcase %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}{% if parameters.showLabels %},
+    {"id": "names", "source": {"kind": "input", "id": "names"}, "portrayal": "point", "style": {"fill": "#2B2B2B", "marker": {"size": 1.5}}, "legend": {"mode": "hidden"}}{% endif %}
+  ],
+  "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}"},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
+  "data": {
+    "type": "choropleth",
+    "rows": [{% for row in data %}
+      {"region": {{ row.region | to_json }}, "value": {{ row.value }}, "geometry": {{ row.geometry | to_json }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ],
+    "legend": {% if parameters.showLegend %}{"unit": {{ context.unit | to_json }}}{% else %}{"mode": "hidden"}{% endif %}
+  },
+  "inputs": {
+    "names": [
+    {%- for row in data %}
+      {%- assign place = row | geo_inside %}
+      {"id": "name-{{ forloop.index0 }}", "geometry": {"type": "point", "coordinate": [{{ place.lon }}, {{ place.lat }}]}, "label": {{ row.region | to_json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+    ]
+  }
+}

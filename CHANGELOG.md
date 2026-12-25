@@ -34,6 +34,15 @@
   without a theme draw as before. A host with its own pictures registers
   `CompositionLookEngine.registrations(options:)` in place of the registrations of
   `CompositionDiagramEngine`, so that both looks get them.
+- **17 more types are drawn natively.** Swift-Cartography draws 13 maps from their
+  documents: regions by one or two values, density, hexagons, grids as cells or
+  contours, extents, Voronoi cells, valued routes, arrows, distances from a center,
+  spikes and proportional symbols. Swift-Composition-Graphics draws the typed and the
+  hierarchical table, Swift-Graph-Graphics the network topology and the process chain.
+  They come before the script engines, so a document without an engine takes them where
+  they run. `GraphGraphicsSource.Layout` has the new cases `networkTopology` and
+  `processChain`: a `switch` over all of them needs those.
+- Swift-Cartography from 0.5.0, also for the examples of the gallery.
 - Swift-Composition-Graphics from 0.5.0 and Swift-Temporal-Graphics from 0.4.0.
 - Swift-Graph-Graphics draws prepared, circular, force, clustered, radial and
   rank-constrained networks and work breakdowns from their documents.

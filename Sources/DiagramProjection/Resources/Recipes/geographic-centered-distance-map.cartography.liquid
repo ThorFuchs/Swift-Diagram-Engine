@@ -1,0 +1,70 @@
+{%- comment -%}
+geography/map/geographic-centered-distance-map → Swift-Cartography. The projection keeps distances from the centre.
+The package writes rings and distances in kilometres and beside every name. Where another unit or no distance is asked
+for, or the rings are left out, the recipe draws circles, places and names itself.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
+colours, whatever the theme.
+{%- endcomment -%}
+{%- assign places = data | geo_distances: context.center, context.unit -%}
+{%- if context.rings %}{% assign farthest = context.rings | last %}{% endif -%}
+{%- assign own = true -%}
+{%- if context.unit == "km" and parameters.showLabels and parameters.showDistances and farthest and farthest <= 18000 and context.rings.size <= 20 %}{% assign own = false %}{% endif -%}
+{%- assign far = places | map: "distance" | sort | last | at_least: 1 -%}
+{%- if farthest %}{% assign far = far | at_least: farthest %}{% endif -%}
+{%- assign far = far | times: 1.08 -%}
+{%- assign frame = context.center | geo_circle: far, context.unit | geo_frame -%}
+{
+  "schemaVersion": 1,
+  "subject": {"kind": "world"},
+{%- if own == false %}
+  "extent": {"kind": "fitData"},
+{%- elsif frame.wide %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ frame.west }}, "south": {{ frame.south }}, "east": {{ frame.east }}, "north": {{ frame.north }}, "longitudeMode": "{% if frame.crosses %}crossesAntimeridian{% else %}normal{% endif %}"}},
+{%- endif %}
+  "projection": {"kind": "azimuthalEquidistant", "center": [{{ context.center.lon }}, {{ context.center.lat }}]},
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}
+    {%- if own %}
+    {%- if farthest %},
+    {"id": "rings", "source": {"kind": "input", "id": "rings"}, "portrayal": "line", "style": {"stroke": "#B23A48", "strokeWidth": 0.9, "opacity": 0.8}, "legend": {"mode": "hidden"}},
+    {"id": "ring-names", "source": {"kind": "input", "id": "ring-names"}, "portrayal": "point", "style": {"fill": "#B23A48", "marker": {"size": 1}}, "legend": {"mode": "hidden"}}
+    {%- endif %},
+    {"id": "places", "source": {"kind": "input", "id": "places"}, "portrayal": "point", "style": {"fill": "#2B2B2B", "marker": {"size": 3}}, "legend": {"mode": "hidden"}},
+    {"id": "center", "source": {"kind": "input", "id": "center"}, "portrayal": "point", "style": {"fill": "#B23A48", "marker": {"size": 4.5}}, "legend": {"mode": "hidden"}}
+    {%- endif %}
+  ],
+  "labels": {"mode": "on"},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if frame.wide %}30{% else %}10{% endif %}, "latitudeStep": {% if frame.wide %}30{% else %}10{% endif %}}],
+  {%- if own %}
+  "inputs": {
+    {%- if farthest %}
+    "rings": [{% for ring in context.rings %}
+      {"id": "ring-{{ forloop.index0 }}", "geometry": {"type": "path", "edge": "greatCircle", "coordinates": {{ context.center | geo_circle: ring, context.unit | to_json }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ],
+    "ring-names": [{% for ring in context.rings %}
+      {%- assign circle = context.center | geo_circle: ring, context.unit %}
+      {"id": "ring-name-{{ forloop.index0 }}", "geometry": {"type": "point", "coordinate": {{ circle[0] | to_json }}}, "label": {{ ring | decimals | append: " " | append: context.unit | to_json }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ],
+    {%- endif %}
+    "places": [{% for place in places %}
+      {%- capture name %}{% if parameters.showLabels %}{{ place.label }}{% if parameters.showDistances %}, {% endif %}{% endif %}{% if parameters.showDistances %}{{ place.distance | round | decimals }} {{ context.unit }}{% endif %}{% endcapture %}
+      {"id": "place-{{ forloop.index0 }}", "geometry": {"type": "point", "coordinate": [{{ place.lon }}, {{ place.lat }}]}{% if name != "" %}, "label": {{ name | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ],
+    "center": [{"id": "center", "geometry": {"type": "point", "coordinate": [{{ context.center.lon }}, {{ context.center.lat }}]}, "label": {{ context.center.label | to_json }}}]
+  }
+  {%- else %}
+  "data": {
+    "type": "distanceRings",
+    "center": {"site": {{ context.center.label | to_json }}, "lon": {{ context.center.lon }}, "lat": {{ context.center.lat }}},
+    "rings": {{ context.rings | to_json }},
+    "rows": [{% for row in data %}
+      {"site": {{ row.label | to_json }}, "lon": {{ row.lon }}, "lat": {{ row.lat }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ]
+  }
+  {%- endif %}
+}

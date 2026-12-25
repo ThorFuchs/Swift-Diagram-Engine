@@ -1,0 +1,41 @@
+{%- comment -%}
+indexed-grids/indexed-table/typed-data-table → Swift-Composition-Graphics.
+Every column has its type, so numbers stand at the end of their column and a share is written as a percentage. A missing
+value and an empty text are a dash. The table is as high as its rows; at most 24 columns and 500 rows.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "table": {
+    "columns": [
+    {%- for column in context.columns %}
+      {%- assign at = forloop.index0 %}
+      {%- assign numeric = false %}
+      {%- if column.type == "number" or column.type == "percent" %}{% assign numeric = true %}{% endif %}
+      {%- assign digits = column.decimals %}
+      {%- if numeric and digits == nil %}
+        {%- comment %} The package would round to two digits, or a percentage to one. Without a count, a number keeps its own. {% endcomment %}
+        {%- assign most = 0 %}
+        {%- for row in data %}
+          {%- assign cell = row.cells[at] %}
+          {%- if cell != nil %}
+            {%- if column.type == "percent" %}{% assign cell = cell | times: 100.0 | round: 9 %}{% endif %}
+            {%- capture text %}{{ cell | decimals }}{% endcapture %}
+            {%- assign parts = text | split: "." %}
+            {%- if parts.size > 1 %}{% assign most = parts[1] | size | at_least: most %}{% endif %}
+          {%- endif %}
+        {%- endfor %}
+        {%- assign kept = 2 %}
+        {%- if column.type == "percent" %}{% assign kept = 1 %}{% endif %}
+        {%- if most > kept %}{% assign digits = most | at_most: 6 %}{% endif %}
+      {%- endif %}
+      {"key": "column-{{ at }}", "label": {{ column.name | to_json }}, "type": "{% case column.type %}{% when "flag" %}boolean{% else %}{{ column.type }}{% endcase %}"{% if numeric and digits != nil %}, "decimals": {{ digits }}{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+    ],
+    "rows": [
+    {%- for row in data %}
+      {{ "{" }}{% for column in context.columns %}{% assign cell = row.cells[forloop.index0] %}"column-{{ forloop.index0 }}": {% if cell == "" %}null{% else %}{{ cell | to_json }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+    ]
+  },
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 12}
+}

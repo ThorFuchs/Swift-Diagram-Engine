@@ -110,7 +110,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.5.0"),
         // The first version on the catalogue's 1.0.0.
         .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.5.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.2.0"),

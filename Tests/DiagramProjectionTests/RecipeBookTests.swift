@@ -146,7 +146,7 @@ private let shared = Result { try Projector.bundled() }
     /// Maps, drawn by Observable Plot; Cartography adds coasts and borders.
     /// Maps of Natural Earth's shapes; only a few parameters are the same.
     static let referenceRecipes: [String: [String]] = [
-        "geographic-centered-distance-map": ["plot"],
+        "geographic-centered-distance-map": ["cartography", "plot"],
         "geographic-graticule-map": ["cartography", "plot"],
         "geographic-land-outline": ["cartography"],
         "geographic-locator-inset": ["cartography"],
@@ -159,20 +159,20 @@ private let shared = Result { try Projector.bundled() }
     ]
 
     static let mapRecipes: [String: [String]] = [
-        "bivariate-region-choropleth": ["plot"],
-        "geographic-bounding-boxes": ["plot"],
-        "geographic-density-contours": ["plot"],
-        "geographic-grid-contours": ["plot"],
-        "geographic-grid-raster": ["plot"],
-        "geographic-hexbin": ["plot"],
+        "bivariate-region-choropleth": ["cartography", "plot"],
+        "geographic-bounding-boxes": ["cartography", "plot"],
+        "geographic-density-contours": ["cartography", "plot"],
+        "geographic-grid-contours": ["cartography", "plot"],
+        "geographic-grid-raster": ["cartography", "plot"],
+        "geographic-hexbin": ["cartography", "plot"],
         "geographic-point-map": ["cartography", "plot"],
         "geographic-route-line": ["cartography", "plot"],
-        "geographic-spike-map": ["plot"],
-        "geographic-valued-route": ["plot"],
-        "geographic-vector-arrows": ["plot"],
-        "projected-voronoi-map": ["plot"],
-        "proportional-symbol-map": ["plot"],
-        "region-choropleth": ["plot"],
+        "geographic-spike-map": ["cartography", "plot"],
+        "geographic-valued-route": ["cartography", "plot"],
+        "geographic-vector-arrows": ["cartography", "plot"],
+        "projected-voronoi-map": ["cartography", "plot"],
+        "proportional-symbol-map": ["cartography", "plot"],
+        "region-choropleth": ["cartography", "plot"],
     ]
 
     /// Observations, samples, sets, flows, gauges, tables and plans.
@@ -204,13 +204,13 @@ private let shared = Result { try Projector.bundled() }
         "chord-flow": ["echarts"],
         "concentric-progress-rings": ["echarts"],
         "consistent-hash-ring": ["echarts"],
-        "hierarchical-index-table": ["plot"],
+        "hierarchical-index-table": ["composition-graphics", "plot"],
         "liquid-fill-gauge": ["antv-g2"],
         "planar-region-map": ["plot"],
         "proportional-tile-composition": ["echarts"],
         "radial-hierarchy": ["echarts"],
         "regression-with-marginals": ["plot"],
-        "typed-data-table": ["plot"],
+        "typed-data-table": ["composition-graphics", "plot"],
         "weighted-packed-containment": ["plot"],
         "weighted-schematic-routes": ["plot"],
     ]

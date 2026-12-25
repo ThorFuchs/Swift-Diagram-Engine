@@ -128,8 +128,10 @@ graphs/network/circular-network	graph-graphics
 graphs/network/clustered-network	graph-graphics
 graphs/network/force-network	graph-graphics
 graphs/network/directed-network	graph-graphics
+graphs/network/network-topology	graph-graphics
 graphs/network/radial-network	graph-graphics
 graphs/network/rank-constrained-network	graph-graphics
+graphs/workflow/process-chain	graph-graphics
 trees/mindmap/mindmap	graph-graphics
 trees/tree/indented-tree	graph-graphics
 trees/tree/radial-node-tree	graph-graphics

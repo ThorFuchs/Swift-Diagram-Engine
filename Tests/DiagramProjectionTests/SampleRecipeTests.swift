@@ -30,7 +30,9 @@ import Testing
         let derived: Set = ["raincloud-distribution", "scatterplot-matrix", "frequency-sequence-logo", "prepared-parallel-sets", "upset-intersections", "prepared-sankey",
                             "bounded-value-gauge", "chord-flow", "concentric-progress-rings", "consistent-hash-ring", "hierarchical-index-table", "liquid-fill-gauge",
                             "planar-region-map", "proportional-tile-composition", "radial-hierarchy", "weighted-packed-containment", "weighted-schematic-routes"]
-        for (id, engines) in RecipeBookTests.sampleRecipes {
+        for (id, all) in RecipeBookTests.sampleRecipes {
+            // A table of Swift-Composition-Graphics takes its look from the request, not from its source.
+            let engines = all.filter { $0 != "composition-graphics" }
             let light = try await plot(id, engine: engines[0])
             #expect(try await light != plot(id, theme: "midnight", engine: engines[0]), "\(id)")
             if derived.contains(id) { continue }
@@ -47,6 +49,36 @@ import Testing
                 #expect(try await plot(id, engine: engines[0]) != plot(id, parameters: #"{"\#(name)":\#(!standard)}"#, engine: engines[0]), "\(id) \(name)")
             }
         }
+    }
+
+    // MARK: Tables
+
+    @Test func aTableKeepsTheDigitsOfItsNumbers() async throws {
+        let columns = #"{"columns":[{"name":"Same","type":"text"},{"name":"Same ","type":"number"},{"name":"Share","type":"percent"},{"name":"Fixed","type":"number","decimals":0},{"name":"Yes","type":"flag"}]}"#
+        let source = try await plot("typed-data-table", data: #"[{"cells":["a \"b\"",1.2345,0.12345,1.5,true]},{"cells":["",2,null,2,false]}]"#, context: columns, engine: "composition-graphics")
+        let table = try #require(source["table"])
+        #expect(table["columns"]?.arrayValue?.map { $0["type"]?.stringValue } == ["text", "number", "percent", "number", "boolean"])
+        #expect(table["columns"]?.arrayValue?.map { $0["decimals"]?.numberValue } == [nil, 4, 3, 0, nil])
+        let rows = try #require(table["rows"]?.arrayValue)
+        #expect(rows[0]["column-0"]?.stringValue == #"a "b""# && rows[0]["column-1"]?.numberValue == 1.2345 && rows[0]["column-4"]?.boolValue == true)
+        #expect(rows[1]["column-0"] == .null && rows[1]["column-2"] == .null, "an empty text is a dash too")
+    }
+
+    /// Columns and rows of a group stand together, wherever their data is.
+    @Test func aHierarchicalTableGathersItsGroups() async throws {
+        let data = """
+            [{"rowGroup":"N","row":"x","columnGroup":"1","column":"a","value":1},{"rowGroup":"S","row":"x","columnGroup":"2","column":"a","value":2},
+             {"rowGroup":"N","row":"y","columnGroup":"1","column":"b","value":3},{"rowGroup":"N","row":"x","columnGroup":"2","column":"a","value":4.125}]
+            """
+        let table = try #require(try await plot("hierarchical-index-table", data: data, context: #"{"unit":"kg"}"#, engine: "composition-graphics")["table"])
+        let columns = try #require(table["columns"]?.arrayValue)
+        #expect(columns.dropFirst(2).map { [$0["group"]?.arrayValue?.first?.stringValue, $0["label"]?.stringValue] } == [["1", "a"], ["1", "b"], ["2", "a"]])
+        #expect(columns.allSatisfy { $0["label"]?.stringValue?.isEmpty == false }, "the package refuses a column without a heading")
+        #expect(columns[2]["decimals"]?.numberValue == 3 && table["note"]?.stringValue == "kg")
+        #expect(try table["rows"] == JSONValue(json: """
+            [{"group":"N","row":"x","0-0":1,"0-1":null,"1-0":4.125},{"group":"N","row":"y","0-0":null,"0-1":3,"1-0":null},
+             {"group":"S","row":"x","0-0":null,"0-1":null,"1-0":2}]
+            """))
     }
 
     /// A picture travels in the document, so no drawing loads anything.

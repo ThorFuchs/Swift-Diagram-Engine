@@ -290,6 +290,8 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   renames the packs to `natural-earth-v5.1.2-{standard-50m,detail-10m}-r2`
   (part of `engineVersion`, so cached maps miss once) and draws highlighted
   features in front within their own layer instead of on top of all layers.
+  Since 0.5.0 a request can carry data for regions, grids, points, routes and
+  arrows, and the recipes `*.cartography.liquid` write it from a document.
 
 - Swift-Chart-Graphics 0.1.0 and Swift-Graph-Graphics 0.1.0 are linked and
   registered on macOS and iOS. Their cores also build on Linux, where sources

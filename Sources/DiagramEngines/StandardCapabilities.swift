@@ -53,7 +53,8 @@ extension DiagramRegistry {
                 language: language("composition"), displayName: "Composition request",
                 package: "Swift-Composition-Graphics", platforms: apple, outputs: [.pdf, .svg],
                 supportsDarkAppearance: true, sourceFormat: .json,
-                limitations: ["Pictures come from the host; the standard registration has none."]),
+                limitations: ["Pictures come from the host; the standard registration has none.",
+                              "A table is as high as its rows; at most 24 columns and 500 rows."]),
             BackendCapability(
                 language: language("temporal"), displayName: "Temporal graphics", package: "Swift-Temporal-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
@@ -81,6 +82,7 @@ extension DiagramRegistry {
                 limitations: ["Natural Earth 1:50m is bundled (about 7.5 MiB); 1:10m needs registrations(pack:) with CartographyDetail.",
                               "Themes come from the document (reference, politicalAtlas); the request's style is not applied and there is no dark drawing.",
                               "The document's frame wins over the request's chart size; without either the map is 800 x 500 pt.",
+                              "No Mercator projection, and the opacity of proportional symbols and spikes is fixed.",
                               "Sources up to 256 KiB, author inputs included."]),
             BackendCapability(
                 language: language("swift-charts"), displayName: "Swift Charts", package: "Swift-Chart-Graphics",
@@ -93,8 +95,9 @@ extension DiagramRegistry {
             BackendCapability(
                 language: language("graph"), displayName: "Graph Graphics", package: "Swift-Graph-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
-                limitations: ["Draws indented, tidy and radial trees and mind maps; no networks yet.",
-                              "The drawing is as large as the tree; the request's chart size is not used.",
+                limitations: ["Every node is a box, and a label has one line: the owner of a step stands behind it.",
+                              "No control flow: its steps differ by shape.",
+                              "The drawing is as large as its content; the request's chart size is not used.",
                               "A font the system doesn't have is replaced by the system font."]),
         ]
     }

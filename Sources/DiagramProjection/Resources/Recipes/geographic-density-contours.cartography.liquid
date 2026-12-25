@@ -1,0 +1,49 @@
+{%- comment -%}
+geography/geo-density/geographic-density-contours → Swift-Cartography. The density is a share of its peak in the drawing.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
+colours, whatever the theme.
+{%- endcomment -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign lon = frame.lon -%}
+{%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "subject": {"kind": "world"},
+{%- if parameters.projection == "orthographic" and world %}
+  "extent": {"kind": "hemisphere", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- elsif world %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ frame.west }}, "south": {{ frame.south }}, "east": {{ frame.east }}, "north": {{ frame.north }}, "longitudeMode": "{% if frame.crosses %}crossesAntimeridian{% else %}normal{% endif %}"}},
+{%- endif %}
+{%- case parameters.projection %}
+{%- when "orthographic" %}
+  "projection": {"kind": "orthographic", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- when "equirectangular" %}
+  "projection": {"kind": "equirectangular", "centralMeridian": {{ lon }}},
+{%- else %}
+  {%- if world %}
+  "projection": {"kind": "equalEarth", "centralMeridian": {{ lon }}},
+  {%- else %}
+  "projection": {"kind": "azimuthalEqualArea", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+  {%- endif %}
+{%- endcase %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}
+  ],
+  "labels": {"mode": "off"},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
+  "data": {
+    "type": "densityContours",
+    "bandwidth": {{ parameters.bandwidth }},
+    "rows": [{% for row in data %}
+      {"lon": {{ row.lon }}, "lat": {{ row.lat }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ],
+    "legend": {"title": {{ context.unit | append: ", share of the peak" | to_json }}}
+  }
+}
