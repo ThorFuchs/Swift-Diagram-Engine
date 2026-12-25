@@ -46,7 +46,7 @@ SOURCES = {
     "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.6.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.1.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.5.0"},
-    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "0.5.0"},
+    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "0.6.0"},
 }
 
 FAMILY_SYMBOLS = {

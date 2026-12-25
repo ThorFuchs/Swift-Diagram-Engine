@@ -1,38 +1,38 @@
 {
  "selector": "trees/hierarchy-layout/radial-hierarchy",
  "context": {
-  "unit": "books lent"
+  "unit": "loans"
  },
  "data": [
   {
-   "node": "Fiction"
+   "node": "Stories"
   },
   {
    "node": "Crime",
-   "parent": "Fiction",
+   "parent": "Stories",
    "value": 34
   },
   {
-   "node": "Fantasy",
-   "parent": "Fiction",
+   "node": "Love",
+   "parent": "Stories",
    "value": 28
   },
   {
-   "node": "Poetry",
-   "parent": "Fiction",
-   "value": 9
+   "node": "Poems",
+   "parent": "Stories",
+   "value": 16
   },
   {
-   "node": "Knowledge"
+   "node": "Facts"
   },
   {
    "node": "History",
-   "parent": "Knowledge",
+   "parent": "Facts",
    "value": 22
   },
   {
    "node": "Nature",
-   "parent": "Knowledge"
+   "parent": "Facts"
   },
   {
    "node": "Birds",
@@ -45,16 +45,16 @@
    "value": 11
   },
   {
-   "node": "Children"
+   "node": "Kids"
   },
   {
-   "node": "Picture books",
-   "parent": "Children",
+   "node": "Tales",
+   "parent": "Kids",
    "value": 26
   },
   {
    "node": "Comics",
-   "parent": "Children",
+   "parent": "Kids",
    "value": 17
   }
  ],
