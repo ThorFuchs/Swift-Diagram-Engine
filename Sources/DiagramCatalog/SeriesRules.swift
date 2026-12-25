@@ -7,7 +7,7 @@ extension SemanticRules {
     static func seriesFindings(_ id: String, rows: [JSONValue], context: JSONValue?, parameters: JSONValue?,
                                qualifications: DataQualifications) -> [SemanticDiagnostic]? {
         lineFindings(id, rows: rows, context: context, qualifications: qualifications)
-            ?? sequenceFindings(id, rows: rows, context: context)
+            ?? sequenceFindings(id, rows: rows, context: context, parameters: parameters)
             ?? distributionFindings(id, rows: rows, context: context, parameters: parameters)
     }
 
@@ -119,7 +119,7 @@ extension SemanticRules {
 
     // MARK: Sequences and time
 
-    private static func sequenceFindings(_ id: String, rows: [JSONValue], context: JSONValue?) -> [SemanticDiagnostic]? {
+    private static func sequenceFindings(_ id: String, rows: [JSONValue], context: JSONValue?, parameters: JSONValue?) -> [SemanticDiagnostic]? {
         switch id {
         case "connected-scatter":
             return once(rows, by: ["order"])
@@ -143,7 +143,7 @@ extension SemanticRules {
         case "interval-timeline":
             return spans(rows).found
         case "temporal-period-column":
-            return periods(rows)
+            return periods(rows) + (parameters?["mirrored"]?.boolValue == true ? mirrored(rows) : [])
         case "period-column-with-line":
             return once(rows, by: ["period"]) + covers(rows, "period", context, "periodOrder") + rates(rows)
         case "dated-event-timeline":
@@ -257,6 +257,15 @@ extension SemanticRules {
         return read.found + zip(sorted, sorted.dropFirst()).compactMap { one, other in
             guard other.start < one.end else { return nil }
             return chartFinding(.contradiction, "data[\(other.index)].start", related: ["data[\(one.index)].end"], "The period starts before the one of data[\(one.index)] ends.", "Correct the days, or join the two periods.")
+        }
+    }
+
+    /// A mirrored column reaches as far below zero as above it, so a value below zero would look like one above.
+    private static func mirrored(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        rows.enumerated().compactMap { index, row in
+            guard let value = row["value"]?.numberValue, value < 0 else { return nil }
+            return chartFinding(.contradiction, "data[\(index)].value", related: ["parameters.mirrored"], "\(format(value)) is below zero, and a mirrored column can't show that.",
+                                "Turn mirrored off, or give amounts from zero up.")
         }
     }
 

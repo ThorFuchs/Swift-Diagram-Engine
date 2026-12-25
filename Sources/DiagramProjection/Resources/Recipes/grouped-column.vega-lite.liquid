@@ -1,7 +1,9 @@
 {%- comment -%}
 keyed-measures/bar/grouped-column → Vega-Lite 5.
-Bars per segment side by side within each category, zero baseline, declared orders.
+Bars per segment side by side within each category, zero baseline, declared orders. The bars run up, or to the right with the first category on top.
 {%- endcomment -%}
+{%- assign horizontal = false -%}
+{%- if parameters.orientation == "horizontal" -%}{%- assign horizontal = true -%}{%- endif -%}
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "width": {{ parameters.width }},
@@ -11,10 +13,10 @@ Bars per segment side by side within each category, zero baseline, declared orde
   "data": {"values": {{ data | to_json }}},
   "mark": {"type": "bar"},
   "encoding": {
-    "x": {"field": "category", "type": "nominal", "sort": {{ context.categoryOrder | to_json }}, "title": null,
-          "axis": {"labelAngle": 0}},
-    "xOffset": {"field": "segment", "type": "nominal", "sort": {{ context.segmentOrder | to_json }}},
-    "y": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
+    "{% if horizontal %}y{% else %}x{% endif %}": {"field": "category", "type": "nominal", "sort": {{ context.categoryOrder | to_json }}, "title": null,
+          "axis": {"labelAngle": 0{% if horizontal %}, "labelLimit": {{ parameters.width | times: 0.4 }}{% endif %}}},
+    "{% if horizontal %}yOffset{% else %}xOffset{% endif %}": {"field": "segment", "type": "nominal", "sort": {{ context.segmentOrder | to_json }}},
+    "{% if horizontal %}x{% else %}y{% endif %}": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
           "scale": {"zero": true}, "axis": {"grid": {{ parameters.grid }}}},
     "color": {"field": "segment", "type": "nominal",
               "scale": {"domain": {{ context.segmentOrder | to_json }}, "range": {{ style.palette | to_json }}},

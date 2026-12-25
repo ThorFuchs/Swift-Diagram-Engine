@@ -170,6 +170,16 @@ import Testing
         ("rectangular-binned-bubble", #"[{"x":0,"y":0,"count":1},{"x":1.5,"y":1,"count":1}]"#, #"{"binWidthX":1,"binWidthY":1,"countUnit":"n","xUnit":"m","yUnit":"m"}"#, [.contradiction]),
     ]
 
+    /// Mirrored columns can't show an amount below zero; plain ones can.
+    @Test func mirroredColumnsStartAtZero() throws {
+        let catalog = try Catalog.bundled(), specimen = try #require(catalog.specimen("temporal-period-column"))
+        let data = try JSONValue(json: #"[{"start":"2026-01-01","end":"2026-02-01","value":0},{"start":"2026-02-01","end":"2026-03-01","value":-2}]"#)
+        for (mirrored, paths) in [(true, ["data[1].value"]), (false, [])] {
+            let findings = try catalog.checkSemantics(data: data, context: specimen.example.context, parameters: JSONValue(json: #"{"mirrored":\#(mirrored)}"#), for: specimen).diagnostics
+            #expect(findings.map(\.path) == paths, "\(findings)")
+        }
+    }
+
     static let all: [Case] = [comparisons, series, distributions, structures].flatMap(\.self)
 
     @Test(arguments: all)

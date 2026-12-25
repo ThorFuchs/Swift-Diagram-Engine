@@ -247,6 +247,20 @@ private let shared = Result { try Projector.bundled() }
         return (projection, try JSONValue(json: projection.request.source))
     }
 
+    /// Horizontal bars swap the axes and nothing else; the first category is on top.
+    @Test func groupedBarsRunHorizontally() async throws {
+        let across: [String: JSONValue] = ["orientation": .string("horizontal")]
+        let vega = [try await project("grouped-column", "vega-lite").1["encoding"], try await project("grouped-column", "vega-lite", parameters: across).1["encoding"]]
+        #expect(vega[0]?["y"] == vega[1]?["x"] && vega[0]?["xOffset"] == vega[1]?["yOffset"])
+        #expect(vega[1]?["y"]?["field"]?.stringValue == "category" && vega[1]?["xOffset"] == nil)
+        let plot = [try await project("grouped-column", "plot").1, try await project("grouped-column", "plot", parameters: across).1]
+        #expect(plot[0]["y"] == plot[1]["x"] && plot[0]["x"] == plot[1]["y"] && plot[0]["fx"]?["domain"] == plot[1]["fy"]?["domain"])
+        #expect(plot[1]["marks"]?.arrayValue?.compactMap { $0["mark"]?.stringValue } == ["barX", "ruleX"])
+        let echarts = [try await project("grouped-column", "echarts").1, try await project("grouped-column", "echarts", parameters: across).1]
+        #expect(echarts[0]["series"] == echarts[1]["series"] && echarts[0]["xAxis"]?["data"] == echarts[1]["yAxis"]?["data"])
+        #expect(echarts[1]["yAxis"]?["inverse"]?.boolValue == true && echarts[1]["xAxis"]?["type"]?.stringValue == "value")
+    }
+
     @Test func theBookIsReadFromTheRecipesFolder() throws {
         let book = try RecipeBook.bundled()
         var expected = Self.recipes.merging(Self.typographyRecipes) { $1 }.merging(Self.graphRecipes) { $1 }.merging(Self.mapRecipes) { $1 }.merging(Self.referenceRecipes) { $1 }.merging(Self.sampleRecipes) { $1 }.merging(Self.assessmentRecipes) { $1 }
