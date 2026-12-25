@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — 2026-12-25
 
 - **Three new types** of Swift-Diagram-Catalog 1.2:
   - `indexed-series/bar/period-column-with-line`: an amount per period as columns and a
@@ -22,8 +22,10 @@
 - **Kanban boards, swimlanes, Gantt charts and user journeys are drawn natively.** Swift-Composition-Graphics
   draws the board, the chart and the journey from the rows of a document, Swift-Graph-Graphics the lanes.
   They come before Mermaid and PlantUML. `GraphGraphicsSource.Layout` has the new case `swimlaneProcess`.
-- Swift-Cartography from 0.5.0, also for the examples of the gallery.
-- Swift-Composition-Graphics from 0.6.0 and Swift-Graph-Graphics from 0.3.0.
+- Own tokens reach calendars and clocks as document style. Before, a theme with a
+  similar name was written into the document and won over them.
+- Swift-Diagram-Catalog from 1.2.0, Swift-Cartography from 0.5.0, also for the examples of
+  the gallery, Swift-Composition-Graphics from 0.6.0 and Swift-Graph-Graphics from 0.3.0.
 - Recipes have the filter `event_layout`, which places events and their labels on a time axis.
 - **Types by question and common name.** `Catalog.questions` lists what a reader may want
   to show, such as a share or a change, `Catalog.selectors(answering:)` the types for it,
