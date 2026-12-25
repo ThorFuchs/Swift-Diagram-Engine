@@ -204,6 +204,28 @@ struct NativeGraphicsTests {
         #expect(down.nodes.map(\.value.label).contains("Order · Shop") && right.nodes.map(\.value.label).contains("Order"))
     }
 
+    /// Lanes follow the order of the steps, and the outline of a step shows its role.
+    @Test func aProcessStaysInItsLanes() throws {
+        func source(_ parameters: String) throws -> GraphGraphicsSource {
+            try graph("""
+                {"selector": "graphs/workflow/swimlane-process", "parameters": {\(parameters)},
+                 "data": [{"source": "a", "target": "b"}, {"source": "b", "target": "c", "label": "no"}, {"source": "b", "target": "d", "label": "yes"}, {"source": "c", "target": "a"}],
+                 "context": {"nodes": [{"node": "a", "lane": "Guest", "label": "Ask"}, {"node": "b", "lane": "Host", "kind": "decision"},
+                                       {"node": "c", "lane": "Guest", "kind": "data"}, {"node": "d", "lane": "Host", "kind": "end"}]}}
+                """)
+        }
+        for (parameters, right) in [("", true), (#""direction": "down""#, false)] {
+            let scene = try source(parameters).scene(measure: Self.measure)
+            #expect(scene.nodes.map(\.value.label) == ["Ask", "b", "c", "d"] && scene.nodes.map(\.value.shape) == [.box, .diamond, .parallelogram, .capsule])
+            #expect(scene.edges.count == 4 && scene.edges.allSatisfy { $0.arrows == .forward } && scene.diagnostics.isEmpty)
+            let guest = try #require(scene.groups.first { $0.id.rawValue == "Guest" }?.frame), host = try #require(scene.groups.first { $0.id.rawValue == "Host" }?.frame)
+            #expect(right ? guest.maxY <= host.y : guest.maxX <= host.x)
+            for (node, lane) in zip(scene.nodes, [guest, host, guest, host]) {
+                #expect(node.frame.x >= lane.x && node.frame.maxX <= lane.maxX && node.frame.y >= lane.y && node.frame.maxY <= lane.maxY)
+            }
+        }
+    }
+
     /// The same tree as parents and as paths, in every layout.
     @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree))
     func readsParentsAndPaths(layout: GraphGraphicsSource.Layout) throws {
@@ -258,6 +280,14 @@ struct NativeGraphicsTests {
         (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "z"}, {"step": "a", "after": ["b"]}, {"step": "b", "after": ["a"]}]}"#, "waits for itself"),
         (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}], "parameters": {"direction": "left"}}"#, "/parameters/direction"),
         (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}], "context": {"unit": "h"}}"#, "'unit'"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "b"}]}"#, "'context'"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [], "context": {"nodes": []}}"#, "/data"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "b"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/data/0/target"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}, {"node": "a", "lane": "M"}]}}"#, "twice"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}, {"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/data/1"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": ""}]}}"#, "/context/nodes/0/lane"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L", "kind": "loop"}]}}"#, "/context/nodes/0/kind"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}, "parameters": {"direction": "up"}}"#, "/parameters/direction"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1}]}"#, "y2"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1, "y2": 1}, {"source": "a", "target": "c", "x1": 5, "y1": 0, "x2": 2, "y2": 2}]}"#, "two positions"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 0, "y2": 0}]}"#, "overlap"),

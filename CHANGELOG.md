@@ -42,8 +42,11 @@
   They come before the script engines, so a document without an engine takes them where
   they run. `GraphGraphicsSource.Layout` has the new cases `networkTopology` and
   `processChain`: a `switch` over all of them needs those.
+- **Kanban boards, swimlanes, Gantt charts and user journeys are drawn natively.** Swift-Composition-Graphics
+  draws the board, the chart and the journey from the rows of a document, Swift-Graph-Graphics the lanes.
+  They come before Mermaid and PlantUML. `GraphGraphicsSource.Layout` has the new case `swimlaneProcess`.
 - Swift-Cartography from 0.5.0, also for the examples of the gallery.
-- Swift-Composition-Graphics from 0.5.0 and Swift-Temporal-Graphics from 0.4.0.
+- Swift-Composition-Graphics from 0.6.0, Swift-Graph-Graphics from 0.3.0 and Swift-Temporal-Graphics from 0.4.0.
 - Swift-Graph-Graphics draws prepared, circular, force, clustered, radial and
   rank-constrained networks and work breakdowns from their documents.
   `GraphGraphicsSource` has `links`, and its `Layout` has seven new cases: a

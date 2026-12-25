@@ -49,6 +49,21 @@ import Testing
         ])
     }
 
+    /// The rows of the catalogue are the cards, tasks and steps of the package, with every field and nothing else.
+    @Test(arguments: [("kanban-workflow", "kanban", "cards"), ("gantt-task-schedule", "gantt", "tasks"), ("user-journey", "journey", "steps")])
+    func aBoardAPlanAndAJourneyKeepTheirRows(id: String, block: String, rows: String) async throws {
+        let example = try #require(projector.catalog.specimen(id)?.example)
+        let document = try JSONValue(json: try await source(id, "composition-graphics").joined(separator: "\n"))
+        #expect(document[block]?[rows] == example.data)
+        #expect(document[block]?["columns"] == example.context?["columns"])
+        #expect(document["frame"]?["width"]?.numberValue == ["kanban": 780, "gantt": 760, "journey": 624][block])
+        let quoted = #"[{"column": "a \"b\"", "card": "{{ x }} \\ é"}]"#
+        if id == "kanban-workflow" {
+            let board = try JSONValue(json: try await source(id, "composition-graphics", data: quoted, context: "{}").joined(separator: "\n"))[block]
+            #expect(try board?[rows] == JSONValue(json: quoted) && board?["columns"] == nil)
+        }
+    }
+
     /// Without the field `first`, Liquid would write the row's first pair.
     @Test func anOpenMatchHasNoSides() async throws {
         let lines = try await source("tournament-bracket", "graphviz", data: #"[{"match": "Final"}, {"match": "Semi", "second": "B", "next": "Final"}]"#, context: "{}")
