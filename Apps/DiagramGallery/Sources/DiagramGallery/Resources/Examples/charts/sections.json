@@ -539,6 +539,15 @@
           ]
         },
         {
+          "file": "multivariate-observations/image-scatter.chart.json",
+          "title": "Image scatter",
+          "summary": "Place things that readers recognise between two quantities.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "multivariate-observations/polar-position-scatter.chart.json",
           "title": "Polar position scatter",
           "summary": "Show observations by direction and distance from a centre.",

@@ -2,24 +2,39 @@
  "selector": "keyed-measures/bar/vertical-category-column",
  "context": {
   "categoryOrder": [
-   "Research",
-   "Design",
-   "Delivery"
+   "North",
+   "South",
+   "East",
+   "West",
+   "Islands",
+   "Abroad"
   ],
-  "unit": "count"
+  "unit": "million euros"
  },
  "data": [
   {
-   "category": "Research",
-   "value": 27
+   "category": "North",
+   "value": 23.3
   },
   {
-   "category": "Design",
-   "value": 18
+   "category": "South",
+   "value": 28.2
   },
   {
-   "category": "Delivery",
-   "value": 34
+   "category": "East",
+   "value": 13.6
+  },
+  {
+   "category": "West",
+   "value": 24.7
+  },
+  {
+   "category": "Islands",
+   "value": 6.1
+  },
+  {
+   "category": "Abroad",
+   "value": 17.9
   }
  ],
  "parameters": {

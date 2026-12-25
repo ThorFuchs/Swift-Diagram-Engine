@@ -295,8 +295,8 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   registered on macOS and iOS. Their cores also build on Linux, where sources
   are read and planned but not drawn. Swift-Chart-Graphics takes exactly
   Swift-Styles 0.1.1, so a host can't use a newer one until it allows that.
-  - `swift-charts` (`*.chart.json`) draws 133 of the 134 qualified charts on
-    macOS and iOS; the adapter takes no images, so the image scatter is left out.
+  - `swift-charts` (`*.chart.json`) draws all 130 charts of the package on
+    macOS and iOS. Pictures of the image scatter come from its context.
     The source is `{selector, data, context, parameters, theme}` in the form of
     the catalogue's contracts; unknown fields are an error. PDF only.
     `theme` is `standard`, `editorial` or `midnight`; the request's style is not

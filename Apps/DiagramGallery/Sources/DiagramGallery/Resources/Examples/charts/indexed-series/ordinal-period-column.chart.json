@@ -1,26 +1,51 @@
 {
  "selector": "indexed-series/bar/ordinal-period-column",
  "context": {
-  "periodMeaning": "calendar month",
+  "periodMeaning": "quarters",
   "periodOrder": [
-   "Jan",
-   "Feb",
-   "Mar"
+   "Q1 23",
+   "Q2 23",
+   "Q3 23",
+   "Q4 23",
+   "Q1 24",
+   "Q2 24",
+   "Q3 24",
+   "Q4 24"
   ],
-  "unit": "cups sold, in 1,000"
+  "unit": "thousand euros"
  },
  "data": [
   {
-   "period": "Jan",
-   "value": 9
+   "period": "Q1 23",
+   "value": 41
   },
   {
-   "period": "Feb",
-   "value": 13
+   "period": "Q2 23",
+   "value": 48
   },
   {
-   "period": "Mar",
-   "value": 11
+   "period": "Q3 23",
+   "value": 45
+  },
+  {
+   "period": "Q4 23",
+   "value": 62
+  },
+  {
+   "period": "Q1 24",
+   "value": 44
+  },
+  {
+   "period": "Q2 24",
+   "value": 53
+  },
+  {
+   "period": "Q3 24",
+   "value": 51
+  },
+  {
+   "period": "Q4 24",
+   "value": 71
   }
  ],
  "parameters": {

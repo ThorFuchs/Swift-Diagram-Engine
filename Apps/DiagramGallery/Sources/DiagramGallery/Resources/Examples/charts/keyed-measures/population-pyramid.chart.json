@@ -1,30 +1,100 @@
 {
  "selector": "keyed-measures/bar/population-pyramid",
  "context": {
-  "leftCohort": "left",
-  "rightCohort": "right",
-  "unit": "count"
+  "leftCohort": "Men",
+  "rightCohort": "Women",
+  "unit": "thousand inhabitants"
  },
  "data": [
   {
-   "count": 4,
+   "count": 21,
    "side": "left",
-   "stratum": "young"
+   "stratum": "80 and older"
   },
   {
-   "count": 6,
+   "count": 37,
    "side": "right",
-   "stratum": "young"
+   "stratum": "80 and older"
   },
   {
-   "count": 3,
+   "count": 48,
    "side": "left",
-   "stratum": "older"
+   "stratum": "70–79"
   },
   {
-   "count": 2,
+   "count": 57,
    "side": "right",
-   "stratum": "older"
+   "stratum": "70–79"
+  },
+  {
+   "count": 74,
+   "side": "left",
+   "stratum": "60–69"
+  },
+  {
+   "count": 78,
+   "side": "right",
+   "stratum": "60–69"
+  },
+  {
+   "count": 83,
+   "side": "left",
+   "stratum": "50–59"
+  },
+  {
+   "count": 82,
+   "side": "right",
+   "stratum": "50–59"
+  },
+  {
+   "count": 69,
+   "side": "left",
+   "stratum": "40–49"
+  },
+  {
+   "count": 68,
+   "side": "right",
+   "stratum": "40–49"
+  },
+  {
+   "count": 66,
+   "side": "left",
+   "stratum": "30–39"
+  },
+  {
+   "count": 64,
+   "side": "right",
+   "stratum": "30–39"
+  },
+  {
+   "count": 58,
+   "side": "left",
+   "stratum": "20–29"
+  },
+  {
+   "count": 55,
+   "side": "right",
+   "stratum": "20–29"
+  },
+  {
+   "count": 52,
+   "side": "left",
+   "stratum": "10–19"
+  },
+  {
+   "count": 49,
+   "side": "right",
+   "stratum": "10–19"
+  },
+  {
+   "count": 47,
+   "side": "left",
+   "stratum": "0–9"
+  },
+  {
+   "count": 45,
+   "side": "right",
+   "stratum": "0–9"
   }
  ],
  "parameters": {

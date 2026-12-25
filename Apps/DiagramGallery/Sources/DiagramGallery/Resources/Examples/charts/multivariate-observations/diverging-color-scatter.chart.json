@@ -1,26 +1,141 @@
 {
  "selector": "multivariate-observations/scatter/diverging-color-scatter",
  "context": {
-  "deviationUnit": "score",
-  "reference": "target",
-  "xUnit": "index",
-  "yUnit": "score"
+  "deviationUnit": "percentage points",
+  "reference": "the result of the last election",
+  "xUnit": "income in thousand euros",
+  "yUnit": "median age"
  },
  "data": [
   {
-   "deviation": -2,
-   "x": 1,
-   "y": 2
+   "deviation": 1.5,
+   "x": 52.3,
+   "y": 43.1
+  },
+  {
+   "deviation": 0.7,
+   "x": 45.5,
+   "y": 49.8
+  },
+  {
+   "deviation": 2.4,
+   "x": 54.8,
+   "y": 49.4
+  },
+  {
+   "deviation": 3,
+   "x": 49,
+   "y": 43
+  },
+  {
+   "deviation": -1.5,
+   "x": 34,
+   "y": 49.8
+  },
+  {
+   "deviation": 2.6,
+   "x": 57,
+   "y": 41.3
+  },
+  {
+   "deviation": 5.4,
+   "x": 48.1,
+   "y": 36.6
+  },
+  {
+   "deviation": 0.9,
+   "x": 26.6,
+   "y": 36.2
+  },
+  {
+   "deviation": -5.7,
+   "x": 27.3,
+   "y": 50.4
+  },
+  {
+   "deviation": 2.2,
+   "x": 57.3,
+   "y": 46.8
+  },
+  {
+   "deviation": 1.3,
+   "x": 26.7,
+   "y": 33.3
+  },
+  {
+   "deviation": 0.6,
+   "x": 57,
+   "y": 46.6
+  },
+  {
+   "deviation": -3.1,
+   "x": 37.6,
+   "y": 51.3
+  },
+  {
+   "deviation": 4.5,
+   "x": 51.7,
+   "y": 37.4
+  },
+  {
+   "deviation": -1.6,
+   "x": 30.7,
+   "y": 45.3
+  },
+  {
+   "deviation": 0.2,
+   "x": 31.3,
+   "y": 41.8
+  },
+  {
+   "deviation": 0.9,
+   "x": 34.7,
+   "y": 42.6
+  },
+  {
+   "deviation": -3.7,
+   "x": 43,
+   "y": 52
   },
   {
    "deviation": 1,
-   "x": 2,
-   "y": 5
+   "x": 40.1,
+   "y": 44.2
   },
   {
-   "deviation": 0,
-   "x": 3,
-   "y": 4
+   "deviation": 2.8,
+   "x": 40.8,
+   "y": 33.4
+  },
+  {
+   "deviation": -5.4,
+   "x": 22.1,
+   "y": 49.8
+  },
+  {
+   "deviation": -2.5,
+   "x": 28.2,
+   "y": 42.9
+  },
+  {
+   "deviation": -2.6,
+   "x": 33.7,
+   "y": 43.9
+  },
+  {
+   "deviation": -0.2,
+   "x": 42,
+   "y": 49.5
+  },
+  {
+   "deviation": 0.4,
+   "x": 30.9,
+   "y": 38.8
+  },
+  {
+   "deviation": 0.7,
+   "x": 49.8,
+   "y": 43.7
   }
  ],
  "parameters": {

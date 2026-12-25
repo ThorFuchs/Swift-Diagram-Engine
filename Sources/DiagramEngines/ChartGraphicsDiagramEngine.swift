@@ -30,6 +30,8 @@ extension DiagramLanguage {
 /// `parameters` and `theme` are optional. Without a `theme` the request's
 /// appearance decides: `standard` when light, `midnight` when dark.
 public struct ChartGraphicsSource: Sendable {
+    /// The checked request. Its context can carry pictures.
+    let request: ChartRequest
     /// The chart as Swift-Chart-Graphics planned and checked it.
     public let plan: ChartPlan
     /// The style context of `diagram-v1`.
@@ -78,7 +80,8 @@ public struct ChartGraphicsSource: Sendable {
             guard try Self.qualified.get().contains(ChartContract.forward(from: selector)?.selector ?? selector) else {
                 throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified chart", path: "/selector")
             }
-            plan = try ChartPlan(ChartRequest(selector: selector, data: data, context: context, parameters: parameters))
+            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters)
+            plan = try ChartPlan(self.request)
         } catch {
             throw DiagramError(chart: error)
         }
@@ -100,7 +103,7 @@ extension DiagramError {
         case ChartThemeError.paletteOverflow(let requested, let available):
             self = .parse(DiagramDiagnostic(message: "the chart needs \(requested) category colours; the style has \(available)"))
         case ChartThemeError.missingAsset(let name):
-            self = .parse(DiagramDiagnostic(message: "the image '\(name)' is missing; this engine takes no images"))
+            self = .parse(DiagramDiagnostic(message: "the image '\(name)' is missing; a chart takes the pictures in its context"))
         default: self = .engine(String(describing: error))
         }
     }
@@ -116,7 +119,7 @@ extension DiagramError {
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
-    nonisolated static let rendererVersion = "3"
+    nonisolated static let rendererVersion = "4"
     /// The size of a chart without `DiagramRequest.chartSize`, in points.
     public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
 
@@ -153,7 +156,8 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         try Task.checkCancellation()
         let size = request.chartSize ?? Self.defaultSize
         do {
-            let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme)))
+            let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme)),
+                                       assets: ChartPictures.images(in: source.request))
             let pdf = try ChartExport.pdf(scene, size: CGSize(width: size.width, height: size.height))
             return DiagramArtwork(language: request.language, pdf: pdf, svg: nil, width: size.width, height: size.height,
                                   engineVersion: Self.descriptor.engineVersion)

@@ -11,24 +11,59 @@
    "upper": 10
   },
   {
-   "count": 9,
+   "count": 41,
    "lower": 10,
    "upper": 20
   },
   {
-   "count": 16,
+   "count": 128,
    "lower": 20,
    "upper": 30
   },
   {
-   "count": 7,
+   "count": 164,
    "lower": 30,
    "upper": 40
   },
   {
-   "count": 2,
+   "count": 117,
    "lower": 40,
    "upper": 50
+  },
+  {
+   "count": 73,
+   "lower": 50,
+   "upper": 60
+  },
+  {
+   "count": 45,
+   "lower": 60,
+   "upper": 70
+  },
+  {
+   "count": 26,
+   "lower": 70,
+   "upper": 80
+  },
+  {
+   "count": 17,
+   "lower": 80,
+   "upper": 90
+  },
+  {
+   "count": 9,
+   "lower": 90,
+   "upper": 100
+  },
+  {
+   "count": 6,
+   "lower": 100,
+   "upper": 110
+  },
+  {
+   "count": 2,
+   "lower": 110,
+   "upper": 120
   }
  ],
  "parameters": {}

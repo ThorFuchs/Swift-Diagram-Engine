@@ -3,34 +3,56 @@
  "context": {
   "categoryOrder": [
    "North",
-   "South"
+   "South",
+   "East",
+   "West"
   ],
   "segmentOrder": [
    "Direct",
    "Partner"
   ],
-  "unit": "count"
+  "unit": "million euros"
  },
  "data": [
   {
    "category": "North",
    "segment": "Direct",
-   "value": 14
+   "value": 14.2
   },
   {
    "category": "North",
    "segment": "Partner",
-   "value": 9
+   "value": 9.1
   },
   {
    "category": "South",
    "segment": "Direct",
-   "value": 11
+   "value": 11.4
   },
   {
    "category": "South",
    "segment": "Partner",
-   "value": 17
+   "value": 16.8
+  },
+  {
+   "category": "East",
+   "segment": "Direct",
+   "value": 8.7
+  },
+  {
+   "category": "East",
+   "segment": "Partner",
+   "value": 4.9
+  },
+  {
+   "category": "West",
+   "segment": "Direct",
+   "value": 12.6
+  },
+  {
+   "category": "West",
+   "segment": "Partner",
+   "value": 12.1
   }
  ],
  "parameters": {
