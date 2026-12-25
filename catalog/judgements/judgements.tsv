@@ -175,3 +175,6 @@ indented-tree	Everything stands below the right parent.
 typography.geometry.glyph-anatomy	The file with this hash is the typeface that is meant.
 typography.repertoire.glyph-grid	The file with this hash is the typeface that is meant.
 tidy-tree	Everything stands below the right parent.
+period-column-with-line	All amounts and all rates are in their declared unit, and zero means none for the amounts.
+period-column-with-line	Every period lasts equally long, or the reader knows that it does not.
+dated-event-timeline	All days belong to the declared calendar and time zone.

@@ -1,0 +1,82 @@
+{%- comment -%}
+geography/geo-vector/geographic-flow-map → Observable Plot (Swift-Plot specification).
+One arrow per row, as wide as its value; the widest is a fiftieth of the height. Arrows bend to one side, so the way back lies
+beside the way there. Wide arrows are drawn first.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign largest = data | map: "value" | sort | last | times: 1.0 | at_least: 0.000001 -%}
+{%- assign widest = parameters.height | divided_by: 50.0 -%}
+{%- assign flows = data | sort: "value" | reverse -%}
+{%- comment -%} A name stands above its place when the other ends lie farther south, so it leaves the arrowheads free. {%- endcomment -%}
+{%- assign above = context.places | where: "__none__" -%}
+{%- assign below = above -%}
+{%- for place in context.places -%}
+  {%- assign entry = context.places | where: "place", place.place -%}
+  {%- assign north = 0 -%}
+  {%- for row in data -%}
+    {%- assign other = nil -%}
+    {%- if row.origin == place.place %}{% assign other = row.destination %}{% elsif row.destination == place.place %}{% assign other = row.origin %}{% endif -%}
+    {%- if other -%}
+      {%- assign end = context.places | where: "place", other | first -%}
+      {%- assign north = end.lat | minus: place.lat | plus: north -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if north < 0 %}{% assign above = above | concat: entry %}{% else %}{% assign below = below | concat: entry %}{% endif -%}
+{%- endfor -%}
+{%- assign frame = context.places | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign projection = parameters.projection -%}
+{%- assign lon = frame.lon -%}
+{%- assign lat = 0 -%}
+{%- if projection == "orthographic" -%}
+  {%- comment -%} A hair off, because a cell whose corner is a pole exactly on the horizon would fill the globe. {%- endcomment -%}
+  {%- assign lat = frame.lat | plus: 0.001 -%}
+{%- elsif projection == "equal-area" and world == false -%}
+  {%- assign projection = "azimuthal-equal-area" -%}
+  {%- assign lat = frame.lat -%}
+{%- else -%}
+  {%- if projection == "equal-area" %}{% assign projection = "equal-earth" %}{% endif -%}
+  {%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- endif -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{%- assign land = style.background | mix: style.labelColor, 0.08 -%}
+{%- assign shore = style.background | mix: style.labelColor, 0.4 -%}
+{
+  "width": {{ parameters.width }},
+  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 20 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "margin": 8,
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "projection": {"type": {{ projection | to_json }}, "rotate": [{{ 0 | minus: lon }}, {{ 0 | minus: lat }}], "inset": {% if world %}4{% else %}24{% endif %},
+                 "domain": {% if parameters.extent == "world" or frame.wide %}{"type": "Sphere"}{% else %}{"type": "MultiPoint", "coordinates": {{ frame.corners | to_json }}}{% endif %}},
+  {% if parameters.showLegend %}"caption": {% capture text %}Widest arrow: {{ data | map: "value" | sort | last }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},{% endif %}
+  "marks": [
+    {"mark": "graticule", "options": {"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 0.6}},
+    {%- if context.outlines %}
+    {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
+    {%- endif %}
+    {%- for row in flows %}
+    {%- assign from = context.places | where: "place", row.origin | first %}
+    {%- assign to = context.places | where: "place", row.destination | first %}
+    {%- assign thickness = row.value | times: widest | divided_by: largest %}
+    {%- if thickness > 0 %}
+    {%- comment %} Plot multiplies the head by the line and divides it by 1.5. A thin arrow gets a head of 8 pixels. {% endcomment %}
+    {%- assign head = thickness | times: 2 | at_least: 8 | times: 1.5 | divided_by: thickness %}
+    {"mark": "arrow", "data": [{"origin": {{ row.origin | to_json }}, "destination": {{ row.destination | to_json }}, "value": {{ row.value | to_json }}, "lon1": {{ from.lon | to_json }}, "lat1": {{ from.lat | to_json }}, "lon2": {{ to.lon | to_json }}, "lat2": {{ to.lat | to_json }}}],
+     "options": {"x1": "lon1", "y1": "lat1", "x2": "lon2", "y2": "lat2", "stroke": {{ accent | to_json }}, "strokeOpacity": 0.75, "strokeWidth": {{ thickness }}, "headLength": {{ head }}, "bend": 25, "insetStart": 6, "insetEnd": {{ thickness | plus: 5 }}}},
+    {%- endif %}
+    {%- endfor %}
+    {"mark": "dot", "data": {{ context.places | to_json }}, "options": {"x": "lon", "y": "lat", "r": 3, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 1}},
+    {%- if parameters.showLabels %}
+    {%- if above.size > 0 %}
+    {"mark": "text", "data": {{ above | to_json }}, "options": {"x": "lon", "y": "lat", "text": "place", "lineAnchor": "bottom", "dy": -7, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16}},
+    {%- endif %}
+    {%- if below.size > 0 %}
+    {"mark": "text", "data": {{ below | to_json }}, "options": {"x": "lon", "y": "lat", "text": "place", "lineAnchor": "top", "dy": 7, "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3, "lineWidth": 16}},
+    {%- endif %}
+    {%- endif %}
+    {"mark": "sphere", "options": {"stroke": {{ style.stroke | to_json }}}}
+  ]
+}

@@ -1,0 +1,51 @@
+{%- comment -%}
+indexed-series/bar/period-column-with-line → Vega-Lite 5.
+A column per period on the left scale, which starts at zero, and a line on a scale of its own on the right. Each scale has the
+colour of its measure. The line breaks where no rate is known, and its points show a rate that stands alone.
+{%- endcomment -%}
+{%- assign columns = style.palette[0] -%}
+{%- assign line = style.palette[1] | default: style.labelColor -%}
+{%- assign amount = context.amountUnit | append: " (left)" -%}
+{%- assign rate = context.rateUnit | append: " (right)" -%}
+{%- assign inner = parameters.height | times: 0.7 | round -%}
+{%- assign half = parameters.width | divided_by: 2 | minus: 68 | at_least: 20 -%}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": {{ parameters.width }},
+  "height": {{ parameters.height }},
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": {{ style.background | to_json }},
+  "data": {"values": {{ data | to_json }}},
+  "encoding": {
+    "x": {"field": "period", "type": "ordinal", "sort": {{ context.periodOrder | to_json }}, "title": {{ context.periodMeaning | to_json }},
+          "scale": {"paddingInner": 0.25, "paddingOuter": 0.15}, "axis": {"labelAngle": 0, "labelOverlap": true, "ticks": false}},
+    "color": {"type": "nominal", "title": null, "scale": {"domain": [{{ amount | to_json }}, {{ rate | to_json }}], "range": [{{ columns | to_json }}, {{ line | to_json }}]},
+              "legend": {% if parameters.showLegend %}{"orient": "top", "symbolType": "square", "symbolOpacity": 1, "labelLimit": {{ half }}}{% else %}null{% endif %}}
+  },
+  "resolve": {"scale": {"y": "independent"}},
+  "layer": [
+    {"mark": {"type": "bar"},
+     "encoding": {
+       "y": {"field": "amount", "type": "quantitative", "scale": {"zero": true}, "title": {{ context.amountUnit | to_json }}, "axis": {"titleLimit": {{ inner }}, "tickCount": 5}},
+       "color": {"datum": {{ amount | to_json }}}
+     }},
+    {"mark": {"type": "line", "strokeWidth": 2.5, "point": {"filled": true, "size": 45}, "invalid": "break-paths-filter-domains"},
+     "encoding": {
+       "y": {"field": "rate", "type": "quantitative", "scale": {"zero": {% if parameters.rateAxis == "zero" %}true{% else %}false{% endif %}}, "title": {{ context.rateUnit | to_json }},
+             "axis": {"orient": "right", "grid": false, "titleLimit": {{ inner }}, "tickCount": 5}},
+       "color": {"datum": {{ rate | to_json }}}
+     }}
+  ],
+  "config": {
+    "font": {{ style.fontStack | to_json }},
+    "view": {"stroke": {{ style.gridColor | to_json }}},
+    "axis": {
+      "labelColor": {{ style.labelColor | to_json }}, "titleColor": {{ style.labelColor | to_json }},
+      "labelFontSize": {{ style.fontSize }}, "titleFontSize": {{ style.fontSize }},
+      "labelFontWeight": {{ style.fontWeight }},
+      "domainColor": {{ style.stroke | to_json }}, "tickColor": {{ style.stroke | to_json }},
+      "gridColor": {{ style.gridColor | to_json }}, "domainWidth": {{ style.strokeWidth }}
+    },
+    "legend": {"labelColor": {{ style.labelColor | to_json }}, "labelFontSize": {{ style.fontSize }}}
+  }
+}

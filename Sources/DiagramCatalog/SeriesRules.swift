@@ -144,6 +144,10 @@ extension SemanticRules {
             return spans(rows).found
         case "temporal-period-column":
             return periods(rows)
+        case "period-column-with-line":
+            return once(rows, by: ["period"]) + covers(rows, "period", context, "periodOrder") + rates(rows)
+        case "dated-event-timeline":
+            return dates(rows) + allOrNone(rows, "size") + allOrNone(rows, "lane") + covers(rows, "lane", context, "laneOrder") + unit(rows, of: "size", context)
         default:
             return nil
         }
@@ -217,6 +221,34 @@ extension SemanticRules {
             }
         }
         return (spans, found)
+    }
+
+    /// A line needs two points.
+    private static func rates(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        let known = rows.filter { $0["rate"] != .null }.count
+        guard !rows.isEmpty, known < 2 else { return [] }
+        return [chartFinding(.contradiction, "data", known == 0 ? "Every rate is null, so there is no line." : "Only one rate is known; a line needs at least 2.",
+                             "Supply the rates, or show the amounts as columns alone.")]
+    }
+
+    private static func dates(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        rows.enumerated().compactMap { index, row in
+            guard let text = row["date"]?.stringValue, CivilDay.ordinal(text) == nil else { return nil }
+            return chartFinding(.invalidDate, "data[\(index)].date", "\(text) is not a day of the calendar.", "Write a day such as 2026-12-24.")
+        }
+    }
+
+    /// The rows without `field`, if others have it.
+    private static func allOrNone(_ rows: [JSONValue], _ field: String) -> [SemanticDiagnostic] {
+        guard let first = rows.firstIndex(where: { $0[field] != nil }) else { return [] }
+        return rows.enumerated().filter { $1[field] == nil }.map { index, _ in
+            chartFinding(.contradiction, "data[\(index)]", related: ["data[\(first)].\(field)"], "The event has no \(field), but others have one.", "Add its \(field), or leave \(field) out of all rows.")
+        }
+    }
+
+    private static func unit(_ rows: [JSONValue], of field: String, _ context: JSONValue?) -> [SemanticDiagnostic] {
+        guard context?["unit"] == nil, rows.contains(where: { $0[field] != nil }) else { return [] }
+        return [chartFinding(.contradiction, "context.unit", related: ["data"], "The events have a \(field) without a unit.", "Name what it measures in context.unit.")]
     }
 
     private static func periods(_ rows: [JSONValue]) -> [SemanticDiagnostic] {

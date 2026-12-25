@@ -1,0 +1,55 @@
+{%- comment -%}
+indexed-series/timeline/dated-event-timeline → Observable Plot (Swift-Plot specification).
+One circle per event at its date; its area is the size, if there is one. `event_layout` finds a free place for every label.
+The vertical scale is in pixels.
+{%- endcomment -%}
+{%- assign accent = style.palette | first -%}
+{%- assign sizes = data | map: "size" | compact | sort -%}
+{%- assign lanes = data | map: "lane" | compact | uniq -%}
+{%- assign left = 20 -%}
+{%- if lanes.size > 0 %}{% assign left = lanes | label_margin: style.fontSize, 40, parameters.width %}{% endif -%}
+{%- assign legend = false -%}
+{%- if parameters.showLegend and sizes.size > 0 %}{% assign legend = true %}{% endif -%}
+{%- assign outer = parameters.height -%}
+{%- if legend %}{% assign outer = outer | minus: 20 %}{% endif -%}
+{%- assign bottom = style.fontSize | times: 3 | plus: 6 -%}
+{%- assign wide = parameters.width | minus: left | minus: 20 | at_least: 1 -%}
+{%- assign high = outer | minus: 8 | minus: bottom | at_least: 1 -%}
+{%- assign layout = data | event_layout: context.laneOrder, wide, high, style.fontSize -%}
+{%- comment -%} Dates have no hours, so a short time gets a line per day. {%- endcomment -%}
+{%- assign days = layout.to | minus: layout.from | divided_by: 86400000.0 -%}
+{%- comment -%} Swift-Plot wraps a caption at 11 px and 0.6 em per character; it gets one line. {%- endcomment -%}
+{%- assign letters = parameters.width | divided_by: 6.6 | floor | at_least: 1 -%}
+{%- assign ems = wide | times: 0.6 | divided_by: style.fontSize -%}
+{%- assign leaders = layout.events | where: "leader", true -%}
+{
+  "width": {{ parameters.width }},
+  "height": {{ high | plus: 8 | plus: bottom }},
+  "marginLeft": {{ left }}, "marginRight": 20, "marginTop": 8, "marginBottom": {{ bottom }},
+  "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
+            "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
+  "x": {"type": "utc", "domain": [{{ layout.from }}, {{ layout.to }}], "label": null},
+  "y": {"type": "linear", "domain": [0, {{ high }}], "range": [8, {{ high | plus: 8 }}], "axis": null},
+  "r": {"type": "identity"},
+  {% if legend %}"caption": {% capture text %}Largest circle: {{ sizes | last }} {{ context.unit }}{% endcapture %}{{ text | truncate: letters, "…" | to_json }},{% endif %}
+  "marks": [
+    {%- if parameters.showGrid %}
+    {"mark": "gridX", "options": { {% if days < 10 %}"ticks": "day", {% endif %}"stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 1}},
+    {%- endif %}
+    {"mark": "axisX", "options": {"anchor": "bottom", "label": null{% if days < 10 %}, "ticks": "day"{% endif %}}},
+    {"mark": "ruleY", "data": [{% if layout.lanes.size == 0 %}{{ high | divided_by: 2.0 }}{% endif %}{% for lane in layout.lanes %}{{ lane.y }}{% unless forloop.last %}, {% endunless %}{% endfor %}], "options": {"stroke": {{ style.stroke | to_json }}, "strokeOpacity": 0.5}},
+    {%- if layout.lanes.size > 0 %}
+    {"mark": "text", "data": {{ layout.lanes | to_json }}, "options": {"y": "y", "text": "lane", "frameAnchor": "left", "textAnchor": "end", "dx": -8, "fill": {{ style.labelColor | to_json }}}},
+    {%- endif %}
+    {%- if parameters.showLabels and leaders.size > 0 %}
+    {"mark": "ruleX", "data": {{ leaders | to_json }}, "options": {"x": "time", "y1": "leaderFrom", "y2": "leaderTo", "stroke": {{ style.labelColor | to_json }}, "strokeOpacity": 0.5}},
+    {%- endif %}
+    {"mark": "dot", "data": {{ layout.events | to_json }}, "options": {"x": "time", "y": "y", "r": "r", "fill": {{ accent | to_json }}, "fillOpacity": 0.75, "stroke": {{ accent | to_json }}, "strokeWidth": 1}}
+    {%- if parameters.showLabels %}
+    {%- assign anchors = layout.events | map: "anchor" | uniq -%}
+    {%- for anchor in anchors %},
+    {"mark": "text", "data": {{ layout.events | where: "anchor", anchor | to_json }}, "options": {"x": "labelTime", "y": "labelY", "text": "label", "textAnchor": {{ anchor | to_json }}, "lineWidth": {{ ems }}, "textOverflow": "ellipsis", "fill": {{ style.labelColor | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 3}}
+    {%- endfor %}
+    {%- endif %}
+  ]
+}

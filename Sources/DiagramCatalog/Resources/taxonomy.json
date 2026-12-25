@@ -2038,6 +2038,24 @@
        "supplementalCaseCount": 0
       },
       {
+       "candidateEngines": [
+        "vega-lite"
+       ],
+       "contract": "catalog/portfolio/specimens/period-column-with-line.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "period-column-with-line",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one record per period, in the declared order. The two scales are independent and labelled with their units.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "period + amount + rate",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
        "candidateEngines": [],
        "contract": "catalog/specimens/ordered-series/timeline/temporal-period-column.yaml",
        "contractMaturity": "documented-reference-not-admitted",
@@ -2768,6 +2786,24 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "plot"
+       ],
+       "contract": "catalog/portfolio/specimens/dated-event-timeline.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "dated-event-timeline",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Valid dates of one calendar. All events or none have a lane, and a size with a unit.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "date + label + lane + size",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }
@@ -4858,6 +4894,24 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "plot"
+       ],
+       "contract": "catalog/portfolio/specimens/geographic-flow-map.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "geographic-flow-map",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one record per direction. Origin and destination differ and are declared places.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "origin + destination + value; places in the context",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }

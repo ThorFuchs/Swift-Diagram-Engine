@@ -87,7 +87,7 @@ let package = Package(
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
         // The contracts of the diagram types. They are written there and nowhere else.
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", branch: "claude/project-thread-dbmtyi"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // 0.3.3 is the first version with `DiagramStyle.parts`.
