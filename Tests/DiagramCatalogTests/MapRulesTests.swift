@@ -24,7 +24,7 @@ import Testing
 
     @Test func theExamplesFollowTheirRules() throws {
         let maps = catalog.specimens.filter { $0.group == "geography" }
-        #expect(maps.count == 24)
+        #expect(maps.count == 25)
         for map in maps {
             let check = catalog.checkSemantics(data: map.example.data, context: map.example.context, parameters: map.example.parameters, for: map)
             #expect(check.coverage == .checked && check.violations.isEmpty, "\(map.id): \(check.violations)")
@@ -55,6 +55,7 @@ import Testing
     }
 
     static let square = #"{"type":"Polygon","coordinates":[[[0,0],[0,1],[1,1],[0,0]]]}"#
+    static let places = #""places":[{"place":"A","lon":0,"lat":0},{"place":"B","lon":1,"lat":1}]"#
     static let cases: [(String, String, String, [Kind])] = [
         ("region-choropleth", #"[{"region":"A","value":1,"geometry":\#(square)},{"region":"A","value":2,"geometry":\#(square)}]"#, "", [.duplicateKey]),
         ("bivariate-region-choropleth", #"[{"region":"A","a":0,"b":1,"geometry":\#(square)}]"#, #""classA":{"name":"x","low":"same","high":"same"}"#, [.contradiction]),
@@ -73,6 +74,12 @@ import Testing
         ("geographic-route-line", #"[{"route":"A","order":1,"lon":1,"lat":1},{"route":"A","order":2,"lon":1,"lat":1}]"#, "", [.contradiction]),
         ("geographic-route-line", #"[{"route":"A","order":1,"lon":10,"lat":20},{"route":"A","order":2,"lon":-170,"lat":-20}]"#, "", [.contradiction]),
         ("geographic-route-line", #"[{"route":"A","order":1,"lon":10,"lat":90},{"route":"A","order":2,"lon":40,"lat":-90}]"#, "", [.contradiction]),
+        ("geographic-flow-map", #"[{"origin":"A","destination":"B","value":0},{"origin":"B","destination":"A","value":2}]"#, places, []),
+        ("geographic-flow-map", #"[{"origin":"A","destination":"B","value":1},{"origin":"A","destination":"B","value":2}]"#, places, [.duplicateKey]),
+        ("geographic-flow-map", #"[{"origin":"A","destination":"A","value":1},{"origin":"A","destination":"C","value":1}]"#, places, [.contradiction, .unknownReference]),
+        ("geographic-flow-map", #"[{"origin":"A","destination":"B","value":0}]"#, places, [.contradiction]),
+        ("geographic-flow-map", #"[{"origin":"A","destination":"B","value":1}]"#,
+         #""places":[{"place":"A","lon":180,"lat":0},{"place":"B","lon":-180,"lat":0},{"place":"A","lon":180,"lat":0}]"#, [.duplicateKey, .contradiction]),
         ("geographic-vector-arrows", #"[{"lon":0,"lat":86,"direction":0,"magnitude":1}]"#, "", [.outsideDomain]),
         ("geographic-grid-raster", #"[{"column":0,"row":0,"value":1}]"#, "", []),
         ("geographic-grid-raster", #"[{"column":0,"row":0,"value":1},{"column":0,"row":0,"value":2}]"#, "", [.duplicateKey]),

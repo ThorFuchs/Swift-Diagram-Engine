@@ -1,0 +1,29 @@
+schemaVersion: 0.1.0
+id: period-column-with-line
+group: indexed-series
+family: bar
+name: Period column with line
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: open
+  normalizedWire: List<Record<period, amount, rate?>>
+  requiredRoles:
+  - period
+  - amount
+  - rate
+  reason: Two measures with units of their own over the same ordered periods.
+  status: proposed-not-admitted
+implementation:
+  engine: vega-lite
+  apiVersion: 0.2.1
+  recipeGroupCandidate: period-column-with-line
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative figures of a town.

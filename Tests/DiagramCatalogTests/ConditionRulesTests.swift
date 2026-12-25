@@ -14,6 +14,8 @@ import Testing
     }
 
     // The context is that of the example where none is given.
+    static let columns = #"{"amountUnit":"t","rateUnit":"%","periodMeaning":"m","periodOrder":["a","b"]}"#
+    static let events = #"{"calendar":"gregorian","timeZone":"UTC"}"#
     static let comparisons: [Case] = [
         ("category-change-arrow", #"[{"category":"A","before":1,"after":2},{"category":"A","before":1,"after":2}]"#, nil, [.duplicateKey]),
         ("lollipop-comparison", #"[{"category":"A","value":1},{"category":"A","value":2}]"#, nil, [.duplicateKey]),
@@ -104,6 +106,13 @@ import Testing
         ("ranked-bar-sequence", #"[{"frame":0,"id":"A","value":1},{"frame":0,"id":"B","value":1},{"frame":1,"id":"A","value":1}]"#, nil, [.missingPair]),
         ("route-time-diagram", #"[{"trip":"A","minute":1,"distance":0},{"trip":"B","minute":0,"distance":0},{"trip":"A","minute":1,"distance":5}]"#, nil, [.duplicateKey]),
         ("interval-timeline", #"[{"label":"A","start":"2026-01-02","end":"2026-01-02"},{"label":"B","start":"2026-02-30","end":"2026-03-01"}]"#, nil, [.invalidDate, .invalidDate]),
+        ("period-column-with-line", #"[{"period":"b","amount":1,"rate":1},{"period":"a","amount":-1,"rate":2}]"#, columns, []),
+        ("period-column-with-line", #"[{"period":"a","amount":1,"rate":1},{"period":"a","amount":1,"rate":null}]"#, columns, [.duplicateKey, .emptySegment, .contradiction]),
+        ("period-column-with-line", #"[{"period":"a","amount":1,"rate":null},{"period":"c","amount":1,"rate":null}]"#, columns, [.outsideDomain, .emptySegment, .contradiction]),
+        ("dated-event-timeline", #"[{"date":"2026-02-28","label":"A"},{"date":"2026-02-28","label":"A"}]"#, events, []),
+        ("dated-event-timeline", #"[{"date":"2026-02-29","label":"A","size":1},{"date":"2026-03-01","label":"B","lane":"L"}]"#, events,
+         [.invalidDate, .contradiction, .contradiction, .contradiction]),
+        ("dated-event-timeline", #"[{"date":"2026-03-01","label":"B","lane":"L","size":0}]"#, #"{"calendar":"gregorian","timeZone":"UTC","unit":"t","laneOrder":["L","M"]}"#, [.emptySegment]),
         ("temporal-period-column", #"[{"start":"2026-02-01","end":"2026-03-01","value":1},{"start":"2026-01-01","end":"2026-02-02","value":1}]"#, nil, [.contradiction]),
     ]
 

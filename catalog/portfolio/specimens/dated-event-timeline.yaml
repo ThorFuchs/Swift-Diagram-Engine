@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: dated-event-timeline
+group: indexed-series
+family: timeline
+name: Dated event timeline
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: open
+  normalizedWire: List<Record<date, label, lane?, size?>>
+  requiredRoles:
+  - date
+  - label
+  reason: Events at their dates; the distance between two is the time between them.
+  status: proposed-not-admitted
+implementation:
+  engine: plot
+  apiVersion: 0.1.1
+  recipeGroupCandidate: dated-event-timeline
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative donations.
