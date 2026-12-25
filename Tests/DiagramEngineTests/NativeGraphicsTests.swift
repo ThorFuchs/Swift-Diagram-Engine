@@ -250,7 +250,9 @@ struct NativeGraphicsTests {
         #expect(top.y < low.y && mid.y == low.y && abs(mid.x - (low.x + top.x) / 2) < 1e-9)
         #expect(abs(scene.width - 384) < 1e-9 && abs(scene.height - 284) < 1e-9, "the size with the margin of the style")
         #expect(scene.edges.count == 4 && Set(scene.edges.map(\.id)).count == 4)
-        #expect(Set(scene.edges.prefix(3).flatMap { $0.sections.map(\.start) } + scene.edges.prefix(3).flatMap { $0.sections.map(\.end) }).count == 6, "side by side")
+        let parallel = scene.edges.prefix(3).flatMap(\.sections)
+        let ends: [GraphPoint] = parallel.map(\.start) + parallel.map(\.end)
+        #expect(Set(ends).count == 6, "side by side")
         #expect(scene.edges.allSatisfy { $0.arrows == .forward })
         let again = try source.scene { try Self.measure($0, $1) }
         #expect(again == scene)
