@@ -4,7 +4,7 @@ import SwiftUI
 /// the sidebar, their examples in the middle, and the selected diagram drawn
 /// live in the detail.
 public struct GalleryView: View {
-    @State private var model = GalleryModel()
+    @State private var model = GalleryModel(defaults: .standard)
 
     public init() {}
 
@@ -20,6 +20,7 @@ public struct GalleryView: View {
         }
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search types and examples")
         .focusedSceneValue(\.galleryModel, model)
+        .task { await model.loadKnowledge() }
         .task { await GalleryRenderer.prewarm() }
     }
 }
@@ -32,6 +33,13 @@ private struct Sidebar: View {
             Section {
                 Label("Home", systemImage: "sparkles")
                     .tag(SidebarItem.home)
+                Label("Catalogue", systemImage: "square.grid.3x3")
+                    .badge(model.types.all.count)
+                    .help("Every diagram type as a drawing, to search and filter")
+                    .tag(SidebarItem.catalogue)
+                Label("Advisor", systemImage: "sparkle.magnifyingglass")
+                    .help("Say what you want to show and get diagram types recommended")
+                    .tag(SidebarItem.advisor)
                 Label("Playground", systemImage: "pencil.and.scribble")
                     .tag(SidebarItem.playground)
                 Label("Your Data", systemImage: "tablecells")
@@ -141,7 +149,8 @@ private struct ContentColumn: View {
     @Bindable var model: GalleryModel
 
     var body: some View {
-        if !model.search.trimmingCharacters(in: .whitespaces).isEmpty {
+        // The catalogue page shows what the search finds itself, as drawings.
+        if !model.search.trimmingCharacters(in: .whitespaces).isEmpty, model.selection != .catalogue {
             let results = model.searchResults
             let types = model.typeResults
             List {
@@ -174,6 +183,10 @@ private struct ContentColumn: View {
             switch model.selection {
             case .engine(let engine):
                 ExampleList(model: model, engine: engine)
+            case .catalogue:
+                CatalogueFilters(model: model)
+            case .advisor:
+                AdvisorPanel(model: model, desk: model.advisor)
             case .playground:
                 PlaygroundSidebar(model: model)
             case .dataset:
@@ -210,6 +223,18 @@ private struct DetailColumn: View {
             } else {
                 ContentUnavailableView("Choose an example", systemImage: engine.symbol,
                                        description: Text(engine.tagline))
+            }
+        case .catalogue:
+            if let type = model.openedType(in: .catalogue) {
+                OpenedType(model: model, item: .catalogue, type: type, back: "Catalogue")
+            } else {
+                CatalogueWall(model: model)
+            }
+        case .advisor:
+            if let type = model.openedType(in: .advisor) {
+                OpenedType(model: model, item: .advisor, type: type, back: "Advisor")
+            } else {
+                AdvisorDetail(model: model, desk: model.advisor)
             }
         case .playground:
             PlaygroundView(model: model)

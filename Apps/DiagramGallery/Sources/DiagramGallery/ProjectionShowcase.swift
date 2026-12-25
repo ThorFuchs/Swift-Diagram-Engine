@@ -65,6 +65,18 @@ import JSON
         return document
     }
 
+    /// The catalogue's example of the type in any look, whatever the person edits.
+    func example(of specimen: Specimen, theme: String, isClassic: Bool) -> DiagramDocument? {
+        var document = original(of: specimen)
+        for (key, value) in DocumentLook.context(theme: theme, isClassic: isClassic) { document?.style[key] = value }
+        return document
+    }
+
+    /// A theme in the rounded or the classic look, whichever the gallery draws with.
+    func look(_ theme: String, isClassic: Bool) -> DocumentLook? {
+        (isClassic ? classicLooks : roundedLooks).first { $0.theme == theme }
+    }
+
     func setDocument(_ document: DiagramDocument, of specimen: Specimen) {
         edits[specimen.selector.description] = document
     }

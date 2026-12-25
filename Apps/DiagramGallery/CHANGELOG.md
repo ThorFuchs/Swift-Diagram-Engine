@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Catalogue:** every diagram type on one page, as a drawing in the chosen
+  style. Filters by question, data and engine work together, and the search also
+  reads the types' cards, so the words of a question find a type.
+- **Cards:** a type's page shows its card from Swift-Diagram-Catalog: what it
+  answers, how to read it, what it hides, how it can mislead, and links to the
+  types that serve another need better. A switch hides it. It replaces the two
+  lines *Use it when* and *Choose another when*.
+- **Styles** on every type's page: the same diagram in every theme, rounded and
+  classic, to choose from. The theme menu is on every page with drawings, and the
+  choice is kept between launches.
+- **Advisor:** say what you want to show, and one of Apple's foundation models
+  recommends up to three types with reasons. It reads the catalogue itself: a
+  summary of all types, then the full cards of a longlist. It takes Private Cloud
+  Compute where the app has Apple's entitlement, or else the model on this Mac.
 - Themes draw in the rounded look. *Rounded* or *Classic* next to the theme
   switches all engines, on the pages, in the menu and for your own data.
 - A second entrance: the switch at the top of the sidebar chooses between the

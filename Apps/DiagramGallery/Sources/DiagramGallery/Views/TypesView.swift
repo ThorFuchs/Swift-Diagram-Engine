@@ -157,6 +157,10 @@ struct TypeDetail: View {
                 drawings
                 let gaps = model.types.gaps(of: type)
                 if !gaps.isEmpty { missing(gaps) }
+                if model.showsCards, let knowledge = model.knowledge, let card = knowledge.card(type) {
+                    ProfileCard(model: model, card: card, preparation: knowledge.preparation(type))
+                }
+                if !type.recipeEngines.isEmpty { LookStrip(model: model, type: type) }
                 if let specimen = type.specimen, let document {
                     DocumentCards(model: model, specimen: specimen, document: document, isDrawn: !type.recipeEngines.isEmpty)
                 }
@@ -169,8 +173,12 @@ struct TypeDetail: View {
         .navigationTitle(type.name)
         .navigationSubtitle(type.id)
         .toolbar {
-            if type.specimen == nil {
-                ToolbarItem(placement: .primaryAction) { ThemePicker(model: model) }
+            ToolbarItem(placement: .primaryAction) { ThemeMenu(model: model) }
+            ToolbarItem(placement: .primaryAction) {
+                Toggle(isOn: $model.showsCards.animation(.smooth)) {
+                    Label("Card", systemImage: "text.book.closed")
+                }
+                .help("Show or hide what the diagram says, hides and is not for")
             }
             if let specimen = type.specimen, let document {
                 ToolbarItemGroup(placement: .primaryAction) {
@@ -197,25 +205,8 @@ struct TypeDetail: View {
             Label(type.status.title, systemImage: type.status.symbol)
                 .font(.callout)
                 .foregroundStyle(.secondary)
-            if let semantics = type.specimen?.semantics {
-                advice("Use it when", semantics.recommendWhen, symbol: "hand.thumbsup")
-                advice("Choose another when", semantics.avoidWhen, symbol: "hand.thumbsdown")
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    @ViewBuilder private func advice(_ title: String, _ lines: [String], symbol: String) -> some View {
-        if !lines.isEmpty {
-            Label {
-                Text("**\(title):** \(lines.joined(separator: " "))")
-                    .fixedSize(horizontal: false, vertical: true)
-            } icon: {
-                Image(systemName: symbol)
-            }
-            .font(.callout)
-            .foregroundStyle(.secondary)
-        }
     }
 
     @ViewBuilder private var drawings: some View {
@@ -606,7 +597,7 @@ private struct DocumentCards: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            ShapePicker(projections: model.projections)
+            ShapePicker(model: model)
                 .pickerStyle(.segmented)
                 .labelsHidden()
             if let look = model.projections.look(model.documentTheme) {

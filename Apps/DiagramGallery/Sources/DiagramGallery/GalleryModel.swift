@@ -5,6 +5,10 @@ import Diagrams
 /// What the sidebar selects.
 public enum SidebarItem: Hashable, Sendable {
     case home
+    /// Every diagram type as a drawing, to search and filter.
+    case catalogue
+    /// Which diagram suits a question, from Apple's foundation models.
+    case advisor
     case playground
     /// Your own data: the catalogue picks the views it fits.
     case dataset
@@ -144,6 +148,23 @@ enum DrawingState: Sendable {
     let types: DiagramTypes
     /// One dataset with its context, drawn in two views.
     let workbench = DatasetWorkbench()
+    /// The catalogue's drawings of the types.
+    let typeDrawings = TypeDrawings()
+    /// The question to the advisor and its answers.
+    let advisor = AdvisorDesk()
+    /// The cards of the types; nil until ``loadKnowledge()`` has read them.
+    private(set) var knowledge: CatalogueKnowledge?
+    /// Which types the catalogue page shows.
+    var filter = CatalogueFilter()
+    /// Whether a type's page shows its card.
+    var showsCards = true {
+        didSet { defaults?.set(showsCards, forKey: Self.cardsKey) }
+    }
+    /// Where the look and the cards switch are kept between launches; nil keeps nothing.
+    @ObservationIgnored private let defaults: UserDefaults?
+    private static let cardsKey = "showsCards"
+    private static let themeKey = "theme"
+    private static let classicKey = "classicLook"
 
     var selection: SidebarItem? = .home {
         didSet {
@@ -172,20 +193,44 @@ enum DrawingState: Sendable {
 
     /// The design-token theme every engine that applies document styles
     /// draws with, or nil for each engine's own look.
-    var theme: String?
+    var theme: String? {
+        didSet { defaults?.set(theme, forKey: Self.themeKey) }
+    }
+
+    /// Whether themes draw with square corners and flat colours instead of the rounded look.
+    var isClassic: Bool {
+        get { projections.isClassic }
+        set {
+            projections.isClassic = newValue
+            defaults?.set(newValue, forKey: Self.classicKey)
+        }
+    }
 
     var playgroundEngine: GalleryEngine = .mermaid
     var playgroundSources: [GalleryEngine: String] = [:]
     /// The file the playground source came from, for Save.
     var playgroundFile: URL?
 
-    public init() {
+    /// - Parameter defaults: where the look is read from and kept.
+    public init(defaults: UserDefaults? = nil) {
+        self.defaults = defaults
         catalogue = Catalogue.load()
         projections = ProjectionShowcase()
         types = DiagramTypes(catalog: projections.catalog, examples: catalogue.allExamples)
         for engine in GalleryEngine.available {
             selectedExample[engine] = catalogue.examples(of: engine).first?.id
         }
+        guard let defaults else { return }
+        showsCards = defaults.object(forKey: Self.cardsKey) as? Bool ?? true
+        projections.isClassic = defaults.bool(forKey: Self.classicKey)
+        // A theme that an earlier version offered may be gone.
+        theme = defaults.string(forKey: Self.themeKey).flatMap { projections.themes.contains($0) ? $0 : nil }
+    }
+
+    /// Reads the cards once.
+    func loadKnowledge() async {
+        guard knowledge == nil else { return }
+        knowledge = try? await CatalogueKnowledge.load()
     }
 
     var engines: [GalleryEngine] { GalleryEngine.available }
@@ -250,10 +295,10 @@ enum DrawingState: Sendable {
         }
     }
 
-    /// Diagram types whose name, common name, purpose or key contains the search text.
+    /// Diagram types whose name, common name, purpose, key or card contains the search text.
     var typeResults: [DiagramTypes.Kind] {
         let needle = search.trimmingCharacters(in: .whitespaces)
-        return needle.isEmpty ? [] : types.search(needle)
+        return needle.isEmpty ? [] : types.search(needle, knowledge: knowledge)
     }
 
     func show(_ example: GalleryExample) {
@@ -274,6 +319,26 @@ enum DrawingState: Sendable {
         let family = SidebarItem.family("\(type.selector.model)/\(type.selector.family)")
         selectedType[family] = .type(type.id)
         selection = family
+    }
+
+    /// Opens a type from a tile or a card: in place on the catalogue and advisor pages, otherwise under its family.
+    func open(_ type: DiagramTypes.Kind) {
+        if let page = selection, page == .catalogue || page == .advisor {
+            selectedType[page] = .type(type.id)
+        } else {
+            show(type)
+        }
+    }
+
+    /// The type opened on the catalogue or advisor page.
+    func openedType(in item: SidebarItem) -> DiagramTypes.Kind? {
+        guard case .type(let id)? = selectedType[item] else { return nil }
+        return types.type(id)
+    }
+
+    /// The catalogue page as filtered and searched.
+    var catalogueModels: [DiagramTypes.Model] {
+        types.models(matching: filter, search: search.trimmingCharacters(in: .whitespaces), knowledge: knowledge)
     }
 
     /// The families below a sidebar item.
