@@ -29,6 +29,28 @@ extension DiagramLanguage {
 ///  "context": {"center": "Router"}}
 /// ```
 ///
+/// Two types have rows of their own: a machine with the computer network it is on, and a
+/// step with those it waits for:
+///
+/// ```json
+/// {"selector": "graphs/network/network-topology",
+///  "data": [{"host": "web", "network": "DMZ", "address": "10.0.0.5"}]}
+/// {"selector": "graphs/workflow/process-chain",
+///  "data": [{"step": "Order"}, {"step": "Ship", "after": ["Order"], "owner": "Warehouse"}]}
+/// ```
+///
+/// The ways of a control flow are its rows. Its nodes say which step is a start, an end, a
+/// decision or data. In a process with lanes, each also has who does it:
+///
+/// ```json
+/// {"selector": "graphs/workflow/control-flow",
+///  "data": [{"source": "Known?", "target": "Greet", "label": "yes"}, {"source": "Known?", "target": "Ask", "label": "no"}],
+///  "context": {"nodes": [{"node": "Known?", "kind": "decision"}, {"node": "Greet", "kind": "end"}, {"node": "Ask"}]}}
+/// {"selector": "graphs/workflow/swimlane-process",
+///  "data": [{"source": "Ask", "target": "Known?"}],
+///  "context": {"nodes": [{"node": "Ask", "lane": "Guest"}, {"node": "Known?", "lane": "Host", "kind": "decision"}]}}
+/// ```
+///
 /// The selector chooses the layout and nothing replaces it. Rows keep their
 /// order: siblings are never sorted.
 ///
@@ -50,8 +72,12 @@ public struct GraphGraphicsSource: Sendable {
         case clusteredNetwork = "graphs/network/clustered-network"
         case radialNetwork = "graphs/network/radial-network"
         case rankedNetwork = "graphs/network/rank-constrained-network"
+        case networkTopology = "graphs/network/network-topology"
+        case processChain = "graphs/workflow/process-chain"
+        case controlFlow = "graphs/workflow/control-flow"
+        case swimlaneProcess = "graphs/workflow/swimlane-process"
 
-        /// Whether the rows name nodes with their parents. The rows of a network are links.
+        /// Whether the rows name nodes with their parents. The rows of the others give links.
         public var isTree: Bool { rawValue.hasPrefix("trees/") }
     }
 
@@ -88,6 +114,18 @@ public struct GraphGraphicsSource: Sendable {
                 throw Problem("'\(selector)' is not one of \(Layout.allCases.map(\.rawValue).joined(separator: ", "))", at: "/selector")
             }
             self.layout = layout
+            switch layout {
+            case .networkTopology:
+                (nodes, links, network) = try JSONDecoder().decode(TopologyPayload.self, from: source).graph()
+                return
+            case .processChain:
+                (nodes, links, network) = try JSONDecoder().decode(ProcessPayload.self, from: source).graph()
+                return
+            case .controlFlow, .swimlaneProcess:
+                (nodes, links, network) = try JSONDecoder().decode(FlowPayload.self, from: source).graph(lanes: layout == .swimlaneProcess)
+                return
+            default: break
+            }
             guard layout.isTree else {
                 let payload = try JSONDecoder().decode(NetworkPayload.self, from: source)
                 let network = try payload.network(layout)
@@ -459,13 +497,319 @@ private struct NetworkPayload: Decodable {
     }
 }
 
+/// Machines and the computer networks they are on.
+private struct TopologyPayload: Decodable {
+    struct Row: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case host, network, address }
+        let host, network: String
+        let address: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            host = try values.decode(String.self, forKey: .host)
+            network = try values.decode(String.self, forKey: .network)
+            address = try values.decodeIfPresent(String.self, forKey: .address)
+        }
+    }
+
+    struct Segment: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case network, address }
+        let network: String
+        let address: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            network = try values.decode(String.self, forKey: .network)
+            address = try values.decodeIfPresent(String.self, forKey: .address)
+        }
+    }
+
+    struct Context: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case networks }
+        let networks: [Segment]?
+
+        init(from decoder: any Decoder) throws {
+            networks = try decoder.allow(only: Key.self).decodeIfPresent([Segment].self, forKey: .networks)
+        }
+    }
+
+    /// The type has no parameters of its own. The drawing is as large as its content.
+    struct Parameters: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case width, height }
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            _ = try values.decodeIfPresent(Double.self, forKey: .width)
+            _ = try values.decodeIfPresent(Double.self, forKey: .height)
+        }
+    }
+
+    enum Key: String, CodingKey, CaseIterable { case selector, data, context, parameters }
+    let data: [Row]
+    let context: Context?
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.allow(only: Key.self)
+        data = try values.decode([Row].self, forKey: .data)
+        context = try values.decodeIfPresent(Context.self, forKey: .context)
+        _ = try values.decodeIfPresent(Parameters.self, forKey: .parameters)
+    }
+
+    /// A machine and a network can have the same name, so the kind is part of the id.
+    func graph() throws -> ([GraphGraphicsSource.Node], [GraphGraphicsSource.Link], Network) {
+        guard !data.isEmpty else { throw Problem("a network has at least one machine", at: "/data") }
+        var pairs: Set<[String]> = [], addresses: Set<[String]> = []
+        for (index, row) in data.enumerated() {
+            guard !row.host.isEmpty else { throw Problem("a machine has a name", at: "/data/\(index)/host") }
+            guard !row.network.isEmpty else { throw Problem("a network has a name", at: "/data/\(index)/network") }
+            guard pairs.insert([row.host, row.network]).inserted else {
+                throw Problem("'\(row.host)' is on '\(row.network)' twice", at: "/data/\(index)")
+            }
+            if let address = row.address, !addresses.insert([row.network, address]).inserted {
+                throw Problem("the address '\(address)' is on '\(row.network)' twice", at: "/data/\(index)/address")
+            }
+        }
+        var seen: Set<String> = []
+        let hosts = data.map(\.host).filter { seen.insert($0).inserted }
+        seen = []
+        var segments = data.map(\.network).filter { seen.insert($0).inserted }.map { (name: $0, address: String?.none) }
+        if let declared = context?.networks {
+            var known: Set<String> = []
+            for (index, segment) in declared.enumerated() {
+                guard !segment.network.isEmpty else { throw Problem("a network has a name", at: "/context/networks/\(index)/network") }
+                guard known.insert(segment.network).inserted else {
+                    throw Problem("the network '\(segment.network)' is there twice", at: "/context/networks/\(index)")
+                }
+            }
+            if let index = data.firstIndex(where: { !known.contains($0.network) }) {
+                throw Problem("'\(data[index].network)' is not one of networks", at: "/data/\(index)/network")
+            }
+            segments = declared.map { ($0.network, $0.address) }
+        }
+        let nodes = segments.map { segment -> GraphGraphicsSource.Node in
+            let address = segment.address.flatMap { $0.isEmpty ? nil : " " + $0 } ?? ""
+            return .init(id: "network " + segment.name, label: segment.name + address, parent: nil)
+        } + hosts.map { .init(id: "host " + $0, label: $0, parent: nil) }
+        var network = Network(directed: false)
+        network.clouds = Set(segments.map { "network " + $0.name })
+        return (nodes, data.map { .init(source: "network " + $0.network, target: "host " + $0.host, label: $0.address ?? "") }, network)
+    }
+}
+
+/// Steps and those they wait for.
+private struct ProcessPayload: Decodable {
+    struct Row: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case step, after, owner }
+        let step: String
+        let after: [String]?
+        let owner: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            step = try values.decode(String.self, forKey: .step)
+            after = try values.decodeIfPresent([String].self, forKey: .after)
+            owner = try values.decodeIfPresent(String.self, forKey: .owner)
+        }
+    }
+
+    /// The type has no context.
+    struct Context: Decodable {
+        init(from decoder: any Decoder) throws {
+            if let extra = try decoder.container(keyedBy: AnyKey.self).allKeys.map(\.stringValue).min() {
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "unknown field '\(extra)'"))
+            }
+        }
+    }
+
+    struct Parameters: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case direction, showOwner, width, height }
+        let direction: String?
+        let showOwner: Bool?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            direction = try values.decodeIfPresent(String.self, forKey: .direction)
+            showOwner = try values.decodeIfPresent(Bool.self, forKey: .showOwner)
+            _ = try values.decodeIfPresent(Double.self, forKey: .width)
+            _ = try values.decodeIfPresent(Double.self, forKey: .height)
+        }
+    }
+
+    enum Key: String, CodingKey, CaseIterable { case selector, data, context, parameters }
+    let data: [Row]
+    let parameters: Parameters?
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.allow(only: Key.self)
+        data = try values.decode([Row].self, forKey: .data)
+        _ = try values.decodeIfPresent(Context.self, forKey: .context)
+        parameters = try values.decodeIfPresent(Parameters.self, forKey: .parameters)
+    }
+
+    func graph() throws -> ([GraphGraphicsSource.Node], [GraphGraphicsSource.Link], Network) {
+        guard !data.isEmpty else { throw Problem("a process has at least one step", at: "/data") }
+        var steps: Set<String> = []
+        for (index, row) in data.enumerated() {
+            guard !row.step.isEmpty else { throw Problem("a step has a name", at: "/data/\(index)/step") }
+            guard steps.insert(row.step).inserted else { throw Problem("the step '\(row.step)' is there twice", at: "/data/\(index)/step") }
+        }
+        for (index, row) in data.enumerated() {
+            var given: Set<String> = []
+            for (position, step) in (row.after ?? []).enumerated() {
+                let path = "/data/\(index)/after/\(position)"
+                guard steps.contains(step) else { throw Problem("'\(step)' is not a step", at: path) }
+                guard given.insert(step).inserted else { throw Problem("'\(row.step)' waits for '\(step)' twice", at: path) }
+            }
+        }
+        // Take away the steps that wait for nothing until none is left, or only a circle.
+        var waiting = Dictionary(uniqueKeysWithValues: data.map { ($0.step, $0.after?.count ?? 0) }), following: [String: [String]] = [:]
+        for row in data { for step in row.after ?? [] { following[step, default: []].append(row.step) } }
+        var ready = data.map(\.step).filter { waiting[$0] == 0 }
+        while let step = ready.popLast() {
+            waiting[step] = nil
+            for next in following[step] ?? [] {
+                waiting[next]? -= 1
+                if waiting[next] == 0 { ready.append(next) }
+            }
+        }
+        if let index = data.firstIndex(where: { waiting[$0.step] != nil }) {
+            throw Problem("'\(data[index].step)' waits for itself, or for steps that do", at: "/data/\(index)/after")
+        }
+        let name = parameters?.direction ?? "down"
+        guard let direction = GraphDirection(rawValue: name), [.down, .right].contains(direction) else {
+            throw Problem("'\(name)' is not one of down, right", at: "/parameters/direction")
+        }
+        var network = Network(directed: true)
+        network.direction = direction
+        // A label has one line, so the owner stands behind the step.
+        let nodes = data.map { row -> GraphGraphicsSource.Node in
+            let owner = parameters?.showOwner ?? true ? row.owner.flatMap { $0.isEmpty ? nil : " · " + $0 } ?? "" : ""
+            return .init(id: row.step, label: row.step + owner, parent: nil)
+        }
+        return (nodes, data.flatMap { row in (row.after ?? []).map { .init(source: $0, target: row.step, label: "") } }, network)
+    }
+}
+
+/// Steps with their roles and the ways between them, with or without lanes of those who do them.
+private struct FlowPayload: Decodable {
+    struct Row: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case source, target, label }
+        let source, target: String
+        let label: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            source = try values.decode(String.self, forKey: .source)
+            target = try values.decode(String.self, forKey: .target)
+            label = try values.decodeIfPresent(String.self, forKey: .label)
+        }
+    }
+
+    struct Node: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case node, lane, kind, label }
+        enum Kind: String, Decodable { case start, end, step, decision, data }
+        let node: String
+        let kind: Kind
+        let lane, label: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            node = try values.decode(String.self, forKey: .node)
+            lane = try values.decodeIfPresent(String.self, forKey: .lane)
+            kind = try values.decodeIfPresent(Kind.self, forKey: .kind) ?? .step
+            label = try values.decodeIfPresent(String.self, forKey: .label)
+        }
+
+        var shape: GraphNodeShape {
+            switch kind {
+            case .start, .end: .capsule
+            case .decision: .diamond
+            case .data: .parallelogram
+            case .step: .box
+            }
+        }
+    }
+
+    struct Context: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case nodes }
+        let nodes: [Node]?
+
+        init(from decoder: any Decoder) throws {
+            nodes = try decoder.allow(only: Key.self).decodeIfPresent([Node].self, forKey: .nodes)
+        }
+    }
+
+    /// The drawing is as large as its content.
+    struct Parameters: Decodable {
+        enum Key: String, CodingKey, CaseIterable { case direction, width, height }
+        let direction: String?
+
+        init(from decoder: any Decoder) throws {
+            let values = try decoder.allow(only: Key.self)
+            direction = try values.decodeIfPresent(String.self, forKey: .direction)
+            _ = try values.decodeIfPresent(Double.self, forKey: .width)
+            _ = try values.decodeIfPresent(Double.self, forKey: .height)
+        }
+    }
+
+    enum Key: String, CodingKey, CaseIterable { case selector, data, context, parameters }
+    let data: [Row]
+    let context: Context?
+    let parameters: Parameters?
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.allow(only: Key.self)
+        data = try values.decode([Row].self, forKey: .data)
+        context = try values.decodeIfPresent(Context.self, forKey: .context)
+        parameters = try values.decodeIfPresent(Parameters.self, forKey: .parameters)
+    }
+
+    /// Lanes need every step with its lane. Without lanes the steps can be left out, or have a name only.
+    func graph(lanes: Bool) throws -> ([GraphGraphicsSource.Node], [GraphGraphicsSource.Link], Network) {
+        guard !data.isEmpty else { throw Problem("a process has at least one way", at: "/data") }
+        let name = parameters?.direction ?? (lanes ? "right" : "down")
+        guard let direction = GraphDirection(rawValue: name), [.down, .right].contains(direction) else {
+            throw Problem("'\(name)' is not one of down, right", at: "/parameters/direction")
+        }
+        if lanes, context?.nodes == nil { throw Problem(context == nil ? "'context' is missing" : "'nodes' is missing", at: context == nil ? "" : "/context") }
+        var network = Network(directed: true), steps: Set<String> = []
+        network.direction = direction
+        for (index, node) in (context?.nodes ?? []).enumerated() {
+            guard steps.insert(node.node).inserted else { throw Problem("the step '\(node.node)' is there twice", at: "/context/nodes/\(index)/node") }
+            if lanes {
+                guard let lane = node.lane else { throw Problem("'lane' is missing", at: "/context/nodes/\(index)") }
+                guard !lane.isEmpty else { throw Problem("a lane has a name", at: "/context/nodes/\(index)/lane") }
+                network.group[node.node] = lane
+            } else if node.lane != nil {
+                throw Problem("a control flow has no lanes", at: "/context/nodes/\(index)/lane")
+            }
+            network.shape[node.node] = node.shape
+        }
+        var ways: Set<[String]> = []
+        for (index, row) in data.enumerated() {
+            if context?.nodes != nil {
+                for (end, step) in [("source", row.source), ("target", row.target)] where !steps.contains(step) {
+                    throw Problem("'\(step)' is not one of nodes", at: "/data/\(index)/\(end)")
+                }
+            }
+            guard ways.insert([row.source, row.target, row.label ?? ""]).inserted else {
+                throw Problem("the way from '\(row.source)' to '\(row.target)' is there twice", at: "/data/\(index)")
+            }
+        }
+        // Without a list, the steps stand in the order in which the ways name them.
+        let nodes = context?.nodes?.map { GraphGraphicsSource.Node(id: $0.node, label: $0.label ?? $0.node, parent: nil) }
+            ?? data.flatMap { [$0.source, $0.target] }.filter { steps.insert($0).inserted }.map { .init(id: $0, label: $0, parent: nil) }
+        return (nodes, data.map { .init(source: $0.source, target: $0.target, label: $0.label ?? "") }, network)
+    }
+}
+
 // MARK: - Networks
 
 /// What a network declares besides its nodes and links.
 private struct Network: Sendable {
     var directed: Bool
     var center = ""
-    /// The group or level of each node.
+    /// The group, level or lane of each node.
     var group: [String: String] = [:]
     var levels: [String] = []
     var showLevels = false
@@ -475,17 +819,29 @@ private struct Network: Sendable {
     var size = (width: 0.0, height: 0.0)
     /// The least width and height of a box.
     var smallest = 0.0
+    /// The outline of each node that is no box.
+    var shape: [String: GraphNodeShape] = [:]
+    /// The nodes with a cloud before their label.
+    var clouds: Set<String> = []
 
     func scene(_ layout: GraphGraphicsSource.Layout, nodes: [GraphGraphicsSource.Node], links: [GraphGraphicsSource.Link],
                measure: (NodeID, String) throws -> MeasuredNode, text: (String) throws -> MeasuredLabel) throws -> GraphScene {
-        let clustered = layout == .clusteredNetwork
+        let clustered = layout == .clusteredNetwork || layout == .swimlaneProcess
         // Beside each other, levels are as wide as their boxes. So a box is at least as wide as the name above it.
         let wide = showLevels && (direction == .right || direction == .left)
         let boxes = try nodes.map { node in
+            if let shape = shape[node.id], shape != .box {
+                // The outline fits the text itself, not the box that would be around it.
+                let label = try text(node.label), size = shape.size(for: label.width, height: label.height)
+                return try MeasuredNode(id: .init(node.id), label: node.label, width: size.width, height: size.height,
+                                        group: group[node.id].map { .init($0) }, shape: shape)
+            }
             let box = try measure(.init(node.id), node.label)
             let name = wide ? try group[node.id].map { try text($0).width } ?? 0 : 0
-            return try MeasuredNode(id: box.id, label: box.label, width: max(box.width, smallest, name), height: max(box.height, smallest),
-                                    group: clustered ? group[node.id].map { .init($0) } : nil)
+            let cloud = clouds.contains(node.id)
+            let width = box.width + (cloud ? GraphSymbol.size + GraphSymbol.spacing : 0)
+            return try MeasuredNode(id: box.id, label: box.label, width: max(width, smallest, name), height: max(box.height, smallest),
+                                    group: clustered ? group[node.id].map { .init($0) } : nil, symbol: cloud ? .cloud : nil)
         }
         var seen: Set<String> = []
         let groups = clustered ? nodes.compactMap { group[$0.id] }.filter { seen.insert($0).inserted } : []
@@ -498,13 +854,14 @@ private struct Network: Sendable {
             })
         switch layout {
         case .circularNetwork: return try CircularNetworkLayout().layout(graph)
+        case .swimlaneProcess: return try SwimlaneLayout().layout(graph)
         case .clusteredNetwork: return try ClusteredNetworkLayout().layout(graph)
         case .radialNetwork: return try RadialNetworkLayout().layout(RootedGraph(graph, root: .init(center)))
         case .rankedNetwork:
             let ranks = levels.map { level in nodes.filter { group[$0.id] == level }.map { NodeID($0.id) } }
             let scene = try RankedNetworkLayout().layout(RankedGraph(graph, ranks: ranks))
             return showLevels ? try withLevels(scene, text: text) : scene
-        case .directedNetwork: return try RankedNetworkLayout().layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
+        case .directedNetwork, .processChain, .controlFlow: return try RankedNetworkLayout().layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
         case .preparedNetwork: return try prepared(graph)
         default: return try ForceNetworkLayout().layout(graph)
         }
@@ -652,7 +1009,7 @@ extension DiagramError {
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
-        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.2",
+        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.4",
         upstreamVersion: "1", package: "Swift-Graph-Graphics", fenceNames: ["graph"], fileExtensions: ["graph.json"],
         sourceFormat: .json, maximumSourceLength: GraphGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 

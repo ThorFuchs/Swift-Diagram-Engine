@@ -1,0 +1,56 @@
+{%- comment -%}
+indexed-grids/indexed-table/hierarchical-index-table → Swift-Composition-Graphics.
+A group is written once, beside its first row and above its columns. A cell without data is a dash, and the unit stands
+below the table. The table is as high as its rows; at most 22 columns and 500 rows of values.
+{%- endcomment -%}
+{%- assign rowGroups = data | map: "rowGroup" | uniq -%}
+{%- assign columnGroups = data | map: "columnGroup" | uniq -%}
+{%- comment -%} The package would round to two digits. Without a count, a number keeps its own. {%- endcomment -%}
+{%- assign digits = parameters.decimals -%}
+{%- if digits == nil -%}
+  {%- assign most = 0 -%}
+  {%- for row in data -%}
+    {%- capture text %}{{ row.value | decimals }}{% endcapture -%}
+    {%- assign parts = text | split: "." -%}
+    {%- if parts.size > 1 %}{% assign most = parts[1] | size | at_least: most %}{% endif -%}
+  {%- endfor -%}
+  {%- if most > 2 %}{% assign digits = most | at_most: 6 %}{% endif -%}
+{%- endif -%}
+{
+  "schemaVersion": 1,
+  "table": {
+    "note": {{ context.unit | to_json }},
+    "columns": [
+      {%- comment %} Every column has a heading; one without a name is a character without width. {% endcomment %}
+      {"key": "group", "label": {% if context.corner %}{{ context.corner | to_json }}{% else %}"\u2060"{% endif %}, "index": true},
+      {"key": "row", "label": "\u2060", "index": true}
+      {%- for group in columnGroups %}
+      {%- assign outer = forloop.index0 %}
+      {%- assign names = data | where: "columnGroup", group | map: "column" | uniq %}
+      {%- for name in names %},
+      {"key": "{{ outer }}-{{ forloop.index0 }}", "label": {{ name | to_json }}, "group": [{{ group | to_json }}], "type": "number"{% if digits != nil %}, "decimals": {{ digits }}{% endif %}}
+      {%- endfor %}
+      {%- endfor %}
+    ],
+    "rows": [
+    {%- for rowGroup in rowGroups %}
+      {%- assign lastGroup = forloop.last %}
+      {%- assign inside = data | where: "rowGroup", rowGroup %}
+      {%- assign lines = inside | map: "row" | uniq %}
+      {%- for line in lines %}
+      {%- assign own = inside | where: "row", line %}
+      {"group": {{ rowGroup | to_json }}, "row": {{ line | to_json }}
+        {%- for group in columnGroups %}
+        {%- assign outer = forloop.index0 %}
+        {%- assign names = data | where: "columnGroup", group | map: "column" | uniq %}
+        {%- assign part = own | where: "columnGroup", group %}
+        {%- for name in names %}
+        {%- assign cell = part | where: "column", name | first %}, "{{ outer }}-{{ forloop.index0 }}": {% if cell %}{{ cell.value }}{% else %}null{% endif %}
+        {%- endfor %}
+        {%- endfor %}}{% unless lastGroup and forloop.last %},{% endunless %}
+      {%- endfor %}
+    {%- endfor %}
+    ]
+  },
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 12}
+}

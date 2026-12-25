@@ -1,0 +1,13 @@
+{%- comment -%}
+role-structured/journey/user-journey → Swift-Composition-Graphics.
+The height of the face at each step is its score. Steps that do not fit beside each other continue in a further band, so the
+journey is as high as its bands.
+The type has no size of its own, so a step gets 136 points, up to six in a band.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "journey": {
+    "steps": {{ data | to_json }}
+  },
+  "frame": {"width": {{ data.size | at_most: 6 | times: 136 | plus: 80 }}, "height": 360, "unit": "pt", "padding": 12}
+}

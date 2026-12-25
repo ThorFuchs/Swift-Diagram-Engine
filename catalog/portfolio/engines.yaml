@@ -11,8 +11,8 @@ engines:
   technicalDispatch: linked
   input: Composition request JSON, or widget markup
   realization: Native Swift layout and scene; SVG and vector PDF
-  scope: Static cards, records, boards and authored scenes; not application UI.
-  holds: Pictures come from the host. No projection from the catalogue yet; requests are written by hand.
+  scope: Tables, Kanban boards, Gantt charts and user journeys from the catalogue’s documents; static cards, records, boards and authored scenes; not application UI.
+  holds: Pictures come from the host. A table has at most 24 columns and 500 rows, a Kanban board 24 columns. Requests for the rest are written by hand.
 - id: chart-graphics
   name: Chart Graphics
   package: Swift-Chart-Graphics
@@ -31,10 +31,10 @@ engines:
   lane: native-specialist
   lifecycle: existing-package
   technicalDispatch: linked-macos-ios
-  input: Selector, rows of a tree and their context
+  input: Selector, rows of a tree, a network or a process, and their context
   realization: Native Swift layout and scene; SVG on every platform, PDF on Apple platforms
-  scope: Trees, mind maps and prepared networks; control flow through Graphviz layout.
-  holds: The adapter draws trees and mind maps; prepared networks and control flow are not connected.
+  scope: Trees, mind maps, networks, processes, control flows and swimlanes.
+  holds: Only control flows and swimlanes show the role of a step by its outline. A label has one line.
 updates:
   plot:
     lifecycle: existing-package
@@ -49,7 +49,7 @@ updates:
   cartography:
     lifecycle: existing-package
     technicalDispatch: linked-macos-ios
-    holds: No projection from the catalogue yet; requests are written by hand.
+    holds: No Mercator map, no dark drawing, and the opacity of symbols is fixed.
   color-graphics:
     lifecycle: existing-package
     technicalDispatch: linked-macos-ios

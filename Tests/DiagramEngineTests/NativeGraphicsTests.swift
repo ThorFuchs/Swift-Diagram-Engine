@@ -159,7 +159,8 @@ struct NativeGraphicsTests {
         let source = try GraphGraphicsSource(request)
         let scene = try source.scene(measure: Self.measure)
         let rows = try #require(projector.catalog.specimen(id)?.example.data.arrayValue)
-        #expect(scene.edges.count == (source.layout.isTree ? rows.count - 1 : rows.count))
+        let links = source.layout == .processChain ? rows.reduce(0) { $0 + ($1["after"]?.arrayValue?.count ?? 0) } : rows.count
+        #expect(scene.edges.count == (source.layout.isTree ? rows.count - 1 : links))
         #expect(scene.nodes.count == source.nodes.count && (!source.layout.isTree || rows.count == source.nodes.count))
         #expect(!scene.diagnostics.contains { $0.code == .missingRoute || $0.code == .overlap })
         #expect(try source.scene(measure: Self.measure) == scene, "the same drawing every time")
@@ -168,6 +169,84 @@ struct NativeGraphicsTests {
         for node in source.nodes { #expect(svg.contains(">\(node.label)</text>"), "\(node.label)") }
         let ink = try #require(request.style?.ink)
         #expect(svg.lowercased().contains(String(ink.hex.prefix(7)).lowercased()), "the document's ink")
+    }
+
+    /// A machine and a network can have the same name, and a network has a cloud before its own.
+    @Test func aMachineIsJoinedToItsNetworks() throws {
+        let source = try graph("""
+            {"selector": "graphs/network/network-topology", "data": [{"host": "Office", "network": "Office", "address": ".1"}, {"host": "Office", "network": "Lab"}],
+             "context": {"networks": [{"network": "Lab", "address": "10.1.0.0/24"}, {"network": "Office"}, {"network": "Spare"}]}}
+            """)
+        #expect(source.nodes.map(\.label) == ["Lab 10.1.0.0/24", "Office", "Spare", "Office"])
+        #expect(source.links.map(\.label) == [".1", ""])
+        let scene = try source.scene { try MeasuredNode(id: $0, label: $1, width: 80, height: 30) }
+        #expect(scene.nodes.filter { $0.value.symbol == .cloud }.count == 3 && scene.edges.count == 2)
+        #expect(scene.nodes.allSatisfy { $0.value.width == ($0.value.symbol == nil ? 80 : 80 + GraphSymbol.size + GraphSymbol.spacing) })
+        #expect(scene.edges.allSatisfy { $0.arrows == .none })
+        for (index, node) in scene.nodes.enumerated() { #expect(!scene.nodes[..<index].contains { $0.frame.intersects(node.frame) }) }
+    }
+
+    /// A step stands behind all those it waits for, wherever its row is.
+    @Test func aStepStandsBehindThoseItWaitsFor() throws {
+        func scene(_ parameters: String) throws -> GraphScene {
+            try graph("""
+                {"selector": "graphs/workflow/process-chain", "parameters": {\(parameters)},
+                 "data": [{"step": "Ship", "after": ["Pack", "Pay"]}, {"step": "Order", "owner": "Shop"}, {"step": "Pay", "after": ["Order"]},
+                          {"step": "Pick", "after": ["Order"]}, {"step": "Pack", "after": ["Pick"]}]}
+                """).scene { try MeasuredNode(id: $0, label: $1, width: 60, height: 20) }
+        }
+        let down = try scene(""), right = try scene(#""direction": "right", "showOwner": false"#)
+        func center(_ scene: GraphScene, _ id: String) -> GraphPoint { scene.nodes.first { $0.id.rawValue == id }!.frame.center }
+        for (first, then) in [("Order", "Pay"), ("Order", "Pick"), ("Pick", "Pack"), ("Pack", "Ship"), ("Pay", "Ship")] {
+            #expect(center(down, first).y < center(down, then).y && center(right, first).x < center(right, then).x, "\(first) \(then)")
+        }
+        #expect(down.edges.count == 5 && down.edges.allSatisfy { $0.arrows == .forward })
+        #expect(down.nodes.map(\.value.label).contains("Order · Shop") && right.nodes.map(\.value.label).contains("Order"))
+    }
+
+    /// Lanes follow the order of the steps, and the outline of a step shows its role.
+    @Test func aProcessStaysInItsLanes() throws {
+        func source(_ parameters: String) throws -> GraphGraphicsSource {
+            try graph("""
+                {"selector": "graphs/workflow/swimlane-process", "parameters": {\(parameters)},
+                 "data": [{"source": "a", "target": "b"}, {"source": "b", "target": "c", "label": "no"}, {"source": "b", "target": "d", "label": "yes"}, {"source": "c", "target": "a"}],
+                 "context": {"nodes": [{"node": "a", "lane": "Guest", "label": "Ask"}, {"node": "b", "lane": "Host", "kind": "decision"},
+                                       {"node": "c", "lane": "Guest", "kind": "data"}, {"node": "d", "lane": "Host", "kind": "end"}]}}
+                """)
+        }
+        for (parameters, right) in [("", true), (#""direction": "down""#, false)] {
+            let scene = try source(parameters).scene(measure: Self.measure)
+            #expect(scene.nodes.map(\.value.label) == ["Ask", "b", "c", "d"] && scene.nodes.map(\.value.shape) == [.box, .diamond, .parallelogram, .capsule])
+            #expect(scene.edges.count == 4 && scene.edges.allSatisfy { $0.arrows == .forward } && scene.diagnostics.isEmpty)
+            let guest = try #require(scene.groups.first { $0.id.rawValue == "Guest" }?.frame), host = try #require(scene.groups.first { $0.id.rawValue == "Host" }?.frame)
+            #expect(right ? guest.maxY <= host.y : guest.maxX <= host.x)
+            for (node, lane) in zip(scene.nodes, [guest, host, guest, host]) {
+                #expect(node.frame.x >= lane.x && node.frame.maxX <= lane.maxX && node.frame.y >= lane.y && node.frame.maxY <= lane.maxY)
+            }
+        }
+    }
+
+    /// The outline of a step shows its role, and only the way back runs against the direction.
+    @Test func aControlFlowShowsTheRoleOfItsSteps() throws {
+        func source(_ rest: String) throws -> GraphGraphicsSource {
+            try graph("""
+                {"selector": "graphs/workflow/control-flow", \(rest)
+                 "data": [{"source": "a", "target": "b"}, {"source": "b", "target": "c", "label": "yes"}, {"source": "b", "target": "d", "label": "no"}, {"source": "d", "target": "b"}]}
+                """)
+        }
+        let nodes = #""context": {"nodes": [{"node": "a", "kind": "start", "label": "Order"}, {"node": "b", "kind": "decision"}, {"node": "c", "kind": "end"}, {"node": "d", "kind": "data"}]},"#
+        for (parameters, right) in [("", false), (#""parameters": {"direction": "right"},"#, true)] {
+            let scene = try source(nodes + parameters).scene(measure: Self.measure)
+            #expect(scene.nodes.map(\.value.label) == ["Order", "b", "c", "d"] && scene.nodes.map(\.value.shape) == [.capsule, .diamond, .capsule, .parallelogram])
+            #expect(scene.edges.compactMap(\.label?.text) == ["yes", "no"] && scene.diagnostics.isEmpty)
+            let frames = scene.nodes.map(\.frame)
+            for (from, to) in [(0, 1), (1, 2), (1, 3)] {
+                #expect(right ? frames[from].maxX <= frames[to].x : frames[from].maxY <= frames[to].y)
+            }
+        }
+        // Without a list every step is an ordinary one.
+        let plain = try source("").scene(measure: Self.measure)
+        #expect(plain.nodes.map(\.value.label) == ["a", "b", "c", "d"] && plain.nodes.allSatisfy { $0.value.shape == .box })
     }
 
     /// The same tree as parents and as paths, in every layout.
@@ -214,6 +293,30 @@ struct NativeGraphicsTests {
         (#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "b"}], "context": {"levels": ["1"], "nodes": [{"node": "a", "level": "1"}, {"node": "b", "level": "2"}]}}"#, "level of 'b'"),
         (#"{"selector": "graphs/network/rank-constrained-network", "data": [{"source": "a", "target": "a"}], "context": {"levels": ["1", "2"], "nodes": [{"node": "a", "level": "1"}]}}"#, "'2' has no node"),
         (#"{"selector": "graphs/network/directed-network", "data": [{"source": "a", "target": "a"}]}"#, "two different"),
+        (#"{"selector": "graphs/network/network-topology", "data": []}"#, "/data"),
+        (#"{"selector": "graphs/network/network-topology", "data": [{"host": "a", "network": "N"}, {"host": "a", "network": "N"}]}"#, "twice"),
+        (#"{"selector": "graphs/network/network-topology", "data": [{"host": "a", "network": "N", "address": "1"}, {"host": "b", "network": "N", "address": "1"}]}"#, "/data/1/address"),
+        (#"{"selector": "graphs/network/network-topology", "data": [{"host": "a", "network": "N"}], "context": {"networks": [{"network": "M"}]}}"#, "'N' is not one of networks"),
+        (#"{"selector": "graphs/network/network-topology", "data": [{"host": "a", "network": "N", "kind": "x"}]}"#, "'kind'"),
+        (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}, {"step": "a"}]}"#, "twice"),
+        (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a", "after": ["b"]}]}"#, "'b' is not a step"),
+        (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "z"}, {"step": "a", "after": ["b"]}, {"step": "b", "after": ["a"]}]}"#, "waits for itself"),
+        (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}], "parameters": {"direction": "left"}}"#, "/parameters/direction"),
+        (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}], "context": {"unit": "h"}}"#, "'unit'"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": []}"#, "/data"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "b"}], "context": {"nodes": [{"node": "a"}]}}"#, "/data/0/target"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "b"}, {"source": "a", "target": "b"}]}"#, "/data/1"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/context/nodes/0/lane"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "b"}], "parameters": {"direction": "up"}}"#, "/parameters/direction"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "b"}]}"#, "'context'"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a"}]}}"#, "'lane'"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [], "context": {"nodes": []}}"#, "/data"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "b"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/data/0/target"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}, {"node": "a", "lane": "M"}]}}"#, "twice"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}, {"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/data/1"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": ""}]}}"#, "/context/nodes/0/lane"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L", "kind": "loop"}]}}"#, "/context/nodes/0/kind"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}, "parameters": {"direction": "up"}}"#, "/parameters/direction"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1}]}"#, "y2"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 1, "y2": 1}, {"source": "a", "target": "c", "x1": 5, "y1": 0, "x2": 2, "y2": 2}]}"#, "two positions"),
         (#"{"selector": "graphs/network/prepared-directed-network", "data": [{"source": "a", "target": "b", "x1": 0, "y1": 0, "x2": 0, "y2": 0}]}"#, "overlap"),

@@ -1,0 +1,43 @@
+{%- comment -%}
+geography/geo-vector/geographic-vector-arrows → Swift-Cartography. An arrow starts at its place and points along its bearing
+on this map. The package has no Mercator map. Its longest arrow has 4 to 200 points.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
+colours, whatever the theme.
+{%- endcomment -%}
+{%- assign frame = data | geo_frame -%}
+{%- assign world = frame.wide -%}
+{%- if parameters.extent == "world" %}{% assign world = true %}{% endif -%}
+{%- assign lon = frame.lon -%}
+{%- if parameters.extent == "world" %}{% assign lon = 0 %}{% endif -%}
+{%- assign turn = 0 -%}
+{%- if context.directionConvention == "from" %}{% assign turn = 180 %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "subject": {"kind": "world"},
+{%- if world %}
+  "extent": {"kind": "world"},
+{%- else %}
+  "extent": {"kind": "bounds", "bounds": {"west": {{ frame.west }}, "south": {{ frame.south }}, "east": {{ frame.east }}, "north": {{ frame.north }}, "longitudeMode": "{% if frame.crosses %}crossesAntimeridian{% else %}normal{% endif %}"}},
+{%- endif %}
+{%- if world %}
+  "projection": {"kind": "equirectangular", "centralMeridian": {{ lon }}},
+{%- else %}
+  "projection": {"kind": "azimuthalEqualArea", "center": [{{ frame.lon }}, {{ frame.lat }}]},
+{%- endif %}
+  "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
+  "layers": [
+    {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}
+  ],
+  "labels": {"mode": "off"},
+  "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
+  "data": {
+    "type": "vectorArrows",
+    "maximumLength": {{ parameters.vectorScale | times: 32 | at_least: 4 | at_most: 200 }},
+    "rows": [{% for row in data %}
+      {"lon": {{ row.lon }}, "lat": {{ row.lat }}, "direction": {{ row.direction | plus: turn | modulo: 360 }}, "magnitude": {{ row.magnitude }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    ],
+    "legend": {"unit": {{ context.magnitudeUnit | to_json }}}
+  }
+}

@@ -8252,6 +8252,12 @@
    "type": "indexed-series/timeline/gantt-task-schedule"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/timeline/gantt-task-schedule"
+  },
+  {
    "engine": "plot",
    "examples": 1,
    "route": "example",
@@ -8492,6 +8498,12 @@
    "type": "indexed-grids/indexed-table/hierarchical-index-table"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-grids/indexed-table/hierarchical-index-table"
+  },
+  {
    "engine": "plot",
    "examples": 1,
    "route": "recipe",
@@ -8507,6 +8519,12 @@
    "engine": "echarts",
    "examples": 1,
    "route": "example",
+   "type": "indexed-grids/indexed-table/typed-data-table"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
    "type": "indexed-grids/indexed-table/typed-data-table"
   },
   {
@@ -8588,8 +8606,20 @@
    "type": "role-structured/journey/user-journey"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/journey/user-journey"
+  },
+  {
    "engine": "mermaid",
    "examples": 3,
+   "route": "recipe",
+   "type": "role-structured/kanban/kanban-workflow"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
    "route": "recipe",
    "type": "role-structured/kanban/kanban-workflow"
   },
@@ -9086,6 +9116,12 @@
    "type": "graphs/network/network-topology"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/network-topology"
+  },
+  {
    "engine": "echarts",
    "examples": 2,
    "route": "example",
@@ -9272,6 +9308,12 @@
    "type": "graphs/workflow/control-flow"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/control-flow"
+  },
+  {
    "engine": "mermaid",
    "examples": 0,
    "route": "recipe",
@@ -9279,6 +9321,12 @@
   },
   {
    "engine": "graphviz",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/process-chain"
+  },
+  {
+   "engine": "graph-graphics",
    "examples": 0,
    "route": "recipe",
    "type": "graphs/workflow/process-chain"
@@ -9296,6 +9344,12 @@
    "type": "graphs/workflow/swimlane-process"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/swimlane-process"
+  },
+  {
    "engine": "echarts",
    "examples": 0,
    "route": "recipe",
@@ -9303,6 +9357,12 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/choropleth/bivariate-region-choropleth"
+  },
+  {
+   "engine": "cartography",
    "examples": 0,
    "route": "recipe",
    "type": "geography/choropleth/bivariate-region-choropleth"
@@ -9320,7 +9380,19 @@
    "type": "geography/choropleth/region-choropleth"
   },
   {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/choropleth/region-choropleth"
+  },
+  {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-density/geographic-density-contours"
+  },
+  {
+   "engine": "cartography",
    "examples": 0,
    "route": "recipe",
    "type": "geography/geo-density/geographic-density-contours"
@@ -9332,7 +9404,19 @@
    "type": "geography/geo-density/geographic-hexbin"
   },
   {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-density/geographic-hexbin"
+  },
+  {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-extent/geographic-bounding-boxes"
+  },
+  {
+   "engine": "cartography",
    "examples": 0,
    "route": "recipe",
    "type": "geography/geo-extent/geographic-bounding-boxes"
@@ -9344,7 +9428,19 @@
    "type": "geography/geo-field/geographic-grid-contours"
   },
   {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-field/geographic-grid-contours"
+  },
+  {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-field/geographic-grid-raster"
+  },
+  {
+   "engine": "cartography",
    "examples": 0,
    "route": "recipe",
    "type": "geography/geo-field/geographic-grid-raster"
@@ -9356,13 +9452,31 @@
    "type": "geography/geo-tessellation/projected-voronoi-map"
   },
   {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-tessellation/projected-voronoi-map"
+  },
+  {
    "engine": "plot",
    "examples": 0,
    "route": "recipe",
    "type": "geography/geo-vector/geographic-valued-route"
   },
   {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-vector/geographic-valued-route"
+  },
+  {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/geo-vector/geographic-vector-arrows"
+  },
+  {
+   "engine": "cartography",
    "examples": 0,
    "route": "recipe",
    "type": "geography/geo-vector/geographic-vector-arrows"
@@ -9375,6 +9489,12 @@
   },
   {
    "engine": "plot",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/map/geographic-centered-distance-map"
+  },
+  {
+   "engine": "cartography",
    "examples": 0,
    "route": "recipe",
    "type": "geography/map/geographic-centered-distance-map"
@@ -9488,6 +9608,12 @@
    "type": "geography/symbol-map/geographic-spike-map"
   },
   {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
+   "type": "geography/symbol-map/geographic-spike-map"
+  },
+  {
    "engine": "plot",
    "examples": 2,
    "route": "recipe",
@@ -9497,6 +9623,12 @@
    "engine": "vega-lite",
    "examples": 1,
    "route": "example",
+   "type": "geography/symbol-map/proportional-symbol-map"
+  },
+  {
+   "engine": "cartography",
+   "examples": 0,
+   "route": "recipe",
    "type": "geography/symbol-map/proportional-symbol-map"
   },
   {

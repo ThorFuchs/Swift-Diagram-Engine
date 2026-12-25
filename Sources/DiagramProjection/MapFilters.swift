@@ -4,9 +4,10 @@ import Foundation
 import Liquid
 
 /// Filters for recipes that draw maps. They work on rows with `lon` and `lat`,
-/// with `west`, `south`, `east` and `north`, or with a GeoJSON `geometry`.
+/// with `west`, `south`, `east` and `north`, or with a GeoJSON `geometry`, or on
+/// positions `[lon, lat]`.
 enum MapFilters {
-    static let all = [frame, window, features, boxes, cells, extent, distances, circle, country, mix, sqrt]
+    static let all = [frame, window, inside, features, boxes, cells, extent, distances, circle, country, mix, sqrt]
 
     private static func json(_ value: LiquidValue) throws -> JSONValue {
         try JSONValue(json: JSONFilter.encode(value))
@@ -61,6 +62,7 @@ enum MapFilters {
     private static func covers(_ rows: JSONValue) -> [Cover] {
         (rows.arrayValue ?? [rows]).flatMap { row -> [Cover] in
             if let lon = row["lon"]?.numberValue, let lat = row["lat"]?.numberValue { return [(lon, lon, lat, lat)] }
+            if let place = row.arrayValue, place.count == 2, let lon = place[0].numberValue, let lat = place[1].numberValue { return [(lon, lon, lat, lat)] }
             if let west = row["west"]?.numberValue, let east = row["east"]?.numberValue,
                let south = row["south"]?.numberValue, let north = row["north"]?.numberValue { return [(west, east, south, north)] }
             return (row["geometry"].map(polygons) ?? []).joined().compactMap { ring in
@@ -108,6 +110,31 @@ enum MapFilters {
         })]))
     }
 
+    /// `geo_inside`: a place `lon` and `lat` inside the `geometry` of a row, for
+    /// its name: the middle of the longest way from west to east through the
+    /// largest polygon, at the height of that polygon's middle.
+    static let inside = LiquidFilter("geo_inside") { value, _, _ in
+        guard let geometry = try json(value)["geometry"] else { return .null }
+        func size(_ rings: [[(lon: Double, lat: Double)]]) -> Double { rings.first.map { abs(turn($0)) } ?? 0 }
+        guard let rings = polygons(geometry).max(by: { size($0) < size($1) }), let outer = rings.first, size(rings) > 0,
+              let south = outer.map(\.lat).min(), let north = outer.map(\.lat).max() else { return .null }
+        // A little off the middle, where a corner is unlikely.
+        let lat = south + (north - south) * 0.4999
+        let borders = rings.flatMap { ring in
+            zip(ring, ring.dropFirst()).compactMap { a, b in
+                (a.lat > lat) == (b.lat > lat) ? nil : a.lon + (b.lon - a.lon) * (lat - a.lat) / (b.lat - a.lat)
+            }
+        }.sorted()
+        let ways = stride(from: 0, to: borders.count - 1, by: 2).map { (borders[$0], borders[$0 + 1]) }
+        guard let widest = ways.max(by: { $0.1 - $0.0 < $1.1 - $1.0 }) else { return .null }
+        return try liquid(.object(["lon": .number(rounded((widest.0 + widest.1) / 2)), "lat": .number(rounded(lat))]))
+    }
+
+    /// Twice the area of a ring, positive if it runs clockwise.
+    private static func turn(_ ring: [(lon: Double, lat: Double)]) -> Double {
+        zip(ring, ring.dropFirst()).reduce(0) { $0 + ($1.1.lon - $1.0.lon) * ($1.1.lat + $1.0.lat) }
+    }
+
     private static func polygons(_ geometry: JSONValue) -> [[[(lon: Double, lat: Double)]]] {
         let coordinates = geometry["coordinates"]?.arrayValue ?? []
         let polygons = geometry["type"]?.stringValue == "MultiPolygon" ? coordinates.map { $0.arrayValue ?? [] } : [coordinates]
@@ -124,9 +151,7 @@ enum MapFilters {
     private static func wound(_ geometry: JSONValue) -> JSONValue {
         let polygons = polygons(geometry).map { rings in
             JSONValue.array(rings.enumerated().map { index, ring in
-                // Twice the area, positive if the ring runs clockwise.
-                let area = zip(ring, ring.dropFirst()).reduce(0) { $0 + ($1.1.lon - $1.0.lon) * ($1.1.lat + $1.0.lat) }
-                return .array(((area > 0) == (index == 0) ? ring : ring.reversed()).map { .array([.number($0.lon), .number($0.lat)]) })
+                .array(((turn(ring) > 0) == (index == 0) ? ring : ring.reversed()).map { .array([.number($0.lon), .number($0.lat)]) })
             })
         }
         return .object(["type": .string("MultiPolygon"), "coordinates": .array(polygons)])

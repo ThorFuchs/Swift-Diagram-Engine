@@ -103,17 +103,17 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
         // Composition 0.5.0 and Temporal 0.4.0 are the first versions with the rounded look.
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.6.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.5.0"),
         // The first version on the catalogue's 1.0.0.
         .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.5.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.3.0"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),

@@ -1,0 +1,12 @@
+{%- comment -%}
+indexed-series/timeline/gantt-task-schedule → Swift-Composition-Graphics.
+Every task is a bar over its days, the last one included; without a last day it is a diamond. A legend explains states and
+critical tasks. The chart is as high as its tasks.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "gantt": {
+    "tasks": {{ data | to_json }}
+  },
+  "frame": {"width": 760, "height": 360, "unit": "pt", "padding": 12}
+}
