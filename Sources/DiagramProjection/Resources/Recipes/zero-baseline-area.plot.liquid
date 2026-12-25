@@ -7,10 +7,11 @@ No legend, so the plot gets the full height.
 {
   "width": {{ parameters.width }},
   "height": {{ parameters.height }},
-  "marginTop": 20,
+  "marginTop": 32,
+  "marginBottom": 44,
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
-  "x": {"label": {{ context.xUnit | to_json }}},
+  "x": {"label": {{ context.xUnit | to_json }}, "labelAnchor": "center", "labelOffset": 38},
   "y": {"grid": {{ parameters.grid }}, "label": {{ context.yUnit | to_json }}},
   "data": {"rows": {{ data | sort: "x" | to_json }}},
   "marks": [

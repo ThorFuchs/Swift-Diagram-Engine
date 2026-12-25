@@ -19,6 +19,14 @@
   drawing has to be; it was cut before.
 - The names and purposes of the types come from Swift-Diagram-Catalog, like their
   contracts. This package holds no copy any more.
+- Swift-Chart-Graphics draws gauges, progress rings and radial hierarchies from
+  their documents. Its gauge doesn't draw the zones and says so; ECharts does.
+- The grid map in Observable Plot follows `step`. It had a line every 10 degrees
+  whatever the step.
+- In Observable Plot, the name of the horizontal axis of lines and areas no longer
+  runs into the last numbers, and the first number of a heatmap's legend is whole.
+  A heatmap in Vega-Lite has the same colours as in Plot, without a hint of
+  purple in the middle, and the whole name of its unit.
 
 ## 0.9.0 — 2026-12-25
 

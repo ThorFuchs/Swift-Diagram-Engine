@@ -141,3 +141,6 @@ trees/tree/indented-tree	graph-graphics
 trees/tree/radial-node-tree	graph-graphics
 trees/tree/tidy-tree	graph-graphics
 trees/work-breakdown/work-breakdown	graph-graphics
+keyed-measures/gauge/bounded-value-gauge	chart-graphics
+keyed-measures/gauge/concentric-progress-rings	chart-graphics
+trees/hierarchy-layout/radial-hierarchy	chart-graphics

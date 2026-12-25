@@ -1,6 +1,7 @@
 {%- comment -%}
 geography/map/geographic-graticule-map → Observable Plot (Swift-Plot specification).
 The named lines in the first palette colour; a name stands above its line, or beside a meridian.
+The thin lines are data, because Plot's own graticule is fixed at 10 degrees.
 {%- endcomment -%}
 {%- assign accent = style.palette | first -%}
 {%- assign aside = -160 -%}
@@ -18,7 +19,17 @@ The named lines in the first palette colour; a name stands above its line, or be
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
   "projection": {"type": {{ projection | to_json }}, "rotate": [0, {% if projection == "orthographic" %}-20{% else %}0{% endif %}], "inset": 4, "domain": {"type": "Sphere"}},
   "marks": [
-    {"mark": "graticule", "options": {"step": {{ parameters.step }}, "stroke": {{ style.gridColor | to_json }}, "strokeOpacity": 1}},
+    {"mark": "geo", "data": [
+      {%- assign meridians = 360 | divided_by: parameters.step -%}
+      {%- assign parallels = 89 | divided_by: parameters.step -%}
+      {%- assign south = 0 | minus: parallels -%}
+      {%- for line in (1..meridians) -%}
+        {"type": "LineString", "coordinates": [{% for step in (0..45) %}[{{ line | times: parameters.step | minus: 180 }}, {{ step | times: 4 | minus: 90 }}]{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+      {%- endfor -%}
+      {%- for line in (south..parallels) -%}
+        {"type": "LineString", "coordinates": [{% for step in (0..90) %}[{{ step | times: 4 | minus: 180 }}, {{ line | times: parameters.step }}]{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+     ], "options": {"stroke": {{ style.gridColor | to_json }}}},
     {%- if context.outlines %}
     {"mark": "geo", "data": {{ context.outlines | geo_features | to_json }}, "options": {"fill": {{ land | to_json }}, "stroke": {{ shore | to_json }}, "strokeWidth": 1}},
     {%- endif %}

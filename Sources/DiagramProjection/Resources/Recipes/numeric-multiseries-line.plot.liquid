@@ -7,10 +7,11 @@ requested outer height minus one legend row.
 {
   "width": {{ parameters.width }},
   "height": {% if parameters.showLegend %}{{ parameters.height | minus: 38 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
-  "marginTop": 20,
+  "marginTop": 32,
+  "marginBottom": 44,
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
-  "x": {"label": {{ context.xUnit | to_json }}},
+  "x": {"label": {{ context.xUnit | to_json }}, "labelAnchor": "center", "labelOffset": 38},
   "y": {"grid": {{ parameters.grid }}, "label": {{ context.yUnit | to_json }}},
   "color": {"domain": {{ context.seriesOrder | to_json }}, "range": {{ style.palette | to_json }},
             "legend": {{ parameters.showLegend }}},

@@ -59,7 +59,6 @@ struct NativeGraphicsTests {
         let catalog = projector.catalog
         let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
         // The adapter takes no images, so the catalogue doesn't list the image scatter.
-        // The gauges and the sunburst draw their gallery examples; their contracts have other columns.
         #expect(drawn.count == 136)
         let images = "multivariate-observations/scatter/image-scatter"
         let listed = Set(drawn.map(\.type.description))
@@ -68,7 +67,7 @@ struct NativeGraphicsTests {
         #expect(listed.subtracting(try ChartGraphicsSource.qualifiedSelectors()) == [])
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
-        #expect(fromDocuments.count == 133)
+        #expect(fromDocuments.count == 136)
         let graphs = catalog.realizations.filter { $0.engine == "graph-graphics" && $0.route == .recipe }
         #expect(Set(graphs.map(\.type.description)) == Set(GraphGraphicsSource.Layout.allCases.map(\.rawValue)))
     }
