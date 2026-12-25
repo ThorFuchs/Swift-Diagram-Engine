@@ -1,20 +1,49 @@
 {
  "selector": "indexed-series/state-timing/state-timing-traces",
  "context": {
-  "unit": "s"
+  "end": 15,
+  "unit": "seconds"
  },
  "data": [
   {
-   "end": 2,
-   "start": 0,
-   "state": "on",
-   "trace": "A"
+   "signal": "Button",
+   "state": "Off",
+   "time": 0
   },
   {
-   "end": 3,
-   "start": 2,
-   "state": "off",
-   "trace": "A"
+   "signal": "Button",
+   "state": "On",
+   "time": 5
+  },
+  {
+   "signal": "Button",
+   "state": "Off",
+   "time": 7
+  },
+  {
+   "signal": "Chime",
+   "state": "Off",
+   "time": 0
+  },
+  {
+   "signal": "Chime",
+   "state": "On",
+   "time": 5
+  },
+  {
+   "signal": "Chime",
+   "state": "Off",
+   "time": 12
+  },
+  {
+   "signal": "Light",
+   "state": "Off",
+   "time": 0
+  },
+  {
+   "signal": "Light",
+   "state": "On",
+   "time": 6
   }
  ],
  "parameters": {}

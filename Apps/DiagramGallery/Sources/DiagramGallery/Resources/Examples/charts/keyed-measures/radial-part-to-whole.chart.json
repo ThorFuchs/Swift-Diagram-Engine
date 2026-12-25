@@ -1,7 +1,6 @@
 {
  "selector": "keyed-measures/composition/radial-part-to-whole",
  "context": {
-  "order": "declared input order",
   "unit": "count"
  },
  "data": [

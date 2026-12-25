@@ -6,12 +6,48 @@
  },
  "data": [
   {
-   "angle": 45,
-   "radius": 3
+   "angle": 12,
+   "radius": 3.1
   },
   {
-   "angle": 315,
-   "radius": 5
+   "angle": 38,
+   "radius": 4.4
+  },
+  {
+   "angle": 51,
+   "radius": 5.2
+  },
+  {
+   "angle": 64,
+   "radius": 4.9
+  },
+  {
+   "angle": 77,
+   "radius": 6.3
+  },
+  {
+   "angle": 83,
+   "radius": 5.8
+  },
+  {
+   "angle": 118,
+   "radius": 2.7
+  },
+  {
+   "angle": 196,
+   "radius": 3.6
+  },
+  {
+   "angle": 243,
+   "radius": 1.9
+  },
+  {
+   "angle": 301,
+   "radius": 2.2
+  },
+  {
+   "angle": 334,
+   "radius": 2.9
   }
  ],
  "parameters": {}

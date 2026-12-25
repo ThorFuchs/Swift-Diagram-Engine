@@ -55,7 +55,7 @@ for folder in sorted(p for p in ROOT.iterdir() if p.is_dir()):
     if folder.name in NATIVE:
         source = json.loads((folder / "SOURCE.json").read_text(encoding="utf-8"))
         package = source["repository"].rsplit("/", 1)[-1]
-        required = re.search(re.escape(package) + r'\.git", [^)]*from: "([0-9.]+)"', PACKAGE)
+        required = re.search(re.escape(package) + r'\.git", [^)]*(?:from|branch): "([^"]+)"', PACKAGE)
         if not required or required.group(1) != source["ref"]:
             problems.append(f"{folder.name}: examples from {source['ref']}, but Package.swift requires "
                             f"{package} {required.group(1) if required else 'nowhere'}")

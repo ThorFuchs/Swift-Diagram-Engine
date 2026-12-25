@@ -10,7 +10,7 @@ One line series per series in declared order, points as [x, y] in x order on two
                 "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
   "legend": {"show": {{ parameters.showLegend }}, "top": 0, "data": {{ context.seriesOrder | to_json }},
              "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}},
-  "grid": {"left": 32, "right": 16, "bottom": 32, "top": {% if parameters.showLegend %}40{% else %}16{% endif %}, "containLabel": true},
+  "grid": {"left": 48, "right": 16, "bottom": 32, "top": {% if parameters.showLegend %}40{% else %}16{% endif %}, "containLabel": true},
   "xAxis": {
     "type": "value",
     "scale": true,

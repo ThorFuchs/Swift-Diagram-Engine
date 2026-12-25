@@ -1,25 +1,30 @@
 {
  "selector": "keyed-measures/dot/category-change-arrow",
  "context": {
-  "earlier": "baseline",
-  "later": "comparison",
-  "unit": "count"
+  "earlier": "2020",
+  "later": "2025",
+  "unit": "staff"
  },
  "data": [
   {
    "after": 5,
    "before": 8,
-   "category": "A"
+   "category": "Bakery"
   },
   {
    "after": 7,
    "before": 4,
-   "category": "B"
+   "category": "Library"
   },
   {
    "after": 6,
    "before": 6,
-   "category": "C"
+   "category": "Museum"
+  },
+  {
+   "after": 12,
+   "before": 9,
+   "category": "Pool"
   }
  ],
  "parameters": {}

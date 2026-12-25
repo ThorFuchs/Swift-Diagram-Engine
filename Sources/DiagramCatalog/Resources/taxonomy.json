@@ -171,24 +171,6 @@
       },
       {
        "candidateEngines": [],
-       "contract": "unqualified-source-candidate",
-       "contractMaturity": "unqualified-source-candidate",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "echarts"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "pictorial-magnitude-bar",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "catalog/specimens/records/bar/population-pyramid.yaml",
        "contractMaturity": "documented-reference-not-admitted",
        "decisionStatus": "scope-included-design-candidate",
@@ -438,24 +420,6 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/records/dot/point-interval-estimate.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "point-interval-estimate",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Comparable values and explicit category order."
@@ -556,25 +520,6 @@
      "profiles": [
       {
        "candidateEngines": [],
-       "contract": "unqualified-source-candidate",
-       "contractMaturity": "unqualified-source-candidate",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "antv-g2",
-        "echarts"
-       ],
-       "historicalEvidenceCount": 2,
-       "id": "directional-frequency-rose",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "catalog/specimens/records/polar-area/radial-rose-area.yaml",
        "contractMaturity": "documented-reference-not-admitted",
        "decisionStatus": "scope-included-design-candidate",
@@ -609,7 +554,7 @@
         "plot"
        ],
        "historicalEvidenceCount": 1,
-       "id": "prepared-semicircular-seat-map",
+       "id": "semicircular-seat-map",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -1026,6 +971,24 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/records/unit/stacked-observation-dots.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot"
+       ],
+       "historicalEvidenceCount": 1,
+       "id": "stacked-observation-dots",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Comparable values and explicit category order."
@@ -1099,42 +1062,6 @@
      "profiles": [
       {
        "candidateEngines": [],
-       "contract": "catalog/specimens/records/hexbin/bivariate-hexbin.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "bivariate-hexbin",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/records/hexbin/grouped-hexbin-overlap.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "grouped-hexbin-overlap",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "catalog/specimens/records/hexbin/hexbin-count.yaml",
        "contractMaturity": "documented-reference-not-admitted",
        "decisionStatus": "scope-included-design-candidate",
@@ -1161,6 +1088,42 @@
        ],
        "historicalEvidenceCount": 1,
        "id": "hexbin-size",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/records/hexbin/grouped-hexbin-overlap.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot"
+       ],
+       "historicalEvidenceCount": 1,
+       "id": "grouped-hexbin",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/records/scatter/rectangular-binned-bubble.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot"
+       ],
+       "historicalEvidenceCount": 1,
+       "id": "rectangular-binned-bubble",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -1416,32 +1379,6 @@
      "qualification": "Explicit quantile definition and comparison basis."
     },
     {
-     "contextualIntent": "Aggregate sample concentration in declared rectangular bins; cell counts and aggregation explicit.",
-     "id": "scatter",
-     "origin": "plot-r3a1",
-     "profiles": [
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/records/scatter/rectangular-binned-bubble.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "rectangular-binned-bubble",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      }
-     ],
-     "qualification": "Paired coordinates, explicit metric/scale; size is area not radius semantics."
-    },
-    {
      "contextualIntent": "Expose exact digital decomposition of numeric samples and distribution.",
      "id": "stem-and-leaf",
      "origin": "plot-r3a1",
@@ -1492,32 +1429,6 @@
       }
      ],
      "qualification": "Specify probabilistic model, frame semantics, sample size, animation/accessibility policy."
-    },
-    {
-     "contextualIntent": "A glyph represents a counted observation; preserve number of observations and multiplicity.",
-     "id": "unit",
-     "origin": "plot-r3a1",
-     "profiles": [
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/records/unit/stacked-observation-dots.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "stacked-observation-dots",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      }
-     ],
-     "qualification": "Unit denomination, denominator if proportion and rounding/partial policy explicit."
     }
    ],
    "id": "sample-populations",
@@ -1931,26 +1842,6 @@
      "profiles": [
       {
        "candidateEngines": [],
-       "contract": "catalog/specimens/ordered-series/area/centered-streamgraph.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "antv-g2",
-        "echarts",
-        "plot"
-       ],
-       "historicalEvidenceCount": 5,
-       "id": "centered-streamgraph",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "unqualified-source-candidate",
        "contractMaturity": "unqualified-source-candidate",
        "decisionStatus": "scope-included-design-candidate",
@@ -1960,24 +1851,6 @@
        ],
        "historicalEvidenceCount": 2,
        "id": "faceted-area-series",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/ordered-series/area/gapped-area.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "gapped-area",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -2062,24 +1935,6 @@
       },
       {
        "candidateEngines": [],
-       "contract": "catalog/specimens/ordered-series/area/wiggle-streamgraph.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "wiggle-streamgraph",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "catalog/specimens/ordered-series/area/zero-baseline-area.yaml",
        "contractMaturity": "documented-reference-not-admitted",
        "decisionStatus": "scope-included-design-candidate",
@@ -2090,6 +1945,26 @@
        ],
        "historicalEvidenceCount": 3,
        "id": "zero-baseline-area",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/ordered-series/area/centered-streamgraph.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "antv-g2",
+        "echarts",
+        "plot"
+       ],
+       "historicalEvidenceCount": 5,
+       "id": "streamgraph",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -2154,6 +2029,24 @@
        ],
        "historicalEvidenceCount": 1,
        "id": "radial-seasonal-bars",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/ordered-series/timeline/temporal-period-column.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot"
+       ],
+       "historicalEvidenceCount": 1,
+       "id": "temporal-period-column",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -2484,24 +2377,6 @@
       },
       {
        "candidateEngines": [],
-       "contract": "catalog/specimens/ordered-series/line/gapped-line.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "gapped-line",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "catalog/specimens/ordered-series/line/numeric-line.yaml",
        "contractMaturity": "documented-reference-not-admitted",
        "decisionStatus": "scope-included-design-candidate",
@@ -2799,32 +2674,6 @@
      "qualification": "Trace identity, time units, state domains and transition ordering."
     },
     {
-     "contextualIntent": "Ordered sequence of values, rendered as stripes; index and scale are explicit.",
-     "id": "tensor-heatmap",
-     "origin": "plot-r3a1",
-     "profiles": [
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/tensors/tensor-heatmap/diverging-value-stripes.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "diverging-value-stripes",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      }
-     ],
-     "qualification": "Shape, axis labels and missing policy; distinguish correlation coefficient from arbitrary value."
-    },
-    {
      "contextualIntent": "Show temporal extent, event timing or ordered stages.",
      "id": "timeline",
      "origin": "plot-r3a1",
@@ -2921,24 +2770,6 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/ordered-series/timeline/temporal-period-column.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "temporal-period-column",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Explicit start/end, time unit/calendar and ordering; no scheduling solver."
@@ -3021,6 +2852,63 @@
        ],
        "historicalEvidenceCount": 7,
        "id": "temporal-heatmap",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/records/scatter/ordinal-bubble-matrix.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot",
+        "vega-lite"
+       ],
+       "historicalEvidenceCount": 2,
+       "id": "ordinal-bubble-matrix",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/tensors/tensor-heatmap/correlation-matrix.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "antv-g2",
+        "echarts",
+        "plot"
+       ],
+       "historicalEvidenceCount": 3,
+       "id": "correlation-matrix",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/tensors/tensor-heatmap/diverging-value-stripes.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot"
+       ],
+       "historicalEvidenceCount": 1,
+       "id": "diverging-value-stripes",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -3129,33 +3017,6 @@
      "qualification": "Declared regular grid, extent, resolution and missing/no-data policy."
     },
     {
-     "contextualIntent": "Explicit row/column-cell values rendered as bubble coordinates; axes are cell identities.",
-     "id": "scatter",
-     "origin": "plot-r3a1",
-     "profiles": [
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/records/scatter/ordinal-bubble-matrix.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot",
-        "vega-lite"
-       ],
-       "historicalEvidenceCount": 2,
-       "id": "ordinal-bubble-matrix",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      }
-     ],
-     "qualification": "Paired coordinates, explicit metric/scale; size is area not radius semantics."
-    },
-    {
      "contextualIntent": "Expose occupancy or status at meaningful physical seating coordinates.",
      "id": "seat-grid",
      "origin": "x04-candidate",
@@ -3180,34 +3041,6 @@
       }
      ],
      "qualification": "Seat identity, row/column or coordinates, aisles/missing positions."
-    },
-    {
-     "contextualIntent": "Explicit indexed cell relations, e.g. correlation; aligned axes and estimator semantics.",
-     "id": "tensor-heatmap",
-     "origin": "plot-r3a1",
-     "profiles": [
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/tensors/tensor-heatmap/correlation-matrix.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "antv-g2",
-        "echarts",
-        "plot"
-       ],
-       "historicalEvidenceCount": 3,
-       "id": "correlation-matrix",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      }
-     ],
-     "qualification": "Shape, axis labels and missing policy; distinguish correlation coefficient from arbitrary value."
     },
     {
      "contextualIntent": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
@@ -3695,66 +3528,6 @@
      "profiles": [
       {
        "candidateEngines": [],
-       "contract": "catalog/specimens/trees/hierarchy-layout/prepared-circle-packing.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "antv-g2",
-        "plot"
-       ],
-       "historicalEvidenceCount": 4,
-       "id": "prepared-circle-packing",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/trees/hierarchy-layout/prepared-icicle.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "antv-g2",
-        "plot"
-       ],
-       "historicalEvidenceCount": 2,
-       "id": "prepared-icicle",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/trees/hierarchy-layout/prepared-treemap.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "antv-g2",
-        "echarts",
-        "graphviz",
-        "mermaid",
-        "plot"
-       ],
-       "historicalEvidenceCount": 12,
-       "id": "prepared-treemap",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "unqualified-source-candidate",
        "contractMaturity": "unqualified-source-candidate",
        "decisionStatus": "scope-included-design-candidate",
@@ -3782,6 +3555,47 @@
        ],
        "historicalEvidenceCount": 1,
        "id": "weighted-packed-containment",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/trees/hierarchy-layout/prepared-icicle.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "antv-g2",
+        "plot"
+       ],
+       "historicalEvidenceCount": 2,
+       "id": "icicle",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/trees/hierarchy-layout/prepared-treemap.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "antv-g2",
+        "echarts",
+        "graphviz",
+        "mermaid",
+        "plot"
+       ],
+       "historicalEvidenceCount": 12,
+       "id": "treemap",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,
@@ -4429,24 +4243,6 @@
       },
       {
        "candidateEngines": [],
-       "contract": "catalog/specimens/graphs/network/prepared-directed-network.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "prepared-directed-network",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
        "contract": "unqualified-source-candidate",
        "contractMaturity": "unqualified-source-candidate",
        "decisionStatus": "scope-included-design-candidate",
@@ -4516,6 +4312,24 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [],
+       "contract": "catalog/specimens/graphs/network/prepared-directed-network.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [
+        "plot"
+       ],
+       "historicalEvidenceCount": 1,
+       "id": "directed-network",
+       "parameters": null,
+       "realizationEvidence": "historical-source-or-fixture-reference",
+       "requiredChecks": null,
+       "runtimeAdmission": "not-established-by-X06",
+       "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Explicit endpoints and uniqueness; no implied force layout or graph inference."
@@ -4551,25 +4365,6 @@
      "id": "schematic-route",
      "origin": "x04-candidate",
      "profiles": [
-      {
-       "candidateEngines": [],
-       "contract": "unqualified-source-candidate",
-       "contractMaturity": "unqualified-source-candidate",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "echarts",
-        "graphviz"
-       ],
-       "historicalEvidenceCount": 2,
-       "id": "positioned-routes",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
       {
        "candidateEngines": [],
        "contract": "unqualified-source-candidate",
@@ -4855,24 +4650,6 @@
        ],
        "historicalEvidenceCount": 1,
        "id": "bivariate-region-choropleth",
-       "parameters": null,
-       "realizationEvidence": "historical-source-or-fixture-reference",
-       "requiredChecks": null,
-       "runtimeAdmission": "not-established-by-X06",
-       "semanticInput": null,
-       "status": "candidate-not-admitted",
-       "supplementalCaseCount": 0
-      },
-      {
-       "candidateEngines": [],
-       "contract": "catalog/specimens/geography/choropleth/grid-choropleth.yaml",
-       "contractMaturity": "documented-reference-not-admitted",
-       "decisionStatus": "scope-included-design-candidate",
-       "historicalEngines": [
-        "plot"
-       ],
-       "historicalEvidenceCount": 1,
-       "id": "grid-choropleth",
        "parameters": null,
        "realizationEvidence": "historical-source-or-fixture-reference",
        "requiredChecks": null,

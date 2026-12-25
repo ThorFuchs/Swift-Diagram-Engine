@@ -1,6 +1,6 @@
 {%- comment -%}
 keyed-measures/composition/radial-part-to-whole → Vega-Lite 5.
-Arcs in input order (context.order declares it), colours in that order; parameters.innerRadius is the
+Arcs in input order, colours in that order; parameters.innerRadius is the
 fraction of the outer radius left open (0 draws a pie).
 {%- endcomment -%}
 {%- capture inner -%}{{ parameters.innerRadius }} * min(width, height) / 2{%- endcapture -%}

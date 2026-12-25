@@ -1,18 +1,53 @@
 {
  "selector": "keyed-measures/bar/faceted-category-column",
  "context": {
-  "unit": "items"
+  "unit": "trips out of 100"
  },
  "data": [
   {
-   "category": "M",
-   "panel": "A",
-   "value": 2
+   "category": "On foot",
+   "panel": "City",
+   "value": 42
   },
   {
-   "category": "M",
-   "panel": "B",
-   "value": 5
+   "category": "Bicycle",
+   "panel": "City",
+   "value": 18
+  },
+  {
+   "category": "Car",
+   "panel": "City",
+   "value": 31
+  },
+  {
+   "category": "On foot",
+   "panel": "Suburb",
+   "value": 25
+  },
+  {
+   "category": "Bicycle",
+   "panel": "Suburb",
+   "value": 9
+  },
+  {
+   "category": "Car",
+   "panel": "Suburb",
+   "value": 58
+  },
+  {
+   "category": "On foot",
+   "panel": "Village",
+   "value": 12
+  },
+  {
+   "category": "Bicycle",
+   "panel": "Village",
+   "value": 14
+  },
+  {
+   "category": "Car",
+   "panel": "Village",
+   "value": 71
   }
  ],
  "parameters": {}

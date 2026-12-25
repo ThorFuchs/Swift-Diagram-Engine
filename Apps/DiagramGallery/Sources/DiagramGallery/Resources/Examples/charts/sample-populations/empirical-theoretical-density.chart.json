@@ -1,35 +1,135 @@
 {
  "selector": "sample-populations/model-diagnostic/empirical-theoretical-density",
  "context": {
-  "estimator": "synthetic prepared KDE",
+  "estimator": "kernel estimate, bandwidth 0.3",
   "referenceModel": "standard normal",
-  "unit": "density per standard unit"
+  "unit": "density per standard deviation"
  },
  "data": [
   {
-   "empirical": 0.06,
+   "empirical": 0.0028,
+   "reference": 0.0044,
+   "x": -3.0
+  },
+  {
+   "empirical": 0.0063,
+   "reference": 0.0091,
+   "x": -2.75
+  },
+  {
+   "empirical": 0.0132,
+   "reference": 0.0175,
+   "x": -2.5
+  },
+  {
+   "empirical": 0.0255,
+   "reference": 0.0317,
+   "x": -2.25
+  },
+  {
+   "empirical": 0.0462,
    "reference": 0.054,
-   "x": -2
+   "x": -2.0
   },
   {
-   "empirical": 0.22,
+   "empirical": 0.0777,
+   "reference": 0.0863,
+   "x": -1.75
+  },
+  {
+   "empirical": 0.1211,
+   "reference": 0.1295,
+   "x": -1.5
+  },
+  {
+   "empirical": 0.1754,
+   "reference": 0.1826,
+   "x": -1.25
+  },
+  {
+   "empirical": 0.236,
    "reference": 0.242,
-   "x": -1
+   "x": -1.0
   },
   {
-   "empirical": 0.48,
-   "reference": 0.399,
-   "x": 0
+   "empirical": 0.295,
+   "reference": 0.3011,
+   "x": -0.75
   },
   {
-   "empirical": 0.19,
+   "empirical": 0.3425,
+   "reference": 0.3521,
+   "x": -0.5
+  },
+  {
+   "empirical": 0.3694,
+   "reference": 0.3867,
+   "x": -0.25
+  },
+  {
+   "empirical": 0.371,
+   "reference": 0.3989,
+   "x": 0.0
+  },
+  {
+   "empirical": 0.3488,
+   "reference": 0.3867,
+   "x": 0.25
+  },
+  {
+   "empirical": 0.3122,
+   "reference": 0.3521,
+   "x": 0.5
+  },
+  {
+   "empirical": 0.2747,
+   "reference": 0.3011,
+   "x": 0.75
+  },
+  {
+   "empirical": 0.2455,
    "reference": 0.242,
-   "x": 1
+   "x": 1.0
   },
   {
-   "empirical": 0.05,
+   "empirical": 0.2216,
+   "reference": 0.1826,
+   "x": 1.25
+  },
+  {
+   "empirical": 0.1908,
+   "reference": 0.1295,
+   "x": 1.5
+  },
+  {
+   "empirical": 0.1459,
+   "reference": 0.0863,
+   "x": 1.75
+  },
+  {
+   "empirical": 0.094,
    "reference": 0.054,
-   "x": 2
+   "x": 2.0
+  },
+  {
+   "empirical": 0.0498,
+   "reference": 0.0317,
+   "x": 2.25
+  },
+  {
+   "empirical": 0.0216,
+   "reference": 0.0175,
+   "x": 2.5
+  },
+  {
+   "empirical": 0.0078,
+   "reference": 0.0091,
+   "x": 2.75
+  },
+  {
+   "empirical": 0.0024,
+   "reference": 0.0044,
+   "x": 3.0
   }
  ],
  "parameters": {}

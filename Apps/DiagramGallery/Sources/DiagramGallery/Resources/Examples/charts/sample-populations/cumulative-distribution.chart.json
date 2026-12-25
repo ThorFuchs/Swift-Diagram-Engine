@@ -1,7 +1,7 @@
 {
  "selector": "sample-populations/histogram/cumulative-distribution",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "waiting time in minutes"
  },
  "data": [
   {
@@ -9,16 +9,32 @@
    "threshold": 0
   },
   {
-   "fraction": 0.25,
-   "threshold": 2
+   "fraction": 0.08,
+   "threshold": 5
   },
   {
-   "fraction": 0.6,
-   "threshold": 4
+   "fraction": 0.27,
+   "threshold": 10
+  },
+  {
+   "fraction": 0.52,
+   "threshold": 15
+  },
+  {
+   "fraction": 0.74,
+   "threshold": 20
+  },
+  {
+   "fraction": 0.88,
+   "threshold": 25
+  },
+  {
+   "fraction": 0.95,
+   "threshold": 30
   },
   {
    "fraction": 1,
-   "threshold": 6
+   "threshold": 40
   }
  ],
  "parameters": {

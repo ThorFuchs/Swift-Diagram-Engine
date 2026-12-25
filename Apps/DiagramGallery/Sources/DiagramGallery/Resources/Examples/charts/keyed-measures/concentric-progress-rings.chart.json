@@ -1,36 +1,21 @@
 {
  "selector": "keyed-measures/gauge/concentric-progress-rings",
- "context": {
-  "overflowPolicy": "reject"
- },
+ "context": {},
  "data": [
   {
-   "lower": 0,
-   "name": "Distance",
-   "unit": "km",
-   "upper": 8,
-   "value": 6
+   "category": "Steps",
+   "maximum": 10000,
+   "value": 7400
   },
   {
-   "lower": 0,
-   "name": "Reading",
-   "unit": "pages",
-   "upper": 30,
-   "value": 18
+   "category": "Water",
+   "maximum": 2,
+   "value": 1.5
   },
   {
-   "lower": 0,
-   "name": "Water",
-   "unit": "l",
-   "upper": 1.6,
-   "value": 1.2
-  },
-  {
-   "lower": 0,
-   "name": "Sleep",
-   "unit": "h",
-   "upper": 8,
-   "value": 4
+   "category": "Reading",
+   "maximum": 45,
+   "value": 20
   }
  ],
  "parameters": {}

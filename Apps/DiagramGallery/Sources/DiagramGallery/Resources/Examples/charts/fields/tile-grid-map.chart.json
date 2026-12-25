@@ -1,20 +1,104 @@
 {
  "selector": "fields/tile-map/tile-grid-map",
  "context": {
-  "unit": "items"
+  "unit": "illustrative share in percent"
  },
  "data": [
   {
-   "column": 1,
-   "region": "A",
+   "column": 3,
+   "region": "SH",
    "row": 1,
-   "value": 4
+   "value": 29
+  },
+  {
+   "column": 3,
+   "region": "HH",
+   "row": 2,
+   "value": 45
+  },
+  {
+   "column": 4,
+   "region": "MV",
+   "row": 2,
+   "value": 23
   },
   {
    "column": 2,
-   "region": "B",
-   "row": 1,
-   "value": 9
+   "region": "HB",
+   "row": 2,
+   "value": 36
+  },
+  {
+   "column": 2,
+   "region": "NI",
+   "row": 3,
+   "value": 31
+  },
+  {
+   "column": 3,
+   "region": "ST",
+   "row": 3,
+   "value": 20
+  },
+  {
+   "column": 5,
+   "region": "BE",
+   "row": 3,
+   "value": 52
+  },
+  {
+   "column": 4,
+   "region": "BB",
+   "row": 3,
+   "value": 27
+  },
+  {
+   "column": 1,
+   "region": "NW",
+   "row": 4,
+   "value": 40
+  },
+  {
+   "column": 2,
+   "region": "HE",
+   "row": 4,
+   "value": 38
+  },
+  {
+   "column": 3,
+   "region": "TH",
+   "row": 4,
+   "value": 22
+  },
+  {
+   "column": 4,
+   "region": "SN",
+   "row": 4,
+   "value": 26
+  },
+  {
+   "column": 1,
+   "region": "RP",
+   "row": 5,
+   "value": 33
+  },
+  {
+   "column": 1,
+   "region": "SL",
+   "row": 6,
+   "value": 30
+  },
+  {
+   "column": 2,
+   "region": "BW",
+   "row": 5,
+   "value": 41
+  },
+  {
+   "column": 3,
+   "region": "BY",
+   "row": 5,
+   "value": 37
   }
  ],
  "parameters": {}

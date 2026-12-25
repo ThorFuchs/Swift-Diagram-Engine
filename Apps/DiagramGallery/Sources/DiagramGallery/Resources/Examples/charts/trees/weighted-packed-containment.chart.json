@@ -1,0 +1,68 @@
+{
+ "selector": "trees/hierarchy-layout/weighted-packed-containment",
+ "context": {
+  "unit": "million people"
+ },
+ "data": [
+  {
+   "node": "Europe"
+  },
+  {
+   "node": "Berlin",
+   "parent": "Europe",
+   "value": 3.9
+  },
+  {
+   "node": "Madrid",
+   "parent": "Europe",
+   "value": 3.4
+  },
+  {
+   "node": "Rome",
+   "parent": "Europe",
+   "value": 2.8
+  },
+  {
+   "node": "Vienna",
+   "parent": "Europe",
+   "value": 2.0
+  },
+  {
+   "node": "Asia"
+  },
+  {
+   "node": "Osaka",
+   "parent": "Asia",
+   "value": 2.7
+  },
+  {
+   "node": "Seoul",
+   "parent": "Asia",
+   "value": 9.4
+  },
+  {
+   "node": "Hanoi",
+   "parent": "Asia",
+   "value": 8.4
+  },
+  {
+   "node": "Africa"
+  },
+  {
+   "node": "Nairobi",
+   "parent": "Africa",
+   "value": 4.4
+  },
+  {
+   "node": "Accra",
+   "parent": "Africa",
+   "value": 2.3
+  },
+  {
+   "node": "Tunis",
+   "parent": "Africa",
+   "value": 0.6
+  }
+ ],
+ "parameters": {}
+}

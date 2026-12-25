@@ -11,16 +11,16 @@ extension SemanticRules {
             return []
         case "faceted-category-column":
             return once(rows, by: ["panel", "category"])
-        case "pictorial-magnitude-bar":
-            return once(rows, by: ["category"]) + symbols(rows)
-        case "direction-bin-rose":
+        case "isotype-unit":
+            return once(rows, by: ["category"]) + symbols(rows, each: context?["perSymbol"]?.numberValue ?? 1)
+        case "directional-frequency-rose":
             return directions(rows) + positive(rows, ["weight"])
         case "prepared-boxplot":
             return once(rows, by: ["group"]) + ascending(rows, ["low", "q1", "median", "q3", "high"])
         case "violin-density":
             return rising(rows, "x", within: "group", least: 2) + positive(rows, ["density"])
-        case "forest-effect-interval", "group-interval-estimate":
-            return once(rows, by: ["groupID"]) + ascending(rows, ["lower", "estimate", "upper"])
+        case "forest-effect-interval", "point-interval-estimate":
+            return once(rows, by: ["group"]) + ascending(rows, ["lower", "estimate", "upper"])
         case "mean-error-band", "forecast-interval-bands":
             return rising(rows, "x") + ascending(rows, ["lower", "estimate", "upper"])
         case "interval-range-series":
@@ -28,7 +28,7 @@ extension SemanticRules {
         case "repeated-histograms":
             return groupedBins(rows)
         case "bounded-observation-zones":
-            return zone(context?["zone"]?.arrayValue?.compactMap(\.numberValue) ?? [])
+            return zone(context?["zone"])
         case "faceted-scatter":
             return undeclared(rows, "panel", in: context, "panels")
         case "faceted-area-series":
@@ -51,7 +51,7 @@ extension SemanticRules {
             return once(rows, by: ["row", "column"]) + aisles(rows, context: context)
         case "positioned-network":
             return network(rows, nodes: context?["nodes"]?.arrayValue ?? [])
-        case "positioned-routes", "planar-route-paths":
+        case "planar-route-paths":
             return rising(rows, "sequence", within: "route", least: 2)
         case "tile-grid-map":
             return once(rows, by: ["region"]) + once(rows, by: ["row", "column"])
@@ -133,10 +133,18 @@ extension SemanticRules {
 
     // MARK: Categories, bins and directions
 
-    private static func symbols(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        let total = rows.reduce(0) { $0 + ($1["value"]?.numberValue ?? 0) }
-        guard total > 2000 else { return [] }
-        return [chartFinding(.outsideDomain, "data", "The rows have \(format(total)) symbols together; at most 2000 are drawn.", "Count in larger units, such as dozens, or use columns.")]
+    /// Every row is a whole number of symbols, each of which stands for `each`.
+    private static func symbols(_ rows: [JSONValue], each: Double) -> [SemanticDiagnostic] {
+        guard each > 0 else { return [] }
+        let counts = rows.map { ($0["value"]?.numberValue ?? 0) / each }
+        let broken = zip(rows, counts).enumerated().compactMap { index, pair -> SemanticDiagnostic? in
+            guard let value = pair.0["value"]?.numberValue, !near(pair.1, pair.1.rounded(), scale: pair.1) else { return nil }
+            return chartFinding(.contradiction, "data[\(index)].value", related: ["context.perSymbol"], "\(format(value)) isn't a whole number of symbols for \(format(each)) each.",
+                                "Round it, or let a symbol stand for less.")
+        }
+        let total = counts.reduce(0, +)
+        guard total > 2000 else { return broken }
+        return broken + [chartFinding(.outsideDomain, "data", "The rows have \(format(total.rounded())) symbols together; at most 2000 are drawn.", "Let a symbol stand for more, or use columns.")]
     }
 
     private static func directions(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
@@ -184,10 +192,11 @@ extension SemanticRules {
         }
     }
 
-    private static func zone(_ zone: [Double]) -> [SemanticDiagnostic] {
-        guard zone.count == 4, zone[0] >= zone[2] || zone[1] >= zone[3] else { return [] }
-        return [chartFinding(.contradiction, "context.zone", "The zone runs from \(format(zone[0])), \(format(zone[1])) to \(format(zone[2])), \(format(zone[3])).",
-                             "Give the least x and y first, then the largest.")]
+    private static func zone(_ zone: JSONValue?) -> [SemanticDiagnostic] {
+        [("xFrom", "xTo"), ("yFrom", "yTo")].compactMap { from, to in
+            guard let start = zone?[from]?.numberValue, let end = zone?[to]?.numberValue, start >= end else { return nil }
+            return chartFinding(.contradiction, "context.zone.\(to)", related: ["context.zone.\(from)"], "The zone runs from \(format(start)) to \(format(end)).", "End it above its start.")
+        }
     }
 
     // MARK: Periods and stages

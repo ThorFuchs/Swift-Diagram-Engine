@@ -1,21 +1,63 @@
 {
  "selector": "multivariate-observations/scatter/bounded-observation-zones",
  "context": {
-  "zone": [
-   0,
-   0,
-   3,
-   3
-  ]
+  "xUnit": "room temperature in °C",
+  "yUnit": "humidity in percent",
+  "zone": {
+   "xFrom": 20,
+   "xTo": 24,
+   "yFrom": 40,
+   "yTo": 60
+  }
  },
  "data": [
   {
-   "x": 1,
-   "y": 2
+   "x": 19.5,
+   "y": 44
   },
   {
-   "x": 4,
-   "y": 6
+   "x": 20.4,
+   "y": 48
+  },
+  {
+   "x": 21.0,
+   "y": 52
+  },
+  {
+   "x": 21.8,
+   "y": 47
+  },
+  {
+   "x": 22.4,
+   "y": 55
+  },
+  {
+   "x": 23.1,
+   "y": 58
+  },
+  {
+   "x": 20.1,
+   "y": 63
+  },
+  {
+   "x": 24.6,
+   "y": 51
+  },
+  {
+   "x": 25.2,
+   "y": 66
+  },
+  {
+   "x": 18.4,
+   "y": 39
+  },
+  {
+   "x": 21.6,
+   "y": 41
+  },
+  {
+   "x": 22.9,
+   "y": 49
   }
  ],
  "parameters": {}

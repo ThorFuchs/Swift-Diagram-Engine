@@ -1,28 +1,98 @@
 {
  "selector": "indexed-series/area/stacked-absolute-area",
  "context": {
-  "unit": "declared-common-unit"
+  "unit": "TWh per year"
  },
  "data": [
   {
-   "series": "A",
-   "value": 2,
-   "x": 0
+   "series": "Solar",
+   "value": 12,
+   "x": 2020
   },
   {
-   "series": "B",
-   "value": 3,
-   "x": 0
+   "series": "Solar",
+   "value": 15,
+   "x": 2021
   },
   {
-   "series": "A",
-   "value": 4,
-   "x": 1
+   "series": "Solar",
+   "value": 21,
+   "x": 2022
   },
   {
-   "series": "B",
-   "value": 2,
-   "x": 1
+   "series": "Solar",
+   "value": 29,
+   "x": 2023
+  },
+  {
+   "series": "Solar",
+   "value": 36,
+   "x": 2024
+  },
+  {
+   "series": "Solar",
+   "value": 44,
+   "x": 2025
+  },
+  {
+   "series": "Wind",
+   "value": 30,
+   "x": 2020
+  },
+  {
+   "series": "Wind",
+   "value": 33,
+   "x": 2021
+  },
+  {
+   "series": "Wind",
+   "value": 31,
+   "x": 2022
+  },
+  {
+   "series": "Wind",
+   "value": 38,
+   "x": 2023
+  },
+  {
+   "series": "Wind",
+   "value": 42,
+   "x": 2024
+  },
+  {
+   "series": "Wind",
+   "value": 45,
+   "x": 2025
+  },
+  {
+   "series": "Water",
+   "value": 18,
+   "x": 2020
+  },
+  {
+   "series": "Water",
+   "value": 17,
+   "x": 2021
+  },
+  {
+   "series": "Water",
+   "value": 19,
+   "x": 2022
+  },
+  {
+   "series": "Water",
+   "value": 16,
+   "x": 2023
+  },
+  {
+   "series": "Water",
+   "value": 18,
+   "x": 2024
+  },
+  {
+   "series": "Water",
+   "value": 17,
+   "x": 2025
   }
  ],
  "parameters": {

@@ -3,9 +3,8 @@
 ///
 /// A model names the primary data relation, a family the communication
 /// intent within that model, and a profile the bounded input contract and
-/// projection. Bare family or profile IDs are not globally unique; for
-/// example `point-interval-estimate` exists under both `keyed-measures/dot`
-/// and `sample-populations/estimate-interval`.
+/// projection. Only the whole key names a type; a bare family or profile
+/// ID can occur in several models.
 public struct ProfileSelector: Hashable, Sendable, Codable, CustomStringConvertible {
     public var model: String
     public var family: String

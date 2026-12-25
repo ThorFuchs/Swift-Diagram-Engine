@@ -5,11 +5,5 @@ input:
 parameters:
   semantics: A default is what the drawing uses when the parameter is left out.
 example:
-  plotCode: 'const ordered=data.slice().sort((a,b)=>a.stem-b.stem||a.leaf-b.leaf);const counts=new Map();const
-    items=ordered.map(d=>({...d,index:(counts.set(d.stem,(counts.get(d.stem)||0)+1),counts.get(d.stem))}));
-
-    Plot.plot({x:{axis:null},y:{type:"band",reverse:true},marks:[Plot.text(items,{x:"index",y:"stem",text:"leaf",fontFamily:"monospace"})]})'
-  executionStatus: not-run
-  codeLanguage: javascript
   notes:
   - Illustrative values.

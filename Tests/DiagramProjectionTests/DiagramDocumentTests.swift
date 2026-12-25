@@ -147,6 +147,19 @@ private let grouped = "keyed-measures/bar/grouped-column"
         #expect(found.allSatisfy { !$0.suggestion.isEmpty })
     }
 
+    /// A document that names a type by an earlier key is one of the type of today.
+    @Test func aDocumentWithAnEarlierKeyStillOpens() async throws {
+        let specimen = try #require(projector.catalog.specimen("correlation-matrix"))
+        let old = try #require(ProfileSelector("indexed-grids/tensor-heatmap/correlation-matrix"))
+        var document = try DiagramDocument(example: specimen)
+        let today = try await projector.project(document, engine: "chart-graphics").request.source
+        document.projection.type = old
+        let resolved = try projector.resolve(document)
+        #expect(resolved.unused.isEmpty)
+        #expect(try await projector.project(document, engine: "chart-graphics").request.source == today)
+        #expect(projector.engines(for: old) == projector.engines(for: specimen.selector))
+    }
+
     @Test func columnsThatShareAUnitMustAgree() throws {
         let specimen = try #require(projector.catalog.specimen("point-interval-estimate"))
         var document = try DiagramDocument(example: specimen)

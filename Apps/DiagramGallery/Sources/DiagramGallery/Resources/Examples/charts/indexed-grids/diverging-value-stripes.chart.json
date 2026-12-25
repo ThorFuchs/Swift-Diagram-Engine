@@ -1,0 +1,90 @@
+{
+ "selector": "indexed-grids/heatmap-records/diverging-value-stripes",
+ "context": {
+  "reference": "mean of 1991 to 2020",
+  "unit": "temperature difference in °C"
+ },
+ "data": [
+  {
+   "anomaly": -0.6,
+   "period": "2005"
+  },
+  {
+   "anomaly": -0.2,
+   "period": "2006"
+  },
+  {
+   "anomaly": 0.1,
+   "period": "2007"
+  },
+  {
+   "anomaly": -0.3,
+   "period": "2008"
+  },
+  {
+   "anomaly": -0.4,
+   "period": "2009"
+  },
+  {
+   "anomaly": 0.2,
+   "period": "2010"
+  },
+  {
+   "anomaly": -0.1,
+   "period": "2011"
+  },
+  {
+   "anomaly": 0.3,
+   "period": "2012"
+  },
+  {
+   "anomaly": 0.1,
+   "period": "2013"
+  },
+  {
+   "anomaly": 0.5,
+   "period": "2014"
+  },
+  {
+   "anomaly": 0.4,
+   "period": "2015"
+  },
+  {
+   "anomaly": 0.7,
+   "period": "2016"
+  },
+  {
+   "anomaly": 0.6,
+   "period": "2017"
+  },
+  {
+   "anomaly": 0.9,
+   "period": "2018"
+  },
+  {
+   "anomaly": 0.8,
+   "period": "2019"
+  },
+  {
+   "anomaly": 1.1,
+   "period": "2020"
+  },
+  {
+   "anomaly": 0.7,
+   "period": "2021"
+  },
+  {
+   "anomaly": 1.3,
+   "period": "2022"
+  },
+  {
+   "anomaly": 1.4,
+   "period": "2023"
+  },
+  {
+   "anomaly": 1.2,
+   "period": "2024"
+  }
+ ],
+ "parameters": {}
+}

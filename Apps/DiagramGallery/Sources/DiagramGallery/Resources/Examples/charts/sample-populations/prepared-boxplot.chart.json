@@ -1,25 +1,33 @@
 {
  "selector": "sample-populations/box/prepared-boxplot",
  "context": {
-  "unit": "ms",
-  "whiskers": "min-max"
+  "unit": "minutes to work",
+  "whiskers": "minimum to maximum"
  },
  "data": [
   {
-   "group": "A",
-   "high": 8,
-   "low": 1,
-   "median": 4,
-   "q1": 2,
-   "q3": 5
+   "group": "Bus",
+   "high": 52,
+   "low": 12,
+   "median": 26,
+   "q1": 21,
+   "q3": 34
   },
   {
-   "group": "B",
-   "high": 9,
-   "low": 2,
-   "median": 4,
-   "q1": 3,
-   "q3": 6
+   "group": "Tram",
+   "high": 33,
+   "low": 14,
+   "median": 22,
+   "q1": 19,
+   "q3": 25
+  },
+  {
+   "group": "Bicycle",
+   "high": 35,
+   "low": 9,
+   "median": 16,
+   "q1": 13,
+   "q3": 21
   }
  ],
  "parameters": {}

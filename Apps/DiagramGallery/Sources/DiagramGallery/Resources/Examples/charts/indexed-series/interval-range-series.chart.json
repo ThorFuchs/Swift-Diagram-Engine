@@ -1,18 +1,68 @@
 {
  "selector": "indexed-series/difference/interval-range-series",
  "context": {
-  "unit": "ms"
+  "unit": "°C"
  },
  "data": [
   {
-   "lower": 0,
+   "lower": -3,
    "upper": 3,
    "x": 1
   },
   {
-   "lower": 2,
-   "upper": 4,
+   "lower": -2,
+   "upper": 5,
    "x": 2
+  },
+  {
+   "lower": 1,
+   "upper": 10,
+   "x": 3
+  },
+  {
+   "lower": 4,
+   "upper": 15,
+   "x": 4
+  },
+  {
+   "lower": 8,
+   "upper": 20,
+   "x": 5
+  },
+  {
+   "lower": 12,
+   "upper": 23,
+   "x": 6
+  },
+  {
+   "lower": 14,
+   "upper": 25,
+   "x": 7
+  },
+  {
+   "lower": 13,
+   "upper": 25,
+   "x": 8
+  },
+  {
+   "lower": 10,
+   "upper": 20,
+   "x": 9
+  },
+  {
+   "lower": 6,
+   "upper": 14,
+   "x": 10
+  },
+  {
+   "lower": 1,
+   "upper": 8,
+   "x": 11
+  },
+  {
+   "lower": -1,
+   "upper": 4,
+   "x": 12
   }
  ],
  "parameters": {}

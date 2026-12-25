@@ -60,12 +60,20 @@ import Testing
     }
 
     @Test func leavesStandInOrderAndEmptyStemsStay() async throws {
-        let source = try await plot("stem-and-leaf", data: #"[{"stem":3,"leaf":1},{"stem":1,"leaf":7},{"stem":1,"leaf":2},{"stem":1,"leaf":2}]"#, context: #"{"unit":"m","leafUnit":0.1}"#)
+        let source = try await plot("stem-and-leaf", data: #"[{"value":3.1},{"value":1.7},{"value":1.2},{"value":1.2}]"#, context: #"{"unit":"m","leafUnit":0.1}"#)
         #expect(source["y"]?["domain"]?.arrayValue?.compactMap(\.numberValue) == [1, 2, 3])
         let leaves = try #require(marks(source, "text").first?["data"]?.arrayValue)
         #expect(leaves.map { $0["leaf"]?.stringValue } == ["2", "2", "7", "1"])
         #expect(leaves.map { $0["place"]?.numberValue } == [1, 2, 3, 1])
         #expect(source["caption"]?.stringValue == "1 | 2 = 1.2 m")
+    }
+
+    /// Each group for itself, or every cell in the colour of its most frequent group.
+    @Test func hexagonsCountGroupsAloneOrTogether() async throws {
+        let alone = try #require(marks(try await plot("grouped-hexbin"), "dot").first)
+        let together = try #require(marks(try await plot("grouped-hexbin", parameters: #"{"count":"majority"}"#), "dot").first)
+        #expect(alone["transform"]?["hexbin"]?["fill"] == nil && alone["options"]?["z"]?.stringValue == "group")
+        #expect(together["transform"]?["hexbin"]?["fill"]?.stringValue == "mode" && together["options"]?["z"] == nil)
     }
 
     /// Each fold is the whole curve, shifted; the frame cuts it.
@@ -102,9 +110,9 @@ import Testing
     /// More layers than palette colours still look different.
     @Test func everyLayerHasAColourOfItsOwn() async throws {
         let names = (1...8).map { "L\($0)" }
-        let rows = names.flatMap { name in [1, 2].map { #"{"series":"\#(name)","x":\#($0),"y":1}"# } }
-        let source = try await plot("wiggle-streamgraph", data: "[\(rows.joined(separator: ","))]",
-                                    context: #"{"xUnit":"a","yUnit":"b","seriesOrder":[\#(names.map { "\"\($0)\"" }.joined(separator: ","))]}"#)
+        let rows = names.flatMap { name in [1, 2].map { #"{"series":"\#(name)","x":\#($0),"value":1}"# } }
+        let source = try await plot("streamgraph", data: "[\(rows.joined(separator: ","))]",
+                                    context: #"{"xUnit":"a","unit":"b","seriesOrder":[\#(names.map { "\"\($0)\"" }.joined(separator: ","))]}"#)
         #expect(Set(source["color"]?["range"]?.arrayValue ?? []).count == 8)
     }
 

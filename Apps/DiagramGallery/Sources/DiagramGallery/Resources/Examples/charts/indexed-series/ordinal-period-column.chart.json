@@ -1,9 +1,13 @@
 {
  "selector": "indexed-series/bar/ordinal-period-column",
  "context": {
-  "periodMeaning": "named periods",
-  "periodOrder": "Jan,Feb,Mar",
-  "unit": "count"
+  "periodMeaning": "calendar month",
+  "periodOrder": [
+   "Jan",
+   "Feb",
+   "Mar"
+  ],
+  "unit": "cups sold, in 1,000"
  },
  "data": [
   {

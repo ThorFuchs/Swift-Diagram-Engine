@@ -1,0 +1,180 @@
+{
+ "selector": "indexed-series/area/streamgraph",
+ "context": {
+  "seriesOrder": [
+   "Rock",
+   "Pop",
+   "Jazz"
+  ],
+  "unit": "albums in the shop window",
+  "xUnit": "year"
+ },
+ "data": [
+  {
+   "series": "Rock",
+   "value": 33,
+   "x": 1970
+  },
+  {
+   "series": "Rock",
+   "value": 37,
+   "x": 1975
+  },
+  {
+   "series": "Rock",
+   "value": 41,
+   "x": 1980
+  },
+  {
+   "series": "Rock",
+   "value": 48,
+   "x": 1985
+  },
+  {
+   "series": "Rock",
+   "value": 49,
+   "x": 1990
+  },
+  {
+   "series": "Rock",
+   "value": 47,
+   "x": 1995
+  },
+  {
+   "series": "Rock",
+   "value": 42,
+   "x": 2000
+  },
+  {
+   "series": "Rock",
+   "value": 38,
+   "x": 2005
+  },
+  {
+   "series": "Rock",
+   "value": 34,
+   "x": 2010
+  },
+  {
+   "series": "Rock",
+   "value": 26,
+   "x": 2015
+  },
+  {
+   "series": "Rock",
+   "value": 23,
+   "x": 2020
+  },
+  {
+   "series": "Pop",
+   "value": 40,
+   "x": 1970
+  },
+  {
+   "series": "Pop",
+   "value": 31,
+   "x": 1975
+  },
+  {
+   "series": "Pop",
+   "value": 29,
+   "x": 1980
+  },
+  {
+   "series": "Pop",
+   "value": 23,
+   "x": 1985
+  },
+  {
+   "series": "Pop",
+   "value": 18,
+   "x": 1990
+  },
+  {
+   "series": "Pop",
+   "value": 16,
+   "x": 1995
+  },
+  {
+   "series": "Pop",
+   "value": 18,
+   "x": 2000
+  },
+  {
+   "series": "Pop",
+   "value": 21,
+   "x": 2005
+  },
+  {
+   "series": "Pop",
+   "value": 27,
+   "x": 2010
+  },
+  {
+   "series": "Pop",
+   "value": 32,
+   "x": 2015
+  },
+  {
+   "series": "Pop",
+   "value": 36,
+   "x": 2020
+  },
+  {
+   "series": "Jazz",
+   "value": 12,
+   "x": 1970
+  },
+  {
+   "series": "Jazz",
+   "value": 11,
+   "x": 1975
+  },
+  {
+   "series": "Jazz",
+   "value": 11,
+   "x": 1980
+  },
+  {
+   "series": "Jazz",
+   "value": 11,
+   "x": 1985
+  },
+  {
+   "series": "Jazz",
+   "value": 15,
+   "x": 1990
+  },
+  {
+   "series": "Jazz",
+   "value": 13,
+   "x": 1995
+  },
+  {
+   "series": "Jazz",
+   "value": 17,
+   "x": 2000
+  },
+  {
+   "series": "Jazz",
+   "value": 19,
+   "x": 2005
+  },
+  {
+   "series": "Jazz",
+   "value": 19,
+   "x": 2010
+  },
+  {
+   "series": "Jazz",
+   "value": 22,
+   "x": 2015
+  },
+  {
+   "series": "Jazz",
+   "value": 23,
+   "x": 2020
+  }
+ ],
+ "parameters": {}
+}

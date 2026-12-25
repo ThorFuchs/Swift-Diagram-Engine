@@ -1,29 +1,41 @@
 {
  "selector": "multivariate-observations/ternary/ternary-composition",
  "context": {
-  "denominator": "sum of three parts",
-  "partA": "A",
-  "partB": "B",
-  "partC": "C"
+  "denominator": "weight of the dry soil",
+  "partA": "Sand",
+  "partB": "Silt",
+  "partC": "Clay"
  },
  "data": [
   {
-   "a": 0.5,
-   "b": 0.3,
-   "c": 0.2,
-   "id": "M1"
-  },
-  {
-   "a": 0.2,
+   "a": 0.62,
    "b": 0.25,
-   "c": 0.55,
-   "id": "M2"
+   "c": 0.13,
+   "id": "Riverbank"
   },
   {
-   "a": 0.1,
-   "b": 0.7,
+   "a": 0.4,
+   "b": 0.4,
    "c": 0.2,
-   "id": "M3"
+   "id": "Meadow"
+  },
+  {
+   "a": 0.22,
+   "b": 0.48,
+   "c": 0.3,
+   "id": "Field"
+  },
+  {
+   "a": 0.15,
+   "b": 0.3,
+   "c": 0.55,
+   "id": "Slope"
+  },
+  {
+   "a": 0.33,
+   "b": 0.37,
+   "c": 0.3,
+   "id": "Orchard"
   }
  ],
  "parameters": {}

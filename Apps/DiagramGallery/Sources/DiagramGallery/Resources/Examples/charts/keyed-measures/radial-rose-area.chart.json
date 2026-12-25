@@ -1,29 +1,40 @@
 {
  "selector": "keyed-measures/polar-area/radial-rose-area",
  "context": {
-  "sectorOrder": "North,East,South,West",
-  "unit": "count"
+  "sectorOrder": [
+   "Jan–Feb",
+   "Mar–Apr",
+   "May–Jun",
+   "Jul–Aug",
+   "Sep–Oct",
+   "Nov–Dec"
+  ],
+  "unit": "rain in mm"
  },
  "data": [
   {
-   "category": "North",
-   "sector": 0,
-   "value": 4
+   "category": "Jan–Feb",
+   "value": 38
   },
   {
-   "category": "East",
-   "sector": 1,
-   "value": 9
+   "category": "Mar–Apr",
+   "value": 52
   },
   {
-   "category": "South",
-   "sector": 2,
-   "value": 2
+   "category": "May–Jun",
+   "value": 81
   },
   {
-   "category": "West",
-   "sector": 3,
-   "value": 6
+   "category": "Jul–Aug",
+   "value": 74
+  },
+  {
+   "category": "Sep–Oct",
+   "value": 60
+  },
+  {
+   "category": "Nov–Dec",
+   "value": 43
   }
  ],
  "parameters": {

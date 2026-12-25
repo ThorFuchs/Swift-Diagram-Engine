@@ -1,15 +1,25 @@
 {
  "selector": "keyed-measures/gauge/bounded-value-gauge",
  "context": {
-  "overflowPolicy": "reject",
-  "unit": "litres"
+  "maximum": 4,
+  "minimum": 0,
+  "unit": "bar",
+  "zones": [
+   {
+    "upTo": 1
+   },
+   {
+    "upTo": 2.5
+   },
+   {
+    "upTo": 4
+   }
+  ]
  },
  "data": [
   {
-   "lower": 50,
-   "name": "Tank level",
-   "upper": 450,
-   "value": 310
+   "label": "Boiler pressure",
+   "value": 1.8
   }
  ],
  "parameters": {}

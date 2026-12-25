@@ -2,21 +2,33 @@
  "selector": "indexed-series/funnel/stage-funnel-comparison",
  "context": {
   "order": [
-   "A",
-   "B"
+   "Applied",
+   "Interviewed",
+   "Offered",
+   "Started"
   ],
-  "unit": "items"
+  "unit": "people"
  },
  "data": [
   {
-   "stage": "A",
-   "target": 13,
-   "value": 12
+   "stage": "Applied",
+   "target": 300,
+   "value": 340
   },
   {
-   "stage": "B",
-   "target": 7,
-   "value": 8
+   "stage": "Interviewed",
+   "target": 140,
+   "value": 120
+  },
+  {
+   "stage": "Offered",
+   "target": 50,
+   "value": 46
+  },
+  {
+   "stage": "Started",
+   "target": 45,
+   "value": 38
   }
  ],
  "parameters": {}
