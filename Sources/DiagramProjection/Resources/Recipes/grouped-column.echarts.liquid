@@ -1,7 +1,10 @@
 {%- comment -%}
 keyed-measures/bar/grouped-column → ECharts 5 option.
-One bar series per segment in declared order; categories on the x axis in declared order.
+One bar series per segment in declared order; categories in declared order on the x axis, or on the
+y axis from the top for horizontal bars.
 {%- endcomment -%}
+{%- assign horizontal = false -%}
+{%- if parameters.orientation == "horizontal" -%}{%- assign horizontal = true -%}{%- endif -%}
 {
   "animation": false,
   "backgroundColor": {{ style.background | to_json }},
@@ -10,21 +13,23 @@ One bar series per segment in declared order; categories on the x axis in declar
                 "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
   "legend": {"show": {{ parameters.showLegend }}, "top": 0, "data": {{ context.segmentOrder | to_json }},
              "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}},
-  "grid": {"left": 8, "right": 8, "bottom": 8, "top": {% if parameters.showLegend %}40{% else %}16{% endif %}, "containLabel": true},
-  "xAxis": {
-    "type": "category",
+  "grid": {"left": 8, "right": {% if horizontal %}24{% else %}8{% endif %}, "bottom": {% if horizontal %}32{% else %}8{% endif %}, "top": {% if parameters.showLegend %}40{% else %}16{% endif %}, "containLabel": true},
+  "{% if horizontal %}yAxis{% else %}xAxis{% endif %}": {
+    "type": "category",{% if horizontal %}
+    "inverse": true,{% endif %}
     "data": {{ context.categoryOrder | to_json }},
     "axisLine": {"lineStyle": {"color": {{ style.stroke | to_json }}, "width": {{ style.strokeWidth }}}},
     "axisTick": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
     "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}
   },
-  "yAxis": {
+  "{% if horizontal %}xAxis{% else %}yAxis{% endif %}": {
     "type": "value",
     {%- assign lowest = data | sort: "value" | first %}
     {%- if lowest.value >= 0 %}
     "min": 0,
     {%- endif %}
-    "name": {{ context.unit | to_json }},
+    "name": {{ context.unit | to_json }},{% if horizontal %}
+    "nameLocation": "middle", "nameGap": 28,{% endif %}
     "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
     "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
     "splitLine": {"show": {{ parameters.grid }}, "lineStyle": {"color": {{ style.stroke | to_json }}}}

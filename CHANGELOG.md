@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Second forms** of four types, as parameters of Swift-Diagram-Catalog 1.3 and drawn by Swift-Chart-Graphics 0.6:
+  `orientation` for grouped columns and numeric lines, `mark` for overlapping histograms and `mirrored` for
+  period columns. Grouped columns run horizontally in Vega-Lite, ECharts and Observable Plot too.
+  A mirrored column with a value below zero is refused with a suggestion.
+
 ## 0.11.0 — 2026-12-25
 
 - **Three new types** of Swift-Diagram-Catalog 1.2:

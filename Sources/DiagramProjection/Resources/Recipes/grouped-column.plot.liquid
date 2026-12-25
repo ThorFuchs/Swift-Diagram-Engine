@@ -1,23 +1,27 @@
 {%- comment -%}
 keyed-measures/bar/grouped-column → Observable Plot (Swift-Plot specification).
-Bars per segment side by side within each category facet, zero baseline, declared orders.
+Bars per segment side by side within each category facet, zero baseline, declared orders. The bars run up, or to the right with the first category on top.
 Swift-Plot lays the swatch legend out above the plot, 38 pt per row, so the plot gets the
 requested outer height minus one legend row; a legend that wraps to more rows makes it taller.
 {%- endcomment -%}
+{%- assign horizontal = false -%}
+{%- if parameters.orientation == "horizontal" -%}{%- assign horizontal = true -%}{%- endif -%}
 {
   "width": {{ parameters.width }},
   "height": {% if parameters.showLegend %}{{ parameters.height | minus: 38 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
-  "marginTop": 20,
+  "marginTop": 20,{% if horizontal %}
+  "marginLeft": {{ context.categoryOrder | label_margin: style.fontSize, 40, parameters.width }},
+  "marginBottom": {{ style.fontSize | times: 3 | plus: 6 }},{% endif %}
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
-  "fx": {"domain": {{ context.categoryOrder | to_json }}, "label": null, "padding": 0.1},
-  "x": {"domain": {{ context.segmentOrder | to_json }}, "axis": null, "padding": 0},
-  "y": {"grid": {{ parameters.grid }}, "label": {{ context.unit | to_json }}},
+  "{% if horizontal %}fy{% else %}fx{% endif %}": {"domain": {{ context.categoryOrder | to_json }}, "label": null, "padding": 0.1{% if horizontal %}, "axis": "left"{% endif %}},
+  "{% if horizontal %}y{% else %}x{% endif %}": {"domain": {{ context.segmentOrder | to_json }}, "axis": null, "padding": 0},
+  "{% if horizontal %}x{% else %}y{% endif %}": {"grid": {{ parameters.grid }}, "label": {{ context.unit | to_json }}},
   "color": {"domain": {{ context.segmentOrder | to_json }}, "range": {{ style.palette | to_json }},
             "legend": {{ parameters.showLegend }}},
   "data": {"rows": {{ data | to_json }}},
   "marks": [
-    {"mark": "barY", "data": "rows", "options": {"fx": "category", "x": "segment", "y": "value", "fill": {"value": "segment", "scale": "color"}}},
-    {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
+    {"mark": "{% if horizontal %}barX{% else %}barY{% endif %}", "data": "rows", "options": {"{% if horizontal %}fy{% else %}fx{% endif %}": "category", "{% if horizontal %}y{% else %}x{% endif %}": "segment", "{% if horizontal %}x{% else %}y{% endif %}": "value", "fill": {"value": "segment", "scale": "color"}}},
+    {"mark": "{% if horizontal %}ruleX{% else %}ruleY{% endif %}", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}
   ]
 }
