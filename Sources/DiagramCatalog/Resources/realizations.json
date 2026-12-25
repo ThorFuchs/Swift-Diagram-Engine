@@ -9308,6 +9308,12 @@
    "type": "graphs/workflow/control-flow"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/control-flow"
+  },
+  {
    "engine": "mermaid",
    "examples": 0,
    "route": "recipe",

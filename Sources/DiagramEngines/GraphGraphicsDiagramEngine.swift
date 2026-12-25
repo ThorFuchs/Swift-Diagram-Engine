@@ -39,9 +39,13 @@ extension DiagramLanguage {
 ///  "data": [{"step": "Order"}, {"step": "Ship", "after": ["Order"], "owner": "Warehouse"}]}
 /// ```
 ///
-/// The steps of a process with lanes are its nodes, each with who does it:
+/// The ways of a control flow are its rows. Its nodes say which step is a start, an end, a
+/// decision or data. In a process with lanes, each also has who does it:
 ///
 /// ```json
+/// {"selector": "graphs/workflow/control-flow",
+///  "data": [{"source": "Known?", "target": "Greet", "label": "yes"}, {"source": "Known?", "target": "Ask", "label": "no"}],
+///  "context": {"nodes": [{"node": "Known?", "kind": "decision"}, {"node": "Greet", "kind": "end"}, {"node": "Ask"}]}}
 /// {"selector": "graphs/workflow/swimlane-process",
 ///  "data": [{"source": "Ask", "target": "Known?"}],
 ///  "context": {"nodes": [{"node": "Ask", "lane": "Guest"}, {"node": "Known?", "lane": "Host", "kind": "decision"}]}}
@@ -70,6 +74,7 @@ public struct GraphGraphicsSource: Sendable {
         case rankedNetwork = "graphs/network/rank-constrained-network"
         case networkTopology = "graphs/network/network-topology"
         case processChain = "graphs/workflow/process-chain"
+        case controlFlow = "graphs/workflow/control-flow"
         case swimlaneProcess = "graphs/workflow/swimlane-process"
 
         /// Whether the rows name nodes with their parents. The rows of the others give links.
@@ -116,8 +121,8 @@ public struct GraphGraphicsSource: Sendable {
             case .processChain:
                 (nodes, links, network) = try JSONDecoder().decode(ProcessPayload.self, from: source).graph()
                 return
-            case .swimlaneProcess:
-                (nodes, links, network) = try JSONDecoder().decode(SwimlanePayload.self, from: source).graph()
+            case .controlFlow, .swimlaneProcess:
+                (nodes, links, network) = try JSONDecoder().decode(FlowPayload.self, from: source).graph(lanes: layout == .swimlaneProcess)
                 return
             default: break
             }
@@ -685,8 +690,8 @@ private struct ProcessPayload: Decodable {
     }
 }
 
-/// Steps in the lanes of those who do them, and the ways between them.
-private struct SwimlanePayload: Decodable {
+/// Steps with their roles and the ways between them, with or without lanes of those who do them.
+private struct FlowPayload: Decodable {
     struct Row: Decodable {
         enum Key: String, CodingKey, CaseIterable { case source, target, label }
         let source, target: String
@@ -703,14 +708,14 @@ private struct SwimlanePayload: Decodable {
     struct Node: Decodable {
         enum Key: String, CodingKey, CaseIterable { case node, lane, kind, label }
         enum Kind: String, Decodable { case start, end, step, decision, data }
-        let node, lane: String
+        let node: String
         let kind: Kind
-        let label: String?
+        let lane, label: String?
 
         init(from decoder: any Decoder) throws {
             let values = try decoder.allow(only: Key.self)
             node = try values.decode(String.self, forKey: .node)
-            lane = try values.decode(String.self, forKey: .lane)
+            lane = try values.decodeIfPresent(String.self, forKey: .lane)
             kind = try values.decodeIfPresent(Kind.self, forKey: .kind) ?? .step
             label = try values.decodeIfPresent(String.self, forKey: .label)
         }
@@ -727,10 +732,10 @@ private struct SwimlanePayload: Decodable {
 
     struct Context: Decodable {
         enum Key: String, CodingKey, CaseIterable { case nodes }
-        let nodes: [Node]
+        let nodes: [Node]?
 
         init(from decoder: any Decoder) throws {
-            nodes = try decoder.allow(only: Key.self).decode([Node].self, forKey: .nodes)
+            nodes = try decoder.allow(only: Key.self).decodeIfPresent([Node].self, forKey: .nodes)
         }
     }
 
@@ -749,42 +754,52 @@ private struct SwimlanePayload: Decodable {
 
     enum Key: String, CodingKey, CaseIterable { case selector, data, context, parameters }
     let data: [Row]
-    let context: Context
+    let context: Context?
     let parameters: Parameters?
 
     init(from decoder: any Decoder) throws {
         let values = try decoder.allow(only: Key.self)
         data = try values.decode([Row].self, forKey: .data)
-        context = try values.decode(Context.self, forKey: .context)
+        context = try values.decodeIfPresent(Context.self, forKey: .context)
         parameters = try values.decodeIfPresent(Parameters.self, forKey: .parameters)
     }
 
-    func graph() throws -> ([GraphGraphicsSource.Node], [GraphGraphicsSource.Link], Network) {
+    /// Lanes need every step with its lane. Without lanes the steps can be left out, or have a name only.
+    func graph(lanes: Bool) throws -> ([GraphGraphicsSource.Node], [GraphGraphicsSource.Link], Network) {
         guard !data.isEmpty else { throw Problem("a process has at least one way", at: "/data") }
-        let name = parameters?.direction ?? "right"
+        let name = parameters?.direction ?? (lanes ? "right" : "down")
         guard let direction = GraphDirection(rawValue: name), [.down, .right].contains(direction) else {
             throw Problem("'\(name)' is not one of down, right", at: "/parameters/direction")
         }
-        var network = Network(directed: true)
+        if lanes, context?.nodes == nil { throw Problem(context == nil ? "'context' is missing" : "'nodes' is missing", at: context == nil ? "" : "/context") }
+        var network = Network(directed: true), steps: Set<String> = []
         network.direction = direction
-        for (index, node) in context.nodes.enumerated() {
-            guard !node.lane.isEmpty else { throw Problem("a lane has a name", at: "/context/nodes/\(index)/lane") }
-            guard network.group.updateValue(node.lane, forKey: node.node) == nil else {
-                throw Problem("the step '\(node.node)' is there twice", at: "/context/nodes/\(index)/node")
+        for (index, node) in (context?.nodes ?? []).enumerated() {
+            guard steps.insert(node.node).inserted else { throw Problem("the step '\(node.node)' is there twice", at: "/context/nodes/\(index)/node") }
+            if lanes {
+                guard let lane = node.lane else { throw Problem("'lane' is missing", at: "/context/nodes/\(index)") }
+                guard !lane.isEmpty else { throw Problem("a lane has a name", at: "/context/nodes/\(index)/lane") }
+                network.group[node.node] = lane
+            } else if node.lane != nil {
+                throw Problem("a control flow has no lanes", at: "/context/nodes/\(index)/lane")
             }
             network.shape[node.node] = node.shape
         }
         var ways: Set<[String]> = []
         for (index, row) in data.enumerated() {
-            for (end, step) in [("source", row.source), ("target", row.target)] where network.group[step] == nil {
-                throw Problem("'\(step)' is not one of nodes", at: "/data/\(index)/\(end)")
+            if context?.nodes != nil {
+                for (end, step) in [("source", row.source), ("target", row.target)] where !steps.contains(step) {
+                    throw Problem("'\(step)' is not one of nodes", at: "/data/\(index)/\(end)")
+                }
             }
             guard ways.insert([row.source, row.target, row.label ?? ""]).inserted else {
                 throw Problem("the way from '\(row.source)' to '\(row.target)' is there twice", at: "/data/\(index)")
             }
         }
-        return (context.nodes.map { .init(id: $0.node, label: $0.label ?? $0.node, parent: nil) },
-                data.map { .init(source: $0.source, target: $0.target, label: $0.label ?? "") }, network)
+        // Without a list, the steps stand in the order in which the ways name them.
+        let nodes = context?.nodes?.map { GraphGraphicsSource.Node(id: $0.node, label: $0.label ?? $0.node, parent: nil) }
+            ?? data.flatMap { [$0.source, $0.target] }.filter { steps.insert($0).inserted }.map { .init(id: $0, label: $0, parent: nil) }
+        return (nodes, data.map { .init(source: $0.source, target: $0.target, label: $0.label ?? "") }, network)
     }
 }
 
@@ -846,7 +861,7 @@ private struct Network: Sendable {
             let ranks = levels.map { level in nodes.filter { group[$0.id] == level }.map { NodeID($0.id) } }
             let scene = try RankedNetworkLayout().layout(RankedGraph(graph, ranks: ranks))
             return showLevels ? try withLevels(scene, text: text) : scene
-        case .directedNetwork, .processChain: return try RankedNetworkLayout().layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
+        case .directedNetwork, .processChain, .controlFlow: return try RankedNetworkLayout().layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
         case .preparedNetwork: return try prepared(graph)
         default: return try ForceNetworkLayout().layout(graph)
         }

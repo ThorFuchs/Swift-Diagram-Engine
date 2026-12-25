@@ -171,7 +171,7 @@
    "technicalDispatch": "linked-macos-ios"
   },
   {
-   "holds": "Only swimlanes show the role of a step by its outline, so control flow, whose steps differ by shape, is not connected. A label has one line.",
+   "holds": "Only control flows and swimlanes show the role of a step by its outline. A label has one line.",
    "id": "graph-graphics",
    "input": "Selector, rows of a tree, a network or a process, and their context",
    "lane": "native-specialist",
@@ -180,7 +180,7 @@
    "package": "Swift-Graph-Graphics",
    "realization": "Native Swift layout and scene; SVG on every platform, PDF on Apple platforms",
    "repository": "ThorFuchs/Swift-Graph-Graphics",
-   "scope": "Trees, mind maps, networks, processes and swimlanes.",
+   "scope": "Trees, mind maps, networks, processes, control flows and swimlanes.",
    "technicalDispatch": "linked-macos-ios"
   }
  ],

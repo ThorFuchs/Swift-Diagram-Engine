@@ -33,8 +33,8 @@ engines:
   technicalDispatch: linked-macos-ios
   input: Selector, rows of a tree, a network or a process, and their context
   realization: Native Swift layout and scene; SVG on every platform, PDF on Apple platforms
-  scope: Trees, mind maps, networks, processes and swimlanes.
-  holds: Only swimlanes show the role of a step by its outline, so control flow, whose steps differ by shape, is not connected. A label has one line.
+  scope: Trees, mind maps, networks, processes, control flows and swimlanes.
+  holds: Only control flows and swimlanes show the role of a step by its outline. A label has one line.
 updates:
   plot:
     lifecycle: existing-package

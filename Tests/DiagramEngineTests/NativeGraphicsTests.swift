@@ -226,6 +226,29 @@ struct NativeGraphicsTests {
         }
     }
 
+    /// The outline of a step shows its role, and only the way back runs against the direction.
+    @Test func aControlFlowShowsTheRoleOfItsSteps() throws {
+        func source(_ rest: String) throws -> GraphGraphicsSource {
+            try graph("""
+                {"selector": "graphs/workflow/control-flow", \(rest)
+                 "data": [{"source": "a", "target": "b"}, {"source": "b", "target": "c", "label": "yes"}, {"source": "b", "target": "d", "label": "no"}, {"source": "d", "target": "b"}]}
+                """)
+        }
+        let nodes = #""context": {"nodes": [{"node": "a", "kind": "start", "label": "Order"}, {"node": "b", "kind": "decision"}, {"node": "c", "kind": "end"}, {"node": "d", "kind": "data"}]},"#
+        for (parameters, right) in [("", false), (#""parameters": {"direction": "right"},"#, true)] {
+            let scene = try source(nodes + parameters).scene(measure: Self.measure)
+            #expect(scene.nodes.map(\.value.label) == ["Order", "b", "c", "d"] && scene.nodes.map(\.value.shape) == [.capsule, .diamond, .capsule, .parallelogram])
+            #expect(scene.edges.compactMap(\.label?.text) == ["yes", "no"] && scene.diagnostics.isEmpty)
+            let frames = scene.nodes.map(\.frame)
+            for (from, to) in [(0, 1), (1, 2), (1, 3)] {
+                #expect(right ? frames[from].maxX <= frames[to].x : frames[from].maxY <= frames[to].y)
+            }
+        }
+        // Without a list every step is an ordinary one.
+        let plain = try source("").scene(measure: Self.measure)
+        #expect(plain.nodes.map(\.value.label) == ["a", "b", "c", "d"] && plain.nodes.allSatisfy { $0.value.shape == .box })
+    }
+
     /// The same tree as parents and as paths, in every layout.
     @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree))
     func readsParentsAndPaths(layout: GraphGraphicsSource.Layout) throws {
@@ -280,7 +303,13 @@ struct NativeGraphicsTests {
         (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "z"}, {"step": "a", "after": ["b"]}, {"step": "b", "after": ["a"]}]}"#, "waits for itself"),
         (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}], "parameters": {"direction": "left"}}"#, "/parameters/direction"),
         (#"{"selector": "graphs/workflow/process-chain", "data": [{"step": "a"}], "context": {"unit": "h"}}"#, "'unit'"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": []}"#, "/data"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "b"}], "context": {"nodes": [{"node": "a"}]}}"#, "/data/0/target"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "b"}, {"source": "a", "target": "b"}]}"#, "/data/1"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/context/nodes/0/lane"),
+        (#"{"selector": "graphs/workflow/control-flow", "data": [{"source": "a", "target": "b"}], "parameters": {"direction": "up"}}"#, "/parameters/direction"),
         (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "b"}]}"#, "'context'"),
+        (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a"}]}}"#, "'lane'"),
         (#"{"selector": "graphs/workflow/swimlane-process", "data": [], "context": {"nodes": []}}"#, "/data"),
         (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "b"}], "context": {"nodes": [{"node": "a", "lane": "L"}]}}"#, "/data/0/target"),
         (#"{"selector": "graphs/workflow/swimlane-process", "data": [{"source": "a", "target": "a"}], "context": {"nodes": [{"node": "a", "lane": "L"}, {"node": "a", "lane": "M"}]}}"#, "twice"),

@@ -10,14 +10,15 @@
     Drawn by Observable Plot.
   - `geography/geo-vector/geographic-flow-map`: how much moves between places, as arrows
     whose width is the amount. Drawn by Observable Plot.
-- **17 more types are drawn natively.** Swift-Cartography draws 13 maps from their
+- **18 more types are drawn natively.** Swift-Cartography draws 13 maps from their
   documents: regions by one or two values, density, hexagons, grids as cells or
   contours, extents, Voronoi cells, valued routes, arrows, distances from a center,
   spikes and proportional symbols. Swift-Composition-Graphics draws the typed and the
-  hierarchical table, Swift-Graph-Graphics the network topology and the process chain.
+  hierarchical table, Swift-Graph-Graphics the network topology, the process chain
+  and the control flow, where the outline of a step shows its role.
   They come before the script engines, so a document without an engine takes them where
-  they run. `GraphGraphicsSource.Layout` has the new cases `networkTopology` and
-  `processChain`: a `switch` over all of them needs those.
+  they run. `GraphGraphicsSource.Layout` has the new cases `networkTopology`,
+  `processChain` and `controlFlow`: a `switch` over all of them needs those.
 - **Kanban boards, swimlanes, Gantt charts and user journeys are drawn natively.** Swift-Composition-Graphics
   draws the board, the chart and the journey from the rows of a document, Swift-Graph-Graphics the lanes.
   They come before Mermaid and PlantUML. `GraphGraphicsSource.Layout` has the new case `swimlaneProcess`.
