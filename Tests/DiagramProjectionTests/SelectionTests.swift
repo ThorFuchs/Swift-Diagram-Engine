@@ -278,11 +278,13 @@ enum SalesFixture {
 
     @Test func parameterDefaultsAreTellable() async throws {
         let defaulted = try await projector.project(try SalesFixture.dataset(), as: grouped, engine: "vega-lite")
-        #expect(defaulted.defaultedParameters == ["grid", "height", "showLegend", "width"])
+        // The catalogue may add a parameter with a default in any release.
+        let all = try #require(projector.catalog.specimens(for: grouped).first?.parameters.schema["properties"]?.objectValue).keys.sorted()
+        #expect(defaulted.defaultedParameters == all && all.contains("showLegend"))
         #expect(defaulted.request.chartSize == DiagramSize(width: 640, height: 360))
         let explicit = try await projector.project(try SalesFixture.dataset(), as: grouped, engine: "vega-lite",
                                                    parameters: SalesFixture.parameters())
-        #expect(explicit.defaultedParameters.isEmpty)
+        #expect(explicit.defaultedParameters == all.filter { !["grid", "height", "showLegend", "width"].contains($0) })
         #expect(explicit.request.chartSize == DiagramSize(width: 760, height: 420))
         do {
             _ = try await projector.project(try SalesFixture.dataset(), as: grouped, engine: "vega-lite",
