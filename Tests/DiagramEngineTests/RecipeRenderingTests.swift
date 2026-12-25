@@ -254,7 +254,7 @@ struct RecipeRenderingTests {
         (["北海道札幌市中央区", "东京", "München"], 640),
         (["北海道札幌市中央区", "東京"], 320),
         (["Wie zufrieden sind Sie mit der Beratung im Laden?", "Ja"], 640),
-    ])
+    ] as [([String], Double)])
     func plotDrawsLongRowLabelsInFull(labels: [String], width: Double) async throws {
         let projector = try projectorResult.get()
         let heatmap = try #require(projector.catalog.specimen("categorical-heatmap"))
