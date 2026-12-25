@@ -6,14 +6,34 @@
  },
  "data": [
   {
-   "end": "2026-01-12",
-   "label": "Survey",
-   "start": "2026-01-02"
+   "end": "1778-05-30",
+   "label": "Voltaire",
+   "start": "1694-11-21"
   },
   {
-   "end": "2026-01-28",
-   "label": "Build",
-   "start": "2026-01-08"
+   "end": "1776-08-25",
+   "label": "Hume",
+   "start": "1711-05-07"
+  },
+  {
+   "end": "1778-07-02",
+   "label": "Rousseau",
+   "start": "1712-06-28"
+  },
+  {
+   "end": "1804-02-12",
+   "label": "Kant",
+   "start": "1724-04-22"
+  },
+  {
+   "end": "1797-09-10",
+   "label": "Wollstonecraft",
+   "start": "1759-04-27"
+  },
+  {
+   "end": "1831-11-14",
+   "label": "Hegel",
+   "start": "1770-08-27"
   }
  ],
  "parameters": {

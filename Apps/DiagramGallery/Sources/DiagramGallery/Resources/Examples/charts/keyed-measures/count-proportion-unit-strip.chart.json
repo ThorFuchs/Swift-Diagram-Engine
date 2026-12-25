@@ -1,24 +1,29 @@
 {
  "selector": "keyed-measures/unit-subset/count-proportion-unit-strip",
  "context": {
-  "subsetDefinition": "qualifying units",
-  "unit": "items"
+  "subsetDefinition": "patients who recovered within a week",
+  "unit": "patients"
  },
  "data": [
   {
-   "group": "Batch A",
-   "positive": 3,
-   "total": 12
+   "group": "Riverside",
+   "positive": 31,
+   "total": 48
   },
   {
-   "group": "Batch B",
-   "positive": 5,
-   "total": 8
+   "group": "Hill Clinic",
+   "positive": 22,
+   "total": 30
   },
   {
-   "group": "Batch C",
+   "group": "City Hospital",
+   "positive": 38,
+   "total": 62
+  },
+  {
+   "group": "Lakeview",
    "positive": 9,
-   "total": 16
+   "total": 24
   }
  ],
  "parameters": {}

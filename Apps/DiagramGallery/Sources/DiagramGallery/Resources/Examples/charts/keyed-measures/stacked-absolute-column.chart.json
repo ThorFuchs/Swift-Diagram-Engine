@@ -2,35 +2,94 @@
  "selector": "keyed-measures/bar/stacked-absolute-column",
  "context": {
   "categoryOrder": [
-   "North",
-   "South"
+   "Library",
+   "Town hall",
+   "Swimming pool",
+   "Primary school",
+   "Fire station"
   ],
   "segmentOrder": [
-   "Direct",
-   "Partner"
+   "Grid",
+   "Solar",
+   "Gas"
   ],
-  "unit": "count"
+  "unit": "MWh per year"
  },
  "data": [
   {
-   "category": "North",
-   "segment": "Direct",
-   "value": 14
+   "category": "Library",
+   "segment": "Grid",
+   "value": 120
   },
   {
-   "category": "North",
-   "segment": "Partner",
-   "value": 9
+   "category": "Library",
+   "segment": "Solar",
+   "value": 45
   },
   {
-   "category": "South",
-   "segment": "Direct",
-   "value": 11
+   "category": "Library",
+   "segment": "Gas",
+   "value": 80
   },
   {
-   "category": "South",
-   "segment": "Partner",
-   "value": 17
+   "category": "Town hall",
+   "segment": "Grid",
+   "value": 95
+  },
+  {
+   "category": "Town hall",
+   "segment": "Solar",
+   "value": 20
+  },
+  {
+   "category": "Town hall",
+   "segment": "Gas",
+   "value": 140
+  },
+  {
+   "category": "Swimming pool",
+   "segment": "Grid",
+   "value": 260
+  },
+  {
+   "category": "Swimming pool",
+   "segment": "Solar",
+   "value": 110
+  },
+  {
+   "category": "Swimming pool",
+   "segment": "Gas",
+   "value": 390
+  },
+  {
+   "category": "Primary school",
+   "segment": "Grid",
+   "value": 70
+  },
+  {
+   "category": "Primary school",
+   "segment": "Solar",
+   "value": 60
+  },
+  {
+   "category": "Primary school",
+   "segment": "Gas",
+   "value": 125
+  },
+  {
+   "category": "Fire station",
+   "segment": "Grid",
+   "value": 55
+  },
+  {
+   "category": "Fire station",
+   "segment": "Solar",
+   "value": 25
+  },
+  {
+   "category": "Fire station",
+   "segment": "Gas",
+   "value": 40
   }
  ],
  "parameters": {

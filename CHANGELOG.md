@@ -4,6 +4,8 @@
 
 - `diagram-engine project <type>` without `--data` draws examples with decimals such
   as 14.2 again. Numbers in files of your own are still read exactly.
+- Swift-Chart-Graphics draws the image scatter too. The pictures are the ones in the
+  context of the document, so all 130 charts of the package are linked now.
 - **The types of Swift-Diagram-Catalog 1.0.** There are 342 instead of 352: ten were
   the same chart twice and are one type now, six moved to the family where they belong,
   and four lost `prepared-` or a similar word in their name. An earlier key still leads

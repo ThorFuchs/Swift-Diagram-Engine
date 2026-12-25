@@ -5712,6 +5712,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/image-scatter.chart.json",
+   "type": "multivariate-observations/scatter/image-scatter"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/multivariate-observations/polar-position-scatter.chart.json",
    "type": "multivariate-observations/scatter/polar-position-scatter"
   },
@@ -7355,6 +7360,12 @@
   {
    "engine": "plot",
    "examples": 0,
+   "route": "recipe",
+   "type": "multivariate-observations/scatter/image-scatter"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 1,
    "route": "recipe",
    "type": "multivariate-observations/scatter/image-scatter"
   },

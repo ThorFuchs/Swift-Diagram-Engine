@@ -2,26 +2,23 @@
  "selector": "sample-populations/histogram/sample-frequency-histogram",
  "context": {
   "binClosure": "left-closed-right-open-last-closed",
-  "unit": "ms"
+  "unit": "euros per order"
  },
  "data": [
-  {
-   "value": 5
-  },
-  {
-   "value": 9
-  },
   {
    "value": 12
   },
   {
-   "value": 17
+   "value": 14
   },
   {
    "value": 18
   },
   {
-   "value": 21
+   "value": 19
+  },
+  {
+   "value": 22
   },
   {
    "value": 24
@@ -30,22 +27,131 @@
    "value": 24
   },
   {
-   "value": 26
+   "value": 27
   },
   {
    "value": 29
   },
   {
+   "value": 31
+  },
+  {
+   "value": 33
+  },
+  {
+   "value": 33
+  },
+  {
    "value": 35
+  },
+  {
+   "value": 36
+  },
+  {
+   "value": 38
+  },
+  {
+   "value": 39
+  },
+  {
+   "value": 41
+  },
+  {
+   "value": 42
+  },
+  {
+   "value": 44
+  },
+  {
+   "value": 45
+  },
+  {
+   "value": 47
+  },
+  {
+   "value": 48
+  },
+  {
+   "value": 49
+  },
+  {
+   "value": 52
+  },
+  {
+   "value": 53
+  },
+  {
+   "value": 55
+  },
+  {
+   "value": 58
+  },
+  {
+   "value": 59
+  },
+  {
+   "value": 61
+  },
+  {
+   "value": 64
+  },
+  {
+   "value": 66
+  },
+  {
+   "value": 68
+  },
+  {
+   "value": 71
+  },
+  {
+   "value": 73
+  },
+  {
+   "value": 76
+  },
+  {
+   "value": 79
+  },
+  {
+   "value": 82
+  },
+  {
+   "value": 86
+  },
+  {
+   "value": 91
+  },
+  {
+   "value": 97
+  },
+  {
+   "value": 104
+  },
+  {
+   "value": 112
+  },
+  {
+   "value": 118
+  },
+  {
+   "value": 133
+  },
+  {
+   "value": 151
   }
  ],
  "parameters": {
   "thresholds": [
    0,
-   10,
    20,
-   30,
-   40
+   40,
+   60,
+   80,
+   100,
+   120,
+   140,
+   160
   ]
  }
 }

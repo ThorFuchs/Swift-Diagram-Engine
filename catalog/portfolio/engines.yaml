@@ -23,7 +23,7 @@ engines:
   input: Selector, data, context and parameters in the form of this catalogue’s contracts
   realization: Apple Swift Charts; PDF and images, no SVG
   scope: Quantitative charts on Apple platforms.
-  holds: At most three categories by colour. The adapter takes no images, so it leaves out the image scatter.
+  holds: At most three categories by colour.
 - id: graph-graphics
   name: Graph Graphics
   package: Swift-Graph-Graphics

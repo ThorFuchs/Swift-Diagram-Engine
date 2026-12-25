@@ -89,6 +89,7 @@ multivariate-observations/scatter/bounded-observation-zones	chart-graphics
 multivariate-observations/scatter/diverging-color-scatter	chart-graphics
 multivariate-observations/scatter/faceted-scatter	chart-graphics
 multivariate-observations/scatter/grouped-scatter	chart-graphics
+multivariate-observations/scatter/image-scatter	chart-graphics
 multivariate-observations/scatter/polar-position-scatter	chart-graphics
 multivariate-observations/scatter/proportional-area-bubble	chart-graphics
 multivariate-observations/scatter/quadrant-reference-scatter	chart-graphics

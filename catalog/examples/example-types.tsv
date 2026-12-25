@@ -1141,6 +1141,7 @@ charts	multivariate-observations/bounded-observation-zones.chart.json	multivaria
 charts	multivariate-observations/diverging-color-scatter.chart.json	multivariate-observations/scatter/diverging-color-scatter
 charts	multivariate-observations/faceted-scatter.chart.json	multivariate-observations/scatter/faceted-scatter
 charts	multivariate-observations/grouped-scatter.chart.json	multivariate-observations/scatter/grouped-scatter
+charts	multivariate-observations/image-scatter.chart.json	multivariate-observations/scatter/image-scatter
 charts	multivariate-observations/polar-position-scatter.chart.json	multivariate-observations/scatter/polar-position-scatter
 charts	multivariate-observations/proportional-area-bubble.chart.json	multivariate-observations/scatter/proportional-area-bubble
 charts	multivariate-observations/quadrant-reference-scatter.chart.json	multivariate-observations/scatter/quadrant-reference-scatter

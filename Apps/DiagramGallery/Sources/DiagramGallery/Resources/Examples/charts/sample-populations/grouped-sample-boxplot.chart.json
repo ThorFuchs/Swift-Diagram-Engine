@@ -2,61 +2,239 @@
  "selector": "sample-populations/box/grouped-sample-boxplot",
  "context": {
   "groupOrder": [
-   "Batch A",
-   "Batch B"
+   "Bike courier",
+   "Van",
+   "Parcel post",
+   "Night express"
   ],
   "quartileMethod": "linear-r7",
-  "unit": "mm",
+  "unit": "hours to delivery",
   "whiskerPolicy": "tukey-1.5-iqr"
  },
  "data": [
   {
-   "group": "Batch A",
-   "value": 3
+   "group": "Bike courier",
+   "value": 2.7
   },
   {
-   "group": "Batch A",
-   "value": 5
+   "group": "Bike courier",
+   "value": 3.7
   },
   {
-   "group": "Batch A",
-   "value": 7
+   "group": "Bike courier",
+   "value": 4.6
   },
   {
-   "group": "Batch A",
-   "value": 9
+   "group": "Bike courier",
+   "value": 4.6
   },
   {
-   "group": "Batch A",
-   "value": 13
+   "group": "Bike courier",
+   "value": 4.7
   },
   {
-   "group": "Batch A",
-   "value": 16
+   "group": "Bike courier",
+   "value": 4.7
   },
   {
-   "group": "Batch B",
-   "value": 6
+   "group": "Bike courier",
+   "value": 5.3
   },
   {
-   "group": "Batch B",
-   "value": 7
+   "group": "Bike courier",
+   "value": 5.3
   },
   {
-   "group": "Batch B",
-   "value": 9
+   "group": "Bike courier",
+   "value": 5.6
   },
   {
-   "group": "Batch B",
+   "group": "Bike courier",
+   "value": 5.6
+  },
+  {
+   "group": "Bike courier",
+   "value": 5.7
+  },
+  {
+   "group": "Bike courier",
+   "value": 6.2
+  },
+  {
+   "group": "Bike courier",
+   "value": 6.5
+  },
+  {
+   "group": "Bike courier",
+   "value": 6.6
+  },
+  {
+   "group": "Van",
+   "value": 13.3
+  },
+  {
+   "group": "Van",
+   "value": 13.5
+  },
+  {
+   "group": "Van",
+   "value": 17.6
+  },
+  {
+   "group": "Van",
+   "value": 18.7
+  },
+  {
+   "group": "Van",
+   "value": 18.8
+  },
+  {
+   "group": "Van",
+   "value": 19.7
+  },
+  {
+   "group": "Van",
+   "value": 21.8
+  },
+  {
+   "group": "Van",
+   "value": 23.5
+  },
+  {
+   "group": "Van",
+   "value": 23.5
+  },
+  {
+   "group": "Van",
+   "value": 24
+  },
+  {
+   "group": "Van",
+   "value": 24.5
+  },
+  {
+   "group": "Van",
+   "value": 24.5
+  },
+  {
+   "group": "Van",
+   "value": 24.6
+  },
+  {
+   "group": "Van",
+   "value": 30.6
+  },
+  {
+   "group": "Parcel post",
+   "value": 32.4
+  },
+  {
+   "group": "Parcel post",
+   "value": 33.7
+  },
+  {
+   "group": "Parcel post",
+   "value": 34.3
+  },
+  {
+   "group": "Parcel post",
+   "value": 35.4
+  },
+  {
+   "group": "Parcel post",
+   "value": 36.3
+  },
+  {
+   "group": "Parcel post",
+   "value": 37
+  },
+  {
+   "group": "Parcel post",
+   "value": 37.9
+  },
+  {
+   "group": "Parcel post",
+   "value": 40
+  },
+  {
+   "group": "Parcel post",
+   "value": 43.2
+  },
+  {
+   "group": "Parcel post",
+   "value": 43.2
+  },
+  {
+   "group": "Parcel post",
+   "value": 46
+  },
+  {
+   "group": "Parcel post",
+   "value": 46.7
+  },
+  {
+   "group": "Parcel post",
+   "value": 51.8
+  },
+  {
+   "group": "Parcel post",
+   "value": 52
+  },
+  {
+   "group": "Night express",
    "value": 11
   },
   {
-   "group": "Batch B",
+   "group": "Night express",
    "value": 12
   },
   {
-   "group": "Batch B",
-   "value": 19
+   "group": "Night express",
+   "value": 12.1
+  },
+  {
+   "group": "Night express",
+   "value": 13.4
+  },
+  {
+   "group": "Night express",
+   "value": 14.4
+  },
+  {
+   "group": "Night express",
+   "value": 14.8
+  },
+  {
+   "group": "Night express",
+   "value": 14.9
+  },
+  {
+   "group": "Night express",
+   "value": 15.1
+  },
+  {
+   "group": "Night express",
+   "value": 15.9
+  },
+  {
+   "group": "Night express",
+   "value": 16
+  },
+  {
+   "group": "Night express",
+   "value": 16.3
+  },
+  {
+   "group": "Night express",
+   "value": 16.7
+  },
+  {
+   "group": "Night express",
+   "value": 17.6
+  },
+  {
+   "group": "Night express",
+   "value": 31
   }
  ],
  "parameters": {}

@@ -2,24 +2,59 @@
  "selector": "keyed-measures/bar/horizontal-ranked-bar",
  "context": {
   "categoryOrder": [
-   "Research",
-   "Design",
-   "Delivery"
+   "Butter croissant",
+   "Rye loaf",
+   "Cheese roll",
+   "Apple cake",
+   "Baguette",
+   "Cinnamon bun",
+   "Seed roll",
+   "Pretzel",
+   "Plum tart",
+   "Wholemeal loaf"
   ],
-  "unit": "count"
+  "unit": "sold per week"
  },
  "data": [
   {
-   "category": "Research",
-   "value": 27
+   "category": "Butter croissant",
+   "value": 412
   },
   {
-   "category": "Design",
-   "value": 18
+   "category": "Rye loaf",
+   "value": 268
   },
   {
-   "category": "Delivery",
-   "value": 34
+   "category": "Cheese roll",
+   "value": 351
+  },
+  {
+   "category": "Apple cake",
+   "value": 143
+  },
+  {
+   "category": "Baguette",
+   "value": 322
+  },
+  {
+   "category": "Cinnamon bun",
+   "value": 297
+  },
+  {
+   "category": "Seed roll",
+   "value": 236
+  },
+  {
+   "category": "Pretzel",
+   "value": 384
+  },
+  {
+   "category": "Plum tart",
+   "value": 98
+  },
+  {
+   "category": "Wholemeal loaf",
+   "value": 187
   }
  ],
  "parameters": {
