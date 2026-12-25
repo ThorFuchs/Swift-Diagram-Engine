@@ -157,11 +157,13 @@ let bundled = Result { try Catalog.bundled() }
     }
 
     /// The taxonomy is built from the recorded one and `forwards.yaml`; the
-    /// types and their earlier keys are those of Swift-Diagram-Catalog.
+    /// types and their earlier keys are those of Swift-Diagram-Catalog. That
+    /// may know more: a newer version can add a type before this package draws it.
     @Test func theTypesAreThoseOfTheCatalogue() throws {
         let catalogue = try DiagramCatalogue.bundled()
         let types = Set(catalog.selectors.filter { catalog.model($0.model)?.classification == .semanticModel }.map(\.description))
-        #expect(types == Set(catalogue.contracts.keys.map(\.description)))
+        let unknown = types.subtracting(catalogue.contracts.keys.map(\.description))
+        #expect(!types.isEmpty && unknown.isEmpty, "not in the catalogue: \(unknown.sorted())")
         #expect(catalog.forwards.count == catalogue.forwards.count)
     }
 
