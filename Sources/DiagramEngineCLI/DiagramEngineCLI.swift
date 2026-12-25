@@ -146,10 +146,13 @@ struct DiagramEngineCLI {
             guard useExample else { return nil }
             return try example.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) }
         }
+        var precision = try options.precision()
+        // The example has been read already: its 14.2 is as good as it was written.
+        if useExample { precision.acceptsRoundTrips = true }
         let input = try ExactProjectionInput(
             selector: selector, data: payload("data", specimen.example.data) ?? "null",
             context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
-            theme: options.theme, precision: try options.precision(),
+            theme: options.theme, precision: precision,
             qualifications: DataQualifications(additive: try options.additive()))
         try await deliver(try await projector.project(input, engine: engine), options: options)
     }
