@@ -41,6 +41,36 @@ struct DiagramTypes: Sendable {
         }
     }
 
+    /// Something people want to show, such as a share, whatever the data is.
+    struct Question: Identifiable, Sendable {
+        let id: String
+        let name: String
+        /// The question in full, such as "What is the whole made of?"
+        let asks: String
+        /// The families with a type that answers it, each with only those types.
+        let families: [Family]
+
+        var types: [Kind] { families.flatMap(\.types) }
+
+        /// An SF Symbol for the sidebar.
+        var symbol: String {
+            switch id {
+            case "deviation": "plusminus"
+            case "relationship": "chart.dots.scatter"
+            case "ranking": "list.number"
+            case "distribution": "chart.bar.xaxis"
+            case "change": "chart.line.uptrend.xyaxis"
+            case "amount": "chart.bar"
+            case "share": "chart.pie"
+            case "place": "map"
+            case "flow": "arrow.left.arrow.right"
+            case "structure": "point.3.connected.trianglepath.dotted"
+            case "process": "arrow.right.circle"
+            default: "questionmark.circle"
+            }
+        }
+    }
+
     /// One way to show the relation, such as bars.
     struct Family: Identifiable, Sendable {
         /// `model/family`; the family's own name isn't unique.
@@ -56,12 +86,27 @@ struct DiagramTypes: Sendable {
         let selector: ProfileSelector
         let name: String
         let purpose: String
+        /// What people call the type besides its own name, such as "pie chart".
+        let commonNames: [String]
         /// The type's contract, if the catalogue has one.
         let specimen: Specimen?
         /// What draws the type today, in the catalogue's engine order.
         let realizations: [Realization]
         /// The gallery's examples of the type, from every engine it shows.
         let examples: [GalleryExample]
+
+        /// The common name that a search finds the type by, if its own name
+        /// doesn't contain the text.
+        func commonName(matching text: String) -> String? {
+            guard !text.isEmpty, !name.localizedCaseInsensitiveContains(text) else { return nil }
+            return commonNames.first { $0.localizedCaseInsensitiveCompare(text) == .orderedSame }
+                ?? commonNames.first { $0.localizedCaseInsensitiveContains(text) }
+        }
+
+        /// Whether the text is the type's name or one of its common names, not just a part.
+        func isCalled(_ text: String) -> Bool {
+            ([name] + commonNames).contains { $0.localizedCaseInsensitiveCompare(text) == .orderedSame }
+        }
 
         /// The catalogue engines with a recipe for the type.
         var recipeEngines: [String] {
@@ -127,6 +172,8 @@ struct DiagramTypes: Sendable {
     }
 
     let models: [Model]
+    /// What someone may want to show, each with the types that answer it.
+    let questions: [Question]
     /// The type of each example, by the example's id.
     let typeOfExample: [String: String]
     /// The catalogue's name of each engine, such as `Apache ECharts`.
@@ -149,10 +196,20 @@ struct DiagramTypes: Sendable {
                 Family(id: "\(model.id)/\(family.id)", name: family.name, purpose: family.purpose, types: family.profiles.map { profile in
                     let selector = ProfileSelector(model: model.id, family: family.id, profile: profile.id)
                     return Kind(selector: selector, name: profile.name, purpose: profile.purpose,
+                                commonNames: catalog?.commonNames[selector] ?? [],
                                 specimen: specimens[selector.description], realizations: realizations[selector.description] ?? [],
                                 examples: shown[selector.description] ?? [])
                 })
             })
+        }
+        let families = models.flatMap(\.families)
+        questions = (catalog?.questions ?? []).compactMap { question in
+            let answering = Set((catalog?.selectors(answering: question.id) ?? []).map(\.description))
+            let found = families.compactMap { family in
+                let types = family.types.filter { answering.contains($0.id) }
+                return types.isEmpty ? nil : Family(id: family.id, name: family.name, purpose: family.purpose, types: types)
+            }
+            return found.isEmpty ? nil : Question(id: question.id, name: question.name, asks: question.asks, families: found)
         }
         types = Dictionary(models.flatMap(\.types).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.typeOfExample = typeOfExample
@@ -163,13 +220,17 @@ struct DiagramTypes: Sendable {
 
     func type(_ id: String) -> Kind? { types[id] }
     func model(_ id: String) -> Model? { models.first { $0.id == id } }
+    func question(_ id: String) -> Question? { questions.first { $0.id == id } }
     func family(_ id: String) -> Family? { models.lazy.flatMap(\.families).first { $0.id == id } }
 
-    /// Types whose name, purpose or key contains the text.
+    /// Types whose name, common name, purpose or key contains the text: first
+    /// those that are called exactly so, then those with it in a name, then the others.
     func search(_ text: String) -> [Kind] {
-        all.filter {
-            $0.name.localizedCaseInsensitiveContains(text) || $0.purpose.localizedCaseInsensitiveContains(text)
-                || $0.id.localizedCaseInsensitiveContains(text)
+        let called = all.filter { $0.name.localizedCaseInsensitiveContains(text) || $0.commonName(matching: text) != nil }
+        let names = Set(called.map(\.id))
+        return called.filter { $0.isCalled(text) } + called.filter { !$0.isCalled(text) } + all.filter {
+            !names.contains($0.id)
+                && ($0.purpose.localizedCaseInsensitiveContains(text) || $0.id.localizedCaseInsensitiveContains(text))
         }
     }
 

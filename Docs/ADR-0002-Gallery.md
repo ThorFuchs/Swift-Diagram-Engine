@@ -33,6 +33,9 @@ did the same with its gallery.
   type (model, family, type). They are a switch in the sidebar of one
   `NavigationSplitView`. A `TabView` with sidebar tabs would need a second split
   view inside it, which [Apple engineers advise against](https://developer.apple.com/forums/thread/762803).
+- Above the models, that entrance lists the reader's questions of
+  Swift-Diagram-Catalog, such as share or change. They are a second way to the
+  same types, not a second classification: a type keeps its one place.
 - A type's page edits the engine's `DiagramDocument`, with a card each for data,
   projection, presentation and style. Types, routes and the type of each example
   come from `DiagramCatalog`, so new recipes, contracts and examples need no app

@@ -39,7 +39,7 @@ struct ModelOverview: View {
     }
 }
 
-/// The types of a model by family, or the types of one family each with its
+/// The types of a model or question by family, or the types of one family each with its
 /// examples from every engine.
 struct TypeList: View {
     let model: GalleryModel
@@ -85,6 +85,8 @@ struct TypeList: View {
 struct TypeRow: View {
     let model: GalleryModel
     let type: DiagramTypes.Kind
+    /// The common name that a search found the type by.
+    var foundAs: String?
 
     /// The gallery's engines that draw the type.
     private var engines: [GalleryEngine] {
@@ -97,6 +99,10 @@ struct TypeRow: View {
                 Text(type.name).font(.headline)
             } icon: {
                 StatusIcon(status: type.status)
+            }
+            if let foundAs {
+                Text("Also called \(foundAs)")
+                    .font(.callout)
             }
             Text(type.purpose)
                 .font(.callout)
@@ -183,6 +189,11 @@ struct TypeDetail: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(type.purpose).font(.title3)
+            if !type.commonNames.isEmpty {
+                Text("Also called \(type.commonNames.formatted(.list(type: .or)))")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
             Label(type.status.title, systemImage: type.status.symbol)
                 .font(.callout)
                 .foregroundStyle(.secondary)

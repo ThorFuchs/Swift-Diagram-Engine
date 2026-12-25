@@ -21,6 +21,33 @@ import Testing
         #expect(Set(listed).union(without) == Set(model.catalogue.allExamples.map(\.id)))
     }
 
+    /// The questions cross the models and lead to the same types.
+    @Test func everyQuestionLeadsToItsTypes() throws {
+        let catalog = try #require(model.projections.catalog)
+        #expect(model.types.questions.map(\.id) == catalog.questions.map(\.id))
+        for question in model.types.questions {
+            #expect(Set(question.types.map(\.selector)) == Set(catalog.selectors(answering: question.id)), "\(question.id)")
+            let item = SidebarItem.question(question.id)
+            model.selection = item
+            #expect(model.entrance == .types)
+            #expect(model.typeSelection(in: item) == question.types.first.map { .type($0.id) })
+            model.enter(.engines)
+        }
+    }
+
+    /// A search finds a type by what people call it, and says so.
+    @Test func searchKnowsCommonNames() throws {
+        let named = model.types.all.lazy.compactMap { type in
+            type.commonNames.first { !type.name.localizedCaseInsensitiveContains($0) }.map { (type, $0) }
+        }
+        let (type, name) = try #require(named.first)
+        model.search = name
+        #expect(model.typeResults.contains { $0.id == type.id })
+        #expect(type.commonName(matching: name) == name)
+        #expect(model.typeResults.first?.isCalled(name) == true)
+        #expect(type.commonName(matching: type.name) == nil)
+    }
+
     @Test func examplesNameTheirCatalogueEngine() {
         for engine in GalleryEngine.available {
             let id = model.catalogue.examples(of: engine).first?.catalogueEngine

@@ -25,6 +25,10 @@
 - Swift-Cartography from 0.5.0, also for the examples of the gallery.
 - Swift-Composition-Graphics from 0.6.0 and Swift-Graph-Graphics from 0.3.0.
 - Recipes have the filter `event_layout`, which places events and their labels on a time axis.
+- **Types by question and common name.** `Catalog.questions` lists what a reader may want
+  to show, such as a share or a change, `Catalog.selectors(answering:)` the types for it,
+  and `Catalog.commonNames` what people call a type, such as "pie chart". The Diagram
+  Gallery lists the types by question too and finds them by those names.
 - Five examples of columns with a line in the gallery now belong to their new type.
 
 ## 0.10.0 — 2026-12-25
