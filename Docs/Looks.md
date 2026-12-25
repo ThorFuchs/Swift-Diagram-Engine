@@ -55,6 +55,8 @@ In a diagram document, `style` takes the same two members. The command line has
   Swift-Temporal-Graphics. A document that names a `theme` keeps it.
   Tokens of your own go to them as the document style and appearance of the
   request, which Swift-Temporal-Graphics draws in versions after 0.4.
+- Native charts take the document style of a request, with its gradients, patterns and shape of marks, when their source
+  names no `theme`. Tokens of your own reach them the same way. Text sizes stay with the profile.
 - Widgets and compositions draw rounded when the request has a style of the
   rounded profile. On visionOS they stay classic, because the pack with Inter is
   linked for macOS and iOS only.
