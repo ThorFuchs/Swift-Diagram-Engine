@@ -85,15 +85,10 @@ public struct ExactProjectionInput: Sendable {
     public var theme: [String: String]
     public var precision: PrecisionPolicy
     public var qualifications: DataQualifications
-    /// Arrows between two marks and lines at a value, by the fields of the contract.
-    public var annotations: [JSON]
-    /// The stretch of the value axis to leave out.
-    public var valueBreak: JSON?
 
     public init(selector: ProfileSelector, data: JSON, context: JSON? = nil, parameters: JSON? = nil,
                 theme: [String: String] = [:], precision: PrecisionPolicy = .exact,
-                qualifications: DataQualifications = DataQualifications(),
-                annotations: [JSON] = [], valueBreak: JSON? = nil) {
+                qualifications: DataQualifications = DataQualifications()) {
         self.selector = selector
         self.data = data
         self.context = context
@@ -101,8 +96,6 @@ public struct ExactProjectionInput: Sendable {
         self.theme = theme
         self.precision = precision
         self.qualifications = qualifications
-        self.annotations = annotations
-        self.valueBreak = valueBreak
     }
 
     /// Reads data, context and parameters from JSON text.
@@ -180,13 +173,10 @@ extension Projector {
         let data = lowered(input.data, "data") ?? .null
         let context = lowered(input.context, "context")
         let parameters = lowered(input.parameters, "parameters")
-        let annotations = input.annotations.enumerated().compactMap { lowered($1, "annotations[\($0)]") }
-        let valueBreak = lowered(input.valueBreak, "presentation.valueBreak")
         let blocking = issues.filter(input.precision.blocks)
         guard blocking.isEmpty else { throw ExactPayloadError(issues: blocking) }
         return try await project(ProjectionInput(selector: input.selector, data: data, context: context,
                                                  parameters: parameters, theme: input.theme,
-                                                 qualifications: input.qualifications, annotations: annotations,
-                                                 valueBreak: valueBreak), engine: engine)
+                                                 qualifications: input.qualifications), engine: engine)
     }
 }

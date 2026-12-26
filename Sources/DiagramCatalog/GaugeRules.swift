@@ -20,7 +20,7 @@ extension SemanticRules {
             guard let first = values.first, values.allSatisfy({ $0 == first }) else { return [] }
             return [contradiction(at: "data", "Every x is \(format(first)), so no line fits.", "Add observations with another x, or show one distribution.")]
         case "typed-data-table":
-            return repeats(list("columns"), by: ["name"], at: "context.columns") + cells(rows, columns: list("columns")) + circles(rows, columns: list("columns"))
+            return repeats(list("columns"), by: ["name"], at: "context.columns") + cells(rows, columns: list("columns"))
         case "hierarchical-index-table":
             return repeats(rows, by: ["rowGroup", "row", "columnGroup", "column"])
         case "consistent-hash-ring":
@@ -97,24 +97,6 @@ extension SemanticRules {
                 default: cell.numberValue != nil
                 }
                 return fits ? nil : contradiction(at: "data[\(index)].cells[\(place)]", "The cell doesn't fit the column \(column["name"]?.stringValue ?? "") of type \(type).", "Correct the cell, or the type of the column.")
-            }
-        }
-    }
-
-    /// A circle can't show less than nothing or more than the whole.
-    private static func circles(_ rows: [JSONValue], columns: [JSONValue]) -> [SemanticDiagnostic] {
-        columns.enumerated().flatMap { place, column -> [SemanticDiagnostic] in
-            let path = "context.columns[\(place)]", name = column["name"]?.stringValue ?? ""
-            guard let display = column["display"]?.stringValue, display != "value" else {
-                return column["maximum"] == nil ? [] : [contradiction(at: "\(path).maximum", "The column \(name) has steps, but no filled circles.", "Set display to filledCircle, or remove maximum.")]
-            }
-            guard let type = column["type"]?.stringValue, ["number", "percent"].contains(type) else {
-                return [contradiction(at: "\(path).display", "A filled circle needs numbers, but \(name) holds \(column["type"]?.stringValue ?? "something else").", "Use a column of type number or percent.")]
-            }
-            let most = type == "percent" ? 1 : column["maximum"]?.numberValue ?? 4
-            return rows.enumerated().compactMap { index, row in
-                guard let cells = row["cells"]?.arrayValue, cells.indices.contains(place), let value = cells[place].numberValue, !(0...most).contains(value) else { return nil }
-                return outside("data[\(index)].cells[\(place)]", "\(format(value)) is not between 0 and \(format(most)).", type == "percent" ? "Write a share, such as 0.25 for 25 %." : "Correct it, or raise the maximum of the column.")
             }
         }
     }

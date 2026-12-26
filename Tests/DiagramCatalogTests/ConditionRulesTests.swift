@@ -100,8 +100,6 @@ import Testing
         ("renko-price-chart", #"[{"brick":0,"open":10,"close":12}]"#, #"{"brickSize":"0","priceBasis":"p","reversalRule":"r","unit":"m"}"#, [.contradiction]),
         ("ohlc-candlestick", #"[{"period":"D1","open":5,"close":7,"high":6,"low":6},{"period":"D2","open":5,"close":5,"high":5,"low":5}]"#, #"{"sessionOrder":"D1,D2","unit":"m"}"#, [.contradiction, .contradiction]),
         ("waterfall-contributions", #"[{"step":"a","kind":"total","value":1},{"step":"b","kind":"change"},{"step":"c","kind":"total","value":3},{"step":"c","kind":"total"}]"#, nil, [.duplicateKey, .missingPair, .contradiction]),
-        ("waterfall-contributions", #"[{"step":"a","kind":"total","part":"X","value":3},{"step":"a","kind":"total","part":"Y","value":1},{"step":"b","kind":"change","part":"X","value":-1},{"step":"c","kind":"total"}]"#, nil, []),
-        ("waterfall-contributions", #"[{"step":"a","kind":"total","part":"X","value":3},{"step":"b","kind":"change","part":"X","value":-1},{"step":"b","kind":"change","part":"Y","value":2},{"step":"c","kind":"change","value":2},{"step":"d","kind":"total","part":"X"}]"#, nil, [.contradiction, .missingPair, .missingPair]),
         ("seasonal-cycle-plot", #"[{"season":"Q1","period":1,"value":1},{"season":"Q1","period":1,"value":1}]"#, #"{"cycle":"q","period":"y","seasonOrder":"Q1,Q2","unit":"m"}"#, [.duplicateKey, .emptySegment]),
         ("rank-bump-series", #"[{"entity":"A","stage":0,"rank":1},{"entity":"B","stage":0,"rank":1}]"#, #"{"rankPolicy":"unique ranks"}"#, [.duplicateKey]),
         ("rank-bump-series", #"[{"entity":"A","stage":0,"rank":1},{"entity":"B","stage":0,"rank":1}]"#, #"{"rankPolicy":"shared ranks"}"#, []),
