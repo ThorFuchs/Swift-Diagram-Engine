@@ -223,7 +223,7 @@ struct GraphSceneTests {
         let artwork = try await DiagramRegistry.standard().render(request)
         #expect(try await DiagramRegistry.standard().render(request).svg == artwork.svg)
         let source = try GraphGraphicsSource(request), style = source.style(for: request), text = GraphText(font: style.font)
-        let scene = try source.scene(measure: { try text.node(id: $0, label: $1) }, measureText: text.measure)
+        let scene = try source.scene(measure: { try text.node(id: $0, label: $1) }, measureText: text.measure(_:))
         let (left, top) = (scene.bounds.x - style.margin, scene.bounds.y - style.margin)
         #expect(abs(artwork.width - scene.width - 2 * style.margin) < 1)
         for (name, node) in zip(names, scene.nodes) {
@@ -247,9 +247,9 @@ struct GraphSceneTests {
         func edge(_ id: String, _ points: [GraphPoint], constraint: Bool = false, label: String? = nil) throws -> GraphScene.Edge {
             .init(id: .init(id), source: .node(a.id, port: "out"), target: .node(b.id, port: "in"), arrows: .forward,
                   sections: points.isEmpty ? [] : [try #require(GraphSection(polyline: points))],
-                  label: try label.map { .init(try text.measure($0), center: .init(x: 145, y: 60)) }, isConstraint: constraint)
+                  label: label.map { .init(text.measure($0), center: .init(x: 145, y: 60)) }, isConstraint: constraint)
         }
-        let group = GraphScene.Group(id: "G", frame: .init(x: -12, y: 0, width: 314, height: 92), label: .init(try text.measure("Lager"), center: .init(x: 20, y: 14)))
+        let group = GraphScene.Group(id: "G", frame: .init(x: -12, y: 0, width: 314, height: 92), label: .init(text.measure("Lager"), center: .init(x: 20, y: 14)))
         let ends = [out.anchor(in: a.frame), into.anchor(in: b.frame)]
         let loop = GraphScene.Edge(id: "loop", source: a.id, target: a.id, arrows: .forward,
                                    points: [.init(x: 20, y: 80), .init(x: 20, y: 88), .init(x: 60, y: 88), .init(x: 60, y: 80)])
