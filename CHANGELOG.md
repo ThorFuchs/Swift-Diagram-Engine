@@ -1,16 +1,20 @@
 # Changelog
 
-## 0.12.0 — 2026-12-26
+## Unreleased
 
-- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
-  `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
-  draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
-  that a short wording has a full one. Points and steps can have icons.
 - **Points in words are drawn natively.** Twelve new types of Swift-Diagram-Catalog 1.5 show lists and hierarchies the way
   slides do: `level-pyramid`, `core-rings`, `four-fields`, `grouped-points`, `pros-and-cons`, `hub-and-spokes`,
   `described-cycle`, `people-cards`, `described-milestones`, `quotes`, `organization-chart` and `nested-blocks`.
   Swift-Composition-Graphics 0.9 draws them, as high as their text. Rules check orders, the number of groups, and the
   parents, assistants and level names of a hierarchy.
+- `equal-points` and `argument-steps` draw the optional `icon` of each point.
+
+## 0.12.0 — 2026-12-26
+
+- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
+  `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
+  draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
+  that a short wording has a full one.
 - **Documents compute before they draw.** The new optional part `prepare` of a `DiagramDocument` is a pipeline of
   Swift-Pivot that turns raw rows into the rows a diagram type needs, such as the bins of a histogram. The new module
   `DiagramPreparation` computes it with `Projector.prepare(_:)`, keeps units and additivity, and leads from every
