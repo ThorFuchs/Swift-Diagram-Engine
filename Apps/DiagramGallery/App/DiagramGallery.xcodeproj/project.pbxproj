@@ -12,6 +12,7 @@
 
 /* Begin PBXFileReference section */
 		5A0000000000000000000005 /* Diagram Gallery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Diagram Gallery.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000013 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -37,6 +38,7 @@
 		5A0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				5A0000000000000000000013 /* Signing.xcconfig */,
 				5A0000000000000000000004 /* DiagramGallery */,
 				5A0000000000000000000003 /* Products */,
 			);
@@ -171,6 +173,7 @@
 		};
 		5A000000000000000000000E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000013 /* Signing.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -197,6 +200,7 @@
 		};
 		5A000000000000000000000F /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A0000000000000000000013 /* Signing.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;

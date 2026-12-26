@@ -155,12 +155,20 @@ entitlement. For Private Cloud Compute in the Xcode app:
 1. [Request the entitlement](https://developer.apple.com/private-cloud-compute/). It
    is for members of the App Store Small Business Program whose apps have fewer
    than two million first-time downloads.
-2. Once Apple has assigned it to your account, set *Code Signing Entitlements* of
-   the *Diagram Gallery* target to `PrivateCloudCompute.entitlements`.
+2. Once Apple has assigned it to your account, create `App/Signing.local.xcconfig`,
+   which Git ignores, with your team and the entitlements:
 
-The setting is left empty, because signing fails without Apple's approval. The app
-checks its own signature before it offers the model: without the entitlement, the
-framework ends an app at its first prompt.
+   ```
+   DEVELOPMENT_TEAM = <team ID>
+   CODE_SIGN_ENTITLEMENTS = PrivateCloudCompute.entitlements
+   ```
+
+3. Run the app from Xcode. The App ID needs the capability; if signing says that it is
+   missing, add it once under *Signing & Capabilities*.
+
+Without that file the app builds without the entitlement, as signing would fail for
+accounts that don't have it. The app checks its own signature before it offers the
+model: without the entitlement, the framework ends an app at its first prompt.
 
 The logic is in the target `DiagramAdvisor`, which knows no engine and no view.
 `DIAGRAM_ADVISOR_LIVE=1 swift test --filter AdvisorDeskTests` asks a real model ten
