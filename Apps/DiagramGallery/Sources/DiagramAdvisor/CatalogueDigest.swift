@@ -46,32 +46,35 @@ struct CatalogueDigest: Sendable {
         })
     }
 
-    /// A family's id is `model/family`.
-    struct Family: Hashable, Sendable {
+    /// Something people want to show, with the types that do.
+    struct Topic: Hashable, Sendable {
         let id: String
-        let model: String
         let summary: String
         let types: [DiagramType]
     }
 
-    /// The families, each with its purpose and the names of its types.
-    var families: [Family] {
-        catalogue.models.flatMap { model in
-            model.families.map { family in
-                Family(id: "\(model.id)/\(family.id)", model: model.name,
-                       summary: "\(family.purpose) \(family.profiles.map(\.name).joined(separator: ", ")).",
-                       types: family.profiles.map { DiagramType(model: model.id, family: family.id, profile: $0.id) })
-            }
+    /// The catalogue's reader questions. The types that answer none, such as a
+    /// colour palette, follow by the model of their data.
+    var topics: [Topic] {
+        catalogue.questions.map { question in
+            Topic(id: question.id, summary: "\(question.name): \(question.asks)", types: catalogue.types(answering: question.id))
+        } + catalogue.models.compactMap { model in
+            let rest = catalogue.types.filter { $0.model == model.id && catalogue.questionsByType[$0]?.isEmpty != false }
+            return rest.isEmpty ? nil : Topic(id: model.id, summary: "\(model.name): \(model.purpose)", types: rest)
         }
     }
 
-    func overview(of families: [Family]) -> String { grouped(families.map { ($0.model, $0.id, $0.summary) }) }
+    func overview(of topics: [Topic]) -> String {
+        Self.text(Self.object(topics.map { Self.member($0.id, .string($0.summary)) }))
+    }
 
     private func grouped(_ entries: [(group: String, id: String, text: String)]) -> String {
         var groups: [(name: String, members: [JSONMember])] = []
         for entry in entries {
-            if groups.last?.name != entry.group { groups.append((entry.group, [])) }
-            groups[groups.count - 1].members.append(Self.member(entry.id, .string(entry.text)))
+            // The types of a topic don't come model by model, and a JSON object names each group once.
+            let index = groups.firstIndex { $0.name == entry.group } ?? groups.count
+            if index == groups.count { groups.append((entry.group, [])) }
+            groups[index].members.append(Self.member(entry.id, .string(entry.text)))
         }
         return Self.text(Self.object(groups.map { Self.member($0.name, Self.object($0.members)) }))
     }

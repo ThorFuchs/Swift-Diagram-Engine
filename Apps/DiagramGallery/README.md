@@ -136,8 +136,9 @@ There is no index and no embedding, because the catalogue fits into the prompt:
 2. It reads the full cards of those, with the data each needs, and recommends up
    to three: why, which data goes where, and what to look out for.
 
-A model with a smaller context first chooses families and then reads their types,
-in as many parts as it needs. Every name a model gives is looked up in the
+A model with a smaller context first picks what the question is about from the
+catalogue's reader questions, such as a share or a flow, and then reads the types
+that answer it, in as many parts as it needs. Every name a model gives is looked up in the
 catalogue, so the advisor never shows a type that doesn't exist.
 
 | Model | Context | Needs |
@@ -162,7 +163,7 @@ checks its own signature before it offers the model: without the entitlement, th
 framework ends an app at its first prompt.
 
 The logic is in the target `DiagramAdvisor`, which knows no engine and no view.
-`DIAGRAM_ADVISOR_LIVE=1 swift test --filter AdvisorDeskTests` asks a real model six
+`DIAGRAM_ADVISOR_LIVE=1 swift test --filter AdvisorDeskTests` asks a real model ten
 questions and checks the answers.
 
 ## Running it

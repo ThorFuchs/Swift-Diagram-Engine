@@ -14,7 +14,7 @@ import Testing
         let name = "Sample Answer"
         let contextSize = 32768
 
-        func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String] {
+        func choose(_ prompt: AdvisorPrompt, count: ClosedRange<Int>) async throws -> [String] {
             ["treemap", "icicle", "tidy-tree", "stacked-absolute-column"]
         }
 
