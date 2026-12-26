@@ -92,7 +92,7 @@ let package = Package(
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // The contracts of the diagram types. They are written there and nowhere else.
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", revision: "5645e0acaca1982a1dad9b9a5caf5ed19f09bc7d"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.5.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The arithmetic of `DiagramPreparation`. 1.0 is the first version with pipelines.
