@@ -41,6 +41,19 @@ private let shared = Result { try Projector.bundled() }
         #expect(source["parameters"]?["valueBreak"] == nil)
     }
 
+    @Test func aLineReachesTheRendererByRole() async throws {
+        let document = try document(annotations: #"[{"kind":"valueLine","at":"mean","of":{"channel":"Direkt"}},{"kind":"valueLine","at":130.5,"label":"Ziel"}]"#)
+        #expect(try DiagramDocument(parsing: document.text()) == document)
+        let source = try JSONValue(json: try await projector.project(document, engine: "chart-graphics").request.source)
+        #expect(source["annotations"] == .array([
+            .object(["kind": .string("valueLine"), "at": .string("mean"), "of": .object(["segment": .string("Direkt")])]),
+            .object(["kind": .string("valueLine"), "at": .number(130.5), "label": .string("Ziel")]),
+        ]))
+        await #expect(throws: ProjectionError.additionNotDrawn("valueLine", engine: "echarts", engines: ["chart-graphics"])) {
+            _ = try await projector.project(document, engine: "echarts")
+        }
+    }
+
     @Test func aDocumentWithoutAdditionsHasNoneInItsSource() async throws {
         let source = try await projector.project(DiagramDocument(parsing: DiagramDocumentTests.sales), engine: "chart-graphics").request.source
         #expect(!source.contains("annotations") && !source.contains("valueBreak"))
@@ -91,6 +104,8 @@ private let shared = Result { try Projector.bundled() }
         (#"[{"kind":"change","from":{},"show":"ratio","form":"round","position":"below"}]"#,
          ["annotations[0].show", "annotations[0].form", "annotations[0].position", "annotations[0].from", "annotations[0].to"]),
         (#"[{"kind":"change","from":{"region":"Nord"},"to":{"region":"Süd"},"value":3}]"#, ["annotations[0].value"]),
+        (#"[{"kind":"valueLine"},{"kind":"valueLine","at":"mode","label":3,"of":{}},{"kind":"valueLine","at":1,"show":"percent"}]"#,
+         ["annotations[0].at", "annotations[1].at", "annotations[1].label", "annotations[1].of", "annotations[2].show"]),
     ])
     func theReaderNamesWhatIsWrong(annotations: String, paths: [String]) async {
         let found = await findings { _ = try document(annotations: annotations) }
@@ -103,6 +118,8 @@ private let shared = Result { try Projector.bundled() }
         let schema = try JSONValue(data: Data(contentsOf: url))
         let good = try JSONValue(json: document(valueBreak: #"{"from":70,"to":75}"#).text())
         #expect(SchemaValidator.validate(good, against: schema).isEmpty)
+        let line = try JSONValue(json: document(annotations: #"[{"kind":"valueLine","at":"median","label":"Mitte"},{"kind":"valueLine","at":3}]"#).text())
+        #expect(SchemaValidator.validate(line, against: schema).isEmpty)
         let bad = try JSONValue(json: DiagramDocumentTests.sales.replacingOccurrences(of: #""legend": false"#, with: #""valueBreak": {"from":70}"#))
         #expect(!SchemaValidator.validate(bad, against: schema).isEmpty)
     }

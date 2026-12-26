@@ -187,8 +187,9 @@ private struct DocumentResolver {
     /// The annotations with the roles of the diagram type instead of the columns of the source.
     private mutating func annotations(_ bound: [String: String]) -> [JSON] {
         guard !document.annotations.isEmpty else { return [] }
-        guard specimen.parameters.accepts.contains("change") else {
-            report("annotations", "annotations", "\(specimen.name) takes no arrows between marks.", "Remove them, or choose columns, bars, a waterfall or lines.")
+        let words = ["change": "arrows between marks", "valueLine": "lines at a value"]
+        for kind in Set(document.annotations.compactMap(\.annotationKind)).sorted() where !specimen.parameters.accepts.contains(kind) {
+            report("annotations", "annotations", "\(specimen.name) takes no \(words[kind] ?? kind).", "Remove them, or choose columns, bars, a waterfall or lines.")
             return []
         }
         let roles = Dictionary(bound.map { ($1, $0) }, uniquingKeysWith: min)
@@ -196,7 +197,7 @@ private struct DocumentResolver {
             guard let object = annotation.objectValue else { return annotation }
             let members = object.map { member -> JSONMember in
                 let end = member.key.string
-                guard ["from", "to"].contains(end), let place = member.value.objectValue else { return member }
+                guard ["from", "to", "of"].contains(end), let place = member.value.objectValue else { return member }
                 let named = place.map { fact -> JSONMember in
                     let column = fact.key.string
                     guard let role = roles[column] else {
@@ -308,4 +309,9 @@ extension ExactPayload {
         encoder.outputFormatting = [.sortedKeys]
         return try JSON.parse(encoder.encode(value))
     }
+}
+
+extension JSON {
+    /// What an annotation is: `change` or `valueLine`.
+    fileprivate var annotationKind: String? { objectValue?.first { $0.key.string == "kind" }?.value.stringValue }
 }

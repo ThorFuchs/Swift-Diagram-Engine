@@ -46,8 +46,8 @@
     },
     "annotations": {
       "type": "array",
-      "description": "Arrows with the change from one data point to another. The number is calculated from the data.",
-      "items": {
+      "description": "Arrows with the change from one data point to another, and lines at a mean, a median or a target. Every number that follows from the data is calculated.",
+      "items": { "oneOf": [{
         "type": "object",
         "additionalProperties": false,
         "required": ["kind", "from", "to"],
@@ -59,7 +59,17 @@
           "form": { "enum": ["angled", "straight"], "default": "angled" },
           "position": { "enum": ["above", "middle"], "default": "above", "description": "Above the marks, or from middle to middle." }
         }
-      }
+      }, {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "at"],
+        "properties": {
+          "kind": { "const": "valueLine" },
+          "at": { "oneOf": [{ "enum": ["mean", "median"] }, { "type": "number" }], "description": "The mean or the median of the values, or a number such as a target." },
+          "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The name of the line. Its number is written behind it." },
+          "of": { "type": "object", "minProperties": 1, "maxProperties": 1, "description": "One group or series for a mean or median, by the value of its column." }
+        }
+      }] }
     },
     "presentation": {
       "type": "object",

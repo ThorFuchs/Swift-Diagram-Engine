@@ -130,7 +130,7 @@ extension SemanticRules {
         case "ohlc-candlestick":
             return once(rows, by: ["period"]) + covers(rows, "period", context, "sessionOrder") + sessions(rows)
         case "waterfall-contributions":
-            return once(rows, by: ["step"]) + steps(rows)
+            return rows.contains { $0["part"] != nil } ? once(rows, by: ["step", "part"]) + parts(rows) : once(rows, by: ["step"]) + steps(rows)
         case "seasonal-cycle-plot":
             return once(rows, by: ["season", "period"]) + covers(rows, "season", context, "seasonOrder")
         case "rank-bump-series":
@@ -200,6 +200,43 @@ extension SemanticRules {
                 return nil
             }
         }
+    }
+
+    /// The steps of a waterfall whose rows are parts. The parts of one step follow each other and go one way.
+    private static func parts(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        var found: [SemanticDiagnostic] = [], seen: Set<String> = [], known: Set<String> = [], start = 0
+        while start < rows.count {
+            let step = rows[start]["step"]?.stringValue ?? "", kind = rows[start]["kind"]?.stringValue
+            let end = rows[start...].firstIndex { $0["step"] != rows[start]["step"] } ?? rows.count, own = start..<end
+            let isFirst = start == 0, names = own.compactMap { rows[$0]["part"]?.stringValue }
+            if !seen.insert(step).inserted {
+                found.append(chartFinding(.outOfOrder, "data[\(start)].step", "The parts of \(step) are not next to each other.", "Put the rows of one step together."))
+            }
+            for index in own where rows[index]["part"] == nil && !(kind == "total" && !isFirst && own.count == 1) {
+                found.append(chartFinding(.missingPair, "data[\(index)].part", "This row of \(step) names no part, but others do.", "Name the part. Only a later total can stand for all of them."))
+            }
+            for index in own where rows[index]["kind"]?.stringValue != kind {
+                found.append(chartFinding(.contradiction, "data[\(index)].kind", "\(step) is a change and a total at once.", "Make it one of them."))
+            }
+            for index in own {
+                let value = rows[index]["value"]?.numberValue
+                if value == nil, isFirst || kind == "change" {
+                    found.append(chartFinding(.missingPair, "data[\(index)].value", "A part of \(step) has no value.", "Add it."))
+                } else if value != nil, kind == "total", !isFirst {
+                    found.append(chartFinding(.contradiction, "data[\(index)].value", "The total \(step) has a value, but it is the sum of the rows before it.", "Leave the value out."))
+                }
+            }
+            let values = own.compactMap { index in rows[index]["value"]?.numberValue.map { (index, $0) } }
+            if kind == "change", let sign = values.first(where: { $0.1 != 0 })?.1, let other = values.first(where: { $0.1 * sign < 0 }) {
+                found.append(chartFinding(.contradiction, "data[\(other.0)].value", "The parts of \(step) go up and down, so they would hide each other.", "Make it two steps, one that adds and one that takes away."))
+            }
+            if kind == "total", !isFirst, !names.isEmpty, let missing = known.subtracting(names).min() {
+                found.append(chartFinding(.missingPair, "data[\(start)].part", "The total \(step) leaves out \(missing).", "Add a row for it, or write one row without a part."))
+            }
+            known.formUnion(names)
+            start = end
+        }
+        return found
     }
 
     private static func spans(_ rows: [JSONValue]) -> (spans: [(index: Int, start: Int, end: Int)], found: [SemanticDiagnostic]) {

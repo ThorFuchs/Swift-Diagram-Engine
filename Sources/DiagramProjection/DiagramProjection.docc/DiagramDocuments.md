@@ -9,7 +9,7 @@ style, and no engine.
 | --- | --- | --- |
 | `source` | What is the data? | columns with kind, unit and order; the rows |
 | `projection` | What is shown? | the diagram type, the column for each role, options |
-| `annotations` | What is pointed out? | arrows with a change |
+| `annotations` | What is pointed out? | arrows with a change, lines at a mean or target |
 | `presentation` | How is the drawing laid out? | size, legend, grid |
 | `style` | How does it look? | the theme |
 
@@ -77,8 +77,8 @@ break, because it would change the shape of a line or a share.
 
 ## Annotations
 
-An annotation is an arrow from one data point to another with the change between them.
-Name both by the values of their columns:
+An annotation points something out. An arrow goes from one data point to another, with the
+change between them. Name both by the values of their columns:
 
 ```json
 "annotations": [
@@ -98,7 +98,18 @@ Name both by the values of their columns:
 - `form`: `angled` for right angles, `straight` for a direct line.
 - `position`: `above` the marks, or from `middle` to middle.
 
-`Specimen.Parameters.accepts` says which types take arrows (`change`) and a break
+A line stands at a mean, a median or a number of yours, across the whole plot:
+
+```json
+"annotations": [
+  { "kind": "valueLine", "at": "mean" },
+  { "kind": "valueLine", "at": 180, "label": "Target" }
+]
+```
+
+With groups or several lines, `of` picks the values of a mean: `"of": { "region": "North" }`.
+
+`Specimen.Parameters.accepts` says which types take arrows (`change`), lines (`valueLine`) and a break
 (`valueBreak`). Swift-Chart-Graphics draws them. Projecting such a document onto another
 engine is an error that names the engine to use; nothing is left out silently.
 

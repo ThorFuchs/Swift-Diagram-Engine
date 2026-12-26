@@ -15,7 +15,7 @@ public struct ProjectionInput: Sendable {
     public var theme: [String: String]
     /// Facts about the data that its values can't show, such as additivity.
     public var qualifications: DataQualifications
-    /// Arrows between two marks, by the fields of the contract. An empty list draws none.
+    /// Arrows between two marks and lines at a value, by the fields of the contract.
     public var annotations: [JSONValue]
     /// The stretch of the value axis to leave out, as `{"from", "to"}` or `"auto"`.
     public var valueBreak: JSONValue?
@@ -61,7 +61,7 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case semanticViolations([SemanticDiagnostic])
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
-    /// The diagram type takes no such addition: `change` for arrows, `valueBreak`.
+    /// The diagram type takes no such addition: `change` for arrows, `valueLine` or `valueBreak`.
     case additionNotAccepted(String, specimen: String)
     /// The type takes it, but this engine can't draw it. It is never left out silently; `engines` can.
     case additionNotDrawn(String, engine: String, engines: [String])
@@ -208,7 +208,7 @@ public struct Projector: Sendable {
     /// circles would say something else than the document.
     private func checkAdditions(_ input: ProjectionInput, specimen: Specimen, engine: String) throws {
         var wanted: [(name: String, engines: [String])] = []
-        if !input.annotations.isEmpty { wanted.append(("change", ["chart-graphics"])) }
+        for kind in Set(input.annotations.map { $0["kind"]?.stringValue ?? "change" }).sorted() { wanted.append((kind, ["chart-graphics"])) }
         if input.valueBreak != nil { wanted.append(("valueBreak", ["chart-graphics"])) }
         for (name, _) in wanted where !specimen.parameters.accepts.contains(name) {
             throw ProjectionError.additionNotAccepted(name, specimen: specimen.id)

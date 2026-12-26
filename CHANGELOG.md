@@ -5,6 +5,9 @@
 - **Arrows between data points**: `annotations` in a diagram document hold arrows with the change from one mark to
   another, named by the values of its columns. In percent, absolute, both or per year; right-angled or straight; above
   the marks or from middle to middle. Ten types of columns, bars, waterfalls and lines take them.
+- **Lines at a value**: an annotation of the kind `valueLine` draws the mean, the median or a target across the plot,
+  for the same ten types.
+- **Waterfalls with parts**: rows with the same `step` and a `part` each are the pieces of one step.
 - **A break in the value axis** for outliers: `presentation.valueBreak` with `from` and `to`, or `auto`. Eight types of
   columns, bars and waterfalls take it. Without it no axis is ever cut.
 - **Filled circles in tables**: `display` and `maximum` of a column in `typed-data-table`, drawn by
