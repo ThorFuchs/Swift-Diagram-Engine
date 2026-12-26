@@ -157,10 +157,10 @@ struct TypeDetail: View {
                 drawings
                 let gaps = model.types.gaps(of: type)
                 if !gaps.isEmpty { missing(gaps) }
+                if !type.recipeEngines.isEmpty { LookStrip(model: model, type: type) }
                 if model.showsCards, let knowledge = model.knowledge, let card = knowledge.card(type) {
                     ProfileCard(model: model, card: card, preparation: knowledge.preparation(type))
                 }
-                if !type.recipeEngines.isEmpty { LookStrip(model: model, type: type) }
                 if let specimen = type.specimen, let document {
                     DocumentCards(model: model, specimen: specimen, document: document, isDrawn: !type.recipeEngines.isEmpty)
                 }

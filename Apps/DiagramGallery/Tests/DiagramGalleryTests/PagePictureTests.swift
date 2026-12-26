@@ -29,7 +29,8 @@ import Testing
         }
     }
 
-    private func save(_ view: some View, as name: String, size: CGSize) async throws {
+    /// - Parameter drawings: how many drawings of types the page needs before the picture is taken.
+    private func save(_ view: some View, as name: String, size: CGSize, drawings: Int = 0, in model: GalleryModel) async throws {
         let folder = URL(filePath: try #require(ProcessInfo.processInfo.environment["DIAGRAM_GALLERY_PAGES"]))
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let host = NSHostingView(rootView: view.frame(width: size.width, height: size.height))
@@ -39,8 +40,14 @@ import Testing
         window.contentView = host
         window.orderFrontRegardless()
         defer { window.close() }
-        // The tiles draw one after the other.
-        try await Task.sleep(for: .seconds(12))
+        let start = ContinuousClock.now
+        while model.typeDrawings.states.count < drawings, start.duration(to: .now) < .seconds(240) {
+            try await Task.sleep(for: .milliseconds(200))
+        }
+        print("\(name): \(model.typeDrawings.states.count) drawings after \(start.duration(to: .now))")
+        #expect(model.typeDrawings.states.count >= drawings, "\(name)")
+        // Whatever else the page draws, and the tiles' transition.
+        try await Task.sleep(for: .seconds(8))
         host.layoutSubtreeIfNeeded()
         let picture = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
         host.cacheDisplay(in: host.bounds, to: picture)
@@ -50,14 +57,14 @@ import Testing
     @Test func pages() async throws {
         let model = GalleryModel()
         await model.loadKnowledge()
-        try await save(CatalogueWall(model: model), as: "catalogue", size: CGSize(width: 1100, height: 1000))
-        try await save(CatalogueFilters(model: model), as: "catalogue-filters", size: CGSize(width: 320, height: 1100))
+        try await save(CatalogueWall(model: model), as: "catalogue", size: CGSize(width: 1100, height: 1000), drawings: 16, in: model)
+        try await save(CatalogueFilters(model: model), as: "catalogue-filters", size: CGSize(width: 320, height: 1100), in: model)
         let type = try #require(model.types.type("trees/hierarchy-layout/treemap"))
-        try await save(TypeDetail(model: model, type: type), as: "type", size: CGSize(width: 1100, height: 1700))
+        try await save(TypeDetail(model: model, type: type), as: "type", size: CGSize(width: 1100, height: 2300), drawings: model.typeDrawings.states.count + 4, in: model)
         model.advisor.request = "What does our budget consist of, with all items below?"
         model.advisor.ask(try #require(model.knowledge), models: [SampleModel()])
         await model.advisor.finish()
-        try await save(AdvisorDetail(model: model, desk: model.advisor), as: "advisor", size: CGSize(width: 1100, height: 1100))
-        try await save(AdvisorPanel(model: model, desk: model.advisor), as: "advisor-panel", size: CGSize(width: 340, height: 900))
+        try await save(AdvisorDetail(model: model, desk: model.advisor), as: "advisor", size: CGSize(width: 1100, height: 1100), in: model)
+        try await save(AdvisorPanel(model: model, desk: model.advisor), as: "advisor-panel", size: CGSize(width: 340, height: 900), in: model)
     }
 }

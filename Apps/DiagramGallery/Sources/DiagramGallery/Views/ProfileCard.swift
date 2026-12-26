@@ -21,7 +21,7 @@ struct ProfileCard: View {
                 part("Hides", symbol: "eye.slash", card.hides)
                 part("Can mislead by", symbol: "exclamationmark.triangle", card.misuse)
                 part("Typical use", symbol: "lightbulb", [card.example])
-                part("Caption", symbol: "text.below.photo", [card.caption])
+                part("Caption to fill in", symbol: "text.below.photo", [card.caption])
                 if let line = Self.line(preparation) {
                     part("Before drawing", symbol: "function", [line])
                 }
@@ -74,9 +74,10 @@ struct ProfileCard: View {
         guard let preparation, let by = preparation.by else { return nil }
         let work = preparation.operations.isEmpty ? (preparation.note ?? "\(preparation.kind.rawValue.capitalized) work")
             : preparation.operations.formatted(.list(type: .and))
+        let title = work.prefix(1).uppercased() + work.dropFirst()
         return switch by {
-        case .caller: "\(work): your rows hold the result already."
-        case .drawing: "\(work): the drawing does it from raw rows."
+        case .caller: "\(title): your rows hold the result already."
+        case .drawing: "\(title): the drawing does it from raw rows."
         }
     }
 }

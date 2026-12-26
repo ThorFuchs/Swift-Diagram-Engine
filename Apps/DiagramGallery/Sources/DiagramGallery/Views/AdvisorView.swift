@@ -96,6 +96,7 @@ private struct ModelSection: View {
             Text("On This Mac works offline. With Private Cloud Compute your question goes to Apple's servers, which don't keep it.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
