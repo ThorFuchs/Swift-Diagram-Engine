@@ -73,6 +73,8 @@ public struct DiagramDocument: Hashable, Sendable {
     /// `valueBreak` leaves out a stretch of the value axis for an outlier,
     /// `{"from": 1000, "to": 47800}` or `"auto"`, where the type takes one
     /// (`Specimen.Parameters.accepts`). Without it an axis is never cut.
+    /// `dataTable` shows the numbers as a table at the marks, `true` or `{"total": true, "columns": ["stores"]}`
+    /// with further columns of the source.
     public var presentation: [String: JSON]
     /// The theme and any other modifier of Swift-Styles, such as
     /// `["theme": "midnight"]`.
@@ -114,6 +116,10 @@ public struct DiagramDocument: Hashable, Sendable {
         case rows([JSON])
         /// Data that isn't a table, such as a font reference, `value` in JSON.
         case value(JSON)
+
+        var rows: [JSON]? {
+            if case .rows(let rows) = self { rows } else { nil }
+        }
     }
 
     public struct Column: Hashable, Sendable {

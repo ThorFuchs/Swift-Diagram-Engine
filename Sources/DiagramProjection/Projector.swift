@@ -19,11 +19,13 @@ public struct ProjectionInput: Sendable {
     public var annotations: [JSONValue]
     /// The stretch of the value axis to leave out, as `{"from", "to"}` or `"auto"`.
     public var valueBreak: JSONValue?
+    public var dataTable: DiagramDataTable<JSONValue>?
 
     public init(selector: ProfileSelector, data: JSONValue, context: JSONValue? = nil,
                 parameters: JSONValue? = nil, theme: [String: String] = [:],
                 qualifications: DataQualifications = DataQualifications(),
-                annotations: [JSONValue] = [], valueBreak: JSONValue? = nil) {
+                annotations: [JSONValue] = [], valueBreak: JSONValue? = nil,
+                dataTable: DiagramDataTable<JSONValue>? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
@@ -32,6 +34,7 @@ public struct ProjectionInput: Sendable {
         self.qualifications = qualifications
         self.annotations = annotations
         self.valueBreak = valueBreak
+        self.dataTable = dataTable
     }
 }
 
@@ -61,7 +64,8 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case semanticViolations([SemanticDiagnostic])
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
-    /// The diagram type takes no such addition: `change` for arrows, `valueLine` or `valueBreak`.
+    /// The diagram type takes no such addition: `change` for arrows, `valueLine`, `valueBreak`,
+    /// `dataTable` or `dataTableTotal`.
     case additionNotAccepted(String, specimen: String)
     /// The type takes it, but this engine can't draw it. It is never left out silently; `engines` can.
     case additionNotDrawn(String, engine: String, engines: [String])
@@ -173,6 +177,7 @@ public struct Projector: Sendable {
         ]
         if !input.annotations.isEmpty { entries.append(.init("annotations", try Self.liquid(.array(input.annotations)))) }
         if let valueBreak = input.valueBreak { entries.append(.init("valueBreak", try Self.liquid(valueBreak))) }
+        if let dataTable = input.dataTable { entries.append(.init("dataTable", try Self.liquid(dataTable.payload))) }
         let context = LiquidObject(entries)
         var source: String
         do {
@@ -210,8 +215,17 @@ public struct Projector: Sendable {
         var wanted: [(name: String, engines: [String])] = []
         for kind in Set(input.annotations.map { $0["kind"]?.stringValue ?? "change" }).sorted() { wanted.append((kind, ["chart-graphics"])) }
         if input.valueBreak != nil { wanted.append(("valueBreak", ["chart-graphics"])) }
+        // The JavaScript engines don't say where they put a mark, so none of them gets a table.
+        if let table = input.dataTable { wanted += (["dataTable"] + (table.total ? ["dataTableTotal"] : [])).map { ($0, ["chart-graphics"]) } }
         for (name, _) in wanted where !specimen.parameters.accepts.contains(name) {
             throw ProjectionError.additionNotAccepted(name, specimen: specimen.id)
+        }
+        if input.dataTable?.total == true, input.qualifications.additive != true {
+            let isKnown = input.qualifications.additive == false
+            throw ProjectionError.semanticViolations([SemanticDiagnostic(
+                kind: isKnown ? .notAdditive : .additivityUnconfirmed, severity: .violation, path: "qualifications.additive",
+                message: isKnown ? "The values are declared not to be additive, so their total means nothing." : "Nobody has confirmed that the values can be added up, so the table can't show a total.",
+                suggestion: isKnown ? "Leave the total out." : "Set additive to true if they can be added up, or leave the total out.")])
         }
         let columns = specimen.id == "typed-data-table" ? input.context?["columns"]?.arrayValue ?? [] : []
         if columns.contains(where: { $0["display"].map { $0 != .string("value") } ?? false }) { wanted.append(("display", ["composition-graphics"])) }

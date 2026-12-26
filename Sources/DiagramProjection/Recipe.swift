@@ -12,7 +12,7 @@ import Liquid
 /// - `data`: the payload, validated against the specimen's data schema.
 /// - `context`: the declared context (units, orders, …).
 /// - `parameters`: the parameters with the schema's defaults filled in.
-/// - `annotations` and `valueBreak`: only where the document asks for them. The projector gives them to no
+/// - `annotations`, `valueBreak` and `dataTable`: only where the document asks for them. The projector gives them to no
 ///   recipe of an engine that can't draw them.
 /// - `style`: the resolved style roles (see ``StyleRoles``), and made from them
 ///   `gridColor`, a faint line colour, and `fontStack`, the family with generic
@@ -97,7 +97,8 @@ extension Recipe {
         try self.init(specimen: specimen.id, engine: engine, source: """
             {"selector": "\(specimen.selector)", "data": {{ data | to_json }}, "context": {{ context | to_json }}, \
             "parameters": {{ parameters | to_json }}{% if annotations %}, "annotations": {{ annotations | to_json }}{% endif %}\
-            {% if valueBreak %}, "valueBreak": {{ valueBreak | to_json }}{% endif %}}
+            {% if valueBreak %}, "valueBreak": {{ valueBreak | to_json }}{% endif %}\
+            {% if dataTable %}, "dataTable": {{ dataTable | to_json }}{% endif %}}
             """)
     }
 }

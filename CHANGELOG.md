@@ -10,6 +10,8 @@
 - **Waterfalls with parts**: rows with the same `step` and a `part` each are the pieces of one step.
 - **A break in the value axis** for outliers: `presentation.valueBreak` with `from` and `to`, or `auto`. Eight types of
   columns, bars and waterfalls take it. Without it no axis is ever cut.
+- **A data table at the marks**: `presentation.dataTable`, `true` or with `total` and further `columns` of the source.
+  38 types of Swift-Chart-Graphics take it. The total can be switched on where the values are declared additive.
 - **Filled circles in tables**: `display` and `maximum` of a column in `typed-data-table`, drawn by
   Swift-Composition-Graphics.
 - `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow, a break or a circle refuses
