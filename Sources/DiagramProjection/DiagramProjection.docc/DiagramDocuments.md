@@ -122,6 +122,12 @@ wrong part, the error names the right one.
 the projection, because the same measure can be additive over channels and not over
 time. Leave it out while nobody has confirmed it.
 
+## What an engine can't draw
+
+A member that the chosen engine doesn't draw is an error, ``ProjectionError/optionsNotDrawn(_:)``, and names the engines
+that do. Where the drawing is right without it, ``Projection/leftOut`` lists it. Ask beforehand with
+``Projector/undrawnOptions(_:engine:)``. A column that no role reads is in ``ResolvedDocument/unused``.
+
 ## Numbers
 
 Every digit must survive. An ordinary decimal such as 0.1 passes; a number with more

@@ -20,6 +20,27 @@ private let shared = Result { try Projector.bundled() }
         return projector
     }
 
+    /// An engine without a recipe says so and draws nothing, and so does a type that only a newer catalogue has.
+    @Test func aRouteThatIsMissingIsAnError() async throws {
+        let engines = Set(projector.recipes.recipes.map(\.engine))
+        var unsupported: [String] = []
+        for selector in projector.catalog.selectors {
+            guard let specimen = projector.catalog.specimens(for: selector).first else {
+                unsupported.append(selector.description)
+                await #expect(throws: ProjectionError.unknownSelector(selector.description)) {
+                    try await projector.project(ProjectionInput(selector: selector, data: .array([])), engine: "chart-graphics")
+                }
+                continue
+            }
+            for engine in engines.subtracting(projector.recipes.engines(for: specimen.id)) {
+                await #expect(throws: ProjectionError.noRecipe(specimen: specimen.id, engine: engine)) {
+                    try await projector.project(ProjectionInput(selector: selector, data: .array([])), engine: engine)
+                }
+            }
+        }
+        print("UNSUPPORTED\t\(unsupported.count)\t\(unsupported.sorted().joined(separator: " "))")
+    }
+
     /// Draws every type on every engine with and without each optional member, about 1,800 combinations.
     /// Set `OPTION_EVIDENCE` to a path to keep the table.
     @Test func whatChangesNoDrawingIsRecorded() async throws {
