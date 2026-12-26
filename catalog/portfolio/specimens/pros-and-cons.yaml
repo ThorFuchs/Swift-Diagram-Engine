@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: pros-and-cons
+group: role-structured
+family: outline
+name: Pros and cons
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: closed
+  normalizedWire: List<Record<side, point>>
+  requiredRoles:
+  - side
+  - point
+  reason: Two sides of one question; each point belongs to one.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.9.0
+  recipeGroupCandidate: pros-and-cons
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: quotes
+group: role-structured
+family: outline
+name: Quotes
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: open
+  normalizedWire: List<Record<person, quote, role?, picture?>>
+  requiredRoles:
+  - person
+  - quote
+  reason: What several people say, with their names.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.9.0
+  recipeGroupCandidate: quotes
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

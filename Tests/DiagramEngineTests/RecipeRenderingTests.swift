@@ -276,6 +276,26 @@ struct RecipeRenderingTests {
         }
     }
 
+    /// The graphics that show points in words. Swift-Composition-Graphics reports a field that a form does not know.
+    @Test(arguments: ["level-pyramid", "core-rings", "four-fields", "grouped-points", "pros-and-cons", "hub-and-spokes", "described-cycle",
+                      "people-cards", "described-milestones", "quotes", "organization-chart", "nested-blocks"])
+    func rendersOutlines(id: String) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                    parameters: specimen.example.parameters, theme: ["theme": "editorial"])
+        let projection = try await projector.project(input, engine: "composition-graphics")
+        let runtime = DiagramRuntime.standard()
+        guard case .available = runtime.availability(of: projection.request.language) else {
+            Issue.record("Composition Graphics draws on every Apple platform")
+            return
+        }
+        let artwork = try await runtime.render(projection.request)
+        #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
+        #expect(artwork.width == 680 && artwork.height > 100 && artwork.height < 800, "\(id)")
+        Evidence.record("recipe \(id)", artwork)
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test(arguments: [

@@ -17,7 +17,8 @@ text. The frame's height is only the limit.
         {%- for row in data %}
         {"id": "point-{{ forloop.index }}", "title": {{ row.point | to_json }}
           {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
-          {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+          {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}
+          {%- if row.icon %}, "icon": {{ row.icon | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ]}
     ]

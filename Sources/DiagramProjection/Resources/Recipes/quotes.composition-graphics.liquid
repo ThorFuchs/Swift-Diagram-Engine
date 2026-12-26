@@ -1,0 +1,31 @@
+{%- comment -%}
+role-structured/outline/quotes → Swift-Composition-Graphics.
+The drawing adds the quotation marks of the language.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "quotes",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if parameters.crop %}
+    "crop": {{ parameters.crop | to_json }},
+    {%- endif %}
+    {%- if parameters.locale %}
+    "locale": {{ parameters.locale | to_json }},
+    {%- endif %}
+    {%- if parameters.arrangement %}
+    "layout": {"prefer": {{ parameters.arrangement | to_json }}},
+    {%- endif %}
+    "items": [
+      {%- for row in data %}
+      {"title": {{ row.person | to_json }}, "text": {{ row.quote | to_json }}
+        {%- if row.role %}, "role": {{ row.role | to_json }}{% endif %}
+        {%- if row.picture %}, "picture": {{ row.picture | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

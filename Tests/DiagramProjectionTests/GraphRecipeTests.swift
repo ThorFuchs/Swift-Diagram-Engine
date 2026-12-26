@@ -101,6 +101,55 @@ import Testing
         #expect(steps["units"]?.arrayValue?.first?["group"]?.stringValue == "steps" && steps["layout"]?["prefer"]?.stringValue == "stairs")
     }
 
+    private func outline(_ id: String, data: String? = nil, context: String? = nil, parameters: String? = nil) async throws -> JSONValue {
+        let text = try await source(id, "composition-graphics", data: data, context: context, parameters: parameters).joined(separator: "\n")
+        return try #require(try JSONValue(json: text)["outline"])
+    }
+
+    @Test func pointsInWordsKeepTheirFieldsAndOrder() async throws {
+        let levels = try await outline("level-pyramid", data: #"[{"level": "a \"b\"", "text": "{{ x }} \\ é"}, {"level": "B"}]"#,
+                                       context: #"{"levelOrder": ["B", "a \"b\""], "message": "M"}"#, parameters: #"{"tip": "bottom"}"#)
+        #expect(try levels["items"] == JSONValue(json: #"[{"title": "B"}, {"title": "a \"b\"", "text": "{{ x }} \\ é"}]"#))
+        #expect(levels["form"]?.stringValue == "pyramid" && levels["direction"]?.stringValue == "down" && levels["message"]?.stringValue == "M")
+
+        let mixed = #"[{"side": "Con", "point": "1"}, {"side": "Pro", "point": "2"}, {"side": "Con", "point": "3"}]"#
+        let sides = try await outline("pros-and-cons", data: mixed, context: #"{"sideOrder": ["Pro", "Con"]}"#, parameters: #"{"signs": "plus-minus", "headings": "bar"}"#)
+        #expect(try sides["items"] == JSONValue(json: #"[{"group": "Pro", "text": "2"}, {"group": "Con", "text": "1"}, {"group": "Con", "text": "3"}]"#))
+        #expect(sides["marks"]?.stringValue == "plus-minus" && sides["headings"]?.stringValue == "bar")
+
+        let events = try await outline("described-milestones", data: #"[{"time": "May", "event": "A"}, {"time": "June", "event": "B", "text": "b"}]"#, context: "{}")
+        #expect(try events["items"] == JSONValue(json: #"[{"period": "May", "title": "A"}, {"period": "June", "title": "B", "text": "b"}]"#))
+        #expect(events["layout"] == nil, "The drawing chooses by the number of events")
+        #expect(try await outline("described-milestones", parameters: #"{"arrangement": "alternating"}"#)["layout"]?["prefer"]?.stringValue == "alternating")
+
+        let quotes = try await outline("quotes", data: #"[{"person": "A", "quote": "q"}, {"person": "B", "quote": "r", "role": "s", "picture": "b"}]"#,
+                                       context: "{}", parameters: #"{"locale": "de"}"#)
+        #expect(try quotes["items"] == JSONValue(json: #"[{"title": "A", "text": "q"}, {"title": "B", "text": "r", "role": "s", "picture": "b"}]"#))
+        #expect(quotes["locale"]?.stringValue == "de")
+    }
+
+    @Test func aHierarchyKeepsNodesApartFromTheirLabels() async throws {
+        let data = #"""
+        [{"node": "1", "label": "Lee"}, {"node": "2", "label": "Lee", "parent": "1", "role": "Law", "assistant": true},
+         {"node": "3", "parent": "1", "assistant": false}]
+        """#
+        let chart = try await outline("organization-chart", data: data, context: #"{"levelNames": ["Head", "Teams"]}"#)
+        #expect(try chart["items"] == JSONValue(json: #"""
+        [{"id": "1", "title": "Lee"}, {"id": "2", "title": "Lee", "role": "Law", "parent": "1", "assistant": true}, {"id": "3", "title": "3", "parent": "1"}]
+        """#))
+        #expect(try chart["levels"] == JSONValue(json: #"["Head", "Teams"]"#))
+        let blocks = try await outline("nested-blocks", data: #"[{"node": "a"}, {"node": "b", "parent": "a", "text": "t"}]"#, context: "{}", parameters: #"{"root": "bottom"}"#)
+        #expect(blocks["direction"]?.stringValue == "up")
+        #expect(try blocks["items"] == JSONValue(json: #"[{"id": "a", "title": "a"}, {"id": "b", "title": "b", "text": "t", "parent": "a"}]"#))
+    }
+
+    @Test func pointsAndStepsHaveIcons() async throws {
+        let (points, _) = try await argument("equal-points", data: #"[{"point": "A", "icon": "users"}, {"point": "B"}]"#, context: "{}")
+        #expect(points["units"]?.arrayValue?.first?["items"]?.arrayValue?.map { $0["icon"]?.stringValue } == ["users", nil])
+        let (steps, _) = try await argument("argument-steps", data: #"[{"step": "A"}, {"step": "B", "icon": "calendar"}]"#, context: "{}")
+        #expect(steps["units"]?.arrayValue?.first?["items"]?.arrayValue?.map { $0["icon"]?.stringValue } == [nil, "calendar"])
+    }
+
     /// Without the field `first`, Liquid would write the row's first pair.
     @Test func anOpenMatchHasNoSides() async throws {
         let lines = try await source("tournament-bracket", "graphviz", data: #"[{"match": "Final"}, {"match": "Semi", "second": "B", "next": "Final"}]"#, context: "{}")

@@ -1,0 +1,36 @@
+{%- comment -%}
+role-structured/outline/described-cycle → Swift-Composition-Graphics.
+The first step is at the top, and the others follow clockwise.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{%- assign names = data | map: "step" | uniq -%}
+{%- if context.stepOrder %}{% assign names = context.stepOrder %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "cycle",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if context.center %}
+    "center": {{ context.center | to_json }},
+    {%- endif %}
+    {%- if parameters.headings %}
+    "headings": {{ parameters.headings | to_json }},
+    {%- endif %}
+    {%- if parameters.locale %}
+    "locale": {{ parameters.locale | to_json }},
+    {%- endif %}
+    "items": [
+      {%- for name in names %}
+      {%- assign rows = data | where: "step", name %}
+      {%- assign outer = forloop.last %}
+      {%- for row in rows %}
+      {"title": {{ row.step | to_json }}
+        {%- if row.text %}, "text": {{ row.text | to_json }}{% endif %}}{% unless outer and forloop.last %},{% endunless %}
+      {%- endfor %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

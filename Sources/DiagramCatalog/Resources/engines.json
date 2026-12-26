@@ -154,7 +154,7 @@
    "package": "Swift-Composition-Graphics",
    "realization": "Native Swift layout and scene; SVG and vector PDF",
    "repository": "ThorFuchs/Swift-Composition-Graphics",
-   "scope": "Tables, Kanban boards, Gantt charts, user journeys and argument graphics from the catalogue’s documents; static cards, records, boards and authored scenes; not application UI.",
+   "scope": "Tables, Kanban boards, Gantt charts, user journeys, argument and outline graphics from the catalogue’s documents; static cards, records, boards and authored scenes; not application UI.",
    "technicalDispatch": "linked"
   },
   {
