@@ -30,6 +30,18 @@ Every row of the table names the rows of the original source behind it.
 A mistake is a `DiagramDocumentError` with its place in the document, such as
 `prepare.steps[0].pivot.measures[0].column`.
 
+## Numbers and missing values
+
+Sums are exact. A division that doesn't come out even is rounded to 15 significant
+digits, as many as every engine's numbers keep, and its column says `isRounded`. So the
+mean of 12.10, 7.90 and 5 is 8.33333333333333. A pipeline with more `digits` keeps
+them, and the projection then refuses the number instead of rounding it.
+
+A missing value or `null` is never 0. It doesn't count in a mean, and a group with
+nothing else has no sum. A chart that needs a number there refuses the document.
+
+A cancelled task ends with `CancellationError`.
+
 The module is separate from `DiagramProjection`, so an app that only draws finished
 rows doesn't link Swift-Pivot.
 

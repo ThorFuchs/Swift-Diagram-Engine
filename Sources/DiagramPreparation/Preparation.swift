@@ -27,8 +27,16 @@ extension Projector {
     /// preparation sets `digits`. A document without one comes back unchanged.
     ///
     /// - Throws: `DiagramDocumentError` with the place in the document,
-    ///   such as `prepare.steps[0].pivot.measures[0].column`.
+    ///   such as `prepare.steps[0].pivot.measures[0].column`, or `CancellationError` in a cancelled task.
     public func prepare(_ document: DiagramDocument, limits: PivotLimits = PivotLimits()) throws -> PreparedDocument {
+        do {
+            return try computed(document, limits: limits)
+        } catch let failure as JSONFailure where failure.category == .cancellation {
+            throw CancellationError()
+        }
+    }
+
+    private func computed(_ document: DiagramDocument, limits: PivotLimits) throws -> PreparedDocument {
         guard let preparation = document.prepare else { return PreparedDocument(document: document) }
         guard let specimen = catalog.specimens(for: document.projection.type).first else {
             throw ProjectionError.unknownSelector(document.projection.type.description)
