@@ -57,11 +57,27 @@ struct CatalogueDigest: Sendable {
     /// colour palette, follow by the model of their data.
     var topics: [Topic] {
         catalogue.questions.map { question in
-            Topic(id: question.id, summary: "\(question.name): \(question.asks)", types: catalogue.types(answering: question.id))
+            let types = catalogue.types(answering: question.id)
+            return Topic(id: question.id, summary: "\(question.name): \(question.asks) \(examples(types))", types: types)
         } + catalogue.models.compactMap { model in
             let rest = catalogue.types.filter { $0.model == model.id && catalogue.questionsByType[$0]?.isEmpty != false }
-            return rest.isEmpty ? nil : Topic(id: model.id, summary: "\(model.name): \(model.purpose)", types: rest)
+            return rest.isEmpty ? nil : Topic(id: model.id, summary: "\(model.name): \(model.purpose) \(examples(rest))", types: rest)
         }
+    }
+
+    /// What people call some of the types, from as many families as possible.
+    /// A small model finds a topic by the diagrams it knows sooner than by a question alone.
+    private func examples(_ types: [DiagramType]) -> String {
+        var rank: [String: Int] = [:]
+        let ranked = types.enumerated().map { index, type in
+            let family = "\(type.model)/\(type.family)"
+            defer { rank[family, default: 0] += 1 }
+            return (rank: rank[family, default: 0], index: index, type: type)
+        }
+        let names = ranked.sorted { ($0.rank, $0.index) < ($1.rank, $1.index) }.prefix(10).map { entry in
+            catalogue.commonNames[entry.type]?.first ?? catalogue.profile(entry.type)?.name ?? entry.type.profile
+        }
+        return "Shown by \(names.joined(separator: ", "))."
     }
 
     func overview(of topics: [Topic]) -> String {

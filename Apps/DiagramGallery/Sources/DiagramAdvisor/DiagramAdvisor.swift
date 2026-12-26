@@ -33,8 +33,9 @@ public struct DiagramAdvisor: Sendable {
     static let longlist = 10
     /// Fewer would leave nothing to compare: a small model likes to stop after one.
     static let shortest = 3
-    /// A request can be about a second thing, such as a share and its change.
-    static let topicLimit = 2
+    /// A request can be about a second thing, such as a share and its change, and a
+    /// small model's first choice is not always the best one.
+    static let topicCount = 2
 
     private let digest: CatalogueDigest
 
@@ -66,7 +67,7 @@ public struct DiagramAdvisor: Sendable {
         if Self.chooseTypes(request, digest.overview(of: types)).tokens > budget {
             let topics = digest.topics
             await report(.topics(topics.count))
-            let named = try await choose(from: topics, count: 1...Self.topicLimit, budget: budget, model: model,
+            let named = try await choose(from: topics, count: Self.topicCount...Self.topicCount, budget: budget, model: model,
                                          prompt: { Self.chooseTopics(request, digest.overview(of: $0), ids: $0.map(\.id)) })
             let byID = Dictionary(topics.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             types = Self.unique(Self.unique(named).compactMap { byID[$0.lowercased()] }.flatMap(\.types))
@@ -139,8 +140,10 @@ extension DiagramAdvisor {
     static func chooseTopics(_ request: String, _ overview: String, ids: [String] = []) -> AdvisorPrompt {
         AdvisorPrompt(instructions: """
             You help people choose a diagram. You get a list of what diagrams can show as JSON, each with the \
-            question it answers, and what a person wants to show. Pick the one that matches the person's question \
-            best, then a second one only if it also matches. Answer only with ids from the list.
+            question it answers and some diagrams that do, and what a person wants to show. Pick the one that matches \
+            the person's question best, then the next best. Go by what the person's data is as well: regions or places, \
+            dates, parts of a whole, parts within parts, links between things, steps, or plain values. Answer only with \
+            ids from the list.
             """, text: text(request, "What diagrams can show, id and question", overview), ids: ids)
     }
 
