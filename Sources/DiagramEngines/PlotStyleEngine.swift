@@ -7,7 +7,7 @@ import VectorKit
 /// Observable Plot charts with the gradients, the patterns and the shape of marks of a document style.
 ///
 /// Swift-Plot brings its own engine, which reads only the look of the style. Requests whose style has neither
-/// fills nor marks go to it unchanged, so a theme still reaches Plot through the source alone.
+/// fills, marks nor a font that the PDF needs go to it unchanged, so a theme still reaches Plot through the source alone.
 @MainActor
 public final class PlotStyleEngine: DiagramEngine {
     public nonisolated static var descriptor: DiagramEngineDescriptor { PlotDiagramEngine.descriptor }
@@ -17,8 +17,10 @@ public final class PlotStyleEngine: DiagramEngine {
         DiagramRegistry.Registration(descriptor: descriptor) { PlotStyleEngine() }
     }
 
-    /// The system fonts and the handwriting font in which Plot sets the notebook look.
-    private nonisolated static let notebookFonts = VectorFontSet.coreText(families: VectorFontSet.commonFamilies + ["Noteworthy"])
+    /// A renderer with the font of the style, and with the handwriting in which Plot sets the notebook look.
+    private nonisolated static func fonts(for request: DiagramRequest) -> VectorRenderer? {
+        StyleFonts.renderer(for: request.style, more: request.style?.look == .notebook ? ["Noteworthy"] : [])
+    }
 
     private let engine: PlotDiagramEngine
 
@@ -26,17 +28,15 @@ public final class PlotStyleEngine: DiagramEngine {
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
         let chart = StyledChart(request)
-        guard chart.fills != nil || chart.isChanged else { return try await engine.render(request) }
+        let fonts = Self.fonts(for: request)
+        guard chart.fills != nil || chart.isChanged || fonts != nil else { return try await engine.render(request) }
         try request.style?.validate()
         do {
-            guard let fills = chart.fills else { return try await engine.render(chart.request) }
-            let renderer = engine.renderer, vectorRenderer = engine.vectorRenderer
+            guard chart.fills != nil || fonts != nil else { return try await engine.render(chart.request) }
+            let fills = chart.fills, renderer = engine.renderer, vectorRenderer = fonts ?? engine.vectorRenderer
             let artwork = try await Task.detached(priority: Task.currentPriority) {
-                let options = PlotDiagramEngine.options(for: chart.request)
-                let drawing = try renderer.svg(chart.request.source, options: options)
-                var vectorRenderer = vectorRenderer
-                if options.look == .notebook { vectorRenderer.fonts = Self.notebookFonts }
-                let svg = fills.apply(to: drawing.svg)
+                let drawing = try renderer.svg(chart.request.source, options: PlotDiagramEngine.options(for: chart.request))
+                let svg = fills?.apply(to: drawing.svg) ?? drawing.svg
                 return DiagramArtwork(language: request.language, pdf: try vectorRenderer.pdf(from: svg).data, svg: svg,
                                       width: drawing.width, height: drawing.height, engineVersion: Self.descriptor.engineVersion)
             }.value
@@ -49,10 +49,10 @@ public final class PlotStyleEngine: DiagramEngine {
         }
     }
 
-    /// Nil for a chart with gradients or patterns, which this engine doesn't keep.
+    /// Nil for a chart with gradients, patterns or a font of its own, which this engine doesn't keep.
     public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
         let chart = StyledChart(request)
-        guard chart.fills == nil else { return nil }
+        guard chart.fills == nil, Self.fonts(for: request) == nil else { return nil }
         return engine.cached(chart.request).map { $0.mapError { $0.unpositioned(chart.isChanged) } }
     }
 

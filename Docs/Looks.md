@@ -90,4 +90,5 @@ look, or labels on the marks, where the colour alone has to tell series apart.
 
 Native charts, calendars and compositions draw Inter, and on macOS the package links the pack that holds it
 (`FontPackSans` of Swift-Fonts, about 18 MB). The web engines name Inter in their
-SVG. In their PDF, macOS draws the system font instead.
+SVG. ECharts, Vega-Lite, Plot and Graphviz also draw the font of a style in the PDF when the system has it or the
+app has registered it, and the system font otherwise. G2 and PlantUML keep the font that they bundle.
