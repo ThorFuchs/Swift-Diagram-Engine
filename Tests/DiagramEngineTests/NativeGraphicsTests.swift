@@ -460,8 +460,9 @@ struct NativeGraphicsTests {
         Evidence.record("native own style", artwork)
         let page = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0))
         let (width, height) = (Int(artwork.width), Int(artwork.height))
+        let sRGB = try #require(CGColorSpace(name: CGColorSpace.sRGB))
         let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 4 * width,
-                                             space: #require(CGColorSpace(name: CGColorSpace.sRGB)), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                                             space: sRGB, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
         page.draw(with: .mediaBox, to: context)
         let bytes = try #require(context.data).assumingMemoryBound(to: UInt8.self)
         func share(_ color: [Int]) -> Double {
