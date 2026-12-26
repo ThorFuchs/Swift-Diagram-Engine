@@ -49,5 +49,7 @@ needs them calls `GraphGraphicsSource.scene` itself.
 
 - PNG is made from the PDF by `DiagramArtwork.png(scale:)`. The adapter has no image output of its own.
 - The gallery uses the standard registry, so it shows control flows with the native layout only.
+- `RankedNetworkLayout` can lead a link back to an earlier step through the label of another link, without a finding.
+  That belongs to Swift-Graph-Graphics (issue 46); Graphviz places the same flow with free labels.
 - The layouts after Swift-Graph-Graphics 0.4.0 and the twelve graph types of Swift-Diagram-Catalog after 1.5.0 are not routed.
   Groups of control flows belong to the same later step.

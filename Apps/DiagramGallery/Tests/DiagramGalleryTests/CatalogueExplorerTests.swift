@@ -16,7 +16,8 @@ import Testing
         for type in model.types.all {
             let card = try #require(knowledge.card(type), "\(type.id)")
             for link in card.related + card.notFor.compactMap(\.instead) {
-                #expect(model.types.type(link.description) != nil, "\(type.id) leads to \(link)")
+                // A newer catalogue can name a type that this version doesn't have yet. Its card leaves that link out.
+                #expect(knowledge.catalogue.profile(link) != nil, "\(type.id) leads to \(link)")
             }
             if knowledge.preparation(type)?.by != nil {
                 #expect(ProfileCard.line(knowledge.preparation(type)) != nil, "\(type.id)")
