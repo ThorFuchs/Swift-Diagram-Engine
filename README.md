@@ -124,7 +124,9 @@ itself as unavailable on this platform.
 `BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
 `DatasetClient` runs the data-first path without UI: it selects views for a
 data and context file, projects every usable view onto every recipe in both
-themes, checks each source and draws what this platform renders. `QuickStart`
+themes, checks each source and draws what this platform renders. `GraphClient`
+draws a control flow natively and, when it links that provider, with Graphviz
+(see [Docs/GraphAdapter.md](Docs/GraphAdapter.md)). `QuickStart`
 and `SiteGallery` make the drawings of the documentation site.
 
 ## Gallery
