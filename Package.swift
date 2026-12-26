@@ -223,8 +223,12 @@ let package = Package(
                                    .product(name: "CompositionTemplates", package: "Swift-Composition-Graphics")],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
-                    dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog",
-                                   .product(name: "JSON", package: "Swift-JSON")]),
+                    dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",
+                                   .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
+                                   .product(name: "JSON", package: "Swift-JSON"),
+                                   .product(name: "Pivot", package: "Swift-Pivot"),
+                                   .product(name: "PivotStatistics", package: "Swift-Pivot")],
+                    resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )

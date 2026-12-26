@@ -118,14 +118,16 @@ itself as unavailable on this platform.
 
 ## Examples
 
-`Examples/` holds client packages that CI builds on their own:
+`Examples/` holds client packages of their own, most of them built by CI:
 `CoreClient` (only `Diagrams` and `DiagramRuntime`, with its own engine),
 `StandardClient` (both reference paths, run from outside the checkout) and
 `BaselineClient` (the same Mermaid request through Swift-Diagrams `8a766534`).
 `DatasetClient` runs the data-first path without UI: it selects views for a
 data and context file, projects every usable view onto every recipe in both
-themes, checks each source and draws what this platform renders. `QuickStart`
-and `SiteGallery` make the drawings of the documentation site.
+themes, checks each source and draws what this platform renders.
+`PreparationClient` computes a document's raw rows, names their source rows and
+draws the result with every engine, in the rounded and the classic look.
+`QuickStart` and `SiteGallery` make the drawings of the documentation site.
 
 ## Gallery
 

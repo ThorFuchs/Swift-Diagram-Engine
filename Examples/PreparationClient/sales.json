@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "source": {
+    "columns": {
+      "region": {"order": ["Nord", "Süd"]},
+      "channel": {"order": ["A", "B"]},
+      "revenue": {"kind": "measure", "unit": "EUR"},
+      "quantity": {"kind": "measure", "unit": "pieces"}
+    },
+    "rows": [
+      {"region":"Nord","channel":"A","revenue":12.10,"quantity":2},
+      {"region":"Nord","channel":"A","revenue":7.90,"quantity":3},
+      {"region":"Nord","channel":"B","revenue":5,"quantity":1},
+      {"region":"Süd","channel":"A","revenue":8,"quantity":4},
+      {"region":"Süd","channel":"B","revenue":2,"quantity":null},
+      {"region":"Süd","channel":"B","revenue":4,"quantity":5}
+    ]
+  },
+  "prepare": {
+    "version": 1,
+    "steps": [{"pivot": {"groupBy": ["region", "channel"], "measures": [{"as": "total", "op": "sum", "column": "revenue"}]}}]
+  },
+  "projection": {
+    "type": "keyed-measures/bar/grouped-column",
+    "roles": {"category": "region", "segment": "channel", "value": "total"}
+  },
+  "style": {"theme": "editorial"}
+}
