@@ -211,6 +211,31 @@ extension DiagramStyle {
         return String(decoding: data, as: UTF8.self)
     }
 
+    // MARK: Observable Plot
+
+    /// The Plot specification with the style's page, text and palette, where it sets neither `style` nor colors
+    /// of its own. Nil when nothing changes.
+    func plotSource(for source: String) -> String? {
+        guard var edit = JSONTextEdit(source) else { return nil }
+        var look: [String: Any] = [:]
+        if let background { look["background"] = background.hex }
+        if let ink { look["color"] = ink.hex }
+        if let cssFontFamily { look["fontFamily"] = cssFontFamily }
+        if let cssFontSize { look["fontSize"] = Self.number(cssFontSize) + "px" }
+        if !look.isEmpty { edit.add("style", look, to: edit.root) }
+        if !palette.isEmpty {
+            let colors = palette.map(\.hex)
+            if let scale = edit.root["color"] {
+                if ["scheme", "interpolate"].allSatisfy({ scale[$0] == nil }) { edit.add("range", colors, to: scale) }
+            } else {
+                edit.add("color", ["range": colors], to: edit.root)
+            }
+        }
+        return edit.result
+    }
+
+    // MARK: Values
+
     /// `defaults` with `own` on top, nested objects merged the same way.
     static func merge(_ defaults: [String: Any], under own: [String: Any]) -> [String: Any] {
         var result = defaults

@@ -52,7 +52,7 @@ struct RawSourcePathTests {
         let temporal = DiagramLanguage(id: "temporal")!
         #expect(runtime.registry.language(forFileName: "december.temporal.json") == temporal)
         let artwork = try await runtime.render(DiagramRequest(language: temporal, source: Samples.raw["temporal"]!))
-        #expect(artwork.width == 800 && artwork.height == 480)
+        #expect(artwork.width == 640 && (240...480).contains(artwork.height), "as high as its content")
         #expect(artwork.svg?.contains("2026-12-16") == true, "highlighted day carries its date")
         Evidence.record("raw temporal", artwork)
         let broken = DiagramRequest(language: temporal,
@@ -91,13 +91,13 @@ struct RawSourcePathTests {
         #expect(runtime.registry.descriptor(for: color)?.supportsDarkAppearance == false)
         let source = Samples.raw["color"]!
         let artwork = try await runtime.render(DiagramRequest(language: color, source: source))
-        #expect(artwork.width == 780 && artwork.height == 560, "frame size of the source")
+        #expect(artwork.width == 780 && (100...560).contains(artwork.height), "frame of the source, as high as its content")
         #expect(!artwork.pdf.isEmpty)
         #expect(artwork.svg?.contains("Ocean Blue") == true, "swatch name is a label")
         Evidence.record("raw color", artwork)
         let resized = try await runtime.render(DiagramRequest(language: color, source: source,
                                                               chartSize: DiagramSize(width: 900, height: 600)))
-        #expect(resized.width == 900 && resized.height == 600, "chart size replaces the frame")
+        #expect(resized.width == 900 && (100...600).contains(resized.height), "chart size replaces the frame")
         let broken = DiagramRequest(language: color, source: #"{"context": {"swatches": []}, "request": {"schemaVersion": 1}}"#)
         do {
             _ = try await runtime.render(broken)

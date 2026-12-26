@@ -20,6 +20,13 @@
     `edgeLabel`.
   - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
   - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions, widgets, colours and typefaces.
+- **Gradients and patterns reach the script engines and Graphviz.** ECharts, Vega-Lite, AntV G2 and Observable Plot
+  draw the `fills` of the palette on the areas of categories and single measures. Graphviz and PlantUML draw the
+  `fillStyle` of the parts `node` and `group`. What stands for a number stays plain, and so do lines, points and text.
+  - The four chart engines also take the corners, gaps and light gradient in `DiagramStyle.marks`.
+  - Observable Plot takes background, text and palette from a style that has fills or marks, where the source sets none.
+    It is registered through the new `PlotStyleEngine`.
+  - Mermaid keeps plain colours. A style without fills and marks draws as before.
 - **Graphs have a finer drawing**: tighter spacing, long names in several lines, rounded bends, groups as pale areas
   without a border, and quiet names of groups and links.
   - The owner of a step and the address of a network stand in a quiet second line. The address of a machine on one

@@ -3,9 +3,9 @@ import Foundation
 
 /// Changes a JSON text in place: adds members, replaces values and leaves every other character alone,
 /// so numbers keep their digits and diagnostics keep their line numbers.
-struct JSONTextEdit {
-    struct Node {
-        enum Kind {
+package struct JSONTextEdit {
+    package struct Node {
+        package enum Kind {
             case object([Member])
             case array([Node])
             case string(String)
@@ -13,38 +13,38 @@ struct JSONTextEdit {
         }
 
         /// Where the value stands, in UTF-8 bytes.
-        let range: Range<Int>
-        let kind: Kind
+        package let range: Range<Int>
+        package let kind: Kind
 
-        subscript(_ key: String) -> Node? { members.last { $0.key == key }?.value }
+        package subscript(_ key: String) -> Node? { members.last { $0.key == key }?.value }
 
-        var members: [Member] {
+        package var members: [Member] {
             if case .object(let members) = kind { members } else { [] }
         }
-        var elements: [Node]? {
+        package var elements: [Node]? {
             if case .array(let elements) = kind { elements } else { nil }
         }
-        var string: String? {
+        package var string: String? {
             if case .string(let text) = kind { text } else { nil }
         }
-        var isObject: Bool {
+        package var isObject: Bool {
             if case .object = kind { true } else { false }
         }
     }
 
-    struct Member {
-        let key: String
-        let keyRange: Range<Int>
-        let value: Node
+    package struct Member {
+        package let key: String
+        package let keyRange: Range<Int>
+        package let value: Node
     }
 
     private let bytes: [UInt8]
-    let root: Node
+    package let root: Node
     private var additions: [Int: (members: [String], isEmpty: Bool)] = [:]
     private var replacements: [(range: Range<Int>, text: String)] = []
 
     /// Nil unless `source` is a JSON object.
-    init?(_ source: String) {
+    package init?(_ source: String) {
         guard (try? JSONSerialization.jsonObject(with: Data(source.utf8))) is [String: Any] else { return nil }
         bytes = Array(source.utf8)
         var reader = Reader(bytes: bytes)
@@ -52,22 +52,22 @@ struct JSONTextEdit {
         guard root.isObject else { return nil }
     }
 
-    func text(_ range: Range<Int>) -> String { String(decoding: bytes[range], as: UTF8.self) }
+    package func text(_ range: Range<Int>) -> String { String(decoding: bytes[range], as: UTF8.self) }
 
     /// The value as `JSONSerialization` reads it.
-    func number(_ node: Node?) -> Double? {
+    package func number(_ node: Node?) -> Double? {
         guard let node, case .other = node.kind else { return nil }
         return Double(text(node.range))
     }
 
     /// Adds `key` to `object` unless it is there.
-    mutating func add(_ key: String, _ value: Any, to object: Node) {
-        guard object.isObject, object[key] == nil, let member = ThemedSource.fragment([(key, value)]) else { return }
+    package mutating func add(_ key: String, _ value: Any, to object: Node) {
+        guard object.isObject, object[key] == nil, let member = Self.fragment([(key, value)]) else { return }
         additions[object.range.lowerBound, default: ([], object.members.isEmpty)].members.append(member)
     }
 
     /// Adds the members of `defaults` that `object` lacks, also in nested objects. What the text says wins.
-    mutating func merge(_ defaults: [String: Any], into object: Node) {
+    package mutating func merge(_ defaults: [String: Any], into object: Node) {
         for key in defaults.keys.sorted() {
             if let own = object[key] {
                 if let nested = defaults[key] as? [String: Any], own.isObject { merge(nested, into: own) }
@@ -77,16 +77,16 @@ struct JSONTextEdit {
         }
     }
 
-    mutating func replace(_ range: Range<Int>, with text: String) { replacements.append((range, text)) }
+    package mutating func replace(_ range: Range<Int>, with text: String) { replacements.append((range, text)) }
 
-    mutating func replace(_ node: Node, with value: Any) {
+    package mutating func replace(_ node: Node, with value: Any) {
         guard let data = try? JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed, .sortedKeys, .withoutEscapingSlashes])
         else { return }
         replace(node.range, with: String(decoding: data, as: UTF8.self))
     }
 
     /// The changed text, or nil when nothing changes.
-    var result: String? {
+    package var result: String? {
         guard !additions.isEmpty || !replacements.isEmpty else { return nil }
         var edits = replacements
         for (open, new) in additions {
@@ -102,6 +102,19 @@ struct JSONTextEdit {
         }
         output += bytes[position...]
         return String(decoding: output, as: UTF8.self)
+    }
+
+    /// `"key": value, …` for members, encoded as JSON with sorted keys.
+    package static func fragment(_ members: [(String, Any)]) -> String? {
+        var parts: [String] = []
+        for (key, value) in members {
+            guard let keyData = try? JSONSerialization.data(withJSONObject: key, options: [.fragmentsAllowed]),
+                  let valueData = try? JSONSerialization.data(withJSONObject: value,
+                                                              options: [.fragmentsAllowed, .sortedKeys, .withoutEscapingSlashes])
+            else { return nil }
+            parts.append(String(decoding: keyData, as: UTF8.self) + ": " + String(decoding: valueData, as: UTF8.self))
+        }
+        return parts.joined(separator: ", ")
     }
 
     /// Reads a text that is known to be valid JSON.

@@ -103,6 +103,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
+        // Draws the PDF of a chart after gradients and patterns are put into its SVG.
+        .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
         // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
         // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.8.0"),
@@ -135,6 +137,7 @@ let package = Package(
                 .product(name: "GraphViz", package: "Swift-GraphViz", condition: .when(platforms: [.macOS, .iOS])),
                 .product(name: "PlantUML", package: "Swift-PlantUML", condition: .when(platforms: [.macOS, .iOS])),
                 .product(name: "Plot", package: "Swift-Plot", condition: .when(platforms: [.macOS, .iOS])),
+                .product(name: "VectorKit", package: "Swift-VectorKit", condition: .when(platforms: apple)),
                 // Native Swift on CoreGraphics: widget markup and R0 composition requests.
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
