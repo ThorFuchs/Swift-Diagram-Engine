@@ -71,11 +71,11 @@ corners in the rounded look anyway. `unprobed` means that the example gives noth
 | Engine | this change on main `d8412d3` | this change, #101 `dd84ae71`, #102 `dd628080`, #104 `28eb04c0` and #105 `4cc9ebaf`, merged locally |
 | Catalogue | 1.5.0, 360 types | `e74cd78`, 383 types |
 | Chart Graphics | 0.7.0 | `62c9d1ba` |
-| Composition Graphics | 0.10.0 | 0.10.0 |
+| Composition Graphics | 0.10.0 on Linux, 0.11.0 on macOS | 0.10.0 on Linux |
 | Others in both | Mermaid 0.5.0, ECharts 0.4.0, Vega-Lite 0.3.0, AntV 0.3.0, GraphViz 0.3.0, PlantUML 0.3.0, Plot 0.2.0, Temporal 0.6.1, Color Graphics 0.2.0, Typography Graphics 0.4.0, Cartography 0.7.0, Graph Graphics 0.4.0, DiagramKit 0.3.5 | the same |
 | Registry | `DiagramRuntime.standard()` | the same |
 | Linux, Swift 6.4.2 | 362 tests passed: contracts, rules, native sources and diagnostics. The renderers aren't linked there. | 410 tests passed, the same scope |
-| PDF and SVG on macOS | pending | pending |
+| macOS 27.3, Xcode 27.2, option tests | 9 tests passed on `3c66b48`: all 29 cases are refused or named as unused, and the 29 drawings without the option come out as PDF and SVG. There is nothing to draw with an option. | pending |
 
 Risks that remain:
 
