@@ -1,14 +1,15 @@
 # Diagram documents
 
-One diagram in one JSON file: data, projection, presentation and style, and no
-engine.
+One diagram in one JSON file: data, projection, annotations, presentation and
+style, and no engine.
 
-## Four parts
+## Its parts
 
 | Part | Question | Holds |
 | --- | --- | --- |
 | `source` | What is the data? | columns with kind, unit and order; the rows |
 | `projection` | What is shown? | the diagram type, the column for each role, options |
+| `annotations` | What is pointed out? | arrows with a change |
 | `presentation` | How is the drawing laid out? | size, legend, grid |
 | `style` | How does it look? | the theme |
 
@@ -63,6 +64,43 @@ as an estimate and its bounds, their units must agree.
 An option changes what is computed, selected or stated, such as the bin width of a
 histogram. A presentation setting changes only the drawing. If you put one in the
 wrong part, the error names the right one.
+
+An axis is never cut by itself. `valueBreak` in the presentation leaves out a stretch
+of the value axis when one value dwarfs the others, and the drawing marks the cut:
+
+```json
+"presentation": { "valueBreak": { "from": 1000, "to": 47800 } }
+```
+
+`"auto"` takes the widest gap between the marks. Only columns, bars and waterfalls take a
+break, because it would change the shape of a line or a share.
+
+## Annotations
+
+An annotation is an arrow from one data point to another with the change between them.
+Name both by the values of their columns:
+
+```json
+"annotations": [
+  {
+    "kind": "change",
+    "from": { "year": "2021" },
+    "to": { "year": "2025" },
+    "show": "percent",
+    "form": "angled",
+    "position": "above"
+  }
+]
+```
+
+- `show`: `percent`, `absolute`, `both` or `annualGrowth`. The number is calculated from the
+  data and never written in the document.
+- `form`: `angled` for right angles, `straight` for a direct line.
+- `position`: `above` the marks, or from `middle` to middle.
+
+`Specimen.Parameters.accepts` says which types take arrows (`change`) and a break
+(`valueBreak`). Swift-Chart-Graphics draws them. Projecting such a document onto another
+engine is an error that names the engine to use; nothing is left out silently.
 
 `additive` confirms that a measure can be added up in this grouping. It is part of
 the projection, because the same measure can be additive over channels and not over

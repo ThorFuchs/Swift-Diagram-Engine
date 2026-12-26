@@ -77,7 +77,7 @@ extension DiagramDocument {
         self.init(
             source: Source(columns: columns, content: input.data.arrayValue.map(Content.rows) ?? .value(input.data), context: context),
             projection: View(type: input.selector, options: options, additive: input.qualifications.additive),
-            presentation: presentation, style: input.theme)
+            annotations: input.annotations, presentation: presentation.merging(input.valueBreak.map { ["valueBreak": $0] } ?? [:]) { a, _ in a }, style: input.theme)
     }
 
     /// The catalogue's own example of a diagram type as a document.
@@ -108,12 +108,15 @@ private struct DocumentResolver {
         let bound = bindRoles()
         let context = context(bound)
         let parameters = parameters()
+        let annotations = annotations(bound)
+        let valueBreak = valueBreak()
         noteUnusedColumns(bound)
         guard findings.isEmpty else { throw DiagramDocumentError(findings: findings) }
         let input = ExactProjectionInput(
             selector: specimen.selector, data: try data(bound), context: try context.map(Self.object),
             parameters: try Self.object(parameters), theme: document.style, precision: .everyDigit,
-            qualifications: DataQualifications(additive: document.projection.additive))
+            qualifications: DataQualifications(additive: document.projection.additive),
+            annotations: annotations, valueBreak: valueBreak)
         return ResolvedDocument(input: input, unused: unused)
     }
 
@@ -177,6 +180,46 @@ private struct DocumentResolver {
                 object[column].map { JSONMember(role, value: $0) }
             }))
         })
+    }
+
+    // MARK: Additions
+
+    /// The annotations with the roles of the diagram type instead of the columns of the source.
+    private mutating func annotations(_ bound: [String: String]) -> [JSON] {
+        guard !document.annotations.isEmpty else { return [] }
+        guard specimen.parameters.accepts.contains("change") else {
+            report("annotations", "annotations", "\(specimen.name) takes no arrows between marks.", "Remove them, or choose columns, bars, a waterfall or lines.")
+            return []
+        }
+        let roles = Dictionary(bound.map { ($1, $0) }, uniquingKeysWith: min)
+        return document.annotations.enumerated().map { index, annotation in
+            guard let object = annotation.objectValue else { return annotation }
+            let members = object.map { member -> JSONMember in
+                let end = member.key.string
+                guard ["from", "to"].contains(end), let place = member.value.objectValue else { return member }
+                let named = place.map { fact -> JSONMember in
+                    let column = fact.key.string
+                    guard let role = roles[column] else {
+                        report("annotations", "annotations[\(index)].\(end).\(column)", "\(specimen.name) shows no column \(column).",
+                               "Name the data point by \(roles.keys.sorted().joined(separator: ", ")).")
+                        return fact
+                    }
+                    return JSONMember(role, value: fact.value)
+                }
+                return JSONMember(end, value: (try? JSONObject(members: named)).map(JSON.object) ?? member.value)
+            }
+            return (try? JSONObject(members: members)).map(JSON.object) ?? annotation
+        }
+    }
+
+    private mutating func valueBreak() -> JSON? {
+        guard let value = document.presentation["valueBreak"] else { return nil }
+        guard specimen.parameters.accepts.contains("valueBreak") else {
+            report("presentation", "presentation.valueBreak", "\(specimen.name) takes no break in its value axis.",
+                   "Remove it. Only columns, bars and waterfalls take one, because a cut would change the shape of a line or a share.")
+            return nil
+        }
+        return value
     }
 
     private mutating func noteUnusedColumns(_ bound: [String: String]) {
@@ -244,7 +287,7 @@ private struct DocumentResolver {
                 report("options", "projection.options.\(name)", "\(name) is not an option of this diagram type.", list(options))
             }
         }
-        for (name, value) in document.presentation.sorted(by: { $0.key < $1.key }) {
+        for (name, value) in document.presentation.sorted(by: { $0.key < $1.key }) where name != "valueBreak" {
             if let parameter = presentation[name] {
                 parameters[parameter] = value
             } else if options.contains(name) {

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Arrows between data points**: `annotations` in a diagram document hold arrows with the change from one mark to
+  another, named by the values of its columns. In percent, absolute, both or per year; right-angled or straight; above
+  the marks or from middle to middle. Ten types of columns, bars, waterfalls and lines take them.
+- **A break in the value axis** for outliers: `presentation.valueBreak` with `from` and `to`, or `auto`. Eight types of
+  columns, bars and waterfalls take it. Without it no axis is ever cut.
+- **Filled circles in tables**: `display` and `maximum` of a column in `typed-data-table`, drawn by
+  Swift-Composition-Graphics.
+- `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow, a break or a circle refuses
+  the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
 - **Second forms** of four types, as parameters of Swift-Diagram-Catalog 1.3 and drawn by Swift-Chart-Graphics 0.6:
   `orientation` for grouped columns and numeric lines, `mark` for overlapping histograms and `mirrored` for
   period columns. Grouped columns run horizontally in Vega-Lite, ECharts and Observable Plot too.

@@ -67,6 +67,10 @@ struct DiagramEngineCLI {
             fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
         } catch ProjectionError.invalidPayload(let violations) {
             fail(violations.map(\.description).joined(separator: "\n"), status: 1)
+        } catch ProjectionError.additionNotAccepted(let addition, let specimen) {
+            fail("\(specimen) takes no \(addition)", status: 1)
+        } catch ProjectionError.additionNotDrawn(let addition, let engine, let engines) {
+            fail("\(engine) can't draw \(addition)" + (engines.isEmpty ? "" : "\n  fix: use --engine \(engines.joined(separator: " or "))"), status: 1)
         } catch let error as UsageError {
             fail("\(error.message)\n\(usage)", status: 2)
         } catch {

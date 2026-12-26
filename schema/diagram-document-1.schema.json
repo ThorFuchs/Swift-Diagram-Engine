@@ -44,7 +44,41 @@
         "additive": { "type": "boolean", "description": "Whether the measure can be added up in this grouping. Left out while nobody has confirmed it." }
       }
     },
-    "presentation": { "type": "object", "description": "Size, legend, grid and other settings of the drawing." },
+    "annotations": {
+      "type": "array",
+      "description": "Arrows with the change from one data point to another. The number is calculated from the data.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "from", "to"],
+        "properties": {
+          "kind": { "const": "change" },
+          "from": { "type": "object", "minProperties": 1, "description": "The first data point, by the values of its columns." },
+          "to": { "type": "object", "minProperties": 1, "description": "The second data point, by the values of its columns." },
+          "show": { "enum": ["percent", "absolute", "both", "annualGrowth"], "default": "percent" },
+          "form": { "enum": ["angled", "straight"], "default": "angled" },
+          "position": { "enum": ["above", "middle"], "default": "above", "description": "Above the marks, or from middle to middle." }
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "description": "Size, legend, grid and other settings of the drawing.",
+      "properties": {
+        "valueBreak": {
+          "description": "A stretch of the value axis to leave out for an outlier; auto takes the widest gap between the marks. Without it the axis is never cut.",
+          "oneOf": [
+            { "const": "auto" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": { "from": { "type": "number" }, "to": { "type": "number" } }
+            }
+          ]
+        }
+      }
+    },
     "style": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The theme and other modifiers of Swift-Styles." }
   }
 }

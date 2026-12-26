@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: Apache-2.0
+import DiagramCatalog
+import DiagramEngines
+import Diagrams
+import Foundation
+import JSON
+import Testing
+@testable import DiagramProjection
+
+private let shared = Result { try Projector.bundled() }
+
+/// Arrows between marks, a break in the value axis and filled circles in a table.
+@Suite struct AdditionTests {
+    let projector: Projector
+
+    init() throws { projector = try shared.get() }
+
+    static let arrow = #"[{"kind":"change","from":{"region":"Nord","channel":"Direkt"},"to":{"region":"Süd","channel":"Direkt"},"form":"straight","position":"middle"}]"#
+
+    func document(annotations: String = arrow, valueBreak: String? = nil) throws -> DiagramDocument {
+        var text = DiagramDocumentTests.sales.replacingOccurrences(of: #""presentation": {"#, with: "\"annotations\": \(annotations), \"presentation\": {")
+        if let valueBreak { text = text.replacingOccurrences(of: #""legend": false"#, with: "\"legend\": false, \"valueBreak\": \(valueBreak)") }
+        return try DiagramDocument(parsing: text)
+    }
+
+    func findings(_ body: () async throws -> Void) async -> [SelectionFinding] {
+        do { try await body() } catch let error as DiagramDocumentError { return error.findings } catch { Issue.record(error) }
+        return []
+    }
+
+    /// The document names columns, the renderer gets roles, and nothing else changes on the way.
+    @Test func anArrowReachesTheRendererByRole() async throws {
+        let document = try document(valueBreak: #"{"from":70,"to":75.5}"#)
+        #expect(try DiagramDocument(parsing: document.text()) == document)
+        let source = try JSONValue(json: try await projector.project(document, engine: "chart-graphics").request.source)
+        let arrow = try #require(source["annotations"]?.arrayValue?.first)
+        #expect(arrow["from"] == .object(["category": .string("Nord"), "segment": .string("Direkt")]))
+        #expect(arrow["to"] == .object(["category": .string("Süd"), "segment": .string("Direkt")]))
+        #expect(arrow["form"] == .string("straight") && arrow["position"] == .string("middle"))
+        #expect(source["valueBreak"] == .object(["from": .number(70), "to": .number(75.5)]))
+        #expect(source["parameters"]?["valueBreak"] == nil)
+    }
+
+    @Test func aDocumentWithoutAdditionsHasNoneInItsSource() async throws {
+        let source = try await projector.project(DiagramDocument(parsing: DiagramDocumentTests.sales), engine: "chart-graphics").request.source
+        #expect(!source.contains("annotations") && !source.contains("valueBreak"))
+    }
+
+    /// Every type that says it takes an addition gets it through to the renderer's own reading.
+    @Test func everyAcceptingTypeIsDrawnByOneEngine() throws {
+        let accepting = projector.catalog.specimens.filter { !$0.parameters.accepts.isEmpty }
+        #expect(!accepting.isEmpty)
+        for specimen in accepting {
+            #expect(projector.recipes.recipe(specimen: specimen.id, engine: "chart-graphics") != nil, "\(specimen.id)")
+        }
+    }
+
+    @Test(arguments: ["vega-lite", "echarts", "plot"])
+    func otherEnginesRefuseInsteadOfLeavingItOut(engine: String) async throws {
+        await #expect(throws: ProjectionError.additionNotDrawn("change", engine: engine, engines: ["chart-graphics"])) {
+            _ = try await projector.project(try document(), engine: engine)
+        }
+        await #expect(throws: ProjectionError.additionNotDrawn("valueBreak", engine: engine, engines: ["chart-graphics"])) {
+            _ = try await projector.project(try document(annotations: "[]", valueBreak: #""auto""#), engine: engine)
+        }
+    }
+
+    @Test func aTypeThatTakesNoneSaysSo() async throws {
+        let field = try #require(projector.catalog.specimen("categorical-heatmap"))
+        var document = try DiagramDocument(example: field)
+        let column = "column"
+        document.annotations = [.object(try JSONObject(members: [
+            JSONMember("kind", value: .string("change")),
+            JSONMember("from", value: .object(try JSONObject(members: [JSONMember(column, value: .string("a"))]))),
+            JSONMember("to", value: .object(try JSONObject(members: [JSONMember(column, value: .string("b"))]))),
+        ]))]
+        document.presentation["valueBreak"] = .string("auto")
+        let paths = await findings { _ = try await projector.project(document, engine: "chart-graphics") }.map(\.path)
+        #expect(paths.contains("annotations") && paths.contains("presentation.valueBreak"))
+    }
+
+    @Test func aColumnTheDiagramDoesNotShowIsNamed() async throws {
+        let document = try document(annotations: #"[{"kind":"change","from":{"region":"Nord"},"to":{"city":"Süd"}}]"#)
+        let found = await findings { _ = try await projector.project(document, engine: "chart-graphics") }
+        #expect(found.map(\.path) == ["annotations[0].to.city"])
+    }
+
+    @Test(arguments: [
+        (#"{}"#, ["annotations"]),
+        (#"[{"kind":"arrow","from":{"region":"Nord"},"to":{"region":"Süd"}}]"#, ["annotations[0].kind"]),
+        (#"[{"kind":"change","from":{},"show":"ratio","form":"round","position":"below"}]"#,
+         ["annotations[0].show", "annotations[0].form", "annotations[0].position", "annotations[0].from", "annotations[0].to"]),
+        (#"[{"kind":"change","from":{"region":"Nord"},"to":{"region":"Süd"},"value":3}]"#, ["annotations[0].value"]),
+    ])
+    func theReaderNamesWhatIsWrong(annotations: String, paths: [String]) async {
+        let found = await findings { _ = try document(annotations: annotations) }
+        #expect(Set(found.map(\.path)) == Set(paths), "\(found)")
+    }
+
+    @Test func thePublishedSchemaKnowsTheAdditions() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("schema/diagram-document-1.schema.json")
+        let schema = try JSONValue(data: Data(contentsOf: url))
+        let good = try JSONValue(json: document(valueBreak: #"{"from":70,"to":75}"#).text())
+        #expect(SchemaValidator.validate(good, against: schema).isEmpty)
+        let bad = try JSONValue(json: DiagramDocumentTests.sales.replacingOccurrences(of: #""legend": false"#, with: #""valueBreak": {"from":70}"#))
+        #expect(!SchemaValidator.validate(bad, against: schema).isEmpty)
+    }
+
+    // MARK: Filled circles
+
+    static let columns = #"{"columns":[{"name":"Projekt","type":"text"},{"name":"Reife","type":"number","display":"filledCircleWithValue","maximum":5}]}"#
+
+    func table(engine: String) async throws -> String {
+        let specimen = try #require(projector.catalog.specimen("typed-data-table"))
+        return try await projector.project(ProjectionInput(selector: specimen.selector, data: try JSONValue(json: #"[{"cells":["A",3]}]"#),
+                                                           context: try JSONValue(json: Self.columns)), engine: engine).request.source
+    }
+
+    @Test func aFilledCircleReachesTheTable() async throws {
+        let source = try await table(engine: "composition-graphics")
+        #expect(source.contains(#""display": "filledCircleWithValue""#) && source.contains(#""maximum": 5"#), "\(source)")
+    }
+
+    @Test func aTableWithoutCirclesRefusesThem() async throws {
+        await #expect(throws: ProjectionError.additionNotDrawn("display", engine: "plot", engines: ["composition-graphics"])) {
+            _ = try await table(engine: "plot")
+        }
+    }
+}
