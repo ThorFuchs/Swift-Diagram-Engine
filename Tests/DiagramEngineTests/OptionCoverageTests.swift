@@ -171,25 +171,23 @@ private let shared = Result { try Projector.bundled() }
         }
         let text = #"{"type": "string"}"#
         var context = try #require(newer.catalog.specimens[place].input.contextSchema)
-        if context["properties"]?["groups"] == nil {
-            try add("groups", #"{"type": "array", "items": {"type": "object", "required": ["group"], "properties": {"group": \#(text), "label": \#(text)}}}"#, at: [], to: &context)
-            try add("group", text, at: ["properties", "nodes", "items"], to: &context)
-            newer.catalog.specimens[place].input.contextSchema = context
-        }
-        let grouped = try input("control-flow") { parts in
-            parts["context"] = OptionProbe.edit(parts["context"]!, ["nodes", "*", "group"][...], only: 0) { _ in .string("Office") }
-            parts["context"] = OptionProbe.edit(parts["context"]!, ["groups"][...]) { _ in .array([.object(["group": .string("Office"), "label": .string("The office")])]) }
+        try add("sites", #"{"type": "array", "items": {"type": "object", "required": ["site"], "properties": {"site": \#(text), "label": \#(text)}}}"#, at: [], to: &context)
+        try add("site", text, at: ["properties", "nodes", "items"], to: &context)
+        newer.catalog.specimens[place].input.contextSchema = context
+        let placed = try input("control-flow") { parts in
+            parts["context"] = OptionProbe.edit(parts["context"]!, ["nodes", "*", "site"][...], only: 0) { _ in .string("Office") }
+            parts["context"] = OptionProbe.edit(parts["context"]!, ["sites"][...]) { _ in .array([.object(["site": .string("Office"), "label": .string("The office")])]) }
         }
         for engine in ["mermaid", "graphviz", "graph-graphics"] {
             await #expect("\(engine)") {
-                _ = try await newer.project(grouped, engine: engine)
+                _ = try await newer.project(placed, engine: engine)
             } throws: { error in
                 guard case ProjectionError.optionsNotDrawn(let found) = error else { return false }
-                return found.map(\.path) == ["context.groups", "context.nodes[0].group"] && found.allSatisfy { $0.engines.isEmpty && $0.message.contains("Swift-Diagram-Catalog") }
+                return found.map(\.path) == ["context.nodes[0].site", "context.sites"] && found.allSatisfy { $0.engines.isEmpty && $0.message.contains("Swift-Diagram-Catalog") }
             }
             #expect(try await newer.project(input("control-flow") { _ in }, engine: engine).leftOut.isEmpty)
             // An empty list says nothing, so nothing gets lost.
-            let empty = try input("control-flow") { $0["context"] = OptionProbe.edit($0["context"]!, ["groups"][...]) { _ in .array([]) } }
+            let empty = try input("control-flow") { $0["context"] = OptionProbe.edit($0["context"]!, ["sites"][...]) { _ in .array([]) } }
             #expect(try newer.undrawnOptions(empty, engine: engine).isEmpty)
         }
     }
