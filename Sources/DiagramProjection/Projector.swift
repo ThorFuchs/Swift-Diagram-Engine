@@ -41,7 +41,8 @@ public struct Projection: Sendable {
     public var defaultedParameters: [String]
     /// How much of the specimen's input contract was checked.
     public var coverage: RuleCoverage
-    /// Facts the semantic rules still miss, such as unconfirmed additivity.
+    /// Facts the semantic rules still miss, such as unconfirmed additivity, and icon names
+    /// that the renderer doesn't know.
     /// The projection went ahead; a client should ask for them.
     public var openQuestions: [SemanticDiagnostic]
 }
@@ -183,9 +184,10 @@ public struct Projector: Sendable {
                                      appearance: style.isDark ? .dark : .light, chartSize: size,
                                      style: language == ThemedSource.graph ? DiagramStyle(roles: style).borderlessNodes(style) : DiagramStyle(roles: style))
         }
+        let unknownIcons = engineID == IconNames.engine ? try IconNames.bundled().unknown(in: input.data) : []
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
-                          openQuestions: semantics.missingInformation)
+                          openQuestions: semantics.missingInformation + unknownIcons)
     }
 
     /// The names of the top-level defaults ``withDefaults(_:schema:)`` fills in.

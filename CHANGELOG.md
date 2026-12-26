@@ -8,6 +8,8 @@
   Swift-Composition-Graphics 0.9 draws them, as high as their text. Rules check orders, the number of groups, and the
   parents, assistants and level names of a hierarchy.
 - `equal-points` and `argument-steps` draw the optional `icon` of each point.
+- **An unknown icon is reported.** Where the renderer has no icon of the given name and draws a neutral sign,
+  `Projection.openQuestions` names the row, with the new kind `unknownIcon`. The command line prints it.
 
 ## 0.12.0 — 2026-12-26
 

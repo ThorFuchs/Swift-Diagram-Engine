@@ -215,7 +215,10 @@ let package = Package(
                     dependencies: ["DiagramCatalog", .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog")]),
         .testTarget(name: "DiagramProjectionTests",
                     dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
-                                   .product(name: "Liquid", package: "Swift-Liquid")],
+                                   .product(name: "Liquid", package: "Swift-Liquid"),
+                                   // The renderer's own icons, against the list the projector checks.
+                                   .product(name: "CompositionLayout", package: "Swift-Composition-Graphics",
+                                            condition: .when(platforms: apple + [.linux]))],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
                     dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",

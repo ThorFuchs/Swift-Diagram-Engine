@@ -58,6 +58,8 @@ public struct SemanticDiagnostic: Hashable, Sendable, CustomStringConvertible {
         case cycle
         /// No way leads there from the start.
         case unreachable
+        /// The renderer has no icon of this name and draws a neutral sign.
+        case unknownIcon
     }
 
     public enum Severity: String, Hashable, Sendable, Codable {
