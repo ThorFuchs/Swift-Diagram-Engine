@@ -28,5 +28,17 @@
   {"type": "trees/tree/tidy-tree", "engine": "graph-graphics", "option": "parameters/height", "effect": "noted",
    "reason": "A graph is as large as its content."},
   {"type": "geography/*", "engine": "cartography", "option": "context/outlines", "effect": "noted",
-   "reason": "The coasts and borders come from the map data of Swift-Cartography instead."}
+   "reason": "The coasts and borders come from the map data of Swift-Cartography instead."},
+  {"type": "graphs/workflow/control-flow", "engine": "mermaid", "option": "context/groups", "effect": "refused",
+   "reason": "The recipe draws the steps without their groups."},
+  {"type": "graphs/workflow/control-flow", "engine": "mermaid", "option": "context/nodes/*/group", "effect": "refused",
+   "reason": "The recipe draws the steps without their groups."},
+  {"type": "graphs/workflow/control-flow", "engine": "graphviz", "option": "context/groups", "effect": "refused",
+   "reason": "The recipe draws the steps without their groups."},
+  {"type": "graphs/workflow/control-flow", "engine": "graphviz", "option": "context/nodes/*/group", "effect": "refused",
+   "reason": "The recipe draws the steps without their groups."},
+  {"type": "graphs/workflow/control-flow", "engine": "graph-graphics", "option": "context/groups", "effect": "refused",
+   "reason": "The recipe draws the steps without their groups."},
+  {"type": "graphs/workflow/control-flow", "engine": "graph-graphics", "option": "context/nodes/*/group", "effect": "refused",
+   "reason": "The recipe draws the steps without their groups."}
 ]
