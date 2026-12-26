@@ -106,7 +106,7 @@ let package = Package(
         // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
         // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.8.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
