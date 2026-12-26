@@ -8,7 +8,7 @@ Test runs, commits and resolved versions are reported there, not here.
 
 | Input | Layout | Result |
 |---|---|---|
-| 15 types of the catalogue (`catalog/realizations/adapters.tsv`, engine `graph-graphics`) | the one native layout of the type | PDF and SVG on macOS and iOS |
+| 27 types of the catalogue (`catalog/realizations/adapters.tsv`, engine `graph-graphics`) | the one native layout of the type | PDF and SVG on macOS and iOS |
 | `graphs/network/prepared-directed-network`, raw source only | none: positions in the rows | the same |
 | `graphs/workflow/control-flow` with `registration(flowLayout:)` | the provider that the host chose | the same, with the provider in the engine version |
 | A `GraphScene` of the host, `artwork(of:style:)` | none | the same |
@@ -45,9 +45,35 @@ Findings that leave a scene usable, such as `approximated` or `overlap`, are in
 `GraphScene.diagnostics`. `DiagramArtwork` has no place for them, so a host that
 needs them calls `GraphGraphicsSource.scene` itself.
 
+## Types with a layout of their own
+
+They need Swift-Graph-Graphics 0.5.0 and Swift-Diagram-Catalog 1.6.0. Rows are read strictly: an unknown
+field, a second row for the same thing or a reference to nothing is an error with its place. The
+catalogue's rules find the same before a projection. Tests: `GraphFigureTests`, `ConditionRulesTests`.
+
+| Type | What the adapter does with the rows |
+|---|---|
+| `bipartite-network` | The same name on both sides is two nodes, `left X` and `right X`. Titles stand on bands. |
+| `bundled-network` | Nested groups share the color of the outermost one. A link to itself is refused by the layout. |
+| `causal-loop` | `R` or `B` follows from the number of opposite effects in the loop. |
+| `concept-map` | One link with its words per statement. |
+| `neural-network` | Every node is linked with every one of the next layer, up to 10,000 links. The contract allows 11,264. |
+| `ring-network` | The value chooses the ring. A ring without a node is refused, because the layout can't show it. |
+| `valued-network` | The area of a circle is its value, the width of a line its weight. |
+| `data-lineage` | Links end at columns, or at the whole data set where none is named. |
+| `bow-tie` | Barriers stand in the order of the rows, once for each path. |
+| `fault-tree` | Probabilities above the causes are computed, for causes that don't depend on each other. |
+| `decision-tree` | Expected values are computed. The best branch of a decision is thick; several can be equally good. |
+| `family-tree` | Children hang below both parents. Partners without children need a row in `partnerships`. |
+
+A weighted link without a weight is dashed, so it doesn't look like a weak one. With more groups than
+the palette has colors none is colored, and the frames name the groups. Computed numbers have
+three or four digits; given ones stay as they are.
+
 ## Not covered
 
 - PNG is made from the PDF by `DiagramArtwork.png(scale:)`. The adapter has no image output of its own.
 - The gallery uses the standard registry, so it shows control flows with the native layout only.
-- The layouts after Swift-Graph-Graphics 0.4.0 and the twelve graph types of Swift-Diagram-Catalog after 1.5.0 are not routed.
-  Groups of control flows belong to the same later step.
+- `context.groups` of control flows, new in Swift-Diagram-Catalog 1.6.0, is refused and named (see [Options.md](Options.md)).
+- A layout that leads links through the words of others is corrected in Swift-Graph-Graphics, not here. `RankedNetworkLayout`
+  does so for a link back to an earlier step (issue 46).

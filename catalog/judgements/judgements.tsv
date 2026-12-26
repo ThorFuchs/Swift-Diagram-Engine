@@ -181,3 +181,15 @@ dated-event-timeline	All days belong to the declared calendar and time zone.
 strategy-house	Every pillar supports the goal, and the bases make possible what stands on them.
 equal-points	All points have the same rank and are of the same kind.
 argument-steps	Each step really comes after the one before it.
+bipartite-network	Each link really holds, and the weights are comparable.
+bundled-network	The groups are the ones the reader knows, because links are read by group.
+causal-loop	Each effect is a cause, not only something that happens at the same time.
+concept-map	Each row reads as a true sentence.
+neural-network	Every layer is fully linked with the next one.
+ring-network	The values measure importance, and all of them measure the same.
+valued-network	All values are in one unit, and so are all weights.
+data-lineage	The links name every source that a result is computed from.
+bow-tie	Each barrier works on its own path and in this order.
+fault-tree	The causes do not depend on each other; the computed probabilities rely on that.
+decision-tree	All values are in one unit, and the expected value is the right measure for this decision.
+family-tree	Parents are meant in the same way for everybody, such as by birth or by law.

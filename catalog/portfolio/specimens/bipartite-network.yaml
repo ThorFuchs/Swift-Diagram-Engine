@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: bipartite-network
+group: graphs
+family: network
+name: Bipartite network
+input:
+  sourceShape: Graph (links as rows)
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<left, right, weight?>>
+  requiredRoles:
+  - left
+  - right
+  reason: Links between two kinds of things; the sides are separate names.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: bipartite-network
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

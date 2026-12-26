@@ -178,7 +178,8 @@ struct NativeGraphicsTests {
         try MeasuredNode(id: id, label: label, width: Double(label.count) * 8 + 16, height: 28)
     }
 
-    @Test(arguments: specimens("graph-graphics"))
+    /// The types with a layout of their own are in `GraphFigureTests`.
+    @Test(arguments: specimens("graph-graphics").filter { !GraphFigureTests.types.contains($0) })
     func placesTheCatalogueExample(id: String) async throws {
         let request = try await project(id, "graph-graphics")
         #expect(request.language == .graph)
@@ -262,7 +263,7 @@ struct NativeGraphicsTests {
     }
 
     /// The size of a text of 12 points, about.
-    nonisolated static func size(_ text: String) throws -> MeasuredLabel { try MeasuredLabel(text, width: Double(max(1, text.count)) * 7, height: 15) }
+    nonisolated static func size(_ text: String) -> MeasuredLabel { MeasuredLabel(text, width: Double(max(1, text.count)) * 7, height: 15) }
 
     /// The address of a machine on one network stands in its box, and its link has no label.
     @Test func theOnlyAddressStandsInTheBox() throws {
@@ -275,7 +276,7 @@ struct NativeGraphicsTests {
                       #"{"selector": "graphs/workflow/process-chain", "data": [{"step": "Preparation of the summer festival"}]}"#])
     func aLongNameBreaksIntoLines(source: String) throws {
         func label(_ scale: Double) throws -> MeasuredNode {
-            let text = { (text: String) in try MeasuredLabel(text, width: Self.size(text).width * scale, height: 15 * scale) }
+            let text = { (text: String) in MeasuredLabel(text, width: Self.size(text).width * scale, height: 15 * scale) }
             let scene = try graph(source).scene(measure: Self.measure, measureText: text)
             return try #require(scene.nodes.first { $0.value.label.hasPrefix("Preparation") }).value
         }
@@ -353,7 +354,7 @@ struct NativeGraphicsTests {
     }
 
     /// The same tree as parents and as paths, in every layout.
-    @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree))
+    @Test(arguments: [GraphGraphicsSource.Layout.indentedTree, .tidyTree, .radialTree, .mindmap, .workBreakdown])
     func readsParentsAndPaths(layout: GraphGraphicsSource.Layout) throws {
         let parents = try graph("""
             {"selector": "\(layout.rawValue)", "context": {"rootSentinel": "-"},
@@ -557,7 +558,7 @@ struct NativeGraphicsTests {
         } catch DiagramError.invalidOptions {}
     }
 
-    @Test(arguments: specimens("graph-graphics"))
+    @Test(arguments: specimens("graph-graphics").filter { !GraphFigureTests.types.contains($0) })
     func drawsTheCatalogueGraph(id: String) async throws {
         let request = try await project(id, "graph-graphics")
         let artwork = try await DiagramRuntime.standard().render(request)

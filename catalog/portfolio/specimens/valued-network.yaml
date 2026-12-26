@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: valued-network
+group: graphs
+family: network
+name: Valued network
+input:
+  sourceShape: Graph (links as rows)
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: declared-domain
+  normalizedWire: List<Record<source, target, weight?>>
+  requiredRoles:
+  - source
+  - target
+  reason: Links with weights between nodes with sizes and groups.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: valued-network
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

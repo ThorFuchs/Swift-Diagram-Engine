@@ -187,7 +187,7 @@ import Testing
         }
     }
 
-    static let all: [Case] = [comparisons, series, distributions, structures].flatMap(\.self)
+    static let all: [Case] = [comparisons, series, distributions, structures, figures].flatMap(\.self)
 
     @Test(arguments: all)
     func dataThatBreaksACondition(id: String, data: String, context: String?, kinds: [Kind]) throws {
