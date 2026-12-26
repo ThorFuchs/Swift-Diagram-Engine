@@ -181,3 +181,15 @@ dated-event-timeline	All days belong to the declared calendar and time zone.
 strategy-house	Every pillar supports the goal, and the bases make possible what stands on them.
 equal-points	All points have the same rank and are of the same kind.
 argument-steps	Each step really comes after the one before it.
+level-pyramid	Every level rests on the one below it.
+core-rings	Every ring contains the ones inside it.
+four-fields	Every point is on the right side of both opposites.
+grouped-points	Every point belongs to its group and to no other.
+pros-and-cons	Both sides answer the same question.
+hub-and-spokes	Every point belongs directly to the subject in the middle.
+described-cycle	The last step leads back to the first.
+people-cards	Name, role and picture belong to the same person.
+described-milestones	The events follow time.
+quotes	The wording is that of the person.
+organization-chart	Everyone reports to the one named as the parent.
+nested-blocks	Every block is a part of its parent, or stands on it.

@@ -1,0 +1,30 @@
+{%- comment -%}
+role-structured/outline/described-milestones → Swift-Composition-Graphics.
+From five events on, the texts stand by turns above and below the line. The distances do not measure time.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{%- assign names = data | map: "event" | uniq -%}
+{%- if context.eventOrder %}{% assign names = context.eventOrder %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "milestones",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if parameters.arrangement %}
+    "layout": {"prefer": {{ parameters.arrangement | to_json }}},
+    {%- endif %}
+    "items": [
+      {%- for name in names %}
+      {%- assign rows = data | where: "event", name %}
+      {%- assign outer = forloop.last %}
+      {%- for row in rows %}
+      {"period": {{ row.time | to_json }}, "title": {{ row.event | to_json }}
+        {%- if row.text %}, "text": {{ row.text | to_json }}{% endif %}}{% unless outer and forloop.last %},{% endunless %}
+      {%- endfor %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

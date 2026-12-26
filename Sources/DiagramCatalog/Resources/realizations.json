@@ -8714,6 +8714,66 @@
    "type": "role-structured/argument/argument-steps"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/level-pyramid"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/core-rings"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/four-fields"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/grouped-points"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/pros-and-cons"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/hub-and-spokes"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/described-cycle"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/people-cards"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/described-milestones"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/quotes"
+  },
+  {
    "engine": "mermaid",
    "examples": 3,
    "route": "recipe",
@@ -8724,6 +8784,12 @@
    "examples": 3,
    "route": "recipe",
    "type": "trees/containment-layout/packed-containment"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/containment-layout/nested-blocks"
   },
   {
    "engine": "echarts",
@@ -8910,6 +8976,12 @@
    "examples": 1,
    "route": "recipe",
    "type": "trees/tree/tidy-tree"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/tree/organization-chart"
   },
   {
    "engine": "plantuml",

@@ -20,7 +20,8 @@ text. The frame's height is only the limit.
         {%- assign row = data | where: "step", name | first %}
         {"id": "step-{{ forloop.index }}", "title": {{ row.step | to_json }}
           {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
-          {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+          {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}
+          {%- if row.icon %}, "icon": {{ row.icon | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ]}
     ]

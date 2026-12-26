@@ -1,0 +1,32 @@
+{%- comment -%}
+role-structured/outline/pros-and-cons → Swift-Composition-Graphics.
+The first side is on the left, and has the plus if the parameter asks for signs.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{%- assign names = data | map: "side" | uniq -%}
+{%- if context.sideOrder %}{% assign names = context.sideOrder %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "sides",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if parameters.signs %}
+    "marks": {{ parameters.signs | to_json }},
+    {%- endif %}
+    {%- if parameters.headings %}
+    "headings": {{ parameters.headings | to_json }},
+    {%- endif %}
+    "items": [
+      {%- for name in names %}
+      {%- assign rows = data | where: "side", name %}
+      {%- assign outer = forloop.last %}
+      {%- for row in rows %}
+      {"group": {{ row.side | to_json }}, "text": {{ row.point | to_json }}}{% unless outer and forloop.last %},{% endunless %}
+      {%- endfor %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

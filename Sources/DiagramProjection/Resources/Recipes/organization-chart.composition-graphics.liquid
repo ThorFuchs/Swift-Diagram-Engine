@@ -1,0 +1,30 @@
+{%- comment -%}
+trees/tree/organization-chart → Swift-Composition-Graphics.
+Wide teams hang as lists below their head. Without room for that, the chart becomes an indented list.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "organization",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if context.levelNames %}
+    "levels": {{ context.levelNames | to_json }},
+    {%- endif %}
+    {%- if parameters.crop %}
+    "crop": {{ parameters.crop | to_json }},
+    {%- endif %}
+    "items": [
+      {%- for row in data %}
+      {"id": {{ row.node | to_json }}, "title": {% if row.label %}{{ row.label | to_json }}{% else %}{{ row.node | to_json }}{% endif %}
+        {%- if row.role %}, "role": {{ row.role | to_json }}{% endif %}
+        {%- if row.parent %}, "parent": {{ row.parent | to_json }}{% endif %}
+        {%- if row.assistant %}, "assistant": {{ row.assistant | to_json }}{% endif %}
+        {%- if row.picture %}, "picture": {{ row.picture | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

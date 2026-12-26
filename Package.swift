@@ -92,7 +92,7 @@ let package = Package(
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // The contracts of the diagram types. They are written there and nowhere else.
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.5.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The arithmetic of `DiagramPreparation`. 1.0 is the first version with pipelines.
@@ -215,7 +215,10 @@ let package = Package(
                     dependencies: ["DiagramCatalog", .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog")]),
         .testTarget(name: "DiagramProjectionTests",
                     dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
-                                   .product(name: "Liquid", package: "Swift-Liquid")],
+                                   .product(name: "Liquid", package: "Swift-Liquid"),
+                                   // The renderer's own icons, against the list the projector checks.
+                                   .product(name: "CompositionLayout", package: "Swift-Composition-Graphics",
+                                            condition: .when(platforms: apple + [.linux]))],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
                     dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",

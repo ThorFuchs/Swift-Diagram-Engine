@@ -18,23 +18,23 @@ let bundled = Result { try Catalog.bundled() }
     /// two families, two profiles, one engine and two specimens. The portfolio
     /// overlay adds composition (11 families, 29 profiles), 23 typography
     /// profiles in four new families, three engines, and four profiles (two of
-    /// them in new families) beside those of X06, and later twice three more. `forwards.yaml` then merges
+    /// them in new families) beside those of X06, later twice three more, and twelve that show points in words. `forwards.yaml` then merges
     /// ten profiles into others, and five families go with their last profile.
     @Test func censusMatchesX06SummaryAndOverlays() {
         #expect(catalog.semanticModels.count == 12 + 1 + 1)
         #expect(catalog.models.count - catalog.semanticModels.count == 3, "accounting lanes")
 
         let semanticFamilies = catalog.semanticModels.flatMap(\.families)
-        #expect(semanticFamilies.count == 130 + 2 + 15 + 2 + 1 - 5, "scoped family placements")
-        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15 + 2 + 1 - 1, "distinct family IDs")
+        #expect(semanticFamilies.count == 130 + 2 + 15 + 2 + 1 + 1 - 5, "scoped family placements")
+        #expect(Set(semanticFamilies.map(\.id)).count == 122 + 2 + 15 + 2 + 1 + 1 - 1, "distinct family IDs")
 
         let semanticProfiles = semanticFamilies.flatMap(\.profiles)
-        #expect(semanticProfiles.count == 294 + 2 + 52 + 4 + 3 + 3 - 10)
+        #expect(semanticProfiles.count == 294 + 2 + 52 + 4 + 3 + 3 + 12 - 10)
         #expect(Set(semanticProfiles.map(\.id)).count == semanticProfiles.count, "every profile id occurs once")
-        #expect(catalog.selectors.count == 307 + 2 + 52 + 4 + 3 + 3 - 10, "348 semantic + 13 auxiliary placements")
+        #expect(catalog.selectors.count == 307 + 2 + 52 + 4 + 3 + 3 + 12 - 10, "360 semantic + 13 auxiliary placements")
 
         #expect(catalog.engines.count == 10 + 1 + 3)
-        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22 + 10 + 29 + 23 + 23 + 4 + 3 + 3 - 10)
+        #expect(catalog.specimens.count == 143 + 2 + 25 + 43 + 28 + 22 + 10 + 29 + 23 + 23 + 4 + 3 + 3 + 12 - 10)
     }
 
     @Test func typographySpecimensAreTheirProfiles() throws {

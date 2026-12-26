@@ -61,7 +61,7 @@ extension DiagramRegistry {
                               "A style's font is used only when it is Source Sans 3 or Inter.",
                               "A table is as high as its rows; at most 24 columns and 500 rows.",
                               "A Kanban board has at most 24 columns.",
-                              "An argument graphic has at most 8 points."]),
+                              "An argument graphic has at most 8 points, an outline graphic at most 60."]),
             BackendCapability(
                 language: language("temporal"), displayName: "Temporal graphics", package: "Swift-Temporal-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,

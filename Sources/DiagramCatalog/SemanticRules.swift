@@ -58,6 +58,8 @@ public struct SemanticDiagnostic: Hashable, Sendable, CustomStringConvertible {
         case cycle
         /// No way leads there from the start.
         case unreachable
+        /// The renderer has no icon of this name and draws a neutral sign.
+        case unknownIcon
     }
 
     public enum Severity: String, Hashable, Sendable, Codable {
@@ -149,6 +151,7 @@ public enum SemanticRules {
             ?? flowFindings(id, rows: rows, context: context)
             ?? assessmentFindings(id, rows: rows, context: context)
             ?? argumentFindings(id, rows: rows, context: context)
+            ?? outlineFindings(id, rows: rows, context: context)
             ?? chartFindings(id, rows: rows, context: context)
             ?? notationFindings(id, rows: rows, context: context)
             ?? gaugeFindings(id, rows: rows, context: context)

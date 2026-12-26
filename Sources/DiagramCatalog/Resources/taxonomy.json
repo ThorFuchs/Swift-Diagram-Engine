@@ -3555,6 +3555,194 @@
       }
      ],
      "qualification": "What a statement rests on, as roles and relations. The arrangement is only a preference."
+    },
+    {
+     "contextualIntent": "Show points in words as levels, rings, groups, a cycle, people or events.",
+     "id": "outline",
+     "origin": "portfolio-2026-12",
+     "profiles": [
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/level-pyramid.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "level-pyramid",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each level appears once. levelOrder lists exactly the levels of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "level + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/core-rings.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "core-rings",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each ring appears once. ringOrder lists exactly the rings of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "ring + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/four-fields.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "four-fields",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The rows name exactly four fields. fieldOrder lists exactly these.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "field + point",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/grouped-points.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "grouped-points",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The rows name 2 to 8 groups. groupOrder lists exactly these.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "group + point + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/pros-and-cons.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "pros-and-cons",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The rows name exactly two sides. sideOrder lists exactly these.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "side + point",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/hub-and-spokes.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "hub-and-spokes",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each point appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "point + text + icon",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/described-cycle.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "described-cycle",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each step appears once. stepOrder lists exactly the steps of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "step + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/people-cards.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "people-cards",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each person appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "person + role + text + picture",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/described-milestones.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "described-milestones",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each event appears once. eventOrder lists exactly the events of the rows.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "time + event + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/quotes.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "quotes",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The schemas say everything that can be checked.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "person + quote + role + picture",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      }
+     ],
+     "qualification": "Points in words, by how they belong together. Places and widths measure nothing."
     }
    ],
    "id": "role-structured",
@@ -3613,6 +3801,24 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/nested-blocks.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "nested-blocks",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each node appears once, and at least one has no parent. Every parent is a node of the rows, and no node is below itself.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "node + parent + label + text",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }
@@ -3862,6 +4068,24 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/organization-chart.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "organization-chart",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each node appears once, and at least one has no parent. Parents are nodes of the rows, not assistants, and nobody is below themselves. levelNames has one name for each level.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "node + parent + label + role + assistant + picture",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }
