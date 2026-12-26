@@ -33,6 +33,9 @@ public struct DiagramAdvisor: Sendable {
     static let longlist = 10
     /// Fewer would leave nothing to compare: a small model likes to stop after one.
     static let shortest = 3
+    /// A model that reads the whole catalogue at once has room for more cards, and
+    /// takes the smallest number it is given for the one that is wanted.
+    static let shortestOfAll = 6
     /// A request can be about a second thing, such as a share and its change, and a
     /// small model's first choice is not always the best one.
     static let topicCount = 2
@@ -64,7 +67,9 @@ public struct DiagramAdvisor: Sendable {
     private func advise(on request: String, with model: some AdvisorModel, budget: Int,
                         report: @Sendable (Step) async -> Void) async throws -> Advice {
         var types = digest.catalogue.types
+        var fewest = Self.shortestOfAll
         if Self.chooseTypes(request, digest.overview(of: types)).tokens > budget {
+            fewest = Self.shortest
             let topics = digest.topics
             await report(.topics(topics.count))
             let named = try await choose(from: topics, count: Self.topicCount...Self.topicCount, budget: budget, model: model,
@@ -75,8 +80,8 @@ public struct DiagramAdvisor: Sendable {
         }
 
         await report(.longlist(types.count))
-        let named = try await choose(from: types, count: Self.shortest...Self.longlist, budget: budget, model: model,
-                                     prompt: { Self.chooseTypes(request, digest.overview(of: $0), ids: $0.map(digest.id)) })
+        let named = try await choose(from: types, count: fewest...Self.longlist, budget: budget, model: model,
+                                     prompt: { Self.chooseTypes(request, digest.overview(of: $0), ids: $0.map(digest.id), fewest: fewest) })
         // A type that wasn't on offer is still one of the catalogue, so it may stay.
         let longlist = Array(Self.unique(named.compactMap(digest.type)).prefix(Self.longlist))
         guard !longlist.isEmpty else { throw AdvisorError.nothingFound }
@@ -147,11 +152,12 @@ extension DiagramAdvisor {
             """, text: text(request, "What diagrams can show, id and question", overview), ids: ids)
     }
 
-    static func chooseTypes(_ request: String, _ overview: String, ids: [String] = []) -> AdvisorPrompt {
+    static func chooseTypes(_ request: String, _ overview: String, ids: [String] = [], fewest: Int = shortestOfAll) -> AdvisorPrompt {
         AdvisorPrompt(instructions: """
             You help people choose a diagram. You get a catalogue of diagram types as JSON, grouped by the kind of \
             data, and what a person wants to show. Pick the types worth a closer look, the best first. Go by the \
-            question the person wants answered and by the data they have, not by the words alone. Pick at least three, \
+            question the person wants answered and by the data they have, not by the words alone. Pick \
+            \(fewest == shortest ? "at least three" : "\(fewest) to \(longlist)"), \
             with different approaches; a later step compares them. Answer only with ids from the catalogue, exactly as written there.
             """, text: text(request, "Catalogue of diagram types, id and content", overview), ids: ids)
     }
@@ -159,11 +165,13 @@ extension DiagramAdvisor {
     static func compare(_ request: String, _ cards: [String]) -> AdvisorPrompt {
         AdvisorPrompt(instructions: """
             You help people choose a diagram. You get what a person wants to show and the cards of some diagram \
-            types. Recommend one to three of them, the best first. A card's notFor says when another type serves \
+            types. Recommend one to three of them, the best first, and only those that suit the request well: one good \
+            type is better than a second that you would advise against. A card's notFor says when another type serves \
             better, and hides what the reader won't see. Use the id exactly as on the card. Give the reason in one or \
             two short sentences about this request, say which of the person's data goes where, and name one thing to \
             look out for. If something is missing that could change your choice, ask one short question, otherwise \
-            leave it empty. \(answerLanguage(request))
+            leave it empty. Write in plain everyday words about the data and the diagram, without addressing the person \
+            as "you". \(answerLanguage(request))
             """, text: text(request, "Cards", "[\(cards.joined(separator: ",\n"))]"))
     }
 
