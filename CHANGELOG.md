@@ -1,16 +1,15 @@
 # Changelog
 
-## 0.12.0 — 2026-12-26
+## Unreleased
 
-- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
-  `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
-  draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
-  that a short wording has a full one. Points and steps can have icons.
 - **Points in words are drawn natively.** Twelve new types of Swift-Diagram-Catalog 1.5 show lists and hierarchies the way
   slides do: `level-pyramid`, `core-rings`, `four-fields`, `grouped-points`, `pros-and-cons`, `hub-and-spokes`,
   `described-cycle`, `people-cards`, `described-milestones`, `quotes`, `organization-chart` and `nested-blocks`.
   Swift-Composition-Graphics 0.9 draws them, as high as their text. Rules check orders, the number of groups, and the
   parents, assistants and level names of a hierarchy.
+- `equal-points` and `argument-steps` draw the optional `icon` of each point.
+- **An unknown icon is reported.** Where the renderer has no icon of the given name and draws a neutral sign,
+  `Projection.openQuestions` names the row, with the new kind `unknownIcon`. The command line prints it.
 - **The catalogue of argument diagrams is complete.** Ten more types show how a line of thought is built: `statement-matrix`,
   `shifts`, `lane-roadmap`, `portfolio-map`, `linked-statements`, `reasons-and-conclusion`, `choice-grid`, `driver-tree`,
   `question-tree` and `steps-and-support`. The pillars of a house and the steps of a way can have details, a house can stand in
@@ -20,6 +19,13 @@
   remarks and quotes beside or below them. Each diagram is checked by the contract of its own type, with paths such as
   `data[0].diagram.data[2].value`, and is drawn as wide as it is shown. `Projector.nestedEngines` says which engine
   draws what. The request brings them along (`NestedDiagrams`), so it can be cached and stored like any other.
+
+## 0.12.0 — 2026-12-26
+
+- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
+  `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
+  draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
+  that a short wording has a full one.
 - **Documents compute before they draw.** The new optional part `prepare` of a `DiagramDocument` is a pipeline of
   Swift-Pivot that turns raw rows into the rows a diagram type needs, such as the bins of a histogram. The new module
   `DiagramPreparation` computes it with `Projector.prepare(_:)`, keeps units and additivity, and leads from every

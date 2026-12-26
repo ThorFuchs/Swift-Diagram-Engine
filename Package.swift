@@ -218,9 +218,11 @@ let package = Package(
         .testTarget(name: "DiagramProjectionTests",
                     dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
                                    .product(name: "Liquid", package: "Swift-Liquid"),
-                                   // Portable, and read only to compare how wide a message figure shows its diagrams.
+                                   // Portable. The renderer's own icons and widths, against what the projector assumes.
                                    .product(name: "CompositionCore", package: "Swift-Composition-Graphics"),
-                                   .product(name: "CompositionTemplates", package: "Swift-Composition-Graphics")],
+                                   .product(name: "CompositionTemplates", package: "Swift-Composition-Graphics"),
+                                   .product(name: "CompositionLayout", package: "Swift-Composition-Graphics",
+                                            condition: .when(platforms: apple + [.linux]))],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
                     dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",
