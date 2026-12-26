@@ -64,6 +64,26 @@ corners in the rounded look anyway. `unprobed` means that the example gives noth
 graph types are drawn by Graph Graphics with every member of their contracts
 ([Docs/GraphAdapter.md](GraphAdapter.md#types-with-a-layout-of-their-own)).
 
+## As built, 2026-12-26
+
+| | Released packages | Next candidate |
+|---|---|---|
+| Engine | this change on main `d8412d3` | this change, #101 `dd84ae71`, #102 `dd628080`, #104 `28eb04c0` and #105 `4cc9ebaf`, merged locally |
+| Catalogue | 1.5.0, 360 types | `e74cd78`, 383 types |
+| Chart Graphics | 0.7.0 | `62c9d1ba` |
+| Composition Graphics | 0.10.0 | 0.10.0 |
+| Others in both | Mermaid 0.5.0, ECharts 0.4.0, Vega-Lite 0.3.0, AntV 0.3.0, GraphViz 0.3.0, PlantUML 0.3.0, Plot 0.2.0, Temporal 0.6.1, Color Graphics 0.2.0, Typography Graphics 0.4.0, Cartography 0.7.0, Graph Graphics 0.4.0, DiagramKit 0.3.5 | the same |
+| Registry | `DiagramRuntime.standard()` | the same |
+| Linux, Swift 6.4.2 | 362 tests passed: contracts, rules, native sources and diagnostics. The renderers aren't linked there. | 410 tests passed, the same scope |
+| PDF and SVG on macOS | pending | pending |
+
+Risks that remain:
+
+- Between a catalogue release and the engine that draws it, a document with a new field is refused. That is
+  intended, and an app has to show the error.
+- `undrawn` is found by comparing sources. A renderer that takes a member and ignores it shows up only in
+  `OptionRenderingTests`, which cover the options named in this matrix except the ones that are noted.
+
 ## Repeat the evidence
 
 ```bash
