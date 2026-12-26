@@ -19,6 +19,12 @@
   - Graphs draw the `fillStyle` of the parts `node` and `group`, and take colours and border of `group` and the colour of
     `edgeLabel`.
   - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions and widgets.
+- **Graphs have a finer drawing**: tighter spacing, long names in several lines, rounded bends, groups as pale areas
+  without a border, and quiet names of groups and links.
+  - The owner of a step and the address of a network stand in a quiet second line. The address of a machine on one
+    network stands in its box instead of at the link. `GraphGraphicsSource.Node.detail` holds them; before, they were
+    part of `label`.
+  - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.6.0, Swift-Composition-Graphics from
   0.7.0, Swift-Temporal-Graphics from 0.5.0 and Swift-Graph-Graphics from 0.4.0.
 
