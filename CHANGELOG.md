@@ -45,6 +45,8 @@
     part of `label`.
   - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
 - The gallery shows a type in the drawing of our own renderer first, if there is one. Before, Swift-Plot came first.
+- `standardCapabilities` says what each engine takes from a document style and what it leaves out. For charts, maps, colours
+  and typefaces it still said that they ignore one.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
   0.9.0, Swift-Temporal-Graphics from 0.6.1, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
   Swift-Typography-Graphics from 0.4.0. Maps, calendars, compositions, colours and typefaces have the new finish of these versions.

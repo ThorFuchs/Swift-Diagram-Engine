@@ -82,9 +82,11 @@ In a diagram document, `style` takes the same two members. The command line has
 
 ## Contrast
 
-The green and the orange of the rounded light palette have a contrast of about
-2.2 to 1 on white. The classic colours have at least 3 to 1. Use the classic
-look, or labels on the marks, where the colour alone has to tell series apart.
+Four of the eight colours of the rounded light palette have less than 3 to 1 on
+white: green, orange and turquoise about 2.2, yellow 1.5. On the dark background
+all eight have at least 4.6, and the three classic colours at least 4.4 in both
+themes. Use the classic look, or labels on the marks, where the colour alone has
+to tell series apart.
 
 ## Fonts
 
