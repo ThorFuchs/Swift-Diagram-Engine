@@ -273,8 +273,9 @@ struct StandardEnginesTests {
         for language in [DiagramLanguage.echarts, .vegaLite, .graphviz, DiagramLanguage(id: "observable-plot")!] {
             var style = DiagramStyle(fontFamily: "Avenir Next", palette: ["#C2185B", "#00796B"].compactMap(DiagramColor.init(hex:)))
             // Plot takes the font of a style only together with fills; a source can name it at any time.
+            // Avenir Next has no arrow, which Plot puts into the label of an axis.
             let isPlot = language.id == "observable-plot"
-            let source = isPlot ? #"{"style": {"fontFamily": "Avenir Next"}, "marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#
+            let source = isPlot ? #"{"style": {"fontFamily": "Avenir Next"}, "y": {"label": null}, "marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#
                 : try #require(Self.samples[language])
             for fills in [[], [DiagramFill.pattern(DiagramPattern("stripes.diagonal"))]] {
                 style.fills = fills
