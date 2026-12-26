@@ -52,12 +52,13 @@ extension DiagramRegistry {
             BackendCapability(
                 language: language("widget"), displayName: "Widget markup", package: "Swift-Composition-Graphics",
                 platforms: apple, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .text,
-                limitations: ["Text is measured with bundled font metrics."]),
+                limitations: ["Text is measured with bundled font metrics, so a style's font is used only when it is Source Sans 3 or Inter."]),
             BackendCapability(
                 language: language("composition"), displayName: "Composition request",
                 package: "Swift-Composition-Graphics", platforms: apple, outputs: [.pdf, .svg],
                 supportsDarkAppearance: true, sourceFormat: .json,
                 limitations: ["Pictures come from the host; the standard registration has none.",
+                              "A style's font is used only when it is Source Sans 3 or Inter.",
                               "A table is as high as its rows; at most 24 columns and 500 rows.",
                               "A Kanban board has at most 24 columns.",
                               "An argument graphic has at most 8 points."]),

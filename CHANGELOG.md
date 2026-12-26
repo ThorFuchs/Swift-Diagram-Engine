@@ -23,8 +23,8 @@
 - **A document style reaches maps, compositions, widgets, calendars and graphs too**, with its gradients and patterns:
   - Maps draw land, water, names, borders, classes and scales in the colours of the style, and follow a theme. Before,
     they had light colours of their own in every theme. The recipes of maps write no fixed colours any more.
-  - Compositions and widgets take colours and font of any style. In the classic profile they now have the colours of
-    the theme; the rounded look stays as it was.
+  - Compositions and widgets take the colours of any style, and its font when it is Source Sans 3 or Inter. In the
+    classic profile they now have the colours of the theme; the rounded look stays as it was.
   - Graphs draw the `fillStyle` of the parts `node` and `group`, and take colours and border of `group` and the colour of
     `edgeLabel`.
   - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
