@@ -57,7 +57,7 @@
           "to": { "type": "object", "minProperties": 1, "description": "The second data point, by the values of its columns." },
           "show": { "enum": ["percent", "absolute", "both", "annualGrowth"], "default": "percent" },
           "form": { "enum": ["angled", "straight"], "default": "angled" },
-          "position": { "enum": ["above", "middle"], "default": "above", "description": "Above the marks, or from middle to middle." }
+          "position": { "enum": ["above", "middle"], "description": "Above the marks, the default, or from middle to middle, the default and only choice between pieces of stacks." }
         }
       }, {
         "type": "object",

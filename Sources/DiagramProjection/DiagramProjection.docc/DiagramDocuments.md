@@ -96,7 +96,8 @@ change between them. Name both by the values of their columns:
 - `show`: `percent`, `absolute`, `both` or `annualGrowth`. The number is calculated from the
   data and never written in the document.
 - `form`: `angled` for right angles, `straight` for a direct line.
-- `position`: `above` the marks, or from `middle` to middle.
+- `position`: `above` the marks, or from `middle` to middle. Between pieces of stacks only `middle` works, and it is the
+  default there.
 
 A line stands at a mean, a median or a number of yours, across the whole plot:
 
