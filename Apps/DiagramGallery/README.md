@@ -231,7 +231,7 @@ A new example also needs a row in `catalog/examples/example-types.tsv` at the
 repository's root, which names the diagram type it shows.
 
 `python3 Scripts/check-examples.py` checks the copies without building;
-`swift test` draws every example through the engine.
+`swift test --no-parallel` draws every example through the engine.
 
 ## License
 

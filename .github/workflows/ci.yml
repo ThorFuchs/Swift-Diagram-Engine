@@ -220,7 +220,8 @@ jobs:
           swift package edit Swift-Diagram-Catalog --path "$RUNNER_TEMP/Swift-Diagram-Catalog"
       - run: swift build
       - name: Draw every example and every projection through the engine
-        run: swift test
+        # One suite at a time: all of them draw on the main actor, and waiting there counts towards a render's 60 s limit.
+        run: swift test --no-parallel
         timeout-minutes: 40
         env:
           DIAGRAM_GALLERY_DRAWINGS: ${{ runner.temp }}/drawings

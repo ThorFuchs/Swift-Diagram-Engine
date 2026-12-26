@@ -117,6 +117,21 @@ private let shared = Result { try Projector.bundled(profile: .v1) }
         }
     }
 
+    /// The same for charts. A theme of the package is always named, so its style isn't applied on top of itself.
+    @Test func ownTokensReachChartsAsDocumentStyle() throws {
+        let bundled = try Projector.bundled()
+        let own = Projector(catalog: bundled.catalog, recipes: bundled.recipes, resolver: bundled.resolver, bindings: bundled.bindings)
+        let request = DiagramRequest(language: DiagramLanguage(id: "swift-charts")!, source: #"{"selector": "x"}"#)
+        for theme in [[:], ["theme": "editorial"], ["theme": "midnight"]] {
+            let themed = try own.themedRequest(request, theme: theme)
+            #expect(themed.source == request.source)
+            #expect(themed.style == (try DiagramStyle(roles: own.roles(theme: theme))))
+            let named = try json(bundled.themedRequest(request, theme: theme).source)
+            #expect(named["theme"] as? String == theme["theme"] ?? "standard")
+            #expect(named["profile"] as? String == "diagram-rounded-v1")
+        }
+    }
+
     /// The classic profile keeps the calendar themes of the same name; the rounded one has its own.
     @Test func temporalDrawsRoundedInTheRoundedProfile() throws {
         let request = DiagramRequest(language: DiagramLanguage(id: "temporal")!, source: #"{"profile": "calendar.month-grid", "period": "2026-12"}"#)
