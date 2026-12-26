@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog show what a statement rests on:
+- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
   `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
   draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
   that a short wording has a full one.
@@ -31,7 +31,7 @@
     part of `label`.
   - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
-  0.8.0, Swift-Temporal-Graphics from 0.6.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
+  0.9.0, Swift-Temporal-Graphics from 0.6.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
   Swift-Typography-Graphics from 0.4.0. Maps, calendars, compositions, colours and typefaces have the new finish of these versions.
 
 ## 0.11.0 — 2026-12-25

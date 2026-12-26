@@ -88,7 +88,7 @@ let package = Package(
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // The contracts of the diagram types. They are written there and nowhere else.
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", revision: "b1a6f761f4ae2d0d9791891b1c091b533f3eb4eb"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // 0.3.5 is the first version with `DiagramStyle.fills` and `marks`.
@@ -105,7 +105,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
         // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
         // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", revision: "f44550a83015d3da4411915a86987a92713522bb"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.9.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
