@@ -8720,6 +8720,18 @@
    "type": "trees/cause-effect/ishikawa-cause-effect"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/cause-effect/bow-tie"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/cause-effect/fault-tree"
+  },
+  {
    "engine": "graphviz",
    "examples": 3,
    "route": "recipe",
@@ -8910,6 +8922,18 @@
    "examples": 1,
    "route": "recipe",
    "type": "trees/tree/tidy-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/tree/decision-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/tree/family-tree"
   },
   {
    "engine": "plantuml",
@@ -9194,6 +9218,48 @@
    "type": "graphs/network/weighted-adjacency-matrix"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/bipartite-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/bundled-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/causal-loop"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/concept-map"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/neural-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/ring-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/valued-network"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
@@ -9372,6 +9438,12 @@
    "examples": 0,
    "route": "recipe",
    "type": "graphs/workflow/process-cycle"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/data-lineage"
   },
   {
    "engine": "plot",

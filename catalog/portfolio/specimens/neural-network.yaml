@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: neural-network
+group: graphs
+family: network
+name: Neural network
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: finite-order
+  normalizedWire: List<Record<layer, nodes, label?>>
+  requiredRoles:
+  - layer
+  - nodes
+  reason: Layers in order with their number of nodes; all links follow from them.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: neural-network
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

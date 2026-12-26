@@ -180,3 +180,27 @@ extensions:
     - argument-steps
     qualification: What a statement rests on, as roles and relations. The arrangement is only a preference.
     origin: portfolio-2026-12
+- model: trees
+  families:
+  - id: cause-effect
+    profiles:
+    - bow-tie
+    - fault-tree
+  - id: tree
+    profiles:
+    - decision-tree
+    - family-tree
+- model: graphs
+  families:
+  - id: network
+    profiles:
+    - bipartite-network
+    - bundled-network
+    - causal-loop
+    - concept-map
+    - neural-network
+    - ring-network
+    - valued-network
+  - id: workflow
+    profiles:
+    - data-lineage

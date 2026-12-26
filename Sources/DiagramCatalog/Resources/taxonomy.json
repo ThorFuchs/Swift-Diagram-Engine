@@ -3589,6 +3589,42 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/bow-tie.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "bow-tie",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "There is at least one threat and one consequence. A path has each barrier once. A path without barriers has one row without a barrier.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "side + path + barrier; event and hazard in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/fault-tree.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "fault-tree",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each node appears once. Exactly one row has no parent. Every parent is a node of the rows, and no node is below itself. An event has a gate if and only if it has causes. Only events without causes have a probability, and either all of them or none.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "node + parent + gate + label + probability",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Root effect, parent/child relation; causal claims not established by drawing."
@@ -3862,6 +3898,42 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/decision-tree.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "decision-tree",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each node appears once. Exactly one row has no parent. Every parent is a node of the rows, and no node is below itself. Only results have no branches below them. Every branch after a chance has a probability, and these add up to 1. Every result has a value.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "node + kind + parent + branch + probability + value",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/family-tree.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "family-tree",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each person appears once. Every parent and every partner is a person of the rows. Nobody is their own ancestor, or the partner of an ancestor or of themselves. Each partnership appears once, either way round.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "person + label + detail + parents; partnerships in the context",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }
@@ -4412,6 +4484,132 @@
        "supplementalCaseCount": 0
       },
       {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/bipartite-network.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "bipartite-network",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each link appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "left + right + weight; the kinds of things in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/bundled-network.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "bundled-network",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each link appears once. nodes lists each node once, and every end of a link. No group is inside itself.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "source + target; nodes with groups in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/causal-loop.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "causal-loop",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each pair of cause and effect appears once in one direction. The nodes of a loop follow each other along links, and the last one leads back to the first.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "source + target + effect; loops in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/concept-map.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "concept-map",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each statement appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "source + label + target",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/neural-network.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "neural-network",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "There are at least two layers. Each layer appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "layer + nodes + label",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/ring-network.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "ring-network",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each link appears once. nodes lists each node once, and every end of a link. The limits of the rings fall from the inside to the outside, and the last one lies at or below the smallest value.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "source + target; nodes with values and rings with limits in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/valued-network.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "valued-network",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each link appears once; without a direction, it is the same link either way round. nodes lists each node once, and every end of a link. Either all nodes have a value or none, and either all links have a weight or none.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "source + target + weight; nodes with values and groups in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
        "candidateEngines": [],
        "contract": "catalog/specimens/graphs/network/prepared-directed-network.yaml",
        "contractMaturity": "documented-reference-not-admitted",
@@ -4713,6 +4911,24 @@
        "requiredChecks": "Exactly one record per step. stepOrder lists exactly the steps of the rows.",
        "runtimeAdmission": "recipe",
        "semanticInput": "step + transition",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "graph-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/data-lineage.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "data-lineage",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "A data set has each column once. Links name data sets and columns of the rows. Each link appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "dataset + column; links in the context",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }

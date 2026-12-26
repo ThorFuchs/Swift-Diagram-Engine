@@ -59,11 +59,11 @@ Every other optional member of every type on every engine is in the evidence:
 lose nothing: the `regions` of a tile map are only checked, and a plain box of Mermaid has round
 corners in the rounded look anyway. `unprobed` means that the example gives nothing to vary.
 
-23 types of the next candidate have no route yet, and naming one is an error: `composition.message-figure`,
+11 types of the next candidate have no route yet, and naming one is an error: `composition.message-figure`,
 `choice-grid`, `driver-tree`, `lane-roadmap`, `linked-statements`, `portfolio-map`, `question-tree`,
-`reasons-and-conclusion`, `shifts`, `statement-matrix`, `steps-and-support`, `bipartite-network`,
-`bundled-network`, `causal-loop`, `concept-map`, `neural-network`, `ring-network`, `valued-network`,
-`data-lineage`, `bow-tie`, `fault-tree`, `decision-tree` and `family-tree`.
+`reasons-and-conclusion`, `shifts`, `statement-matrix` and `steps-and-support`. The twelve new
+graph types are drawn by Graph Graphics with every member of their contracts
+([Docs/GraphAdapter.md](GraphAdapter.md#types-with-a-layout-of-their-own)).
 
 ## As built, 2026-12-26
 

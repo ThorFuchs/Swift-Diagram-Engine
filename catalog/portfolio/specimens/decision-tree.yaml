@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: decision-tree
+group: trees
+family: tree
+name: Decision tree
+input:
+  sourceShape: Tree (nodes with their parents)
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: trees
+  domainPolicy: finite-order
+  normalizedWire: List<Record<node, kind, parent?, branch?, probability?, value?>>
+  requiredRoles:
+  - node
+  - kind
+  reason: Decisions, chances and results with the branch that leads to each.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: decision-tree
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.
