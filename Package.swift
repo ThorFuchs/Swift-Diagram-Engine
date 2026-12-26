@@ -23,6 +23,9 @@ import PackageDescription
 // - `DiagramProjection` projects a catalogue specimen onto an engine's native
 //   source with a Liquid recipe (Swift-Liquid) and returns the
 //   `DiagramRequest` that `DiagramEngines` renders. It links no engine.
+// - `DiagramPreparation` computes the `prepare` part of a document with
+//   Swift-Pivot, so that raw rows become the rows a diagram type needs. Only
+//   this module links Swift-Pivot; documents without that part don't need it.
 // - `DiagramRuntime` puts a registry behind one render path: shared work for
 //   equal requests, a bounded artwork cache, cancellation per subscriber,
 //   rejection of obsolete results and typed diagnostics that keep the
@@ -75,6 +78,7 @@ let package = Package(
         .library(name: "DiagramEngines", targets: ["DiagramEngines"]),
         .library(name: "DiagramCatalog", targets: ["DiagramCatalog"]),
         .library(name: "DiagramProjection", targets: ["DiagramProjection"]),
+        .library(name: "DiagramPreparation", targets: ["DiagramPreparation"]),
         .library(name: "DiagramRuntime", targets: ["DiagramRuntime"]),
         .library(name: "DiagramViews", targets: ["DiagramViews"]),
         .executable(name: "diagram-engine", targets: ["DiagramEngineCLI"]),
@@ -91,6 +95,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
+        // The arithmetic of `DiagramPreparation`. 1.0 is the first version with pipelines.
+        .package(url: "https://github.com/ThorFuchs/Swift-Pivot.git", from: "1.0.0"),
         // 0.3.5 is the first version with `DiagramStyle.fills` and `marks`.
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
@@ -178,11 +184,20 @@ let package = Package(
             ],
             resources: [.copy("Resources")]
         ),
+        .target(
+            name: "DiagramPreparation",
+            dependencies: [
+                "DiagramCatalog", "DiagramProjection",
+                .product(name: "JSON", package: "Swift-JSON"),
+                .product(name: "Pivot", package: "Swift-Pivot"),
+                .product(name: "PivotStatistics", package: "Swift-Pivot"),
+            ]
+        ),
         .target(name: "DiagramRuntime", dependencies: ["Diagrams"]),
         .target(name: "DiagramViews", dependencies: ["DiagramRuntime"]),
         .executableTarget(
             name: "DiagramEngineCLI",
-            dependencies: ["DiagramRuntime", "DiagramEngines", "DiagramProjection", "DiagramCatalog"]
+            dependencies: ["DiagramRuntime", "DiagramEngines", "DiagramPreparation", "DiagramProjection", "DiagramCatalog"]
         ),
         .testTarget(name: "DiagramsTests", dependencies: ["Diagrams"]),
         .testTarget(name: "DiagramRuntimeTests", dependencies: ["DiagramRuntime"]),
@@ -202,6 +217,9 @@ let package = Package(
                     dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
                                    .product(name: "Liquid", package: "Swift-Liquid")],
                     resources: [.copy("Fixtures")]),
+        .testTarget(name: "DiagramPreparationTests",
+                    dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog",
+                                   .product(name: "JSON", package: "Swift-JSON")]),
     ],
     swiftLanguageModes: [.v6]
 )

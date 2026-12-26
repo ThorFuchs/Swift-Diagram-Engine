@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Documents compute before they draw.** The new optional part `prepare` of a `DiagramDocument` is a pipeline of
+  Swift-Pivot that turns raw rows into the rows a diagram type needs, such as the bins of a histogram. The new module
+  `DiagramPreparation` computes it with `Projector.prepare(_:)`, keeps units and additivity, and leads from every
+  drawn row back to its source rows. Other modules don't link Swift-Pivot. `diagram-engine project` does so
+  by itself.
 - **Second forms** of four types, as parameters of Swift-Diagram-Catalog 1.3 and drawn by Swift-Chart-Graphics 0.6:
   `orientation` for grouped columns and numeric lines, `mark` for overlapping histograms and `mirrored` for
   period columns. Grouped columns run horizontally in Vega-Lite, ECharts and Observable Plot too.

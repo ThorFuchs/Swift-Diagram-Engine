@@ -4,9 +4,10 @@ import JSON
 
 /// One diagram as a portable, versioned JSON document that names no engine.
 ///
-/// The four parts answer four questions, and none repeats another:
+/// Each part answers one question, and none repeats another:
 ///
 /// - ``source``: what the data is. Columns, dimensions, measures, units, rows.
+/// - ``prepare``: what is computed from it first. Counts, sums, bins, shares.
 /// - ``projection``: what is shown. The diagram type, which column fills which
 ///   role, and the options that change what is computed or selected.
 /// - ``presentation``: how the drawing is laid out. Size, legend, grid.
@@ -41,6 +42,14 @@ public struct DiagramDocument: Hashable, Sendable {
     public static let version = 1
 
     public var source: Source
+    /// What is computed from the source before it is shown: a pipeline of
+    /// Swift-Pivot, `{"version": 1, "steps": [{"pivot": {…}}]}`. `nil`: the
+    /// rows are drawn as they are.
+    ///
+    /// This module carries the pipeline and doesn't read it;
+    /// `Projector.prepare(_:)` of the module `DiagramPreparation` computes
+    /// it. The roles then name the computed columns.
+    public var prepare: JSON?
     public var projection: View
     /// Layout settings by their document name, such as `legend`; the diagram
     /// type's catalogue entry lists them (`Specimen.Parameters.presentation`).
@@ -49,8 +58,10 @@ public struct DiagramDocument: Hashable, Sendable {
     /// `["theme": "midnight"]`.
     public var style: [String: String]
 
-    public init(source: Source, projection: View, presentation: [String: JSON] = [:], style: [String: String] = [:]) {
+    public init(source: Source, prepare: JSON? = nil, projection: View, presentation: [String: JSON] = [:],
+                style: [String: String] = [:]) {
         self.source = source
+        self.prepare = prepare
         self.projection = projection
         self.presentation = presentation
         self.style = style
@@ -186,8 +197,9 @@ extension DiagramDocument {
             var members: [JSONMember] = [
                 JSONMember("version", value: try JSON.parse(String(Self.version))),
                 JSONMember("source", value: try Self.object(source, first: ["name", "columns", "context"])),
-                JSONMember("projection", value: try Self.object(projection, first: ["type", "roles"])),
             ]
+            if let prepare { members.append(JSONMember("prepare", value: prepare)) }
+            members.append(JSONMember("projection", value: try Self.object(projection, first: ["type", "roles"])))
             if !presentation.isEmpty { members.append(JSONMember("presentation", value: try Self.object(presentation))) }
             if !style.isEmpty { members.append(JSONMember("style", value: try Self.object(style.mapValues(JSON.string)))) }
             return .object(try JSONObject(members: members))
@@ -251,7 +263,7 @@ private struct DocumentReader {
     }
 
     mutating func document(_ json: JSON) -> DiagramDocument? {
-        guard let root = members(json, at: "", allowed: ["version", "source", "projection", "presentation", "style"]) else { return nil }
+        guard let root = members(json, at: "", allowed: ["version", "source", "prepare", "projection", "presentation", "style"]) else { return nil }
         guard root["version"]?.intValue == DiagramDocument.version else {
             // Another version may mean something else by the same members.
             findings = []
@@ -260,11 +272,15 @@ private struct DocumentReader {
             return nil
         }
         let source = source(root["source"])
+        let prepare = root["prepare"]
+        if let prepare, prepare.objectValue == nil {
+            report("prepare", "The preparation has to be an object.", "Write { \"version\": 1, \"steps\": [ … ] }.")
+        }
         let view = view(root["projection"])
         let presentation = members(root["presentation"], at: "presentation")
         let style = strings(root["style"], at: "style")
         guard let source, let view, let presentation else { return nil }
-        return DiagramDocument(source: source, projection: view, presentation: presentation, style: style)
+        return DiagramDocument(source: source, prepare: prepare, projection: view, presentation: presentation, style: style)
     }
 
     private mutating func source(_ json: JSON?) -> DiagramDocument.Source? {
