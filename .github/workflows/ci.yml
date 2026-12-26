@@ -34,13 +34,15 @@ defaults:
     shell: bash
 
 concurrency:
-  # A newer commit of a pull request replaces the older run. On main a running check finishes,
-  # and of the waiting ones only the newest stays, so merges don't queue up on the Mac runners.
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Replace stale PR commits. Keep manual qualifications independent.
+  # For pushes to main keep the active run and the latest pending push.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   apple:
+    needs: [linux, catalog, gallery-examples]
+    if: needs.linux.outputs.prose != 'true'
     name: Apple platforms / Xcode 27.2
     runs-on: xcode-27
     timeout-minutes: 90
@@ -142,13 +144,29 @@ jobs:
           path: evidence-out
 
   linux:
+    outputs:
+      prose: ${{ steps.scope.outputs.prose }}
     name: Linux / Swift 6.4.2 (core, catalogue, projection, runtime)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Identify prose-only pull requests
+        id: scope
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Compare the merge tree with its base. Missing history or a diff error keeps Apple enabled.
+          if [[ "$(git rev-parse --verify HEAD^1)" == "$BASE" ]] &&
+             git diff --quiet --no-renames "$BASE" HEAD -- . \
+               ':(top,exclude,glob)CHANGELOG.md' ':(top,exclude,glob)Docs/*.md'; then
+            echo "prose=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install Swift 6.4.2
         run: |
           curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
@@ -199,6 +217,8 @@ jobs:
           done
 
   gallery:
+    needs: [linux, catalog, gallery-examples]
+    if: needs.linux.outputs.prose != 'true'
     name: Gallery app / macOS 27
     runs-on: xcode-27
     timeout-minutes: 75
@@ -254,3 +274,20 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 Apps/DiagramGallery/Scripts/check-examples.py
+
+  qualification:
+    name: Engine and gallery qualification
+    needs: [linux, catalog, gallery-examples, apple, gallery]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every applicable check
+        env:
+          PASSED: >-
+            ${{ needs.linux.result == 'success' &&
+                needs.catalog.result == 'success' &&
+                needs.gallery-examples.result == 'success' &&
+                needs.apple.result == (needs.linux.outputs.prose == 'true' && 'skipped' || 'success') &&
+                needs.gallery.result == (needs.linux.outputs.prose == 'true' && 'skipped' || 'success') }}
+        run: test "$PASSED" = true
