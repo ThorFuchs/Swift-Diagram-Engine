@@ -247,7 +247,8 @@ struct StandardEnginesTests {
             let request = DiagramRequest(language: language, source: try #require(Self.samples[language]), style: style)
             let svg = try #require(try await registry.render(request).svg).lowercased()
             #expect(svg.contains("#fff4d6"), "\(language.id): the background")
-            #expect(svg.contains("#3b0a45"), "\(language.id): the ink")
+            // The sample map has no names. What it has is its country, in the first colour.
+            #expect(svg.contains(language.id == "map" ? "#c2185b" : "#3b0a45"), "\(language.id): the ink")
         }
     }
     #endif
