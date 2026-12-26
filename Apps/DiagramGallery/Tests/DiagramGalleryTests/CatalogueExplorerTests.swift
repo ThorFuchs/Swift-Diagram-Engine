@@ -43,7 +43,8 @@ import Testing
     @Test func searchReadsTheCards() async throws {
         let histogram = "sample-populations/histogram/sample-frequency-histogram"
         await model.loadKnowledge()
-        let card = try #require(try model.knowledge?.card(#require(model.types.type(histogram))))
+        let type = try #require(model.types.type(histogram))
+        let card = try #require(model.knowledge?.card(type))
         let answer = try #require(card.answers.first)
         let words = answer.split { !$0.isLetter && !$0.isNumber && $0 != "-" }.reversed().joined(separator: " ")
         #expect(model.types.search(words, knowledge: model.knowledge).contains { $0.id == histogram })

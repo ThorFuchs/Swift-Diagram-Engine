@@ -54,7 +54,10 @@ def write(path, text):
 def run(command, cwd=None, status=0):
     result = subprocess.run(command, cwd=cwd, capture_output=True, text=True, encoding='utf-8')
     if status is not None and result.returncode != status:
+        # A compiler prints its whole command line after an error, so the end alone may not show it.
+        errors = [line for line in (result.stdout + result.stderr).splitlines() if ': error: ' in line]
         raise InputError(f'{" ".join(command)}\nexit status {result.returncode}, expected {status}\n'
+                         f'{"".join(line[:500] + chr(10) for line in dict.fromkeys(errors[:40]))}'
                          f'{result.stdout[-6000:]}{result.stderr[-6000:]}')
     return result
 

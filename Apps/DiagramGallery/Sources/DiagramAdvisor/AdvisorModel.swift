@@ -6,7 +6,7 @@ public protocol AdvisorModel: Sendable {
     /// The name to show, such as "Private Cloud Compute".
     var name: String { get }
     /// How many tokens instructions, prompt, reasoning and answer may have together.
-    var contextSize: Int { get }
+    var contextSize: Int { get async throws }
 
     /// Picks at most `limit` ids from the list in the prompt, the best first.
     func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String]

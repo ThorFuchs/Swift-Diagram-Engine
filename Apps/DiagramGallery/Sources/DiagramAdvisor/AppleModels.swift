@@ -109,7 +109,12 @@ private struct CloudAdvisorModel: AdvisorModel {
     let model: PrivateCloudComputeLanguageModel
 
     var name: String { AppleModel.privateCloudCompute.title }
-    var contextSize: Int { model.contextSize }
+    /// Asks the server, so it fails without a network connection.
+    var contextSize: Int {
+        get async throws {
+            do { return try await model.contextSize } catch { throw advisorError(error) }
+        }
+    }
 
     /// Little reasoning, because the catalogue fills most of the context.
     func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String] {
@@ -122,7 +127,7 @@ private struct CloudAdvisorModel: AdvisorModel {
 
     private func answer<Content: Generable & Sendable>(_ prompt: AdvisorPrompt, as type: Content.Type,
                                                        reasoning: ContextOptions.ReasoningLevel) async throws -> Content {
-        let session = LanguageModelSession(model: model) { Instructions(prompt.instructions) }
+        let session = LanguageModelSession(model: model, instructions: prompt.instructions)
         do {
             return try await session.respond(to: Prompt(prompt.text), generating: type,
                                              contextOptions: ContextOptions(includeSchemaInPrompt: true, reasoningLevel: reasoning)).content
@@ -145,7 +150,7 @@ private struct DeviceAdvisorModel: AdvisorModel {
     }
 
     private func answer<Content: Generable & Sendable>(_ prompt: AdvisorPrompt, as type: Content.Type) async throws -> Content {
-        let session = LanguageModelSession(model: SystemLanguageModel.default) { Instructions(prompt.instructions) }
+        let session = LanguageModelSession(model: SystemLanguageModel.default, instructions: prompt.instructions)
         do {
             return try await session.respond(to: Prompt(prompt.text), generating: type).content
         } catch {

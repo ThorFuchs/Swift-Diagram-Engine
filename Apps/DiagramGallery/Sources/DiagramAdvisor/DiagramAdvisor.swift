@@ -41,7 +41,7 @@ public struct DiagramAdvisor: Sendable {
     public func advise(on request: String, with model: some AdvisorModel,
                        report: @Sendable (Step) async -> Void = { _ in }) async throws -> Advice {
         // Of the context a quarter is left for the answer, its schema and reasoning.
-        var budget = model.contextSize * 3 / 4
+        var budget = try await model.contextSize * 3 / 4
         while true {
             do {
                 return try await advise(on: request, with: model, budget: budget, report: report)

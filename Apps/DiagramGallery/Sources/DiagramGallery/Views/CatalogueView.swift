@@ -50,7 +50,8 @@ struct CatalogueFilters: View {
     }
 
     /// Choosing a filter goes back from an opened type to the list it changes.
-    private func isOn<Value: Equatable>(_ path: WritableKeyPath<CatalogueFilter, Value?>, _ value: Value) -> Binding<Bool> {
+    private func isOn<Value: Equatable & Sendable>(_ path: WritableKeyPath<CatalogueFilter, Value?> & Sendable,
+                                                    _ value: Value) -> Binding<Bool> {
         Binding(get: { model.filter[keyPath: path] == value }, set: { on in
             withAnimation(.smooth) {
                 model.filter[keyPath: path] = on ? value : nil

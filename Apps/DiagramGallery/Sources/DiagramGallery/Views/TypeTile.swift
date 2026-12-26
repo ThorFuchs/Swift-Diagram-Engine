@@ -12,7 +12,7 @@ struct TypeDrawing: View {
     }
 
     var body: some View {
-        let key = key
+        let key = self.key
         let paper = model.projections.look(key.theme, isClassic: key.isClassic)?.background ?? .white
         ZStack {
             RoundedRectangle(cornerRadius: 12).fill(paper)
