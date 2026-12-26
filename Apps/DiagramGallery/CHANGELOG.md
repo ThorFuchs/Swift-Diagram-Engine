@@ -16,6 +16,9 @@
   recommends up to three types with reasons. It reads the catalogue itself: a
   summary of all types, then the full cards of a longlist. It takes Private Cloud
   Compute where the app has Apple's entitlement, or else the model on this Mac.
+- The Xcode app takes its team and Apple's entitlement from a local file that Git
+  ignores, and may open outgoing connections, without which WebKit doesn't start in
+  the sandbox and Mermaid drew nothing.
 - Themes draw in the rounded look. *Rounded* or *Classic* next to the theme
   switches all engines, on the pages, in the menu and for your own data.
 - A second entrance: the switch at the top of the sidebar chooses between the
