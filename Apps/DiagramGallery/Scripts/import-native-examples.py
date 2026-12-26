@@ -43,7 +43,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "Sources/DiagramGallery/Resources/Examples"
 SOURCES = {
-    "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.7.0"},
+    "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.8.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.2.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.7.0"},
     "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "0.6.0"},

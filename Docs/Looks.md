@@ -64,6 +64,8 @@ In a diagram document, `style` takes the same two members. The command line has
   linked for macOS and iOS only.
 - Graphs take the gradient or pattern of a part, `fillStyle` of `node` and
   `group`. Where a word would be harder to read on it, the plain colour stays.
+  In the rounded look groups are pale areas without a border, and the names of groups and links are quiet.
+  Long names break into lines. A process without a `direction` runs the way that fits a page.
 - Maps take the colours of the document style: land, water, borders, names,
   political classes and the scales of data. The `fills` of its palette lie on
   classes and named areas, never on a colour that stands for a number. A theme,
