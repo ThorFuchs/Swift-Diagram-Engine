@@ -8,8 +8,8 @@ public protocol AdvisorModel: Sendable {
     /// How many tokens instructions, prompt, reasoning and answer may have together.
     var contextSize: Int { get async throws }
 
-    /// Picks at most `limit` ids from the list in the prompt, the best first.
-    func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String]
+    /// Picks ids from the list in the prompt, the best first and as many as `count` allows.
+    func choose(_ prompt: AdvisorPrompt, count: ClosedRange<Int>) async throws -> [String]
     /// Compares the cards in the prompt and recommends up to three.
     func recommend(_ prompt: AdvisorPrompt) async throws -> AdvisorAnswer
 }
@@ -18,10 +18,13 @@ public protocol AdvisorModel: Sendable {
 public struct AdvisorPrompt: Hashable, Sendable {
     public var instructions: String
     public var text: String
+    /// The ids the text offers to choose from. A model that can be held to a list gives no other.
+    public var ids: [String]
 
-    public init(instructions: String, text: String) {
+    public init(instructions: String, text: String, ids: [String] = []) {
         self.instructions = instructions
         self.text = text
+        self.ids = ids
     }
 
     public var tokens: Int { Self.tokens(instructions) + Self.tokens(text) }

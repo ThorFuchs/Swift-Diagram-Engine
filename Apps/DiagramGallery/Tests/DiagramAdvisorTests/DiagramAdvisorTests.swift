@@ -25,8 +25,9 @@ private final class ScriptedModel: AdvisorModel {
         self.realSize = realSize
     }
 
-    func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String] {
+    func choose(_ prompt: AdvisorPrompt, count: ClosedRange<Int>) async throws -> [String] {
         try record(prompt)
+        #expect(count.upperBound <= prompt.ids.count && prompt.ids.allSatisfy { prompt.text.contains("\"\($0)\":") })
         return wanted.filter { prompt.text.contains("\"\($0)\":") }
     }
 
@@ -76,10 +77,10 @@ private func choice(_ id: String) -> AdvisorAnswer.Choice {
         #expect(steps.withLock { $0.count } == 2)
     }
 
-    /// The models on the device have 4K or 8K: families first, and nothing beyond the context.
-    @Test(arguments: [4096, 8192]) func aSmallContextGoesThroughTheFamilies(size: Int) async throws {
+    /// The models on the device have 4K or 8K: the question first, and nothing beyond the context.
+    @Test(arguments: [4096, 8192]) func aSmallContextStartsWithTheQuestion(size: Int) async throws {
         let model = ScriptedModel(contextSize: size,
-                                  wanted: ["sample-populations/histogram", "keyed-measures/bar", "sample-frequency-histogram", "vertical-category-column"],
+                                  wanted: ["distribution", "amount", "sample-frequency-histogram", "vertical-category-column"],
                                   answer: AdvisorAnswer(choices: [choice("sample-frequency-histogram")]))
         let advice = try await advisor.advise(on: "How long do our deliveries take?", with: model)
         #expect(advice.choices.map(\.type) == [histogram])
@@ -87,12 +88,12 @@ private func choice(_ id: String) -> AdvisorAnswer.Choice {
         let prompts = model.prompts.withLock { $0 }
         #expect(prompts.allSatisfy { $0.tokens <= size * 3 / 4 })
         #expect(prompts.count <= 8, "\(prompts.count) calls")
-        #expect(prompts[0].text.contains("sample-populations/histogram"))
+        #expect(prompts[0].text.contains("\"distribution\":"))
     }
 
     /// The estimate can be too low; the advisor then sends less at a time.
     @Test func aRefusedLengthIsSplit() async throws {
-        let model = ScriptedModel(contextSize: 32768, wanted: ["sample-populations/histogram", "sample-frequency-histogram"],
+        let model = ScriptedModel(contextSize: 32768, wanted: ["distribution", "sample-frequency-histogram"],
                                   answer: AdvisorAnswer(choices: [choice("sample-frequency-histogram")]), realSize: 14000)
         let advice = try await advisor.advise(on: "Delivery times", with: model)
         #expect(advice.choices.map(\.type) == [histogram])
@@ -135,8 +136,10 @@ private func choice(_ id: String) -> AdvisorAnswer.Choice {
     @Test func theDigestIsJSON() throws {
         let digest = CatalogueDigest(catalogue)
         #expect(try JSON.parse(digest.overview(of: catalogue.types)).objectValue != nil)
-        #expect(try JSON.parse(digest.overview(of: digest.families)).objectValue != nil)
-        #expect(digest.families.flatMap(\.types) == catalogue.types)
+        #expect(try JSON.parse(digest.overview(of: digest.topics)).objectValue != nil)
+        for topic in digest.topics { #expect(try JSON.parse(digest.overview(of: topic.types)).objectValue != nil, "\(topic.id)") }
+        #expect(Set(digest.topics.flatMap(\.types)) == Set(catalogue.types))
+        #expect(Set(digest.topics.map(\.id)).count == digest.topics.count)
         for type in catalogue.types {
             let card = try JSON.parse(digest.card(type)).objectValue
             #expect(card?["reading"] != nil && card?["notFor"] != nil, "\(type)")
@@ -150,6 +153,6 @@ private func choice(_ id: String) -> AdvisorAnswer.Choice {
         #expect(prompt.tokens <= 32768 * 3 / 4, "\(prompt.tokens) tokens")
         let cards = catalogue.types.map(digest.card).sorted { $0.utf8.count > $1.utf8.count }
         #expect(DiagramAdvisor.compare("x", Array(cards.prefix(DiagramAdvisor.longlist))).tokens <= 32768 * 3 / 4)
-        print("overview \(prompt.tokens) tokens, families \(DiagramAdvisor.chooseFamilies("x", digest.overview(of: digest.families)).tokens), largest card \(AdvisorPrompt.tokens(cards[0]))")
+        print("overview \(prompt.tokens) tokens, topics \(DiagramAdvisor.chooseTopics("x", digest.overview(of: digest.topics)).tokens), largest card \(AdvisorPrompt.tokens(cards[0]))")
     }
 }

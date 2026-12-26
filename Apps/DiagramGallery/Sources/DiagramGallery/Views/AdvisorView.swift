@@ -159,7 +159,7 @@ struct AdvisorDetail: View {
     static func text(_ step: DiagramAdvisor.Step?) -> String {
         switch step {
         case nil: "Starting…"
-        case .families(let count): "Looking through \(count) families…"
+        case .topics: "Reading your question…"
         case .longlist(let count): "Choosing among \(count) diagram types…"
         case .comparing(let types): "Reading the cards of \(types.count) types…"
         }

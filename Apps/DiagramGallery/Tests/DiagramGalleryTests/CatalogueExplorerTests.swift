@@ -108,7 +108,7 @@ private struct FixedModel: AdvisorModel {
     let contextSize = 32768
     let result: Result<String, AdvisorError>
 
-    func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String] { [try result.get()] }
+    func choose(_ prompt: AdvisorPrompt, count: ClosedRange<Int>) async throws -> [String] { [try result.get()] }
     func recommend(_ prompt: AdvisorPrompt) async throws -> AdvisorAnswer {
         AdvisorAnswer(choices: [.init(id: try result.get(), reason: "It fits.", data: "", caution: "")])
     }
@@ -168,6 +168,10 @@ private struct FixedModel: AdvisorModel {
         ("Who reports to whom in our company?", ["tree", "org"]),
         ("Wie viele Kunden wechseln von welchem Tarif in welchen?", ["sankey", "chord", "alluvial", "flow", "matrix"]),
         ("Which tasks overlap in our project plan?", ["gantt", "timeline"]),
+        ("Which of our shops sold the most last month?", ["bar", "column", "dot", "lollipop"]),
+        ("Is there a connection between advertising spend and sales?", ["scatter", "bubble", "regression", "correlation"]),
+        ("Wie hoch ist die Arbeitslosigkeit in den einzelnen Bundesländern?", ["choropleth", "map", "cartogram", "bar"]),
+        ("Which steps does a refund go through, and who does each?", ["swimlane", "flowchart", "process", "activity", "sequence"]),
     ])
     func aRealModelFindsAGoodType(_ question: String, _ good: [String]) async throws {
         let model = try #require([AppleModel.privateCloudCompute, .onDevice].lazy.compactMap(\.advisorModel).first)

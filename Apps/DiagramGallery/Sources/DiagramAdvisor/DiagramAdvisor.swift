@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramProfiles
+#if canImport(NaturalLanguage)
+import Foundation
+import NaturalLanguage
+#endif
 
 /// Finds the diagram types that suit a request in plain words.
 ///
@@ -10,14 +14,15 @@ import DiagramProfiles
 /// 2. It reads the full cards of those and recommends up to three.
 ///
 /// The summary of all types takes about 22,000 tokens. A model with a smaller
-/// context first picks families, and reads their types in as many parts as it needs.
+/// context first picks what the person wants to show, such as a share or a flow,
+/// and reads the types for that in as many parts as it needs.
 /// What a model names is looked up in the catalogue, so advice never contains
 /// a type that doesn't exist.
 public struct DiagramAdvisor: Sendable {
     /// Where the advisor is.
     public enum Step: Hashable, Sendable {
-        /// Choosing among families, for a model with a small context.
-        case families(Int)
+        /// Choosing what the request is about, for a model with a small context.
+        case topics(Int)
         /// Choosing among this many types.
         case longlist(Int)
         /// Reading the cards of these types.
@@ -26,7 +31,11 @@ public struct DiagramAdvisor: Sendable {
 
     /// The longest longlist.
     static let longlist = 10
-    static let familyLimit = 6
+    /// Fewer would leave nothing to compare: a small model likes to stop after one.
+    static let shortest = 3
+    /// A request can be about a second thing, such as a share and its change, and a
+    /// small model's first choice is not always the best one.
+    static let topicCount = 2
 
     private let digest: CatalogueDigest
 
@@ -56,18 +65,18 @@ public struct DiagramAdvisor: Sendable {
                         report: @Sendable (Step) async -> Void) async throws -> Advice {
         var types = digest.catalogue.types
         if Self.chooseTypes(request, digest.overview(of: types)).tokens > budget {
-            let families = digest.families
-            await report(.families(families.count))
-            let named = try await choose(from: families, limit: Self.familyLimit, budget: budget, model: model,
-                                         prompt: { Self.chooseFamilies(request, digest.overview(of: $0)) })
-            let byID = Dictionary(families.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-            types = Self.unique(named).compactMap { byID[$0.lowercased()] }.flatMap(\.types)
+            let topics = digest.topics
+            await report(.topics(topics.count))
+            let named = try await choose(from: topics, count: Self.topicCount...Self.topicCount, budget: budget, model: model,
+                                         prompt: { Self.chooseTopics(request, digest.overview(of: $0), ids: $0.map(\.id)) })
+            let byID = Dictionary(topics.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            types = Self.unique(Self.unique(named).compactMap { byID[$0.lowercased()] }.flatMap(\.types))
             guard !types.isEmpty else { throw AdvisorError.nothingFound }
         }
 
         await report(.longlist(types.count))
-        let named = try await choose(from: types, limit: Self.longlist, budget: budget, model: model,
-                                     prompt: { Self.chooseTypes(request, digest.overview(of: $0)) })
+        let named = try await choose(from: types, count: Self.shortest...Self.longlist, budget: budget, model: model,
+                                     prompt: { Self.chooseTypes(request, digest.overview(of: $0), ids: $0.map(digest.id)) })
         // A type that wasn't on offer is still one of the catalogue, so it may stay.
         let longlist = Array(Self.unique(named.compactMap(digest.type)).prefix(Self.longlist))
         guard !longlist.isEmpty else { throw AdvisorError.nothingFound }
@@ -90,14 +99,16 @@ public struct DiagramAdvisor: Sendable {
 
     /// Asks once for each part that fits, and takes turns between the parts so
     /// that the best of each come first.
-    private func choose<Item: Sendable>(from items: [Item], limit: Int, budget: Int, model: some AdvisorModel,
+    private func choose<Item: Sendable>(from items: [Item], count: ClosedRange<Int>, budget: Int, model: some AdvisorModel,
                                         prompt: ([Item]) -> AdvisorPrompt) async throws -> [String] {
         var picks: [[String]] = []
         for part in try Self.parts(of: items, fits: { prompt($0).tokens <= budget }) {
             try Task.checkCancellation()
-            picks.append(try await Array(model.choose(prompt(part), limit: limit).prefix(limit)))
+            let most = min(count.upperBound, part.count)
+            let picked = try await model.choose(prompt(part), count: min(count.lowerBound, most)...most)
+            picks.append(Array(Self.unique(picked).prefix(most)))
         }
-        return (0..<limit).flatMap { rank in picks.compactMap { rank < $0.count ? $0[rank] : nil } }
+        return (0..<count.upperBound).flatMap { rank in picks.compactMap { rank < $0.count ? $0[rank] : nil } }
     }
 
     /// The items in order, in as few halvings as fit.
@@ -126,21 +137,23 @@ public struct DiagramAdvisor: Sendable {
 // MARK: Prompts
 
 extension DiagramAdvisor {
-    static func chooseFamilies(_ request: String, _ overview: String) -> AdvisorPrompt {
+    static func chooseTopics(_ request: String, _ overview: String, ids: [String] = []) -> AdvisorPrompt {
         AdvisorPrompt(instructions: """
-            You help people choose a diagram. You get a catalogue of diagram families as JSON, grouped by the kind \
-            of data, and what a person wants to show. Pick the families that may hold a suitable diagram, the best \
-            first. Answer only with ids from the catalogue, exactly as written there. Leave out what doesn't fit.
-            """, text: text(request, "Catalogue of families, id and content", overview))
+            You help people choose a diagram. You get a list of what diagrams can show as JSON, each with the \
+            question it answers and some diagrams that do, and what a person wants to show. Pick the one that matches \
+            the person's question best, then the next best. Go by what the person's data is as well: regions or places, \
+            dates, parts of a whole, parts within parts, links between things, steps, or plain values. Answer only with \
+            ids from the list.
+            """, text: text(request, "What diagrams can show, id and question", overview), ids: ids)
     }
 
-    static func chooseTypes(_ request: String, _ overview: String) -> AdvisorPrompt {
+    static func chooseTypes(_ request: String, _ overview: String, ids: [String] = []) -> AdvisorPrompt {
         AdvisorPrompt(instructions: """
             You help people choose a diagram. You get a catalogue of diagram types as JSON, grouped by the kind of \
             data, and what a person wants to show. Pick the types worth a closer look, the best first. Go by the \
-            question the person wants answered and by the data they have, not by the words alone. Include different \
-            approaches if several could work. Answer only with ids from the catalogue, exactly as written there.
-            """, text: text(request, "Catalogue of diagram types, id and content", overview))
+            question the person wants answered and by the data they have, not by the words alone. Pick at least three, \
+            with different approaches; a later step compares them. Answer only with ids from the catalogue, exactly as written there.
+            """, text: text(request, "Catalogue of diagram types, id and content", overview), ids: ids)
     }
 
     static func compare(_ request: String, _ cards: [String]) -> AdvisorPrompt {
@@ -150,8 +163,19 @@ extension DiagramAdvisor {
             better, and hides what the reader won't see. Use the id exactly as on the card. Give the reason in one or \
             two short sentences about this request, say which of the person's data goes where, and name one thing to \
             look out for. If something is missing that could change your choice, ask one short question, otherwise \
-            leave it empty. Write in the language of the person's request.
+            leave it empty. \(answerLanguage(request))
             """, text: text(request, "Cards", "[\(cards.joined(separator: ",\n"))]"))
+    }
+
+    /// Names the language where it can, because a small model otherwise answers in that of the cards.
+    private static func answerLanguage(_ request: String) -> String {
+        #if canImport(NaturalLanguage)
+        if let code = NLLanguageRecognizer.dominantLanguage(for: request)?.rawValue,
+           let name = Locale(identifier: "en").localizedString(forIdentifier: code) {
+            return "The person writes in \(name). Write every text of your answer in \(name)."
+        }
+        #endif
+        return "Write in the language of the person's request."
     }
 
     /// The catalogue first and the request last, where a model heeds it best.

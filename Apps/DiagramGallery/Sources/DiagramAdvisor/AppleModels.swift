@@ -117,7 +117,7 @@ private struct CloudAdvisorModel: AdvisorModel {
     }
 
     /// Little reasoning, because the catalogue fills most of the context.
-    func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String] {
+    func choose(_ prompt: AdvisorPrompt, count: ClosedRange<Int>) async throws -> [String] {
         try await answer(prompt, as: PickedIDs.self, reasoning: .light).ids
     }
 
@@ -141,8 +141,20 @@ private struct DeviceAdvisorModel: AdvisorModel {
     var name: String { AppleModel.onDevice.title }
     var contextSize: Int { SystemLanguageModel.default.contextSize }
 
-    func choose(_ prompt: AdvisorPrompt, limit: Int) async throws -> [String] {
-        try await answer(prompt, as: PickedIDs.self).ids
+    /// Holds the model to the ids on offer and to a least number. Left free, it names one type and stops.
+    func choose(_ prompt: AdvisorPrompt, count: ClosedRange<Int>) async throws -> [String] {
+        let session = LanguageModelSession(model: SystemLanguageModel.default, instructions: prompt.instructions)
+        do {
+            let id = DynamicGenerationSchema(name: "ID", anyOf: prompt.ids)
+            let list = DynamicGenerationSchema(arrayOf: id, minimumElements: count.lowerBound, maximumElements: count.upperBound)
+            let schema = try GenerationSchema(root: DynamicGenerationSchema(name: "Selection", properties: [.init(name: "ids", schema: list)]),
+                                              dependencies: [])
+            // The ids are in the prompt already; the schema would repeat them.
+            return try await session.respond(to: Prompt(prompt.text), schema: schema, includeSchemaInPrompt: false)
+                .content.value([String].self, forProperty: "ids")
+        } catch {
+            throw advisorError(error)
+        }
     }
 
     func recommend(_ prompt: AdvisorPrompt) async throws -> AdvisorAnswer {
