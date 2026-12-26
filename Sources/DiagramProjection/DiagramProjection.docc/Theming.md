@@ -26,14 +26,14 @@ which:
 
 | ``ThemeReach`` | Engines | Effect |
 | --- | --- | --- |
-| ``ThemeReach/documentStyle`` | Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, G2 | Colours, font and strokes |
-| ``ThemeReach/source`` | Observable Plot, temporal graphics | Written into the source where it sets nothing itself |
-| ``ThemeReach/appearance`` | Composition requests, widget markup | Light or dark only |
-| ``ThemeReach/none`` | Colour specimens, typography, maps | Drawn the same in every theme |
+| ``ThemeReach/documentStyle`` | Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, G2, native graphs, maps, composition requests, widget markup, colour specimens, typography | Colours, font and strokes |
+| ``ThemeReach/source`` | Observable Plot, temporal graphics, native charts | Written into the source where it sets nothing itself |
+| ``ThemeReach/appearance`` | None of the bundled engines | Light or dark only |
+| ``ThemeReach/none`` | Languages that the package does not know | Drawn the same in every theme |
 
 What the source sets itself usually wins. A calendar takes one of the bundled
-themes by name. In a colour document the colours are the data, so no theme
-changes them.
+themes by name. In a colour document the colours are the data, and in a type
+specimen the faces are. A theme changes only the sheet around them.
 
 ## Backgrounds
 

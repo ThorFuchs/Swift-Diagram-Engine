@@ -26,7 +26,7 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
         // Pictures for the Composition examples (CompositionAssets.swift); the same range as the engine's.
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.7.0"),
         // The cards and names that the advisor and the type pages read; the same range as the engine's.
         .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.3.0"),
         // The values of a diagram document; the same range as the engine's.

@@ -1,7 +1,6 @@
 {%- comment -%}
 geography/geo-field/geographic-grid-raster → Swift-Cartography. One coloured cell for each value; row 0 is in the north.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
-colours, whatever the theme.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign frame = context.grid | geo_frame -%}
 {%- assign world = frame.wide -%}

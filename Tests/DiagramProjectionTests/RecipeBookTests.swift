@@ -297,8 +297,8 @@ private let shared = Result { try Projector.bundled() }
     // MARK: - Typography
 
     /// The typography recipes write the strict specimen request: the profile,
-    /// the data and the properties exactly as given. The theme never reaches
-    /// it: the same source, no document style, the default appearance.
+    /// the data and the properties exactly as given. The theme gives
+    /// only the document style of the sheet: the source is the same.
     @Test(arguments: typographyRecipes.keys.sorted())
     func typographyProjectionIsTheSameInEveryTheme(specimen: String) async throws {
         let entry = try #require(projector.catalog.specimen(specimen))
@@ -308,8 +308,8 @@ private let shared = Result { try Projector.bundled() }
         for theme in themes {
             let (projection, document) = try await project(specimen, "typography-graphics", theme: theme)
             #expect(projection.request.language == DiagramLanguage(id: "typography"))
-            #expect(projection.request.style == nil, "\(theme): no document style")
-            #expect(projection.request.appearance == .light && projection.request.chartSize == nil)
+            #expect(projection.request.style == DiagramStyle(roles: projection.style), "\(theme): the document style")
+            #expect(projection.request.chartSize == nil)
             #expect(document == .object(["profile": .string(specimen), "data": entry.example.data,
                                          "properties": entry.example.parameters ?? .object([:])]))
             #expect(projection.parameters == entry.example.parameters, "no defaults filled in")
@@ -320,13 +320,13 @@ private let shared = Result { try Projector.bundled() }
 
     // MARK: - Colours and calendars
 
-    /// The theme never reaches a colour: one source, no style, light paper.
+    /// The theme never reaches a colour: one source, and only the sheet has the style.
     @Test(arguments: nativeRecipes["color-graphics"]!)
     func coloursAreTheSameInEveryTheme(specimen: String) async throws {
         let (light, document) = try await project(specimen, "color-graphics")
         let (dark, _) = try await project(specimen, "color-graphics", theme: "midnight")
-        #expect(light.request == dark.request)
-        #expect(light.request.style == nil && light.request.appearance == .light)
+        #expect(light.request.source == dark.request.source)
+        #expect(light.request.style == DiagramStyle(roles: light.style) && dark.request.style == DiagramStyle(roles: dark.style))
         #expect(document["request"]?["profile"]?.stringValue == specimen)
         #expect(document["request"]?["frame"]?["width"] == light.parameters["width"])
         #expect(light.coverage == .checked)

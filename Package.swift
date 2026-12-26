@@ -90,7 +90,7 @@ let package = Package(
         // The range includes Swift-Styles 1, so that its first stable release fits this package.
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0",
                  traits: ["FontResolution"]),
-        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // The contracts of the diagram types. They are written there and nowhere else.
         .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Liquid.git", from: "4.0.2"),
@@ -109,18 +109,19 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
-        // Composition 0.5.0 and Temporal 0.4.0 are the first versions with the rounded look.
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.6.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.4.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
+        // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
+        // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.8.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
         // The first version that draws the second forms of the catalogue's 1.3.0.
         .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.6.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.4.0"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),
@@ -128,6 +129,9 @@ let package = Package(
             name: "DiagramEngines",
             dependencies: nativeGraphics + [
                 "Diagrams", "DiagramRuntime",
+                // The tiles of patterns.
+                .product(name: "ColorKit", package: "Swift-Color"),
+                .product(name: "Paint", package: "Swift-Color"),
                 // WebKit and JavaScriptCore: Apple platforms only.
                 .product(name: "Mermaid", package: "Swift-Mermaid", condition: .when(platforms: apple)),
                 .product(name: "ECharts", package: "Swift-ECharts", condition: .when(platforms: apple)),

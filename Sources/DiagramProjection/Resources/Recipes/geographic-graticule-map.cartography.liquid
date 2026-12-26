@@ -1,7 +1,7 @@
 {%- comment -%}
 geography/map/geographic-graticule-map → Swift-Cartography.
 The named lines are paths in a colour of their own; a name stands above its line, or beside a meridian.
-The map has its own light colours, whatever the theme.
+The colours are those of the document style.
 {%- endcomment -%}
 {%- assign aside = -140 -%}
 {%- assign up = 45 -%}
@@ -29,7 +29,7 @@ The map has its own light colours, whatever the theme.
   "layers": [
     {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
     {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
-    {"id": "lines", "source": {"kind": "input", "id": "lines"}, "portrayal": "line", "style": {"stroke": "#8A1F2D", "strokeWidth": 1.5}, "legend": {"mode": "hidden"}}{% if parameters.showLabels %},
+    {"id": "lines", "source": {"kind": "input", "id": "lines"}, "portrayal": "line", "style": {"strokeWidth": 1.5}, "legend": {"mode": "hidden"}}{% if parameters.showLabels %},
     {"id": "names", "source": {"kind": "input", "id": "names"}, "portrayal": "point", "style": {"fill": "none", "stroke": "none"}, "legend": {"mode": "hidden"}}{% endif %}
   ],
   "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}", "density": "high"},

@@ -123,7 +123,8 @@ takes, so a change to the engine shows up here at once.
 
 Everything is drawn on the device. The engines bundle their JavaScript or Rust
 code and fonts and make no network requests; the Xcode app is sandboxed with
-access only to the files you choose. Only a question to the advisor can leave the
+access only to the files you choose. Its sandbox allows outgoing connections, because
+WebKit, which runs the JavaScript of some engines, doesn't start without them. Only a question to the advisor can leave the
 Mac, and only with Private Cloud Compute.
 
 ## The advisor
@@ -132,7 +133,7 @@ The advisor recommends diagram types with Apple's Foundation Models framework.
 There is no index and no embedding, because the catalogue fits into the prompt:
 
 1. The model reads a JSON summary of all types (purpose, answers and common
-   names, about 22,000 tokens by a cautious estimate) and picks a longlist of up to ten.
+   names, about 22,000 tokens by a cautious estimate) and picks a longlist of six to ten.
 2. It reads the full cards of those, with the data each needs, and recommends up
    to three: why, which data goes where, and what to look out for.
 
@@ -155,12 +156,23 @@ entitlement. For Private Cloud Compute in the Xcode app:
 1. [Request the entitlement](https://developer.apple.com/private-cloud-compute/). It
    is for members of the App Store Small Business Program whose apps have fewer
    than two million first-time downloads.
-2. Once Apple has assigned it to your account, set *Code Signing Entitlements* of
-   the *Diagram Gallery* target to `PrivateCloudCompute.entitlements`.
+2. Once Apple has assigned it to your account, create `App/Signing.local.xcconfig`,
+   which Git ignores, with your team and the entitlements:
 
-The setting is left empty, because signing fails without Apple's approval. The app
-checks its own signature before it offers the model: without the entitlement, the
-framework ends an app at its first prompt.
+   ```
+   DEVELOPMENT_TEAM = <team ID>
+   CODE_SIGN_ENTITLEMENTS = PrivateCloudCompute.entitlements
+   ```
+
+3. Open the project in Xcode, signed in with that account, and run the app. If signing
+   doesn't find the entitlement, Xcode's list of your team's capabilities is older than
+   Apple's approval: Xcode loads a new one when `capabilities-*-bundle.json` in
+   `~/Library/Developer/Xcode/UserData/Capabilities` is moved away and the project is
+   opened again. A build in Terminal doesn't load it.
+
+Without that file the app builds without the entitlement, as signing would fail for
+accounts that don't have it. The app checks its own signature before it offers the
+model: without the entitlement, the framework ends an app at its first prompt.
 
 The logic is in the target `DiagramAdvisor`, which knows no engine and no view.
 `DIAGRAM_ADVISOR_LIVE=1 swift test --filter AdvisorDeskTests` asks a real model ten

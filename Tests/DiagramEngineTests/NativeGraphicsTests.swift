@@ -198,17 +198,46 @@ struct NativeGraphicsTests {
         #expect(svg.lowercased().contains(String(ink.hex.prefix(7)).lowercased()), "the document's ink")
     }
 
+    /// The fills belong to the parts. The palette is for categories, and a graph has none.
+    @Test func nodesAndGroupsTakeTheFillsOfTheirParts() throws {
+        func style(_ given: DiagramStyle, _ appearance: DiagramAppearance = .light) throws -> GraphStyle {
+            let request = DiagramRequest(language: .graph, source: Samples.raw["graph"]!, appearance: appearance, style: given)
+            return try GraphGraphicsSource(request).style(for: request)
+        }
+        var given = Self.ownStyle
+        given.fills = [.pattern(DiagramPattern("stripes.diagonal")), .plain]
+        #expect(try style(given).nodePattern == nil && style(given).groupPattern == nil)
+
+        var node = DiagramPartStyle(fill: DiagramColor(hex: "#FFE0B2")), group = DiagramPartStyle(ink: DiagramColor(hex: "#004D40"), fill: DiagramColor(hex: "#E0F2F1"), lineWidth: 0)
+        node.fillStyle = .pattern(DiagramPattern("stripes.diagonal", size: 12))
+        group.fillStyle = .gradient(DiagramGradient(angle: 0, colors: ["#FFFFFF", "#D0ECE8"].compactMap { DiagramColor(hex: $0) }))
+        given.parts = [.node: node, .group: group]
+        let filled = try style(given)
+        if case .tile(let tile)? = filled.nodePattern { #expect(tile.width == 12 && !tile.shapes.isEmpty) } else { Issue.record("no pattern") }
+        if case .gradient(let angle, let stops)? = filled.groupPattern { #expect(angle == 0 && stops.count == 2) } else { Issue.record("no gradient") }
+        #expect(filled.groupBorderWidth == 0 && filled.groupLabel == GraphColor(hex: 0x004D40) && filled.groupFill == GraphColor(hex: 0xE0F2F1))
+
+        given.parts[.node]?.fillStyle = .pattern(DiagramPattern("no.such-pattern"))
+        #expect(try style(given).nodePattern == nil)
+        // Without a fill of its own a node has a translucent accent, on the page of the appearance.
+        given = DiagramStyle()
+        given.parts[.node] = { var part = DiagramPartStyle(); part.fillStyle = .pattern(DiagramPattern("stripes.diagonal")); return part }()
+        #expect(try style(given).nodePattern != nil && style(given).nodePattern != style(given, .dark).nodePattern)
+    }
+
     /// A machine and a network can have the same name, and a network has a cloud before its own.
     @Test func aMachineIsJoinedToItsNetworks() throws {
         let source = try graph("""
             {"selector": "graphs/network/network-topology", "data": [{"host": "Office", "network": "Office", "address": ".1"}, {"host": "Office", "network": "Lab"}],
              "context": {"networks": [{"network": "Lab", "address": "10.1.0.0/24"}, {"network": "Office"}, {"network": "Spare"}]}}
             """)
-        #expect(source.nodes.map(\.label) == ["Lab 10.1.0.0/24", "Office", "Spare", "Office"])
+        #expect(source.nodes.map(\.label) == ["Lab", "Office", "Spare", "Office"])
+        #expect(source.nodes.map(\.detail) == ["10.1.0.0/24", nil, nil, nil], "the machine is on two networks, so its address stands at the link")
         #expect(source.links.map(\.label) == [".1", ""])
         let scene = try source.scene { try MeasuredNode(id: $0, label: $1, width: 80, height: 30) }
         #expect(scene.nodes.filter { $0.value.symbol == .cloud }.count == 3 && scene.edges.count == 2)
-        #expect(scene.nodes.allSatisfy { $0.value.width == ($0.value.symbol == nil ? 80 : 80 + GraphSymbol.size + GraphSymbol.spacing) })
+        let widths = scene.nodes.map(\.value.width), plain = try #require(widths.min())
+        #expect(zip(scene.nodes, widths).allSatisfy { $1 == ($0.value.symbol == nil ? plain : plain + GraphSymbol.size + GraphSymbol.spacing) })
         #expect(scene.edges.allSatisfy { $0.arrows == .none })
         for (index, node) in scene.nodes.enumerated() { #expect(!scene.nodes[..<index].contains { $0.frame.intersects(node.frame) }) }
     }
@@ -228,7 +257,54 @@ struct NativeGraphicsTests {
             #expect(center(down, first).y < center(down, then).y && center(right, first).x < center(right, then).x, "\(first) \(then)")
         }
         #expect(down.edges.count == 5 && down.edges.allSatisfy { $0.arrows == .forward })
-        #expect(down.nodes.map(\.value.label).contains("Order · Shop") && right.nodes.map(\.value.label).contains("Order"))
+        #expect(down.nodes.map(\.value.label).contains("Order\nShop") && right.nodes.map(\.value.label).contains("Order"))
+        #expect(down.nodes.map(\.value.detailLines).reduce(0, +) == 1 && right.nodes.allSatisfy { $0.value.detailLines == 0 })
+    }
+
+    /// The size of a text of 12 points, about.
+    nonisolated static func size(_ text: String) throws -> MeasuredLabel { try MeasuredLabel(text, width: Double(max(1, text.count)) * 7, height: 15) }
+
+    /// The address of a machine on one network stands in its box, and its link has no label.
+    @Test func theOnlyAddressStandsInTheBox() throws {
+        let source = try graph(#"{"selector": "graphs/network/network-topology", "data": [{"host": "Printer", "network": "Lab", "address": ".7"}]}"#)
+        #expect(source.nodes.last?.detail == ".7" && source.links.map(\.label) == [""])
+    }
+
+    /// A long name breaks into lines, also in a tree, and a larger font gets wider lines.
+    @Test(arguments: [#"{"selector": "trees/tree/tidy-tree", "data": [{"node": "Preparation of the summer festival"}, {"node": "Food", "parent": "Preparation of the summer festival"}]}"#,
+                      #"{"selector": "graphs/workflow/process-chain", "data": [{"step": "Preparation of the summer festival"}]}"#])
+    func aLongNameBreaksIntoLines(source: String) throws {
+        func label(_ scale: Double) throws -> MeasuredNode {
+            let text = { (text: String) in try MeasuredLabel(text, width: Self.size(text).width * scale, height: 15 * scale) }
+            let scene = try graph(source).scene(measure: Self.measure, measureText: text)
+            return try #require(scene.nodes.first { $0.value.label.hasPrefix("Preparation") }).value
+        }
+        let small = try label(1), large = try label(2)
+        #expect(small.label.contains("\n") && small.width <= 174 && large.label == small.label)
+    }
+
+    /// Without a given direction a chain that is too wide for a page runs the other way. A given one stays.
+    @Test func aWideProcessTurnsOnlyWhenItMay() throws {
+        func scene(_ parameters: String) throws -> GraphScene {
+            let rows = (1...9).map { #"{"step": "Task \#($0)", "after": ["Start"]}"# }.joined(separator: ", ")
+            return try graph(#"{"selector": "graphs/workflow/process-chain", "parameters": {\#(parameters)}, "data": [{"step": "Start"}, \#(rows)]}"#)
+                .scene(measure: Self.measure, measureText: Self.size)
+        }
+        let free = try scene(""), down = try scene(#""direction": "down""#)
+        #expect(down.width > 616 && free.width < down.width && free.height > free.width)
+    }
+
+    /// The quiet names of groups and links stay readable, and a group has no border.
+    @Test(arguments: [DiagramAppearance.light, .dark]) func quietNamesStayReadable(appearance: DiagramAppearance) throws {
+        let request = DiagramRequest(language: .graph, source: Samples.raw["graph"]!, appearance: appearance)
+        let style = try GraphGraphicsSource(request).style(for: request)
+        func light(_ color: GraphColor) -> Double {
+            func linear(_ c: Double) -> Double { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+            return 0.2126 * linear(color.red) + 0.7152 * linear(color.green) + 0.0722 * linear(color.blue)
+        }
+        func contrast(_ a: GraphColor, _ b: GraphColor) -> Double { (max(light(a), light(b)) + 0.05) / (min(light(a), light(b)) + 0.05) }
+        #expect(style.groupBorderWidth == 0 && style.groupLabel != style.nodeLabel)
+        #expect(contrast(style.groupLabel, style.groupFill) >= 4.5 && contrast(style.edgeLabel, style.groupFill) >= 4.5)
     }
 
     /// Lanes follow the order of the steps, and the outline of a step shows its role.
