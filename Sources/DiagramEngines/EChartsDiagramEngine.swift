@@ -54,11 +54,13 @@ public final class EChartsDiagramEngine: DiagramEngine {
         let options = options(for: chart.request)
         do {
             let artwork: Artwork
-            if let fills = chart.fills {
-                let source = chart.request.source, renderer = renderer
+            let fonts = StyleFonts.renderer(for: request.style)
+            if chart.fills != nil || fonts != nil {
+                let source = chart.request.source, fills = chart.fills, renderer = renderer
                 artwork = try await Task.detached(priority: Task.currentPriority) {
-                    let svg = fills.apply(to: try renderer.svg(source, options: options))
-                    return Artwork(pdf: try VectorRenderer().pdf(from: svg).data, svg: svg,
+                    let drawing = try renderer.svg(source, options: options)
+                    let svg = fills?.apply(to: drawing) ?? drawing
+                    return Artwork(pdf: try (fonts ?? VectorRenderer()).pdf(from: svg).data, svg: svg,
                                    size: CGSize(width: options.width, height: options.height))
                 }.value
                 try Task.checkCancellation()
@@ -75,10 +77,10 @@ public final class EChartsDiagramEngine: DiagramEngine {
         }
     }
 
-    /// Nil for a chart with gradients or patterns, which this engine doesn't keep.
+    /// Nil for a chart with gradients, patterns or a font of its own, which this engine doesn't keep.
     public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
         let chart = StyledChart(request)
-        guard chart.fills == nil else { return nil }
+        guard chart.fills == nil, StyleFonts.renderer(for: request.style) == nil else { return nil }
         return renderer.cached(chart.request.source, options: options(for: chart.request)).map { result in
             result.map { artwork in
                 DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,

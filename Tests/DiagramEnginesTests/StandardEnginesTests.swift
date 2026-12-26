@@ -264,12 +264,38 @@ struct StandardEnginesTests {
         style.look = .notebook
         style.fills = [.pattern(DiagramPattern("stripes.diagonal"))]
         let artwork = try await registry.render(DiagramRequest(language: plot, source: try #require(Self.samples[plot]), style: style))
-        let text = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0)?.attributedString)
+        let fonts = try fontNames(in: artwork.pdf)
+        #expect(fonts.contains { $0.contains("Noteworthy") }, "\(fonts)")
+    }
+
+    /// A family that VectorKit doesn't load by itself reaches the PDF, with and without fills.
+    @Test func aFontOfTheStyleReachesThePDF() async throws {
+        for language in [DiagramLanguage.echarts, .vegaLite, .graphviz, DiagramLanguage(id: "observable-plot")!] {
+            var style = DiagramStyle(fontFamily: "Avenir Next", palette: ["#C2185B", "#00796B"].compactMap(DiagramColor.init(hex:)))
+            // Plot takes the font of a style only together with fills; a source can name it at any time.
+            // Avenir Next has no arrow, which Plot puts into the label of an axis.
+            let isPlot = language.id == "observable-plot"
+            let source = isPlot ? #"{"style": {"fontFamily": "Avenir Next"}, "y": {"label": null}, "marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#
+                : try #require(Self.samples[language])
+            for fills in [[], [DiagramFill.pattern(DiagramPattern("stripes.diagonal"))]] {
+                style.fills = fills
+                let request = DiagramRequest(language: language, source: source, style: style)
+                // The second time, the drawing may come from a cache.
+                for _ in 1...2 {
+                    let fonts = try fontNames(in: try await registry.render(request).pdf)
+                    #expect(!fonts.isEmpty && fonts.allSatisfy { $0.contains("Avenir") }, "\(language.id), \(fills.count) fills: \(fonts)")
+                }
+            }
+        }
+    }
+
+    private func fontNames(in pdf: Data) throws -> Set<String> {
+        let text = try #require(PDFDocument(data: pdf)?.page(at: 0)?.attributedString)
         var fonts: Set<String> = []
         text.enumerateAttribute(.font, in: NSRange(location: 0, length: text.length)) { value, _, _ in
             if let font = value as? NSFont { fonts.insert(font.fontName) }
         }
-        #expect(fonts.contains { $0.contains("Noteworthy") }, "\(fonts)")
+        return fonts
     }
     #endif
 

@@ -40,7 +40,8 @@ public final class GraphvizDiagramEngine: DiagramEngine {
                 let drawing = try GraphvizEngine().svg(source, options: GraphvizOptions(layout: layout))
                 try Task.checkCancellation()
                 let svg = fills?.apply(to: drawing.svg) ?? drawing.svg
-                let pdf = try fills == nil ? drawing.pdf() : VectorRenderer().pdf(from: Self.inPoints(svg))
+                let fonts = StyleFonts.renderer(for: request.style) ?? VectorRenderer()
+                let pdf = try fills == nil ? drawing.pdf(renderer: fonts) : fonts.pdf(from: Self.inPoints(svg))
                 return DiagramArtwork(language: language, pdf: pdf.data, svg: svg,
                                       width: pdf.size.width, height: pdf.size.height,
                                       engineVersion: Self.descriptor.engineVersion)

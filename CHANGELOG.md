@@ -27,6 +27,8 @@
   - Observable Plot takes background, text and palette from a style that has fills or marks, where the source sets none.
     It is registered through the new `PlotStyleEngine`.
   - Mermaid keeps plain colours. A style without fills and marks draws as before.
+- PDFs of ECharts, Vega-Lite, Observable Plot and Graphviz use the font of a style, also one outside the common system
+  families, when it is installed or registered. Before, only the SVG named it and the PDF had the system font.
 - **Graphs have a finer drawing**: tighter spacing, long names in several lines, rounded bends, groups as pale areas
   without a border, and quiet names of groups and links.
   - The owner of a step and the address of a network stand in a quiet second line. The address of a machine on one
