@@ -148,7 +148,7 @@ public enum SemanticRules {
         found = found ?? sampleFindings(id, rows: rows, context: context, parameters: parameters)
             ?? flowFindings(id, rows: rows, context: context)
             ?? assessmentFindings(id, rows: rows, context: context)
-            ?? argumentFindings(id, rows: rows, context: context)
+            ?? argumentFindings(id, rows: rows, context: context, parameters: parameters)
             ?? outlineFindings(id, rows: rows, context: context)
             ?? chartFindings(id, rows: rows, context: context)
             ?? notationFindings(id, rows: rows, context: context)
@@ -303,6 +303,8 @@ extension Catalog {
     public func checkSemantics(data: JSONValue, context: JSONValue?, parameters: JSONValue? = nil,
                                qualifications: DataQualifications = DataQualifications(),
                                for specimen: Specimen) -> SemanticCheck {
-        SemanticRules.check(data: data, context: context, parameters: parameters, qualifications: qualifications, for: specimen)
+        var check = SemanticRules.check(data: data, context: context, parameters: parameters, qualifications: qualifications, for: specimen)
+        check.diagnostics += nestedFindings(in: data, qualifications: qualifications, for: specimen)
+        return check
     }
 }

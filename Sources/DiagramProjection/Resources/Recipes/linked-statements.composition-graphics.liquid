@@ -1,0 +1,25 @@
+{%- comment -%}
+role-structured/outline/linked-statements → Swift-Composition-Graphics.
+The link stands at the arrow that leads to its statement.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "chain",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if parameters.arrangement %}
+    "layout": {"prefer": {{ parameters.arrangement | to_json }}},
+    {%- endif %}
+    "items": [
+      {%- for row in data %}
+      {"text": {{ row.statement | to_json }}
+        {%- if row.title %}, "title": {{ row.title | to_json }}{% endif %}
+        {%- if row.link %}, "link": {{ row.link | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

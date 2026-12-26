@@ -1,0 +1,29 @@
+schemaVersion: 0.1.0
+id: statement-matrix
+group: role-structured
+family: outline
+name: Statement matrix
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: finite-order
+  normalizedWire: List<Record<aspect, statement, thing>>
+  requiredRoles:
+  - aspect
+  - statement
+  - thing
+  reason: Each statement says something about one thing under one aspect.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.10.0
+  recipeGroupCandidate: statement-matrix
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

@@ -39,6 +39,7 @@ Numbers are read exactly. A value that the engine's number type would round is a
 - <doc:DiagramDocuments>
 - <doc:Theming>
 - <doc:WritingARecipe>
+- <doc:MessagesWithDiagrams>
 - ``Projector``
 - ``Dataset``
 - ``Projection``

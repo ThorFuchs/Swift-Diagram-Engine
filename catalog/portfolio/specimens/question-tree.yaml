@@ -1,0 +1,27 @@
+schemaVersion: 0.1.0
+id: question-tree
+group: role-structured
+family: outline
+name: Question tree
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: open
+  normalizedWire: List<Record<question, text?, parent?, answer?>>
+  requiredRoles:
+  - question
+  reason: A question is a part of the one named as its parent.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.10.0
+  recipeGroupCandidate: question-tree
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

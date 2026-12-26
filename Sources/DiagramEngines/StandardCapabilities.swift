@@ -56,7 +56,8 @@ extension DiagramRegistry {
                 limitations: ["Pictures come from the host; the standard registration has none.",
                               "A table is as high as its rows; at most 24 columns and 500 rows.",
                               "A Kanban board has at most 24 columns.",
-                              "An argument graphic has at most 8 points, an outline graphic at most 60."]),
+                              "An argument graphic has at most 8 points, an outline graphic at most 80.",
+                              "A message figure holds up to 4 diagrams of other types. Diagrams without SVG stand in its SVG as pictures."]),
             BackendCapability(
                 language: language("temporal"), displayName: "Temporal graphics", package: "Swift-Temporal-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,

@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: composition.message-figure
+group: composition
+family: editorial
+name: Message figure
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: composition
+  domainPolicy: closed
+  normalizedWire: List<Record<part, text, diagram, value, title, speaker>>
+  requiredRoles:
+  - part
+  - text
+  reason: A message with the diagrams that show it and a few words that explain them.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.10.0
+  recipeGroupCandidate: composition.message-figure
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative facts.

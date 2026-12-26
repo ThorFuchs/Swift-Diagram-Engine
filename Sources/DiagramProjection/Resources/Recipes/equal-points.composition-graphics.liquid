@@ -1,6 +1,6 @@
 {%- comment -%}
 role-structured/argument/equal-points → Swift-Composition-Graphics.
-Up to four points stand side by side and more in a grid, unless the arrangement is given.
+Up to four points stand side by side and more in a grid, unless the arrangement is given. Ranked points have numbers.
 The type has no size of its own: next to each other, each point gets at least 160 points, and the graphic is as high as its
 text. The frame's height is only the limit.
 {%- endcomment -%}
@@ -13,9 +13,10 @@ text. The frame's height is only the limit.
     "message": {{ context.message | to_json }},
     {%- endif %}
     "units": [
-      {"id": "points", "group": "peers", "items": [
+      {"id": "points", "group": "{% if context.ranked %}ranking{% else %}peers{% endif %}", "items": [
         {%- for row in data %}
         {"id": "point-{{ forloop.index }}", "title": {{ row.point | to_json }}
+          {%- if row.figure %}, "figure": {{ row.figure | to_json }}{% endif %}
           {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
           {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}
           {%- if row.icon %}, "icon": {{ row.icon | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}

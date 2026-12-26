@@ -147,6 +147,8 @@ let package = Package(
                 // Native Swift on CoreGraphics: widget markup and R0 composition requests.
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
+                .product(name: "CompositionLayout", package: "Swift-Composition-Graphics",
+                         condition: .when(platforms: apple)),
                 .product(name: "CompositionTokens", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
                 // CoreText and CryptoKit: calendars and clocks on macOS and iOS (the package declares no visionOS).
@@ -215,7 +217,10 @@ let package = Package(
                     dependencies: ["DiagramCatalog", .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog")]),
         .testTarget(name: "DiagramProjectionTests",
                     dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
-                                   .product(name: "Liquid", package: "Swift-Liquid")],
+                                   .product(name: "Liquid", package: "Swift-Liquid"),
+                                   // Portable, and read only to compare how wide a message figure shows its diagrams.
+                                   .product(name: "CompositionCore", package: "Swift-Composition-Graphics"),
+                                   .product(name: "CompositionTemplates", package: "Swift-Composition-Graphics")],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
                     dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog",

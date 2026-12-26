@@ -128,6 +128,50 @@ import Testing
         #expect(quotes["locale"]?.stringValue == "de")
     }
 
+    @Test func reasoningInWordsKeepsItsFieldsAndOrder() async throws {
+        let matrix = try await outline("statement-matrix", data: #"[{"aspect": "p", "thing": "a \"b\"", "statement": "{{ x }} \\ é"}, {"aspect": "q", "thing": "B", "statement": "s"}]"#,
+                                       context: #"{"thingOrder": ["B", "a \"b\""], "highlight": "B"}"#)
+        #expect(try matrix["columns"] == JSONValue(json: #"["B", "a \"b\""]"#) && matrix["rows"] == nil && matrix["highlight"]?.stringValue == "B")
+        #expect(try matrix["items"] == JSONValue(json: #"[{"column": "a \"b\"", "row": "p", "text": "{{ x }} \\ é"}, {"column": "B", "row": "q", "text": "s"}]"#))
+
+        let shifts = try await outline("shifts", data: #"[{"before": "a", "after": "b"}]"#, context: #"{"beforeName": "Now", "afterName": "Then"}"#)
+        #expect(try shifts["columns"] == JSONValue(json: #"["Now", "Then"]"#) && shifts["items"] == JSONValue(json: #"[{"before": "a", "after": "b"}]"#))
+
+        let plans = #"[{"lane": "A", "plan": "p", "start": "1", "end": "2"}, {"lane": "B", "plan": "q", "start": "2", "milestone": true}, {"lane": "A", "plan": "r", "start": "1", "milestone": false}]"#
+        let roadmap = try await outline("lane-roadmap", data: plans, context: #"{"periodOrder": ["1", "2"], "laneOrder": ["B", "A"]}"#)
+        #expect(try roadmap["items"] == JSONValue(json: #"""
+        [{"group": "B", "title": "q", "start": "2", "milestone": true}, {"group": "A", "title": "p", "start": "1", "end": "2"}, {"group": "A", "title": "r", "start": "1"}]
+        """#))
+
+        // `size` is also what Liquid calls the number of members.
+        let axes = #""xAxis": {"title": "X", "low": "l", "high": "h"}, "yAxis": {"title": "Y", "low": "l", "high": "h"}"#
+        let bare = try await outline("portfolio-map", data: #"[{"thing": "A", "x": 0, "y": 12.5}]"#, context: "{\(axes)}")
+        #expect(try bare["items"] == JSONValue(json: #"[{"title": "A", "x": 0, "y": 12.5}]"#) && bare["size"] == nil && bare["layout"] == nil)
+        let sized = try await outline("portfolio-map", data: #"[{"thing": "A", "x": 0, "y": 1, "size": 7}]"#, context: #"{\#(axes), "sizeName": "Cost"}"#)
+        #expect(sized["items"]?.arrayValue?.first?["size"]?.numberValue == 7 && sized["size"]?.stringValue == "Cost")
+
+        let drivers = try await outline("driver-tree", data: #"[{"driver": "P", "value": "1", "combine": "add"}, {"driver": "S", "parent": "P"}, {"driver": "T", "parent": "P"}]"#, context: "{}")
+        #expect(try drivers["items"] == JSONValue(json: #"[{"title": "P", "value": "1", "combine": "add"}, {"title": "S", "parent": "P"}, {"title": "T", "parent": "P"}]"#))
+        let choices = try await outline("choice-grid", data: #"[{"question": "A", "option": "a", "chosen": false}, {"question": "A", "option": "b", "chosen": true}]"#, context: "{}")
+        #expect(try choices["items"] == JSONValue(json: #"[{"row": "A", "text": "a"}, {"row": "A", "text": "b", "chosen": true}]"#))
+    }
+
+    @Test func argumentsHaveFiguresListsAndNamedSteps() async throws {
+        let (points, _) = try await argument("equal-points", data: #"[{"point": "A", "figure": "3 %"}, {"point": "B"}]"#, context: #"{"ranked": true}"#)
+        #expect(points["units"]?.arrayValue?.first?["group"]?.stringValue == "ranking")
+        #expect(points["units"]?.arrayValue?.first?["items"]?.arrayValue?.map { $0["figure"]?.stringValue } == ["3 %", nil])
+        let (steps, _) = try await argument("argument-steps", data: #"[{"step": "A"}, {"step": "B", "details": ["x", "y"]}, {"step": "C"}]"#,
+                                            context: #"{"stepOrder": ["C", "B", "A"], "currentStep": "C", "targetStep": "A", "turnStep": "B"}"#, parameters: #"{"arrangement": "valley"}"#)
+        let group = try #require(steps["units"]?.arrayValue?.first)
+        #expect(group["current"]?.stringValue == "step-1" && group["turn"]?.stringValue == "step-2" && group["target"]?.stringValue == "step-3")
+        #expect(group["items"]?.arrayValue?[1]["points"]?.arrayValue?.compactMap(\.stringValue) == ["x", "y"])
+        let (house, _) = try await argument("strategy-house", data: #"[{"part": "goal", "title": "G"}, {"part": "pillar", "title": "A", "details": ["x"]}, {"part": "pillar", "title": "B"}]"#,
+                                            context: "{}", parameters: #"{"arrangement": "layers"}"#)
+        #expect(house["layout"]?["prefer"]?.stringValue == "layers" && house["units"]?.arrayValue?[1]["items"]?.arrayValue?[0]["points"]?.arrayValue?.count == 1)
+        let groups = try await outline("grouped-points", data: #"[{"group": "A", "point": "a", "stressed": true}, {"group": "B", "point": "b", "stressed": false}]"#, context: #"{"numbered": true}"#)
+        #expect(try groups["numbers"]?.boolValue == true && groups["items"] == JSONValue(json: #"[{"group": "A", "title": "a", "stressed": true}, {"group": "B", "title": "b"}]"#))
+    }
+
     @Test func aHierarchyKeepsNodesApartFromTheirLabels() async throws {
         let data = #"""
         [{"node": "1", "label": "Lee"}, {"node": "2", "label": "Lee", "parent": "1", "role": "Law", "assistant": true},

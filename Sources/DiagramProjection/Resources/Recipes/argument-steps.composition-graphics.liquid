@@ -6,6 +6,11 @@ text. The frame's height is only the limit.
 {%- endcomment -%}
 {%- assign names = data | map: "step" -%}
 {%- if context.stepOrder %}{% assign names = context.stepOrder %}{% endif -%}
+{%- for name in names -%}
+  {%- if name == context.currentStep %}{% assign current = forloop.index %}{% endif -%}
+  {%- if name == context.targetStep %}{% assign target = forloop.index %}{% endif -%}
+  {%- if name == context.turnStep %}{% assign turn = forloop.index %}{% endif -%}
+{%- endfor -%}
 {%- assign width = 640 -%}
 {%- if parameters.arrangement != "pyramid" and parameters.arrangement != "rows" %}{% assign width = data.size | times: 160 | at_least: 640 %}{% endif -%}
 {
@@ -15,12 +20,16 @@ text. The frame's height is only the limit.
     "message": {{ context.message | to_json }},
     {%- endif %}
     "units": [
-      {"id": "steps", "group": "steps", "items": [
+      {"id": "steps", "group": "steps",
+        {%- if current %} "current": "step-{{ current }}",{% endif %}
+        {%- if target %} "target": "step-{{ target }}",{% endif %}
+        {%- if turn %} "turn": "step-{{ turn }}",{% endif %} "items": [
         {%- for name in names %}
         {%- assign row = data | where: "step", name | first %}
         {"id": "step-{{ forloop.index }}", "title": {{ row.step | to_json }}
           {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
           {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}
+          {%- if row.details %}, "points": {{ row.details | to_json }}{% endif %}
           {%- if row.icon %}, "icon": {{ row.icon | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ]}

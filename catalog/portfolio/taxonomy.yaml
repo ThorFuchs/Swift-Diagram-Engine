@@ -75,6 +75,7 @@ groups:
     - composition.executive-summary
     - composition.profile-sheet
     - composition.explanatory-figure
+    - composition.message-figure
   - id: multi-figure
     qualification: Panels stay independent unless a shared contract is declared.
     origin: portfolio-2026-12
@@ -192,6 +193,16 @@ extensions:
     - people-cards
     - described-milestones
     - quotes
+    - statement-matrix
+    - shifts
+    - lane-roadmap
+    - portfolio-map
+    - linked-statements
+    - reasons-and-conclusion
+    - choice-grid
+    - driver-tree
+    - question-tree
+    - steps-and-support
     qualification: Points in words, by how they belong together. Places and widths measure nothing.
     origin: portfolio-2026-12
 - model: trees

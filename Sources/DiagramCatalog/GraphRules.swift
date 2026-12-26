@@ -237,15 +237,15 @@ extension SemanticRules {
     }
 
     /// Parents that aren't nodes, and nodes below themselves.
-    static func parents(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+    static func parents(_ rows: [JSONValue], of field: String = "node") -> [SemanticDiagnostic] {
         var found: [SemanticDiagnostic] = []
-        let parents = Dictionary(rows.compactMap { row in row["node"]?.stringValue.map { ($0, row["parent"]?.stringValue) } },
+        let parents = Dictionary(rows.compactMap { row in row[field]?.stringValue.map { ($0, row["parent"]?.stringValue) } },
                                  uniquingKeysWith: { first, _ in first })
         for (index, row) in rows.enumerated() {
-            guard let node = row["node"]?.stringValue, let parent = row["parent"]?.stringValue else { continue }
+            guard let node = row[field]?.stringValue, let parent = row["parent"]?.stringValue else { continue }
             guard parents.keys.contains(parent) else {
                 found.append(SemanticDiagnostic(kind: .unknownReference, severity: .violation, path: "data[\(index)].parent",
-                                                message: "\(parent) is not a node of the rows.",
+                                                message: "\(parent) is not a \(field) of the rows.",
                                                 suggestion: "Correct the name, or add a row for \(parent)."))
                 continue
             }
@@ -256,7 +256,7 @@ extension SemanticRules {
             if next == node {
                 found.append(SemanticDiagnostic(kind: .cycle, severity: .violation, path: "data[\(index)].parent",
                                                 message: "\(node) is below itself.",
-                                                suggestion: "Give one node of the circle another parent."))
+                                                suggestion: "Give one \(field) of the circle another parent."))
             }
         }
         return found

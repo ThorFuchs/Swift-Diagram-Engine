@@ -9749,6 +9749,48 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<question, option, chosen?>>",
+    "primaryModel": "role-structured",
+    "reason": "Each option answers one question.",
+    "requiredRoles": [
+     "question",
+     "option"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "choice-grid",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "choice-grid",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The options of a question exclude each other, unless several are chosen."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Choice grid",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/choice-grid",
+   "sourcePath": "catalog/portfolio/specimens/choice-grid.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target, value>>",
     "primaryModel": "graphs",
     "reason": "Weighted links between peers.",
@@ -11241,6 +11283,48 @@
   {
    "binding": {
     "domainPolicy": "closed",
+    "normalizedWire": "List<Record<part, text, diagram, value, title, speaker>>",
+    "primaryModel": "composition",
+    "reason": "A message with the diagrams that show it and a few words that explain them.",
+    "requiredRoles": [
+     "part",
+     "text"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative facts."
+    ]
+   },
+   "family": "editorial",
+   "group": "composition",
+   "id": "composition.message-figure",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "composition.message-figure",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The diagrams show what the message says."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Message figure",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "composition/editorial/composition.message-figure",
+   "sourcePath": "catalog/portfolio/specimens/composition.message-figure.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
     "normalizedWire": "List<Record<title, value, unit>>",
     "primaryModel": "composition",
     "reason": "Few facts, written as they are.",
@@ -12230,6 +12314,47 @@
    "schemaVersion": "0.1.0",
    "selector": "color-design/color-grid/direct-color-grid",
    "sourcePath": "catalog/portfolio/specimens/direct-color-grid.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<driver, value?, parent?, combine?>>",
+    "primaryModel": "role-structured",
+    "reason": "A driver explains the one named as its parent.",
+    "requiredRoles": [
+     "driver"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "driver-tree",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "driver-tree",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The values fit together as combine says."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Driver tree",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/driver-tree",
+   "sourcePath": "catalog/portfolio/specimens/driver-tree.yaml"
   },
   {
    "binding": {
@@ -13391,6 +13516,49 @@
   {
    "binding": {
     "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<lane, plan, text?, start, end?, milestone?>>",
+    "primaryModel": "role-structured",
+    "reason": "A plan lies in one lane and in declared periods.",
+    "requiredRoles": [
+     "lane",
+     "plan",
+     "start"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "lane-roadmap",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "lane-roadmap",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The periods follow each other without a gap."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Lane roadmap",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/lane-roadmap",
+   "sourcePath": "catalog/portfolio/specimens/lane-roadmap.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<layer, label>>",
     "primaryModel": "geography",
     "reason": "Rows are layers; their order is the order of drawing.",
@@ -13506,6 +13674,47 @@
    "schemaVersion": "0.1.0",
    "selector": "graphs/linked-structure/linked-data-structure",
    "sourcePath": "catalog/portfolio/specimens/linked-data-structure.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<statement, title?, link?>>",
+    "primaryModel": "role-structured",
+    "reason": "A link says how a statement follows from the one before it.",
+    "requiredRoles": [
+     "statement"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "linked-statements",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "linked-statements",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Each statement really follows from the one before it, as its link says."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Linked statements",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/linked-statements",
+   "sourcePath": "catalog/portfolio/specimens/linked-statements.yaml"
   },
   {
    "binding": {
@@ -14314,6 +14523,49 @@
   },
   {
    "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<thing, x, y, size?, text?>>",
+    "primaryModel": "role-structured",
+    "reason": "Two judgements from 0 to 100 place a thing.",
+    "requiredRoles": [
+     "thing",
+     "x",
+     "y"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "portfolio-map",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "portfolio-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All things are judged by the same two scales."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Portfolio map",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/portfolio-map",
+   "sourcePath": "catalog/portfolio/specimens/portfolio-map.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "open",
     "normalizedWire": "List<Record<source, target>>",
     "primaryModel": "graphs",
@@ -14550,6 +14802,47 @@
    "schemaVersion": "0.1.0",
    "selector": "role-structured/outline/pros-and-cons",
    "sourcePath": "catalog/portfolio/specimens/pros-and-cons.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<question, text?, parent?, answer?>>",
+    "primaryModel": "role-structured",
+    "reason": "A question is a part of the one named as its parent.",
+    "requiredRoles": [
+     "question"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "question-tree",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "question-tree",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The parts of a question answer it completely."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Question tree",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/question-tree",
+   "sourcePath": "catalog/portfolio/specimens/question-tree.yaml"
   },
   {
    "binding": {
@@ -14905,6 +15198,47 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<reason, text?>>",
+    "primaryModel": "role-structured",
+    "reason": "All reasons lead to the one conclusion.",
+    "requiredRoles": [
+     "reason"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "reasons-and-conclusion",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "reasons-and-conclusion",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The reasons together are enough for the conclusion."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Reasons and conclusion",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/reasons-and-conclusion",
+   "sourcePath": "catalog/portfolio/specimens/reasons-and-conclusion.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<node, port, side?>>",
     "primaryModel": "graphs",
     "reason": "Ports as rows; the links are declared.",
@@ -15222,6 +15556,48 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<subject?, before, after>>",
+    "primaryModel": "role-structured",
+    "reason": "A subject has one before and one after.",
+    "requiredRoles": [
+     "before",
+     "after"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "shifts",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "shifts",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Before and after are about the same subject."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Shifts",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/shifts",
+   "sourcePath": "catalog/portfolio/specimens/shifts.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<stage, value, target>>",
     "primaryModel": "indexed-series",
@@ -15338,6 +15714,91 @@
    "schemaVersion": "0.1.0",
    "selector": "graphs/state-machine/state-transition",
    "sourcePath": "catalog/portfolio/specimens/state-transition.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<aspect, statement, thing>>",
+    "primaryModel": "role-structured",
+    "reason": "Each statement says something about one thing under one aspect.",
+    "requiredRoles": [
+     "aspect",
+     "statement",
+     "thing"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "statement-matrix",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "statement-matrix",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All things are judged by the same aspects."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Statement matrix",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/statement-matrix",
+   "sourcePath": "catalog/portfolio/specimens/statement-matrix.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "closed",
+    "normalizedWire": "List<Record<part, title, text?>>",
+    "primaryModel": "role-structured",
+    "reason": "A row is a step or something that carries all steps.",
+    "requiredRoles": [
+     "part",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "outline",
+   "group": "role-structured",
+   "id": "steps-and-support",
+   "implementation": {
+    "apiVersion": "0.10.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "steps-and-support",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Every support is needed for all steps."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Steps and support",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/outline/steps-and-support",
+   "sourcePath": "catalog/portfolio/specimens/steps-and-support.yaml"
   },
   {
    "binding": {

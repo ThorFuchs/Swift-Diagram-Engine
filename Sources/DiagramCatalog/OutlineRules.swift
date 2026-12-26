@@ -25,6 +25,29 @@ extension SemanticRules {
             return repeats(rows, by: ["person"])
         case "quotes":
             return []
+        case "statement-matrix":
+            return groupCount(rows, "thing", 1...7) + groupCount(rows, "aspect", 1...16) + listed(rows, "thing", context, "thingOrder")
+                + listed(rows, "aspect", context, "aspectOrder") + highlighted(context, among: names(rows, "thing"), "a thing of the rows")
+        case "shifts":
+            return bothNames(context)
+        case "lane-roadmap":
+            return groupCount(rows, "lane", 1...10) + listed(rows, "lane", context, "laneOrder") + spans(rows, context)
+        case "portfolio-map":
+            return repeats(rows, by: ["thing"]) + sizes(rows, context)
+                + highlighted(context, among: Set(context?["zoneNames"]?.arrayValue?.compactMap(\.stringValue) ?? []), "one of zoneNames")
+        case "linked-statements":
+            return rows.first?["link"] == nil ? [] : [
+                contradiction(at: "data[0].link", "The first statement follows from nothing.", "Leave its link out, or add the statement before it.")]
+        case "reasons-and-conclusion":
+            return repeats(rows, by: ["reason"])
+        case "choice-grid":
+            return groupCount(rows, "question", 1...16) + optionCount(rows) + listed(rows, "question", context, "questionOrder")
+        case "driver-tree":
+            return repeats(rows, by: ["driver"]) + parents(rows, of: "driver") + combined(rows)
+        case "question-tree":
+            return repeats(rows, by: ["question"]) + parents(rows, of: "question")
+        case "steps-and-support":
+            return repeats(rows, by: ["title"]) + processParts(rows)
         case "nested-blocks":
             return forest(rows)
         case "organization-chart":
@@ -49,6 +72,73 @@ extension SemanticRules {
         let expected = allowed.count == 1 ? "exactly \(allowed.lowerBound)" : "\(allowed.lowerBound) to \(allowed.upperBound)"
         return [contradiction(at: "data", "The rows name \(count) different values of \(field). The graphic needs \(expected).",
                               count < allowed.lowerBound ? "Add rows with another \(field)." : "Join some of them, or choose another type.")]
+    }
+
+    private static func highlighted(_ context: JSONValue?, among names: Set<String>, _ what: String) -> [SemanticDiagnostic] {
+        guard let name = context?["highlight"]?.stringValue, !names.contains(name) else { return [] }
+        return [chartFinding(.unknownReference, "context.highlight", "\(name) is not \(what).", "Correct the name, or leave highlight out.")]
+    }
+
+    /// One name alone would leave the other side to a guess.
+    private static func bothNames(_ context: JSONValue?) -> [SemanticDiagnostic] {
+        guard (context?["beforeName"] == nil) != (context?["afterName"] == nil) else { return [] }
+        let missing = context?["beforeName"] == nil ? "beforeName" : "afterName"
+        return [contradiction(at: "context", "\(missing) is missing, and the other name stands alone.", "Add \(missing), or leave both out.")]
+    }
+
+    /// Plans lie in the declared periods and don't end before they start. A milestone is a moment.
+    private static func spans(_ rows: [JSONValue], _ context: JSONValue?) -> [SemanticDiagnostic] {
+        let order = context?["periodOrder"]?.arrayValue?.compactMap(\.stringValue) ?? []
+        let periods = "context.periodOrder"
+        return unlisted(rows, "start", in: order, at: periods) + unlisted(rows, "end", in: order, at: periods) + rows.enumerated().compactMap { index, row in
+            guard let end = row["end"]?.stringValue else { return nil }
+            if row["milestone"]?.boolValue == true {
+                return contradiction(at: "data[\(index)].end", "A milestone has no end.", "Leave the end out, or make it a plan.")
+            }
+            guard let from = row["start"]?.stringValue.flatMap({ order.firstIndex(of: $0) }), let to = order.firstIndex(of: end), to < from else { return nil }
+            return chartFinding(.outOfOrder, "data[\(index)].end", related: [periods], "The plan ends before it starts.", "Correct start or end.")
+        }
+    }
+
+    /// Areas are compared, so all have one, and sizeName says what they show.
+    private static func sizes(_ rows: [JSONValue], _ context: JSONValue?) -> [SemanticDiagnostic] {
+        let without = rows.indices.filter { rows[$0]["size"] == nil }
+        guard without.count < rows.count else {
+            return context?["sizeName"] == nil ? [] : [contradiction(at: "context.sizeName", "No row has a size.", "Add the sizes, or leave sizeName out.")]
+        }
+        let name = context?["sizeName"] != nil ? [] : [contradiction(at: "context", "Nothing says what the size shows.", "Add sizeName, such as cost in euros.")]
+        return name + without.map { contradiction(at: "data[\($0)]", "The row has no size, but others have one.", "Add its size, or leave the size out everywhere.") }
+    }
+
+    /// A question with one option isn't a choice.
+    private static func optionCount(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        named(rows, by: "question").compactMap { question in
+            guard !(2...6).contains(question.rows.count) else { return nil }
+            return contradiction(at: "data[\(question.rows[0].index)].question", related: question.rows.dropFirst().map { "data[\($0.index)]" },
+                                 "\(question.name) has \(question.rows.count) \(question.rows.count == 1 ? "option" : "options"). It needs 2 to 6.",
+                                 question.rows.count == 1 ? "Add what else is possible." : "Join some of them, or split the question.")
+        }
+    }
+
+    /// The parts of a driver are combined, so there are at least two, and a quotient has exactly two.
+    private static func combined(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        rows.enumerated().compactMap { index, row in
+            guard let combine = row["combine"]?.stringValue, let driver = row["driver"]?.stringValue else { return nil }
+            let count = rows.count { $0["parent"]?.stringValue == driver }
+            guard count < 2 || combine == "divide" && count != 2 else { return nil }
+            return contradiction(at: "data[\(index)].combine", "\(driver) has \(count) \(count == 1 ? "driver" : "drivers") below it. To \(combine) needs \(combine == "divide" ? "exactly 2" : "at least 2").",
+                                 "Add the missing driver, or leave combine out.")
+        }
+    }
+
+    /// Two to seven steps, and one to six things that carry them.
+    private static func processParts(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        [("step", 2...7), ("support", 1...6)].compactMap { part, allowed in
+            let count = rows.count { $0["part"]?.stringValue == part }
+            guard !allowed.contains(count) else { return nil }
+            return contradiction(at: "data", "The rows have the part \(part) \(count) times. The graphic needs \(allowed.lowerBound) to \(allowed.upperBound).",
+                                 count < allowed.lowerBound ? "Add a row with the part \(part)." : "Join some of them.")
+        }
     }
 
     /// One root or several, and everything else below them.

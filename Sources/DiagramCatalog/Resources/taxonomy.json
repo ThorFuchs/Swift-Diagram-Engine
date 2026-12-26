@@ -3557,7 +3557,7 @@
      "qualification": "What a statement rests on, as roles and relations. The arrangement is only a preference."
     },
     {
-     "contextualIntent": "Show points in words as levels, rings, groups, a cycle, people or events.",
+     "contextualIntent": "Show points in words as levels, rings, groups, a cycle, people, events, a matrix, a tree or a chain of reasons.",
      "id": "outline",
      "origin": "portfolio-2026-12",
      "profiles": [
@@ -3738,6 +3738,186 @@
        "requiredChecks": "The schemas say everything that can be checked.",
        "runtimeAdmission": "recipe",
        "semanticInput": "person + quote + role + picture",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/statement-matrix.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "statement-matrix",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The rows name 1 to 7 things and up to 16 aspects. thingOrder and aspectOrder list exactly these. highlight is one of the things.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "aspect + statement + thing",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/shifts.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "shifts",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "beforeName and afterName come together or not at all.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "before + after + subject",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/lane-roadmap.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "lane-roadmap",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "start and end are periods of periodOrder, and end is not before start. A milestone has no end. The rows name 1 to 10 lanes, and laneOrder lists exactly these.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "lane + plan + start + end + milestone + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/portfolio-map.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "portfolio-map",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each thing appears once. Either all rows have a size or none, and sizeName says what it is. highlight is one of zoneNames.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "thing + x + y + size + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/linked-statements.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "linked-statements",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The first row has no link.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "statement + title + link",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/reasons-and-conclusion.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "reasons-and-conclusion",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each reason appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "reason + text",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/choice-grid.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "choice-grid",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "The rows name 1 to 16 questions with 2 to 6 options each. questionOrder lists exactly these.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "question + option + chosen",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/driver-tree.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "driver-tree",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each driver appears once. Parents are drivers of the rows, and none is below itself. Only a driver with at least two others below it has a combine, and divide needs exactly two.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "driver + value + parent + combine",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/question-tree.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "question-tree",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each question appears once. Parents are questions of the rows, and none is below itself.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "question + text + parent + answer",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/steps-and-support.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "steps-and-support",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "2 to 7 rows are steps and 1 to 6 are supports. Each title appears once.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "part + title + text",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }
@@ -8238,6 +8418,24 @@
        "requiredChecks": "unique-slot-ids",
        "runtimeAdmission": "engine-native-input",
        "semanticInput": "hero graphic + explanatory panels + optional caption",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/composition.message-figure.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "composition.message-figure",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "1 to 4 rows are diagrams, and up to 8 are numbers, points or quotes. Each diagram is valid for its own type and is not a message figure.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "part + text + diagram + value + title + speaker",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }

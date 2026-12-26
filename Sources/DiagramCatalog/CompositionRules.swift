@@ -52,6 +52,8 @@ extension SemanticRules {
             return grouped(rows, by: "section", unique: nil, what: "cards") + filledCards(rows, at: "data")
         case "small-multiples":
             return repeats(rows, by: ["panel", "label"]) + sameMoments(rows) + onScale(["value"])
+        case "message-figure":
+            return figureParts(rows)
         case "freeform":
             return tree(rows) + parts(rows)
         default:
@@ -121,6 +123,34 @@ extension SemanticRules {
             } else {
                 must.contains(field) || may.contains(field) ? nil
                     : contradiction(at: "\(path).\(field)", "A card of the kind \(kind) doesn't show the field \(field).", "Leave it out, or make another card of it.")
+            }
+        }
+    }
+
+    // MARK: Message figures
+
+    /// Every part has what it needs and nothing that it doesn't show.
+    private static func figureParts(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
+        let members: [String: (must: Set<String>, may: Set<String>)] = [
+            "diagram": (["diagram"], ["title"]), "number": (["value"], []), "point": ([], ["title"]), "quote": ([], ["speaker"]),
+        ]
+        let diagrams = rows.count { $0["part"]?.stringValue == "diagram" }, words = rows.count - diagrams
+        var found: [SemanticDiagnostic] = []
+        if !(1...4).contains(diagrams) {
+            found.append(contradiction(at: "data", "\(diagrams) rows are diagrams. The figure needs 1 to 4.", diagrams == 0 ? "Add one, or choose a type without diagrams." : "Make another figure of some of them."))
+        }
+        if words > 8 {
+            found.append(contradiction(at: "data", "\(words) rows are numbers, points or quotes. There is room for 8.", "Keep those that explain the message."))
+        }
+        return found + rows.enumerated().flatMap { index, row -> [SemanticDiagnostic] in
+            guard let part = row["part"]?.stringValue, let (must, may) = members[part] else { return [] }
+            return ["diagram", "value", "title", "speaker"].compactMap { field in
+                if row[field] == nil {
+                    must.contains(field) ? contradiction(at: "data[\(index)]", "A row with the part \(part) needs the field \(field).", "Add it, or choose another part.") : nil
+                } else {
+                    must.contains(field) || may.contains(field) ? nil
+                        : contradiction(at: "data[\(index)].\(field)", "A row with the part \(part) doesn't show the field \(field).", "Leave it out, or make another row of it.")
+                }
             }
         }
     }

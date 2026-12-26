@@ -87,6 +87,11 @@ public struct Projector: Sendable {
     /// The profile that ``resolver`` and ``bindings`` belong to; nil for tokens of your own.
     public private(set) var profile: DiagramProfile?
 
+    /// The engines that draw diagrams inside another one, such as the chart of a message figure. The first with a
+    /// recipe for the diagram's type draws it. A host without some of them, or with a choice of its own, sets the list.
+    public var nestedEngines = ["composition-graphics", "graph-graphics", "chart-graphics", "temporal-graphics", "color-graphics", "typography-graphics",
+                                "cartography", "plot", "vega-lite", "echarts", "graphviz", "antv-g2", "mermaid", "plantuml"]
+
     /// The member of a theme that names a `DiagramProfile` for one request, next to `theme`.
     public static let profileKey = "profile"
 
@@ -152,11 +157,13 @@ public struct Projector: Sendable {
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try roles(theme: input.theme)
+        let nested = try await nestedRequests(of: input, specimen: specimen, parameters: parameters)
         let context: LiquidObject = [
             "data": try Self.liquid(input.data),
             "context": try Self.liquid(input.context ?? .object([:])),
             "parameters": try Self.liquid(parameters),
             "style": try Self.liquid(style.recipeValue()),
+            "diagrams": try Self.liquid(nested),
         ]
         var source: String
         do {

@@ -36,7 +36,31 @@ import Testing
          [.contradiction, .contradiction, .contradiction, .contradiction]),
         ("composition.freeform", #"[{"node":"r","kind":"row"},{"node":"s","kind":"spacer","length":1},{"node":"e","parent":"x","kind":"ellipse","width":1,"height":1}]"#, nil,
          [.contradiction, .unknownReference, .contradiction]),
+        ("composition.message-figure", #"[{"part":"point","text":"t"},{"part":"number","text":"t","speaker":"s"}]"#, nil, [.contradiction, .contradiction, .contradiction]),
+        ("composition.message-figure", #"[{"part":"diagram","text":"t","value":"1"},{"part":"quote","text":"t","title":"x"}]"#, nil, [.contradiction, .contradiction, .contradiction]),
     ]
+
+    /// A diagram in a figure is held to the contract of its own type, with paths that lead into it.
+    @Test func aDiagramInAFigureIsCheckedToo() throws {
+        let specimen = try #require(catalog.specimen("composition.message-figure"))
+        func rows(_ diagram: String) throws -> JSONValue { try JSONValue(json: #"[{"part":"point","text":"t"},{"part":"diagram","text":"t","diagram":\#(diagram)}]"#) }
+        func violations(_ diagram: String) throws -> [String] {
+            try catalog.validate(data: rows(diagram), context: specimen.example.context, for: specimen).map(\.description)
+        }
+        let own = "role-structured/argument/argument-steps"
+        #expect(try violations(#"{"type":"\#(own)","data":[{"step":"A"},{"step":"B"}]}"#).isEmpty)
+        #expect(try violations(#"{"type":"\#(own)","data":[{"step":"A"},{"step":1}]}"#).contains { $0.hasPrefix("data[1].diagram.data[1].step: ") })
+        #expect(try violations(#"{"type":"a/b/c","data":[]}"#) == ["data[1].diagram.type: there is no diagram type a/b/c"])
+        #expect(try violations(#"{"type":"\#(specimen.selector)","data":[]}"#) == ["data[1].diagram.type: a message figure can't stand in another one"])
+        let findings = try catalog.checkSemantics(data: rows(#"{"type":"\#(own)","data":[{"step":"A"},{"step":"A"}]}"#), context: specimen.example.context, for: specimen).diagnostics
+        #expect(findings.map(\.path) == ["data[1].diagram.data[1]"] && findings.first?.related == ["data[1].diagram.data[0]"])
+        // Additivity is asked once for the whole figure.
+        let stacked = try #require(catalog.specimen("stacked-absolute-column")), encoded = JSONValue.object([
+            "type": .string(stacked.selector.description), "data": stacked.example.data, "context": stacked.example.context ?? .object([:])])
+        let figure = JSONValue.array([.object(["part": .string("diagram"), "text": .string("t"), "diagram": encoded])])
+        #expect(catalog.checkSemantics(data: figure, context: specimen.example.context, for: specimen).missingInformation.map(\.path) == ["qualifications.additive"])
+        #expect(catalog.checkSemantics(data: figure, context: specimen.example.context, qualifications: DataQualifications(additive: true), for: specimen).diagnostics.isEmpty)
+    }
 
     @Test(arguments: cases)
     func theRulesFindWhatTheSchemasMiss(id: String, data: String, context: String?, kinds: [Kind]) throws {

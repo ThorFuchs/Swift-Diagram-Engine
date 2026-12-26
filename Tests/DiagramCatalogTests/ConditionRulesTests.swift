@@ -15,6 +15,7 @@ import Testing
 
     // The context is that of the example where none is given.
     static let columns = #"{"amountUnit":"t","rateUnit":"%","periodMeaning":"m","periodOrder":["a","b"]}"#
+    static let axes = #""xAxis":{"title":"X","low":"l","high":"h"},"yAxis":{"title":"Y","low":"l","high":"h"}"#
     static let events = #"{"calendar":"gregorian","timeZone":"UTC"}"#
     static let comparisons: [Case] = [
         ("category-change-arrow", #"[{"category":"A","before":1,"after":2},{"category":"A","before":1,"after":2}]"#, nil, [.duplicateKey]),
@@ -137,6 +138,25 @@ import Testing
         ("organization-chart", #"[{"node":"A"},{"node":"O","parent":"A","assistant":true},{"node":"B","parent":"O"},{"node":"P","assistant":true}]"#, "{}",
          [.contradiction, .contradiction]),
         ("organization-chart", #"[{"node":"A"},{"node":"B","parent":"A"}]"#, #"{"levelNames":["Head"]}"#, [.contradiction]),
+        ("statement-matrix", #"[{"aspect":"p","thing":"A","statement":"s"},{"aspect":"q","thing":"B","statement":"s"}]"#, #"{"thingOrder":["B","A"],"highlight":"B"}"#, []),
+        ("statement-matrix", #"[{"aspect":"p","thing":"A","statement":"s"},{"aspect":"q","thing":"B","statement":"s"}]"#, #"{"aspectOrder":["p"],"highlight":"p"}"#,
+         [.unknownReference, .unknownReference]),
+        ("shifts", #"[{"before":"a","after":"b"}]"#, #"{"beforeName":"Now"}"#, [.contradiction]),
+        ("lane-roadmap", #"[{"lane":"A","plan":"p","start":"Q1","end":"Q2"},{"lane":"B","plan":"q","start":"Q2","milestone":true}]"#, #"{"periodOrder":["Q1","Q2"]}"#, []),
+        ("lane-roadmap", #"[{"lane":"A","plan":"p","start":"Q2","end":"Q1"},{"lane":"A","plan":"q","start":"Q3"},{"lane":"A","plan":"r","start":"Q1","end":"Q2","milestone":true}]"#,
+         #"{"periodOrder":["Q1","Q2"]}"#, [.unknownReference, .outOfOrder, .contradiction]),
+        ("portfolio-map", #"[{"thing":"A","x":1,"y":2,"size":3},{"thing":"B","x":1,"y":2}]"#, #"{\#(axes),"highlight":"Now"}"#, [.contradiction, .contradiction, .unknownReference]),
+        ("portfolio-map", #"[{"thing":"A","x":1,"y":2}]"#, #"{\#(axes),"sizeName":"Cost"}"#, [.contradiction]),
+        ("linked-statements", #"[{"statement":"a","link":"so"},{"statement":"b"}]"#, "{}", [.contradiction]),
+        ("reasons-and-conclusion", #"[{"reason":"a"},{"reason":"a"}]"#, #"{"conclusion":"c"}"#, [.duplicateKey]),
+        ("choice-grid", #"[{"question":"A","option":"a"},{"question":"A","option":"b","chosen":true},{"question":"B","option":"a"}]"#, #"{"questionOrder":["B","A"]}"#, [.contradiction]),
+        ("driver-tree", #"[{"driver":"P","combine":"subtract"},{"driver":"S","parent":"P"},{"driver":"C","parent":"P"}]"#, "{}", []),
+        ("driver-tree", #"[{"driver":"P","combine":"divide"},{"driver":"S","parent":"P","combine":"add"},{"driver":"T","parent":"X"}]"#, "{}", [.unknownReference, .contradiction, .contradiction]),
+        ("question-tree", #"[{"question":"A","parent":"B"},{"question":"B","parent":"A"}]"#, "{}", [.cycle, .cycle]),
+        ("steps-and-support", #"[{"part":"step","title":"A"},{"part":"step","title":"B"},{"part":"step","title":"A"}]"#, "{}", [.duplicateKey, .contradiction]),
+        ("strategy-house", #"[{"part":"goal","title":"G","details":["x"]},{"part":"pillar","title":"A","details":["x"]},{"part":"pillar","title":"B"}]"#, "{}", [.contradiction]),
+        ("argument-steps", #"[{"step":"A"},{"step":"B"},{"step":"C"}]"#, #"{"currentStep":"A","targetStep":"C","turnStep":"B"}"#, []),
+        ("argument-steps", #"[{"step":"A"},{"step":"B"},{"step":"C"}]"#, #"{"currentStep":"D","turnStep":"A"}"#, [.unknownReference, .contradiction]),
         ("temporal-period-column", #"[{"start":"2026-02-01","end":"2026-03-01","value":1},{"start":"2026-01-01","end":"2026-02-02","value":1}]"#, nil, [.contradiction]),
     ]
 
@@ -216,6 +236,17 @@ import Testing
         #expect(check.diagnostics.allSatisfy { !$0.path.isEmpty && !$0.message.isEmpty && !$0.suggestion.isEmpty })
     }
 
+    @Test func aValleyNeedsItsLowestStep() throws {
+        let specimen = try #require(catalog.specimen("argument-steps")), rows = try JSONValue(json: #"[{"step":"A"},{"step":"B"},{"step":"C"}]"#)
+        func paths(_ context: String, _ arrangement: String) throws -> [String] {
+            try catalog.checkSemantics(data: rows, context: JSONValue(json: context), parameters: JSONValue(json: #"{"arrangement":"\#(arrangement)"}"#), for: specimen).diagnostics.map(\.path)
+        }
+        #expect(try paths("{}", "valley") == ["parameters.arrangement"] && paths("{}", "stairs").isEmpty)
+        #expect(try paths(#"{"turnStep":"B"}"#, "valley").isEmpty)
+        // The order of the context decides which step is at an end.
+        #expect(try paths(#"{"turnStep":"B","stepOrder":["B","A","C"]}"#, "valley") == ["context.turnStep"])
+    }
+
     @Test func theViewCanBreakACondition() throws {
         func kinds(_ id: String, _ parameters: String, _ data: String) throws -> [Kind] {
             let specimen = try #require(catalog.specimen(id))
@@ -259,7 +290,7 @@ import Testing
     @Test func whatOnlyAPersonCanJudge() {
         let tested = Set(Self.all.map(\.0))
         let sorted = Set(catalog.specimens.filter { $0.input.judgements != nil }.map(\.id))
-        #expect(sorted.subtracting(tested) == ["sample-frequency-histogram", "typography.geometry.glyph-anatomy", "typography.repertoire.glyph-grid"])
+        #expect(sorted.subtracting(tested) == ["composition.message-figure", "sample-frequency-histogram", "typography.geometry.glyph-anatomy", "typography.repertoire.glyph-grid"])
         #expect(tested.isSubset(of: sorted))
         #expect(catalog.specimens.allSatisfy { ($0.input.judgements ?? ["."]).allSatisfy { $0.hasSuffix(".") } })
     }

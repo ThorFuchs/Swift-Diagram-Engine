@@ -1,0 +1,30 @@
+{%- comment -%}
+role-structured/outline/choice-grid → Swift-Composition-Graphics.
+A row for each question with its options. A column has no meaning of its own.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{%- assign names = data | map: "question" | uniq -%}
+{%- if context.questionOrder %}{% assign names = context.questionOrder %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "choices",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if parameters.arrangement %}
+    "layout": {"prefer": {{ parameters.arrangement | to_json }}},
+    {%- endif %}
+    "items": [
+      {%- for name in names %}
+      {%- assign rows = data | where: "question", name %}
+      {%- assign outer = forloop.last %}
+      {%- for row in rows %}
+      {"row": {{ row.question | to_json }}, "text": {{ row.option | to_json }}
+        {%- if row.chosen %}, "chosen": true{% endif %}}{% unless outer and forloop.last %},{% endunless %}
+      {%- endfor %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

@@ -11,6 +11,15 @@
   `described-cycle`, `people-cards`, `described-milestones`, `quotes`, `organization-chart` and `nested-blocks`.
   Swift-Composition-Graphics 0.9 draws them, as high as their text. Rules check orders, the number of groups, and the
   parents, assistants and level names of a hierarchy.
+- **The catalogue of argument diagrams is complete.** Ten more types show how a line of thought is built: `statement-matrix`,
+  `shifts`, `lane-roadmap`, `portfolio-map`, `linked-statements`, `reasons-and-conclusion`, `choice-grid`, `driver-tree`,
+  `question-tree` and `steps-and-support`. The pillars of a house and the steps of a way can have details, a house can stand in
+  layers or rows, equal points can have a large figure or be ranked, steps can go through a valley and name where one
+  stands, and grouped points can be numbered or stressed.
+- **A message with its diagrams**, `composition.message-figure`: one to four diagrams of any type of the catalogue with numbers,
+  remarks and quotes beside or below them. Each diagram is checked by the contract of its own type, with paths such as
+  `data[0].diagram.data[2].value`, and is drawn as wide as it is shown. `Projector.nestedEngines` says which engine
+  draws what. The request brings them along (`NestedDiagrams`), so it can be cached and stored like any other.
 - **Documents compute before they draw.** The new optional part `prepare` of a `DiagramDocument` is a pipeline of
   Swift-Pivot that turns raw rows into the rows a diagram type needs, such as the bins of a histogram. The new module
   `DiagramPreparation` computes it with `Projector.prepare(_:)`, keeps units and additivity, and leads from every

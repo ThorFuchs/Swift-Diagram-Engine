@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: steps-and-support
+group: role-structured
+family: outline
+name: Steps and support
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: closed
+  normalizedWire: List<Record<part, title, text?>>
+  requiredRoles:
+  - part
+  - title
+  reason: A row is a step or something that carries all steps.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.10.0
+  recipeGroupCandidate: steps-and-support
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

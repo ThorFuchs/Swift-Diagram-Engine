@@ -8774,6 +8774,66 @@
    "type": "role-structured/outline/quotes"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/statement-matrix"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/shifts"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/lane-roadmap"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/portfolio-map"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/linked-statements"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/reasons-and-conclusion"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/choice-grid"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/driver-tree"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/question-tree"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/outline/steps-and-support"
+  },
+  {
    "engine": "mermaid",
    "examples": 3,
    "route": "recipe",
@@ -10596,6 +10656,12 @@
    "examples": 3,
    "route": "recipe",
    "type": "composition/editorial/composition.explanatory-figure"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "composition/editorial/composition.message-figure"
   },
   {
    "engine": "composition-graphics",

@@ -12,6 +12,9 @@ The graphic is as high as its text; the height of the frame is no limit.
     {%- if context.message %}
     "message": {{ context.message | to_json }},
     {%- endif %}
+    {%- if context.numbered %}
+    "numbers": true,
+    {%- endif %}
     {%- if parameters.headings %}
     "headings": {{ parameters.headings | to_json }},
     {%- endif %}
@@ -24,7 +27,8 @@ The graphic is as high as its text; the height of the frame is no limit.
       {%- assign outer = forloop.last %}
       {%- for row in rows %}
       {"group": {{ row.group | to_json }}, "title": {{ row.point | to_json }}
-        {%- if row.text %}, "text": {{ row.text | to_json }}{% endif %}}{% unless outer and forloop.last %},{% endunless %}
+        {%- if row.text %}, "text": {{ row.text | to_json }}{% endif %}
+        {%- if row.stressed %}, "stressed": true{% endif %}}{% unless outer and forloop.last %},{% endunless %}
       {%- endfor %}
       {%- endfor %}
     ]

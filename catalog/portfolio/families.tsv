@@ -7,7 +7,7 @@ composition/status	composition	status	semantic-model	The state is given, never i
 composition/text	composition	text	semantic-model	Text and attribution come from the caller.	3	False		composition-graphics	Semantic textual content.
 composition/media	composition	media	semantic-model	The picture or graphic comes from the caller; nothing is fetched.	1	False		composition-graphics	Caller-bound media.
 composition/collection	composition	collection	semantic-model	Order comes from the caller; items keep their own meaning.	3	False		composition-graphics	Ordered repeated components.
-composition/editorial	composition	editorial	semantic-model	Each part has a named role; conclusions come from the caller.	4	False		composition-graphics	Role-defined editorial composites.
+composition/editorial	composition	editorial	semantic-model	Each part has a named role; conclusions come from the caller.	5	False		composition-graphics	Role-defined editorial composites.
 composition/multi-figure	composition	multi-figure	semantic-model	Panels stay independent unless a shared contract is declared.	4	False		composition-graphics	Multiple panels or named sections.
 composition/authored-composition	composition	authored-composition	semantic-model	The scene is fully authored and carries no data projection.	1	False		composition-graphics	Explicit declarative graphic tree.
 type-design/type-identity	type-design	type-identity	semantic-model	One exact face; characters from its own repertoire, no substitution.	4	False		typography-graphics	Introduce one exact font face by its characters.
@@ -16,4 +16,4 @@ type-design/text-shaping	type-design	text-shaping	semantic-model	Shaped by the e
 type-design/font-variation	type-design	font-variation	semantic-model	Axes and instances come from the face; none are invented.	3	False		typography-graphics	Show the design space of a variable face.
 indexed-grids/assessment-matrix	indexed-grids	assessment-matrix	semantic-model	Ratings are judgements on one declared, ordered scale; nothing is added or averaged.	1	False		echarts	Show judgements on an ordered scale at the intersections of assessed items and criteria.
 role-structured/responsibility	role-structured	responsibility	semantic-model	The kinds of involvement are fixed and have one meaning each.	1	False		echarts	Expose which roles take which declared part in each task.
-role-structured/outline	role-structured	outline	semantic-model	Points in words, by how they belong together. Places and widths measure nothing.	10	False		composition-graphics	Show points in words as levels, rings, groups, a cycle, people or events.
+role-structured/outline	role-structured	outline	semantic-model	Points in words, by how they belong together. Places and widths measure nothing.	20	False		composition-graphics	Show points in words as levels, rings, groups, a cycle, people, events, a matrix, a tree or a chain of reasons.

@@ -254,7 +254,7 @@ struct RecipeRenderingTests {
     }
 
     /// Every arrangement of the graphics that show what a statement rests on.
-    @Test(arguments: [("strategy-house", [nil]), ("equal-points", [nil, "columns", "grid", "rows"]), ("argument-steps", ["phases", "stairs", "pyramid", "rows"])]
+    @Test(arguments: [("strategy-house", [nil, "layers", "rows"]), ("equal-points", [nil, "columns", "grid", "rows"]), ("argument-steps", ["phases", "stairs", "pyramid", "rows"])]
         as [(String, [String?])])
     func rendersArguments(id: String, arrangements: [String?]) async throws {
         let projector = try projectorResult.get()
@@ -278,7 +278,9 @@ struct RecipeRenderingTests {
 
     /// The graphics that show points in words. Swift-Composition-Graphics reports a field that a form does not know.
     @Test(arguments: ["level-pyramid", "core-rings", "four-fields", "grouped-points", "pros-and-cons", "hub-and-spokes", "described-cycle",
-                      "people-cards", "described-milestones", "quotes", "organization-chart", "nested-blocks"])
+                      "people-cards", "described-milestones", "quotes", "organization-chart", "nested-blocks",
+                      "statement-matrix", "shifts", "lane-roadmap", "portfolio-map", "linked-statements", "reasons-and-conclusion", "choice-grid",
+                      "driver-tree", "question-tree", "steps-and-support"])
     func rendersOutlines(id: String) async throws {
         let projector = try projectorResult.get()
         let specimen = try #require(projector.catalog.specimen(id))
@@ -294,6 +296,29 @@ struct RecipeRenderingTests {
         #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
         #expect(artwork.width == 680 && artwork.height > 100 && artwork.height < 800, "\(id)")
         Evidence.record("recipe \(id)", artwork)
+    }
+
+    /// A message with a chart, a graph and a composition, each drawn by the engine of its type.
+    @Test func rendersAMessageWithDiagrams() async throws {
+        let projector = try projectorResult.get(), runtime = DiagramRuntime.standard()
+        let specimen = try #require(projector.catalog.specimen("composition.message-figure"))
+        let example = try await projector.project(DiagramDocument(example: specimen), engine: "composition-graphics")
+        let one = try await runtime.render(example.request)
+        #expect(one.width == 680 && one.height > 200 && one.height < 700 && one.svg?.contains("Saturday carries the week") == true)
+        #expect(one.engineVersion == runtime.registry.descriptor(for: example.request.language)?.engineVersion)
+        Evidence.record("recipe message-figure", one)
+
+        func diagram(_ id: String) throws -> JSONValue {
+            let own = try #require(projector.catalog.specimen(id))
+            return .object(["part": .string("diagram"), "text": .string(own.name), "title": .string(own.name), "diagram": .object([
+                "type": .string(own.selector.description), "data": own.example.data, "context": own.example.context ?? .object([:]), "parameters": own.example.parameters ?? .object([:])])])
+        }
+        let several = ProjectionInput(selector: specimen.selector, data: .array(try ["shifts", "tidy-tree", "xy-scatter"].map(diagram)),
+                                      context: .object(["message": .string("Three engines")]), theme: ["theme": "midnight"])
+        let request = try await projector.project(several, engine: "composition-graphics").request
+        let three = try await runtime.render(request)
+        #expect(three.width == 680 && three.height > 150)
+        Evidence.record("recipe message-figure three engines", three)
     }
 
     /// A label that starts left of the drawing loses its first letters in the

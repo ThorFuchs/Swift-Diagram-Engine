@@ -1,0 +1,29 @@
+schemaVersion: 0.1.0
+id: portfolio-map
+group: role-structured
+family: outline
+name: Portfolio map
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: closed
+  normalizedWire: List<Record<thing, x, y, size?, text?>>
+  requiredRoles:
+  - thing
+  - x
+  - y
+  reason: Two judgements from 0 to 100 place a thing.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.10.0
+  recipeGroupCandidate: portfolio-map
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.
