@@ -64,8 +64,9 @@ extension DiagramRegistry {
         registrations.append(G2DiagramEngine.registration)
         #endif
         #if canImport(Plot)
-        // Swift-Plot is built on DiagramKit and brings its own engine.
-        registrations.append(PlotDiagramEngine.registration)
+        // Swift-Plot is built on DiagramKit and brings its own engine. This one adds gradients, patterns and the
+        // shape of marks of a document style.
+        registrations.append(PlotStyleEngine.registration)
         #endif
         #if canImport(CompositionDiagrams)
         // Swift-Composition-Graphics is built on DiagramKit and brings its own engines.

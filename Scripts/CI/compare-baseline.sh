@@ -35,6 +35,8 @@ specimens() { # catalog.txt; fails without exactly one count
     echo "$count"
 }
 
+revisionless() { sed -E 's/(\+swift-[a-z-]+)\.[0-9]+/\1/g' "$1"; }
+
 case ${1:-} in
 baseline)
     folder=$(mkdir -p "$3" && cd "$3" && pwd)
@@ -58,7 +60,9 @@ candidate)
     echo "catalogue: $before specimens before, $after now"
     [ "$after" -ge "$before" ] || status=1
     diff <(grep -v '^catalogue: ' "$folder/baseline/catalog.txt") <(grep -v '^catalogue: ' "$folder/candidate/catalog.txt") || status=1
-    diff "$folder/baseline/standard.txt" "$folder/candidate/standard.txt" || status=1
+    # Both sides take the newest releases when they build. One that comes out in between changes the revision
+    # of an adapter, such as swift-mermaid.4, but not what a drawing must look like.
+    diff <(revisionless "$folder/baseline/standard.txt") <(revisionless "$folder/candidate/standard.txt") || status=1
     # A PDF carries its creation date, so its pages are compared as PNG.
     # An SVG's ID prefix is a digest of its source, such as vega-lite-0825129e2336f645, so it is left out.
     for side in baseline candidate; do

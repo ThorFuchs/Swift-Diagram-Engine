@@ -14,6 +14,11 @@
   Swift-Composition-Graphics.
 - `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow, a break or a circle refuses
   the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
+- **Documents compute before they draw.** The new optional part `prepare` of a `DiagramDocument` is a pipeline of
+  Swift-Pivot that turns raw rows into the rows a diagram type needs, such as the bins of a histogram. The new module
+  `DiagramPreparation` computes it with `Projector.prepare(_:)`, keeps units and additivity, and leads from every
+  drawn row back to its source rows. Other modules don't link Swift-Pivot. `diagram-engine project` does so
+  by itself.
 - **Second forms** of four types, as parameters of Swift-Diagram-Catalog 1.3 and drawn by Swift-Chart-Graphics 0.6:
   `orientation` for grouped columns and numeric lines, `mark` for overlapping histograms and `mirrored` for
   period columns. Grouped columns run horizontally in Vega-Lite, ECharts and Observable Plot too.
@@ -32,14 +37,24 @@
     `edgeLabel`.
   - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
   - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions, widgets, colours and typefaces.
+- **Gradients and patterns reach the script engines and Graphviz.** ECharts, Vega-Lite, AntV G2 and Observable Plot
+  draw the `fills` of the palette on the areas of categories and single measures. Graphviz and PlantUML draw the
+  `fillStyle` of the parts `node` and `group`. What stands for a number stays plain, and so do lines, points and text.
+  - The four chart engines also take the corners, gaps and light gradient in `DiagramStyle.marks`.
+  - Observable Plot takes background, text and palette from a style that has fills or marks, where the source sets none.
+    It is registered through the new `PlotStyleEngine`.
+  - Mermaid keeps plain colours. A style without fills and marks draws as before.
+- PDFs of ECharts, Vega-Lite, Observable Plot and Graphviz use the font of a style, also one outside the common system
+  families, when it is installed or registered. Before, only the SVG named it and the PDF had the system font.
 - **Graphs have a finer drawing**: tighter spacing, long names in several lines, rounded bends, groups as pale areas
   without a border, and quiet names of groups and links.
   - The owner of a step and the address of a network stand in a quiet second line. The address of a machine on one
     network stands in its box instead of at the link. `GraphGraphicsSource.Node.detail` holds them; before, they were
     part of `label`.
   - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
+- The gallery shows a type in the drawing of our own renderer first, if there is one. Before, Swift-Plot came first.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
-  0.8.0, Swift-Temporal-Graphics from 0.6.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
+  0.8.0, Swift-Temporal-Graphics from 0.6.1, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
   Swift-Typography-Graphics from 0.4.0. Maps, calendars, compositions, colours and typefaces have the new finish of these versions.
 
 ## 0.11.0 — 2026-12-25

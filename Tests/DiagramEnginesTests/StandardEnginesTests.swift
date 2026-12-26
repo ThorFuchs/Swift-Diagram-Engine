@@ -8,6 +8,10 @@ import DiagramEngines
 import DiagramProjection
 import Foundation
 import Testing
+#if os(macOS)
+import AppKit
+import PDFKit
+#endif
 
 /// Draws a small diagram with every linked engine. WebKit and the
 /// JavaScriptCore engines run one at a time.
@@ -249,6 +253,79 @@ struct StandardEnginesTests {
             #expect(svg.contains("#fff4d6"), "\(language.id): the background")
             // The sample map has no names. What it has is its country, in the first colour.
             #expect(svg.contains(language.id == "map" ? "#c2185b" : "#3b0a45"), "\(language.id): the ink")
+        }
+    }
+
+    #if os(macOS)
+    /// The notebook look of Observable Plot is set by hand, in the PDF as well.
+    @Test func filledPlotsKeepTheHandwriting() async throws {
+        let plot = DiagramLanguage(id: "observable-plot")!
+        var style = DiagramStyle(palette: ["#C2185B", "#00796B"].compactMap(DiagramColor.init(hex:)))
+        style.look = .notebook
+        style.fills = [.pattern(DiagramPattern("stripes.diagonal"))]
+        let artwork = try await registry.render(DiagramRequest(language: plot, source: try #require(Self.samples[plot]), style: style))
+        let fonts = try fontNames(in: artwork.pdf)
+        #expect(fonts.contains { $0.contains("Noteworthy") }, "\(fonts)")
+    }
+
+    /// A family that VectorKit doesn't load by itself reaches the PDF, with and without fills.
+    @Test func aFontOfTheStyleReachesThePDF() async throws {
+        for language in [DiagramLanguage.echarts, .vegaLite, .graphviz, DiagramLanguage(id: "observable-plot")!] {
+            var style = DiagramStyle(fontFamily: "Avenir Next", palette: ["#C2185B", "#00796B"].compactMap(DiagramColor.init(hex:)))
+            // Plot takes the font of a style only together with fills; a source can name it at any time.
+            // Avenir Next has no arrow, which Plot puts into the label of an axis.
+            let isPlot = language.id == "observable-plot"
+            let source = isPlot ? #"{"style": {"fontFamily": "Avenir Next"}, "y": {"label": null}, "marks": [{"mark": "barY", "data": [{"a": "A", "b": 28}], "options": {"x": "a", "y": "b"}}]}"#
+                : try #require(Self.samples[language])
+            for fills in [[], [DiagramFill.pattern(DiagramPattern("stripes.diagonal"))]] {
+                style.fills = fills
+                let request = DiagramRequest(language: language, source: source, style: style)
+                // The second time, the drawing may come from a cache.
+                for _ in 1...2 {
+                    let fonts = try fontNames(in: try await registry.render(request).pdf)
+                    #expect(!fonts.isEmpty && fonts.allSatisfy { $0.contains("Avenir") }, "\(language.id), \(fills.count) fills: \(fonts)")
+                }
+            }
+        }
+    }
+
+    private func fontNames(in pdf: Data) throws -> Set<String> {
+        let text = try #require(PDFDocument(data: pdf)?.page(at: 0)?.attributedString)
+        var fonts: Set<String> = []
+        text.enumerateAttribute(.font, in: NSRange(location: 0, length: text.length)) { value, _, _ in
+            if let font = value as? NSFont { fonts.insert(font.fontName) }
+        }
+        return fonts
+    }
+    #endif
+
+    /// The engines that know plain colours only get gradients and patterns in their SVG, and the PDF is drawn from it.
+    @Test func scriptEnginesDrawGradientsAndPatterns() async throws {
+        let sources: [DiagramLanguage: String] = [
+            .echarts: #"{"xAxis": {"type": "category"}, "yAxis": {}, "series": [{"type": "bar", "data": [3, 5]}, {"type": "bar", "data": [4, 2]}]}"#,
+            .vegaLite: #"{"data": {"values": [{"a": "x", "v": 3}, {"a": "y", "v": 5}]}, "mark": "bar", "encoding": {"x": {"field": "a"}, "y": {"field": "v", "type": "quantitative"}, "color": {"field": "a"}}}"#,
+            .g2: #"{"type": "interval", "data": [{"a": "x", "v": 3}, {"a": "y", "v": 5}], "encode": {"x": "a", "y": "v", "color": "a"}}"#,
+            DiagramLanguage(id: "observable-plot")!: #"{"data": {"rows": [{"a": "x", "v": 3}, {"a": "y", "v": 5}]}, "marks": [{"mark": "barY", "data": "rows", "options": {"x": "a", "y": "v", "fill": "a"}}]}"#,
+            .graphviz: "digraph { subgraph cluster_a { a } a -> b }",
+            .plantUML: "@startuml\npackage P {\n[a]\n}\n[a] --> [b]\n@enduml",
+        ]
+        func color(_ hex: String) throws -> DiagramColor { try #require(DiagramColor(hex: hex)) }
+        let gradient = try DiagramFill.gradient(DiagramGradient(colors: [color("#FFFFFF"), color("#9CD0FF")]))
+        let pattern = try DiagramFill.pattern(DiagramPattern("stripes.diagonal", background: color("#FFFFFF")))
+        var style = try DiagramStyle(ink: color("#1C1C1E"), background: color("#FFFFFF"), palette: [color("#C2185B"), color("#00796B")])
+        style.fills = [gradient, pattern]
+        style.parts[.node] = try DiagramPartStyle(fill: color("#CFE8FF"))
+        style.parts[.node]?.fillStyle = gradient
+        style.parts[.group] = try DiagramPartStyle(fill: color("#F2F2F7"))
+        style.parts[.group]?.fillStyle = pattern
+        for (language, source) in sources {
+            let plain = try await registry.render(DiagramRequest(language: language, source: source))
+            #expect(plain.svg?.contains("-area-") == false, "\(language.id): no style, no fills")
+            let artwork = try await registry.render(DiagramRequest(language: language, source: source, style: style))
+            let svg = try #require(artwork.svg)
+            for index in 1...2 { #expect(svg.contains("-area-\(index))"), "\(language.id): fill \(index)") }
+            #expect(svg.contains("<linearGradient") && svg.contains("<pattern"), "\(language.id)")
+            #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 0, "\(language.id)")
         }
     }
     #endif

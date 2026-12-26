@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import Diagrams
 import DiagramCatalog
+import DiagramPreparation
 import DiagramProjection
 import JSON
 
@@ -98,7 +99,7 @@ import JSON
     func findings(in document: DiagramDocument) -> (problems: [SelectionFinding], unused: [SelectionFinding]) {
         guard case .success(let projector) = projector else { return ([], []) }
         do {
-            return ([], try projector.resolve(document).unused)
+            return ([], try projector.resolve(projector.prepare(document).document).unused)
         } catch let error as DiagramDocumentError {
             return (error.findings, [])
         } catch {
@@ -114,7 +115,7 @@ import JSON
         case .failure(let failure): throw failure
         }
         do {
-            return try await projector.project(document, engine: engine)
+            return try await projector.project(projector.prepare(document).document, engine: engine)
         } catch let error as ProjectionError {
             throw ProjectionFailure(error)
         } catch let error as DiagramDocumentError {

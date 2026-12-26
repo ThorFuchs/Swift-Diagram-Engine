@@ -105,6 +105,12 @@ private struct DocumentResolver {
     }
 
     mutating func resolve() throws -> ResolvedDocument {
+        guard document.prepare == nil else {
+            // The roles name computed columns, so nothing else can be checked yet.
+            report("prepare", "prepare", "The document's preparation hasn't been computed.",
+                   "Call prepare(_:) of DiagramPreparation first and project the document it returns.")
+            throw DiagramDocumentError(findings: findings)
+        }
         let bound = bindRoles()
         let context = context(bound)
         let parameters = parameters()
