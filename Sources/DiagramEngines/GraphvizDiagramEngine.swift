@@ -5,6 +5,7 @@ import CoreGraphics
 import Diagrams
 import Foundation
 import GraphViz
+import VectorKit
 
 /// Graphviz graphs in DOT through Swift-GraphViz's native engine, drawn as
 /// PDF by Swift-VectorKit. Graphviz has no dark theme: graphs are drawn for
@@ -31,20 +32,27 @@ public final class GraphvizDiagramEngine: DiagramEngine {
         let language = request.language
         let layout = Self.layout(in: request.source)
         // The style as graph, node and edge defaults after the opening brace.
-        let injection = request.style?.graphvizInjection(for: request.source)
+        let fills = DocumentFills(parts: request)
+        let injection = (fills?.style ?? request.style)?.graphvizInjection(for: request.source)
         let source = injection?.apply(to: request.source) ?? request.source
         return try await Task.detached(priority: .userInitiated) {
             do {
                 let drawing = try GraphvizEngine().svg(source, options: GraphvizOptions(layout: layout))
                 try Task.checkCancellation()
-                let pdf = try drawing.pdf()
-                return DiagramArtwork(language: language, pdf: pdf.data, svg: drawing.svg,
+                let svg = fills?.apply(to: drawing.svg) ?? drawing.svg
+                let pdf = try fills == nil ? drawing.pdf() : VectorRenderer().pdf(from: Self.inPoints(svg))
+                return DiagramArtwork(language: language, pdf: pdf.data, svg: svg,
                                       width: pdf.size.width, height: pdf.size.height,
                                       engineVersion: Self.descriptor.engineVersion)
             } catch let error as GraphvizError {
                 throw DiagramError(error).restored(by: injection)
             }
         }.value
+    }
+
+    /// The SVG with a root size without `pt`, as Swift-GraphViz gives it to VectorKit: there, one unit is one point.
+    nonisolated static func inPoints(_ svg: String) -> String {
+        svg.replacing(/(<svg\s+width="[\d.]+)pt("\s+height="[\d.]+)pt"/, maxReplacements: 1) { "\($0.1)\($0.2)\"" }
     }
 
     /// The `layout` a DOT source asks for in its graph attributes, as

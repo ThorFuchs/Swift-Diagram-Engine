@@ -1,21 +1,37 @@
 // SPDX-License-Identifier: Apache-2.0
-import Diagrams
+import DiagramKit
 import Foundation
 
-/// Writes the theme's shape of marks (corners, gaps, gradient) into chart sources, because the adapters of
+/// The shape of data marks that ``MarkShaping`` writes into chart sources.
+package struct MarkShape {
+    /// The radius of corners and the gap between marks that touch.
+    package var radius: Double, gap: Double
+    /// How far the upper end of a colour moves towards white, from 0 to 1.
+    package var lift: Double
+    /// The colours of the categories, as hex text.
+    package var palette: [String]
+    package var background: String
+    /// Colours that have a fill of their own and get no gradient here.
+    package var filled: Set<DiagramColor> = []
+
+    package init(radius: Double, gap: Double, lift: Double, palette: [String], background: String, filled: Set<DiagramColor> = []) {
+        (self.radius, self.gap, self.lift, self.palette, self.background, self.filled) = (radius, gap, lift, palette, background, filled)
+    }
+}
+
+/// Writes the shape of marks (corners, gaps, gradient) into chart sources, because the adapters of
 /// ECharts, Vega-Lite, G2 and Observable Plot have no style for it.
 ///
 /// - What the source says itself wins, such as its own radius, border or gradient.
 /// - A gap appears only between marks that touch: pieces of a stack, sectors and cells.
 /// - The gradient lies only on colours of categories and single measures. A colour that stands for a number
 ///   stays flat, or it would no longer match its scale. Observable Plot has no gradients.
-enum MarkShaping {
-    /// The source in the shape of `roles`, or nil when nothing changes.
-    static func source(_ source: String, language: DiagramLanguage, roles: StyleRoles) -> String? {
-        guard roles.markRadius > 0 || roles.markGap > 0 || roles.markGradient > 0,
-              [.echarts, .vegaLite, .g2, ThemedSource.observablePlot].contains(language),
+package enum MarkShaping {
+    /// The source in `shape`, or nil when nothing changes.
+    package static func source(_ source: String, language: DiagramLanguage, shape: MarkShape) -> String? {
+        guard shape.radius > 0 || shape.gap > 0 || shape.lift > 0,
+              [.echarts, .vegaLite, .g2, plot].contains(language),
               var edit = JSONTextEdit(source) else { return nil }
-        let shape = Shape(roles: roles)
         switch language {
         case .echarts: shape.echarts(&edit)
         case .vegaLite: shape.vegaLite(&edit)
@@ -24,35 +40,34 @@ enum MarkShaping {
         }
         return edit.result
     }
+
+    package static let plot = DiagramLanguage(id: "observable-plot")!
 }
 
 private typealias Node = JSONTextEdit.Node
 
-private struct Shape {
-    let roles: StyleRoles
-    var radius: Double { roles.markRadius }
-    var gap: Double { roles.markGap }
-    var hasGradient: Bool { roles.markGradient > 0 }
+extension MarkShape {
+    private var hasGradient: Bool { lift > 0 }
 
     /// The upper and lower end of the gradient of a colour. Nil for text that is not a hex colour.
-    func ends(_ color: String?) -> (top: String, bottom: String)? {
-        guard hasGradient, let color, let base = DiagramColor(hex: color) else { return nil }
-        func lift(_ channel: UInt8) -> UInt8 { UInt8((Double(channel) + (255 - Double(channel)) * roles.markGradient).rounded()) }
-        let top = DiagramColor(red: lift(base.red), green: lift(base.green), blue: lift(base.blue), alpha: base.alpha)
+    private func ends(_ color: String?) -> (top: String, bottom: String)? {
+        guard hasGradient, let color, let base = DiagramColor(hex: color), !filled.contains(base) else { return nil }
+        func up(_ channel: UInt8) -> UInt8 { UInt8((Double(channel) + (255 - Double(channel)) * lift).rounded()) }
+        let top = DiagramColor(red: up(base.red), green: up(base.green), blue: up(base.blue), alpha: base.alpha)
         return (top.hex, base.hex)
     }
 }
 
 // MARK: - ECharts
 
-extension Shape {
-    func echarts(_ edit: inout JSONTextEdit) {
+extension MarkShape {
+    fileprivate func echarts(_ edit: inout JSONTextEdit) {
         let root = edit.root
         let series = root["series"]?.elements ?? root["series"].map { [$0] } ?? []
         // A visual map gives colours a value.
         let mapped = root["visualMap"] != nil
-        let palette = root["color"].map { $0.elements?.compactMap(\.string) ?? [] } ?? roles.palette
-        let background = root["backgroundColor"]?.string ?? roles.background
+        let palette = root["color"].map { $0.elements?.compactMap(\.string) ?? [] } ?? palette
+        let background = root["backgroundColor"]?.string ?? background
         let names = series.compactMap { $0["name"]?.string }
         let countsByIndex = Set(names).count == names.count
 
@@ -127,10 +142,10 @@ extension Shape {
 
 // MARK: - Vega-Lite
 
-extension Shape {
-    func vegaLite(_ edit: inout JSONTextEdit) {
+extension MarkShape {
+    fileprivate func vegaLite(_ edit: inout JSONTextEdit) {
         let config = edit.root["config"]
-        visit(edit.root, encoding: [:], config: config, background: edit.root["background"]?.string ?? roles.background, in: &edit)
+        visit(edit.root, encoding: [:], config: config, background: edit.root["background"]?.string ?? background, in: &edit)
     }
 
     private func visit(_ view: Node, encoding outer: [String: Node], config: Node?, background: String, in edit: inout JSONTextEdit) {
@@ -169,7 +184,7 @@ extension Shape {
         if type != "rect", hasGradient, !says("fill", exactly: true), encoding["fill"] == nil {
             if color == nil {
                 let own = mark["color"] ?? config?[type]?["color"] ?? config?["mark"]?["color"]
-                if let ends = ends(own.map { $0.string ?? "" } ?? roles.palette.first) {
+                if let ends = ends(own.map { $0.string ?? "" } ?? palette.first) {
                     added.append(("fill", gradient(ends.top, ends.bottom)))
                 }
             } else if let field, ["nominal", "ordinal"].contains(color?["type"]?.string ?? "nominal"), color?["scale"]?["scheme"] == nil,
@@ -180,10 +195,10 @@ extension Shape {
                 overlay = edit.text(field.range)
             }
         }
-        guard !added.isEmpty || overlay != nil, let extra = ThemedSource.fragment(added) else { return }
+        guard !added.isEmpty || overlay != nil, let extra = JSONTextEdit.fragment(added) else { return }
         let own = mark.isObject ? mark.members.map { "\(edit.text($0.keyRange)): \(edit.text($0.value.range))" } : ["\"type\": \(edit.text(mark.range))"]
         let styled = (own + (extra.isEmpty ? [] : [extra])).joined(separator: ", ")
-        if let field = overlay, let fade = ThemedSource.fragment([("fill", gradient(white(roles.markGradient), white(0)))]) {
+        if let field = overlay, let fade = JSONTextEdit.fragment([("fill", gradient(white(lift), white(0)))]) {
             let kept = own.enumerated().filter { !mark.isObject || !["color", "fill", "line", "point", "tooltip"].contains(mark.members[$0.offset].key) }
                 .map(\.element)
             let faded = (kept + (extra.isEmpty ? [] : [extra]) + [fade]).joined(separator: ", ")
@@ -218,8 +233,8 @@ extension Shape {
 
 // MARK: - G2
 
-extension Shape {
-    func g2(_ edit: inout JSONTextEdit) {
+extension MarkShape {
+    fileprivate func g2(_ edit: inout JSONTextEdit) {
         let filled = ["interval", "cell", "rect", "area"]
         var types: [String] = []
         func visit(_ node: Node, polar outer: Bool) {
@@ -252,8 +267,8 @@ extension Shape {
         }
         visit(edit.root, polar: false)
         // The palette also colours lines and points, which stay plain.
-        guard hasGradient, !types.isEmpty, types.allSatisfy(filled.contains), !roles.palette.isEmpty else { return }
-        let palette = roles.palette.compactMap(css)
+        guard hasGradient, !types.isEmpty, types.allSatisfy(filled.contains), !palette.isEmpty else { return }
+        let palette = palette.compactMap(css)
         var theme: [String: Any] = ["category10": palette, "category20": palette]
         theme["color"] = palette.first
         edit.merge(["theme": theme], into: edit.root)
@@ -266,8 +281,8 @@ extension Shape {
 
 // MARK: - Observable Plot
 
-extension Shape {
-    func plot(_ edit: inout JSONTextEdit) {
+extension MarkShape {
+    fileprivate func plot(_ edit: inout JSONTextEdit) {
         for mark in edit.root["marks"]?.elements ?? [] {
             guard let name = mark["mark"]?.string,
                   ["barX", "barY", "rect", "rectX", "rectY", "cell", "cellX", "cellY"].contains(name) else { continue }

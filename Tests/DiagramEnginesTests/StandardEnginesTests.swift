@@ -251,6 +251,36 @@ struct StandardEnginesTests {
             #expect(svg.contains(language.id == "map" ? "#c2185b" : "#3b0a45"), "\(language.id): the ink")
         }
     }
+
+    /// The engines that know plain colours only get gradients and patterns in their SVG, and the PDF is drawn from it.
+    @Test func scriptEnginesDrawGradientsAndPatterns() async throws {
+        let sources: [DiagramLanguage: String] = [
+            .echarts: #"{"xAxis": {"type": "category"}, "yAxis": {}, "series": [{"type": "bar", "data": [3, 5]}, {"type": "bar", "data": [4, 2]}]}"#,
+            .vegaLite: #"{"data": {"values": [{"a": "x", "v": 3}, {"a": "y", "v": 5}]}, "mark": "bar", "encoding": {"x": {"field": "a"}, "y": {"field": "v", "type": "quantitative"}, "color": {"field": "a"}}}"#,
+            .g2: #"{"type": "interval", "data": [{"a": "x", "v": 3}, {"a": "y", "v": 5}], "encode": {"x": "a", "y": "v", "color": "a"}}"#,
+            DiagramLanguage(id: "observable-plot")!: #"{"data": {"rows": [{"a": "x", "v": 3}, {"a": "y", "v": 5}]}, "marks": [{"mark": "barY", "data": "rows", "options": {"x": "a", "y": "v", "fill": "a"}}]}"#,
+            .graphviz: "digraph { subgraph cluster_a { a } a -> b }",
+            .plantUML: "@startuml\npackage P {\n[a]\n}\n[a] --> [b]\n@enduml",
+        ]
+        func color(_ hex: String) throws -> DiagramColor { try #require(DiagramColor(hex: hex)) }
+        let gradient = try DiagramFill.gradient(DiagramGradient(colors: [color("#FFFFFF"), color("#9CD0FF")]))
+        let pattern = try DiagramFill.pattern(DiagramPattern("stripes.diagonal", background: color("#FFFFFF")))
+        var style = try DiagramStyle(ink: color("#1C1C1E"), background: color("#FFFFFF"), palette: [color("#C2185B"), color("#00796B")])
+        style.fills = [gradient, pattern]
+        style.parts[.node] = try DiagramPartStyle(fill: color("#CFE8FF"))
+        style.parts[.node]?.fillStyle = gradient
+        style.parts[.group] = try DiagramPartStyle(fill: color("#F2F2F7"))
+        style.parts[.group]?.fillStyle = pattern
+        for (language, source) in sources {
+            let plain = try await registry.render(DiagramRequest(language: language, source: source))
+            #expect(plain.svg?.contains("-area-") == false, "\(language.id): no style, no fills")
+            let artwork = try await registry.render(DiagramRequest(language: language, source: source, style: style))
+            let svg = try #require(artwork.svg)
+            for index in 1...2 { #expect(svg.contains("-area-\(index))"), "\(language.id): fill \(index)") }
+            #expect(svg.contains("<linearGradient") && svg.contains("<pattern"), "\(language.id)")
+            #expect(artwork.pdf.starts(with: Data("%PDF".utf8)) && artwork.width > 0, "\(language.id)")
+        }
+    }
     #endif
 }
 #endif

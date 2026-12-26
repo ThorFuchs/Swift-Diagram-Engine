@@ -20,6 +20,13 @@
     `edgeLabel`.
   - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
   - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions, widgets, colours and typefaces.
+- **Gradients and patterns reach the script engines and Graphviz.** ECharts, Vega-Lite, AntV G2 and Observable Plot
+  draw the `fills` of the palette on the areas of categories and single measures. Graphviz and PlantUML draw the
+  `fillStyle` of the parts `node` and `group`. What stands for a number stays plain, and so do lines, points and text.
+  - The four chart engines also take the corners, gaps and light gradient in `DiagramStyle.marks`.
+  - Observable Plot takes background, text and palette from a style that has fills or marks, where the source sets none.
+    It is registered through the new `PlotStyleEngine`.
+  - Mermaid keeps plain colours. A style without fills and marks draws as before.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
   0.7.0, Swift-Temporal-Graphics from 0.5.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
   Swift-Typography-Graphics from 0.4.0. Maps, colours and typefaces have the new finish of these versions.
