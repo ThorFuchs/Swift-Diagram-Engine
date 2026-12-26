@@ -27,9 +27,6 @@ extension DiagramLanguage {
 ///  "theme": "editorial"}
 /// ```
 ///
-/// `annotations` are arrows with the change from one mark to another, and `valueBreak`
-/// leaves out a stretch of the value axis; see `ChartRequest`.
-///
 /// `parameters` and `theme` are optional. Without a `theme` the request's
 /// appearance decides, `standard` when light and `midnight` when dark, and
 /// `DiagramRequest.style` applies on top. A `theme` in the source wins over
@@ -80,7 +77,6 @@ public struct ChartGraphicsSource: Sendable {
             let selector = members.removeValue(forKey: "selector")?.stringValue
             let data = members.removeValue(forKey: "data"), context = members.removeValue(forKey: "context")
             let parameters = members.removeValue(forKey: "parameters") ?? [:]
-            let annotations = members.removeValue(forKey: "annotations"), valueBreak = members.removeValue(forKey: "valueBreak")
             if let extra = members.keys.min() { throw ChartIssue(.malformed, "unknown field '\(extra)'", path: "/\(extra)") }
             guard let selector, let data, let context else {
                 throw ChartIssue(.malformed, "selector, data and context are required")
@@ -90,7 +86,7 @@ public struct ChartGraphicsSource: Sendable {
             guard try Self.qualified.get().contains(ChartContract.forward(from: selector)?.selector ?? selector) else {
                 throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified chart", path: "/selector")
             }
-            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters, annotations: annotations, valueBreak: valueBreak)
+            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters)
             plan = try ChartPlan(self.request)
         } catch {
             throw DiagramError(chart: error)

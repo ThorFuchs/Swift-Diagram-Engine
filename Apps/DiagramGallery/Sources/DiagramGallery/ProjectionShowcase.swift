@@ -144,9 +144,6 @@ struct ProjectionFailure: Error, Hashable, Sendable {
         case .noRecipe(let specimen, let engine): message = "No \(engine) recipe for \(specimen)."
         case .unknownSelector(let selector): message = "No contract for \(selector)."
         case .engineHasNoLanguage(let engine): message = "The catalogue engine \(engine) has no diagram language."
-        case .additionNotAccepted(let addition, let specimen): message = "\(specimen) takes no \(addition)."
-        case .additionNotDrawn(let addition, let engine, let engines):
-            message = "\(engine) can't draw \(addition). " + (engines.isEmpty ? "No engine draws it for this type yet." : "Use \(engines.joined(separator: " or ")).")
         case .missingStyleRole(let role): message = "The theme has no style role \(role)."
         case .unknownProfile(let name): message = "Swift-Styles has no profile \(name)."
         case .missingResource(let resource): message = "Missing resource \(resource)."

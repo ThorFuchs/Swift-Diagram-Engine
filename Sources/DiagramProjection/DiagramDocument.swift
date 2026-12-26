@@ -10,8 +10,6 @@ import JSON
 /// - ``prepare``: what is computed from it first. Counts, sums, bins, shares.
 /// - ``projection``: what is shown. The diagram type, which column fills which
 ///   role, and the options that change what is computed or selected.
-/// - ``annotations``: what is pointed out. Arrows with the change from one
-///   data point to another, and lines at a mean or a target.
 /// - ``presentation``: how the drawing is laid out. Size, legend, grid.
 /// - ``style``: how it looks. The theme.
 ///
@@ -53,37 +51,18 @@ public struct DiagramDocument: Hashable, Sendable {
     /// it. The roles then name the computed columns.
     public var prepare: JSON?
     public var projection: View
-    /// What is pointed out in the drawing: arrows and lines.
-    ///
-    /// Arrows between two marks, each as `{"kind": "change", "from", "to",
-    /// "show", "form", "position"}`. `from` and `to` name a data point by the
-    /// values of its columns, so an arrow stays with its data in every order.
-    /// The number is never written here; it is calculated from the data.
-    ///
-    /// - `show`: `percent` (default), `absolute`, `both` or `annualGrowth`.
-    /// - `form`: `angled` (default) or `straight`.
-    /// - `position`: `above` the marks (default), or from `middle` to middle.
-    ///
-    /// Lines across the plot, each as `{"kind": "valueLine", "at", "label",
-    /// "of"}`. `at` is `mean`, `median` or a number such as a target, `label`
-    /// its name, and `of` names one group or series for a mean, by its column.
-    public var annotations: [JSON]
     /// Layout settings by their document name, such as `legend`; the diagram
     /// type's catalogue entry lists them (`Specimen.Parameters.presentation`).
-    /// `valueBreak` leaves out a stretch of the value axis for an outlier,
-    /// `{"from": 1000, "to": 47800}` or `"auto"`, where the type takes one
-    /// (`Specimen.Parameters.accepts`). Without it an axis is never cut.
     public var presentation: [String: JSON]
     /// The theme and any other modifier of Swift-Styles, such as
     /// `["theme": "midnight"]`.
     public var style: [String: String]
 
-    public init(source: Source, prepare: JSON? = nil, projection: View, annotations: [JSON] = [], presentation: [String: JSON] = [:],
+    public init(source: Source, prepare: JSON? = nil, projection: View, presentation: [String: JSON] = [:],
                 style: [String: String] = [:]) {
         self.source = source
         self.prepare = prepare
         self.projection = projection
-        self.annotations = annotations
         self.presentation = presentation
         self.style = style
     }
@@ -221,7 +200,6 @@ extension DiagramDocument {
             ]
             if let prepare { members.append(JSONMember("prepare", value: prepare)) }
             members.append(JSONMember("projection", value: try Self.object(projection, first: ["type", "roles"])))
-            if !annotations.isEmpty { members.append(JSONMember("annotations", value: .array(annotations))) }
             if !presentation.isEmpty { members.append(JSONMember("presentation", value: try Self.object(presentation))) }
             if !style.isEmpty { members.append(JSONMember("style", value: try Self.object(style.mapValues(JSON.string)))) }
             return .object(try JSONObject(members: members))
@@ -285,7 +263,7 @@ private struct DocumentReader {
     }
 
     mutating func document(_ json: JSON) -> DiagramDocument? {
-        guard let root = members(json, at: "", allowed: ["version", "source", "prepare", "projection", "annotations", "presentation", "style"]) else { return nil }
+        guard let root = members(json, at: "", allowed: ["version", "source", "prepare", "projection", "presentation", "style"]) else { return nil }
         guard root["version"]?.intValue == DiagramDocument.version else {
             // Another version may mean something else by the same members.
             findings = []
@@ -299,48 +277,10 @@ private struct DocumentReader {
             report("prepare", "The preparation has to be an object.", "Write { \"version\": 1, \"steps\": [ … ] }.")
         }
         let view = view(root["projection"])
-        let annotations = annotations(root["annotations"])
         let presentation = members(root["presentation"], at: "presentation")
         let style = strings(root["style"], at: "style")
         guard let source, let view, let presentation else { return nil }
-        return DiagramDocument(source: source, prepare: prepare, projection: view, annotations: annotations, presentation: presentation, style: style)
-    }
-
-    private mutating func annotations(_ json: JSON?) -> [JSON] {
-        guard let json else { return [] }
-        guard let list = json.arrayValue else {
-            report("annotations", "This has to be a list.", "Write it as [ … ].")
-            return []
-        }
-        for (index, annotation) in list.enumerated() {
-            let path = "annotations[\(index)]"
-            let isLine = annotation.objectValue?.first { $0.key.string == "kind" }?.value.stringValue == "valueLine"
-            guard let members = members(annotation, at: path, allowed: isLine ? ["kind", "at", "of", "label"] : ["kind", "from", "to", "show", "form", "position"]) else { continue }
-            func choice(_ name: String, _ choices: [String], required: Bool = false) {
-                guard let value = members[name] else {
-                    if required { report("\(path).\(name)", "\(name) is missing.", "Use \(choices.joined(separator: ", ")).") }
-                    return
-                }
-                guard let text = value.stringValue, choices.contains(text) else {
-                    report("\(path).\(name)", "This is not a \(name) of an annotation.", "Use \(choices.joined(separator: ", ")).")
-                    return
-                }
-            }
-            if isLine {
-                if members["at"]?.numberValue == nil { choice("at", ["mean", "median"], required: true) }
-                if let label = members["label"], label.stringValue?.isEmpty ?? true { report("\(path).label", "The name of the line has to be text.", "Write it as \"Target\", or leave it out.") }
-                if let of = members["of"], of.objectValue?.count != 1 { report("\(path).of", "This names no group of values.", "Name one by its column, such as { \"region\": \"North\" }.") }
-                continue
-            }
-            choice("kind", ["change", "valueLine"], required: true)
-            choice("show", ["percent", "absolute", "both", "annualGrowth"])
-            choice("form", ["angled", "straight"])
-            choice("position", ["above", "middle"])
-            for end in ["from", "to"] where (members[end]?.objectValue?.isEmpty ?? true) {
-                report("\(path).\(end)", "No data point is named.", "Name it by its columns, such as { \"year\": \"2021\" }.")
-            }
-        }
-        return list
+        return DiagramDocument(source: source, prepare: prepare, projection: view, presentation: presentation, style: style)
     }
 
     private mutating func source(_ json: JSON?) -> DiagramDocument.Source? {
