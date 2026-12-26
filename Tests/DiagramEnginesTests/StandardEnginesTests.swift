@@ -8,6 +8,10 @@ import DiagramEngines
 import DiagramProjection
 import Foundation
 import Testing
+#if os(macOS)
+import AppKit
+import PDFKit
+#endif
 
 /// Draws a small diagram with every linked engine. WebKit and the
 /// JavaScriptCore engines run one at a time.
@@ -251,6 +255,23 @@ struct StandardEnginesTests {
             #expect(svg.contains(language.id == "map" ? "#c2185b" : "#3b0a45"), "\(language.id): the ink")
         }
     }
+
+    #if os(macOS)
+    /// The notebook look of Observable Plot is set by hand, in the PDF as well.
+    @Test func filledPlotsKeepTheHandwriting() async throws {
+        let plot = DiagramLanguage(id: "observable-plot")!
+        var style = DiagramStyle(palette: [try #require(DiagramColor(hex: "#C2185B"))])
+        style.look = .notebook
+        style.fills = [.pattern(DiagramPattern("stripes.diagonal"))]
+        let artwork = try await registry.render(DiagramRequest(language: plot, source: try #require(Self.samples[plot]), style: style))
+        let text = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0)?.attributedString)
+        var fonts: Set<String> = []
+        text.enumerateAttribute(.font, in: NSRange(location: 0, length: text.length)) { value, _, _ in
+            if let font = value as? NSFont { fonts.insert(font.fontName) }
+        }
+        #expect(fonts.contains { $0.contains("Noteworthy") }, "\(fonts)")
+    }
+    #endif
 
     /// The engines that know plain colours only get gradients and patterns in their SVG, and the PDF is drawn from it.
     @Test func scriptEnginesDrawGradientsAndPatterns() async throws {

@@ -27,9 +27,15 @@
   - Observable Plot takes background, text and palette from a style that has fills or marks, where the source sets none.
     It is registered through the new `PlotStyleEngine`.
   - Mermaid keeps plain colours. A style without fills and marks draws as before.
+- **Graphs have a finer drawing**: tighter spacing, long names in several lines, rounded bends, groups as pale areas
+  without a border, and quiet names of groups and links.
+  - The owner of a step and the address of a network stand in a quiet second line. The address of a machine on one
+    network stands in its box instead of at the link. `GraphGraphicsSource.Node.detail` holds them; before, they were
+    part of `label`.
+  - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
-  0.7.0, Swift-Temporal-Graphics from 0.5.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
-  Swift-Typography-Graphics from 0.4.0. Maps, colours and typefaces have the new finish of these versions.
+  0.8.0, Swift-Temporal-Graphics from 0.6.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
+  Swift-Typography-Graphics from 0.4.0. Maps, calendars, compositions, colours and typefaces have the new finish of these versions.
 
 ## 0.11.0 — 2026-12-25
 

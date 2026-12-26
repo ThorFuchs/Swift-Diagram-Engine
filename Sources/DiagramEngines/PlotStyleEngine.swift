@@ -17,6 +17,9 @@ public final class PlotStyleEngine: DiagramEngine {
         DiagramRegistry.Registration(descriptor: descriptor) { PlotStyleEngine() }
     }
 
+    /// The system fonts and the handwriting font in which Plot sets the notebook look.
+    private nonisolated static let notebookFonts = VectorFontSet.coreText(families: VectorFontSet.commonFamilies + ["Noteworthy"])
+
     private let engine: PlotDiagramEngine
 
     public init(engine: PlotDiagramEngine = PlotDiagramEngine()) { self.engine = engine }
@@ -29,7 +32,10 @@ public final class PlotStyleEngine: DiagramEngine {
             guard let fills = chart.fills else { return try await engine.render(chart.request) }
             let renderer = engine.renderer, vectorRenderer = engine.vectorRenderer
             let artwork = try await Task.detached(priority: Task.currentPriority) {
-                let drawing = try renderer.svg(chart.request.source, options: PlotDiagramEngine.options(for: chart.request))
+                let options = PlotDiagramEngine.options(for: chart.request)
+                let drawing = try renderer.svg(chart.request.source, options: options)
+                var vectorRenderer = vectorRenderer
+                if options.look == .notebook { vectorRenderer.fonts = Self.notebookFonts }
                 let svg = fills.apply(to: drawing.svg)
                 return DiagramArtwork(language: request.language, pdf: try vectorRenderer.pdf(from: svg).data, svg: svg,
                                       width: drawing.width, height: drawing.height, engineVersion: Self.descriptor.engineVersion)
