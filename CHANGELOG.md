@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **A host can choose the layout of control flows**: `GraphGraphicsDiagramEngine.registration(flowLayout:)` takes any
+  `GraphLayoutProvider` of Swift-Graph-Graphics, such as its optional Graphviz layout. This package links none, and
+  `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing
+  takes its place. `GraphGraphicsDiagramEngine.artwork(of:style:)` draws a scene that the host has placed itself.
+- **Networks with given positions** (`graphs/network/prepared-directed-network`) draw the labels of their links, which were
+  left out before. A declared node that no link names has no position and is refused; it was put at the origin.
+- `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
+  directed ones. They were read and ignored. Documents of the catalogue can't contain them.
+- A cancelled `graph` drawing stops after its layout.
+
 ## 0.12.0 — 2026-12-26
 
 - **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
