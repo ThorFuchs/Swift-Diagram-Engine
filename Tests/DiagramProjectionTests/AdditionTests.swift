@@ -107,6 +107,91 @@ private let shared = Result { try Projector.bundled() }
         #expect(!SchemaValidator.validate(bad, against: schema).isEmpty)
     }
 
+    // MARK: The data table
+
+    func table(_ table: String, additive: Bool? = true) throws -> DiagramDocument {
+        var text = DiagramDocumentTests.sales.replacingOccurrences(of: #""legend": false"#, with: "\"legend\": false, \"dataTable\": \(table)")
+        for (sales, stores) in [("125.1", "12"), ("80", "12"), ("60", "\"neu\"")] {
+            text = text.replacingOccurrences(of: "\"sales\": \(sales) }", with: "\"sales\": \(sales), \"stores\": \(stores) }")
+        }
+        if let additive { text = text.replacingOccurrences(of: #""projection": {"#, with: "\"projection\": { \"additive\": \(additive),") }
+        return try DiagramDocument(parsing: text)
+    }
+
+    @Test func aTableReachesTheRendererWithTheValuesOfItsColumns() async throws {
+        let document = try table(#"{ "total": true, "columns": ["stores"] }"#)
+        #expect(try DiagramDocument(parsing: document.text()) == document)
+        let resolved = try projector.resolve(document)
+        #expect(resolved.input.dataTable == DiagramDataTable(total: true, columns: [.init(name: "stores", values: [try JSON.parse("12"), try JSON.parse("12"), .string("neu"), .null])]))
+        let source = try JSONValue(json: try await projector.project(document, engine: "chart-graphics").request.source)
+        #expect(source["dataTable"] == .object(["total": .bool(true), "columns": .array([.object([
+            "name": .string("stores"), "values": .array([.number(12), .number(12), .string("neu"), .null])])])]))
+        // The rows of the data have the roles of the diagram type only.
+        #expect(source["data"]?.arrayValue?.allSatisfy { $0["stores"] == nil } == true)
+        // The way back to a document keeps the table and its column.
+        let specimen = try #require(projector.catalog.specimens(for: document.projection.type).first)
+        #expect(try projector.resolve(DiagramDocument(resolved.input, for: specimen)).input.dataTable == resolved.input.dataTable)
+    }
+
+    @Test func noTableIsTheDefaultAndFalse() async throws {
+        #expect(try projector.resolve(table("false")).input.dataTable == nil)
+        #expect(try projector.resolve(table("true", additive: nil)).input.dataTable == DiagramDataTable())
+        #expect(try projector.resolve(table("{}", additive: nil)).input.dataTable == DiagramDataTable())
+    }
+
+    @Test(arguments: [
+        (#"{ "total": true }"#, Bool?.none, "presentation.dataTable.total"),
+        (#"{ "total": true }"#, false, "presentation.dataTable.total"),
+        (#"{ "total": 1 }"#, true, "presentation.dataTable.total"),
+        (#"{ "sum": true }"#, true, "presentation.dataTable.sum"),
+        (#"{ "columns": "stores" }"#, true, "presentation.dataTable.columns"),
+        (#"{ "columns": ["city"] }"#, true, "presentation.dataTable.columns[0]"),
+        (#"{ "columns": ["sales"] }"#, true, "presentation.dataTable.columns[0]"),
+        (#"{ "columns": ["stores", "stores"] }"#, true, "presentation.dataTable.columns[1]"),
+        (#""below""#, true, "presentation.dataTable"),
+    ])
+    func aWrongTableIsNamed(text: String, additive: Bool?, path: String) async throws {
+        let document = try table(text, additive: additive)
+        #expect(await findings { _ = try projector.resolve(document) }.map(\.path) == [path])
+    }
+
+    @Test func onlyOurOwnRendererGetsATable() async throws {
+        for engine in ["vega-lite", "echarts", "plot"] {
+            await #expect(throws: ProjectionError.additionNotDrawn("dataTable", engine: engine, engines: ["chart-graphics"])) {
+                _ = try await projector.project(try table("true"), engine: engine)
+            }
+        }
+    }
+
+    @Test func aTypeWithoutATableOrATotalSaysSo() async throws {
+        var field = try DiagramDocument(example: try #require(projector.catalog.specimen("categorical-heatmap")))
+        field.presentation["dataTable"] = .boolean(true)
+        #expect(await findings { _ = try projector.resolve(field) }.map(\.path) == ["presentation.dataTable"])
+        var index = try DiagramDocument(example: try #require(projector.catalog.specimen("relative-index-line")))
+        index.projection.additive = true
+        index.presentation["dataTable"] = try JSON.parse(#"{"total": true}"#)
+        #expect(await findings { _ = try projector.resolve(index) }.map(\.path) == ["presentation.dataTable.total"])
+    }
+
+    /// The same rule holds for an input that comes from no document.
+    @Test func aTotalNeedsAdditiveValuesWithoutADocumentToo() async throws {
+        var input = try projector.resolve(table("true", additive: nil)).input
+        input.dataTable?.total = true
+        await #expect(throws: ProjectionError.self) { _ = try await projector.project(input, engine: "chart-graphics") }
+        input.qualifications.additive = true
+        _ = try await projector.project(input, engine: "chart-graphics")
+    }
+
+    @Test func thePublishedSchemaKnowsTheTable() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("schema/diagram-document-1.schema.json")
+        let schema = try JSONValue(data: Data(contentsOf: url))
+        for good in ["true", #"{ "total": true, "columns": ["stores"] }"#] {
+            #expect(SchemaValidator.validate(try JSONValue(json: table(good).text()), against: schema).isEmpty)
+        }
+        #expect(!SchemaValidator.validate(try JSONValue(json: table(#"{ "sum": true }"#).text()), against: schema).isEmpty)
+    }
+
     // MARK: Filled circles
 
     static let columns = #"{"columns":[{"name":"Projekt","type":"text"},{"name":"Reife","type":"number","display":"filledCircleWithValue","maximum":5}]}"#

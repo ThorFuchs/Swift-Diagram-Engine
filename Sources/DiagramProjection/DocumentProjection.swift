@@ -74,10 +74,25 @@ extension DiagramDocument {
             let name = member.key.string
             if let short = names[name] { presentation[short] = member.value } else { options[name] = member.value }
         }
+        if let valueBreak = input.valueBreak { presentation["valueBreak"] = valueBreak }
+        var data = input.data
+        if let table = input.dataTable {
+            var members = [JSONMember("total", value: .boolean(table.total))]
+            if !table.columns.isEmpty { members.append(JSONMember("columns", value: .array(table.columns.map { .string($0.name) }))) }
+            presentation["dataTable"] = .object(try JSONObject(members: members))
+            // A further column goes back to the rows it came from.
+            if let rows = data.arrayValue {
+                data = .array(try rows.enumerated().map { index, row in
+                    guard let object = row.objectValue else { return row }
+                    let further = table.columns.compactMap { $0.values.indices.contains(index) ? JSONMember($0.name, value: $0.values[index]) : nil }
+                    return .object(try JSONObject(members: object.map { $0 } + further))
+                })
+            }
+        }
         self.init(
-            source: Source(columns: columns, content: input.data.arrayValue.map(Content.rows) ?? .value(input.data), context: context),
+            source: Source(columns: columns, content: data.arrayValue.map(Content.rows) ?? .value(data), context: context),
             projection: View(type: input.selector, options: options, additive: input.qualifications.additive),
-            annotations: input.annotations, presentation: presentation.merging(input.valueBreak.map { ["valueBreak": $0] } ?? [:]) { a, _ in a }, style: input.theme)
+            annotations: input.annotations, presentation: presentation, style: input.theme)
     }
 
     /// The catalogue's own example of a diagram type as a document.
@@ -110,13 +125,14 @@ private struct DocumentResolver {
         let parameters = parameters()
         let annotations = annotations(bound)
         let valueBreak = valueBreak()
-        noteUnusedColumns(bound)
+        let dataTable = dataTable(bound)
+        noteUnusedColumns(bound, table: dataTable)
         guard findings.isEmpty else { throw DiagramDocumentError(findings: findings) }
         let input = ExactProjectionInput(
             selector: specimen.selector, data: try data(bound), context: try context.map(Self.object),
             parameters: try Self.object(parameters), theme: document.style, precision: .everyDigit,
             qualifications: DataQualifications(additive: document.projection.additive),
-            annotations: annotations, valueBreak: valueBreak)
+            annotations: annotations, valueBreak: valueBreak, dataTable: dataTable)
         return ResolvedDocument(input: input, unused: unused)
     }
 
@@ -222,9 +238,67 @@ private struct DocumentResolver {
         return value
     }
 
-    private mutating func noteUnusedColumns(_ bound: [String: String]) {
+    /// The table with the values of its further columns, which no role of the diagram type reads.
+    private mutating func dataTable(_ bound: [String: String]) -> DiagramDataTable<JSON>? {
+        let path = "presentation.dataTable"
+        guard let value = document.presentation["dataTable"], value.booleanValue != false else { return nil }
+        guard specimen.parameters.accepts.contains("dataTable") else {
+            report("presentation", path, "\(specimen.name) takes no data table.",
+                   "Remove it. A table needs marks that stand in one row, such as columns, bars or the points of a line.")
+            return nil
+        }
+        var table = DiagramDataTable<JSON>()
+        if value.booleanValue == true { return table }
+        guard let members = value.objectValue else {
+            report("presentation", path, "This has to be true, false or an object.", "Write true, or { \"total\": true }.")
+            return nil
+        }
+        for member in members where !["total", "columns"].contains(member.key.string) {
+            report("presentation", "\(path).\(member.key.string)", "A data table has no \(member.key.string).", "It has total and columns.")
+        }
+        if let total = members["total"] {
+            if let flag = total.booleanValue { table.total = flag } else { report("presentation", "\(path).total", "This has to be true or false.", "Write true for a table with a total.") }
+        }
+        if table.total, !specimen.parameters.accepts.contains("dataTableTotal") {
+            report("presentation", "\(path).total", "The values of \(specimen.name) have no total.", "Leave the total out.")
+        } else if table.total, document.projection.additive != true {
+            report("presentation", "\(path).total",
+                   document.projection.additive == false ? "The values are declared not to be additive, so their total means nothing." : "Nobody has confirmed that the values can be added up.",
+                   document.projection.additive == false ? "Leave the total out." : "Set projection.additive to true if they can be added up, or leave the total out.",
+                   related: ["projection.additive"])
+        }
+        guard let columns = members["columns"] else { return table }
+        guard let names = columns.arrayValue, let rows = document.source.content.rows else {
+            report("presentation", "\(path).columns", "This has to be a list of columns of the source.", "Write [\"stores\"], and give the source rows.")
+            return table
+        }
+        let present = Set(rows.flatMap { $0.objectValue?.map(\.key.string) ?? [] })
+        for (index, name) in names.enumerated() {
+            let path = "\(path).columns[\(index)]"
+            guard let name = name.stringValue, present.contains(name) else {
+                report("presentation", path, "The source has no such column.", "Choose one of \(present.subtracting(bound.values).sorted().joined(separator: ", ")).")
+                continue
+            }
+            guard !bound.values.contains(name), !table.columns.contains(where: { $0.name == name }) else {
+                report("presentation", path, "\(name) is already in the table.", "Remove it here.")
+                continue
+            }
+            let values = rows.map { $0.objectValue?[name] ?? .null }
+            for (row, value) in values.enumerated() {
+                switch value {
+                case .number, .string, .null: continue
+                case .boolean, .array, .object:
+                    report("presentation", "source.rows[\(row)].\(name)", "A table shows numbers and texts only.", "Write a number or a text, or leave \(name) out of the table.", related: [path])
+                }
+            }
+            table.columns.append(.init(name: name, values: values))
+        }
+        return table
+    }
+
+    private mutating func noteUnusedColumns(_ bound: [String: String], table: DiagramDataTable<JSON>?) {
         guard case .rows = document.source.content else { return }
-        let read = Set(bound.values)
+        let read = Set(bound.values).union(table?.columns.map(\.name) ?? [])
         for (name, _) in document.source.columns.sorted(by: { $0.key < $1.key }) where !read.contains(name) {
             unused.append(SelectionFinding(rule: "unusedColumn", path: "source.columns.\(name)",
                                            message: "\(specimen.name) doesn't read \(name).",
@@ -287,7 +361,7 @@ private struct DocumentResolver {
                 report("options", "projection.options.\(name)", "\(name) is not an option of this diagram type.", list(options))
             }
         }
-        for (name, value) in document.presentation.sorted(by: { $0.key < $1.key }) where name != "valueBreak" {
+        for (name, value) in document.presentation.sorted(by: { $0.key < $1.key }) where !["valueBreak", "dataTable"].contains(name) {
             if let parameter = presentation[name] {
                 parameters[parameter] = value
             } else if options.contains(name) {

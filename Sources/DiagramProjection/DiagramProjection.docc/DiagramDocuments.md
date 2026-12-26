@@ -75,6 +75,23 @@ of the value axis when one value dwarfs the others, and the drawing marks the cu
 `"auto"` takes the widest gap between the marks. Only columns, bars and waterfalls take a
 break, because it would change the shape of a line or a share.
 
+`dataTable` shows the numbers as a table that shares the places of the marks: below columns,
+lines and areas, beside bars and dots. It replaces the legend, the names on that axis and the
+numbers at the marks.
+
+```json
+"projection": { "type": "keyed-measures/bar/grouped-column", "additive": true },
+"presentation": { "dataTable": { "total": true, "columns": ["stores"] } }
+```
+
+- `true` is a table without a total and without further columns.
+- `total` adds the sum. The projection has to say that the values are `additive`.
+- `columns` are up to six further columns of the source, with one value for each category or point.
+
+`Specimen.Parameters.accepts` lists `dataTable`, and `dataTableTotal` where the values can have a
+sum. Only Swift-Chart-Graphics draws the table: the JavaScript engines don't say where they put
+a mark, so they refuse it. If the drawing is too small for the table, the chart is drawn without it.
+
 ## Annotations
 
 An annotation is an arrow from one data point to another with the change between them.
