@@ -27,7 +27,9 @@ figure can't stand in another one.
 
 ### Which engine draws a diagram
 
-The first engine of ``Projector/nestedEngines`` with a recipe for the type. Native engines come first. Set the list if your
+The first engine of ``Projector/nestedEngines`` with a recipe for the type. Native engines come first. If
+one would refuse an option of the diagram and another draws it, that one is taken. If none draws it, the projection stops with
+``ProjectionError/optionsNotDrawn(_:)``. Set the list if your
 host registers fewer engines or prefers others:
 
 ```swift

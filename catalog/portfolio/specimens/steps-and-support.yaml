@@ -19,7 +19,7 @@ binding:
   status: proposed-not-admitted
 implementation:
   engine: composition-graphics
-  apiVersion: 0.10.0
+  apiVersion: 0.11.0
   recipeGroupCandidate: steps-and-support
   recipeStatus: authored
   qualification: projected-and-rendered-tested

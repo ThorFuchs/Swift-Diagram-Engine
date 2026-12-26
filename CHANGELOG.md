@@ -19,6 +19,12 @@
   remarks and quotes beside or below them. Each diagram is checked by the contract of its own type, with paths such as
   `data[0].diagram.data[2].value`, and is drawn as wide as it is shown. `Projector.nestedEngines` says which engine
   draws what. The request brings them along (`NestedDiagrams`), so it can be cached and stored like any other.
+- **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
+  `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
+  the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
+  refused. It concerns `display` and `maximum` of `typed-data-table` and the groups of `control-flow`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
+  for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
+- A document names columns in `unused` that only its rows have, not just the declared ones.
 
 ## 0.12.0 — 2026-12-26
 

@@ -27,6 +27,16 @@ private let shared = Result { try Projector.bundled() }
             "type": .string(own.selector.description), "data": own.example.data, "context": own.example.context ?? .object([:]), "parameters": parameters ?? own.example.parameters ?? .object([:])])])
     }
 
+    /// The diagram with an icon at its first point.
+    private func withIcon(_ name: String, _ part: JSONValue) -> JSONValue {
+        guard var row = part.objectValue, var own = row["diagram"]?.objectValue, var data = own["data"]?.arrayValue, var first = data.first?.objectValue else { return part }
+        first["icon"] = .string(name)
+        data[0] = .object(first)
+        own["data"] = .array(data)
+        row["diagram"] = .object(own)
+        return .object(row)
+    }
+
     @Test func theExampleBringsItsChartAlong() async throws {
         let projection = try await projector.project(DiagramDocument(example: figure), engine: "composition-graphics")
         let parts = try #require(try NestedDiagrams.parts(of: projection.request.source))
@@ -43,6 +53,27 @@ private let shared = Result { try Projector.bundled() }
         """#))
         // Equal documents make equal requests, or a cache would never help.
         #expect(try await projector.project(DiagramDocument(example: figure), engine: "composition-graphics").request == projection.request)
+    }
+
+    @Test func whatADiagramLeavesOutHasItsPlaceInTheFigure() async throws {
+        let timeline = try await project(.array([diagram("ordered-event-timeline")]))
+        #expect(timeline.leftOut.map(\.path) == ["data[0].diagram.data[0].section"])
+        var flow = try #require(try diagram("control-flow").objectValue), own = try #require(flow["diagram"]?.objectValue)
+        var context = try #require(own["context"]?.objectValue)
+        context["groups"] = try JSONValue(json: #"[{"group": "a", "label": "Checks"}]"#)
+        own["context"] = .object(context)
+        flow["diagram"] = .object(own)
+        let grouped = JSONValue.array([.object(flow)])
+        await #expect { _ = try await project(grouped) } throws: { error in
+            guard case ProjectionError.optionsNotDrawn(let found) = error else { return false }
+            return found.map(\.path) == ["data[0].diagram.context.groups"]
+        }
+        // The size that the figure gives a graph isn't a wish of the caller.
+        #expect(try await project(.array([diagram("tidy-tree", parameters: .object([:]))])).leftOut.isEmpty)
+        // An icon that the renderer doesn't know.
+        let points = try diagram("equal-points")
+        let pictured = withIcon("no-such-sign", points)
+        #expect(try await project(.array([pictured])).openQuestions.map(\.path) == ["data[0].diagram.data[0].icon"])
     }
 
     @Test func aCompositionInAFigureWrapsAtItsWidth() async throws {

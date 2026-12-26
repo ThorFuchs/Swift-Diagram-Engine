@@ -45,6 +45,9 @@ public struct Projection: Sendable {
     /// that the renderer doesn't know.
     /// The projection went ahead; a client should ask for them.
     public var openQuestions: [SemanticDiagnostic]
+    /// Members of the payload that change only the look and that this engine doesn't draw. The drawing is right
+    /// without them; a client can name them.
+    public var leftOut: [OptionFinding]
 }
 
 public enum ProjectionError: Error, Equatable, Sendable {
@@ -60,6 +63,9 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case unknownProfile(String)
     case missingResource(String)
     case template(String)
+    /// The payload has members that this engine can't draw, so the drawing would say less than the data.
+    /// ``OptionFinding/engines`` names the engines that can.
+    case optionsNotDrawn([OptionFinding])
 }
 
 /// Projects a catalogue specimen onto an engine's native source with a
@@ -77,7 +83,8 @@ public enum ProjectionError: Error, Equatable, Sendable {
 /// and semantic rules, fill in parameter defaults, resolve the theme, render
 /// the recipe. Nothing is projected from an invalid payload. A missing fact,
 /// such as unconfirmed additivity, doesn't stop the projection; it is
-/// returned in ``Projection/openQuestions``.
+/// returned in ``Projection/openQuestions``. A member that the engine can't
+/// draw stops it, unless it changes only the look; see ``OptionFinding``.
 /// A backend the theme does not reach (``ThemeReach/none``) gets a request
 /// without style or themed appearance.
 public struct Projector: Sendable {
@@ -155,16 +162,19 @@ public struct Projector: Sendable {
         let semantics = catalog.checkSemantics(data: input.data, context: input.context, parameters: parameters,
                                                qualifications: input.qualifications, for: specimen)
         guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
+        let undrawn = try undrawnOptions(input, specimen: specimen, recipe: recipe)
+        let refused = undrawn.filter { $0.effect == .refused }
+        guard refused.isEmpty else { throw ProjectionError.optionsNotDrawn(refused) }
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try roles(theme: input.theme)
-        let nested = try await nestedRequests(of: input, specimen: specimen, parameters: parameters)
+        let nested = try await nestedProjections(of: input, specimen: specimen, parameters: parameters)
         let context: LiquidObject = [
             "data": try Self.liquid(input.data),
             "context": try Self.liquid(input.context ?? .object([:])),
             "parameters": try Self.liquid(parameters),
             "style": try Self.liquid(style.recipeValue()),
-            "diagrams": try Self.liquid(nested),
+            "diagrams": try Self.liquid(.object(nested.requests)),
         ]
         var source: String
         do {
@@ -194,7 +204,7 @@ public struct Projector: Sendable {
         let unknownIcons = engineID == IconNames.engine ? try IconNames.bundled().unknown(in: input.data) : []
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
-                          openQuestions: semantics.missingInformation + unknownIcons)
+                          openQuestions: semantics.missingInformation + unknownIcons + nested.openQuestions, leftOut: undrawn + nested.leftOut)
     }
 
     /// The names of the top-level defaults ``withDefaults(_:schema:)`` fills in.

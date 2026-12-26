@@ -20,7 +20,7 @@ binding:
   status: proposed-not-admitted
 implementation:
   engine: composition-graphics
-  apiVersion: 0.10.0
+  apiVersion: 0.11.0
   recipeGroupCandidate: lane-roadmap
   recipeStatus: authored
   qualification: projected-and-rendered-tested

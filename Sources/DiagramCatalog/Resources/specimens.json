@@ -9767,7 +9767,7 @@
    "group": "role-structured",
    "id": "choice-grid",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "choice-grid",
@@ -11301,7 +11301,7 @@
    "group": "composition",
    "id": "composition.message-figure",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "composition.message-figure",
@@ -12335,7 +12335,7 @@
    "group": "role-structured",
    "id": "driver-tree",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "driver-tree",
@@ -13535,7 +13535,7 @@
    "group": "role-structured",
    "id": "lane-roadmap",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "lane-roadmap",
@@ -13695,7 +13695,7 @@
    "group": "role-structured",
    "id": "linked-statements",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "linked-statements",
@@ -14543,7 +14543,7 @@
    "group": "role-structured",
    "id": "portfolio-map",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "portfolio-map",
@@ -14823,7 +14823,7 @@
    "group": "role-structured",
    "id": "question-tree",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "question-tree",
@@ -15215,7 +15215,7 @@
    "group": "role-structured",
    "id": "reasons-and-conclusion",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "reasons-and-conclusion",
@@ -15575,7 +15575,7 @@
    "group": "role-structured",
    "id": "shifts",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "shifts",
@@ -15737,7 +15737,7 @@
    "group": "role-structured",
    "id": "statement-matrix",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "statement-matrix",
@@ -15779,7 +15779,7 @@
    "group": "role-structured",
    "id": "steps-and-support",
    "implementation": {
-    "apiVersion": "0.10.0",
+    "apiVersion": "0.11.0",
     "engine": "composition-graphics",
     "qualification": "projected-and-rendered-tested",
     "recipeGroupCandidate": "steps-and-support",

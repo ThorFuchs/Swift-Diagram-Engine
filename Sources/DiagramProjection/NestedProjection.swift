@@ -7,30 +7,58 @@ import Foundation
 /// it will be shown, so that its text is as large as the words beside it. Three diagrams side by side are drawn a little
 /// wider and made smaller.
 extension Projector {
-    /// The requests of the diagrams in a payload by asset ID, as recipes read them.
-    func nestedRequests(of input: ProjectionInput, specimen: Specimen, parameters: JSONValue) async throws -> JSONValue {
+    /// The diagrams in a payload, ready to be drawn.
+    struct NestedProjections {
+        /// The requests by asset ID, as recipes read them.
+        var requests: [String: JSONValue] = [:]
+        /// What the projections of the diagrams found, with paths from the figure's payload.
+        var openQuestions: [SemanticDiagnostic] = []
+        var leftOut: [OptionFinding] = []
+    }
+
+    func nestedProjections(of input: ProjectionInput, specimen: Specimen, parameters: JSONValue) async throws -> NestedProjections {
         let diagrams = catalog.nestedDiagrams(in: input.data, for: specimen)
-        guard !diagrams.isEmpty else { return .object([:]) }
+        guard !diagrams.isEmpty else { return NestedProjections() }
         let widths = Self.nestedWidths(count: diagrams.count, hasWords: diagrams.count < input.data.arrayValue?.count ?? 0,
                                        arrangement: parameters["arrangement"]?.stringValue, isFirstLarger: parameters["emphasis"]?.stringValue == "first")
-        var requests: [String: JSONValue] = [:]
+        var result = NestedProjections()
         for (diagram, shown) in zip(diagrams, widths) {
             let width = Self.drawnWidth(shown)
             // Validation has named every diagram without one.
             guard let own = catalog.specimen(of: diagram) else { throw ProjectionError.unknownSelector(diagram.type) }
-            guard let engine = nestedEngines.first(where: { recipes.recipe(specimen: own.id, engine: $0) != nil }) else {
+            let engines = nestedEngines.filter { recipes.recipe(specimen: own.id, engine: $0) != nil }
+            guard let preferred = engines.first else {
                 throw ProjectionError.noRecipe(specimen: own.id, engine: nestedEngines.joined(separator: ", "))
             }
+            func placed(_ findings: [OptionFinding]) -> [OptionFinding] {
+                findings.map { var finding = $0; finding.path = "\(diagram.path).\($0.path)"; return finding }
+            }
+            // What the caller wrote, without the size that is added below.
+            let given = ProjectionInput(selector: own.selector, data: diagram.data, context: diagram.context, parameters: diagram.parameters)
+            let undrawn = try engines.map { try undrawnOptions(given, engine: $0) }
+            // An engine that draws all of the diagram comes before a preferred one that would refuse a part.
+            guard let choice = undrawn.firstIndex(where: { !$0.contains { $0.effect == .refused } }) else {
+                throw ProjectionError.optionsNotDrawn(placed(try undrawnOptions(given, engine: preferred).filter { $0.effect == .refused }))
+            }
+            let engine = engines[choice]
+            result.leftOut += placed(undrawn[choice])
             let (sized, height) = Self.sized(diagram.parameters, schema: own.parameters.schema, width: width)
-            var request = try await project(ProjectionInput(selector: own.selector, data: diagram.data, context: diagram.context, parameters: sized,
-                                                            theme: input.theme, qualifications: input.qualifications), engine: engine).request
+            let projection = try await project(ProjectionInput(selector: own.selector, data: diagram.data, context: diagram.context, parameters: sized,
+                                                            theme: input.theme, qualifications: input.qualifications), engine: engine)
+            // The figure's own check has the missing facts of its diagrams already.
+            result.openQuestions += projection.openQuestions.filter { $0.kind == .unknownIcon }.map {
+                var question = $0
+                question.path = "\(diagram.path).\($0.path)"
+                return question
+            }
+            var request = projection.request
             if request.chartSize == nil { request.chartSize = DiagramSize(width: width, height: height) }
             request.source = Self.narrowed(request, to: width)
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.sortedKeys]
-            requests["diagram-\(diagram.row + 1)"] = try JSONDecoder().decode(JSONValue.self, from: encoder.encode(request))
+            result.requests["diagram-\(diagram.row + 1)"] = try JSONDecoder().decode(JSONValue.self, from: encoder.encode(request))
         }
-        return .object(requests)
+        return result
     }
 
     /// The width of the figure's content: its recipe's frame without the padding.

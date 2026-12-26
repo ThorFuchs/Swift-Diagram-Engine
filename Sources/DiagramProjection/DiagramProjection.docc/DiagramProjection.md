@@ -43,6 +43,7 @@ Numbers are read exactly. A value that the engine's number type would round is a
 - ``Projector``
 - ``Dataset``
 - ``Projection``
+- ``OptionFinding``
 
 ### Choosing a view
 

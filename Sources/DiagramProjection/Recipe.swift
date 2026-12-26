@@ -30,6 +30,8 @@ public struct Recipe: Sendable {
     /// The Liquid source.
     public var source: String
     let template: LiquidTemplate
+    /// Whether the recipe belongs to this package, which records what its recipes leave out.
+    var isBundled = false
 
     public init(specimen: String, engine: String, source: String) throws {
         self.specimen = specimen
@@ -66,8 +68,10 @@ public struct RecipeBook: Sendable {
             guard let dot = name.lastIndex(of: "."), dot != name.startIndex, name.index(after: dot) != name.endIndex else {
                 throw ProjectionError.missingResource(url.lastPathComponent)
             }
-            return try Recipe(specimen: String(name[..<dot]), engine: String(name[name.index(after: dot)...]),
-                              source: String(decoding: Data(contentsOf: url), as: UTF8.self))
+            var recipe = try Recipe(specimen: String(name[..<dot]), engine: String(name[name.index(after: dot)...]),
+                                    source: String(decoding: Data(contentsOf: url), as: UTF8.self))
+            recipe.isBundled = true
+            return recipe
         })
     }
 
@@ -98,6 +102,7 @@ extension Recipe {
             {"selector": "\(specimen.selector)", "data": {{ data | to_json }}, "context": {{ context | to_json }}, \
             "parameters": {{ parameters | to_json }}}
             """)
+        isBundled = true
     }
 }
 
