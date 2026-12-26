@@ -104,15 +104,15 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
         // Composition 0.7.0, Temporal 0.5.0, Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
-        // gradients and patterns of a document style.
+        // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.7.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.5.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.3.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.6.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
         // The first version that draws the second forms of the catalogue's 1.3.0.
         .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.6.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.4.0"),

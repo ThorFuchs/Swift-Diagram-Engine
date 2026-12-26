@@ -68,7 +68,9 @@ In a diagram document, `style` takes the same two members. The command line has
   political classes and the scales of data. The `fills` of its palette lie on
   classes and named areas, never on a colour that stands for a number. A theme,
   a layer style or a colour in the map itself wins. Names keep Fira Sans.
-- Drawings of colours and typefaces look the same in both.
+- Drawings of colours and typefaces take the background, the text colour and the
+  lines of the document style, typefaces its accent and palette too. The colours
+  and faces that they show are data and stay.
 
 ## Contrast
 

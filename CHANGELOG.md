@@ -18,9 +18,11 @@
     the theme; the rounded look stays as it was.
   - Graphs draw the `fillStyle` of the parts `node` and `group`, and take colours and border of `group` and the colour of
     `edgeLabel`.
-  - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions and widgets.
-- Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.6.0, Swift-Composition-Graphics from
-  0.7.0, Swift-Temporal-Graphics from 0.5.0 and Swift-Graph-Graphics from 0.4.0.
+  - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
+  - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions, widgets, colours and typefaces.
+- Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
+  0.7.0, Swift-Temporal-Graphics from 0.5.0, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
+  Swift-Typography-Graphics from 0.4.0. Maps, colours and typefaces have the new finish of these versions.
 
 ## 0.11.0 — 2026-12-25
 
