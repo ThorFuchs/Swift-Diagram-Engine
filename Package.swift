@@ -222,7 +222,8 @@ let package = Package(
                                    .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
                                    .product(name: "JSON", package: "Swift-JSON"),
                                    .product(name: "Pivot", package: "Swift-Pivot"),
-                                   .product(name: "PivotStatistics", package: "Swift-Pivot")]),
+                                   .product(name: "PivotStatistics", package: "Swift-Pivot")],
+                    resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )

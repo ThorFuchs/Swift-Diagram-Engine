@@ -64,6 +64,62 @@ struct PreparationQualificationTests {
         }
     }
 
+    // MARK: - The shared calculations of Swift-Pivot
+
+    /// `Fixtures/calculations.json` is `Examples/calculations.json` of Swift-Pivot at 8d65e1a. Its numbers are worked
+    /// out by fractions and formulas, not by Swift-Pivot, and its text goes to the parser as it is.
+    static let calculations = Result {
+        let url = Bundle.module.url(forResource: "calculations", withExtension: "json", subdirectory: "Fixtures")
+        return try JSON.parse(String(contentsOf: #require(url), encoding: .utf8))
+    }
+
+    @Test(arguments: (try? calculations.get())?["examples"]?.arrayValue?.indices ?? 0..<0)
+    func aSharedCalculationGivesItsNumbers(index: Int) throws {
+        let file = try Self.calculations.get(), example = try #require(file["examples"]?.arrayValue)[index]
+        let name = try #require(example["name"]?.stringValue), inputName = try #require(example["input"]?.stringValue)
+        let input = try #require(file["inputs"]?[inputName])
+        var columns: [String: DiagramDocument.Column] = [:]
+        for column in input["columns"]?.arrayValue ?? [] {
+            columns[try #require(column["name"]?.stringValue)] = .init(unit: column["unit"]?.stringValue)
+        }
+        var pipeline = try #require(example["pipeline"])
+        // Without `digits` a document has the 15 of an engine's numbers, and this example has the 34 of Swift-Pivot.
+        if name == "mean-by-region" { pipeline = .object(try #require(pipeline.objectValue).setting(.number(JSONNumber(integer: 34)), for: "digits")) }
+        let document = try DiagramDocument(source: .init(columns: columns, content: .rows(#require(input["rows"]?.arrayValue))), prepare: pipeline,
+                                           projection: .init(type: #require(ProfileSelector("keyed-measures/bar/grouped-column"))))
+
+        if let expected = example["expectedError"] {
+            let error = #expect(throws: DiagramDocumentError.self) { _ = try projector.prepare(document) }
+            let finding = try #require(error?.findings.first)
+            let path = try #require(expected["path"]?.stringValue), row = try #require(expected["row"])
+            #expect(finding.path == "prepare." + path, "\(name)")
+            #expect(finding.related == ["source.rows[\(row)]"], "\(name)")
+            return
+        }
+        let expected = try #require(example["expected"]), prepared = try projector.prepare(document)
+        let table = try #require(prepared.computation?.table)
+        let given = try #require(expected["columns"]?.arrayValue), rows = try #require(expected["rows"]?.arrayValue)
+        #expect(table.columns.map(\.name) == given.compactMap { $0["name"]?.stringValue }, "\(name)")
+        for (column, facts) in zip(table.columns, given) {
+            if let unit = facts["unit"] { #expect(.string(column.unit ?? "") == unit, "\(name) \(column.name)") }
+            if let isRounded = facts["isRounded"] { #expect(.boolean(column.isRounded) == isRounded, "\(name) \(column.name)") }
+        }
+        try #require(table.rows.count == rows.count, "\(name)")
+        for (position, row) in rows.enumerated() {
+            #expect(table.rows[position].sourceRows.map { "\($0)" } == row["sourceRows"]?.arrayValue?.map(\.description), "\(name) row \(position)")
+            for column in table.columns {
+                let value = table[position, column.name], wanted = row["values"]?[column.name]
+                if let tolerance = example["tolerance"]?[column.name] {
+                    let one = try #require(Double(value?.description ?? "")), other = try #require(Double(wanted?.description ?? ""))
+                    let allowed = try #require(Double(tolerance.description))
+                    #expect(abs(one - other) <= allowed * abs(other), "\(name) row \(position) \(column.name)")
+                } else {
+                    #expect(value == wanted, "\(name) row \(position) \(column.name)")
+                }
+            }
+        }
+    }
+
     // MARK: - Six rows with a repeated group and a missing quantity
 
     /// As text, because 12.10 has to arrive as it was written.
