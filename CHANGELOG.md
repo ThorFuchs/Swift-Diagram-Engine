@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0 — 2026-12-26
 
 - **Documents compute before they draw.** The new optional part `prepare` of a `DiagramDocument` is a pipeline of
   Swift-Pivot that turns raw rows into the rows a diagram type needs, such as the bins of a histogram. The new module
