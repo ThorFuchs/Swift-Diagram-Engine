@@ -53,6 +53,7 @@ let package = Package(
                 .product(name: "DiagramEngines", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramRuntime", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramCatalog", package: "Swift-Diagram-Engine"),
+                .product(name: "DiagramPreparation", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramProjection", package: "Swift-Diagram-Engine"),
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics"),
                 .product(name: "CompositionLayout", package: "Swift-Composition-Graphics"),

@@ -257,7 +257,7 @@ jobs:
           if [ "$MODE" = release ]; then
             options+=(--tag "$TAG" --release-url "$RELEASE_URL" --release-date "$RELEASE_DATE")
           fi
-          options+=(--expect-modules Diagrams,DiagramRuntime,DiagramEngines,DiagramCatalog,DiagramProjection,DiagramViews,DiagramEngineCLI)
+          options+=(--expect-modules Diagrams,DiagramRuntime,DiagramEngines,DiagramCatalog,DiagramPreparation,DiagramProjection,DiagramViews,DiagramEngineCLI)
           bash tooling/Scripts/Docs/site.sh "${options[@]}"
       # Preview keys live under the PR merge ref. Production only requests
       # the separate release key for that exact SHA.
