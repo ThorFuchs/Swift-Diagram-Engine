@@ -74,6 +74,9 @@ struct NativeGraphicsTests {
             ]))]
             let plan = try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan
             #expect(plan.panels.flatMap { $0.changes ?? [] }.count == 1, "\(specimen.id)")
+            #expect(specimen.parameters.accepts.contains("valueLine"), "\(specimen.id)")
+            document.annotations = [.object(try JSONObject(members: [JSONMember("kind", value: .string("valueLine")), JSONMember("at", value: .number(3))]))]
+            #expect(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.panels.contains { $0.valueLines?.count == 1 }, "\(specimen.id)")
         }
     }
 
@@ -92,6 +95,20 @@ struct NativeGraphicsTests {
         }
         #expect(try await plan("").panels.allSatisfy { $0.valueBreak == nil })
         #expect(try await plan("\"valueBreak\": \(valueBreak)").panels.contains { $0.valueBreak != nil })
+    }
+
+    @Test func aWaterfallWithPartsIsDrawnFromADocument() async throws {
+        let document = try DiagramDocument(parsing: """
+            {"version": 1, "source": {"columns": {"schritt": {"kind": "dimension"}, "region": {"kind": "dimension"}, "betrag": {"kind": "measure", "unit": "Mio. €"}},
+             "rows": [{"schritt": "2024", "art": "total", "region": "Nord", "betrag": 60}, {"schritt": "2024", "art": "total", "region": "Süd", "betrag": 40},
+                      {"schritt": "Neu", "art": "change", "region": "Nord", "betrag": 25}, {"schritt": "Neu", "art": "change", "region": "Süd", "betrag": 15},
+                      {"schritt": "2025", "art": "total"}]},
+             "projection": {"type": "indexed-series/waterfall/waterfall-contributions", "roles": {"step": "schritt", "kind": "art", "part": "region", "value": "betrag"}},
+             "annotations": [{"kind": "change", "from": {"schritt": "2024"}, "to": {"schritt": "2025"}}]}
+            """)
+        let plan = try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan
+        #expect(plan.legend.map(\.label) == ["Nord", "Süd", "Total"])
+        #expect(plan.panels[0].changes?.map(\.text) == ["+40\u{A0}%"])
     }
 
     // MARK: - The data table

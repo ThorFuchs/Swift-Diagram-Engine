@@ -57,7 +57,7 @@ public struct Specimen: Codable, Sendable, Identifiable {
         /// such as `showLegend`.
         public var presentation: [String: String]
         /// What the drawing takes besides its parameters, the same for every
-        /// type that takes it: `change`, `valueBreak`, `dataTable` and
+        /// type that takes it: `change`, `valueLine`, `valueBreak`, `dataTable` and
         /// `dataTableTotal`.
         public var accepts: [String]
     }

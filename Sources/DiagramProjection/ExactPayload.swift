@@ -85,7 +85,7 @@ public struct ExactProjectionInput: Sendable {
     public var theme: [String: String]
     public var precision: PrecisionPolicy
     public var qualifications: DataQualifications
-    /// Arrows between two marks, by the fields of the contract.
+    /// Arrows between two marks and lines at a value, by the fields of the contract.
     public var annotations: [JSON]
     /// The stretch of the value axis to leave out.
     public var valueBreak: JSON?

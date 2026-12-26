@@ -10,7 +10,7 @@ import JSON
 /// - ``projection``: what is shown. The diagram type, which column fills which
 ///   role, and the options that change what is computed or selected.
 /// - ``annotations``: what is pointed out. Arrows with the change from one
-///   data point to another.
+///   data point to another, and lines at a mean or a target.
 /// - ``presentation``: how the drawing is laid out. Size, legend, grid.
 /// - ``style``: how it looks. The theme.
 ///
@@ -44,6 +44,8 @@ public struct DiagramDocument: Hashable, Sendable {
 
     public var source: Source
     public var projection: View
+    /// What is pointed out in the drawing: arrows and lines.
+    ///
     /// Arrows between two marks, each as `{"kind": "change", "from", "to",
     /// "show", "form", "position"}`. `from` and `to` name a data point by the
     /// values of its columns, so an arrow stays with its data in every order.
@@ -52,6 +54,10 @@ public struct DiagramDocument: Hashable, Sendable {
     /// - `show`: `percent` (default), `absolute`, `both` or `annualGrowth`.
     /// - `form`: `angled` (default) or `straight`.
     /// - `position`: `above` the marks (default), or from `middle` to middle.
+    ///
+    /// Lines across the plot, each as `{"kind": "valueLine", "at", "label",
+    /// "of"}`. `at` is `mean`, `median` or a number such as a target, `label`
+    /// its name, and `of` names one group or series for a mean, by its column.
     public var annotations: [JSON]
     /// Layout settings by their document name, such as `legend`; the diagram
     /// type's catalogue entry lists them (`Specimen.Parameters.presentation`).
@@ -299,7 +305,8 @@ private struct DocumentReader {
         }
         for (index, annotation) in list.enumerated() {
             let path = "annotations[\(index)]"
-            guard let members = members(annotation, at: path, allowed: ["kind", "from", "to", "show", "form", "position"]) else { continue }
+            let isLine = annotation.objectValue?.first { $0.key.string == "kind" }?.value.stringValue == "valueLine"
+            guard let members = members(annotation, at: path, allowed: isLine ? ["kind", "at", "of", "label"] : ["kind", "from", "to", "show", "form", "position"]) else { continue }
             func choice(_ name: String, _ choices: [String], required: Bool = false) {
                 guard let value = members[name] else {
                     if required { report("\(path).\(name)", "\(name) is missing.", "Use \(choices.joined(separator: ", ")).") }
@@ -310,7 +317,13 @@ private struct DocumentReader {
                     return
                 }
             }
-            choice("kind", ["change"], required: true)
+            if isLine {
+                if members["at"]?.numberValue == nil { choice("at", ["mean", "median"], required: true) }
+                if let label = members["label"], label.stringValue?.isEmpty ?? true { report("\(path).label", "The name of the line has to be text.", "Write it as \"Target\", or leave it out.") }
+                if let of = members["of"], of.objectValue?.count != 1 { report("\(path).of", "This names no group of values.", "Name one by its column, such as { \"region\": \"North\" }.") }
+                continue
+            }
+            choice("kind", ["change", "valueLine"], required: true)
             choice("show", ["percent", "absolute", "both", "annualGrowth"])
             choice("form", ["angled", "straight"])
             choice("position", ["above", "middle"])
