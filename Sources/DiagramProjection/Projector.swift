@@ -175,9 +175,8 @@ public struct Projector: Sendable {
         }
         let request: DiagramRequest
         if ThemedSource.reach(of: language) == .none {
-            // The theme does not reach this backend (typography specimens): the
-            // request carries no document style, which the adapter would reject,
-            // and keeps the default appearance, as a raw request does.
+            // The theme does not reach this backend: the request carries no document
+            // style and keeps the default appearance, as a raw request does.
             request = DiagramRequest(language: language, source: source, chartSize: size)
         } else {
             request = DiagramRequest(language: language, source: source,

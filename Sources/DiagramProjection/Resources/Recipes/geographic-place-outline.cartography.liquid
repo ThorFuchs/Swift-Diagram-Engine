@@ -1,7 +1,7 @@
 {%- comment -%}
 geography/map/geographic-place-outline → Swift-Cartography.
 Only the countries of the rows, as large as fits, in the first palette colour.
-The map has its own light colours, whatever the theme.
+The colours are those of the document style.
 {%- endcomment -%}
 {%- if context.window %}{% assign view = context.window | geo_window %}{% endif -%}
 {
@@ -17,7 +17,7 @@ The map has its own light colours, whatever the theme.
   "projection": {"kind": "automatic", "goal": "equalArea"},
   "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
   "layers": [
-    {"id": "country", "source": {"kind": "catalog", "role": "countries"}, "portrayal": "area", "selection": "subjectOnly", "style": {"fill": {{ style.palette[0] | to_json }}, "stroke": "#FFFFFF", "strokeWidth": 0.75}, "legend": {"mode": "hidden"}}
+    {"id": "country", "source": {"kind": "catalog", "role": "countries"}, "portrayal": "area", "selection": "subjectOnly", "style": {"fill": {{ style.palette[0] | to_json }}, "stroke": {{ style.background | to_json }}, "strokeWidth": 0.75}, "legend": {"mode": "hidden"}}
   ],
   "labels": {"mode": "off"},
   "decorations": []

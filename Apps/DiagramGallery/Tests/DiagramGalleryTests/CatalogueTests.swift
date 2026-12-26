@@ -217,23 +217,18 @@ struct CatalogueTests {
         }
     }
 
-    /// Typography specimens are data: a theme switch keeps the request, so
-    /// face, scalars, `emSize` and appearance stay as the example says.
-    @Test func typographyExamplesIgnoreTheTheme() throws {
-        #expect(GalleryEngine.typography.themeReach == .none)
+    /// Typography specimens are data: a theme switch keeps the source, so face,
+    /// scalars and `emSize` stay as the example says. Only the sheet changes.
+    @Test func typographyExamplesKeepTheirSourceInEveryTheme() {
+        #expect(GalleryEngine.typography.themeReach == .documentStyle)
         let showcase = ProjectionShowcase()
         let examples = Catalogue.load().examples(of: .typography)
         #expect(examples.count >= 4)
         for example in examples {
-            let plain = DrawingKey(example: example, source: example.source, darkAppearance: false)
-            let unthemed = GalleryRenderer.request(.typography, source: plain.source, dark: plain.dark, look: nil)
             for look in showcase.looks {
                 let key = DrawingKey(example: example, source: example.source, darkAppearance: false, look: look)
-                #expect(key.look == nil && key.styledPage == nil, "\(example.id), \(look.theme)")
                 let request = GalleryRenderer.request(.typography, source: key.source, dark: key.dark, look: key.look)
-                #expect(request == unthemed, "\(example.id), \(look.theme)")
-                #expect(GalleryRenderer.request(.typography, source: example.source, dark: false, look: look) == unthemed,
-                        "\(example.id): even a direct theme leaves the specimen alone")
+                #expect(request.source == example.source && request.style != nil, "\(example.id), \(look.theme)")
             }
         }
     }

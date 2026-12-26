@@ -217,8 +217,8 @@ struct StandardEnginesTests {
         await #expect(throws: DiagramError.self) { _ = try await registry.render(request) }
     }
 
-    /// A composition and a calendar draw rounded in the rounded profile, and as before in the
-    /// classic one and without a theme.
+    /// A composition and a calendar draw rounded in the rounded profile. In the classic one a calendar
+    /// keeps its own theme of that name, and a composition takes the colours of the theme.
     #if os(macOS) || os(iOS)
     @Test func compositionsAndCalendarsFollowTheProfile() async throws {
         let registry = DiagramRegistry.standard(), projector = try Projector.bundled()
@@ -232,9 +232,23 @@ struct StandardEnginesTests {
             let classic = try await svg(themed("editorial", "diagram-v1"))
             let rounded = try await svg(themed("editorial", "diagram-rounded-v1"))
             let midnight = try await svg(themed("midnight", "diagram-rounded-v1"))
-            #expect(classic == plain, "\(language.id)")
+            #expect((classic == plain) == (language != .composition), "\(language.id)")
             #expect(rounded != classic && midnight != rounded, "\(language.id)")
             if language == .composition { #expect(rounded.contains("Inter") && !classic.contains("Inter")) }
+        }
+    }
+
+    /// Maps, widgets, calendars and graphs draw in the colours of any style, not only in those of the package.
+    @Test func nativeEnginesTakeAStyleOfYourOwn() async throws {
+        var style = DiagramStyle(ink: DiagramColor(hex: "#3B0A45"), background: DiagramColor(hex: "#FFF4D6"),
+                                 palette: ["#C2185B", "#00796B"].compactMap(DiagramColor.init(hex:)))
+        style.fills = [.pattern(DiagramPattern("stripes.diagonal")), .plain]
+        for language in [DiagramLanguage.widget, .composition] + ["temporal", "map", "graph"].compactMap(DiagramLanguage.init(id:)) {
+            let request = DiagramRequest(language: language, source: try #require(Self.samples[language]), style: style)
+            let svg = try #require(try await registry.render(request).svg).lowercased()
+            #expect(svg.contains("#fff4d6"), "\(language.id): the background")
+            // The sample map has no names. What it has is its country, in the first colour.
+            #expect(svg.contains(language.id == "map" ? "#c2185b" : "#3b0a45"), "\(language.id): the ink")
         }
     }
     #endif

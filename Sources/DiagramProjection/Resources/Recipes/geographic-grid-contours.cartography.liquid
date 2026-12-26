@@ -1,8 +1,7 @@
 {%- comment -%}
 geography/geo-field/geographic-grid-contours → Swift-Cartography. Filled contours between the centres of the cells, at round
 levels. The package has at most eleven levels, so more than ten are not asked for.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
-colours, whatever the theme.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign frame = context.grid | geo_frame -%}
 {%- assign world = frame.wide -%}

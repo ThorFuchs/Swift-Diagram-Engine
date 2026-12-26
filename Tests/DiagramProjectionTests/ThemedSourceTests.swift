@@ -28,26 +28,26 @@ private let shared = Result { try Projector.bundled(profile: .v1) }
         }
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "observable-plot")!) == .source)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "temporal")!) == .source)
-        #expect(ThemedSource.reach(of: DiagramLanguage(id: "composition")!) == .appearance)
-        #expect(ThemedSource.reach(of: DiagramLanguage(id: "color")!) == .none)
-        #expect(ThemedSource.reach(of: DiagramLanguage(id: "typography")!) == .none)
-        #expect(ThemedSource.reach(of: DiagramLanguage(id: "map")!) == .none)
+        for id in ["composition", "widget", "graph", "map", "color", "typography"] {
+            #expect(ThemedSource.reach(of: DiagramLanguage(id: id)!) == .documentStyle)
+        }
+        #expect(ThemedSource.reach(of: DiagramLanguage(id: "another")!) == .none)
     }
 
     /// A typography specimen carries its face and scalars as data; a theme
-    /// changes nothing about the request, including an explicit style.
-    @Test func typographyRequestsStayAsTheyAre() throws {
+    /// changes only the style and the appearance.
+    @Test func aThemeLeavesTheDataOfATypeSpecimenAlone() throws {
         let source = #"{"profile": "typography.repertoire.glyph-grid", "font": {"sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1", "faceIndex": 0}, "scalars": [65, 97], "properties": {"emSize": 48}}"#
         let language = DiagramLanguage(id: "typography")!
         let plain = DiagramRequest(language: language, source: source)
         let themed = ThemedSource.request(plain, roles: roles, themeName: "midnight")
-        #expect(themed == plain)
-        #expect(themed.style == nil)
-        #expect(themed.appearance == plain.appearance)
+        #expect(themed.source == source)
+        #expect(themed.style == DiagramStyle(roles: roles) && themed.appearance == .dark)
+    }
 
-        let styled = DiagramRequest(language: language, source: source, style: DiagramStyle())
-        #expect(ThemedSource.request(styled, roles: roles, themeName: "midnight") == styled,
-                "an explicit style is passed on unchanged, so the engine can diagnose it")
+    @Test func aLanguageWithoutThemesKeepsItsRequest() {
+        let request = DiagramRequest(language: DiagramLanguage(id: "another")!, source: "{}", style: DiagramStyle())
+        #expect(ThemedSource.request(request, roles: roles, themeName: "midnight") == request)
     }
 
     @Test func plotGetsStyleAndPaletteOnTheFirstLine() throws {
@@ -153,7 +153,8 @@ private let shared = Result { try Projector.bundled(profile: .v1) }
         #expect(themed.source.contains("\"style\""))
 
         let color = DiagramRequest(language: DiagramLanguage(id: "color")!, source: "{}")
-        #expect(ThemedSource.request(color, roles: roles, themeName: "midnight") == color)
+        let sheet = ThemedSource.request(color, roles: roles, themeName: "midnight")
+        #expect(sheet.source == color.source && sheet.style == DiagramStyle(roles: roles))
 
         let mermaid = DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B")
         let styled = ThemedSource.request(mermaid, roles: roles, themeName: "midnight")

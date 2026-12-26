@@ -28,12 +28,12 @@ struct TypographyGalleryTests {
             .appendingPathComponent("Apps/DiagramGallery/Sources/DiagramGallery/Resources/Examples/typography")
     }
 
-    /// Expected per cell: profile, face hash, page size in points (from the snapshot reference run).
+    /// Expected per cell: profile, face hash, page size in points (from the refined finish of 0.4.0).
     static let cells: [(file: String, profile: String, sha: String, width: Double, height: Double)] = [
-        ("glyph-anatomy/advanced-cascadia-mono-g.typography.json", "typography.geometry.glyph-anatomy", cascadia, 560, 554.875),
-        ("glyph-grid/variation-cascadia-mono-latin-greek-digits.typography.json", "typography.repertoire.glyph-grid", cascadia, 480, 389.609),
-        ("glyph-anatomy/simple-source-sans-g.typography.json", "typography.geometry.glyph-anatomy", sourceSans, 560, 607.32),
-        ("glyph-grid/simple-source-sans-latin-greek-digits.typography.json", "typography.repertoire.glyph-grid", sourceSans, 480, 388.256),
+        ("glyph-anatomy/advanced-cascadia-mono-g.typography.json", "typography.geometry.glyph-anatomy", cascadia, 415, 593),
+        ("glyph-grid/variation-cascadia-mono-latin-greek-digits.typography.json", "typography.repertoire.glyph-grid", cascadia, 352, 353),
+        ("glyph-anatomy/simple-source-sans-g.typography.json", "typography.geometry.glyph-anatomy", sourceSans, 388, 645),
+        ("glyph-grid/simple-source-sans-latin-greek-digits.typography.json", "typography.repertoire.glyph-grid", sourceSans, 356, 349),
     ]
 
     /// Whether this build can draw the specimens at all: through the registry, or as SVG with the adapter.
@@ -101,25 +101,18 @@ struct TypographyGalleryTests {
         #endif
     }
 
-    @Test func aDocumentStyleIsRejectedNotIgnored() async throws {
+    @Test func aDocumentStyleColoursTheSheet() async throws {
         guard drawable else { return }
-        let source = try String(contentsOf: Self.examples.appendingPathComponent("glyph-grid/variation-cascadia-mono-latin-greek-digits.typography.json"),
-                                encoding: .utf8)
-        let request = DiagramRequest(language: Self.language, source: source, style: DiagramStyle())
-        #if canImport(Darwin)
-        await #expect(throws: DiagramError.self) { try await DiagramRegistry.standard().render(request) }
-        #elseif canImport(TypographyDiagrams)
-        let options = TypographyDiagramOptions(provider: try NativeFontProvider.bundled(),
-                                               providerVersion: DiagramRegistry.typographyProviderVersion)
-        #expect(throws: DiagramError.self) { try TypographyDiagramEngine.drawing(for: request, options: options) }
-        #endif
+        let (source, _) = try Self.raw("glyph-grid/variation-cascadia-mono-latin-greek-digits.typography.json")
+        let style = DiagramStyle(ink: DiagramColor(hex: "#3B0A45"), background: DiagramColor(hex: "#FFF4D6"))
+        let svg = try await Self.draw(DiagramRequest(language: Self.language, source: source, style: style)).svg.lowercased()
+        #expect(svg.contains("#fff4d6") && svg.contains("#3b0a45"))
     }
 
-    /// `ThemeReach.none`: switching the design-token theme leaves the four
-    /// specimens unchanged, from the request (face, scalars, `emSize`,
-    /// appearance) to the drawing.
-    @Test func aThemeSwitchDoesNotChangeTheSpecimen() async throws {
-        #expect(ThemedSource.reach(of: Self.language) == .none)
+    /// Switching the design-token theme leaves the data of the four specimens
+    /// unchanged (face, scalars, `emSize`) and draws them on another sheet of the same size.
+    @Test func aThemeSwitchChangesOnlyTheSheet() async throws {
+        #expect(ThemedSource.reach(of: Self.language) == .documentStyle)
         let projector = try Projector.bundled()
         let themes = projector.resolver.modifiers["theme"] ?? []
         #expect(themes.count >= 2, "at least two themes to switch between")
@@ -129,17 +122,17 @@ struct TypographyGalleryTests {
             var drawings: Set<String> = []
             for theme in themes {
                 let themed = try projector.themedRequest(plain, theme: ["theme": theme])
-                #expect(themed == plain, "\(cell.file) in \(theme)")
+                #expect(themed.source == source, "\(cell.file) in \(theme)")
                 guard drawable else { continue }
                 #if canImport(Darwin)
                 let artwork = try await DiagramRegistry.standard().render(themed)
                 #expect(artwork.width == cell.width && artwork.height == cell.height, "\(cell.file) in \(theme)")
                 drawings.insert(try #require(artwork.svg))
                 #elseif canImport(TypographyDiagrams)
-                drawings.insert(try Self.linuxSVG(themed.source))
+                drawings.insert(try Self.linuxSVG(request: themed))
                 #endif
             }
-            if drawable { #expect(drawings.count == 1, "\(cell.file): one drawing in every theme") }
+            if drawable { #expect(drawings.count == themes.count, "\(cell.file): one drawing for each theme") }
         }
     }
 
@@ -165,7 +158,7 @@ struct TypographyGalleryTests {
     /// Cells that show no glyph for a requested scalar. A valid SVG with an
     /// expected scalar unmapped is a failure, not a drawing.
     static func missingGlyphCells(_ svg: String) -> Int {
-        [">Unmapped</text>", ">Not inspected</text>"].map { svg.components(separatedBy: $0).count - 1 }.reduce(0, +)
+        [">Missing</text>", ">Not checked</text>"].map { svg.components(separatedBy: $0).count - 1 }.reduce(0, +)
     }
 
     /// One request through the standard registration: on Apple the artwork
@@ -184,7 +177,7 @@ struct TypographyGalleryTests {
 
     /// Raw and projected: each of the four shared requests, projected from its
     /// data and properties through the catalogue, is the same request (JSON-equal
-    /// source, same language, no style, default appearance) and draws the same.
+    /// source, same language) and draws the same in the same style.
     @Test func projectedRequestsEqualTheRawGalleryRequests() async throws {
         let projector = try Projector.bundled()
         let registry = DiagramRegistry.standard()
@@ -196,9 +189,11 @@ struct TypographyGalleryTests {
             let raw = DiagramRequest(language: registry.language(forFileName: cell.file) ?? Self.language, source: source)
             var expected = raw
             expected.source = projection.request.source
-            #expect(projection.request == expected, "\(cell.file): language, appearance, size and style as raw")
+            (expected.style, expected.appearance) = (projection.request.style, projection.request.appearance)
+            #expect(projection.request == expected, "\(cell.file): language and size as raw")
             guard drawable else { continue }
-            let drawnRaw = try await Self.draw(raw)
+            expected.source = source
+            let drawnRaw = try await Self.draw(expected)
             let drawnProjected = try await Self.draw(projection.request)
             #expect(drawnRaw.svg == drawnProjected.svg, "\(cell.file): identical drawing")
             #expect(drawnRaw.width == drawnProjected.width && drawnRaw.height == drawnProjected.height, "\(cell.file)")
@@ -207,15 +202,10 @@ struct TypographyGalleryTests {
             #endif
             #expect(drawnProjected.svg.contains("<path"), "\(cell.file): glyph outlines drawn")
             #expect(Self.missingGlyphCells(drawnProjected.svg) == 0, "\(cell.file): every expected scalar mapped")
-
-            // An explicit style on the projected request is still diagnosed by the adapter.
-            var styled = projection.request
-            styled.style = DiagramStyle()
-            await #expect(throws: (any Error).self, "\(cell.file): explicit style") { _ = try await Self.draw(styled) }
         }
     }
 
-    /// Under every theme the projected typography request is the raw one.
+    /// Under every theme the projected typography request has the raw source.
     @Test func projectionUnderEveryThemeLeavesTheSourceAlone() async throws {
         let projector = try Projector.bundled()
         let themes = projector.resolver.modifiers["theme"] ?? []
@@ -229,7 +219,7 @@ struct TypographyGalleryTests {
                 #expect(try JSONValue(json: projection.request.source) == json, "\(cell.file) in \(theme)")
                 requests.insert(projection.request)
             }
-            #expect(requests.count == 1, "\(cell.file): one request in every theme")
+            #expect(requests.count == themes.count, "\(cell.file): one style for each theme")
         }
     }
 

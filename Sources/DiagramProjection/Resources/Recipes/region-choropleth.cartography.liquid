@@ -1,8 +1,7 @@
 {%- comment -%}
 geography/choropleth/region-choropleth → Swift-Cartography. Each region in the colour of its value, with its name
 beside a dot inside it. Give the shapes themselves; the codes of countries are not looked up.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
-colours, whatever the theme.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign frame = data | geo_frame -%}
 {%- assign world = frame.wide -%}
@@ -36,7 +35,7 @@ colours, whatever the theme.
     {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
     {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
     {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}{% if parameters.showLabels %},
-    {"id": "names", "source": {"kind": "input", "id": "names"}, "portrayal": "point", "style": {"fill": "#2B2B2B", "marker": {"size": 1.5}}, "legend": {"mode": "hidden"}}{% endif %}
+    {"id": "names", "source": {"kind": "input", "id": "names"}, "portrayal": "point", "style": {"fill": {{ style.labelColor | to_json }}, "marker": {"size": 1.5}}, "legend": {"mode": "hidden"}}{% endif %}
   ],
   "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}"},
   "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
