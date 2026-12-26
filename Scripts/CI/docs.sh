@@ -32,7 +32,7 @@ out="$(cd "$out" && pwd)"
 [[ ! -e "$out/modules.txt" ]] || { echo "error: $out already holds documentation; choose a new directory" >&2; exit 1; }
 work="$(mktemp -d)"
 
-modules=(Diagrams DiagramRuntime DiagramEngines DiagramCatalog DiagramProjection)
+modules=(Diagrams DiagramRuntime DiagramEngines DiagramCatalog DiagramPreparation DiagramProjection)
 if [[ "$(uname -s)" == Darwin || -n "${DOCS_APPLE_GRAPHS:-}" ]]; then
     modules+=(DiagramViews)
 fi

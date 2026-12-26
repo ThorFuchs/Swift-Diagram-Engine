@@ -1162,7 +1162,7 @@ public final class GraphGraphicsDiagramEngine: DiagramEngine {
             // Core Text would draw another font without a word. The system font is the declared one instead.
             if !GraphText(font: style.font).isAvailable { style.font.name = nil }
             let text = GraphText(font: style.font)
-            let scene = try source.scene(measure: { try text.node(id: $0, label: $1) }, measureText: text.measure)
+            let scene = try source.scene(measure: { try text.node(id: $0, label: $1) }, measureText: text.measure(_:))
             // The drawing would miss this link.
             if let lost = scene.diagnostics.first(where: { $0.code == .missingRoute }) {
                 throw DiagramError.engine("\(lost.element ?? "a link"): \(lost.message)")
