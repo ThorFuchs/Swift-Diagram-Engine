@@ -8356,6 +8356,47 @@
   },
   {
    "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<step, statement?, short?>>",
+    "primaryModel": "role-structured",
+    "reason": "Steps in one declared order, without dates.",
+    "requiredRoles": [
+     "step"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "argument",
+   "group": "role-structured",
+   "id": "argument-steps",
+   "implementation": {
+    "apiVersion": "0.9.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "argument-steps",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Each step really comes after the one before it."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Argument steps",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/argument/argument-steps",
+   "sourcePath": "catalog/portfolio/specimens/argument-steps.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "civil-calendar",
     "normalizedWire": "List<Record<date, track, label, time, sign>>",
     "primaryModel": "civil-temporal-structure",
@@ -12187,6 +12228,47 @@
   {
    "binding": {
     "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<point, statement?, short?>>",
+    "primaryModel": "role-structured",
+    "reason": "Points of equal rank that together make one statement.",
+    "requiredRoles": [
+     "point"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "argument",
+   "group": "role-structured",
+   "id": "equal-points",
+   "implementation": {
+    "apiVersion": "0.9.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "equal-points",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All points have the same rank and are of the same kind."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Equal points",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/argument/equal-points",
+   "sourcePath": "catalog/portfolio/specimens/equal-points.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<step, kind, name, stream, after>>",
     "primaryModel": "role-structured",
     "reason": "Steps with their kind and what leads to them.",
@@ -14759,6 +14841,48 @@
    "schemaVersion": "0.1.0",
    "selector": "graphs/state-machine/state-transition",
    "sourcePath": "catalog/portfolio/specimens/state-transition.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<part, title, statement?, short?>>",
+    "primaryModel": "role-structured",
+    "reason": "A goal, its pillars and their base are fixed roles.",
+    "requiredRoles": [
+     "part",
+     "title"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "argument",
+   "group": "role-structured",
+   "id": "strategy-house",
+   "implementation": {
+    "apiVersion": "0.9.0",
+    "engine": "composition-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "strategy-house",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Every pillar supports the goal, and the bases make possible what stands on them."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Strategy house",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "role-structured/argument/strategy-house",
+   "sourcePath": "catalog/portfolio/specimens/strategy-house.yaml"
   },
   {
    "binding": {
