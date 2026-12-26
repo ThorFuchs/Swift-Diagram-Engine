@@ -87,16 +87,16 @@ private struct ModelSection: View {
                 }
             }
             .font(.caption)
+            // A footer would show only the first line here.
+            Text("On This Mac works offline. With Private Cloud Compute your question goes to Apple's servers, which don't keep it.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             if let raise = AppleModel.raiseLimit {
                 Button("Show Options for a Higher Limit", action: raise)
             }
         } header: {
             Text("Apple Foundation Models")
-        } footer: {
-            Text("On This Mac works offline. With Private Cloud Compute your question goes to Apple's servers, which don't keep it.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
