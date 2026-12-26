@@ -11,6 +11,13 @@
 - `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
   directed ones. They were read and ignored. Documents of the catalogue can't contain them.
 - A cancelled `graph` drawing stops after its layout.
+- **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
+  `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
+  the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
+  refused. With Swift-Diagram-Catalog 1.5.0 it concerns `icon` of `equal-points` and `argument-steps`, and `display` and
+  `maximum` of `typed-data-table`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
+  for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
+- A document names columns in `unused` that only its rows have, not just the declared ones.
 - **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
   `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
   draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and

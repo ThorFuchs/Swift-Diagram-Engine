@@ -141,6 +141,9 @@ struct ProjectionFailure: Error, Hashable, Sendable {
         case .semanticViolations(let found):
             message = "The data contradicts the diagram type:\n"
                 + found.map { "• \($0.path): \($0.message) \($0.suggestion)" }.joined(separator: "\n")
+        case .optionsNotDrawn(let found):
+            message = "This engine can't draw everything in the data:\n"
+                + found.map { "• \($0.path): \($0.message) \($0.suggestion)" }.joined(separator: "\n")
         case .noRecipe(let specimen, let engine): message = "No \(engine) recipe for \(specimen)."
         case .unknownSelector(let selector): message = "No contract for \(selector)."
         case .engineHasNoLanguage(let engine): message = "The catalogue engine \(engine) has no diagram language."

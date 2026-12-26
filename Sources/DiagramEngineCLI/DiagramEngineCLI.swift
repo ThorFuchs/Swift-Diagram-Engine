@@ -66,6 +66,8 @@ struct DiagramEngineCLI {
             fail(error.findings.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
         } catch ProjectionError.semanticViolations(let found) {
             fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
+        } catch ProjectionError.optionsNotDrawn(let found) {
+            fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
         } catch ProjectionError.invalidPayload(let violations) {
             fail(violations.map(\.description).joined(separator: "\n"), status: 1)
         } catch let error as UsageError {
@@ -163,6 +165,9 @@ struct DiagramEngineCLI {
     static func deliver(_ projection: Projection, options: Options) async throws {
         for question in projection.openQuestions {
             FileHandle.standardError.write(Data("open: \(question.path): \(question.message)\n  \(question.suggestion)\n".utf8))
+        }
+        for finding in projection.leftOut {
+            FileHandle.standardError.write(Data("left out: \(finding.path): \(finding.message)\n".utf8))
         }
         if options.flags.contains("source-only") {
             try emit(Data(projection.request.source.utf8), to: options["output"])
