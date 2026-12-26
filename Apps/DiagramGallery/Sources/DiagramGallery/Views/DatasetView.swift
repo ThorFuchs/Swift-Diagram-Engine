@@ -251,7 +251,7 @@ struct DatasetDetail: View {
                     }
                     .pickerStyle(.segmented)
                     .help("The design-token theme both views draw with")
-                    ShapePicker(projections: model.projections)
+                    ShapePicker(model: model)
                         .pickerStyle(.segmented)
                 }
             }

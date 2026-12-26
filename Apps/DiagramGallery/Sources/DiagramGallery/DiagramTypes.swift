@@ -92,6 +92,8 @@ struct DiagramTypes: Sendable {
         let specimen: Specimen?
         /// What draws the type today, in the catalogue's engine order.
         let realizations: [Realization]
+        /// The gallery's engines among them that this build links.
+        let galleryEngines: Set<GalleryEngine>
         /// The gallery's examples of the type, from every engine it shows.
         let examples: [GalleryExample]
 
@@ -190,14 +192,17 @@ struct DiagramTypes: Sendable {
             typeOfExample[example.id] = type
         }
         let realizations = Dictionary(grouping: catalog?.realizations ?? [], by: { $0.type.description })
+        let available = Dictionary(uniqueKeysWithValues: GalleryEngine.available.map { ($0.catalogueID, $0) })
         let specimens = Dictionary((catalog?.specimens ?? []).map { ($0.selector.description, $0) }, uniquingKeysWith: { first, _ in first })
         models = (catalog?.semanticModels ?? []).map { model in
             Model(id: model.id, name: model.name, purpose: model.purpose, families: model.families.map { family in
                 Family(id: "\(model.id)/\(family.id)", name: family.name, purpose: family.purpose, types: family.profiles.map { profile in
                     let selector = ProfileSelector(model: model.id, family: family.id, profile: profile.id)
+                    let realized = realizations[selector.description] ?? []
                     return Kind(selector: selector, name: profile.name, purpose: profile.purpose,
                                 commonNames: catalog?.commonNames[selector] ?? [],
-                                specimen: specimens[selector.description], realizations: realizations[selector.description] ?? [],
+                                specimen: specimens[selector.description], realizations: realized,
+                                galleryEngines: Set(realized.filter { $0.route != .unreleased }.compactMap { available[$0.engine] }),
                                 examples: shown[selector.description] ?? [])
                 })
             })
@@ -223,14 +228,37 @@ struct DiagramTypes: Sendable {
     func question(_ id: String) -> Question? { questions.first { $0.id == id } }
     func family(_ id: String) -> Family? { models.lazy.flatMap(\.families).first { $0.id == id } }
 
-    /// Types whose name, common name, purpose or key contains the text: first
-    /// those that are called exactly so, then those with it in a name, then the others.
-    func search(_ text: String) -> [Kind] {
+    /// Types whose name, common name, purpose, key or card contains the text: first
+    /// those that are called exactly so, then those with it in a name, then the
+    /// others. Among the others every word counts for itself, so the words of a
+    /// question can stand in any order.
+    func search(_ text: String, knowledge: CatalogueKnowledge? = nil) -> [Kind] {
         let called = all.filter { $0.name.localizedCaseInsensitiveContains(text) || $0.commonName(matching: text) != nil }
         let names = Set(called.map(\.id))
-        return called.filter { $0.isCalled(text) } + called.filter { !$0.isCalled(text) } + all.filter {
-            !names.contains($0.id)
-                && ($0.purpose.localizedCaseInsensitiveContains(text) || $0.id.localizedCaseInsensitiveContains(text))
+        let words = text.split { !$0.isLetter && !$0.isNumber && $0 != "-" }.map(String.init)
+        return called.filter { $0.isCalled(text) } + called.filter { !$0.isCalled(text) } + all.filter { type in
+            guard !names.contains(type.id) else { return false }
+            if type.id.localizedCaseInsensitiveContains(text) { return true }
+            let content = ([type.name, type.purpose, knowledge?.words(type) ?? ""] + type.commonNames).joined(separator: "\n")
+            return !words.isEmpty && words.allSatisfy(content.localizedCaseInsensitiveContains)
+        }
+    }
+
+    /// The types that pass the filter and the search, by model in the catalogue's
+    /// order; models without one are left out.
+    func models(matching filter: CatalogueFilter, search text: String = "", knowledge: CatalogueKnowledge? = nil) -> [Model] {
+        let answering = filter.question.map { Set(question($0)?.types.map(\.id) ?? []) }
+        let found = text.isEmpty ? nil : Set(search(text, knowledge: knowledge).map(\.id))
+        return models.compactMap { model in
+            guard filter.model == nil || filter.model == model.id else { return nil }
+            let families = model.families.compactMap { family in
+                let types = family.types.filter { type in
+                    (answering?.contains(type.id) ?? true) && (found?.contains(type.id) ?? true)
+                        && (filter.engine.map(type.galleryEngines.contains) ?? true)
+                }
+                return types.isEmpty ? nil : Family(id: family.id, name: family.name, purpose: family.purpose, types: types)
+            }
+            return families.isEmpty ? nil : Model(id: model.id, name: model.name, purpose: model.purpose, families: families)
         }
     }
 
@@ -252,10 +280,10 @@ struct DiagramTypes: Sendable {
     }
 }
 
-extension GalleryExample {
-    /// The catalogue's id of the example's engine, such as `antv-g2`.
-    var catalogueEngine: String? {
-        switch engine {
+extension GalleryEngine {
+    /// The catalogue's id of the engine, such as `antv-g2`.
+    var catalogueID: String {
+        switch self {
         case .vegalite: "vega-lite"
         case .antv: "antv-g2"
         case .composition: "composition-graphics"
@@ -265,9 +293,14 @@ extension GalleryExample {
         case .map: "cartography"
         case .charts: "chart-graphics"
         case .trees: "graph-graphics"
-        case .mermaid, .plantuml, .graphviz, .echarts, .plot: engine.rawValue
+        case .mermaid, .plantuml, .graphviz, .echarts, .plot: rawValue
         }
     }
+}
+
+extension GalleryExample {
+    /// The catalogue's id of the example's engine.
+    var catalogueEngine: String? { engine.catalogueID }
 }
 
 /// One option or layout setting as a control, from the contract's schema.
