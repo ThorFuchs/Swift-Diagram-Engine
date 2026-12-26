@@ -64,6 +64,43 @@ import Testing
         }
     }
 
+    private func argument(_ id: String, data: String? = nil, context: String? = nil, parameters: String? = nil) async throws -> (JSONValue, width: Double?) {
+        let text = try await source(id, "composition-graphics", data: data, context: context, parameters: parameters).joined(separator: "\n")
+        let document = try JSONValue(json: text)
+        return (try #require(document["argument"]), document["frame"]?["width"]?.numberValue)
+    }
+
+    @Test func aHouseStatesWhatSupportsWhat() async throws {
+        let data = #"""
+        [{"part": "base", "title": "Upper"}, {"part": "pillar", "title": "a \"b\"", "statement": "{{ x }} \\ é", "short": "s"},
+         {"part": "goal", "title": "G"}, {"part": "base", "title": "Lower"}, {"part": "pillar", "title": "B"}]
+        """#
+        let (house, width) = try await argument("strategy-house", data: data, context: #"{"message": "M"}"#)
+        let units = try #require(house["units"]?.arrayValue)
+        #expect(units.map { $0["title"]?.stringValue } == ["G", nil, "Upper", "Lower"])
+        #expect(try units[1]["items"] == JSONValue(json: #"""
+        [{"id": "pillar-1", "title": "a \"b\"", "text": "{{ x }} \\ é", "short": "s"}, {"id": "pillar-2", "title": "B"}]
+        """#))
+        #expect(try house["relations"] == JSONValue(json: #"""
+        [{"kind": "supports", "from": "pillars", "to": "goal"}, {"kind": "enables", "from": "base-1", "to": "pillars"},
+         {"kind": "enables", "from": "base-2", "to": "base-1"}]
+        """#))
+        #expect(house["message"]?.stringValue == "M" && house["layout"]?["prefer"]?.stringValue == "house" && width == 640)
+    }
+
+    @Test func pointsHaveNoOrderAndStepsFollowTheirs() async throws {
+        let (points, _) = try await argument("equal-points", data: #"[{"point": "A"}, {"point": "B"}]"#, context: "{}")
+        #expect(points["units"]?.arrayValue?.map { $0["group"]?.stringValue } == ["peers"] && points["message"] == nil && points["layout"] == nil)
+        let eight = "[" + (1...8).map { #"{"point": "P\#($0)"}"# }.joined(separator: ",") + "]"
+        #expect(try await argument("equal-points", data: eight, context: "{}", parameters: #"{"arrangement": "columns"}"#).width == 1280)
+        #expect(try await argument("equal-points", data: eight, context: "{}").width == 640)
+        let (steps, _) = try await argument("argument-steps", data: #"[{"step": "A", "statement": "a"}, {"step": "B"}]"#, context: #"{"stepOrder": ["B", "A"]}"#,
+                                            parameters: #"{"arrangement": "stairs"}"#)
+        let items = try #require(steps["units"]?.arrayValue?.first?["items"]?.arrayValue)
+        #expect(items.map { $0["title"]?.stringValue } == ["B", "A"] && items.map { $0["text"]?.stringValue } == [nil, "a"])
+        #expect(steps["units"]?.arrayValue?.first?["group"]?.stringValue == "steps" && steps["layout"]?["prefer"]?.stringValue == "stairs")
+    }
+
     /// Without the field `first`, Liquid would write the row's first pair.
     @Test func anOpenMatchHasNoSides() async throws {
         let lines = try await source("tournament-bracket", "graphviz", data: #"[{"match": "Final"}, {"match": "Semi", "second": "B", "next": "Final"}]"#, context: "{}")
