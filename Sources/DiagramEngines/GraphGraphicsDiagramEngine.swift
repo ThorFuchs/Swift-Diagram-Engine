@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 #if canImport(GraphGraphicsCore)
+import ColorKit
 import Diagrams
 import Foundation
 import GraphGraphicsCore
+import Paint
 #if canImport(CoreText) && canImport(GraphGraphicsPDF)
 import GraphGraphicsPDF
 #endif
@@ -190,12 +192,64 @@ public struct GraphGraphicsSource: Sendable {
             if let radius = node.radius { style.cornerRadius = radius }
             style.edge = color(given?.part(.edge).lineColor, style.edge)
         }
+        if let group = given?.part(.group) {
+            style.groupFill = color(group.fill, style.groupFill)
+            style.groupStroke = color(group.lineColor, style.groupStroke)
+            style.groupLabel = color(group.ink, style.groupLabel)
+            if let width = group.lineWidth { style.groupBorderWidth = width }
+        }
+        if let given {
+            style.edgeLabel = color(given.part(.edgeLabel).ink, style.edgeLabel)
+            // Without a background the page is unknown, and the appearance says whether it is light.
+            let page = given.background ?? (request.appearance == .dark ? DiagramColor(red: 0, green: 0, blue: 0) : DiagramColor(red: 255, green: 255, blue: 255))
+            style.nodePattern = GraphFill(given.part(.node).fillStyle, color: style.nodeFill, page: page)
+            style.groupPattern = GraphFill(given.part(.group).fillStyle, color: style.groupFill, page: page)
+        }
         style.font = .init(name: given?.fontFamily, size: given?.fontSize ?? base.font.size)
         if layout == .indentedTree {
             style.nodeAlignment = .leading
             style.nodePadding = 12
         }
         return style
+    }
+}
+
+extension GraphFill {
+    /// The gradient or pattern of a part whose plain color is `color`. Nil without one, and for a pattern that the
+    /// tile catalog does not have, so that the part keeps its plain color.
+    fileprivate init?(_ fill: DiagramFill?, color: GraphColor, page: DiagramColor) {
+        func graph(_ color: DiagramColor) -> GraphColor {
+            GraphColor(red: Double(color.red) / 255, green: Double(color.green) / 255, blue: Double(color.blue) / 255, alpha: Double(color.alpha) / 255)
+        }
+        func rgb(_ color: DiagramColor) -> RGBColor {
+            RGBColor(red: Double(color.red) / 255, green: Double(color.green) / 255, blue: Double(color.blue) / 255)
+        }
+        switch fill {
+        case nil, .plain: return nil
+        case .gradient(let gradient):
+            self = .gradient(angle: gradient.angle, stops: gradient.stops.map { .init(offset: $0.offset, color: graph($0.color)) })
+        case .pattern(let pattern):
+            guard let tile = try? TileCatalog.bundled().pattern(pattern.name) else { return nil }
+            // The shapes are opaque, so a translucent plain color counts as what it gives on the page.
+            let paper = rgb(page)
+            func over(_ top: Double, _ bottom: Double) -> Double { bottom + (top - bottom) * color.alpha }
+            let opaque = RGBColor(red: over(color.red, paper.red), green: over(color.green, paper.green), blue: over(color.blue, paper.blue))
+            let paint = TileFill(tile, color: opaque, page: paper, ground: pattern.background.map(rgb), cellWidth: pattern.size)
+            func channel(_ channel: TileChannel) -> GraphColor? {
+                guard let hex = try? paint.colors[channel]?.hex(), let color = RGBColor(hex: hex) else { return nil }
+                return GraphColor(red: color.red, green: color.green, blue: color.blue)
+            }
+            guard let ground = channel(.background) else { return nil }
+            self = .tile(GraphTile(width: paint.cellWidth, height: paint.cellHeight, background: ground,
+                                   shapes: tile.shapes(width: paint.cellWidth, height: paint.cellHeight).compactMap { shape in
+                guard let color = channel(shape.channel) else { return nil }
+                return switch shape.outline {
+                case .rectangle(let x, let y, let width, let height): .init(.rectangle(x: x, y: y, width: width, height: height), color: color)
+                case .ellipse(let x, let y, let rx, let ry): .init(.ellipse(centerX: x, centerY: y, radiusX: rx, radiusY: ry), color: color)
+                case .polygon(let corners): .init(.polygon(corners), color: color)
+                }
+            }))
+        }
     }
 }
 
@@ -1009,7 +1063,7 @@ extension DiagramError {
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
-        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.4",
+        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.5",
         upstreamVersion: "1", package: "Swift-Graph-Graphics", fenceNames: ["graph"], fileExtensions: ["graph.json"],
         sourceFormat: .json, maximumSourceLength: GraphGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 

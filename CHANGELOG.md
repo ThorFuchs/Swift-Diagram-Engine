@@ -11,7 +11,16 @@
   and font of Swift-Chart-Graphics, the gradients and patterns of categories, and the corners, gaps and line width of
   marks. Colours that stand for a number are mixed from the accent and stay plain. A `theme` in the source wins, and
   charts without a style draw as before. Tokens of your own reach charts this way too.
-- Swift-DiagramKit from 0.3.5.
+- **A document style reaches maps, compositions, widgets, calendars and graphs too**, with its gradients and patterns:
+  - Maps draw land, water, names, borders, classes and scales in the colours of the style, and follow a theme. Before,
+    they had light colours of their own in every theme. The recipes of maps write no fixed colours any more.
+  - Compositions and widgets take colours and font of any style. In the classic profile they now have the colours of
+    the theme; the rounded look stays as it was.
+  - Graphs draw the `fillStyle` of the parts `node` and `group`, and take colours and border of `group` and the colour of
+    `edgeLabel`.
+  - `ThemedSource.reach(of:)` is `.documentStyle` for maps, compositions and widgets.
+- Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.6.0, Swift-Composition-Graphics from
+  0.7.0, Swift-Temporal-Graphics from 0.5.0 and Swift-Graph-Graphics from 0.4.0.
 
 ## 0.11.0 — 2026-12-25
 

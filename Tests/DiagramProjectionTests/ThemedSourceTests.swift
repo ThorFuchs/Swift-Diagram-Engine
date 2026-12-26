@@ -28,10 +28,11 @@ private let shared = Result { try Projector.bundled(profile: .v1) }
         }
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "observable-plot")!) == .source)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "temporal")!) == .source)
-        #expect(ThemedSource.reach(of: DiagramLanguage(id: "composition")!) == .appearance)
+        for id in ["composition", "widget", "graph", "map"] {
+            #expect(ThemedSource.reach(of: DiagramLanguage(id: id)!) == .documentStyle)
+        }
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "color")!) == .none)
         #expect(ThemedSource.reach(of: DiagramLanguage(id: "typography")!) == .none)
-        #expect(ThemedSource.reach(of: DiagramLanguage(id: "map")!) == .none)
     }
 
     /// A typography specimen carries its face and scalars as data; a theme

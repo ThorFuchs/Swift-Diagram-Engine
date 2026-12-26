@@ -198,6 +198,33 @@ struct NativeGraphicsTests {
         #expect(svg.lowercased().contains(String(ink.hex.prefix(7)).lowercased()), "the document's ink")
     }
 
+    /// The fills belong to the parts. The palette is for categories, and a graph has none.
+    @Test func nodesAndGroupsTakeTheFillsOfTheirParts() throws {
+        func style(_ given: DiagramStyle, _ appearance: DiagramAppearance = .light) throws -> GraphStyle {
+            let request = DiagramRequest(language: .graph, source: Samples.raw["graph"]!, appearance: appearance, style: given)
+            return try GraphGraphicsSource(request).style(for: request)
+        }
+        var given = Self.ownStyle
+        given.fills = [.pattern(DiagramPattern("stripes.diagonal")), .plain]
+        #expect(try style(given).nodePattern == nil && style(given).groupPattern == nil)
+
+        var node = DiagramPartStyle(fill: DiagramColor(hex: "#FFE0B2")), group = DiagramPartStyle(ink: DiagramColor(hex: "#004D40"), fill: DiagramColor(hex: "#E0F2F1"), lineWidth: 0)
+        node.fillStyle = .pattern(DiagramPattern("stripes.diagonal", size: 12))
+        group.fillStyle = .gradient(DiagramGradient(angle: 0, colors: ["#FFFFFF", "#D0ECE8"].compactMap { DiagramColor(hex: $0) }))
+        given.parts = [.node: node, .group: group]
+        let filled = try style(given)
+        if case .tile(let tile)? = filled.nodePattern { #expect(tile.width == 12 && !tile.shapes.isEmpty) } else { Issue.record("no pattern") }
+        if case .gradient(let angle, let stops)? = filled.groupPattern { #expect(angle == 0 && stops.count == 2) } else { Issue.record("no gradient") }
+        #expect(filled.groupBorderWidth == 0 && filled.groupLabel == GraphColor(hex: 0x004D40) && filled.groupFill == GraphColor(hex: 0xE0F2F1))
+
+        given.parts[.node]?.fillStyle = .pattern(DiagramPattern("no.such-pattern"))
+        #expect(try style(given).nodePattern == nil)
+        // Without a fill of its own a node has a translucent accent, on the page of the appearance.
+        given = DiagramStyle()
+        given.parts[.node] = { var part = DiagramPartStyle(); part.fillStyle = .pattern(DiagramPattern("stripes.diagonal")); return part }()
+        #expect(try style(given).nodePattern != nil && style(given).nodePattern != style(given, .dark).nodePattern)
+    }
+
     /// A machine and a network can have the same name, and a network has a cloud before its own.
     @Test func aMachineIsJoinedToItsNetworks() throws {
         let source = try graph("""

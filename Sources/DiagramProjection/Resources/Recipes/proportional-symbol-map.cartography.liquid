@@ -1,8 +1,7 @@
 {%- comment -%}
 geography/symbol-map/proportional-symbol-map → Swift-Cartography. The area of a circle is its value. The package draws all
 circles a quarter transparent, whatever symbolOpacity says.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The map has its own light
-colours, whatever the theme.
+The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign frame = data | geo_frame -%}
 {%- assign world = frame.wide -%}

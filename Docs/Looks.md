@@ -34,7 +34,8 @@ In a diagram document, `style` takes the same two members. The command line has
 | Engine | Corners | Gaps | Gradient | Nodes |
 |---|---|---|---|---|
 | Swift-Chart-Graphics | yes | yes, exact | yes | – |
-| Swift-Graph-Graphics | – | – | no | filled, without a border |
+| Swift-Graph-Graphics | – | – | only from a style of your own | filled, without a border |
+| Swift-Cartography | – | – | only from a style of your own | – |
 | ECharts, Vega-Lite, AntV G2 | yes | yes | yes | – |
 | Observable Plot | yes | yes | no | – |
 | Widgets and compositions | yes | yes | yes | – |
@@ -54,14 +55,20 @@ In a diagram document, `style` takes the same two members. The command line has
 - Calendars and clocks take the themes `rounded` and `rounded-midnight` of
   Swift-Temporal-Graphics. A document that names a `theme` keeps it.
   Tokens of your own go to them as the document style and appearance of the
-  request, which Swift-Temporal-Graphics draws in versions after 0.4.
+  request.
 - Native charts take the document style of a request, with its gradients, patterns and shape of marks, when their source
   names no `theme`. Tokens of your own reach them the same way. Text sizes stay with the profile.
-- Widgets and compositions draw rounded when the request has a style of the
-  rounded profile. On visionOS they stay classic, because the pack with Inter is
+- Widgets and compositions take the colours, the font, the gradients and the
+  patterns of the document style. They draw rounded when the request has a style
+  of the rounded profile. On visionOS they stay classic, because the pack with Inter is
   linked for macOS and iOS only.
-- Maps, and drawings of colours and typefaces, have their own themes and look the
-  same in both.
+- Graphs take the gradient or pattern of a part, `fillStyle` of `node` and
+  `group`. Where a word would be harder to read on it, the plain colour stays.
+- Maps take the colours of the document style: land, water, borders, names,
+  political classes and the scales of data. The `fills` of its palette lie on
+  classes and named areas, never on a colour that stands for a number. A theme,
+  a layer style or a colour in the map itself wins. Names keep Fira Sans.
+- Drawings of colours and typefaces look the same in both.
 
 ## Contrast
 

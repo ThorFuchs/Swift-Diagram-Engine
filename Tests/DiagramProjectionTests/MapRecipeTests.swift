@@ -57,6 +57,24 @@ import Testing
 
     // MARK: Recipes
 
+    /// A colour that is written into a map wins over the document style, so a recipe writes only those of the theme.
+    @Test func cartographyMapsHaveOnlyColoursOfTheTheme() async throws {
+        let specimens = projector.catalog.specimens.filter { projector.recipes.recipe(specimen: $0.id, engine: "cartography") != nil }
+        #expect(!specimens.isEmpty)
+        for theme in ["editorial", "midnight"] {
+            let roles = try projector.roles(theme: ["theme": theme])
+            let allowed = Set((roles.palette + [roles.labelColor, roles.background]).map { $0.uppercased() })
+            for specimen in specimens {
+                let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                            parameters: specimen.example.parameters, theme: ["theme": theme])
+                let request = try await projector.project(input, engine: "cartography").request
+                #expect(request.style?.background != nil && request.appearance == (theme == "midnight" ? .dark : .light))
+                let colours = Set(request.source.matches(of: /"(#[0-9A-Fa-f]{6})"/).map { $0.output.1.uppercased() })
+                #expect(colours.isSubset(of: allowed), "\(specimen.id), \(theme): \(colours.subtracting(allowed))")
+            }
+        }
+    }
+
     @Test func everyMapProjectsInEveryProjectionAndExtent() async throws {
         for (id, engines) in RecipeBookTests.mapRecipes {
             let choices = projector.catalog.specimen(id)?.parameters.schema["properties"]?["projection"]?["enum"]?.arrayValue ?? []
