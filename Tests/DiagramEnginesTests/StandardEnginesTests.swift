@@ -260,7 +260,7 @@ struct StandardEnginesTests {
     /// The notebook look of Observable Plot is set by hand, in the PDF as well.
     @Test func filledPlotsKeepTheHandwriting() async throws {
         let plot = DiagramLanguage(id: "observable-plot")!
-        var style = DiagramStyle(palette: [try #require(DiagramColor(hex: "#C2185B"))])
+        var style = DiagramStyle(palette: ["#C2185B", "#00796B"].compactMap(DiagramColor.init(hex:)))
         style.look = .notebook
         style.fills = [.pattern(DiagramPattern("stripes.diagonal"))]
         let artwork = try await registry.render(DiagramRequest(language: plot, source: try #require(Self.samples[plot]), style: style))
