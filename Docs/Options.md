@@ -72,14 +72,19 @@ corners in the rounded look anyway. `unprobed` means that the example gives noth
 | Engine | this change on 0.12.0, main `dc75d9d`; macOS: on `d8412d3` | this change, #101 `dd84ae71`, #102 `dd628080`, #104 `28eb04c0` and #105 `4cc9ebaf`, merged locally |
 | Catalogue | 1.5.0, 360 types | `e74cd78`, 383 types |
 | Chart Graphics | 0.7.0 | `62c9d1ba` |
-| Composition Graphics | 0.10.0 on Linux, 0.11.0 on macOS | 0.10.0 on Linux |
+| Composition Graphics | 0.10.0 on Linux, 0.11.0 on macOS | 0.10.0 on Linux, 0.11.0 on macOS |
 | Others in both | Mermaid 0.5.0, ECharts 0.4.0, Vega-Lite 0.3.0, AntV 0.3.0, GraphViz 0.3.0, PlantUML 0.3.0, Plot 0.2.0, Temporal 0.6.1, Color Graphics 0.2.0, Typography Graphics 0.4.0, Cartography 0.7.0, Graph Graphics 0.4.0, DiagramKit 0.3.5 | the same |
 | Registry | `DiagramRuntime.standard()` | the same |
 | Linux, Swift 6.4.2 | 374 tests passed: contracts, rules, native sources and diagnostics. The renderers aren't linked there. | 410 tests passed, the same scope |
-| macOS 27.3, Xcode 27.2, option tests | 9 tests passed on `3c66b48`: all 29 cases are refused or named as unused, and the 29 drawings without the option come out as PDF and SVG. There is nothing to draw with an option. | pending |
+| macOS 27.3, Xcode 27.2 | 424 tests passed on `bbdd0ac`, and the Gallery builds. All 29 option cases are refused or named as unused. | 9 option tests passed: 8 cases drawn, 21 refused |
+| PDF and SVG with an option | none, because nothing is drawn | PDF from Chart Graphics: arrow with −60 %, line “Ziel”, broken column, data table with and without total. PDF and SVG from Composition Graphics: filled circles. The icon case came out as the neutral sign, see below. |
 
 Risks that remain:
 
+- **An unknown icon name isn't reported yet.** Swift-Composition-Graphics draws a neutral sign for a name it doesn't have,
+  such as `leaf`, and says so in its own diagnostics. `DiagramArtwork` has no place for them, so an app doesn't
+  learn of it. This matters once #104 draws icons. The SVG of 0.11.0 has the right pictures for `users`, `book` and `map`,
+  drawn on Linux with its own tool.
 - Between a catalogue release and the engine that draws it, a document with a new field is refused. That is
   intended, and an app has to show the error.
 - `undrawn` is found by comparing sources. A renderer that takes a member and ignores it shows up only in
