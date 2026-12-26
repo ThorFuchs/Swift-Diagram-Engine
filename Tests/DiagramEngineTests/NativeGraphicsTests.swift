@@ -569,7 +569,7 @@ struct NativeGraphicsTests {
         Evidence.record("native \(id)", artwork)
     }
 
-    @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree), [DiagramAppearance.light, .dark])
+    @Test(arguments: [GraphGraphicsSource.Layout.indentedTree, .tidyTree, .radialTree, .mindmap, .workBreakdown], [DiagramAppearance.light, .dark])
     func drawsEveryTreeLayout(layout: GraphGraphicsSource.Layout, appearance: DiagramAppearance) async throws {
         let source = #"{"selector": "\#(layout.rawValue)", "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}, {"node": "Tools", "parent": "Garden"}]}"#
         let registry = DiagramRegistry.standard()

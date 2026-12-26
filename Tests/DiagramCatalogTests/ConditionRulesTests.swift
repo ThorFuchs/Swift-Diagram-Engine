@@ -196,7 +196,7 @@ import Testing
         let check = catalog.checkSemantics(data: rows, context: context, qualifications: DataQualifications(additive: true), for: specimen)
         #expect(check.coverage == .checked)
         #expect(check.diagnostics.map(\.kind) == kinds, "\(id) \(data): \(check.diagnostics)")
-        #expect(check.diagnostics.allSatisfy { !$0.path.isEmpty && !$0.message.isEmpty && !$0.suggestion.isEmpty })
+        #expect(check.diagnostics.allSatisfy { !$0.path.isEmpty && !$0.message.isEmpty && !$0.suggestion.isEmpty && !($0.message + $0.suggestion).contains("Optional(") })
     }
 
     @Test func theViewCanBreakACondition() throws {

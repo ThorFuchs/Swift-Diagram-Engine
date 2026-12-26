@@ -925,8 +925,9 @@ private struct DecisionFigure: GraphFigure {
         func points(_ values: DecisionValues?) throws -> [DecisionPoint] {
             try rows.map { row in
                 let id = NodeID(row.node), side: Double = switch row.kind { case .decision: 22; case .chance: 24; case .result: 18 }
-                // What a result is worth stands at its end, and what a branch costs stands on it.
-                let caption = row.kind == .result ? row.value.map { GraphNumber.text($0) } : values?.expected[id].map { GraphNumber.text($0, isComputed: true) }
+                // What a result is worth stands at its end. What a branch costs stands on it, and so it isn't in the number of the point behind it.
+                let caption = row.kind == .result ? row.value.map { GraphNumber.text($0) }
+                    : values?.expected[id].map { GraphNumber.text($0 - (row.value ?? 0), isComputed: true) }
                 let start = [row.branch, row.probability.map { GraphNumber.percent($0) }].compactMap(\.self).joined(separator: " ")
                 let branch = [start, row.kind == .result ? "" : row.value.map { GraphNumber.signed($0) } ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")
                 return DecisionPoint(try text.mark(row.node, side: side, caption: caption, spoken: caption.map { "\(row.node), \($0)" }),

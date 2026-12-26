@@ -202,11 +202,11 @@ struct GraphFigureTests {
         #expect(!SVGExporter().svg(plain).contains("%"))
     }
 
-    /// The new product: −40 + 0.6 · 200 + 0.4 · 50 = 100, against 70. With costs, 70 is the better one.
+    /// Behind the branch the new product is worth 0.6 · 200 + 0.4 · 50 = 140, and 100 with the 40 for the branch, against 70. The lowest is 70.
     @Test func expectedValuesChooseTheBranch() throws {
         let rows = #"[{"node": "start", "kind": "decision"}, {"node": "new", "kind": "chance", "parent": "start", "branch": "New", "value": -40}, {"node": "good", "kind": "result", "parent": "new", "branch": "good", "probability": 0.6, "value": 200}, {"node": "bad", "kind": "result", "parent": "new", "probability": 0.4, "value": 50}, {"node": "old", "kind": "result", "parent": "start", "branch": "Old", "value": 70}]"#
         let high = try Self.scene("trees/tree/decision-tree", rows), low = try Self.scene("trees/tree/decision-tree", rows, parameters: #"{"best": "lowest"}"#)
-        #expect(high.nodes.map { $0.caption?.text } == ["100", "100", "200", "50", "70"] && low.nodes.map { $0.caption?.text } == ["70", "100", "200", "50", "70"])
+        #expect(high.nodes.map { $0.caption?.text } == ["100", "140", "200", "50", "70"] && low.nodes.map { $0.caption?.text } == ["70", "140", "200", "50", "70"])
         func thick(_ scene: GraphScene) -> [String?] { scene.edges.filter { $0.line == .thick }.map { $0.target.nodeID?.rawValue } }
         #expect(thick(high) == ["new"] && thick(low) == ["old"])
         #expect(Set(high.edges.compactMap { $0.label?.text }) == ["New, −40", "good 60 %", "40 %", "Old"])

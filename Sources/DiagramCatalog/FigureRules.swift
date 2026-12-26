@@ -154,7 +154,7 @@ extension SemanticRules {
     // MARK: Trees
 
     private static func bowTie(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
-        let missing = ["threat", "consequence"].filter { side in !rows.contains { $0["side"]?.stringValue == side } }.map { side in
+        let missing = ["threat", "consequence"].filter { side in !rows.contains { $0["side"]?.stringValue == side } }.map { (side: String) in
             contradiction(at: "data", "There is no \(side).", "Add a row with the side \(side).")
         }
         // A row without a barrier says that the path is open.

@@ -63,7 +63,7 @@ catalogue's rules find the same before a projection. Tests: `GraphFigureTests`, 
 | `data-lineage` | Links end at columns, or at the whole data set where none is named. |
 | `bow-tie` | Barriers stand in the order of the rows, once for each path. |
 | `fault-tree` | Probabilities above the causes are computed, for causes that don't depend on each other. |
-| `decision-tree` | Expected values are computed. The best branch of a decision is thick; several can be equally good. |
+| `decision-tree` | Expected values are computed; the number at a point leaves out what its own branch costs, which stands on the branch. The best branch of a decision is thick; several can be equally good. |
 | `family-tree` | Children hang below both parents. Partners without children need a row in `partnerships`. |
 
 A weighted link without a weight is dashed, so it doesn't look like a weak one. With more groups than
