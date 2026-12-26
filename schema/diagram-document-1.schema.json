@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://thorfuchs.github.io/Swift-Diagram-Engine/schema/diagram-document-1.schema.json",
   "title": "Diagram document, version 1",
-  "description": "One diagram: what the data is, what is shown, how the drawing is laid out and how it looks. It names no engine.",
+  "description": "One diagram: what the data is, what is computed from it, what is shown, how the drawing is laid out and how it looks. It names no engine.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "source", "projection"],
@@ -31,6 +31,31 @@
         "context": { "type": "object", "description": "Declared facts that belong to no single column, by the diagram type's context member." }
       },
       "oneOf": [{ "required": ["rows"] }, { "required": ["value"] }]
+    },
+    "prepare": {
+      "description": "What is computed from the rows before they are shown: a pipeline of Swift-Pivot. The roles then name the computed columns.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "steps"],
+      "properties": {
+        "version": { "const": 1 },
+        "digits": { "type": "integer", "minimum": 1, "description": "The most significant digits a step rounds to. 15 if left out, as many as every engine keeps." },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Each step reads the table of the one before.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "maxProperties": 1,
+            "properties": {
+              "pivot": { "type": "object", "description": "Exact arithmetic: filter, group, bin, share, rank." },
+              "statistics": { "type": "object", "description": "Estimates: density, interval, regression." }
+            }
+          }
+        }
+      }
     },
     "projection": {
       "description": "What is shown.",

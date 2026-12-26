@@ -115,6 +115,13 @@ import Testing
         ("dated-event-timeline", #"[{"date":"2026-02-29","label":"A","size":1},{"date":"2026-03-01","label":"B","lane":"L"}]"#, events,
          [.invalidDate, .contradiction, .contradiction, .contradiction]),
         ("dated-event-timeline", #"[{"date":"2026-03-01","label":"B","lane":"L","size":0}]"#, #"{"calendar":"gregorian","timeZone":"UTC","unit":"t","laneOrder":["L","M"]}"#, [.emptySegment]),
+        ("strategy-house", #"[{"part":"goal","title":"G"},{"part":"pillar","title":"A"},{"part":"pillar","title":"B"}]"#, "{}", []),
+        ("strategy-house", #"[{"part":"pillar","title":"A"},{"part":"pillar","title":"A"},{"part":"base","title":"B","short":"x"}]"#, "{}",
+         [.duplicateKey, .contradiction, .contradiction]),
+        ("strategy-house", #"[{"part":"goal","title":"G"},{"part":"goal","title":"H"},{"part":"pillar","title":"A"}]"#, "{}", [.contradiction, .contradiction]),
+        ("equal-points", #"[{"point":"A"},{"point":"A","short":"x"}]"#, "{}", [.duplicateKey, .contradiction]),
+        ("argument-steps", #"[{"step":"A"},{"step":"B"}]"#, #"{"stepOrder":["B","A"]}"#, []),
+        ("argument-steps", #"[{"step":"A"},{"step":"B"}]"#, #"{"stepOrder":["A","C"]}"#, [.unknownReference, .emptySegment]),
         ("temporal-period-column", #"[{"start":"2026-02-01","end":"2026-03-01","value":1},{"start":"2026-01-01","end":"2026-02-02","value":1}]"#, nil, [.contradiction]),
     ]
 

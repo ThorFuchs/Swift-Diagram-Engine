@@ -8696,6 +8696,24 @@
    "type": "role-structured/responsibility/responsibility-assignment-matrix"
   },
   {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "engine": "composition-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
    "engine": "mermaid",
    "examples": 3,
    "route": "recipe",

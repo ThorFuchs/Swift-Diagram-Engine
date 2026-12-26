@@ -241,5 +241,9 @@ private let grouped = "keyed-measures/bar/grouped-column"
         let engine = try JSONValue(json: Self.sales.replacingOccurrences(of: #""version": 1"#, with: #""version": 1, "engine": "plot""#))
         #expect(!SchemaValidator.validate(engine, against: schema).isEmpty)
         #expect(SchemaValidator.validate(try JSONValue(json: Self.sales), against: schema).isEmpty)
+        let prepared = Self.sales.replacingOccurrences(
+            of: #""projection": {"#, with: #""prepare": {"version": 1, "steps": [{"pivot": {"groupBy": ["region"]}}]}, "projection": {"#)
+        #expect(prepared != Self.sales)
+        #expect(SchemaValidator.validate(try JSONValue(json: prepared), against: schema).isEmpty)
     }
 }

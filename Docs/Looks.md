@@ -36,16 +36,22 @@ In a diagram document, `style` takes the same two members. The command line has
 | Swift-Chart-Graphics | yes | yes, exact | yes | – |
 | Swift-Graph-Graphics | – | – | only from a style of your own | filled, without a border |
 | Swift-Cartography | – | – | only from a style of your own | – |
-| ECharts, Vega-Lite, AntV G2 | yes | yes | yes | – |
-| Observable Plot | yes | yes | no | – |
+| ECharts, Vega-Lite, AntV G2 | yes | yes | yes, and patterns from a style of your own | – |
+| Observable Plot | yes | yes | only from a style of your own | – |
 | Widgets and compositions | yes | yes | yes | – |
 | Calendars and clocks | yes | – | no | – |
 | Mermaid | flowcharts and blocks | – | no | filled, with a fine border |
-| PlantUML, Graphviz | yes | – | no | filled, with a fine border |
+| PlantUML, Graphviz | yes | – | only from a style of your own | filled, with a fine border |
 
 - Mermaid, PlantUML and Graphviz draw more with the border of a node than its
   outline: rows of tables, stick figures, the lines of trees. So they keep a
   fine one in a colour between the fill and the accent.
+- ECharts, Vega-Lite, G2 and Plot take the `fills` of the palette and the `marks` of a document style. A fill lies
+  on areas in a colour of the palette, whether the engine or the source chose it, and on their keys in a legend.
+  Lines, points, text and colours that stand for a number stay plain, as do the layers of a horizon chart. Tints that an engine mixes itself, as for the
+  inner levels of a treemap, stay plain too.
+- PlantUML and Graphviz take the `fillStyle` of `node` and `group`, where the words on it stay readable. Cells of a
+  table in a node follow their own colour.
 - In ECharts, G2 and Plot a gap also takes its half at the outer ends of a stack
   (1.25 px). In Vega-Lite the gap is a stroke in the colour of the background.
 - Mermaid's classes, entities, states and requirements stay square, because
@@ -84,4 +90,5 @@ look, or labels on the marks, where the colour alone has to tell series apart.
 
 Native charts, calendars and compositions draw Inter, and on macOS the package links the pack that holds it
 (`FontPackSans` of Swift-Fonts, about 18 MB). The web engines name Inter in their
-SVG. In their PDF, macOS draws the system font instead.
+SVG. ECharts, Vega-Lite, Plot and Graphviz also draw the font of a style in the PDF when the system has it or the
+app has registered it, and the system font otherwise. G2 and PlantUML keep the font that they bundle.

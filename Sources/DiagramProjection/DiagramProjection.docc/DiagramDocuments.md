@@ -1,13 +1,14 @@
 # Diagram documents
 
-One diagram in one JSON file: data, projection, annotations, presentation and
-style, and no engine.
+One diagram in one JSON file: data, computation, projection, annotations,
+presentation and style, and no engine.
 
 ## Its parts
 
 | Part | Question | Holds |
 | --- | --- | --- |
 | `source` | What is the data? | columns with kind, unit and order; the rows |
+| `prepare` | What is computed from it first? | steps such as counts, sums and bins; optional |
 | `projection` | What is shown? | the diagram type, the column for each role, options |
 | `annotations` | What is pointed out? | arrows with a change, lines at a mean or target |
 | `presentation` | How is the drawing laid out? | size, legend, grid |
@@ -48,6 +49,59 @@ func specification(of text: String, engine: String) async throws -> String {
     return try await Projector.bundled().project(document, engine: engine).request.source
 }
 ```
+
+## Compute before drawing
+
+A histogram needs counts, a ranking needs totals. `prepare` says how they come from
+the raw rows, so the document keeps the data and the way to the drawn numbers. The
+roles name the computed columns:
+
+```json
+{
+  "version": 1,
+  "source": {
+    "columns": { "minutes": { "kind": "measure", "unit": "min" } },
+    "rows": [{ "minutes": 4 }, { "minutes": 7 }, { "minutes": 12 }, { "minutes": 31 }],
+    "context": { "binClosure": "left-closed-right-open-last-closed", "unit": "min" }
+  },
+  "prepare": {
+    "version": 1,
+    "steps": [
+      { "pivot": {
+        "derive": [{ "as": "bin", "op": "bin", "column": "minutes", "width": 10, "lower": "from", "upper": "to" }],
+        "groupBy": ["bin"],
+        "measures": [{ "as": "trips", "op": "count" }],
+        "complete": ["bin"]
+      } }
+    ]
+  },
+  "projection": {
+    "type": "sample-populations/histogram/prebinned-frequency",
+    "roles": { "lower": "from", "upper": "to", "count": "trips" }
+  }
+}
+```
+
+It is a pipeline of [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot): `pivot`
+and `statistics` definitions, each on the table of the one before. The module
+`DiagramPreparation` computes it. A document that still has to be computed is refused,
+never drawn from its raw rows:
+
+```swift
+import DiagramPreparation
+import DiagramProjection
+
+func histogram(of text: String) async throws -> String {
+    let projector = try Projector.bundled()
+    let prepared = try projector.prepare(DiagramDocument(parsing: text))
+    return try await projector.project(prepared.document, engine: "vega-lite").request.source
+}
+```
+
+Units travel along. Declare a unit or an order of a computed column in
+`source.columns` under its new name. Facts of the computation that the diagram type
+states, such as the bin closure, go to `source.context`. `PreparedDocument.computation` has the
+result of each step, and every row of its table names the source rows behind it.
 
 ## Dimensions and measures
 

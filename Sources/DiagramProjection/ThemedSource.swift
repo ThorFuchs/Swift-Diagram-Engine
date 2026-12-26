@@ -121,14 +121,14 @@ public enum ThemedSource {
             case nil:
                 top.append(("color", ["range": roles.palette]))
             case let scale as [String: Any] where scale["range"] == nil && scale["scheme"] == nil && scale["interpolate"] == nil:
-                if let brace = members.valueStart["color"], let range = fragment([("range", roles.palette)]) {
+                if let brace = members.valueStart["color"], let range = JSONTextEdit.fragment([("range", roles.palette)]) {
                     insertions.append((source.index(after: brace), scale.isEmpty ? range : range + ", "))
                 }
             default:
                 break
             }
         }
-        if !top.isEmpty, let text = fragment(top) {
+        if !top.isEmpty, let text = JSONTextEdit.fragment(top) {
             insertions.append((source.index(after: members.open), members.values.isEmpty ? text : text + ", "))
         }
         return insert(insertions, into: source)
@@ -146,7 +146,7 @@ public enum ThemedSource {
         var new: [(String, Any)] = []
         if let themeName, themes.contains(themeName), members.values["theme"] == nil { new.append(("theme", themeName)) }
         if let profile, members.values["profile"] == nil { new.append(("profile", profile)) }
-        guard !new.isEmpty, let text = fragment(new) else { return nil }
+        guard !new.isEmpty, let text = JSONTextEdit.fragment(new) else { return nil }
         return insert([(source.index(after: members.open), members.values.isEmpty ? text : text + ", ")], into: source)
     }
 
@@ -172,19 +172,6 @@ public enum ThemedSource {
     }
 
     // MARK: - JSON text
-
-    /// `"key": value, …` for members, encoded as JSON with sorted keys.
-    static func fragment(_ members: [(String, Any)]) -> String? {
-        var parts: [String] = []
-        for (key, value) in members {
-            guard let keyData = try? JSONSerialization.data(withJSONObject: key, options: [.fragmentsAllowed]),
-                  let valueData = try? JSONSerialization.data(withJSONObject: value,
-                                                              options: [.fragmentsAllowed, .sortedKeys, .withoutEscapingSlashes])
-            else { return nil }
-            parts.append(String(decoding: keyData, as: UTF8.self) + ": " + String(decoding: valueData, as: UTF8.self))
-        }
-        return parts.joined(separator: ", ")
-    }
 
     static func insert(_ insertions: [(offset: String.Index, text: String)], into source: String) -> String? {
         guard !insertions.isEmpty else { return nil }

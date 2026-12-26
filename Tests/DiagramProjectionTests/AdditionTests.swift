@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramCatalog
-import DiagramEngines
 import Diagrams
 import Foundation
 import JSON

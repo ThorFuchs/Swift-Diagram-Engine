@@ -17,6 +17,7 @@
     {"name": "DiagramEngines", "entry": "DiagramRuntime.standard()", "platforms": "Renderers per platform"},
     {"name": "DiagramCatalog", "entry": "Catalog", "platforms": "macOS, iOS, visionOS, Linux"},
     {"name": "DiagramProjection", "entry": "Projector", "platforms": "macOS, iOS, visionOS, Linux"},
+    {"name": "DiagramPreparation", "entry": "Projector.prepare(_:)", "platforms": "macOS, iOS, visionOS, Linux"},
     {"name": "DiagramViews", "entry": "DiagramView", "platforms": "macOS, iOS, visionOS"},
     {"name": "DiagramEngineCLI", "title": "diagram-engine", "root": "diagram-engine", "entry": "diagram-engine render", "platforms": "macOS, Linux"}
   ],

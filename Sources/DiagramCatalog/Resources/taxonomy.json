@@ -3493,6 +3493,68 @@
       }
      ],
      "qualification": "The kinds of involvement are fixed and have one meaning each."
+    },
+    {
+     "contextualIntent": null,
+     "id": "argument",
+     "origin": "portfolio-2026-12",
+     "profiles": [
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/strategy-house.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "strategy-house",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one goal, 2 to 6 pillars and up to 4 bases. Each title appears once. Only a row with a statement has a short wording.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "part + title + statement + short",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/equal-points.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "equal-points",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each point appears once. Only a row with a statement has a short wording.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "point + statement + short",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "composition-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/argument-steps.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "argument-steps",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each step appears once. stepOrder lists exactly the steps of the rows. Only a row with a statement has a short wording.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "step + statement + short",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      }
+     ],
+     "qualification": "What a statement rests on, as roles and relations. The arrangement is only a preference."
     }
    ],
    "id": "role-structured",

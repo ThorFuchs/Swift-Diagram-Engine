@@ -1,11 +1,14 @@
+import AppKit
 import SwiftUI
 
-/// The front page of Swift-Diagram-Engine's showcase: a diagram from each
-/// engine on Liquid Glass over a slowly moving gradient, the numbers of the
-/// gallery, and a tile per engine.
+/// The front page of Swift-Diagram-Engine's showcase: the engine's banner, a
+/// diagram from each engine on Liquid Glass, the numbers of the gallery, and a
+/// tile per engine. It stands on the system background in the engine's green, so
+/// that the drawings are the only other colour.
 struct HomeView: View {
     @Bindable var model: GalleryModel
     @State private var index = 0
+    @State private var width: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
 
@@ -19,8 +22,8 @@ struct HomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 28) {
-                header
+            VStack(spacing: 24) {
+                masthead
                 if !featured.isEmpty { hero }
                 stats
                 tiles
@@ -28,10 +31,11 @@ struct HomeView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 32)
             .frame(maxWidth: 1080)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .frame(maxWidth: .infinity)
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
-        .background { AuroraBackground(tint: featured.isEmpty ? .blue : featured[index % featured.count].engine.tint).ignoresSafeArea() }
+        .tint(accent)
         .navigationTitle("Swift Diagram Engine")
         .task(id: reduceMotion) {
             guard !reduceMotion else { return }
@@ -43,16 +47,44 @@ struct HomeView: View {
         }
     }
 
-    private var header: some View {
-        VStack(spacing: 8) {
-            Text("Diagrams, drawn natively.")
-                .font(.system(size: 46, weight: .bold, design: .rounded))
-                .multilineTextAlignment(.center)
+    /// The green of the banner and the documentation site: `--accent` in Docs/Site/site.css.
+    private var accent: Color {
+        colorScheme == .dark ? Color(red: 129 / 255, green: 228 / 255, blue: 192 / 255)
+                             : Color(red: 8 / 255, green: 101 / 255, blue: 80 / 255)
+    }
+
+    /// The links lie on the free lower edge of the banner while it is tall enough for them.
+    private var linksOnBanner: Bool { width >= 860 }
+
+    private var masthead: some View {
+        VStack(spacing: 18) {
+            Banner(dark: colorScheme == .dark)
+                .overlay(alignment: .bottomLeading) {
+                    if linksOnBanner { links.padding(.leading, 46).padding(.bottom, 26) }
+                }
             Text("\(model.engines.count) engines behind one Swift runtime: diagram languages, JSON charts and catalogue specimens, drawn as vector PDF on the device.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .frame(maxWidth: 640)
+            if !linksOnBanner { links }
         }
+    }
+
+    private var links: some View {
+        GlassEffectContainer(spacing: 12) {
+            HStack(spacing: 12) {
+                if let site = URL(string: "https://thorfuchs.github.io/Swift-Diagram-Engine/") {
+                    Link(destination: site) { Label("Documentation", systemImage: "book") }
+                }
+                if let repository = URL(string: "https://github.com/ThorFuchs/Swift-Diagram-Engine") {
+                    Link(destination: repository) { Label("GitHub", systemImage: "arrow.up.right.square") }
+                }
+            }
+            .buttonStyle(.glass)
+            .controlSize(.large)
+        }
+        .tint(nil) // A tint fills glass buttons with its colour.
     }
 
     private var hero: some View {
@@ -67,36 +99,16 @@ struct HomeView: View {
             .frame(height: 360)
             .id(example.id)
             .transition(.blurReplace)
-            HStack(spacing: 14) {
-                Image(systemName: example.engine.symbol)
-                    .font(.title2)
-                    .foregroundStyle(example.engine.tint)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(example.title).font(.headline)
-                    Text("\(example.engine.title) · \(example.summary)")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+            if linksOnBanner {
+                HStack(spacing: 14) {
+                    caption(of: example)
+                    Spacer()
+                    controls(for: example)
                 }
-                .contentTransition(.opacity)
-                Spacer()
-                GlassEffectContainer(spacing: 8) {
-                    HStack(spacing: 8) {
-                        Button("Previous", systemImage: "chevron.backward") { advance(-1) }
-                            .labelStyle(.iconOnly)
-                            .buttonStyle(.glass)
-                        Button("Show", systemImage: "arrow.up.right") { model.show(example) }
-                            .buttonStyle(.glassProminent)
-                        Button("Surprise Me", systemImage: "dice") {
-                            if let example = model.surprise() { model.show(example) }
-                        }
-                        .labelStyle(.iconOnly)
-                        .buttonStyle(.glass)
-                        .help("Open a showcase example of any engine at random")
-                        Button("Next", systemImage: "chevron.forward") { advance(1) }
-                            .labelStyle(.iconOnly)
-                            .buttonStyle(.glass)
-                    }
+            } else {
+                VStack(alignment: .leading, spacing: 14) {
+                    caption(of: example)
+                    controls(for: example).frame(maxWidth: .infinity)
                 }
             }
         }
@@ -104,6 +116,48 @@ struct HomeView: View {
         .glassEffect(.regular, in: .rect(cornerRadius: 32))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Featured diagram \(index % featured.count + 1) of \(featured.count)")
+    }
+
+    private func caption(of example: GalleryExample) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: example.engine.symbol)
+                .font(.title2)
+                .foregroundStyle(.tint)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(example.title).font(.headline)
+                Text("\(example.engine.title) · \(example.summary)")
+                    .font(.callout)
+                    .foregroundStyle(Color.onGlass)
+                    .lineLimit(1)
+            }
+            .contentTransition(.opacity)
+        }
+    }
+
+    /// Only Show carries the accent; a tint would fill the other glass buttons too.
+    private func controls(for example: GalleryExample) -> some View {
+        GlassEffectContainer(spacing: 8) {
+            HStack(spacing: 8) {
+                Button("Previous", systemImage: "chevron.backward") { advance(-1) }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .tint(nil)
+                Button("Show", systemImage: "arrow.up.right") { model.show(example) }
+                    .buttonStyle(.glassProminent)
+                Button("Surprise Me", systemImage: "dice") {
+                    if let example = model.surprise() { model.show(example) }
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.glass)
+                .tint(nil)
+                .help("Open a showcase example of any engine at random")
+                Button("Next", systemImage: "chevron.forward") { advance(1) }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .tint(nil)
+            }
+            .fixedSize()
+        }
     }
 
     private func advance(_ step: Int) {
@@ -120,51 +174,49 @@ struct HomeView: View {
     private var drawnTypes: Int { model.types.all.count { $0.status == .document || $0.status == .source } }
 
     private var stats: some View {
-        GlassEffectContainer(spacing: 14) {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
-                Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
-                Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
-                Stat(value: "\(model.types.all.count)", label: "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
-                Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
-                Stat(value: "0", label: "network requests to draw", symbol: "wifi.slash")
-            }
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
+            Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
+            Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
+            Stat(value: "\(model.types.all.count)", label: drawnTypes == model.types.all.count ? "diagram types, all drawn here" : "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
+            Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
+            Stat(value: "0", label: "network requests to draw", symbol: "wifi.slash")
         }
     }
 
     private var tiles: some View {
         GlassEffectContainer(spacing: 16) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: 16)], spacing: 16) {
-                Tile(title: "Catalogue", symbol: "square.grid.3x3", tint: .blue,
+                Tile(title: "Catalogue", symbol: "square.grid.3x3",
                      text: "All \(model.types.all.count) diagram types as drawings. Search them in your own words, filter by question, data or engine, and see them in every style.") {
                     model.selection = .catalogue
                 }
-                Tile(title: "Advisor", symbol: "sparkle.magnifyingglass", tint: .indigo,
+                Tile(title: "Advisor", symbol: "sparkle.magnifyingglass",
                      text: "Say what you want to show. Apple's foundation models read the cards of the catalogue and recommend the diagrams that suit it.") {
                     model.selection = .advisor
                 }
-                Tile(title: "Playground", symbol: "pencil.and.scribble", tint: .orange,
+                Tile(title: "Playground", symbol: "pencil.and.scribble",
                      text: "Write in any engine's language and watch it drawn as you type, with errors marked in the source.") {
                     model.selection = .playground
                 }
-                Tile(title: "Diagram Types", symbol: "square.stack.3d.up", tint: .cyan,
+                Tile(title: "Diagram Types", symbol: "square.stack.3d.up",
                      text: "Start from what you want to show: \(model.types.models.count) kinds of relation, their families and every type, with the examples of all engines side by side and the data each needs.") {
                     model.enter(.types)
                     model.selection = model.types.models.first.map { .model($0.id) }
                 }
-                Tile(title: "Your Data", symbol: "tablecells", tint: .green,
+                Tile(title: "Your Data", symbol: "tablecells",
                      text: "Start from your own rows instead of an example: the catalogue says which specimens fit, and two views draw the data side by side.") {
                     model.selection = .dataset
                 }
-                Tile(title: "Styles", symbol: "paintpalette", tint: .purple,
-                     text: "Pick a design-token theme and watch \(themed.count) engines take it on, all over the gallery: \(themed.map(\.title).formatted(.list(type: .and))).") {
+                Tile(title: "Styles", symbol: "paintpalette",
+                     text: "Pick a design-token theme and watch \(themed.count) engines take it on, all over the gallery.") {
                     model.selection = .styles
                 }
-                Tile(title: "Engine Room", symbol: "gauge.with.dots.needle.67percent", tint: .gray,
+                Tile(title: "Engine Room", symbol: "gauge.with.dots.needle.67percent",
                      text: "Every backend with its versions, platforms, outputs and limits, and the runtime's renders, joins and cache hits, live.") {
                     model.selection = .engineRoom
                 }
                 ForEach(model.engines) { engine in
-                    Tile(title: engine.title, symbol: engine.symbol, tint: engine.tint,
+                    Tile(title: engine.title, symbol: engine.symbol,
                          text: "\(engine.tagline) \(model.catalogue.examples(of: engine).count) examples.") {
                         model.selection = .engine(engine)
                     }
@@ -174,7 +226,38 @@ struct HomeView: View {
     }
 }
 
-/// One number on glass.
+/// The banner of the engine's README, light or dark.
+struct Banner: View {
+    let dark: Bool
+
+    var body: some View {
+        if let image = dark ? Self.darkImage : Self.lightImage {
+            Image(nsImage: image)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .clipShape(.rect(cornerRadius: 28, style: .continuous))
+                .accessibilityLabel("Swift Diagram Engine")
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    static let lightImage = image("light")
+    static let darkImage = image("dark")
+
+    /// A copy of the file of the same name in Docs/Identity/compact.
+    nonisolated static func url(_ name: String) -> URL? {
+        Bundle.module.url(forResource: name, withExtension: "svg", subdirectory: "Banner")
+    }
+
+    private static func image(_ name: String) -> NSImage? { url(name).flatMap(NSImage.init(contentsOf:)) }
+}
+
+private extension Color {
+    /// Secondary text on glass, where the system's secondary style falls below a contrast of 4.5 to 1.
+    static let onGlass = Color.primary.opacity(0.72)
+}
+
+/// One number. It does nothing when clicked, so it isn't on glass.
 private struct Stat: View {
     let value: String
     let label: String
@@ -193,8 +276,9 @@ private struct Stat: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(16)
-        .glassEffect(.regular, in: .rect(cornerRadius: 22))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -202,7 +286,6 @@ private struct Stat: View {
 private struct Tile: View {
     let title: String
     let symbol: String
-    let tint: Color
     let text: String
     let action: () -> Void
     @State private var bounce = false
@@ -216,20 +299,20 @@ private struct Tile: View {
                 Image(systemName: symbol)
                     .font(.largeTitle)
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(tint)
+                    .foregroundStyle(.tint)
                     .symbolEffect(.bounce, value: bounce)
                 Text(title).font(.title3.weight(.semibold))
                 Text(text)
                     .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.onGlass)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
             .padding(20)
             .contentShape(.rect(cornerRadius: 26))
-            .glassEffect(.regular.tint(tint.opacity(0.12)).interactive(), in: .rect(cornerRadius: 26))
+            .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 26))
         }
         .buttonStyle(.plain)
     }
