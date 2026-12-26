@@ -1,0 +1,8 @@
+// Signing that belongs to a developer account stays out of Git: Signing.local.xcconfig, beside this file, sets
+//
+//     DEVELOPMENT_TEAM = <team ID>
+//     CODE_SIGN_ENTITLEMENTS = PrivateCloudCompute.entitlements
+//
+// The second line is for accounts to which Apple has assigned Private Cloud Compute; for others
+// signing would fail with it. Without the file the app builds as before.
+#include? "Signing.local.xcconfig"
