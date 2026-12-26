@@ -12,7 +12,7 @@ public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
     case documentStyle
     /// The backend ignores the document style, so the theme is written into
     /// the source: Observable Plot gets `style` and a colour range, temporal
-    /// graphics get their `theme`. Tokens of your own have no theme name there:
+    /// graphics and native charts get their `theme`. Tokens of your own have no theme name there:
     /// their document style goes along, for the versions that take one.
     case source
     /// The theme's light or dark appearance and its profile, rounded or
@@ -151,8 +151,8 @@ public enum ThemedSource {
     /// The source of a backend that draws themes by name, with `theme` set
     /// where the source sets none and the backend knows it. Native charts also
     /// take the `profile`; calendars have a theme of their own for the rounded
-    /// one, and none for tokens of your own: those reach them as document
-    /// style and appearance. Nil when nothing changes.
+    /// one. Neither has a theme for tokens of your own: those reach them as
+    /// document style and appearance. Nil when nothing changes.
     static func namedThemeSource(_ source: String, language: DiagramLanguage, roles: StyleRoles, themeName: String?) -> String? {
         switch language {
         case temporal:
@@ -162,7 +162,9 @@ public enum ThemedSource {
             case DiagramProfile.rounded.rawValue: temporalSource(source, themeName: roles.isDark ? "rounded-midnight" : "rounded")
             default: temporalSource(source, themeName: themeName)
             }
-        case swiftCharts: insertTheme(themeName, among: chartThemes, profile: roles.profile, into: source)
+        case swiftCharts:
+            // The same for charts. A profile always comes with its theme, so that the style made from it isn't applied twice.
+            roles.profile.flatMap { insertTheme(themeName ?? "standard", among: chartThemes, profile: $0, into: source) }
         default: nil
         }
     }

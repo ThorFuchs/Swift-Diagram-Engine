@@ -109,7 +109,7 @@ struct StyleDetail: View {
                 ThemePicker(model: model)
             }
             ToolbarItem(placement: .primaryAction) {
-                ShapePicker(projections: model.projections)
+                ShapePicker(model: model)
                     .pickerStyle(.segmented)
                     .disabled(model.look == nil)
             }
@@ -148,10 +148,10 @@ struct ThemePicker: View {
 
 /// Rounded marks with small gaps and light gradients, or the classic look with square corners.
 struct ShapePicker: View {
-    @Bindable var projections: ProjectionShowcase
+    @Bindable var model: GalleryModel
 
     var body: some View {
-        Picker("Look", selection: $projections.isClassic.animation(.smooth)) {
+        Picker("Look", selection: $model.isClassic.animation(.smooth)) {
             Text("Rounded").tag(false)
             Text("Classic").tag(true)
         }
@@ -159,10 +159,10 @@ struct ShapePicker: View {
     }
 }
 
-/// The theme as a compact toolbar menu, for pages that draw one engine.
+/// The theme as a compact toolbar menu; a page that draws one engine says how far the theme reaches it.
 struct ThemeMenu: View {
     @Bindable var model: GalleryModel
-    let engine: GalleryEngine
+    var engine: GalleryEngine?
 
     var body: some View {
         Menu("Theme", systemImage: model.look == nil ? "paintpalette" : "paintpalette.fill") {
@@ -174,13 +174,16 @@ struct ThemeMenu: View {
             }
             .pickerStyle(.inline)
             Divider()
-            ShapePicker(projections: model.projections)
+            ShapePicker(model: model)
                 .pickerStyle(.inline)
-                .disabled(model.look == nil)
-            Divider()
-            Text("\(engine.title): \(engine.themeReach.title)")
+                .disabled(model.look == nil && engine != nil)
+            if let engine {
+                Divider()
+                Text("\(engine.title): \(engine.themeReach.title)")
+            }
         }
-        .help("The design-token theme the gallery draws with. \(engine.title): \(engine.themeReach.explanation)")
+        .help("The design-token theme the gallery draws with."
+            + (engine.map { " \($0.title): \($0.themeReach.explanation)" } ?? ""))
     }
 }
 

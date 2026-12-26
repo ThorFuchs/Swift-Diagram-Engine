@@ -7,6 +7,11 @@
   period columns. Grouped columns run horizontally in Vega-Lite, ECharts and Observable Plot too.
   A mirrored column with a value below zero is refused with a suggestion.
 - Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0 with this package.
+- **A document style reaches native charts**: `DiagramRequest.style` sets the background, text, lines, accent, palette
+  and font of Swift-Chart-Graphics, the gradients and patterns of categories, and the corners, gaps and line width of
+  marks. Colours that stand for a number are mixed from the accent and stay plain. A `theme` in the source wins, and
+  charts without a style draw as before. Tokens of your own reach charts this way too.
+- Swift-DiagramKit from 0.3.5.
 
 ## 0.11.0 — 2026-12-25
 

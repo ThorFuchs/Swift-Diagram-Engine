@@ -101,6 +101,33 @@ struct NativeGraphicsTests {
         #expect(try chart(themed, appearance: .dark).theme == .editorial)
     }
 
+    nonisolated static let ownStyle: DiagramStyle = {
+        var style = DiagramStyle(ink: DiagramColor(hex: "#3B0A45"), background: DiagramColor(hex: "#FFF4D6"),
+                                 palette: ["#C2185B", "#00796B"].compactMap { DiagramColor(hex: $0) })
+        style.marks.radius = 0
+        style.marks.lift = 0
+        return style
+    }()
+
+    /// Colours, fills and the shape of marks. A theme in the source wins over all of them.
+    @Test func aChartTakesTheDocumentStyle() throws {
+        var request = DiagramRequest(language: .swiftCharts, source: Samples.raw["swift-charts"]!, style: Self.ownStyle)
+        request.style?.fills = [.pattern(DiagramPattern("stripes.diagonal", size: 12)), .gradient(DiagramGradient(angle: 0, colors: Self.ownStyle.palette))]
+        let source = try ChartGraphicsSource(request)
+        let theme = try ChartTheme(profile: source.profile, context: source.theme).styled(#require(source.style))
+        #expect(try theme.categorical(count: 2) == ["#C2185B", "#00796B"].compactMap(ChartRGB.init(hex:)))
+        #expect(theme.shape.markRadius == 0 && theme.shape.markGradient == 0)
+        if case .tile(let tile)? = try theme.fill(.area) { #expect(tile.width == 12) } else { Issue.record("no pattern") }
+        if case .gradient(let stops, _, _)? = try theme.fill(.categorical(1)) { #expect(stops.count == 2) } else { Issue.record("no gradient") }
+
+        #expect(try chart(request.source).style == nil)
+        request.style = DiagramStyle()
+        #expect(try ChartGraphicsSource(request).style == nil)
+        request.style = Self.ownStyle
+        request.source = #"{"theme": "standard", "# + request.source.dropFirst()
+        #expect(try ChartGraphicsSource(request).style == nil)
+    }
+
     @Test func reportsWhatIsWrongWithAChart() throws {
         let data = #""data": [{"category": "A", "value": 1}], "context": {"unit": "h", "categoryOrder": ["A"]}"#
         let selector = #""selector": "keyed-measures/bar/vertical-category-column""#
@@ -424,6 +451,26 @@ struct NativeGraphicsTests {
         #expect(abs(page.width - size.width) < 1 && abs(page.height - size.height) < 1, "the page has the declared size")
         #expect(artwork.svg == nil)
         Evidence.record("native \(id) \(theme)", artwork)
+    }
+
+    /// The bars have the colour of the style, and the paper has its background.
+    @Test func aChartIsDrawnInTheDocumentStyle() async throws {
+        let request = DiagramRequest(language: .swiftCharts, source: Samples.raw["swift-charts"]!, style: Self.ownStyle)
+        let artwork = try await DiagramRegistry.standard().render(request)
+        Evidence.record("native own style", artwork)
+        let page = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0))
+        let (width, height) = (Int(artwork.width), Int(artwork.height))
+        let sRGB = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+        let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 4 * width,
+                                             space: sRGB, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        page.draw(with: .mediaBox, to: context)
+        let bytes = try #require(context.data).assumingMemoryBound(to: UInt8.self)
+        func share(_ color: [Int]) -> Double {
+            let hits = (0..<width * height).count { pixel in (0..<3).allSatisfy { abs(Int(bytes[4 * pixel + $0]) - color[$0]) <= 3 } }
+            return Double(hits) / Double(width * height)
+        }
+        #expect(share([0xC2, 0x18, 0x5B]) > 0.05)
+        #expect(share([0xFF, 0xF4, 0xD6]) > 0.2)
     }
 
     @Test func aChartHasALargestSize() async throws {

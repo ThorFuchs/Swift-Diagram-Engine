@@ -28,7 +28,9 @@ extension DiagramLanguage {
 /// ```
 ///
 /// `parameters` and `theme` are optional. Without a `theme` the request's
-/// appearance decides: `standard` when light, `midnight` when dark.
+/// appearance decides, `standard` when light and `midnight` when dark, and
+/// `DiagramRequest.style` applies on top. A `theme` in the source wins over
+/// the style, as in calendars.
 public struct ChartGraphicsSource: Sendable {
     /// The checked request. Its context can carry pictures.
     let request: ChartRequest
@@ -38,6 +40,8 @@ public struct ChartGraphicsSource: Sendable {
     public let theme: ChartTheme.Context
     /// The look: `diagram-rounded-v1` unless the source names another `profile`.
     public let profile: DiagramProfile
+    /// The document style of the request, unless the source names a theme.
+    public let style: ChartStyle?
 
     /// The longest source, in UTF-8 bytes.
     public static let maximumSourceLength = ChartGraphicsCore.JSONValue.Limits().bytes
@@ -56,8 +60,10 @@ public struct ChartGraphicsSource: Sendable {
                     throw ChartIssue(.unsupported, "a theme is one of \(names)", path: "/theme")
                 }
                 self.theme = theme
+                style = nil
             } else {
                 theme = request.appearance == .dark ? .midnight : .standard
+                style = request.style.flatMap { $0.isEmpty ? nil : ChartStyle($0) }
             }
             if let value = members.removeValue(forKey: "profile") {
                 guard let profile = value.stringValue.flatMap(DiagramProfile.init(rawValue:)) else {
@@ -93,6 +99,26 @@ public struct ChartGraphicsSource: Sendable {
     private static let qualified = Result { Set(try ChartProfile.catalog().filter { $0.state == .qualified }.map(\.id)) }
 }
 
+extension ChartStyle {
+    /// The colours, the font, the fills and the shape of marks of a document style. Its text size stays out, because the
+    /// charts are laid out with the sizes of their profile.
+    init(_ style: DiagramStyle) {
+        func rgb(_ color: DiagramColor) -> ChartRGB {
+            ChartRGB(red: Double(color.red) / 255, green: Double(color.green) / 255, blue: Double(color.blue) / 255)
+        }
+        self.init(background: style.background.map(rgb), label: style.ink.map(rgb), stroke: style.lineColor.map(rgb),
+                  accent: style.accent.map(rgb), palette: style.palette.map(rgb), fontFamily: style.fontFamily)
+        fills = style.fills.map { fill in
+            switch fill {
+            case .plain: .plain
+            case .gradient(let gradient): .gradient(angle: gradient.angle, stops: gradient.stops.map { .init(offset: $0.offset, color: rgb($0.color)) })
+            case .pattern(let pattern): .pattern(pattern.name, background: pattern.background.map(rgb), size: pattern.size)
+            }
+        }
+        (radius, gap, lift, lineWidth) = (style.marks.radius, style.marks.gap, style.marks.lift, style.marks.lineWidth)
+    }
+}
+
 extension DiagramError {
     /// An error of Swift-Chart-Graphics. What the source causes is a parse error with the JSON pointer of the value.
     init(chart error: any Error) {
@@ -115,7 +141,9 @@ extension DiagramError {
 ///
 /// The chart has the request's `DiagramRequest.chartSize` in points, else
 /// 640 × 400. Fonts and colours come from the diagram profiles in Swift-Styles,
-/// chosen by the source's `profile` and `theme`; `DiagramRequest.style` is only validated.
+/// chosen by the source's `profile` and `theme`. Without a `theme` in the source,
+/// `DiagramRequest.style` applies on top: colours, font, gradients and patterns,
+/// and the shape of marks.
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
@@ -130,7 +158,7 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         return DiagramEngineDescriptor(
             language: .swiftCharts, displayName: "Swift Charts",
             engineVersion: "chart-graphics-\(rendererVersion)+styles.\(ChartTheme.styleRevision.prefix(7))"
-                + "+\(DiagramPlatform.current.rawValue).\(version)+swift-diagram-engine.1",
+                + "+\(DiagramPlatform.current.rawValue).\(version)+swift-diagram-engine.2",
             upstreamVersion: rendererVersion, package: "Swift-Chart-Graphics", fenceNames: ["swift-charts"],
             fileExtensions: ["chart.json"], sourceFormat: .json,
             maximumSourceLength: ChartGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
@@ -141,9 +169,10 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         DiagramRegistry.Registration(descriptor: descriptor) { ChartGraphicsDiagramEngine() }
     }
 
-    /// Fonts and colours are resolved once per theme.
+    /// Fonts and colours are resolved once per theme and style.
     private struct Look: Hashable {
         let profile: DiagramProfile, theme: ChartTheme.Context
+        var style: ChartStyle?
     }
 
     private var appearances: [Look: ChartAppearance] = [:]
@@ -156,7 +185,7 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         try Task.checkCancellation()
         let size = request.chartSize ?? Self.defaultSize
         do {
-            let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme)),
+            let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme, style: source.style)),
                                        assets: ChartPictures.images(in: source.request))
             let pdf = try ChartExport.pdf(scene, size: CGSize(width: size.width, height: size.height))
             return DiagramArtwork(language: request.language, pdf: pdf, svg: nil, width: size.width, height: size.height,
@@ -174,7 +203,10 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
 
     private func appearance(_ look: Look) throws -> ChartAppearance {
         if let known = appearances[look] { return known }
-        let made = try ChartAppearance(theme: ChartTheme(profile: look.profile, context: look.theme))
+        let theme = try ChartTheme(profile: look.profile, context: look.theme)
+        let made = try ChartAppearance(theme: look.style.map(theme.styled) ?? theme)
+        // A host that lets people change a style would otherwise keep every step of it.
+        if appearances.count >= 16 { appearances.removeAll() }
         appearances[look] = made
         return made
     }

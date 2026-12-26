@@ -34,7 +34,17 @@ takes, so a change to the engine shows up here at once.
 - **Two entrances.** The switch at the top of the sidebar chooses between
   *Engines* (who draws it) and *Diagram Types* (what it shows). Both lead to the
   same examples, and the switch stays with the one that is open.
-- **Three columns.** The sidebar lists Home, the Playground, Your Data, Styles,
+- **Catalogue.** Every diagram type on one page, as a drawing in the chosen
+  style. Filters by question, data and engine work together and say how many types
+  they leave. The search also reads the types' cards: “uneven delivery times” can
+  find a type that isn't called so.
+- **Cards.** A type's page shows what Swift-Diagram-Catalog says about it: the
+  questions it answers, how to read it, what it shows well and hides, how it can
+  mislead, what has to be computed first, and links to the types that serve another
+  need better. The *Card* switch in the toolbar (⌥⌘I) hides it.
+- **Advisor.** Say in your own words what you want to show. See
+  [below](#the-advisor).
+- **Three columns.** The sidebar lists Home, the Catalogue, the Advisor, the Playground, Your Data, Styles,
   the Engine Room and the chosen entrance. The middle column shows an engine's
   examples under section headings, or a family's types with their examples from
   every engine, each with a live thumbnail. The detail column draws the selected
@@ -80,7 +90,9 @@ takes, so a change to the engine shows up here at once.
   their source (what the source sets itself wins), Composition takes its light
   or dark look, and Colour specimens stay as they are. Each engine says how
   far the theme reaches it. A theme with a dark background draws dark.
-  Switch with the toolbar, the Theme menu or ⌥⌘0 to ⌥⌘9.
+  Switch with the toolbar, the Theme menu or ⌥⌘0 to ⌥⌘9. A type's page shows the
+  same diagram in every theme, rounded and classic, to choose from. The choice is
+  kept between launches.
 - **Request inspector.** The playground and every example show the request
   the engine draws (language, appearance, chart size, style and the source as
   sent, with the theme written in where it is).
@@ -105,13 +117,53 @@ takes, so a change to the engine shows up here at once.
 - **Home.** One diagram of each engine on glass over a drifting gradient in the
   engine's colour, a button that opens a showcase example at random, the
   gallery's numbers, and a tile per page and engine.
-- **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘P, ⇧⌘D, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
-  Home, the Playground, Your Data, Diagram Types, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
+- **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘L, ⇧⌘A, ⇧⌘P, ⇧⌘D, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
+  Home, the Catalogue, the Advisor, the Playground, Your Data, Diagram Types, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9
   choose the theme, ⌘O opens a file.
 
 Everything is drawn on the device. The engines bundle their JavaScript or Rust
 code and fonts and make no network requests; the Xcode app is sandboxed with
-access only to the files you choose.
+access only to the files you choose. Only a question to the advisor can leave the
+Mac, and only with Private Cloud Compute.
+
+## The advisor
+
+The advisor recommends diagram types with Apple's Foundation Models framework.
+There is no index and no embedding, because the catalogue fits into the prompt:
+
+1. The model reads a JSON summary of all types (purpose, answers and common
+   names, about 22,000 tokens by a cautious estimate) and picks a longlist of up to ten.
+2. It reads the full cards of those, with the data each needs, and recommends up
+   to three: why, which data goes where, and what to look out for.
+
+A model with a smaller context first chooses families and then reads their types,
+in as many parts as it needs. Every name a model gives is looked up in the
+catalogue, so the advisor never shows a type that doesn't exist.
+
+| Model | Context | Needs |
+| --- | --- | --- |
+| Private Cloud Compute | 32K tokens, with reasoning | Network, an entitlement from Apple, a daily limit per person |
+| On This Mac | 4K or 8K tokens | Apple Intelligence; works offline |
+
+*Best Available* takes Private Cloud Compute where it is ready and falls back to
+the model on the Mac if the server can't be reached.
+
+`swift run` always uses the model on the Mac, because a command-line build has no
+entitlement. For Private Cloud Compute in the Xcode app:
+
+1. [Request the entitlement](https://developer.apple.com/private-cloud-compute/). It
+   is for members of the App Store Small Business Program whose apps have fewer
+   than two million first-time downloads.
+2. Once Apple has assigned it to your account, set *Code Signing Entitlements* of
+   the *Diagram Gallery* target to `PrivateCloudCompute.entitlements`.
+
+The setting is left empty, because signing fails without Apple's approval. The app
+checks its own signature before it offers the model: without the entitlement, the
+framework ends an app at its first prompt.
+
+The logic is in the target `DiagramAdvisor`, which knows no engine and no view.
+`DIAGRAM_ADVISOR_LIVE=1 swift test --filter AdvisorDeskTests` asks a real model six
+questions and checks the answers.
 
 ## Running it
 
@@ -149,6 +201,8 @@ examples and engine versions appear in them without further steps.
 | `Sources/DiagramGallery/DocumentLook.swift` | A design-token theme resolved into the document style every request carries. |
 | `Sources/DiagramGallery/Catalogue.swift` | Reads the examples. |
 | `Sources/DiagramGallery/DiagramTypes.swift` | The classification with each type's examples, engines and gaps, and the controls for its parameters. |
+| `Sources/DiagramAdvisor/` | The advisor: the catalogue as a prompt, the steps, and Apple's two models. |
+| `Sources/DiagramGallery/CatalogueKnowledge.swift` | The cards, for the type pages and the search, and the catalogue's filter. |
 | `Sources/DiagramGallery/ProjectionShowcase.swift` | The diagram documents, their edits and their projection. |
 | `Sources/DiagramGallery/Resources/Examples/<engine>/` | Copies of the engines' example catalogues, with `SOURCE.json`. |
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, diagram types, styles, engine room, home page and live canvas. |
@@ -231,7 +285,7 @@ A new example also needs a row in `catalog/examples/example-types.tsv` at the
 repository's root, which names the diagram type it shows.
 
 `python3 Scripts/check-examples.py` checks the copies without building;
-`swift test` draws every example through the engine.
+`swift test --no-parallel` draws every example through the engine.
 
 ## License
 

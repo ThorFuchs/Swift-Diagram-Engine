@@ -48,7 +48,7 @@ struct HomeView: View {
             Text("Diagrams, drawn natively.")
                 .font(.system(size: 46, weight: .bold, design: .rounded))
                 .multilineTextAlignment(.center)
-            Text("\(model.engines.count) engines behind one Swift runtime: diagram languages, JSON charts and catalogue specimens, drawn as vector PDF on the device. No network.")
+            Text("\(model.engines.count) engines behind one Swift runtime: diagram languages, JSON charts and catalogue specimens, drawn as vector PDF on the device.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -126,7 +126,7 @@ struct HomeView: View {
                 Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
                 Stat(value: "\(model.types.all.count)", label: "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
                 Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
-                Stat(value: "0", label: "network requests", symbol: "wifi.slash")
+                Stat(value: "0", label: "network requests to draw", symbol: "wifi.slash")
             }
         }
     }
@@ -134,6 +134,14 @@ struct HomeView: View {
     private var tiles: some View {
         GlassEffectContainer(spacing: 16) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: 16)], spacing: 16) {
+                Tile(title: "Catalogue", symbol: "square.grid.3x3", tint: .blue,
+                     text: "All \(model.types.all.count) diagram types as drawings. Search them in your own words, filter by question, data or engine, and see them in every style.") {
+                    model.selection = .catalogue
+                }
+                Tile(title: "Advisor", symbol: "sparkle.magnifyingglass", tint: .indigo,
+                     text: "Say what you want to show. Apple's foundation models read the cards of the catalogue and recommend the diagrams that suit it.") {
+                    model.selection = .advisor
+                }
                 Tile(title: "Playground", symbol: "pencil.and.scribble", tint: .orange,
                      text: "Write in any engine's language and watch it drawn as you type, with errors marked in the source.") {
                     model.selection = .playground

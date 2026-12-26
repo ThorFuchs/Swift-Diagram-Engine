@@ -27,15 +27,28 @@ let package = Package(
         .package(name: "Swift-Diagram-Engine", path: "../.."),
         // Pictures for the Composition examples (CompositionAssets.swift); the same range as the engine's.
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.5.0"),
+        // The cards and names that the advisor and the type pages read; the same range as the engine's.
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.3.0"),
         // The values of a diagram document; the same range as the engine's.
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
     ],
     targets: [
+        // Finds diagram types for a request in plain words, with Apple's foundation models. It knows the
+        // catalogue but no engine and no view.
+        .target(
+            name: "DiagramAdvisor",
+            dependencies: [
+                .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
+                .product(name: "JSON", package: "Swift-JSON"),
+            ]
+        ),
         .target(
             name: "DiagramGallery",
             dependencies: [
+                "DiagramAdvisor",
+                .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
                 .product(name: "Diagrams", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramEngines", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramRuntime", package: "Swift-Diagram-Engine"),
@@ -51,7 +64,9 @@ let package = Package(
         ),
         .executableTarget(name: "DiagramGalleryMac", dependencies: ["DiagramGallery"]),
         .executableTarget(name: "DiagramGalleryOverview", dependencies: ["DiagramGallery"]),
-        .testTarget(name: "DiagramGalleryTests", dependencies: ["DiagramGallery"]),
+        .testTarget(name: "DiagramGalleryTests",
+                    dependencies: ["DiagramGallery", "DiagramAdvisor", .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog")]),
+        .testTarget(name: "DiagramAdvisorTests", dependencies: ["DiagramAdvisor", .product(name: "JSON", package: "Swift-JSON")]),
     ],
     swiftLanguageModes: [.v6]
 )

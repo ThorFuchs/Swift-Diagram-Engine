@@ -18,6 +18,10 @@ public struct GalleryCommands: Commands {
             Group {
                 Button("Home") { model?.search = ""; model?.selection = .home }
                     .keyboardShortcut("h", modifiers: [.command, .shift])
+                Button("Catalogue") { model?.search = ""; model?.selection = .catalogue }
+                    .keyboardShortcut("l", modifiers: [.command, .shift])
+                Button("Advisor") { model?.search = ""; model?.selection = .advisor }
+                    .keyboardShortcut("a", modifiers: [.command, .shift])
                 Button("Playground") { model?.search = ""; model?.selection = .playground }
                     .keyboardShortcut("p", modifiers: [.command, .shift])
                 Button("Your Data") { model?.search = ""; model?.selection = .dataset }
@@ -43,12 +47,14 @@ public struct GalleryCommands: Commands {
                         }
                         .keyboardShortcut(KeyEquivalent(Character(String(min(index + 1, 9)))), modifiers: [.command, .option])
                     }
-                    if let projections = model?.projections {
+                    if let model {
                         Divider()
-                        ShapePicker(projections: projections)
+                        ShapePicker(model: model)
                             .pickerStyle(.inline)
                     }
                 }
+                Button(model?.showsCards == false ? "Show Cards" : "Hide Cards") { model?.showsCards.toggle() }
+                    .keyboardShortcut("i", modifiers: [.command, .option])
                 Divider()
                 // ⌘1 to ⌘9 go to the first nine engines; the rest have no shortcut.
                 ForEach(Array(GalleryEngine.available.enumerated()), id: \.element) { index, engine in
