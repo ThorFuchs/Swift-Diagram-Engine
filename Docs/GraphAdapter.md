@@ -75,5 +75,6 @@ three or four digits; given ones stay as they are.
 - PNG is made from the PDF by `DiagramArtwork.png(scale:)`. The adapter has no image output of its own.
 - The gallery uses the standard registry, so it shows control flows with the native layout only.
 - `context.groups` of control flows, new in Swift-Diagram-Catalog 1.6.0, is refused and named (see [Options.md](Options.md)).
-- A layout that leads links through the words of others is corrected in Swift-Graph-Graphics, not here. `RankedNetworkLayout`
-  does so for a link back to an earlier step (issue 46).
+- Some layouts lead a link through the words of another element, without a finding: `RankedNetworkLayout` a link back to an
+  earlier step through the label of another link (issue 46), `RingNetworkLayout` a link through the name of a ring. That
+  belongs to Swift-Graph-Graphics.

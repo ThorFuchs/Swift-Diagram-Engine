@@ -23,6 +23,9 @@
   `maximum` of `typed-data-table`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
   for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
 - A document names columns in `unused` that only its rows have, not just the declared ones.
+
+## 0.12.0 — 2026-12-26
+
 - **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
   `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
   draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
@@ -44,8 +47,8 @@
 - **A document style reaches maps, compositions, widgets, calendars and graphs too**, with its gradients and patterns:
   - Maps draw land, water, names, borders, classes and scales in the colours of the style, and follow a theme. Before,
     they had light colours of their own in every theme. The recipes of maps write no fixed colours any more.
-  - Compositions and widgets take colours and font of any style. In the classic profile they now have the colours of
-    the theme; the rounded look stays as it was.
+  - Compositions and widgets take the colours of any style, and its font when it is Source Sans 3 or Inter. In the
+    classic profile they now have the colours of the theme; the rounded look stays as it was.
   - Graphs draw the `fillStyle` of the parts `node` and `group`, and take colours and border of `group` and the colour of
     `edgeLabel`.
   - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
@@ -66,6 +69,8 @@
     part of `label`.
   - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
 - The gallery shows a type in the drawing of our own renderer first, if there is one. Before, Swift-Plot came first.
+- `standardCapabilities` says what each engine takes from a document style and what it leaves out. For charts, maps, colours
+  and typefaces it still said that they ignore one.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
   0.9.0, Swift-Temporal-Graphics from 0.6.1, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
   Swift-Typography-Graphics from 0.4.0. Maps, calendars, compositions, colours and typefaces have the new finish of these versions.

@@ -54,6 +54,8 @@ In a diagram document, `style` takes the same two members. The command line has
   table in a node follow their own colour.
 - In ECharts, G2 and Plot a gap also takes its half at the outer ends of a stack
   (1.25 px). In Vega-Lite the gap is a stroke in the colour of the background.
+- A box in a flowchart that you write in Mermaid keeps the corners of its brackets: `A[Draft]` is square and
+  `A(Draft)` is rounded. Flowcharts and blocks drawn from a document have rounded boxes.
 - Mermaid's classes, entities, states and requirements stay square, because
   Mermaid has no setting for them. Its C4, packet, architecture and event model
   diagrams, and nwdiag, Gantt, Archimate and regular expressions in PlantUML,
@@ -64,8 +66,9 @@ In a diagram document, `style` takes the same two members. The command line has
   request.
 - Native charts take the document style of a request, with its gradients, patterns and shape of marks, when their source
   names no `theme`. Tokens of your own reach them the same way. Text sizes stay with the profile.
-- Widgets and compositions take the colours, the font, the gradients and the
-  patterns of the document style. They draw rounded when the request has a style
+- Widgets and compositions take the colours, the gradients and the patterns of
+  the document style, and its font when it is Source Sans 3 or Inter. With any other font they
+  keep Source Sans 3. They draw rounded when the request has a style
   of the rounded profile. On visionOS they stay classic, because the pack with Inter is
   linked for macOS and iOS only.
 - Graphs take the gradient or pattern of a part, `fillStyle` of `node` and
@@ -82,13 +85,15 @@ In a diagram document, `style` takes the same two members. The command line has
 
 ## Contrast
 
-The green and the orange of the rounded light palette have a contrast of about
-2.2 to 1 on white. The classic colours have at least 3 to 1. Use the classic
-look, or labels on the marks, where the colour alone has to tell series apart.
+Four of the eight colours of the rounded light palette have less than 3 to 1 on
+white: green, orange and turquoise about 2.2, yellow 1.5. On the dark background
+all eight have at least 4.6, and the three classic colours at least 4.4 in both
+themes. Use the classic look, or labels on the marks, where the colour alone has
+to tell series apart.
 
 ## Fonts
 
 Native charts, calendars and compositions draw Inter, and on macOS the package links the pack that holds it
 (`FontPackSans` of Swift-Fonts, about 18 MB). The web engines name Inter in their
 SVG. ECharts, Vega-Lite, Plot and Graphviz also draw the font of a style in the PDF when the system has it or the
-app has registered it, and the system font otherwise. G2 and PlantUML keep the font that they bundle.
+app has registered it, and mostly the system font otherwise. The PDF of Mermaid does so with an installed font. G2 and PlantUML keep the font that they bundle.
