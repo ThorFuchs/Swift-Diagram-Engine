@@ -15,7 +15,7 @@ public struct PreparedDocument: Sendable {
 }
 
 extension Projector {
-    /// Computes ``DiagramDocument/prepare`` with Swift-Pivot and returns the document over the computed rows.
+    /// Computes `DiagramDocument.prepare` with Swift-Pivot and returns the document over the computed rows.
     ///
     /// The computed columns carry their kind and unit. What the document
     /// declares about a column that only exists after the computation, such
@@ -26,7 +26,7 @@ extension Projector {
     /// digits, as many as every engine's numbers keep, unless the
     /// preparation sets `digits`. A document without one comes back unchanged.
     ///
-    /// - Throws: ``DiagramDocumentError`` with the place in the document,
+    /// - Throws: `DiagramDocumentError` with the place in the document,
     ///   such as `prepare.steps[0].pivot.measures[0].column`.
     public func prepare(_ document: DiagramDocument, limits: PivotLimits = PivotLimits()) throws -> PreparedDocument {
         guard let preparation = document.prepare else { return PreparedDocument(document: document) }
