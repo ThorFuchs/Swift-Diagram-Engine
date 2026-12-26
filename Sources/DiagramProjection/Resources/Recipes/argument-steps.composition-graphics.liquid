@@ -1,0 +1,32 @@
+{%- comment -%}
+role-structured/argument/argument-steps → Swift-Composition-Graphics.
+Every step has its number. Arrows from left to right, unless another arrangement is given.
+The type has no size of its own: next to each other, each step gets at least 160 points, and the graphic is as high as its
+text. The frame's height is only the limit.
+{%- endcomment -%}
+{%- assign names = data | map: "step" -%}
+{%- if context.stepOrder %}{% assign names = context.stepOrder %}{% endif -%}
+{%- assign width = 640 -%}
+{%- if parameters.arrangement != "pyramid" and parameters.arrangement != "rows" %}{% assign width = data.size | times: 160 | at_least: 640 %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "argument": {
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    "units": [
+      {"id": "steps", "group": "steps", "items": [
+        {%- for name in names %}
+        {%- assign row = data | where: "step", name | first %}
+        {"id": "step-{{ forloop.index }}", "title": {{ row.step | to_json }}
+          {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
+          {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]}
+    ]
+    {%- if parameters.arrangement %},
+    "layout": {"prefer": {{ parameters.arrangement | to_json }}}
+    {%- endif %}
+  },
+  "frame": {"width": {{ width }}, "height": 4000, "unit": "pt", "padding": 12}
+}

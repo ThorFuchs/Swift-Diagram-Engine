@@ -178,3 +178,6 @@ tidy-tree	Everything stands below the right parent.
 period-column-with-line	All amounts and all rates are in their declared unit, and zero means none for the amounts.
 period-column-with-line	Every period lasts equally long, or the reader knows that it does not.
 dated-event-timeline	All days belong to the declared calendar and time zone.
+strategy-house	Every pillar supports the goal, and the bases make possible what stands on them.
+equal-points	All points have the same rank and are of the same kind.
+argument-steps	Each step really comes after the one before it.
