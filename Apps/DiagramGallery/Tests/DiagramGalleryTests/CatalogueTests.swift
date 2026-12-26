@@ -13,6 +13,13 @@ struct CatalogueTests {
         }
     }
 
+    /// Home shows the banner of the README. A new one in Docs/Identity has to be copied into the app.
+    @Test(arguments: ["light", "dark"]) func theBannerIsThatOfTheReadme(name: String) throws {
+        let repository = URL(filePath: #filePath).appending(path: "../../../../..").standardizedFileURL
+        let original = try Data(contentsOf: repository.appending(path: "Docs/Identity/compact/\(name).svg"))
+        #expect(try Data(contentsOf: #require(Banner.url(name))) == original)
+    }
+
     @Test func manifestsNameOnlyExistingFiles() throws {
         let root = try #require(Catalogue.examplesFolder)
         for engine in GalleryEngine.allCases {

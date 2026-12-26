@@ -60,7 +60,7 @@ let package = Package(
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
             ],
-            resources: [.copy("Resources/Examples"), .copy("Resources/Datasets")]
+            resources: [.copy("Resources/Examples"), .copy("Resources/Datasets"), .copy("Resources/Banner")]
         ),
         .executableTarget(name: "DiagramGalleryMac", dependencies: ["DiagramGallery"]),
         .executableTarget(name: "DiagramGalleryOverview", dependencies: ["DiagramGallery"]),

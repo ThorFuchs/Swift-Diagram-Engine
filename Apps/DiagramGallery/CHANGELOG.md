@@ -12,6 +12,9 @@
 - **Styles** on every type's page: the same diagram in every theme, rounded and
   classic, to choose from. The theme menu is on every page with drawings, and the
   choice is kept between launches.
+- **Home** opens with the banner of the engine's README, in light and dark, and
+  stands on the system background in the banner's green. The gradient is gone, and
+  Liquid Glass is where there is something to click.
 - **Advisor:** say what you want to show, and one of Apple's foundation models
   recommends up to three types with reasons. It reads the catalogue itself: a
   summary of all types, then the full cards of a longlist. It takes Private Cloud
