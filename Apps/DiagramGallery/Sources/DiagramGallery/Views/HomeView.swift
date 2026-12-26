@@ -66,6 +66,7 @@ struct HomeView: View {
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .frame(maxWidth: 640)
             if !linksOnBanner { links }
         }
     }
@@ -83,6 +84,7 @@ struct HomeView: View {
             .buttonStyle(.glass)
             .controlSize(.large)
         }
+        .tint(nil) // A tint fills glass buttons with its colour.
     }
 
     private var hero: some View {
@@ -97,36 +99,16 @@ struct HomeView: View {
             .frame(height: 360)
             .id(example.id)
             .transition(.blurReplace)
-            HStack(spacing: 14) {
-                Image(systemName: example.engine.symbol)
-                    .font(.title2)
-                    .foregroundStyle(.tint)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(example.title).font(.headline)
-                    Text("\(example.engine.title) · \(example.summary)")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+            if linksOnBanner {
+                HStack(spacing: 14) {
+                    caption(of: example)
+                    Spacer()
+                    controls(for: example)
                 }
-                .contentTransition(.opacity)
-                Spacer()
-                GlassEffectContainer(spacing: 8) {
-                    HStack(spacing: 8) {
-                        Button("Previous", systemImage: "chevron.backward") { advance(-1) }
-                            .labelStyle(.iconOnly)
-                            .buttonStyle(.glass)
-                        Button("Show", systemImage: "arrow.up.right") { model.show(example) }
-                            .buttonStyle(.glassProminent)
-                        Button("Surprise Me", systemImage: "dice") {
-                            if let example = model.surprise() { model.show(example) }
-                        }
-                        .labelStyle(.iconOnly)
-                        .buttonStyle(.glass)
-                        .help("Open a showcase example of any engine at random")
-                        Button("Next", systemImage: "chevron.forward") { advance(1) }
-                            .labelStyle(.iconOnly)
-                            .buttonStyle(.glass)
-                    }
+            } else {
+                VStack(alignment: .leading, spacing: 14) {
+                    caption(of: example)
+                    controls(for: example).frame(maxWidth: .infinity)
                 }
             }
         }
@@ -134,6 +116,48 @@ struct HomeView: View {
         .glassEffect(.regular, in: .rect(cornerRadius: 32))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Featured diagram \(index % featured.count + 1) of \(featured.count)")
+    }
+
+    private func caption(of example: GalleryExample) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: example.engine.symbol)
+                .font(.title2)
+                .foregroundStyle(.tint)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(example.title).font(.headline)
+                Text("\(example.engine.title) · \(example.summary)")
+                    .font(.callout)
+                    .foregroundStyle(Color.onGlass)
+                    .lineLimit(1)
+            }
+            .contentTransition(.opacity)
+        }
+    }
+
+    /// Only Show carries the accent; a tint would fill the other glass buttons too.
+    private func controls(for example: GalleryExample) -> some View {
+        GlassEffectContainer(spacing: 8) {
+            HStack(spacing: 8) {
+                Button("Previous", systemImage: "chevron.backward") { advance(-1) }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .tint(nil)
+                Button("Show", systemImage: "arrow.up.right") { model.show(example) }
+                    .buttonStyle(.glassProminent)
+                Button("Surprise Me", systemImage: "dice") {
+                    if let example = model.surprise() { model.show(example) }
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.glass)
+                .tint(nil)
+                .help("Open a showcase example of any engine at random")
+                Button("Next", systemImage: "chevron.forward") { advance(1) }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.glass)
+                    .tint(nil)
+            }
+            .fixedSize()
+        }
     }
 
     private func advance(_ step: Int) {
@@ -153,7 +177,7 @@ struct HomeView: View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
             Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
             Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
-            Stat(value: "\(model.types.all.count)", label: "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
+            Stat(value: "\(model.types.all.count)", label: drawnTypes == model.types.all.count ? "diagram types, all drawn here" : "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
             Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
             Stat(value: "0", label: "network requests to draw", symbol: "wifi.slash")
         }
@@ -184,7 +208,7 @@ struct HomeView: View {
                     model.selection = .dataset
                 }
                 Tile(title: "Styles", symbol: "paintpalette",
-                     text: "Pick a design-token theme and watch \(themed.count) engines take it on, all over the gallery: \(themed.map(\.title).formatted(.list(type: .and))).") {
+                     text: "Pick a design-token theme and watch \(themed.count) engines take it on, all over the gallery.") {
                     model.selection = .styles
                 }
                 Tile(title: "Engine Room", symbol: "gauge.with.dots.needle.67percent",
@@ -226,6 +250,11 @@ struct Banner: View {
     }
 
     private static func image(_ name: String) -> NSImage? { url(name).flatMap(NSImage.init(contentsOf:)) }
+}
+
+private extension Color {
+    /// Secondary text on glass, where the system's secondary style falls below a contrast of 4.5 to 1.
+    static let onGlass = Color.primary.opacity(0.72)
 }
 
 /// One number. It does nothing when clicked, so it isn't on glass.
@@ -275,12 +304,12 @@ private struct Tile: View {
                 Text(title).font(.title3.weight(.semibold))
                 Text(text)
                     .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.onGlass)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
             .padding(20)
             .contentShape(.rect(cornerRadius: 26))
             .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 26))
