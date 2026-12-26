@@ -11,7 +11,7 @@ engines:
   technicalDispatch: linked
   input: Composition request JSON, or widget markup
   realization: Native Swift layout and scene; SVG and vector PDF
-  scope: Tables, Kanban boards, Gantt charts and user journeys from the catalogue’s documents; static cards, records, boards and authored scenes; not application UI.
+  scope: Tables, Kanban boards, Gantt charts, user journeys and argument graphics from the catalogue’s documents; static cards, records, boards and authored scenes; not application UI.
   holds: Pictures come from the host. A table has at most 24 columns and 500 rows, a Kanban board 24 columns. Requests for the rest are written by hand.
 - id: chart-graphics
   name: Chart Graphics

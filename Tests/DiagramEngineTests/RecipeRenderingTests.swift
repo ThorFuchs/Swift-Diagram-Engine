@@ -252,6 +252,29 @@ struct RecipeRenderingTests {
         Evidence.record("recipe \(id) \(engine) \(theme)", artwork)
     }
 
+    /// Every arrangement of the graphics that show what a statement rests on.
+    @Test(arguments: [("strategy-house", [nil]), ("equal-points", [nil, "columns", "grid", "rows"]), ("argument-steps", ["phases", "stairs", "pyramid", "rows"])]
+        as [(String, [String?])])
+    func rendersArguments(id: String, arrangements: [String?]) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen(id))
+        let runtime = DiagramRuntime.standard()
+        for arrangement in arrangements {
+            let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                        parameters: arrangement.map { .object(["arrangement": .string($0)]) }, theme: ["theme": "editorial"])
+            let projection = try await projector.project(input, engine: "composition-graphics")
+            guard case .available = runtime.availability(of: projection.request.language) else {
+                Issue.record("Composition Graphics draws on every Apple platform")
+                return
+            }
+            let artwork = try await runtime.render(projection.request)
+            #expect(artwork.pdf.starts(with: Data("%PDF".utf8)))
+            // As high as its text, not as its frame.
+            #expect(artwork.width == 640 && artwork.height > 100 && artwork.height < 600, "\(id) \(arrangement ?? "")")
+            Evidence.record("recipe \(id) \(arrangement ?? "standard")", artwork)
+        }
+    }
+
     /// A label that starts left of the drawing loses its first letters in the
     /// PDF, though the SVG still holds its text.
     @Test(arguments: [

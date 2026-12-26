@@ -1,0 +1,43 @@
+{%- comment -%}
+role-structured/argument/strategy-house → Swift-Composition-Graphics.
+The goal is the roof, the pillars stand side by side below it, and the bases below them, the first one on top.
+The type has no size of its own: each pillar gets 160 points, and the house is as high as its text. The frame's height is
+only the limit.
+{%- endcomment -%}
+{%- assign goal = data | where: "part", "goal" | first -%}
+{%- assign pillars = data | where: "part", "pillar" -%}
+{%- assign bases = data | where: "part", "base" -%}
+{%- assign width = pillars.size | times: 160 | at_least: 640 -%}
+{
+  "schemaVersion": 1,
+  "argument": {
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    "units": [
+      {"id": "goal", "title": {{ goal.title | to_json }}
+        {%- if goal.statement %}, "text": {{ goal.statement | to_json }}{% endif %}
+        {%- if goal.short %}, "short": {{ goal.short | to_json }}{% endif %}},
+      {"id": "pillars", "group": "peers", "items": [
+        {%- for row in pillars %}
+        {"id": "pillar-{{ forloop.index }}", "title": {{ row.title | to_json }}
+          {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
+          {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]}
+      {%- for row in bases %},
+      {"id": "base-{{ forloop.index }}", "title": {{ row.title | to_json }}
+        {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
+        {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}}
+      {%- endfor %}
+    ],
+    "relations": [
+      {"kind": "supports", "from": "pillars", "to": "goal"}
+      {%- for row in bases %},
+      {"kind": "enables", "from": "base-{{ forloop.index }}", "to": "{% if forloop.first %}pillars{% else %}base-{{ forloop.index0 }}{% endif %}"}
+      {%- endfor %}
+    ],
+    "layout": {"prefer": "house"}
+  },
+  "frame": {"width": {{ width }}, "height": 4000, "unit": "pt", "padding": 12}
+}

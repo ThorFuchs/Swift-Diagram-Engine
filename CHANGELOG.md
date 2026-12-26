@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog show what a statement rests on:
+  `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
+  draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
+  that a short wording has a full one.
 - **Second forms** of four types, as parameters of Swift-Diagram-Catalog 1.3 and drawn by Swift-Chart-Graphics 0.6:
   `orientation` for grouped columns and numeric lines, `mark` for overlapping histograms and `mirrored` for
   period columns. Grouped columns run horizontally in Vega-Lite, ECharts and Observable Plot too.
