@@ -1,6 +1,6 @@
 {%- comment -%}
 color-design/color-usage/color-proportion-strip → Swift-Color-Graphics.
-What the weights leave of the whole is the residual, always shown and never spread. Colours are data: the theme does not reach this backend.
+What the weights leave of the whole is the residual, always shown and never spread. Colours are data: the theme colours only the sheet around them.
 {%- endcomment -%}
 {%- assign rest = context.whole -%}
 {%- for row in data -%}{%- assign rest = rest | minus: row.weight -%}{%- endfor -%}

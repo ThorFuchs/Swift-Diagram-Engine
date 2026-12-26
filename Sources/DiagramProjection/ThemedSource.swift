@@ -7,7 +7,7 @@ import Foundation
 public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
     /// The adapter applies the request's `DiagramStyle`: Mermaid,
     /// PlantUML, Graphviz, Vega-Lite, ECharts, G2, native graphs, maps,
-    /// composition requests and widget markup. A document style has no
+    /// composition requests, widget markup, colours and typefaces. A document style has no
     /// shape of marks, so the rounded profile also writes corners, gaps and
     /// gradients into the source of Vega-Lite, ECharts and G2.
     case documentStyle
@@ -19,8 +19,8 @@ public enum ThemeReach: String, Hashable, Sendable, CaseIterable {
     /// Only the theme's light or dark appearance reaches the backend. No
     /// bundled engine is limited to it any more.
     case appearance
-    /// The backend draws the same in every theme: colour specimens never
-    /// restyle their swatches.
+    /// The backend draws the same in every theme. This is so for languages that
+    /// the package doesn't know.
     case none
 }
 
@@ -62,6 +62,8 @@ public enum ThemedSource {
     static let swiftCharts = DiagramLanguage(id: "swift-charts")!
     static let graph = DiagramLanguage(id: "graph")!
     static let map = DiagramLanguage(id: "map")!
+    static let color = DiagramLanguage(id: "color")!
+    static let typography = DiagramLanguage(id: "typography")!
 
     /// The themes Swift-Chart-Graphics draws (its `ChartTheme.Context`).
     static let chartThemes: Set<String> = ["standard", "editorial", "midnight"]
@@ -71,7 +73,7 @@ public enum ThemedSource {
         if DiagramLanguage.known.contains(language) { return .documentStyle }
         switch language {
         case observablePlot, temporal, swiftCharts: return .source
-        case graph, map, composition, widget: return .documentStyle
+        case graph, map, composition, widget, color, typography: return .documentStyle
         default: return .none
         }
     }
