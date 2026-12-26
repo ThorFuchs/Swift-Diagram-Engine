@@ -164,6 +164,15 @@ struct CatalogueTests {
         "typography.variation.named-instances",
     ]
 
+    /// A tile shows our own renderer when there is one.
+    @Test func ourOwnRenderersComeFirst() throws {
+        let types = DiagramTypes(catalog: ProjectionShowcase().catalog, examples: []).all
+        for id in ["keyed-measures/bar/horizontal-ranked-bar", "keyed-measures/bar/stacked-absolute-column"] {
+            let engines = try #require(types.first { $0.id == id }).recipeEngines
+            #expect(engines.first == "chart-graphics" && engines.contains("plot"), "\(id): \(engines)")
+        }
+    }
+
     /// Every type with a recipe draws its document on every engine, in every theme.
     @Test func everyDocumentDraws() async throws {
         let showcase = ProjectionShowcase()
