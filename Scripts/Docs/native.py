@@ -16,7 +16,7 @@ SOURCE_INPUTS = ['Package.swift', 'Package.resolved', 'VERSION', 'README.md', 'S
 TOOL_INPUTS = ['Scripts/Docs/inputs.py', 'Scripts/Docs/native.py', 'Examples',
                'Docs/Site/site.json', 'Docs/Site/gallery.json', 'Docs/Site/examples']
 MODULES = ['Diagrams', 'DiagramRuntime', 'DiagramEngines', 'DiagramCatalog',
-           'DiagramProjection', 'DiagramViews']
+           'DiagramPreparation', 'DiagramProjection', 'DiagramViews']
 
 
 def pins(path):

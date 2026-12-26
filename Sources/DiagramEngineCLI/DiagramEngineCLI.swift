@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramCatalog
 import DiagramEngines
+import DiagramPreparation
 import DiagramProjection
 import DiagramRuntime
 import Diagrams
@@ -121,7 +122,7 @@ struct DiagramEngineCLI {
             guard extra.isEmpty else {
                 throw UsageError("a document already contains \(extra.map { "--\($0)" }.joined(separator: ", "))")
             }
-            let resolved = try projector.resolve(DiagramDocument(parsing: readText(text)))
+            let resolved = try projector.resolve(projector.prepare(DiagramDocument(parsing: readText(text))).document)
             for finding in resolved.unused {
                 FileHandle.standardError.write(Data("unused: \(finding.path): \(finding.message)\n".utf8))
             }

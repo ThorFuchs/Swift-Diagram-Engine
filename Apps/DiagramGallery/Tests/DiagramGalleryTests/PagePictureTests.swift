@@ -57,6 +57,9 @@ import Testing
     @Test func pages() async throws {
         let model = GalleryModel()
         await model.loadKnowledge()
+        for scheme in [ColorScheme.light, .dark] {
+            try await save(HomeView(model: model).environment(\.colorScheme, scheme), as: "home-\(scheme)", size: CGSize(width: 1100, height: 1500), in: model)
+        }
         try await save(CatalogueWall(model: model), as: "catalogue", size: CGSize(width: 1100, height: 1000), drawings: 16, in: model)
         try await save(CatalogueFilters(model: model), as: "catalogue-filters", size: CGSize(width: 320, height: 1100), in: model)
         let type = try #require(model.types.type("trees/hierarchy-layout/treemap"))

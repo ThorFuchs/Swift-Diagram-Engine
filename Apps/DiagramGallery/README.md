@@ -114,8 +114,8 @@ takes, so a change to the engine shows up here at once.
   Preview. Save As writes PDF, SVG, PNG at three pixels per point, or the source.
 - **Appearance.** Engines that have a dark theme draw for dark mode; Graphviz,
   Colour and Maps draw on a white page, and so does any example that isn't dark-safe.
-- **Home.** One diagram of each engine on glass over a drifting gradient in the
-  engine's colour, a button that opens a showcase example at random, the
+- **Home.** The banner of the engine's README, one diagram of each engine on Liquid
+  Glass, a button that opens a showcase example at random, the
   gallery's numbers, and a tile per page and engine.
 - **Menus.** ⌘1 to ⌘9 choose an engine, ⇧⌘H, ⇧⌘L, ⇧⌘A, ⇧⌘P, ⇧⌘D, ⇧⌘K, ⇧⌘Y and ⇧⌘E open
   Home, the Catalogue, the Advisor, the Playground, Your Data, Diagram Types, Styles and the Engine Room, ⌥⌘0 to ⌥⌘9

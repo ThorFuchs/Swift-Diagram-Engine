@@ -31,7 +31,7 @@ import sys
 import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PRODUCTS = ['Diagrams', 'DiagramCatalog', 'DiagramProjection', 'DiagramEngines', 'DiagramRuntime', 'DiagramViews']
+PRODUCTS = ['Diagrams', 'DiagramCatalog', 'DiagramProjection', 'DiagramPreparation', 'DiagramEngines', 'DiagramRuntime', 'DiagramViews']
 APPLE_ONLY = {'SwiftUI', 'DiagramViews'}
 FENCE = re.compile(r'^(\s*)```(\S*)\s*$')
 SKIP = '<!-- doc-examples: skip -->'

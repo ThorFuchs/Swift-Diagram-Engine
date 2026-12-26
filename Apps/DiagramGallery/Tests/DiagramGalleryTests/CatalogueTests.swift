@@ -13,6 +13,13 @@ struct CatalogueTests {
         }
     }
 
+    /// Home shows the banner of the README. A new one in Docs/Identity has to be copied into the app.
+    @Test(arguments: ["light", "dark"]) func theBannerIsThatOfTheReadme(name: String) throws {
+        let repository = URL(filePath: #filePath).appending(path: "../../../../..").standardizedFileURL
+        let original = try Data(contentsOf: repository.appending(path: "Docs/Identity/compact/\(name).svg"))
+        #expect(try Data(contentsOf: #require(Banner.url(name))) == original)
+    }
+
     @Test func manifestsNameOnlyExistingFiles() throws {
         let root = try #require(Catalogue.examplesFolder)
         for engine in GalleryEngine.allCases {
@@ -163,6 +170,15 @@ struct CatalogueTests {
         "typography.shaping.numeral-styles", "typography.variation.axis-matrix", "typography.variation.axis-strip",
         "typography.variation.named-instances",
     ]
+
+    /// A tile shows our own renderer when there is one.
+    @Test func ourOwnRenderersComeFirst() throws {
+        let types = DiagramTypes(catalog: ProjectionShowcase().catalog, examples: []).all
+        for id in ["keyed-measures/bar/horizontal-ranked-bar", "keyed-measures/bar/stacked-absolute-column"] {
+            let engines = try #require(types.first { $0.id == id }).recipeEngines
+            #expect(engines.first == "chart-graphics" && engines.contains("plot"), "\(id): \(engines)")
+        }
+    }
 
     /// Every type with a recipe draws its document on every engine, in every theme.
     @Test func everyDocumentDraws() async throws {

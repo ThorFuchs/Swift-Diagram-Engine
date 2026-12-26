@@ -110,9 +110,11 @@ struct DiagramTypes: Sendable {
             ([name] + commonNames).contains { $0.localizedCaseInsensitiveCompare(text) == .orderedSame }
         }
 
-        /// The catalogue engines with a recipe for the type.
+        /// The catalogue engines with a recipe for the type, our own renderers first. A tile shows the first one that draws here.
         var recipeEngines: [String] {
-            realizations.filter { $0.route == .recipe }.map(\.engine)
+            let engines = realizations.filter { $0.route == .recipe }.map(\.engine)
+            func isNative(_ engine: String) -> Bool { engine.hasSuffix("-graphics") || engine == "cartography" }
+            return engines.filter(isNative) + engines.filter { !isNative($0) }
         }
 
         /// One example of each engine that has no recipe for the type: the
