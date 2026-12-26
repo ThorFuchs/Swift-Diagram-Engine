@@ -60,12 +60,20 @@ extension DiagramStyle {
                                          lineWidth: hairline, radius: radius * Self.pointsPerCSSPixel)
     }
 
-    /// The style with the border that `roles` gives to nodes, also none.
+    /// The style with the border that `roles` gives to nodes, also none. Groups follow, and
+    /// lines are lighter.
     func borderlessNodes(_ roles: StyleRoles) -> DiagramStyle {
         guard roles.nodeBorderWidth == 0 else { return self }
         var style = self
         style.parts[.node]?.lineWidth = 0
         style.parts[.node]?.lineColor = nil
+        // Without a border a group is seen by its fill alone, and its name and those of the lines step back.
+        if let ink, let paper = background {
+            let quiet = Self.blend(ink, into: paper, 0.65)
+            style.parts[.group] = DiagramPartStyle(ink: quiet, fill: Self.blend(ink, into: paper, 0.06), lineWidth: 0, radius: parts[.group]?.radius)
+            style.parts[.edgeLabel] = DiagramPartStyle(ink: quiet)
+            style.parts[.edge]?.lineColor = Self.blend(ink, into: paper, 0.36)
+        }
         return style
     }
 

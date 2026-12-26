@@ -88,6 +88,8 @@ public struct GraphGraphicsSource: Sendable {
         public let id: String
         public let label: String
         public let parent: String?
+        /// A quiet second line, such as an owner or an address.
+        public var detail: String?
     }
 
     /// One link of a network. The label is empty if it has none.
@@ -147,26 +149,30 @@ public struct GraphGraphicsSource: Sendable {
         }
     }
 
-    /// The placed tree or network. `measure` gives the box that fits a label, with the font that
-    /// will draw it. `measureText` gives the size of a text without a box, for the labels of links,
-    /// groups and levels; without it, they take as much room as a box.
+    /// The placed tree or network. `measureText` gives the size of a text with the font that will
+    /// draw it, and long labels break into lines. Without it, `measure` gives the box that fits a
+    /// label in one line, and the labels of links, groups and levels take as much room as a box.
     public func scene(measure: (NodeID, String) throws -> MeasuredNode,
                       measureText: ((String) throws -> MeasuredLabel)? = nil) throws(DiagramError) -> GraphScene {
         do {
             if let network {
-                return try network.scene(layout, nodes: nodes, links: links, measure: measure) { text in
+                return try network.fitted(layout, nodes: nodes, links: links) { text in
                     if let measureText { return try measureText(text) }
                     let box = try measure("text", text)
                     return MeasuredLabel(text, width: box.width, height: box.height)
                 }
             }
-            let items = try nodes.map { TreeItem(try measure(.init($0.id), $0.label), parent: $0.parent.map { .init($0) }) }
+            let items = try nodes.map { node in
+                let box = try measureText.map { try LabelBox(node, limit: layout == .radialTree ? 120 : 150, text: $0).node(node.id) }
+                    ?? measure(.init(node.id), node.label)
+                return TreeItem(box, parent: node.parent.map { .init($0) })
+            }
             return switch layout {
-            case .indentedTree: try IndentedTreeLayout().layout(items)
-            case .tidyTree: try TidyTreeLayout().layout(items)
-            case .radialTree: try RadialTreeLayout().layout(items)
-            case .workBreakdown: try WorkBreakdownLayout().layout(items)
-            default: try MindMapLayout().layout(items)
+            case .indentedTree: try IndentedTreeLayout(indent: 24, rowGap: 8).layout(items)
+            case .tidyTree: try TidyTreeLayout(siblingGap: 10, subtreeGap: 18, levelGap: 36).layout(items, fitting: LabelBox.pageWidth, 376)
+            case .radialTree: try RadialTreeLayout(ringGap: 20, nodeGap: 8, connector: .curve).layout(items)
+            case .workBreakdown: try WorkBreakdownLayout(columnGap: 20, rowGap: 8, levelGap: 36).layout(items)
+            default: try MindMapLayout(siblingGap: 10, subtreeGap: 18, levelGap: 36).layout(items)
             }
         } catch {
             throw DiagramError(graph: error)
@@ -184,6 +190,12 @@ public struct GraphGraphicsSource: Sendable {
         }
         var style = GraphStyle(ink: color(given?.ink, base.nodeLabel), paper: given?.background.map { color($0, base.nodeFill) },
                                rule: color(given?.lineColor, base.edge), accent: color(given?.accent, base.nodeStroke))
+        // Without a background the page is unknown, and the appearance says whether it is light.
+        let page = given?.background ?? (request.appearance == .dark ? DiagramColor(red: 0, green: 0, blue: 0) : DiagramColor(red: 255, green: 255, blue: 255))
+        let paper = color(page, style.nodeLabel)
+        (style.lineRadius, style.groupBorderWidth, style.markerLength) = (8, 0, 8)
+        style.groupFill = style.nodeLabel.over(paper, 0.06)
+        (style.groupLabel, style.edgeLabel) = (style.nodeLabel.quiet(on: [paper, style.groupFill]), style.nodeLabel.quiet(on: [paper, style.groupFill]))
         if let node = given?.part(.node) {
             style.nodeFill = color(node.fill, style.nodeFill)
             style.nodeStroke = color(node.lineColor, style.nodeStroke)
@@ -200,17 +212,69 @@ public struct GraphGraphicsSource: Sendable {
         }
         if let given {
             style.edgeLabel = color(given.part(.edgeLabel).ink, style.edgeLabel)
-            // Without a background the page is unknown, and the appearance says whether it is light.
-            let page = given.background ?? (request.appearance == .dark ? DiagramColor(red: 0, green: 0, blue: 0) : DiagramColor(red: 255, green: 255, blue: 255))
             style.nodePattern = GraphFill(given.part(.node).fillStyle, color: style.nodeFill, page: page)
             style.groupPattern = GraphFill(given.part(.group).fillStyle, color: style.groupFill, page: page)
         }
+        style.nodeDetail = style.nodeLabel.quiet(on: [style.nodeFill.over(paper, 1)])
         style.font = .init(name: given?.fontFamily, size: given?.fontSize ?? base.font.size)
         if layout == .indentedTree {
             style.nodeAlignment = .leading
             style.nodePadding = 12
+        } else {
+            style.nodePadding = 7
         }
         return style
+    }
+}
+
+extension GraphColor {
+    /// This color with `share` of its opacity over an opaque one.
+    fileprivate func over(_ ground: GraphColor, _ share: Double) -> GraphColor {
+        let top = alpha * share
+        func mix(_ a: Double, _ b: Double) -> Double { b + (a - b) * top }
+        return GraphColor(red: mix(red, ground.red), green: mix(green, ground.green), blue: mix(blue, ground.blue))
+    }
+
+    /// The quietest shade of a word's color that has 4.5 to 1 on every one of `grounds`.
+    fileprivate func quiet(on grounds: [GraphColor]) -> GraphColor {
+        func light(_ color: GraphColor) -> Double {
+            func linear(_ c: Double) -> Double { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+            return 0.2126 * linear(color.red) + 0.7152 * linear(color.green) + 0.0722 * linear(color.blue)
+        }
+        func contrast(_ a: Double, _ b: Double) -> Double { (max(a, b) + 0.05) / (min(a, b) + 0.05) }
+        guard let first = grounds.first else { return self }
+        return stride(from: 0.65, to: 1, by: 0.05).lazy.map { over(first, $0) }
+            .first { word in grounds.allSatisfy { contrast(light(word), light($0)) >= 4.5 } } ?? self
+    }
+}
+
+/// The lines of a label in its box: the name in up to `limit` points, then the quiet detail in one line.
+private struct LabelBox {
+    /// The width of a text column, which a drawing should not exceed.
+    static let pageWidth = 616.0
+
+    let label: String
+    /// The size of the text without the box.
+    let width, height: Double
+    let hasDetail: Bool
+
+    /// `limit` is for text of 12 points and grows with the font.
+    init(_ node: GraphGraphicsSource.Node, limit: Double, text: (String) throws -> MeasuredLabel) throws {
+        // `LabelLines` cannot throw, so what goes wrong is thrown here.
+        let size = try text(node.label).height / 15
+        let lines = LabelLines(node.label, limit: limit * max(1, size)) { (try? text($0)) ?? MeasuredLabel($0, width: 1, height: 1) }
+        let detail = try node.detail.map(text)
+        label = lines.text + (detail.map { "\n" + $0.text } ?? "")
+        (width, height) = (max(lines.width, detail?.width ?? 0), lines.height + (detail?.height ?? 0))
+        hasDetail = detail != nil
+    }
+
+    func node(_ id: String, smallest: Double = 0, minimumWidth: Double = 0, group: String? = nil, cloud: Bool = false, shape: GraphNodeShape = .box) throws -> MeasuredNode {
+        // An outline that is no box fits the text itself.
+        let size = shape == .box ? (width: width + 24, height: height + 14) : shape.size(for: width, height: height)
+        return try MeasuredNode(id: .init(id), label: label, width: max(size.width + (cloud ? GraphSymbol.size + GraphSymbol.spacing : 0), smallest, minimumWidth),
+                                height: max(size.height, smallest), group: group.map { .init($0) }, symbol: cloud ? .cloud : nil, shape: shape,
+                                detailLines: hasDetail ? 1 : 0)
     }
 }
 
@@ -640,13 +704,17 @@ private struct TopologyPayload: Decodable {
             }
             segments = declared.map { ($0.network, $0.address) }
         }
-        let nodes = segments.map { segment -> GraphGraphicsSource.Node in
-            let address = segment.address.flatMap { $0.isEmpty ? nil : " " + $0 } ?? ""
-            return .init(id: "network " + segment.name, label: segment.name + address, parent: nil)
-        } + hosts.map { .init(id: "host " + $0, label: $0, parent: nil) }
+        // A machine on one network has one address, and that stands in its box. Others have them at their links.
+        let single = Set(hosts.filter { host in data.count { $0.host == host } == 1 })
+        let nodes = segments.map { segment in
+            GraphGraphicsSource.Node(id: "network " + segment.name, label: segment.name, parent: nil, detail: segment.address.flatMap { $0.isEmpty ? nil : $0 })
+        } + hosts.map { host in
+            let address = single.contains(host) ? data.first { $0.host == host }?.address : nil
+            return .init(id: "host " + host, label: host, parent: nil, detail: address.flatMap { $0.isEmpty ? nil : $0 })
+        }
         var network = Network(directed: false)
         network.clouds = Set(segments.map { "network " + $0.name })
-        return (nodes, data.map { .init(source: "network " + $0.network, target: "host " + $0.host, label: $0.address ?? "") }, network)
+        return (nodes, data.map { .init(source: "network " + $0.network, target: "host " + $0.host, label: single.contains($0.host) ? "" : $0.address ?? "") }, network)
     }
 }
 
@@ -735,10 +803,10 @@ private struct ProcessPayload: Decodable {
         }
         var network = Network(directed: true)
         network.direction = direction
-        // A label has one line, so the owner stands behind the step.
-        let nodes = data.map { row -> GraphGraphicsSource.Node in
-            let owner = parameters?.showOwner ?? true ? row.owner.flatMap { $0.isEmpty ? nil : " · " + $0 } ?? "" : ""
-            return .init(id: row.step, label: row.step + owner, parent: nil)
+        network.isFree = parameters?.direction == nil
+        let nodes = data.map { row in
+            GraphGraphicsSource.Node(id: row.step, label: row.step, parent: nil,
+                                     detail: parameters?.showOwner ?? true ? row.owner.flatMap { $0.isEmpty ? nil : $0 } : nil)
         }
         return (nodes, data.flatMap { row in (row.after ?? []).map { .init(source: $0, target: row.step, label: "") } }, network)
     }
@@ -828,6 +896,7 @@ private struct FlowPayload: Decodable {
         if lanes, context?.nodes == nil { throw Problem(context == nil ? "'context' is missing" : "'nodes' is missing", at: context == nil ? "" : "/context") }
         var network = Network(directed: true), steps: Set<String> = []
         network.direction = direction
+        network.isFree = parameters?.direction == nil
         for (index, node) in (context?.nodes ?? []).enumerated() {
             guard steps.insert(node.node).inserted else { throw Problem("the step '\(node.node)' is there twice", at: "/context/nodes/\(index)/node") }
             if lanes {
@@ -868,6 +937,8 @@ private struct Network: Sendable {
     var levels: [String] = []
     var showLevels = false
     var direction = GraphDirection.down
+    /// The rows leave the direction to the drawing.
+    var isFree = false
     /// The given positions, y up, and the size of the drawing they fill.
     var places: [String: GraphPoint] = [:]
     var size = (width: 0.0, height: 0.0)
@@ -878,24 +949,31 @@ private struct Network: Sendable {
     /// The nodes with a cloud before their label.
     var clouds: Set<String> = []
 
-    func scene(_ layout: GraphGraphicsSource.Layout, nodes: [GraphGraphicsSource.Node], links: [GraphGraphicsSource.Link],
-               measure: (NodeID, String) throws -> MeasuredNode, text: (String) throws -> MeasuredLabel) throws -> GraphScene {
+    /// The direction that can be drawn larger, if the rows leave it open. A tie goes to the usual one.
+    func fitted(_ layout: GraphGraphicsSource.Layout, nodes: [GraphGraphicsSource.Node], links: [GraphGraphicsSource.Link],
+                text: (String) throws -> MeasuredLabel) throws -> GraphScene {
+        let own = try scene(layout, nodes: nodes, links: links, text: text)
+        // A page can go on below, but not to the side.
+        guard isFree, own.width > LabelBox.pageWidth else { return own }
+        var turned = self
+        turned.direction = direction == .right ? .down : .right
+        let other = try turned.scene(layout, nodes: nodes, links: links, text: text)
+        return other.width < own.width ? other : own
+    }
+
+    private func scene(_ layout: GraphGraphicsSource.Layout, nodes: [GraphGraphicsSource.Node], links: [GraphGraphicsSource.Link],
+                       text: (String) throws -> MeasuredLabel) throws -> GraphScene {
         let clustered = layout == .clusteredNetwork || layout == .swimlaneProcess
         // Beside each other, levels are as wide as their boxes. So a box is at least as wide as the name above it.
         let wide = showLevels && (direction == .right || direction == .left)
+        let limit: Double = switch layout {
+        case .processChain, .swimlaneProcess, .controlFlow, .radialNetwork: 110
+        default: 150
+        }
         let boxes = try nodes.map { node in
-            if let shape = shape[node.id], shape != .box {
-                // The outline fits the text itself, not the box that would be around it.
-                let label = try text(node.label), size = shape.size(for: label.width, height: label.height)
-                return try MeasuredNode(id: .init(node.id), label: node.label, width: size.width, height: size.height,
-                                        group: group[node.id].map { .init($0) }, shape: shape)
-            }
-            let box = try measure(.init(node.id), node.label)
-            let name = wide ? try group[node.id].map { try text($0).width } ?? 0 : 0
-            let cloud = clouds.contains(node.id)
-            let width = box.width + (cloud ? GraphSymbol.size + GraphSymbol.spacing : 0)
-            return try MeasuredNode(id: box.id, label: box.label, width: max(width, smallest, name), height: max(box.height, smallest),
-                                    group: clustered ? group[node.id].map { .init($0) } : nil, symbol: cloud ? .cloud : nil)
+            try LabelBox(node, limit: limit, text: text).node(
+                node.id, smallest: smallest, minimumWidth: wide ? try group[node.id].map { try text($0).width } ?? 0 : 0,
+                group: clustered ? group[node.id] : nil, cloud: clouds.contains(node.id), shape: shape[node.id] ?? .box)
         }
         var seen: Set<String> = []
         let groups = clustered ? nodes.compactMap { group[$0.id] }.filter { seen.insert($0).inserted } : []
@@ -908,14 +986,16 @@ private struct Network: Sendable {
             })
         switch layout {
         case .circularNetwork: return try CircularNetworkLayout().layout(graph)
-        case .swimlaneProcess: return try SwimlaneLayout().layout(graph)
-        case .clusteredNetwork: return try ClusteredNetworkLayout().layout(graph)
-        case .radialNetwork: return try RadialNetworkLayout().layout(RootedGraph(graph, root: .init(center)))
+        case .swimlaneProcess: return try SwimlaneLayout(stepGap: 28).layout(graph)
+        case .clusteredNetwork: return try ClusteredNetworkLayout(edgeLength: 40).layout(graph)
+        case .radialNetwork: return try RadialNetworkLayout(ringGap: 28).layout(RootedGraph(graph, root: .init(center)))
         case .rankedNetwork:
             let ranks = levels.map { level in nodes.filter { group[$0.id] == level }.map { NodeID($0.id) } }
-            let scene = try RankedNetworkLayout().layout(RankedGraph(graph, ranks: ranks))
+            let scene = try RankedNetworkLayout(rankGap: 44).layout(RankedGraph(graph, ranks: ranks))
             return showLevels ? try withLevels(scene, text: text) : scene
-        case .directedNetwork, .processChain, .controlFlow: return try RankedNetworkLayout().layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
+        case .directedNetwork, .processChain, .controlFlow:
+            return try RankedNetworkLayout(rankGap: 40, nodeGap: 20).layout(RankedGraph(graph, ranks: Self.ranks(nodes.map(\.id), links)))
+        case .networkTopology: return try ForceNetworkLayout(edgeLength: 26).layout(graph)
         case .preparedNetwork: return try prepared(graph)
         default: return try ForceNetworkLayout().layout(graph)
         }
@@ -1063,7 +1143,7 @@ extension DiagramError {
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
-        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.5",
+        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.6",
         upstreamVersion: "1", package: "Swift-Graph-Graphics", fenceNames: ["graph"], fileExtensions: ["graph.json"],
         sourceFormat: .json, maximumSourceLength: GraphGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 
