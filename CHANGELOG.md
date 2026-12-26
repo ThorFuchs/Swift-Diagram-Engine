@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Arrows between data points**: `annotations` in a diagram document hold arrows with the change from one mark to
+  another, named by the values of its columns. In percent, absolute, both or per year; right-angled or straight; above
+  the marks or from middle to middle. Ten types of columns, bars, waterfalls and lines take them.
+- **Lines at a value**: an annotation of the kind `valueLine` draws the mean, the median or a target across the plot,
+  for the same ten types.
+- **Waterfalls with parts**: rows with the same `step` and a `part` each are the pieces of one step.
+- **A break in the value axis** for outliers: `presentation.valueBreak` with `from` and `to`, or `auto`. Eight types of
+  columns, bars and waterfalls take it. Without it no axis is ever cut.
+- **Filled circles in tables**: `display` and `maximum` of a column in `typed-data-table`, drawn by
+  Swift-Composition-Graphics.
+- `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow, a break or a circle refuses
+  the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
 - **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
   `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
   draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and

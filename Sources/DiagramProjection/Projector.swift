@@ -15,16 +15,23 @@ public struct ProjectionInput: Sendable {
     public var theme: [String: String]
     /// Facts about the data that its values can't show, such as additivity.
     public var qualifications: DataQualifications
+    /// Arrows between two marks and lines at a value, by the fields of the contract.
+    public var annotations: [JSONValue]
+    /// The stretch of the value axis to leave out, as `{"from", "to"}` or `"auto"`.
+    public var valueBreak: JSONValue?
 
     public init(selector: ProfileSelector, data: JSONValue, context: JSONValue? = nil,
                 parameters: JSONValue? = nil, theme: [String: String] = [:],
-                qualifications: DataQualifications = DataQualifications()) {
+                qualifications: DataQualifications = DataQualifications(),
+                annotations: [JSONValue] = [], valueBreak: JSONValue? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
         self.parameters = parameters
         self.theme = theme
         self.qualifications = qualifications
+        self.annotations = annotations
+        self.valueBreak = valueBreak
     }
 }
 
@@ -54,6 +61,10 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case semanticViolations([SemanticDiagnostic])
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
+    /// The diagram type takes no such addition: `change` for arrows, `valueLine` or `valueBreak`.
+    case additionNotAccepted(String, specimen: String)
+    /// The type takes it, but this engine can't draw it. It is never left out silently; `engines` can.
+    case additionNotDrawn(String, engine: String, engines: [String])
     case missingStyleRole(String)
     /// The theme names a `DiagramProfile` that does not exist.
     case unknownProfile(String)
@@ -150,14 +161,19 @@ public struct Projector: Sendable {
                                                qualifications: input.qualifications, for: specimen)
         guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
 
+        try checkAdditions(input, specimen: specimen, engine: engineID)
+
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try roles(theme: input.theme)
-        let context: LiquidObject = [
-            "data": try Self.liquid(input.data),
-            "context": try Self.liquid(input.context ?? .object([:])),
-            "parameters": try Self.liquid(parameters),
-            "style": try Self.liquid(style.recipeValue()),
+        var entries: [LiquidObject.Entry] = [
+            .init("data", try Self.liquid(input.data)),
+            .init("context", try Self.liquid(input.context ?? .object([:]))),
+            .init("parameters", try Self.liquid(parameters)),
+            .init("style", try Self.liquid(style.recipeValue())),
         ]
+        if !input.annotations.isEmpty { entries.append(.init("annotations", try Self.liquid(.array(input.annotations)))) }
+        if let valueBreak = input.valueBreak { entries.append(.init("valueBreak", try Self.liquid(valueBreak))) }
+        let context = LiquidObject(entries)
         var source: String
         do {
             let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter] + GraphFilters.all + MapFilters.all + SampleFilters.all + LayoutFilters.all + TimelineFilters.all, strictFilters: true)
@@ -186,6 +202,22 @@ public struct Projector: Sendable {
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
                           openQuestions: semantics.missingInformation)
+    }
+
+    /// An engine that would ignore an addition doesn't get it. A chart without its break or a table without its
+    /// circles would say something else than the document.
+    private func checkAdditions(_ input: ProjectionInput, specimen: Specimen, engine: String) throws {
+        var wanted: [(name: String, engines: [String])] = []
+        for kind in Set(input.annotations.map { $0["kind"]?.stringValue ?? "change" }).sorted() { wanted.append((kind, ["chart-graphics"])) }
+        if input.valueBreak != nil { wanted.append(("valueBreak", ["chart-graphics"])) }
+        for (name, _) in wanted where !specimen.parameters.accepts.contains(name) {
+            throw ProjectionError.additionNotAccepted(name, specimen: specimen.id)
+        }
+        let columns = specimen.id == "typed-data-table" ? input.context?["columns"]?.arrayValue ?? [] : []
+        if columns.contains(where: { $0["display"].map { $0 != .string("value") } ?? false }) { wanted.append(("display", ["composition-graphics"])) }
+        for (name, engines) in wanted where !engines.contains(engine) {
+            throw ProjectionError.additionNotDrawn(name, engine: engine, engines: engines.filter { recipes.recipe(specimen: specimen.id, engine: $0) != nil })
+        }
     }
 
     /// The names of the top-level defaults ``withDefaults(_:schema:)`` fills in.
