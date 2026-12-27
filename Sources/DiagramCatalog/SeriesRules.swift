@@ -127,8 +127,10 @@ extension SemanticRules {
             return declaredNumber(context, "initialTotal").found + consecutive(rows, "step")
         case "renko-price-chart":
             return consecutive(rows, "brick") + bricks(rows, context: context)
-        case "ohlc-candlestick":
+        case "ohlc-candlestick", "high-low-close":
             return once(rows, by: ["period"]) + covers(rows, "period", context, "sessionOrder") + sessions(rows)
+        case "price-with-volume":
+            return once(rows, by: ["period"]) + covers(rows, "period", context, "sessionOrder") + sessions(rows) + allOrNone(rows, "open", of: "period")
         case "waterfall-contributions":
             return once(rows, by: ["step"]) + steps(rows)
         case "seasonal-cycle-plot":
@@ -146,6 +148,8 @@ extension SemanticRules {
             return periods(rows) + (parameters?["mirrored"]?.boolValue == true ? mirrored(rows) : [])
         case "period-column-with-line":
             return once(rows, by: ["period"]) + covers(rows, "period", context, "periodOrder") + rates(rows)
+        case "combined-period-series":
+            return once(rows, by: ["period", "series"]) + covers(rows, "period", context, "periodOrder") + combined(rows, context: context, parameters: parameters)
         case "dated-event-timeline":
             return dates(rows) + allOrNone(rows, "size") + allOrNone(rows, "lane") + covers(rows, "lane", context, "laneOrder") + unit(rows, of: "size", context)
         default:
@@ -173,18 +177,63 @@ extension SemanticRules {
         }
     }
 
+    /// The high is the highest and the low the lowest price. Not every type has an opening price.
     private static func sessions(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
         rows.enumerated().flatMap { index, row -> [SemanticDiagnostic] in
-            guard let open = row["open"]?.numberValue, let close = row["close"]?.numberValue, let high = row["high"]?.numberValue, let low = row["low"]?.numberValue else { return [] }
+            let body = ["close", "open"].compactMap { name in row[name]?.numberValue.map { (name: name, price: $0) } }
+            guard let top = body.max(by: { $0.price < $1.price }), let bottom = body.min(by: { $0.price < $1.price }),
+                  let high = row["high"]?.numberValue, let low = row["low"]?.numberValue else { return [] }
             var found: [SemanticDiagnostic] = []
-            if high < max(open, close) {
-                found.append(chartFinding(.contradiction, "data[\(index)].high", "The high \(format(high)) is below the \(open > close ? "open" : "close") \(format(max(open, close))).", "Correct one of the two."))
+            if high < top.price {
+                found.append(chartFinding(.contradiction, "data[\(index)].high", "The high \(format(high)) is below the \(top.name) \(format(top.price)).", "Correct one of the two."))
             }
-            if low > min(open, close) {
-                found.append(chartFinding(.contradiction, "data[\(index)].low", "The low \(format(low)) is above the \(open < close ? "open" : "close") \(format(min(open, close))).", "Correct one of the two."))
+            if low > bottom.price {
+                found.append(chartFinding(.contradiction, "data[\(index)].low", "The low \(format(low)) is above the \(bottom.name) \(format(bottom.price)).", "Correct one of the two."))
             }
             return found
         }
+    }
+
+    /// The marks and scales that the context declares fit the rows and each other.
+    private static func combined(_ rows: [JSONValue], context: JSONValue?, parameters: JSONValue?) -> [SemanticDiagnostic] {
+        struct Series { let index: Int, name: String, mark: String, right: Bool }
+        let series = (context?["series"]?.arrayValue ?? []).enumerated().compactMap { index, item -> Series? in
+            guard let name = item["name"]?.stringValue, let mark = item["mark"]?.stringValue else { return nil }
+            return Series(index: index, name: name, mark: mark, right: item["axis"]?.stringValue == "right")
+        }
+        guard !series.isEmpty else { return [] }
+        var found = once(context?["series"]?.arrayValue ?? [], by: ["name"], at: "context.series")
+        let groups = named(rows, by: "series"), declared = series.map(\.name)
+        for group in groups where !declared.contains(group.name) {
+            found.append(outside(value: group.name, role: "series", path: "data[\(group.rows[0].index)].series", declared: declared, domainPath: "context.series"))
+        }
+        for own in series where declared.firstIndex(of: own.name) == own.index {
+            let known = groups.first { $0.name == own.name }?.rows.filter { $0.row["value"]?.numberValue != nil }.count ?? 0
+            if known == 0 {
+                found.append(chartFinding(.emptySegment, "context.series[\(own.index)]", "\(own.name) is declared but has no value.", "Add its values, or remove it from context.series."))
+            } else if known == 1, own.mark != "column" {
+                found.append(chartFinding(.contradiction, "context.series[\(own.index)].mark", related: ["data"], "\(own.name) has one value; its \(own.mark) needs at least 2.", "Add values, or draw it as columns."))
+            }
+        }
+        if series.allSatisfy(\.right) {
+            found.append(chartFinding(.contradiction, "context.series", "Every series is read on the right scale, so the left one is empty.", "Read at least one series on the left scale."))
+        }
+        let right = series.first(where: \.right), hasUnit = context?["rightUnit"] != nil
+        if let right, !hasUnit {
+            found.append(chartFinding(.contradiction, "context.rightUnit", related: ["context.series[\(right.index)].axis"], "\(right.name) is read on the right scale, which has no unit.", "Name what the scale measures in context.rightUnit."))
+        } else if right == nil, hasUnit {
+            found.append(chartFinding(.contradiction, "context.rightUnit", related: ["context.series"], "The right scale has a unit, but no series is read on it.", "Set axis to right for a series, or leave rightUnit out."))
+        }
+        let columns = series.filter { $0.mark == "column" }
+        if parameters?["columns"]?.stringValue == "stacked", Set(columns.map(\.right)).count > 1 {
+            found.append(chartFinding(.contradiction, "parameters.columns", related: ["context.series"], "The stacked columns are read on two scales, so their sum means nothing.", "Read all columns on one scale, or set columns to grouped."))
+        }
+        for (name, side) in [("leftAxis", false), ("rightAxis", true)] where parameters?[name]?.stringValue == "data" {
+            guard let filled = series.first(where: { $0.right == side && $0.mark != "line" }) else { continue }
+            found.append(chartFinding(.contradiction, "parameters.\(name)", related: ["context.series[\(filled.index)].mark"], "\(filled.name) is drawn as \(filled.mark == "column" ? "columns" : "an area"), which starts at zero, but the scale is fitted to the values.",
+                                      "Set \(name) to zero, or draw the series as a line."))
+        }
+        return found
     }
 
     /// A change adds its value. A total is the sum so far, and only the first row can bring one along.
@@ -239,10 +288,10 @@ extension SemanticRules {
     }
 
     /// The rows without `field`, if others have it.
-    private static func allOrNone(_ rows: [JSONValue], _ field: String) -> [SemanticDiagnostic] {
+    private static func allOrNone(_ rows: [JSONValue], _ field: String, of thing: String = "event") -> [SemanticDiagnostic] {
         guard let first = rows.firstIndex(where: { $0[field] != nil }) else { return [] }
         return rows.enumerated().filter { $1[field] == nil }.map { index, _ in
-            chartFinding(.contradiction, "data[\(index)]", related: ["data[\(first)].\(field)"], "The event has no \(field), but others have one.", "Add its \(field), or leave \(field) out of all rows.")
+            chartFinding(.contradiction, "data[\(index)]", related: ["data[\(first)].\(field)"], "The \(thing) has no \(field), but others have one.", "Add its \(field), or leave \(field) out of all rows.")
         }
     }
 
@@ -276,7 +325,7 @@ extension SemanticRules {
         // Repeated observations are data; nothing else can be wrong with one.
         case "xy-scatter", "grouped-scatter", "diverging-color-scatter", "ordinal-strip-plot", "barcode-distribution", "empirical-cdf":
             return []
-        case "proportional-area-bubble":
+        case "proportional-area-bubble", "grouped-area-bubble":
             return positive(rows, ["size"])
         case "quadrant-reference-scatter":
             return declaredNumber(context, "xReference").found + declaredNumber(context, "yReference").found
