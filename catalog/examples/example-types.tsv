@@ -1095,6 +1095,7 @@ charts	keyed-measures/population-pyramid.chart.json	keyed-measures/bar/populatio
 charts	keyed-measures/stacked-absolute-column.chart.json	keyed-measures/bar/stacked-absolute-column
 charts	keyed-measures/stacked-proportion-column.chart.json	keyed-measures/bar/stacked-proportion-column
 charts	keyed-measures/vertical-category-column.chart.json	keyed-measures/bar/vertical-category-column
+charts	keyed-measures/pareto-column.chart.json	keyed-measures/bar/pareto-column	
 charts	keyed-measures/target-bullet.chart.json	keyed-measures/bullet/target-bullet
 charts	keyed-measures/concentric-ring-composition.chart.json	keyed-measures/composition/concentric-ring-composition
 charts	keyed-measures/radial-part-to-whole.chart.json	keyed-measures/composition/radial-part-to-whole
@@ -1147,6 +1148,7 @@ charts	multivariate-observations/proportional-area-bubble.chart.json	multivariat
 charts	multivariate-observations/quadrant-reference-scatter.chart.json	multivariate-observations/scatter/quadrant-reference-scatter
 charts	multivariate-observations/text-scatter.chart.json	multivariate-observations/scatter/text-scatter
 charts	multivariate-observations/xy-scatter.chart.json	multivariate-observations/scatter/xy-scatter
+charts	multivariate-observations/grouped-area-bubble.chart.json	multivariate-observations/scatter/grouped-area-bubble	
 charts	multivariate-observations/ternary-composition.chart.json	multivariate-observations/ternary/ternary-composition
 charts	multivariate-observations/paired-displacement-arrows.chart.json	multivariate-observations/vector-arrows/paired-displacement-arrows
 charts	indexed-series/faceted-area-series.chart.json	indexed-series/area/faceted-area-series
@@ -1159,6 +1161,7 @@ charts	indexed-series/streamgraph.chart.json	indexed-series/area/streamgraph
 charts	indexed-series/consecutive-period-change.chart.json	indexed-series/bar/consecutive-period-change
 charts	indexed-series/ordinal-period-column.chart.json	indexed-series/bar/ordinal-period-column
 charts	indexed-series/radial-seasonal-bars.chart.json	indexed-series/bar/radial-seasonal-bars
+charts	indexed-series/combined-period-series.chart.json	indexed-series/bar/combined-period-series	
 charts	indexed-series/temporal-period-column.chart.json	indexed-series/bar/temporal-period-column
 charts	indexed-series/connected-scatter.chart.json	indexed-series/connected-scatter/connected-scatter
 charts	indexed-series/difference-area.chart.json	indexed-series/difference/difference-area
@@ -1168,6 +1171,8 @@ charts	indexed-series/line-with-band.chart.json	indexed-series/difference/line-w
 charts	indexed-series/directional-line-profile.chart.json	indexed-series/directional/directional-line-profile
 charts	indexed-series/ohlc-candlestick.chart.json	indexed-series/financial/ohlc-candlestick
 charts	indexed-series/renko-price-chart.chart.json	indexed-series/financial/renko-price-chart
+charts	indexed-series/high-low-close.chart.json	indexed-series/financial/high-low-close	
+charts	indexed-series/price-with-volume.chart.json	indexed-series/financial/price-with-volume	
 charts	indexed-series/ordered-stage-funnel.chart.json	indexed-series/funnel/ordered-stage-funnel
 charts	indexed-series/stage-funnel-comparison.chart.json	indexed-series/funnel/stage-funnel-comparison
 charts	indexed-series/relative-index-line.chart.json	indexed-series/index/relative-index-line

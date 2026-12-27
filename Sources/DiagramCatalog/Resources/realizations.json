@@ -5482,6 +5482,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/keyed-measures/pareto-column.chart.json",
+   "type": "keyed-measures/bar/pareto-column"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/keyed-measures/target-bullet.chart.json",
    "type": "keyed-measures/bullet/target-bullet"
   },
@@ -5742,6 +5747,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/grouped-area-bubble.chart.json",
+   "type": "multivariate-observations/scatter/grouped-area-bubble"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/multivariate-observations/ternary-composition.chart.json",
    "type": "multivariate-observations/ternary/ternary-composition"
   },
@@ -5802,6 +5812,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/indexed-series/combined-period-series.chart.json",
+   "type": "indexed-series/bar/combined-period-series"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/indexed-series/temporal-period-column.chart.json",
    "type": "indexed-series/bar/temporal-period-column"
   },
@@ -5844,6 +5859,16 @@
    "engine": "chart-graphics",
    "path": "charts/indexed-series/renko-price-chart.chart.json",
    "type": "indexed-series/financial/renko-price-chart"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/high-low-close.chart.json",
+   "type": "indexed-series/financial/high-low-close"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/price-with-volume.chart.json",
+   "type": "indexed-series/financial/price-with-volume"
   },
   {
    "engine": "chart-graphics",
@@ -6405,7 +6430,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "keyed-measures/bar/pareto-column"
   },
@@ -7515,7 +7540,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "multivariate-observations/scatter/grouped-area-bubble"
   },
@@ -7773,7 +7798,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "indexed-series/bar/combined-period-series"
   },
@@ -7923,7 +7948,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "indexed-series/financial/high-low-close"
   },
@@ -7935,7 +7960,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "indexed-series/financial/price-with-volume"
   },
