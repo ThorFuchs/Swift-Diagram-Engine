@@ -227,6 +227,11 @@ struct OptionProbe: Sendable {
         }
         if path == ["context", "portraitText"], let next = Self.edit(root, ["context", "portrait"][...], { _ in .string("portrait") }) { root = next }
         if path == ["context", "portrait"], let next = Self.edit(root, ["context", "portraitText"][...], { _ in .string("Portrait") }) { root = next }
+        // Only a scale of lines may leave out zero, and that shows only far from it.
+        if specimen.id == "combined-period-series", ["leftAxis", "rightAxis"].contains(path.last!) {
+            root = Self.edit(root, ["context", "series", "*", "mark"]) { _ in .string("line") } ?? root
+            root = Self.edit(root, ["data", "*", "value"]) { $0?.numberValue.map { .number($0 + 100) } } ?? root
+        }
         // A size needs both sides.
         if let side = ["width": "height", "height": "width"][path.last!], path.count == 2, path[0] == "parameters", specimen.parameters.schema["properties"]?[side] != nil,
            let next = Self.edit(root, ["parameters", side][...], { $0 ?? .number(500) }) { root = next }

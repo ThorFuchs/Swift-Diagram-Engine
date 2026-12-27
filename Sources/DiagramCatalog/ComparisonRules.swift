@@ -11,6 +11,8 @@ extension SemanticRules {
             return once(rows, by: ["category"])
         case "category-dot", "diverging-bar", "horizontal-ranked-bar", "vertical-category-column":
             return once(rows, by: ["category"]) + covers(rows, "category", context, "categoryOrder")
+        case "pareto-column":
+            return once(rows, by: ["category"]) + positive(rows, ["value"]) + rest(rows, context: context)
         case "ordinal-period-column":
             return once(rows, by: ["period"]) + covers(rows, "period", context, "periodOrder")
         case "diverging-value-stripes":
@@ -68,6 +70,12 @@ extension SemanticRules {
     }
 
     // MARK: Bars
+
+    /// The category that gathers the rest is one of the rows.
+    private static func rest(_ rows: [JSONValue], context: JSONValue?) -> [SemanticDiagnostic] {
+        guard let name = context?["restCategory"]?.stringValue, !rows.isEmpty, !rows.contains(where: { $0["category"]?.stringValue == name }) else { return [] }
+        return [chartFinding(.unknownReference, "context.restCategory", related: ["data"], "\(name) is named as the rest but has no row.", "Add its row, or leave restCategory out.")]
+    }
 
     private static func capacities(_ rows: [JSONValue]) -> [SemanticDiagnostic] {
         rows.enumerated().flatMap { index, row -> [SemanticDiagnostic] in

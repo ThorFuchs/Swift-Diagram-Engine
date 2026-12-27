@@ -10531,6 +10531,50 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<period, series, value>>",
+    "primaryModel": "indexed-series",
+    "reason": "Several series of one or two units over the same ordered periods.",
+    "requiredRoles": [
+     "period",
+     "series",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "bar",
+   "group": "indexed-series",
+   "id": "combined-period-series",
+   "implementation": {
+    "apiVersion": "0.8.0",
+    "engine": "chart-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "combined-period-series",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All series of one scale are in its declared unit, and null means unknown, not zero.",
+     "The two scales are read apart; where their marks meet means nothing."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Combined period series",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/bar/combined-period-series",
+   "sourcePath": "catalog/portfolio/specimens/combined-period-series.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<commit, branch, merges?, tag?>>",
     "primaryModel": "graphs",
@@ -12903,6 +12947,50 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<group, name?, size, x, y>>",
+    "primaryModel": "multivariate-observations",
+    "reason": "Three measures and a group of each case.",
+    "requiredRoles": [
+     "group",
+     "x",
+     "y",
+     "size"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "scatter",
+   "group": "multivariate-observations",
+   "id": "grouped-area-bubble",
+   "implementation": {
+    "apiVersion": "0.8.0",
+    "engine": "chart-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "grouped-area-bubble",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Sizes are comparable amounts across all groups, and a case with size 0 is missing from the drawing."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Grouped area bubble",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "multivariate-observations/scatter/grouped-area-bubble",
+   "sourcePath": "catalog/portfolio/specimens/grouped-area-bubble.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "closed",
     "normalizedWire": "List<Record<rowGroup, row, columnGroup, column, value>>",
     "primaryModel": "indexed-grids",
@@ -12942,6 +13030,50 @@
    "schemaVersion": "0.1.0",
    "selector": "indexed-grids/indexed-table/hierarchical-index-table",
    "sourcePath": "catalog/portfolio/specimens/hierarchical-index-table.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<close, high, low, period>>",
+    "primaryModel": "indexed-series",
+    "reason": "The prices of each trading period without an opening price.",
+    "requiredRoles": [
+     "period",
+     "high",
+     "low",
+     "close"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "financial",
+   "group": "indexed-series",
+   "id": "high-low-close",
+   "implementation": {
+    "apiVersion": "0.8.0",
+    "engine": "chart-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "high-low-close",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All prices are on one price basis, such as adjusted for splits or not."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "High low close",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/financial/high-low-close",
+   "sourcePath": "catalog/portfolio/specimens/high-low-close.yaml"
   },
   {
    "binding": {
@@ -13612,6 +13744,48 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<category, value>>",
+    "primaryModel": "keyed-measures",
+    "reason": "Amounts of categories that add up to a total.",
+    "requiredRoles": [
+     "category",
+     "value"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "bar",
+   "group": "keyed-measures",
+   "id": "pareto-column",
+   "implementation": {
+    "apiVersion": "0.8.0",
+    "engine": "chart-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "pareto-column",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The categories do not overlap and together make up the whole."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Pareto column",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "keyed-measures/bar/pareto-column",
+   "sourcePath": "catalog/portfolio/specimens/pareto-column.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<period, amount, rate?>>",
     "primaryModel": "indexed-series",
     "reason": "Two measures with units of their own over the same ordered periods.",
@@ -13980,6 +14154,51 @@
    "schemaVersion": "0.1.0",
    "selector": "sample-populations/box/prepared-boxplot",
    "sourcePath": "catalog/portfolio/specimens/prepared-boxplot.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<close, high, low, open?, period, volume>>",
+    "primaryModel": "indexed-series",
+    "reason": "The prices of each trading period and the amount traded in it.",
+    "requiredRoles": [
+     "period",
+     "high",
+     "low",
+     "close",
+     "volume"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "financial",
+   "group": "indexed-series",
+   "id": "price-with-volume",
+   "implementation": {
+    "apiVersion": "0.8.0",
+    "engine": "chart-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "price-with-volume",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Price and volume come from the same market, and all prices are on one price basis."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Price with volume",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "indexed-series/financial/price-with-volume",
+   "sourcePath": "catalog/portfolio/specimens/price-with-volume.yaml"
   },
   {
    "binding": {

@@ -2098,7 +2098,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/bar/variation-pareto.json",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
+   "type": "keyed-measures/bar/pareto-column"
   },
   {
    "engine": "antv-g2",
@@ -2428,7 +2428,7 @@
   {
    "engine": "antv-g2",
    "path": "antv/candlestick/showcase-tea-with-volume.json",
-   "type": "indexed-series/financial/ohlc-candlestick"
+   "type": "indexed-series/financial/price-with-volume"
   },
   {
    "engine": "antv-g2",
@@ -6398,6 +6398,18 @@
    "type": "keyed-measures/bar/sensitivity-tornado"
   },
   {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "keyed-measures/bar/pareto-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "keyed-measures/bar/pareto-column"
+  },
+  {
    "engine": "plot",
    "examples": 1,
    "route": "example",
@@ -7502,6 +7514,12 @@
    "type": "multivariate-observations/scatter/xy-scatter"
   },
   {
+   "engine": "chart-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "multivariate-observations/scatter/grouped-area-bubble"
+  },
+  {
    "engine": "plot",
    "examples": 0,
    "route": "recipe",
@@ -7755,6 +7773,12 @@
   },
   {
    "engine": "chart-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/bar/combined-period-series"
+  },
+  {
+   "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
    "type": "indexed-series/bar/temporal-period-column"
@@ -7881,7 +7905,7 @@
   },
   {
    "engine": "antv-g2",
-   "examples": 3,
+   "examples": 2,
    "route": "example",
    "type": "indexed-series/financial/ohlc-candlestick"
   },
@@ -7896,6 +7920,24 @@
    "examples": 1,
    "route": "recipe",
    "type": "indexed-series/financial/renko-price-chart"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/financial/high-low-close"
+  },
+  {
+   "engine": "antv-g2",
+   "examples": 1,
+   "route": "example",
+   "type": "indexed-series/financial/price-with-volume"
+  },
+  {
+   "engine": "chart-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "indexed-series/financial/price-with-volume"
   },
   {
    "engine": "echarts",
@@ -10149,12 +10191,6 @@
   },
   {
    "engine": "echarts",
-   "examples": 1,
-   "route": "example",
-   "type": "cross-model-composition/dual-axis/dual-axis-chart"
-  },
-  {
-   "engine": "antv-g2",
    "examples": 1,
    "route": "example",
    "type": "cross-model-composition/dual-axis/dual-axis-chart"
