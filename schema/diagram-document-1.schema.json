@@ -69,7 +69,51 @@
         "additive": { "type": "boolean", "description": "Whether the measure can be added up in this grouping. Left out while nobody has confirmed it." }
       }
     },
-    "presentation": { "type": "object", "description": "Size, legend, grid and other settings of the drawing." },
+    "annotations": {
+      "type": "array",
+      "description": "Arrows with the change from one data point to another, and lines at a mean, a median or a target. Every number that follows from the data is calculated.",
+      "items": { "oneOf": [{
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "from", "to"],
+        "properties": {
+          "kind": { "const": "change" },
+          "from": { "type": "object", "minProperties": 1, "description": "The first data point, by the values of its columns." },
+          "to": { "type": "object", "minProperties": 1, "description": "The second data point, by the values of its columns." },
+          "show": { "enum": ["percent", "absolute", "both", "annualGrowth"], "default": "percent" },
+          "form": { "enum": ["angled", "straight"], "default": "angled" },
+          "position": { "enum": ["above", "middle"], "description": "Above the marks, the default, or from middle to middle, the default and only choice between pieces of stacks." }
+        }
+      }, {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "at"],
+        "properties": {
+          "kind": { "const": "valueLine" },
+          "at": { "oneOf": [{ "enum": ["mean", "median"] }, { "type": "number" }], "description": "The mean or the median of the values, or a number such as a target." },
+          "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The name of the line. Its number is written behind it." },
+          "of": { "type": "object", "minProperties": 1, "maxProperties": 1, "description": "One group or series for a mean or median, by the value of its column." }
+        }
+      }] }
+    },
+    "presentation": {
+      "type": "object",
+      "description": "Size, legend, grid and other settings of the drawing.",
+      "properties": {
+        "valueBreak": {
+          "description": "A stretch of the value axis to leave out for an outlier; auto takes the widest gap between the marks. Without it the axis is never cut.",
+          "oneOf": [
+            { "const": "auto" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": { "from": { "type": "number" }, "to": { "type": "number" } }
+            }
+          ]
+        }
+      }
+    },
     "style": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The theme and other modifiers of Swift-Styles." }
   }
 }

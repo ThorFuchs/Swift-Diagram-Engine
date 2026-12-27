@@ -113,7 +113,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
         // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
         // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.9.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.10.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
@@ -121,7 +121,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
-        // The first version with two scales in one chart, which five types of the catalogue's 1.6.0 need.
+        // The first version with two scales, arrows, lines at a value, a break in the axis and waterfalls with parts.
         .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.8.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.4.0"),
     ],

@@ -25,8 +25,8 @@ Only bundled recipes are checked. A recipe of your own may read what it likes.
 
 *Catalogue 1.5.0* means the released packages. *Next candidate* means the catalogue at
 [`e74cd78`](https://github.com/ThorFuchs/Swift-Diagram-Catalog/commit/e74cd78) with pull requests
-#101, #102, #104 and #105. #101 has been taken back since (#111) and returns
-with Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
+#101, #102, #104 and #105. #101 was taken back in #111
+and is back since Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
 document that uses it gets a finding all the same.
 
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
@@ -37,14 +37,14 @@ document that uses it gets a finding all the same.
 | `role-structured/argument/argument-steps` | `context/currentStep`, `targetStep`, `turnStep`, `data/*/details` | composition-graphics | — | refused |
 | `role-structured/argument/strategy-house` | `data/*/details`, `parameters/arrangement` | composition-graphics | — | refused |
 | `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | no route | refused |
-| `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | refused | drawn (#101) |
+| `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | drawn | drawn (#101) |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | plot | refused | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | mermaid, graphviz | — | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | graph-graphics | — | refused |
-| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | chart-graphics | — | drawn (#101) |
-| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
-| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | chart-graphics | — | drawn (#101) |
-| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
+| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | chart-graphics | drawn | drawn (#101) |
+| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | vega-lite, echarts, plot | refused (`additionNotDrawn`) | refused (`additionNotDrawn`) |
+| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | chart-graphics | drawn | drawn (#101) |
+| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | vega-lite, echarts, plot | refused (`additionNotDrawn`) | refused (`additionNotDrawn`) |
 | `keyed-measures/bar/grouped-column` | `presentation.dataTable`, with and without `total` | chart-graphics | — | drawn (#102) |
 | `keyed-measures/bar/grouped-column` | `presentation.dataTable`, with and without `total` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
 | `indexed-series/timeline/ordered-event-timeline` | `data/*/section` | chart-graphics | noted | noted |
