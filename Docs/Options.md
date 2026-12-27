@@ -29,8 +29,8 @@ Only bundled recipes are checked. A recipe of your own may read what it likes.
 and is back since Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
 document that uses it gets a finding all the same.
 
-Version 0.13.0 takes catalogue 1.6.0 without #102 and #104. It refuses the `icon` options, and `dataTable` with
-"is not a setting of this diagram type". For everything else the column *Next candidate* holds.
+Version 0.13.0 takes catalogue 1.6.0 with #101 and #102, and without #104: it refuses the `icon` options. For
+everything else the column *Next candidate* holds.
 
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|
