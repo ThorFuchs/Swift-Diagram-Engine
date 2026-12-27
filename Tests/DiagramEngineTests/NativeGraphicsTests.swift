@@ -631,7 +631,7 @@ struct NativeGraphicsTests {
     @Test(arguments: ["columns", "names"])
     func aTableWithoutRoomIsAnErrorThatNamesASize(marks: String) async throws {
         let names = marks == "columns" ? (1...30).map { "Tag \($0)" } : ["Donaudampfschifffahrtsgesellschaft", "Mecklenburg-Vorpommern", "Nord", "Süd", "West", "Ost"]
-        let data = names.enumerated().map { #"{"category": "\($1)", "value": \(1000 + $0)}"# }.joined(separator: ", ")
+        let data = names.enumerated().map { #"{"category": "\#($1)", "value": \#(1000 + $0)}"# }.joined(separator: ", ")
         let order = names.map { "\"\($0)\"" }.joined(separator: ", ")
         let source = """
         {"selector": "keyed-measures/bar/vertical-category-column", "data": [\(data)], "context": {"unit": "h", "categoryOrder": [\(order)]},
