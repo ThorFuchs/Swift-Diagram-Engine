@@ -11,7 +11,7 @@ import profile_coverage as tool
 import test_profile_coverage
 
 jsonschema.Draft202012Validator.check_schema(tool.read(tool.SCHEMA))
-found = tool.problems(tool.read(tool.ROOT / "schema/examples/profile-coverage-1.json"))
+found = tool.problems(tool.read(tool.ROOT / "schema/examples/profile-coverage-2.json"))
 for problem in found:
     print(problem, file=sys.stderr)
 result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(test_profile_coverage))

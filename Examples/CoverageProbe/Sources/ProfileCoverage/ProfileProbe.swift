@@ -25,6 +25,8 @@ public final class ProfileProbe {
     let runtime: DiagramRuntime
     let catalogue: DiagramCatalogue
     let options: [String: [OptionFixture]]
+    /// The words that the example of a type has to show.
+    let exampleShows: [String: [String]]
     /// Source digests of the examples, to tell whether an option changed anything.
     private var plain: [String: String] = [:]
 
@@ -38,10 +40,18 @@ public final class ProfileProbe {
         self.runtime = runtime
         self.catalogue = catalogue
         options = Dictionary(grouping: fixtures.fixtures, by: \.type)
+        exampleShows = Dictionary(fixtures.controls.compactMap { control in control.exampleShows.map { (control.type, $0) } }, uniquingKeysWith: +)
         var seen: Set<Case> = []
         for fixture in fixtures.fixtures {
             guard catalogue.types.contains(where: { $0.description == fixture.type }) else { throw FixtureError("\(fixture.id): the catalogue has no type \(fixture.type)") }
             guard seen.insert(Case(type: fixture.type, engine: "", fixture: fixture.id)).inserted else { throw FixtureError("\(fixture.type) has \(fixture.id) twice") }
+            // Values are never declared additive without a reason.
+            guard fixture.set[OptionFixture.additive] != .bool(true) || fixture.basis?.isEmpty == false else { throw FixtureError("\(fixture.id) of \(fixture.type) adds up without a basis") }
+        }
+        for control in fixtures.controls {
+            for member in control.cases where member.fixture != Fixture.example && !seen.contains(Case(type: control.type, engine: "", fixture: member.fixture)) {
+                throw FixtureError("\(control.id) has no case \(member.fixture)")
+            }
         }
     }
 
@@ -103,10 +113,12 @@ public final class ProfileProbe {
             found.contract = Step(.unsupported, "unknownSelector", "This version doesn't have the type.")
             return stop(after: "contract")
         }
-        let fixture: Fixture
+        var fixture: Fixture
         do {
             switch test.fixture {
-            case Fixture.example: fixture = try .example(specimen)
+            case Fixture.example:
+                fixture = try .example(specimen)
+                fixture.shows = exampleShows[test.type] ?? []
             case Fixture.computation:
                 guard let type = DiagramType(test.type), let computation = catalogue.computations[type] else { throw FixtureError("\(test.type) has no computation") }
                 fixture = try .computation(computation)
@@ -139,7 +151,8 @@ public final class ProfileProbe {
         do {
             resolved = try projector.resolve(document)
             found.unresolvedInputs = resolved.unused.map { Note(code: $0.rule, path: $0.path, message: $0.message) }
-            found.contract = check(resolved.input, specimen: specimen)
+            found.additive = resolved.input.qualifications.additive
+            (found.contract, found.violations) = check(resolved.input, specimen: specimen)
         } catch {
             found.contract = Self.step(error)
         }
@@ -217,7 +230,8 @@ public final class ProfileProbe {
                 return found
             }
             found.backendVersion = artwork.engineVersion
-            let check = DrawingCheck(labels: Self.labels(input, specimen: specimen), shows: fixture.shows, isOutlined: Self.outlined.contains(language.id))
+            let check = DrawingCheck(labels: Self.labels(input, specimen: specimen), shows: fixture.shows, hides: fixture.hides,
+                                     isNamed: !found.omittedOptions.isEmpty, isOutlined: Self.outlined.contains(language.id))
             found.outputs = outputs(Step(.passed)).map { $0.step.state == .passed ? check.output($0.format, of: artwork) : $0 }
         } catch let error as DiagramRenderError {
             let step = switch error.failure {
@@ -238,13 +252,16 @@ public final class ProfileProbe {
     /// nested diagrams doesn't have that part, and it is the same engine all the same.
     static func release(_ version: String) -> Substring { version.prefix { $0 != "+" } }
 
-    private func check(_ input: ExactProjectionInput, specimen: Specimen) -> Step {
+    private func check(_ input: ExactProjectionInput, specimen: Specimen) -> (Step, [Note]) {
         func lowered(_ value: JSON?, _ name: String) -> JSONValue? { value.map { ExactPayload.lower($0, at: name).value } }
         let data = lowered(input.data, "data") ?? .null, context = lowered(input.context, "context"), parameters = lowered(input.parameters, "parameters")
         let schema = projector.catalog.validate(data: data, context: context, parameters: parameters, for: specimen)
-        guard schema.isEmpty else { return Step(.refused, "invalidPayload", schema.map(\.description).joined(separator: " ")) }
+        guard schema.isEmpty else {
+            return (Step(.refused, "invalidPayload", schema.map(\.description).joined(separator: " ")), schema.map { Note(code: "schema", path: $0.path, message: $0.message) })
+        }
         let rules = projector.catalog.checkSemantics(data: data, context: context, parameters: parameters, qualifications: input.qualifications, for: specimen).violations
-        return rules.isEmpty ? Step(.passed) : Step(.refused, "semanticViolations", rules.map(\.description).joined(separator: " "))
+        guard !rules.isEmpty else { return (Step(.passed), []) }
+        return (Step(.refused, "semanticViolations", rules.map(\.description).joined(separator: " ")), rules.map { Note(code: $0.kind.rawValue, path: $0.path, message: $0.message) })
     }
 
     private func plainDigest(_ specimen: Specimen, engine: String) async -> String? {

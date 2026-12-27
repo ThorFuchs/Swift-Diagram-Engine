@@ -25,6 +25,10 @@ struct DrawingCheck {
     var labels: [String]
     /// Words that the drawing has to have, because an option adds them.
     var shows: [String]
+    /// Words that it can't have.
+    var hides: [String] = []
+    /// Whether the projection has named the option as left out, so that its words may be missing.
+    var isNamed = false
     /// Whether the engine draws glyphs as shapes, so that its files have no words to look for.
     var isOutlined: Bool
 
@@ -46,10 +50,13 @@ struct DrawingCheck {
         func plain(_ text: String) -> String {
             text.precomposedStringWithCompatibilityMapping.lowercased().filter { $0.isLetter || $0.isNumber }
         }
-        let drawn = plain(text), lost = shows.filter { !drawn.contains(plain($0)) }
+        let drawn = plain(text), lost = shows.filter { !drawn.contains(plain($0)) }, stale = hides.filter { drawn.contains(plain($0)) }
+        if !shows.isEmpty { (output.wordsExpected, output.wordsFound) = (shows.count, shows.count - lost.count) }
         output.labelsExpected = labels.count
         output.labelsFound = labels.filter { drawn.contains(plain($0)) }.count
-        if !lost.isEmpty {
+        if !stale.isEmpty {
+            output.step = Step(.failed, "staleValue", "The drawing still has: \(stale.joined(separator: ", "))")
+        } else if !lost.isEmpty, !isNamed {
             output.step = Step(.failed, "optionNotVisible", "The drawing doesn't have: \(lost.joined(separator: ", "))")
         } else if !labels.isEmpty, output.labelsFound == 0 {
             output.step = Step(.unknown, "noLabelFound", "None of these is in the drawing's text: \(labels.joined(separator: ", "))")
@@ -72,6 +79,7 @@ struct DrawingCheck {
             return output
         }
         (output.width, output.height, output.elements) = (artwork.width, artwork.height, reader.elements)
+        if !reader.layers.isEmpty { output.layers = reader.layers }
         if let place = reader.invalidNumber {
             output.step = Step(.failed, "invalidNumber", place)
         } else if reader.elements < 2 {
@@ -175,6 +183,9 @@ private final class SVGReader: NSObject, XMLParserDelegate {
     var isSVG = false, elements = 0, text = "", invalidNumber: String?, size: (width: Double, height: Double)?
     /// Not every platform's parser reports a file that ends too early.
     var isClosed: Bool { depth == 0 }
+    var layers: [String: Int] = [:]
+    /// The layers around the current element, with the depth at which each begins.
+    private var open: [(name: String, depth: Int)] = []
     private var depth = 0, definitions = 0, silent = 0
 
     func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes: [String: String] = [:]) {
@@ -185,9 +196,16 @@ private final class SVGReader: NSObject, XMLParserDelegate {
             if box.count == 4, box[2] > 0, box[3] > 0 { size = (box[2], box[3]) }
         }
         depth += 1
+        if let layer = attributes["data-layer"] {
+            open.append((layer, depth))
+            layers[layer, default: 0] += 0
+        }
         if ["defs", "clipPath", "mask", "symbol", "marker", "pattern"].contains(name) { definitions += 1 }
         if ["style", "title", "desc", "metadata", "script"].contains(name) { silent += 1 }
-        if definitions == 0, Self.shapes.contains(name) { elements += 1 }
+        if definitions == 0, Self.shapes.contains(name) {
+            elements += 1
+            if let layer = open.last { layers[layer.name, default: 0] += 1 }
+        }
         for (key, value) in attributes where invalidNumber == nil && Self.numbers.contains(key) {
             if ["NaN", "undefined", "Infinity", "null"].contains(where: value.contains) { invalidNumber = "\(name) has \(key)=\"\(value.prefix(80))\"" }
         }
@@ -195,6 +213,7 @@ private final class SVGReader: NSObject, XMLParserDelegate {
 
     func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) {
         let name = name.split(separator: ":").last.map(String.init) ?? name
+        if open.last?.depth == depth { open.removeLast() }
         depth -= 1
         if ["defs", "clipPath", "mask", "symbol", "marker", "pattern"].contains(name) { definitions -= 1 }
         if ["style", "title", "desc", "metadata", "script"].contains(name) { silent -= 1 }

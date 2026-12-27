@@ -115,7 +115,7 @@ private let shared = Result { try Projector.bundled() }
         "mindmap": ["mermaid", "plantuml"],
         "network-topology": ["plantuml"],
         "object-instance": ["plantuml"],
-        "ordered-event-timeline": ["chart-graphics", "mermaid"],
+        "ordered-event-timeline": ["mermaid"],
         "packed-containment": ["graphviz"],
         "packet-layout": ["mermaid", "plantuml"],
         "radial-network": ["graphviz"],

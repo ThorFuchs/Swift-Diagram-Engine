@@ -12,7 +12,7 @@
 
 `run` builds Examples/CoverageProbe against this checkout, or against another one with `--engine`. `export` joins
 what the generated resources promise with what the probe saw. Nothing after the build needs a network. The
-format is schema/profile-coverage-1.schema.json, and Docs/ProfileCoverage.md says what the words mean.
+format is schema/profile-coverage-2.schema.json, and Docs/ProfileCoverage.md says what the words mean.
 """
 from __future__ import annotations
 
@@ -32,14 +32,17 @@ from pathlib import Path
 from record_options import members
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "schema/profile-coverage-1.schema.json"
+SCHEMA = ROOT / "schema/profile-coverage-2.schema.json"
 FIXTURES = ROOT / "tools/coverage/fixtures.json"
 PROBE = ROOT / "Examples/CoverageProbe"
-VERSION = 1
+VERSION = 2
 FORMATS = ("pdf", "png", "svg")
 PLATFORMS = ("iOS", "linux", "macOS", "visionOS")
 STEPS = ("contract", "preparation", "selection", "projection", "backend", "output")
 DONE = ("passed", "notNeeded")
+ADDITIVE = "/projection/additive"
+# The cases that a group needs to say something, by the kind of its input.
+ROLES = {"qualifications.additive": {"original", "positive", "negative"}, None: {"without", "with", "changed"}}
 RESULTS = ("proven", "failed", "unknown", "refused", "unsupported", "blocked", "notRun")
 
 
@@ -134,12 +137,40 @@ class Inventory:
         self.catalogue_version = (catalogue / "VERSION").read_text(encoding="utf-8").strip()
 
         self.fixtures = collections.defaultdict(list)
-        listed = read(FIXTURES)["fixtures"]
+        file = read(FIXTURES)
+        listed = file["fixtures"]
         unique([(f["type"], f["id"]) for f in listed], "fixtures")
         for fixture in listed:
             if fixture["type"] not in known or fixture["id"] in ("example", "computation"):
                 raise CoverageError(f"fixture {fixture['id']} of {fixture['type']}: unknown type or reserved name")
             self.fixtures[fixture["type"]].append(fixture["id"])
+        self.details = {(f["type"], f["id"]): f for f in listed}
+        self.controls = self.groups(file.get("controls", []))
+
+    def groups(self, listed: list[dict]) -> list[dict]:
+        """The groups of test cases that differ in one fact or member, each complete and with its reasons."""
+        unique([c["id"] for c in listed], "control groups")
+        unique([(c["type"], case["fixture"]) for c in listed for case in c["cases"]], "cases in control groups")
+        unjustified = [f"{key[1]} of {key[0]}" for key, f in self.details.items() if f.get("set", {}).get(ADDITIVE) is True and not f.get("basis")]
+        if unjustified:
+            raise CoverageError(f"values are declared additive without a basis: {', '.join(unjustified[:5])}")
+        found = []
+        for control in sorted(listed, key=lambda c: c["id"]):
+            stale = [c["fixture"] for c in control["cases"] if c["fixture"] != "example" and (control["type"], c["fixture"]) not in self.details]
+            if stale:
+                raise CoverageError(f"{control['id']} names cases that don't exist: {', '.join(stale)}")
+            missing = ROLES.get(control["input"], ROLES[None]) - {c["role"] for c in control["cases"]}
+            if missing:
+                raise CoverageError(f"{control['id']} has no case for {', '.join(sorted(missing))}")
+            found.append({**{key: control[key] for key in ("id", "type", "input", "judgement")},
+                          "cases": [{**case, **self.statement(control["type"], case["fixture"]),
+                                     "ownData": "/source/rows" in self.details.get((control["type"], case["fixture"]), {}).get("set", {})} for case in control["cases"]]})
+        return found
+
+    def statement(self, selector: str, fixture: str) -> dict:
+        """What a case says about adding its values up, and why."""
+        case = self.details.get((selector, fixture), {})
+        return {"additive": case.get("set", {}).get(ADDITIVE), "basis": case.get("basis")}
 
     def undrawn(self, selector: str, engine: str) -> list[dict]:
         """What the projector refuses or names for this route: `OptionIndex.missing` in Swift."""
@@ -204,7 +235,7 @@ def load_observations(paths: list[Path]) -> dict[str, dict]:
         if len(lines) < 2 or lines[0].get("record") != "build" or lines[1].get("record") != "run":
             raise CoverageError(f"{name}: no build and run at the start")
         build, header, rest = lines[0], lines[1], lines[2:]
-        if header["format"] != 1:
+        if header["format"] != 2:
             raise CoverageError(f"{name}: format {header['format']}")
         run = runs.setdefault(header["platform"], {"build": build, "header": header, "cases": {}, "parts": []})
         if run["build"] != build:
@@ -227,22 +258,27 @@ def load_observations(paths: list[Path]) -> dict[str, dict]:
 
 
 def pack(paths: list[Path]) -> bytes:
-    """The parts of a run in one small file to keep. The digests of the artwork go: they differ from run to run and hardly compress."""
+    """The parts of a run in one small file to keep. The digests of the artwork go, because they hardly compress. Those of the
+    control groups stay: the export compares their drawings."""
+    kept = {(c["type"], case["fixture"]) for c in read(FIXTURES).get("controls", []) for case in c["cases"]}
     lines = []
     for _, part in (part for path in sorted(paths) for part in written(path)):
         for record in part:
             for output in record.get("outputs", []):
-                output.pop("digest", None)
+                # Two PDFs of one drawing differ, so theirs compare nothing.
+                if output["format"] == "pdf" or (record["type"], record["fixture"]) not in kept:
+                    output.pop("digest", None)
             lines.append(json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
     return lzma.compress("".join(lines).encode(), preset=9 | lzma.PRESET_EXTREME)
 
 
 # MARK: Export
 
-def step_row(selector, engine, declaration, fixture, platform, fmt) -> dict:
+def step_row(selector, engine, declaration, fixture, platform, fmt, control=None, statement=None) -> dict:
     return {"type": selector, "requestedEngine": engine, "usedEngine": None, "format": fmt, "platform": platform, "fixture": fixture,
+            "control": control, "qualifications": statement or {"additive": None, "basis": None},
             "declaration": declaration, "steps": dict.fromkeys(STEPS, "notRun"), "result": "notRun", "stoppedAt": None, "code": None,
-            "message": None, "suitability": None, "backendVersion": None, "unresolvedInputs": [], "defaults": [], "omittedOptions": [],
+            "message": None, "suitability": None, "backendVersion": None, "violations": [], "unresolvedInputs": [], "defaults": [], "omittedOptions": [],
             "drawing": None, "evidence": None}
 
 
@@ -271,19 +307,67 @@ def observed_row(row: dict, seen: dict) -> dict:
     row["usedEngine"] = seen.get("usedEngine")
     row["suitability"] = seen.get("suitability")
     row["backendVersion"] = seen.get("backendVersion")
+    if row["fixture"] == "computation" and seen.get("additive") is not None:
+        # The case says nothing itself. What was computed how decides it.
+        row["qualifications"] = {"additive": seen["additive"], "basis": "The preparation derived it from its operations."}
+    elif seen["contract"]["state"] in ("passed", "refused") and seen.get("additive") != row["qualifications"]["additive"]:
+        raise CoverageError(f"{row['type']} on {row['requestedEngine']}, {row['fixture']}: ran with additive {seen.get('additive')}, the case says {row['qualifications']['additive']}")
+    row["violations"] = seen["violations"]
     row["unresolvedInputs"], row["defaults"], row["omittedOptions"] = seen["unresolvedInputs"], sorted(seen["defaults"]), seen["omittedOptions"]
     stopped = next((name for name in STEPS if row["steps"][name] not in DONE), None)
     if stopped:
         row.update(result=row["steps"][stopped], stoppedAt=stopped, code=steps[stopped].get("code"), message=steps[stopped].get("message"))
     else:
         row["result"] = "proven"
-    drawing = {key: output[key] for key in ("width", "height", "pages", "elements", "text", "labelsExpected", "labelsFound") if output.get(key) is not None}
+    drawing = {key: output[key] for key in ("width", "height", "pages", "elements", "text", "labelsExpected", "labelsFound", "wordsExpected", "wordsFound", "layers")
+               if output.get(key) is not None}
     row["drawing"] = drawing or None
     row["evidence"] = {"fixtureDigest": seen.get("fixtureDigest"), "sourceDigest": seen.get("sourceDigest"), "run": row["platform"]}
     # A drawing of another engine never counts for the one that was asked for.
     if row["result"] == "proven" and (row["usedEngine"] != row["requestedEngine"] or row["declaration"] != "recipe"):
         raise CoverageError(f"{row['type']} on {row['requestedEngine']}: proven by {row['usedEngine']} ({row['declaration']})")
     return row
+
+
+def changed(runs: dict[str, dict], one: tuple, other: tuple, platform: str) -> dict:
+    """Whether two cases of a group have another source and another drawing. None where one of them has none."""
+    cases = runs[platform]["cases"]
+    first, second = cases.get(one), cases.get(other)
+    def differ(a, b):
+        return None if a is None or b is None else a != b
+    def drawing(case, fmt):
+        return next((o.get("digest") for o in (case or {}).get("outputs", []) if o["format"] == fmt and o["step"]["state"] in ("passed", "unknown")), None)
+    return {"source": differ((first or {}).get("sourceDigest"), (second or {}).get("sourceDigest")),
+            **{fmt: differ(drawing(first, fmt), drawing(second, fmt)) for fmt in ("png", "svg")}}
+
+
+def control_results(inventory: Inventory, runs: dict[str, dict], rows: list[dict]) -> list[dict]:
+    """Each group with what came of its cases on each engine and platform that ran."""
+    table = collections.defaultdict(list)
+    for row in rows:
+        if row["control"] and row["evidence"]:
+            table[(row["type"], row["requestedEngine"], row["platform"], row["fixture"])].append(row)
+    found = []
+    for control in inventory.controls:
+        engines = [r["engine"] for r in inventory.routes.get(control["type"], []) if r["declaration"] == "recipe"]
+        routes = []
+        for engine in engines:
+            for platform in sorted(runs):
+                outcomes = []
+                for case in control["cases"]:
+                    own = table.get((control["type"], engine, platform, case["fixture"]))
+                    if not own:
+                        continue
+                    outcomes.append({"fixture": case["fixture"], "role": case["role"], "suitability": own[0]["suitability"],
+                                     "results": {row["format"]: row["result"] for row in own}, "stoppedAt": own[0]["stoppedAt"], "code": own[0]["code"],
+                                     "missingFacts": sorted({n["path"] for n in own[0]["unresolvedInputs"]}),
+                                     "brokenRules": sorted({n["path"] for n in own[0]["violations"]}),
+                                     "omittedFields": [{"path": o["path"], "effect": o["effect"]} for o in own[0]["omittedOptions"]]})
+                changes = [{"from": "example", "to": case["fixture"], **changed(runs, (control["type"], engine, "example"), (control["type"], engine, case["fixture"]), platform)}
+                           for case in control["cases"] if case["fixture"] != "example"]
+                routes.append({"engine": engine, "platform": platform, "outcomes": outcomes, "changes": changes})
+        found.append({**control, "routes": routes})
+    return found
 
 
 def export(inventory: Inventory, runs: dict[str, dict], engine_revision: dict, catalogue_revision: str | None) -> tuple[dict, dict]:
@@ -316,13 +400,14 @@ def export(inventory: Inventory, runs: dict[str, dict], engine_revision: dict, c
                 raise CoverageError(f"{backend['engine']} declares something else on {platform}")
 
     declarations = {(selector, route["engine"]): route["declaration"] for selector, routes in inventory.routes.items() for route in routes}
+    groups = {(c["type"], case["fixture"]): {"id": c["id"], "role": case["role"]} for c in inventory.controls for case in c["cases"]}
     rows, artwork = [], []
     for case in sorted(cases):
         selector, engine, fixture = case
         for platform in PLATFORMS:
             seen = runs.get(platform, {}).get("cases", {}).get(case)
             for fmt in FORMATS:
-                row = step_row(selector, engine, declarations[case[:2]], fixture, platform, fmt)
+                row = step_row(selector, engine, declarations[case[:2]], fixture, platform, fmt, groups.get((selector, fixture)), inventory.statement(selector, fixture))
                 rows.append(observed_row(row, seen) if seen else expected_row(row, backends.get(engine)))
                 output = next((o for o in seen["outputs"] if o["format"] == fmt), {}) if seen else {}
                 if output.get("digest"):
@@ -362,6 +447,7 @@ def export(inventory: Inventory, runs: dict[str, dict], engine_revision: dict, c
         "engines": [{"id": name, "name": inventory.names_of_engines.get(name, name), **backend} for name, backend in sorted(backends.items())],
         "outsideCatalogue": inventory.outside,
         "summary": summary(profiles, rows, sorted(runs)),
+        "controls": control_results(inventory, runs, rows),
         "profiles": profiles, "rows": rows,
     }
     volatile = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -389,7 +475,7 @@ def summary(profiles: list[dict], rows: list[dict], platforms: list[str]) -> dic
     }
 
 
-def dump(value: dict, lists: tuple[str, ...] = ("profiles", "rows")) -> str:
+def dump(value: dict, lists: tuple[str, ...] = ("controls", "profiles", "rows")) -> str:
     """JSON with one profile or row on each line, so that a diff shows which one changed."""
     def line(item) -> str:
         return json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -454,6 +540,7 @@ def problems(data: dict, require: list[str] = ()) -> list[str]:
             found.append(f"{name}: drawn by {row['usedEngine']}")
         if row["steps"]["projection"] == "passed" and any(option["effect"] == "refused" for option in row["omittedOptions"]):
             found.append(f"{name}: projected although an option is refused")
+    found += control_problems(data, declared, platforms)
     for platform in require:
         run = next((run for run in data["runs"] if run["platform"] == platform), None)
         if run is None:
@@ -461,6 +548,44 @@ def problems(data: dict, require: list[str] = ()) -> list[str]:
         elif run["cases"] != run["expectedCases"]:
             found.append(f"{platform}: {run['cases']} of {run['expectedCases']} cases observed")
     return found
+
+
+def control_problems(data: dict, declared: dict, platforms: set[str]) -> list[str]:
+    """Groups that miss a case, name one that is gone, or contradict what their facts say."""
+    found, ids = [], [c["id"] for c in data["controls"]]
+    if ids != sorted(set(ids)):
+        found.append("control groups are not sorted, or one is there twice")
+    listed = {(c["type"], case["fixture"]): (c, case) for c in data["controls"] for case in c["cases"]}
+    seen = collections.defaultdict(set)
+    for row in data["rows"]:
+        name = " ".join(row[k] for k in ("type", "requestedEngine", "fixture", "platform", "format"))
+        control, case = listed.get((row["type"], row["fixture"]), (None, None))
+        if row["control"] != (control and {"id": control["id"], "role": case["role"]}):
+            found.append(f"{name}: belongs to {row['control'] and row['control']['id']}, the groups say {control and control['id']}")
+        additive = row["qualifications"]["additive"]
+        if additive is True and not row["qualifications"]["basis"]:
+            found.append(f"{name}: declared additive without a basis")
+        if control is None:
+            continue
+        if row["qualifications"] != {key: case[key] for key in ("additive", "basis")}:
+            found.append(f"{name}: other qualifications than its group")
+        seen[(row["type"], row["fixture"])].add(row["requestedEngine"])
+        if not row["evidence"] or control["input"] != "qualifications.additive" or row["declaration"] != "recipe":
+            continue
+        open_facts, broken = ([n["path"] for n in row[key]] for key in ("unresolvedInputs", "violations"))
+        if additive is None and (control["input"] not in open_facts or row["suitability"] != "needsInformation"):
+            found.append(f"{name}: nobody asks for {control['input']}")
+        if additive is True and control["input"] in open_facts + broken:
+            found.append(f"{name}: still asks for {control['input']}")
+        if additive is False and (row["result"] == "proven" or control["input"] not in broken):
+            found.append(f"{name}: goes on although the values are declared not to be additive")
+    for (selector, fixture), (control, _) in listed.items():
+        engines = {engine for (key, engine), route in declared.items() if key == selector and route["declaration"] == "recipe"}
+        if missing := engines - seen[(selector, fixture)]:
+            found.append(f"{control['id']}: no rows of {fixture} on {', '.join(sorted(missing))}")
+        if {(r["engine"], r["platform"]) for r in control["routes"]} != {(e, p) for e in engines for p in platforms}:
+            found.append(f"{control['id']}: its routes are not those of the profile")
+    return sorted(set(found))
 
 
 # MARK: Extract
@@ -474,7 +599,8 @@ def extract(data: dict, types: list[str]) -> dict:
     cases = {(r["type"], r["requestedEngine"], r["fixture"]) for r in rows}
     seen = {(r["type"], r["requestedEngine"], r["fixture"], r["platform"]) for r in rows if r["evidence"]}
     runs = [{**run, "cases": sum(key[3] == run["platform"] for key in seen), "expectedCases": len(cases)} for run in data["runs"]]
-    return {**data, "runs": runs, "summary": summary(profiles, rows, [run["platform"] for run in runs]), "profiles": profiles, "rows": rows}
+    controls = [c for c in data["controls"] if c["type"] in types]
+    return {**data, "runs": runs, "controls": controls, "summary": summary(profiles, rows, [run["platform"] for run in runs]), "profiles": profiles, "rows": rows}
 
 
 # MARK: Compare
@@ -515,6 +641,7 @@ def compare(base: dict, head: dict) -> dict:
                 "before": dict(zip(("result", "stoppedAt", "code"), one)), "after": dict(zip(("result", "stoppedAt", "code"), other))})
         if old["evidence"]["sourceDigest"] and new["evidence"]["sourceDigest"] and old["evidence"]["sourceDigest"] != new["evidence"]["sourceDigest"]:
             sources.add(key[:3])
+    controls = control_changes(old_rows, new_rows, base["engine"]["revision"], head["engine"]["revision"])
     def packages(data: dict) -> dict:
         return {r["platform"]: {p["identity"]: f"{p['version'] or 'revision'} {p['revision'][:8]}" for p in r["packages"]} for r in data["runs"]}
     old_packages, new_packages = packages(base), packages(head)
@@ -530,11 +657,32 @@ def compare(base: dict, head: dict) -> dict:
                          "byEngine": dict(sorted(collections.Counter(e for t in first for e in recipes(after[t])).items()))},
         "existingTypes": {"count": len(existing), "recipesAdded": added, "recipesRemoved": removed, "options": options,
                           "sources": [dict(zip(("type", "engine", "fixture"), key)) for key in sorted(sources)]},
-        "results": results, "noLongerProven": lost,
+        "results": results, "noLongerProven": lost, "controls": controls,
         "packages": {platform: {name: {"base": old_packages[platform].get(name), "head": new_packages[platform].get(name)}
                                 for name in sorted(old_packages[platform].keys() | new_packages[platform].keys())
                                 if old_packages[platform].get(name) != new_packages[platform].get(name)} for platform in sorted(platforms)},
     }
+
+
+def control_changes(old_rows: dict, new_rows: dict, old_build: str | None, new_build: str | None) -> list[dict]:
+    """Every case of a control group before and after, also where nothing changed."""
+    def end(row: dict | None, build: str | None) -> dict | None:
+        if row is None or not row["evidence"]:
+            return None
+        return {"build": build, "backendVersion": row["backendVersion"], "result": row["result"], "stoppedAt": row["stoppedAt"], "code": row["code"],
+                "suitability": row["suitability"], "missingFacts": sorted({n["path"] for n in row["unresolvedInputs"]}),
+                "brokenRules": sorted({n["path"] for n in row["violations"]}), "omittedFields": [{"path": o["path"], "effect": o["effect"], "message": o["message"]} for o in row["omittedOptions"]],
+                "wordsFound": (row["drawing"] or {}).get("wordsFound"), "layers": (row["drawing"] or {}).get("layers"), "sourceDigest": row["evidence"]["sourceDigest"]}
+    found = []
+    for key in sorted(old_rows.keys() | new_rows.keys()):
+        row = new_rows.get(key) or old_rows[key]
+        before, after = end(old_rows.get(key), old_build), end(new_rows.get(key), new_build)
+        if not row["control"] or not (before or after):
+            continue
+        what = ("result", "stoppedAt", "code", "suitability", "missingFacts", "brokenRules", "omittedFields", "wordsFound", "layers", "sourceDigest")
+        found.append({"control": row["control"], **dict(zip(("type", "engine", "fixture", "platform", "format"), key)), "qualifications": row["qualifications"],
+                      "changed": [name for name in what if before and after and before[name] != after[name]], "before": before, "after": after})
+    return found
 
 
 # MARK: For people
@@ -557,6 +705,7 @@ def page(data: dict) -> str:
                      + " | ".join(str(part["results"].get(name, 0)) for name in RESULTS) + " |")
     without = [p["type"] for p in data["profiles"] if p["route"] != "recipe"]
     lines += ["", f"## Types without a recipe ({len(without)})", ""] + [f"- `{t}`" for t in without]
+    lines += control_lines(data["controls"])
     ran = {r["platform"] for r in data["runs"]}
     for title, names in (("Failed or unknown", ("failed", "unknown")), ("Refused or blocked", ("refused", "blocked"))):
         found = collections.defaultdict(list)
@@ -568,6 +717,32 @@ def page(data: dict) -> str:
             lines += ["| Type | Engine | Fixture | Step | Reason | Where |", "| --- " * 6 + "|"]
             lines += [f"| `{key[0]}` | {key[1]} | {key[2]} | {key[3]} | {key[4]} | {', '.join(where)} |" for key, where in sorted(found.items())]
     return "\n".join(lines) + "\n"
+
+
+def results_of(results: dict) -> str:
+    """The formats by result, such as "proven: pdf, png; unsupported: svg"."""
+    grouped = collections.defaultdict(list)
+    for fmt, result in sorted(results.items()):
+        grouped[result].append(fmt)
+    return "; ".join(f"{result}: {', '.join(formats)}" for result, formats in grouped.items())
+
+
+def control_lines(controls: list[dict]) -> list[str]:
+    lines = ["", f"## Control groups ({len(controls)})", ""]
+    lines += ["The cases of a group differ in one fact or one member. *Changes* compares the drawing with the one of the example: PNG and SVG, or the source where nothing is drawn.", "",
+              "| Group | Engine | Platform | Case | Result | Missing facts and broken rules | Omitted fields | Changes |", "| --- " * 8 + "|"] if controls else ["None."]
+    for control in controls:
+        for route in control["routes"]:
+            changes = {c["to"]: c for c in route["changes"]}
+            for one in route["outcomes"]:
+                change = changes.get(one["fixture"], {})
+                seen = [f"{name} {'other' if change[name] else 'same'}" for name in ("png", "svg") if change.get(name) is not None]
+                if not seen and change.get("source") is not None:
+                    seen = [f"source {'other' if change['source'] else 'same'}"]
+                lines.append(f"| {control['id']} | {route['engine']} | {route['platform']} | {one['role']} (`{one['fixture']}`) | {results_of(one['results'])} | "
+                             f"{', '.join(f'`{p}`' for p in one['missingFacts'] + one['brokenRules']) or '-'} | "
+                             f"{', '.join(f'`{o['path']}` {o['effect']}' for o in one['omittedFields']) or '-'} | {', '.join(seen) or '-'} |")
+    return lines
 
 
 def delta_page(delta: dict) -> str:
@@ -597,6 +772,21 @@ def delta_page(delta: dict) -> str:
         def say(end: dict) -> str:
             return end["result"] + (f" at {end['stoppedAt']} ({end['code']})" if end["stoppedAt"] else "")
         grouped[(r["type"], r["engine"], r["fixture"], r["platform"], say(r["before"]), say(r["after"]))].append(r["format"])
+    groups = collections.defaultdict(list)
+    for c in delta["controls"]:
+        if c["changed"] or not (c["before"] and c["after"]):
+            def told(end: dict | None) -> str:
+                if end is None:
+                    return "not observed"
+                fields = [f"missing `{p}`" for p in end["missingFacts"]] + [f"broken `{p}`" for p in end["brokenRules"]] + [f"omits `{o['path']}`" for o in end["omittedFields"]]
+                return end["result"] + (f", {', '.join(fields)}" if fields else "")
+            groups[(c["control"]["id"], c["engine"], f"{c['control']['role']} (`{c['fixture']}`)", c["platform"], told(c["before"]), told(c["after"]), ", ".join(c["changed"]))].append(c["format"])
+    lines += ["", f"## Cases of control groups with a change ({len(groups)}; {len(delta['controls'])} rows compared)", ""]
+    if groups:
+        lines += ["| Group | Engine | Case | Platform | Formats | Before | After | What changed |", "| --- " * 8 + "|"]
+        lines += [f"| {k[0]} | {k[1]} | {k[2]} | {k[3]} | {', '.join(formats)} | {k[4]} | {k[5]} | {k[6]} |" for k, formats in sorted(groups.items())]
+    else:
+        lines.append("None.")
     lines += ["", "## Cases with another result", ""]
     if grouped:
         lines += ["| Type | Engine | Fixture | Platform | Formats | Before | After |", "| --- " * 7 + "|"]

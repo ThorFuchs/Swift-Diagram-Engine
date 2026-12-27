@@ -2,8 +2,8 @@
 
 What was tested of each diagram type, as JSON. One export belongs to one revision of this package and one of
 Swift-Diagram-Catalog. It has an overview of every type, and a row for each combination of type, engine, test
-case, platform and format. The format is [`schema/profile-coverage-1.schema.json`](../schema/profile-coverage-1.schema.json).
-[`schema/examples/profile-coverage-1.json`](../schema/examples/profile-coverage-1.json) has a few types of a real run.
+case, platform and format. The format is [`schema/profile-coverage-2.schema.json`](../schema/profile-coverage-2.schema.json).
+[`schema/examples/profile-coverage-2.json`](../schema/examples/profile-coverage-2.json) has a few types of a real run.
 
 [type-coverage.md](../docs/type-coverage.md) says what the package declares. The coverage says what somebody saw.
 

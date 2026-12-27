@@ -1,7 +1,7 @@
 {%- comment -%}
 geography/geo-vector/geographic-vector-arrows → Swift-Cartography. An arrow starts at its place and points along its bearing
 on this map. The package has no Mercator map. Its longest arrow has 4 to 200 points.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
+The coasts and borders are Natural Earth's. context.outlines comes on top of them as lines without a filled area. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign frame = data | geo_frame -%}
 {%- assign world = frame.wide -%}
@@ -27,10 +27,14 @@ The coasts and borders are Natural Earth's; context.outlines would only repeat t
   "layers": [
     {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
     {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
-    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}{% if context.outlines %},
+    {"id": "outlines", "source": {"kind": "input", "id": "outlines"}, "portrayal": "line", "style": {"stroke": {{ style.labelColor | to_json }}, "strokeWidth": 1.2}, "legend": {"mode": "hidden"}}{% endif %}
   ],
   "labels": {"mode": "off"},
   "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
+  {%- if context.outlines %}
+  "inputs": {"outlines": {{ context.outlines | geo_outlines | to_json }}},
+  {%- endif %}
   "data": {
     "type": "vectorArrows",
     "maximumLength": {{ parameters.vectorScale | times: 32 | at_least: 4 | at_most: 200 }},

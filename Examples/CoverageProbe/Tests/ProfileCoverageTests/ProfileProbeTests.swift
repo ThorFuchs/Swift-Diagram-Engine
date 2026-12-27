@@ -69,6 +69,57 @@ private let key = "keyed-measures/bar/grouped-column", points = "role-structured
         #expect(found.contract.state == .failed && found.contract.code == "fixture")
     }
 
+    // MARK: Control groups
+
+    @Test func aSumNeedsAReason() throws {
+        let sum = OptionFixture(id: "sum", type: key, uses: [], set: [OptionFixture.additive: .bool(true)])
+        #expect(throws: FixtureError.self) { try probe(fixtures: [sum]) }
+        var reasoned = sum
+        reasoned.basis = "Each sale is counted once."
+        _ = try probe(fixtures: [reasoned])
+        let group = Control(id: "a", type: key, input: "qualifications.additive", judgement: "", cases: [.init(fixture: "gone", role: "positive")])
+        #expect(throws: FixtureError.self) { try ProfileProbe(projector: projector.get(), runtime: DiagramRuntime(registry: DiagramRegistry([]), capabilities: []),
+                                                              catalogue: .bundled(), fixtures: FixtureFile(fixtures: [], controls: [group])) }
+    }
+
+    /// Nobody said it, somebody denied it, somebody confirmed it.
+    @Test func eachAnswerAboutTheSumHasItsOwnResult() async throws {
+        let type = "keyed-measures/bar/stacked-absolute-column"
+        let own = try probe(fixtures: [OptionFixture(id: "yes", type: type, uses: [], set: [OptionFixture.additive: .bool(true)], basis: "One supply each."),
+                                       OptionFixture(id: "no", type: type, uses: [], set: [OptionFixture.additive: .bool(false)])])
+        let path = "qualifications.additive"
+        let open = await own.observe(.init(type: type, engine: "vega-lite", fixture: "example"))
+        #expect(open.additive == nil && open.suitability == "needsInformation" && open.projection.state == .passed && open.unresolvedInputs.map(\.path).contains(path))
+        let yes = await own.observe(.init(type: type, engine: "vega-lite", fixture: "yes"))
+        #expect(yes.additive == true && yes.suitability == "suitable" && yes.projection.state == .passed && !yes.unresolvedInputs.map(\.path).contains(path))
+        #expect(yes.sourceDigest == open.sourceDigest)
+        let no = await own.observe(.init(type: type, engine: "vega-lite", fixture: "no"))
+        #expect(no.additive == false && no.contract.state == .refused && no.violations.map(\.path) == [path] && no.violations.first?.code == "notAdditive")
+    }
+
+    @Test func aMemberCanBeLeftOut() async throws {
+        let type = "indexed-series/timeline/ordered-event-timeline"
+        let bare = OptionFixture(id: "bare", type: type, uses: [], set: [:], remove: (0..<6).map { "/source/rows/\($0)/section" })
+        let own = try probe(fixtures: [bare, OptionFixture(id: "gone", type: type, uses: [], set: [:], remove: ["/source/rows/0/no-such-member"])])
+        let without = await own.observe(.init(type: type, engine: "mermaid", fixture: "bare")), with = await own.observe(.init(type: type, engine: "mermaid", fixture: "example"))
+        #expect(without.projection.state == .passed && without.sourceDigest != with.sourceDigest)
+        #expect(await own.observe(.init(type: type, engine: "mermaid", fixture: "gone")).contract.code == "fixture")
+    }
+
+    @Test func wordsAndLayersAreCounted() {
+        let text = #"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><g data-layer="land"><path d="M0 0"/></g><g data-layer="outlines"><path d="M0 0"/><g><path d="M1 1"/></g></g><text>North Harvest</text></svg>"#
+        func read(_ shows: [String], _ hides: [String] = [], isNamed: Bool = false) -> Output {
+            DrawingCheck(labels: ["North"], shows: shows, hides: hides, isNamed: isNamed, isOutlined: false)
+                .svg(DiagramArtwork(language: .vegaLite, pdf: Data(), svg: text, width: 640, height: 360, engineVersion: "1"))
+        }
+        #expect(read([]).layers == ["land": 1, "outlines": 2] && read([]).elements == 4)
+        #expect(read(["Harvest"]).wordsFound == 1 && read(["Harvest"]).step.state == .passed)
+        #expect(read(["Harvest", "Sowing"]).step.code == "optionNotVisible")
+        // What the projection has named as left out may be missing. A value that was replaced may never be there.
+        #expect(read(["Sowing"], isNamed: true).step.state == .passed && read(["Sowing"], isNamed: true).wordsFound == 0)
+        #expect(read([], ["Harvest"], isNamed: true).step.code == "staleValue")
+    }
+
     // MARK: Missing routes and backends
 
     @Test func anEngineWithoutARecipeIsNotReplaced() async throws {

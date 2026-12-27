@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """An example consumer of the profile coverage. It knows only the JSON format, and nothing of this package.
 
-    python3 Examples/CoverageProbe/consumer.py schema/examples/profile-coverage-1.json --platform macOS --format svg
+    python3 Examples/CoverageProbe/consumer.py schema/examples/profile-coverage-2.json --platform macOS --format svg
 
 For each type it prints which engine is proven for that output, or why none is.
 """
@@ -18,7 +18,7 @@ arguments = parser.parse_args()
 
 with open(arguments.file, encoding="utf-8") as handle:
     coverage = json.load(handle)
-if coverage["version"] != 1:
+if coverage["version"] != 2:
     raise SystemExit(f"version {coverage['version']} is unknown")
 
 rows = collections.defaultdict(list)

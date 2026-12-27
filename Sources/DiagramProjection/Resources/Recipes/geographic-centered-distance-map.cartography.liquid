@@ -2,7 +2,7 @@
 geography/map/geographic-centered-distance-map → Swift-Cartography. The projection keeps distances from the centre.
 The package writes rings and distances in kilometres and beside every name. Where another unit or no distance is asked
 for, or the rings are left out, the recipe draws circles, places and names itself.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
+The coasts and borders are Natural Earth's. context.outlines comes on top of them as lines without a filled area. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign places = data | geo_distances: context.center, context.unit -%}
 {%- if context.rings %}{% assign farthest = context.rings | last %}{% endif -%}
@@ -27,7 +27,8 @@ The coasts and borders are Natural Earth's; context.outlines would only repeat t
   "layers": [
     {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
     {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
-    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}{% if context.outlines %},
+    {"id": "outlines", "source": {"kind": "input", "id": "outlines"}, "portrayal": "line", "style": {"stroke": {{ style.labelColor | to_json }}, "strokeWidth": 1.2}, "legend": {"mode": "hidden"}}{% endif %}
     {%- if own %}
     {%- if farthest %},
     {"id": "rings", "source": {"kind": "input", "id": "rings"}, "portrayal": "line", "style": {"strokeWidth": 0.9, "opacity": 0.8}, "legend": {"mode": "hidden"}},
@@ -41,6 +42,9 @@ The coasts and borders are Natural Earth's; context.outlines would only repeat t
   "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if frame.wide %}30{% else %}10{% endif %}, "latitudeStep": {% if frame.wide %}30{% else %}10{% endif %}}],
   {%- if own %}
   "inputs": {
+    {%- if context.outlines %}
+    "outlines": {{ context.outlines | geo_outlines | to_json }},
+    {%- endif %}
     {%- if farthest %}
     "rings": [{% for ring in context.rings %}
       {"id": "ring-{{ forloop.index0 }}", "geometry": {"type": "path", "edge": "greatCircle", "coordinates": {{ context.center | geo_circle: ring, context.unit | to_json }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
@@ -57,6 +61,9 @@ The coasts and borders are Natural Earth's; context.outlines would only repeat t
     "center": [{"id": "center", "geometry": {"type": "point", "coordinate": [{{ context.center.lon }}, {{ context.center.lat }}]}, "label": {{ context.center.label | to_json }}}]
   }
   {%- else %}
+  {%- if context.outlines %}
+  "inputs": {"outlines": {{ context.outlines | geo_outlines | to_json }}},
+  {%- endif %}
   "data": {
     "type": "distanceRings",
     "center": {"site": {{ context.center.label | to_json }}, "lon": {{ context.center.lon }}, "lat": {{ context.center.lat }}},

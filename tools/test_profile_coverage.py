@@ -74,7 +74,7 @@ def seen(selector: str, engine: str, fixture: str = "example", **changes) -> dic
                 "digest": f"{f}-digest"} for f in tool.FORMATS]
     return {"record": "observation", "type": selector, "engine": engine, "fixture": fixture, "fixtureDigest": "1" * 64, "sourceDigest": "2" * 64,
             "contract": PASSED, "preparation": SKIPPED, "selection": PASSED, "projection": PASSED, "backend": PASSED, "suitability": "suitable", "usedEngine": engine,
-            "backendVersion": "1", "unresolvedInputs": [], "defaults": [], "omittedOptions": [], "outputs": outputs} | changes
+            "backendVersion": "1", "additive": None, "violations": [], "unresolvedInputs": [], "defaults": [], "omittedOptions": [], "outputs": outputs} | changes
 
 
 def stopped(selector: str, engine: str, step: str, state: str, code: str, fixture: str = "example", **changes) -> dict:
@@ -107,7 +107,7 @@ class CoverageTests(unittest.TestCase):
                  "packages": [{"identity": "one", "version": "1.0.0", "revision": A}], "fixtures": tool.digest(tool.FIXTURES.read_bytes()), "probe": "3" * 64} | (build or {})
         declared = [{"engine": e, "language": e, "package": e, "platforms": ["macOS"], "formats": ["pdf", "png", "svg"] if e == "one" else ["pdf", "png"], "version": "1", "unavailable": None}
                     for e in ("one", "two")]
-        header = {"record": "run", "format": 1, "platform": platform, "architecture": "arm64", "catalogueTypes": types or sorted([BAR, LINE, SHOWN, NEW]),
+        header = {"record": "run", "format": 2, "platform": platform, "architecture": "arm64", "catalogueTypes": types or sorted([BAR, LINE, SHOWN, NEW]),
                   "backends": backends or declared, "labels": 4, "shard": shard, "shards": shards, "renders": True}
         lines = [build, header, *observations] + ([{"record": "end", "observations": len(observations), "seconds": 1.5}] if complete else [])
         path = self.folder / f"{name}.jsonl"
@@ -125,6 +125,87 @@ class CoverageTests(unittest.TestCase):
     def refused(self, text: str, *paths: Path) -> None:
         with self.assertRaisesRegex(tool.CoverageError, text):
             self.export(*paths)
+
+    # Control groups
+
+    ADDITIVE = {"code": "additivityUnconfirmed", "path": "qualifications.additive", "message": "Nobody said it."}
+    DENIED = {"code": "notAdditive", "path": "qualifications.additive", "message": "They aren't."}
+
+    def group(self, **changes) -> None:
+        """A second fixture file with one group about additivity. `changes` replaces its parts."""
+        fixtures = [{"id": "yes", "type": LINE, "set": {tool.ADDITIVE: True}, "basis": "Each item is counted once."}, {"id": "no", "type": LINE, "set": {tool.ADDITIVE: False}}]
+        control = {"id": "sum/line", "type": LINE, "input": "qualifications.additive", "judgement": "The parts exclude each other.",
+                   "cases": [{"fixture": "example", "role": "original"}, {"fixture": "yes", "role": "positive"}, {"fixture": "no", "role": "negative"}]}
+        Bench.write(tool.FIXTURES, {"version": 2, "fixtures": changes.pop("fixtures", fixtures), "controls": changes.pop("controls", [control | changes])})
+
+    def grouped(self, **changes) -> list[dict]:
+        """What a sound engine does with the cases of that group."""
+        cases = {"example": seen(LINE, "one", suitability="needsInformation", unresolvedInputs=[self.ADDITIVE]), "yes": seen(LINE, "one", "yes", additive=True),
+                 "no": stopped(LINE, "one", "contract", "refused", "semanticViolations", "no", additive=False, violations=[self.DENIED], sourceDigest=None)} | changes
+        return [seen(BAR, "one"), seen(BAR, "two"), seen(LINE, "one", "computation"), stopped(SHOWN, "two", "selection", "unsupported", "noRecipe"), *cases.values()]
+
+    def test_the_cases_of_a_group_are_linked(self):
+        self.group()
+        data = self.export(self.part("all", self.grouped()))
+        self.assertEqual(tool.problems(data, ["macOS"]), [])
+        yes = self.row(data, LINE, "one", "yes")
+        self.assertEqual((yes["control"], yes["qualifications"]), ({"id": "sum/line", "role": "positive"}, {"additive": True, "basis": "Each item is counted once."}))
+        self.assertIsNone(self.row(data, BAR, "one")["control"])
+        route = data["controls"][0]["routes"][0]
+        self.assertEqual([(o["role"], o["results"]["pdf"], o["missingFacts"], o["brokenRules"]) for o in route["outcomes"]],
+                         [("original", "proven", ["qualifications.additive"], []), ("positive", "proven", [], []), ("negative", "refused", [], ["qualifications.additive"])])
+        self.assertEqual(route["changes"], [{"from": "example", "to": "yes", "source": False, "png": False, "svg": False}, {"from": "example", "to": "no", "source": None, "png": None, "svg": None}])
+
+    def test_a_sum_needs_a_reason(self):
+        self.group(fixtures=[{"id": "yes", "type": LINE, "set": {tool.ADDITIVE: True}}, {"id": "no", "type": LINE, "set": {}}])
+        self.refused("without a basis: yes of marks/line/plain")
+
+    def test_a_group_is_complete_and_current(self):
+        two = [{"fixture": "example", "role": "original"}, {"fixture": "yes", "role": "positive"}]
+        self.group(cases=two)
+        self.refused("sum/line has no case for negative")
+        self.group(cases=[*two, {"fixture": "gone", "role": "negative"}])
+        self.refused("cases that don't exist: gone")
+        self.group(cases=[*two, {"fixture": "yes", "role": "negative"}])
+        self.refused("cases in control groups more than once")
+
+    def test_a_case_that_ran_with_another_fact_is_an_error(self):
+        self.group()
+        self.refused("ran with additive None, the case says True", self.part("all", self.grouped(yes=seen(LINE, "one", "yes"))))
+
+    def test_facts_that_change_nothing_fail_the_check(self):
+        self.group()
+        drawn = self.export(self.part("drawn", self.grouped(no=seen(LINE, "one", "no", additive=False))))
+        self.assertTrue(any("goes on although" in p for p in tool.problems(drawn)))
+        silent = self.export(self.part("silent", self.grouped(example=seen(LINE, "one"))))
+        self.assertTrue(any("nobody asks for qualifications.additive" in p for p in tool.problems(silent)))
+        asking = self.export(self.part("asking", self.grouped(yes=seen(LINE, "one", "yes", additive=True, unresolvedInputs=[self.ADDITIVE]))))
+        self.assertTrue(any("still asks" in p for p in tool.problems(asking)))
+
+    def test_a_group_changed_by_hand_fails_the_check(self):
+        self.group()
+        sound = self.export(self.part("all", self.grouped()))
+        def broken(change) -> str:
+            data = copy.deepcopy(sound)
+            change(data)
+            return " ".join(tool.problems(data))
+        self.assertIn("belongs to None", broken(lambda d: self.row(d, LINE, "one", "yes").update(control=None)))
+        self.assertIn("other qualifications", broken(lambda d: self.row(d, LINE, "one", "yes").update(qualifications={"additive": True, "basis": "Because."})))
+        self.assertIn("without a basis", broken(lambda d: self.row(d, BAR, "one").update(qualifications={"additive": True, "basis": None})))
+        self.assertIn("is there twice", broken(lambda d: d["controls"].append(d["controls"][0])))
+        self.assertIn("its routes are not", broken(lambda d: d["controls"][0].update(routes=[])))
+        self.assertIn("no rows of no on one", broken(lambda d: d.update(rows=[r for r in d["rows"] if r["fixture"] != "no"])))
+
+    def test_a_comparison_has_every_case_of_a_group(self):
+        self.group()
+        omitted = [{"option": "data/*/note", "path": "data[0].note", "effect": "noted", "message": "No room.", "engines": []}]
+        base = self.export(self.part("base", self.grouped(yes=seen(LINE, "one", "yes", additive=True, omittedOptions=omitted, sourceDigest="4" * 64))))
+        delta = tool.compare(base, self.export(self.part("head", self.grouped())))
+        self.assertEqual(len(delta["controls"]), 9)
+        changed = [c for c in delta["controls"] if c["changed"]]
+        self.assertEqual({(c["fixture"], tuple(c["changed"])) for c in changed}, {("yes", ("omittedFields", "sourceDigest"))})
+        self.assertEqual((changed[0]["qualifications"]["basis"], changed[0]["before"]["build"], changed[0]["before"]["omittedFields"][0]["path"]), ("Each item is counted once.", A, "data[0].note"))
+        self.assertIn("omits `data[0].note`", tool.delta_page(delta))
 
     # The denominator
 
@@ -281,7 +362,7 @@ class CoverageTests(unittest.TestCase):
         self.assertIn("no row for", after(lambda d: d["rows"].pop(0)))
         self.assertIn("the index", after(lambda d: d["profiles"].pop()))
         self.assertIn("schema", after(lambda d: d["rows"][0].pop("steps")))
-        self.assertIn("schema", after(lambda d: d.update(version=2)))
+        self.assertIn("schema", after(lambda d: d.update(version=3)))
         proven = next(i for i, r in enumerate(good["rows"]) if r["result"] == "proven")
         self.assertIn("without a drawing of the requested engine", after(lambda d: d["rows"][proven].update(usedEngine="two")))
         self.assertIn("without a drawing of the requested engine", after(lambda d: d["rows"][proven]["steps"].update(output="failed")))

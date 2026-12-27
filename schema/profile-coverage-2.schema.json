@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/ThorFuchs/Swift-Diagram-Engine/schema/profile-coverage-1.schema.json",
- "title": "Profile coverage 1",
+ "$id": "https://github.com/ThorFuchs/Swift-Diagram-Engine/schema/profile-coverage-2.schema.json",
+ "title": "Profile coverage 2",
  "description": "What was tested of each diagram type of Swift-Diagram-Catalog with one revision of Swift-Diagram-Engine. Docs/ProfileCoverage.md explains the words.",
  "type": "object",
  "additionalProperties": false,
@@ -15,12 +15,13 @@
   "engines",
   "outsideCatalogue",
   "summary",
+  "controls",
   "profiles",
   "rows"
  ],
  "properties": {
   "version": {
-   "const": 1
+   "const": 2
   },
   "catalogue": {
    "type": "object",
@@ -334,6 +335,13 @@
     }
    }
   },
+  "controls": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/control"
+   },
+   "description": "Groups of cases that differ in one fact or field, with what came of each."
+  },
   "profiles": {
    "type": "array",
    "items": {
@@ -350,6 +358,258 @@
   }
  },
  "$defs": {
+  "control": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "type",
+    "input",
+    "judgement",
+    "cases",
+    "routes"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "pattern": "^[^/]+/[^/]+/[^/]+$"
+    },
+    "input": {
+     "type": "string",
+     "description": "The path of the fact or field in which the cases differ."
+    },
+    "judgement": {
+     "type": "string"
+    },
+    "cases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fixture",
+       "role",
+       "additive",
+       "basis",
+       "ownData"
+      ],
+      "properties": {
+       "fixture": {
+        "type": "string"
+       },
+       "role": {
+        "enum": [
+         "original",
+         "positive",
+         "negative",
+         "unconfirmed",
+         "without",
+         "with",
+         "changed"
+        ]
+       },
+       "additive": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "What the case declares; null while nobody has said it."
+       },
+       "basis": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Why the values may be added up. A case that says so has one."
+       },
+       "ownData": {
+        "type": "boolean",
+        "description": "Whether the case has rows of its own instead of those of the example."
+       }
+      }
+     },
+     "minItems": 3
+    },
+    "routes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "engine",
+       "platform",
+       "outcomes",
+       "changes"
+      ],
+      "properties": {
+       "engine": {
+        "type": "string"
+       },
+       "platform": {
+        "enum": [
+         "iOS",
+         "linux",
+         "macOS",
+         "visionOS"
+        ]
+       },
+       "outcomes": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "fixture",
+          "role",
+          "suitability",
+          "results",
+          "stoppedAt",
+          "code",
+          "missingFacts",
+          "brokenRules",
+          "omittedFields"
+         ],
+         "properties": {
+          "fixture": {
+           "type": "string"
+          },
+          "role": {
+           "type": "string"
+          },
+          "suitability": {
+           "enum": [
+            "suitable",
+            "needsInformation",
+            "unsuitable",
+            null
+           ]
+          },
+          "results": {
+           "type": "object",
+           "propertyNames": {
+            "enum": [
+             "pdf",
+             "png",
+             "svg"
+            ]
+           },
+           "additionalProperties": {
+            "enum": [
+             "proven",
+             "failed",
+             "unknown",
+             "refused",
+             "unsupported",
+             "blocked",
+             "notRun"
+            ]
+           }
+          },
+          "stoppedAt": {
+           "enum": [
+            "contract",
+            "preparation",
+            "selection",
+            "projection",
+            "backend",
+            "output",
+            null
+           ]
+          },
+          "code": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "missingFacts": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Paths of the facts that nobody has declared."
+          },
+          "brokenRules": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Paths at which the case breaks a rule."
+          },
+          "omittedFields": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "path",
+             "effect"
+            ],
+            "properties": {
+             "path": {
+              "type": "string"
+             },
+             "effect": {
+              "enum": [
+               "refused",
+               "noted"
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "changes": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "from",
+          "to",
+          "source",
+          "png",
+          "svg"
+         ],
+         "properties": {
+          "from": {
+           "type": "string"
+          },
+          "to": {
+           "type": "string"
+          },
+          "source": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "png": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "svg": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          }
+         }
+        },
+        "description": "Whether two cases differ in the projected source, the pixels and the SVG; null where one of them has none."
+       }
+      }
+     }
+    }
+   }
+  },
   "profile": {
    "type": "object",
    "additionalProperties": false,
@@ -563,6 +823,8 @@
     "format",
     "platform",
     "fixture",
+    "control",
+    "qualifications",
     "declaration",
     "steps",
     "result",
@@ -571,6 +833,7 @@
     "message",
     "suitability",
     "backendVersion",
+    "violations",
     "unresolvedInputs",
     "defaults",
     "omittedOptions",
@@ -609,6 +872,54 @@
     },
     "fixture": {
      "type": "string"
+    },
+    "control": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "role"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "role": {
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "description": "The group that the case belongs to."
+    },
+    "qualifications": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "additive",
+      "basis"
+     ],
+     "properties": {
+      "additive": {
+       "type": [
+        "boolean",
+        "null"
+       ],
+       "description": "What the case declares; null while nobody has said it."
+      },
+      "basis": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Why the values may be added up. A case that says so has one."
+      }
+     }
     },
     "declaration": {
      "enum": [
@@ -752,6 +1063,30 @@
       "null"
      ]
     },
+    "violations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "code",
+       "path",
+       "message"
+      ],
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "path": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "Rules that the case breaks."
+    },
     "unresolvedInputs": {
      "type": "array",
      "items": {
@@ -855,6 +1190,22 @@
         "labelsFound": {
          "type": "integer",
          "minimum": 0
+        },
+        "wordsExpected": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "wordsFound": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "layers": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "description": "Shapes and texts of an SVG by the layer that the file names."
         }
        }
       }

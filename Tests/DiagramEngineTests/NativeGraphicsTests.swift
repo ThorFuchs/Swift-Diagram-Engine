@@ -241,11 +241,26 @@ struct NativeGraphicsTests {
             """))
     }
 
-    @Test func eventsOfAPeriodShareItsPlace() async throws {
-        let request = try await project("ordered-event-timeline", "chart-graphics")
-        let rows = try #require(try DiagramCatalog.JSONValue(json: request.source)["data"]?.arrayValue)
-        #expect(rows.compactMap { $0["index"]?.numberValue } == [1, 2, 2, 3, 4, 5])
-        #expect(rows[2]["label"]?.stringValue == "2003: First concert")
+    /// The engine reads the rows of the contract. An event without a section, and one with another section, make other plans.
+    @Test func aTimelineHasItsPeriodsAndSections() async throws {
+        func plan(_ section: (String) -> String?) async throws -> (texts: [String], periods: [String]) {
+            let specimen = try #require(projector.catalog.specimen("ordered-event-timeline"))
+            let rows = try #require(specimen.example.data.arrayValue).map { row -> DiagramCatalog.JSONValue in
+                var fields = row.objectValue ?? [:]
+                fields["section"] = fields["section"]?.stringValue.flatMap(section).map { .string($0) }
+                return .object(fields)
+            }
+            let request = try await projector.project(ProjectionInput(selector: specimen.selector, data: .array(rows), theme: ["theme": "editorial"]), engine: "chart-graphics").request
+            let panel = try #require(try ChartGraphicsSource(request).plan.panels.first)
+            let texts = panel.layers.flatMap { layer -> [String] in if case .labels(let labels) = layer { labels.map(\.text) } else { [] } }
+            return (texts, panel.x.ticks.map(\.label))
+        }
+        let events = ["Club meets in a garage", "Land donated", "First concert", "Dome built", "Telescope installed", "School programme"]
+        let full = try await plan { $0 }, bare = try await plan { _ in nil }, changed = try await plan { $0 == "Building" ? "Construction" : $0 }
+        #expect(full.periods == ["1998", "2003", "2006", "2008", "2014"] && bare.periods == full.periods && changed.periods == full.periods)
+        #expect(full.texts == ["Founding", "Building", "Growing"] + events)
+        #expect(bare.texts == events)
+        #expect(changed.texts == ["Founding", "Construction", "Growing"] + events)
     }
 
     // MARK: - Trees and networks

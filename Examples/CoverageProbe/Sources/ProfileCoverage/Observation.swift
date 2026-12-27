@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramRuntime
 
-/// How far one step of a route came. The words are those of `schema/profile-coverage-1.schema.json`.
+/// How far one step of a route came. The words are those of `schema/profile-coverage-2.schema.json`.
 public enum StepState: String, Codable, Sendable {
     case passed
     /// There is nothing to do, such as a preparation of rows that are ready.
@@ -61,6 +61,11 @@ public struct Output: Codable, Hashable, Sendable {
     public var text: String?
     public var labelsExpected: Int?
     public var labelsFound: Int?
+    /// Words that this case has to show, and those of them that the drawing has.
+    public var wordsExpected: Int?
+    public var wordsFound: Int?
+    /// Shapes and texts of an SVG by the layer that the file names, such as `outlines`.
+    public var layers: [String: Int]?
     /// These two change from system to system, so the export keeps them apart.
     public var ink: Double?
     public var digest: String?
@@ -83,6 +88,10 @@ public struct Observation: Codable, Sendable {
     public var selection = Step(.notRun)
     public var projection = Step(.notRun)
     public var backend = Step(.notRun)
+    /// What the case says about adding the values up, or nil if it says nothing.
+    public var additive: Bool?
+    /// Each rule that the case breaks, with its path.
+    public var violations: [Note] = []
     public var suitability: String?
     /// The engine whose language the request or the drawing has.
     public var usedEngine: String?
@@ -114,7 +123,7 @@ public struct RunHeader: Codable, Sendable {
     }
 
     public var record = "run"
-    public var format = 1
+    public var format = 2
     public var platform: String
     public var architecture: String
     public var catalogueTypes: [String]
