@@ -1,0 +1,165 @@
+{
+ "selector": "indexed-series/financial/high-low-close",
+ "context": {
+  "sessionOrder": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22"
+  ],
+  "unit": "euros per share"
+ },
+ "data": [
+  {
+   "close": 49,
+   "high": 49,
+   "low": 47.7,
+   "period": "1"
+  },
+  {
+   "close": 50.6,
+   "high": 51.1,
+   "low": 48.7,
+   "period": "2"
+  },
+  {
+   "close": 51.6,
+   "high": 51.8,
+   "low": 50,
+   "period": "3"
+  },
+  {
+   "close": 52.9,
+   "high": 53.1,
+   "low": 50.4,
+   "period": "4"
+  },
+  {
+   "close": 53.1,
+   "high": 53.2,
+   "low": 51.7,
+   "period": "5"
+  },
+  {
+   "close": 54.2,
+   "high": 54.7,
+   "low": 53,
+   "period": "6"
+  },
+  {
+   "close": 54.4,
+   "high": 54.6,
+   "low": 53.4,
+   "period": "7"
+  },
+  {
+   "close": 54.8,
+   "high": 55.2,
+   "low": 54.2,
+   "period": "8"
+  },
+  {
+   "close": 55.1,
+   "high": 55.3,
+   "low": 54.4,
+   "period": "9"
+  },
+  {
+   "close": 54.4,
+   "high": 54.9,
+   "low": 53.6,
+   "period": "10"
+  },
+  {
+   "close": 52.3,
+   "high": 54.7,
+   "low": 51.9,
+   "period": "11"
+  },
+  {
+   "close": 52.5,
+   "high": 52.7,
+   "low": 51.7,
+   "period": "12"
+  },
+  {
+   "close": 53.6,
+   "high": 54.2,
+   "low": 52.4,
+   "period": "13"
+  },
+  {
+   "close": 51.7,
+   "high": 54,
+   "low": 51.2,
+   "period": "14"
+  },
+  {
+   "close": 51.4,
+   "high": 51.8,
+   "low": 50.4,
+   "period": "15"
+  },
+  {
+   "close": 50,
+   "high": 51.4,
+   "low": 49.3,
+   "period": "16"
+  },
+  {
+   "close": 50.5,
+   "high": 50.8,
+   "low": 49.6,
+   "period": "17"
+  },
+  {
+   "close": 52.3,
+   "high": 53,
+   "low": 50.5,
+   "period": "18"
+  },
+  {
+   "close": 51.1,
+   "high": 52.2,
+   "low": 51,
+   "period": "19"
+  },
+  {
+   "close": 49.6,
+   "high": 51.9,
+   "low": 49.6,
+   "period": "20"
+  },
+  {
+   "close": 49.4,
+   "high": 49.6,
+   "low": 49,
+   "period": "21"
+  },
+  {
+   "close": 50.1,
+   "high": 50.2,
+   "low": 49.2,
+   "period": "22"
+  }
+ ],
+ "parameters": {}
+}

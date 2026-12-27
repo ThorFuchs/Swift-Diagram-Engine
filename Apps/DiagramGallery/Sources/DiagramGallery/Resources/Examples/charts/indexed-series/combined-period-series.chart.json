@@ -1,0 +1,222 @@
+{
+ "selector": "indexed-series/bar/combined-period-series",
+ "context": {
+  "leftUnit": "thousand rides",
+  "rightUnit": "mean temperature in °C",
+  "periodMeaning": "calendar months",
+  "periodOrder": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "series": [
+   {
+    "name": "City bikes",
+    "mark": "column"
+   },
+   {
+    "name": "E-bikes",
+    "mark": "column"
+   },
+   {
+    "name": "Temperature",
+    "mark": "line",
+    "axis": "right"
+   }
+  ]
+ },
+ "data": [
+  {
+   "period": "Jan",
+   "series": "City bikes",
+   "value": 21
+  },
+  {
+   "period": "Feb",
+   "series": "City bikes",
+   "value": 23
+  },
+  {
+   "period": "Mar",
+   "series": "City bikes",
+   "value": 31
+  },
+  {
+   "period": "Apr",
+   "series": "City bikes",
+   "value": 38
+  },
+  {
+   "period": "May",
+   "series": "City bikes",
+   "value": 47
+  },
+  {
+   "period": "Jun",
+   "series": "City bikes",
+   "value": 52
+  },
+  {
+   "period": "Jul",
+   "series": "City bikes",
+   "value": 55
+  },
+  {
+   "period": "Aug",
+   "series": "City bikes",
+   "value": 53
+  },
+  {
+   "period": "Sep",
+   "series": "City bikes",
+   "value": 46
+  },
+  {
+   "period": "Oct",
+   "series": "City bikes",
+   "value": 37
+  },
+  {
+   "period": "Nov",
+   "series": "City bikes",
+   "value": 27
+  },
+  {
+   "period": "Dec",
+   "series": "City bikes",
+   "value": 20
+  },
+  {
+   "period": "Jan",
+   "series": "E-bikes",
+   "value": 8
+  },
+  {
+   "period": "Feb",
+   "series": "E-bikes",
+   "value": 9
+  },
+  {
+   "period": "Mar",
+   "series": "E-bikes",
+   "value": 14
+  },
+  {
+   "period": "Apr",
+   "series": "E-bikes",
+   "value": 19
+  },
+  {
+   "period": "May",
+   "series": "E-bikes",
+   "value": 26
+  },
+  {
+   "period": "Jun",
+   "series": "E-bikes",
+   "value": 31
+  },
+  {
+   "period": "Jul",
+   "series": "E-bikes",
+   "value": 35
+  },
+  {
+   "period": "Aug",
+   "series": "E-bikes",
+   "value": 34
+  },
+  {
+   "period": "Sep",
+   "series": "E-bikes",
+   "value": 28
+  },
+  {
+   "period": "Oct",
+   "series": "E-bikes",
+   "value": 21
+  },
+  {
+   "period": "Nov",
+   "series": "E-bikes",
+   "value": 13
+  },
+  {
+   "period": "Dec",
+   "series": "E-bikes",
+   "value": 9
+  },
+  {
+   "period": "Jan",
+   "series": "Temperature",
+   "value": 2
+  },
+  {
+   "period": "Feb",
+   "series": "Temperature",
+   "value": 3
+  },
+  {
+   "period": "Mar",
+   "series": "Temperature",
+   "value": 7
+  },
+  {
+   "period": "Apr",
+   "series": "Temperature",
+   "value": 11
+  },
+  {
+   "period": "May",
+   "series": "Temperature",
+   "value": 15
+  },
+  {
+   "period": "Jun",
+   "series": "Temperature",
+   "value": 18
+  },
+  {
+   "period": "Jul",
+   "series": "Temperature",
+   "value": 20
+  },
+  {
+   "period": "Aug",
+   "series": "Temperature",
+   "value": 20
+  },
+  {
+   "period": "Sep",
+   "series": "Temperature",
+   "value": 16
+  },
+  {
+   "period": "Oct",
+   "series": "Temperature",
+   "value": 11
+  },
+  {
+   "period": "Nov",
+   "series": "Temperature",
+   "value": 6
+  },
+  {
+   "period": "Dec",
+   "series": "Temperature",
+   "value": 3
+  }
+ ],
+ "parameters": {
+  "columns": "stacked"
+ }
+}

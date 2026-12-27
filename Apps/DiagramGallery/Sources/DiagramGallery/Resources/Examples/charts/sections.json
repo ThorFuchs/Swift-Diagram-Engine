@@ -113,6 +113,15 @@
           ]
         },
         {
+          "file": "keyed-measures/pareto-column.chart.json",
+          "title": "Pareto column",
+          "summary": "Show which few categories make up most of a total.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "keyed-measures/target-bullet.chart.json",
           "title": "Target bullet",
           "summary": "Compare actual measure with a target and optional reference capacity.",
@@ -593,6 +602,15 @@
           ]
         },
         {
+          "file": "multivariate-observations/grouped-area-bubble.chart.json",
+          "title": "Grouped area bubble",
+          "summary": "Relate two measures, with a third as the area and the group as the colour of every circle.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "multivariate-observations/ternary-composition.chart.json",
           "title": "Ternary composition",
           "summary": "Compare mixtures of three nonnegative parts constrained to a common total.",
@@ -707,6 +725,15 @@
           ]
         },
         {
+          "file": "indexed-series/combined-period-series.chart.json",
+          "title": "Combined period series",
+          "summary": "Compare several series over the same periods as columns, lines or areas, on one scale or two.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
           "file": "indexed-series/temporal-period-column.chart.json",
           "title": "Temporal period column",
           "summary": "Compare the amounts of periods of different length along a true time axis.",
@@ -782,6 +809,24 @@
           "file": "indexed-series/renko-price-chart.chart.json",
           "title": "Renko price chart",
           "summary": "Expose price changes sampled by fixed price movement instead of clock intervals.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/high-low-close.chart.json",
+          "title": "High-low-close",
+          "summary": "Show the price range and the closing price of every trading period when no opening price is known.",
+          "size": [
+            640,
+            400
+          ]
+        },
+        {
+          "file": "indexed-series/price-with-volume.chart.json",
+          "title": "Price with volume",
+          "summary": "Show the price range of every trading period above the amount that was traded.",
           "size": [
             640,
             400
