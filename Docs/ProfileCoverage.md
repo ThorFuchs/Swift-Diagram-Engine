@@ -38,6 +38,8 @@ python3 tools/profile_coverage.py run --out coverage --shard 3/8 --jobs 2 --time
 python3 tools/profile_coverage.py export --out coverage
 ```
 
+`pack` puts the observations of a run in one small file to keep, and `export` reads it like the parts.
+
 Observations of another revision, of another catalogue or with other test cases are refused. So are two of the same case.
 The workflow [`profile-coverage.yml`](../.github/workflows/profile-coverage.yml) runs Linux with each change that can alter
 the result. Started by hand, it also runs the Mac parts that you name, one after the other.
