@@ -8,6 +8,10 @@ package decodes them with Foundation and needs no YAML dependency.
 
     python3 tools/build_swift_resources.py           # regenerate
     python3 tools/build_swift_resources.py --check   # fail if stale (CI)
+
+With `--coverage DIR --catalogue CHECKOUT` it also writes the profile coverage
+(schema/profile-coverage-1.schema.json) of what it just built, joined with the
+observations of tools/profile_coverage.py that DIR already holds.
 """
 from __future__ import annotations
 
@@ -504,9 +508,14 @@ def outputs() -> dict[Path, str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if resources are stale")
+    parser.add_argument("--coverage", type=Path, metavar="DIR", help="also write the profile coverage there")
+    parser.add_argument("--catalogue", type=Path, help="checkout of Swift-Diagram-Catalog, for --coverage")
     args = parser.parse_args()
+    if bool(args.coverage) != bool(args.catalogue):
+        parser.error("--coverage and --catalogue belong together")
     stale = []
-    for target, text in outputs().items():
+    built = outputs()
+    for target, text in built.items():
         if args.check:
             if not target.exists() or target.read_text(encoding="utf-8") != text:
                 stale.append(target.name)
@@ -518,6 +527,14 @@ def main() -> int:
         print("run: python3 tools/build_swift_resources.py", file=sys.stderr)
         return 1
     print("ok" if args.check else f"wrote {OUT.relative_to(ROOT)}")
+    if args.coverage:
+        from profile_coverage import CoverageError, Inventory, write_export
+        resources = {target.stem: json.loads(text) for target, text in built.items() if target.suffix == ".json"}
+        try:
+            write_export(args.coverage, Inventory(ROOT, args.catalogue, resources), sorted(args.coverage.glob("observations-*.jsonl*")), ROOT, args.catalogue)
+        except CoverageError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
     return 0
 
 

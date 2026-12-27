@@ -224,9 +224,11 @@ public struct Projector: Sendable {
         // Calendars and native charts draw their own themes; they take the document's by name.
         source = ThemedSource.namedThemeSource(source, language: language, roles: style, themeName: input.theme["theme"]) ?? source
         source = MarkShaping.source(source, language: language, roles: style) ?? source
-        let size = parameters["width"]?.numberValue.flatMap { width in
+        var size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }
+        // Nobody chose a size, so the engine takes one that has room for the table.
+        if input.dataTable != nil, Set(defaulted).isSuperset(of: ["width", "height"]) { size = nil }
         let request: DiagramRequest
         if ThemedSource.reach(of: language) == .none {
             // The theme does not reach this backend: the request carries no document

@@ -1,7 +1,7 @@
 {%- comment -%}
 geography/map/geographic-graticule-map → Swift-Cartography.
 The named lines are paths in a colour of their own; a name stands above its line, or beside a meridian.
-The colours are those of the document style.
+context.outlines comes on top of the coasts as lines without a filled area. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign aside = -140 -%}
 {%- assign up = 45 -%}
@@ -28,13 +28,17 @@ The colours are those of the document style.
   "frame": {"width": {{ parameters.width }}, "height": {{ parameters.height }}, "unit": "pt", "padding": 8},
   "layers": [
     {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
-    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}}{% if context.outlines %},
+    {"id": "outlines", "source": {"kind": "input", "id": "outlines"}, "portrayal": "line", "style": {"stroke": {{ style.labelColor | to_json }}, "strokeWidth": 1.2}, "legend": {"mode": "hidden"}}{% endif %},
     {"id": "lines", "source": {"kind": "input", "id": "lines"}, "portrayal": "line", "style": {"strokeWidth": 1.5}, "legend": {"mode": "hidden"}}{% if parameters.showLabels %},
     {"id": "names", "source": {"kind": "input", "id": "names"}, "portrayal": "point", "style": {"fill": "none", "stroke": "none"}, "legend": {"mode": "hidden"}}{% endif %}
   ],
   "labels": {"mode": "{% if parameters.showLabels %}on{% else %}off{% endif %}", "density": "high"},
   "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {{ parameters.step }}, "latitudeStep": {{ parameters.step }}}, {"kind": "sphereOutline"}],
   "inputs": {
+    {%- if context.outlines %}
+    "outlines": {{ context.outlines | geo_outlines | to_json }},
+    {%- endif %}
     "lines": [{% for row in data %}{"id": "line-{{ forloop.index0 }}", "geometry": {"type": "path", "edge": "greatCircle", "coordinates": [{% if row.axis == "parallel" %}{% for step in (0..90) %}[{{ step | times: 4 | minus: 180 }}, {{ row.degrees }}]{% unless forloop.last %}, {% endunless %}{% endfor %}{% else %}{% for step in (0..45) %}[{{ row.degrees }}, {{ step | times: 4 | minus: 90 }}]{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}]}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if parameters.showLabels %},
     "names": [{% for row in data %}{"id": "name-{{ forloop.index0 }}", "geometry": {"type": "point", "coordinate": {% if row.axis == "parallel" %}[{{ aside }}, {{ row.degrees | plus: lift | at_most: 89 }}]{% else %}[{{ row.degrees }}, {{ up }}]{% endif %}}, "label": {{ row.label | to_json }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}
   }

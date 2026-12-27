@@ -8,6 +8,7 @@ that contract, or the projection says that it doesn't. Nothing is dropped silent
 | drawn | Another value makes another drawing. |
 | refused | `ProjectionError.optionsNotDrawn` before anything is drawn. It names the member, the engine and the engines that draw it. The command line exits with 1. |
 | noted | The drawing is right without it. `Projection.leftOut` and the command line list it. |
+| partly drawn | Another value makes another drawing, and something of the member is still missing. It is listed like a noted one, and the message says what is missing. |
 | unknown to the contract | A schema violation, or for a column of a document an entry in `unused`. |
 | no route | `noRecipe` for an engine, `unknownSelector` for a type that this version doesn't have. |
 
@@ -17,7 +18,8 @@ Two files in `Sources/DiagramProjection/Resources` hold the facts:
   written. `tools/record_options.py` generates it from a checkout of the catalogue. A member
   that a newer catalogue adds is refused until a recipe draws it and the file is renewed.
 - `left-out-options.json` is written by hand and has the members of known contracts that a
-  recipe leaves out, each with a reason. Who draws one removes its row.
+  recipe leaves out, each with a reason. Who draws one removes its row, or marks it with `isPartial` while something
+  of it is still missing.
 
 Only bundled recipes are checked. A recipe of your own may read what it likes.
 
@@ -29,8 +31,9 @@ Only bundled recipes are checked. A recipe of your own may read what it likes.
 and is back since Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
 document that uses it gets a finding all the same.
 
-Version 0.13.0 takes catalogue 1.6.0 without #102 and #104. It refuses the `icon` options, and `dataTable` with
-"is not a setting of this diagram type". For everything else the column *Next candidate* holds.
+Version 0.13.0 takes catalogue 1.6.0 with #101 and #102, and without #104: it refuses the `icon` options. For
+everything else the column *Next candidate* holds. A data table that had no room went missing without a word in
+0.13.0. Since then the chart grows, or, in a chosen size, rendering fails with a size that has room.
 
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|
@@ -50,10 +53,18 @@ Version 0.13.0 takes catalogue 1.6.0 without #102 and #104. It refuses the `icon
 | `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | vega-lite, echarts, plot | refused (`additionNotDrawn`) | refused (`additionNotDrawn`) |
 | `keyed-measures/bar/grouped-column` | `presentation.dataTable`, with and without `total` | chart-graphics | — | drawn (#102) |
 | `keyed-measures/bar/grouped-column` | `presentation.dataTable`, with and without `total` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
-| `indexed-series/timeline/ordered-event-timeline` | `data/*/section` | chart-graphics | noted | noted |
+| `indexed-series/timeline/ordered-event-timeline` | `data/*/section` | chart-graphics | noted; drawn after 0.13.0 | noted; drawn after 0.13.0 |
 | `geography/symbol-map/proportional-symbol-map` | `parameters/symbolOpacity` | cartography | noted | noted |
-| `geography/*` | `context/outlines` | cartography | noted | noted |
+| `geography/*` | `context/outlines` | cartography | noted; partly drawn after 0.13.0 | noted; partly drawn after 0.13.0 |
 | `graphs/network/directed-network`, `trees/tree/indented-tree`, `trees/tree/tidy-tree` | `parameters/width`, `height` | graph-graphics | noted | noted |
+
+**After 0.13.0** ([#129](https://github.com/ThorFuchs/Swift-Diagram-Engine/issues/129)) two rows changed. Both tables of the evidence are
+older; the [control groups](ProfileCoverage.md#control-groups) in [`evidence/coverage`](../evidence/coverage/README.md) have the drawings before and after.
+
+- Swift-Chart-Graphics reads the timeline as the contract has it: the periods stand on the axis, and each section has a heading over its periods.
+- Swift-Cartography gets the borders of `context.outlines` as lines of the author, one for each ring, holes included. They lie above its own land and
+  coasts, and above data that fills areas, as its coasts do. **The inside isn't filled and `place` isn't shown**, so `Projection.leftOut` still names the
+  member. Author inputs of Swift-Cartography 0.7 are points and open paths; a filled outline needs areas there first. Observable Plot fills them.
 
 Every other optional member of every type on every engine is in the evidence:
 [catalogue 1.5.0](../evidence/options/catalog-1.5.0.tsv) and

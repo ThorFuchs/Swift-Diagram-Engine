@@ -241,11 +241,26 @@ struct NativeGraphicsTests {
             """))
     }
 
-    @Test func eventsOfAPeriodShareItsPlace() async throws {
-        let request = try await project("ordered-event-timeline", "chart-graphics")
-        let rows = try #require(try DiagramCatalog.JSONValue(json: request.source)["data"]?.arrayValue)
-        #expect(rows.compactMap { $0["index"]?.numberValue } == [1, 2, 2, 3, 4, 5])
-        #expect(rows[2]["label"]?.stringValue == "2003: First concert")
+    /// The engine reads the rows of the contract. An event without a section, and one with another section, make other plans.
+    @Test func aTimelineHasItsPeriodsAndSections() async throws {
+        func plan(_ section: (String) -> String?) async throws -> (texts: [String], periods: [String]) {
+            let specimen = try #require(projector.catalog.specimen("ordered-event-timeline"))
+            let rows = try #require(specimen.example.data.arrayValue).map { row -> DiagramCatalog.JSONValue in
+                var fields = row.objectValue ?? [:]
+                fields["section"] = fields["section"]?.stringValue.flatMap(section).map { .string($0) }
+                return .object(fields)
+            }
+            let request = try await projector.project(ProjectionInput(selector: specimen.selector, data: .array(rows), theme: ["theme": "editorial"]), engine: "chart-graphics").request
+            let panel = try #require(try ChartGraphicsSource(request).plan.panels.first)
+            let texts = panel.layers.flatMap { layer -> [String] in if case .labels(let labels) = layer { labels.map(\.text) } else { [] } }
+            return (texts, panel.x.ticks.map(\.label))
+        }
+        let events = ["Club meets in a garage", "Land donated", "First concert", "Dome built", "Telescope installed", "School programme"]
+        let full = try await plan { $0 }, bare = try await plan { _ in nil }, changed = try await plan { $0 == "Building" ? "Construction" : $0 }
+        #expect(full.periods == ["1998", "2003", "2006", "2008", "2014"] && bare.periods == full.periods && changed.periods == full.periods)
+        #expect(full.texts == ["Founding", "Building", "Growing"] + events)
+        #expect(bare.texts == events)
+        #expect(changed.texts == ["Founding", "Construction", "Growing"] + events)
     }
 
     // MARK: - Trees and networks
@@ -625,6 +640,46 @@ struct NativeGraphicsTests {
         }
         #expect(share([0xC2, 0x18, 0x5B]) > 0.05)
         #expect(share([0xFF, 0xF4, 0xD6]) > 0.2)
+    }
+
+    /// The chart is never drawn without a table that was asked for. The error names a size, and in that size the table is there.
+    @Test(arguments: ["columns", "names"])
+    func aTableWithoutRoomIsAnErrorThatNamesASize(marks: String) async throws {
+        let names = marks == "columns" ? (1...30).map { "Tag \($0)" } : ["Donaudampfschifffahrtsgesellschaft", "Mecklenburg-Vorpommern", "Nord", "Süd", "West", "Ost"]
+        let data = names.enumerated().map { #"{"category": "\#($1)", "value": \#(1000 + $0)}"# }.joined(separator: ", ")
+        let order = names.map { "\"\($0)\"" }.joined(separator: ", ")
+        let source = """
+        {"selector": "keyed-measures/bar/vertical-category-column", "data": [\(data)], "context": {"unit": "h", "categoryOrder": [\(order)]},
+         "dataTable": {"total": false, "columns": []}}
+        """
+        let engine = ChartGraphicsDiagramEngine()
+        var request = DiagramRequest(language: .swiftCharts, source: source, chartSize: DiagramSize(width: 300, height: 200))
+        let error = await #expect(throws: DiagramError.self) { try await engine.render(request) }
+        guard case .invalidOptions(let message)? = error else { Issue.record("\(String(describing: error))"); return }
+        #expect(message.contains("300 × 200"))
+        let fits = try #require(message.firstMatch(of: /fits (\d+) × (\d+)/), "\(message)")
+        request.chartSize = DiagramSize(width: try #require(Double(fits.1)), height: try #require(Double(fits.2)))
+        let artwork = try await engine.render(request)
+        #expect(artwork.width > 300)
+        let text = try #require(PDFDocument(data: artwork.pdf)?.string).filter { !$0.isWhitespace }
+        #expect(text.contains(marks == "names" ? "Nord" : "Tag30"))
+
+        // Without a chosen size the chart takes that room itself.
+        request.chartSize = nil
+        let own = try await engine.render(request)
+        #expect(own.width >= 640 && own.height >= 400)
+        #expect(marks == "names" || own.width > 640)
+    }
+
+    /// No document names a size, so every table is drawn, also where the size of the type would be too small.
+    @Test func everyTypeThatTakesATableHasASizeForIt() async throws {
+        let engine = ChartGraphicsDiagramEngine()
+        for specimen in projector.catalog.specimens where specimen.parameters.accepts.contains("dataTable") {
+            var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+            document.presentation["dataTable"] = .boolean(true)
+            let request = try await projector.project(document, engine: "chart-graphics").request
+            await #expect(throws: Never.self, "\(specimen.id)") { try await engine.render(request) }
+        }
     }
 
     @Test func aChartHasALargestSize() async throws {
