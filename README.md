@@ -151,7 +151,8 @@ The catalogue sources are in `catalog/`, `schema/`, `contracts/`, `docs/` and
 `evidence/`; `tools/build_swift_resources.py` projects them into the
 resources of `DiagramCatalog`. The contract of each type, with its schemas, rules
 and example, is written in
-[Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog). See [docs/architecture.md](docs/architecture.md), and
+[Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog). See
+[docs/catalog-architecture.md](docs/catalog-architecture.md), and
 [docs/type-coverage.md](docs/type-coverage.md) for which engine draws which type.
 
 ## Licence
