@@ -17,6 +17,8 @@ import Liquid
 /// - `style`: the resolved style roles (see ``StyleRoles``), and made from them
 ///   `gridColor`, a faint line colour, and `fontStack`, the family with generic
 ///   fallbacks as a CSS list.
+/// - `diagrams`: the requests of the diagrams in the data by the IDs `diagram-1`, `diagram-2` and so on, after the
+///   place of their row; empty for every type but a message figure.
 ///
 /// Use the `to_json` filter for every value that ends up in a JSON source,
 /// so that strings are quoted and escaped by the projector, not by hand.

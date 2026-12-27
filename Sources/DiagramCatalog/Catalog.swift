@@ -136,7 +136,8 @@ public struct Catalog: Sendable {
     }
 
     /// Validates a request payload against a specimen's data, context and
-    /// parameter schemas. An empty result means the payload conforms.
+    /// parameter schemas, and the diagrams in it against those of their own types.
+    /// An empty result means the payload conforms.
     public func validate(
         data: JSONValue,
         context: JSONValue? = nil,
@@ -148,7 +149,7 @@ public struct Catalog: Sendable {
             violations += SchemaValidator.validate(context ?? .object([:]), against: schema, at: "context")
         }
         violations += SchemaValidator.validate(parameters ?? .object([:]), against: specimen.parameters.schema, at: "parameters")
-        return violations
+        return violations + nestedViolations(in: data, for: specimen)
     }
 
     // MARK: Resources

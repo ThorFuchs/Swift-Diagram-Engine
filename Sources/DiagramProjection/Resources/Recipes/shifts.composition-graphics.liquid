@@ -1,0 +1,24 @@
+{%- comment -%}
+role-structured/outline/shifts → Swift-Composition-Graphics.
+A row for each subject, with the arrow from left to right.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "shifts",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if context.beforeName and context.afterName %}
+    "columns": [{{ context.beforeName | to_json }}, {{ context.afterName | to_json }}],
+    {%- endif %}
+    "items": [
+      {%- for row in data %}
+      {"before": {{ row.before | to_json }}, "after": {{ row.after | to_json }}
+        {%- if row.subject %}, "title": {{ row.subject | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

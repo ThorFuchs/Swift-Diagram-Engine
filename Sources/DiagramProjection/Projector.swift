@@ -51,7 +51,8 @@ public struct Projection: Sendable {
     public var defaultedParameters: [String]
     /// How much of the specimen's input contract was checked.
     public var coverage: RuleCoverage
-    /// Facts the semantic rules still miss, such as unconfirmed additivity.
+    /// Facts the semantic rules still miss, such as unconfirmed additivity, and icon names
+    /// that the renderer doesn't know.
     /// The projection went ahead; a client should ask for them.
     public var openQuestions: [SemanticDiagnostic]
     /// Members of the payload that change only the look and that this engine doesn't draw. The drawing is right
@@ -108,6 +109,11 @@ public struct Projector: Sendable {
     public var bindings: StyleBindings
     /// The profile that ``resolver`` and ``bindings`` belong to; nil for tokens of your own.
     public private(set) var profile: DiagramProfile?
+
+    /// The engines that draw diagrams inside another one, such as the chart of a message figure. The first with a
+    /// recipe for the diagram's type draws it. A host without some of them, or with a choice of its own, sets the list.
+    public var nestedEngines = ["composition-graphics", "graph-graphics", "chart-graphics", "temporal-graphics", "color-graphics", "typography-graphics",
+                                "cartography", "plot", "vega-lite", "echarts", "graphviz", "antv-g2", "mermaid", "plantuml"]
 
     /// The member of a theme that names a `DiagramProfile` for one request, next to `theme`.
     public static let profileKey = "profile"
@@ -179,11 +185,13 @@ public struct Projector: Sendable {
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try roles(theme: input.theme)
+        let nested = try await nestedProjections(of: input, specimen: specimen, parameters: parameters)
         var entries: [LiquidObject.Entry] = [
             .init("data", try Self.liquid(input.data)),
             .init("context", try Self.liquid(input.context ?? .object([:]))),
             .init("parameters", try Self.liquid(parameters)),
             .init("style", try Self.liquid(style.recipeValue())),
+            .init("diagrams", try Self.liquid(.object(nested.requests))),
         ]
         if !input.annotations.isEmpty { entries.append(.init("annotations", try Self.liquid(.array(input.annotations)))) }
         if let valueBreak = input.valueBreak { entries.append(.init("valueBreak", try Self.liquid(valueBreak))) }
@@ -201,9 +209,11 @@ public struct Projector: Sendable {
         // Calendars and native charts draw their own themes; they take the document's by name.
         source = ThemedSource.namedThemeSource(source, language: language, roles: style, themeName: input.theme["theme"]) ?? source
         source = MarkShaping.source(source, language: language, roles: style) ?? source
-        let size = parameters["width"]?.numberValue.flatMap { width in
+        var size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }
+        // Nobody chose a size, so the engine takes one that has room for the table.
+        if input.dataTable != nil, Set(defaulted).isSuperset(of: ["width", "height"]) { size = nil }
         let request: DiagramRequest
         if ThemedSource.reach(of: language) == .none {
             // The theme does not reach this backend: the request carries no document
@@ -214,9 +224,10 @@ public struct Projector: Sendable {
                                      appearance: style.isDark ? .dark : .light, chartSize: size,
                                      style: language == ThemedSource.graph ? DiagramStyle(roles: style).borderlessNodes(style) : DiagramStyle(roles: style))
         }
+        let unknownIcons = engineID == IconNames.engine ? try IconNames.bundled().unknown(in: input.data) : []
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
-                          openQuestions: semantics.missingInformation, leftOut: undrawn)
+                          openQuestions: semantics.missingInformation + unknownIcons + nested.openQuestions, leftOut: undrawn + nested.leftOut)
     }
 
     /// An engine that would ignore an addition doesn't get it. A chart without its break

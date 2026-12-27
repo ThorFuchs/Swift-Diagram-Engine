@@ -113,7 +113,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
         // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
         // gradients and patterns of a document style; Color-Graphics 0.2.0 and Typography-Graphics 0.4.0 take its colours.
-        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.10.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.11.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
@@ -147,6 +147,8 @@ let package = Package(
                 .product(name: "VectorKit", package: "Swift-VectorKit", condition: .when(platforms: apple)),
                 // Native Swift on CoreGraphics: widget markup and R0 composition requests.
                 .product(name: "CompositionDiagrams", package: "Swift-Composition-Graphics",
+                         condition: .when(platforms: apple)),
+                .product(name: "CompositionLayout", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
                 .product(name: "CompositionTokens", package: "Swift-Composition-Graphics",
                          condition: .when(platforms: apple)),
@@ -216,7 +218,12 @@ let package = Package(
                     dependencies: ["DiagramCatalog", .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog")]),
         .testTarget(name: "DiagramProjectionTests",
                     dependencies: ["DiagramProjection", .product(name: "JSON", package: "Swift-JSON"),
-                                   .product(name: "Liquid", package: "Swift-Liquid")],
+                                   .product(name: "Liquid", package: "Swift-Liquid"),
+                                   // Portable. The renderer's own icons and widths, against what the projector assumes.
+                                   .product(name: "CompositionCore", package: "Swift-Composition-Graphics"),
+                                   .product(name: "CompositionTemplates", package: "Swift-Composition-Graphics"),
+                                   .product(name: "CompositionLayout", package: "Swift-Composition-Graphics",
+                                            condition: .when(platforms: apple + [.linux]))],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
                     dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",
