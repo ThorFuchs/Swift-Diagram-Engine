@@ -2,11 +2,6 @@
 
 ## Unreleased
 
-- **Ten more graphics in words are drawn natively.** Swift-Diagram-Catalog 1.6 adds `statement-matrix`, `shifts`,
-  `lane-roadmap`, `portfolio-map`, `linked-statements`, `reasons-and-conclusion`, `choice-grid`, `driver-tree`,
-  `question-tree` and `steps-and-support`. Swift-Composition-Graphics 0.11 draws them.
-- `equal-points` draws `figure` and `ranked`, `argument-steps` the details and the current, target and turning step,
-  `strategy-house` the details and arrangement of its pillars, and `grouped-points` stressed and numbered points.
 - **Points in words are drawn natively.** Twelve new types of Swift-Diagram-Catalog 1.5 show lists and hierarchies the way
   slides do: `level-pyramid`, `core-rings`, `four-fields`, `grouped-points`, `pros-and-cons`, `hub-and-spokes`,
   `described-cycle`, `people-cards`, `described-milestones`, `quotes`, `organization-chart` and `nested-blocks`.
