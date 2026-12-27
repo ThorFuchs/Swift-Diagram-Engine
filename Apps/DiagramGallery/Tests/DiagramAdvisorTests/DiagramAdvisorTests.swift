@@ -107,6 +107,20 @@ private func choice(_ id: String) -> AdvisorAnswer.Choice {
         #expect(model.prompts.withLock { $0.isEmpty })
     }
 
+    /// Where the summaries are too long, they get shorter before any type is left out.
+    @Test func aCrowdedContextReadsShorterSummariesOfEveryType() async throws {
+        let digest = CatalogueDigest(catalogue)
+        let request = "How long do our deliveries take?"
+        let brief = DiagramAdvisor.chooseTypes(request, digest.overview(of: catalogue.types, brief: true)).tokens
+        // Three quarters of this context hold the brief summaries, but not the longer ones.
+        let model = ScriptedModel(contextSize: (brief + 100) * 4 / 3, wanted: ["sample-frequency-histogram"],
+                                  answer: AdvisorAnswer(choices: [choice("sample-frequency-histogram")]))
+        #expect(try await advisor.advise(on: request, with: model).choices.map(\.type) == [histogram])
+        let prompts = model.prompts.withLock { $0 }
+        #expect(prompts.count == 2)
+        for type in catalogue.types { #expect(prompts[0].text.contains("\"\(digest.id(type))\":"), "\(type)") }
+    }
+
     /// Invented, repeated and never compared types don't reach the person.
     @Test func onlyTypesOfTheCatalogueAreAdvised() async throws {
         let model = ScriptedModel(contextSize: 32768, wanted: ["sample-frequency-histogram", "treemap"],
@@ -149,10 +163,13 @@ private func choice(_ id: String) -> AdvisorAnswer.Choice {
     /// A catalogue that outgrows two calls on Private Cloud Compute should be noticed here.
     @Test func theOverviewFitsPrivateCloudCompute() {
         let digest = CatalogueDigest(catalogue)
-        let prompt = DiagramAdvisor.chooseTypes(String(repeating: "x", count: 600), digest.overview(of: catalogue.types))
-        #expect(prompt.tokens <= 32768 * 3 / 4, "\(prompt.tokens) tokens")
+        let request = String(repeating: "x", count: 600)
+        let prompt = DiagramAdvisor.chooseTypes(request, digest.overview(of: catalogue.types))
+        // The longer summary may outgrow the context; the brief one, which then takes its place, may not.
+        let brief = DiagramAdvisor.chooseTypes(request, digest.overview(of: catalogue.types, brief: true))
+        #expect(brief.tokens < prompt.tokens && brief.tokens <= 32768 * 3 / 4, "\(brief.tokens) tokens")
         let cards = catalogue.types.map(digest.card).sorted { $0.utf8.count > $1.utf8.count }
         #expect(DiagramAdvisor.compare("x", Array(cards.prefix(DiagramAdvisor.longlist))).tokens <= 32768 * 3 / 4)
-        print("overview \(prompt.tokens) tokens, topics \(DiagramAdvisor.chooseTopics("x", digest.overview(of: digest.topics)).tokens), largest card \(AdvisorPrompt.tokens(cards[0]))")
+        print("overview \(prompt.tokens) tokens, brief \(brief.tokens), topics \(DiagramAdvisor.chooseTopics("x", digest.overview(of: digest.topics)).tokens), largest card \(AdvisorPrompt.tokens(cards[0]))")
     }
 }

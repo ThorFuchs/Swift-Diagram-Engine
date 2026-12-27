@@ -133,7 +133,8 @@ The advisor recommends diagram types with Apple's Foundation Models framework.
 There is no index and no embedding, because the catalogue fits into the prompt:
 
 1. The model reads a JSON summary of all types (purpose, answers and common
-   names, about 22,000 tokens by a cautious estimate) and picks a longlist of six to ten.
+   names, about 24,000 tokens by a cautious estimate) and picks a longlist of six to ten.
+   If that is too long, each type keeps only the first question it answers, about 21,000 tokens.
 2. It reads the full cards of those, with the data each needs, and recommends up
    to three: why, which data goes where, and what to look out for.
 
