@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - 'Examples/CoverageProbe/**'
+      - 'Examples/ControlClient/**'
       - 'schema/profile-coverage-*'
       - 'tools/coverage/**'
       - 'tools/profile_coverage.py'
@@ -53,6 +54,11 @@ jobs:
           python3 tools/profile_coverage.py check coverage/coverage.json --require linux
           cp Examples/CoverageProbe/Package.resolved coverage/
           cat coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Measure the control groups with another program
+        run: |
+          swift build --package-path Examples/ControlClient
+          "$(swift build --package-path Examples/ControlClient --show-bin-path)/ControlClient" tools/coverage/fixtures.json --svg=coverage/drawings | tee coverage/control-client.tsv
+          cp Examples/ControlClient/Package.resolved coverage/control-client-Package.resolved
       - uses: actions/upload-artifact@v4
         if: always()
         with:
