@@ -14,6 +14,8 @@ import Testing
     }
 
     // The context is that of the example where none is given.
+    static let sessions = #"{"sessionOrder":["D1","D2"],"unit":"m","volumeUnit":"n"}"#
+    static let combinedRows = #"[{"period":"a","series":"C","value":1},{"period":"b","series":"C","value":null},{"period":"a","series":"L","value":2},{"period":"b","series":"L","value":3}]"#
     static let columns = #"{"amountUnit":"t","rateUnit":"%","periodMeaning":"m","periodOrder":["a","b"]}"#
     static let events = #"{"calendar":"gregorian","timeZone":"UTC"}"#
     static let comparisons: [Case] = [
@@ -21,6 +23,9 @@ import Testing
         ("lollipop-comparison", #"[{"category":"A","value":1},{"category":"A","value":2}]"#, nil, [.duplicateKey]),
         ("category-dot", #"[{"category":"A","value":1},{"category":"C","value":2}]"#, #"{"categoryOrder":["A","B"],"unit":"m"}"#, [.outsideDomain, .emptySegment]),
         ("diverging-bar", #"[{"category":"A","value":1}]"#, #"{"categoryOrder":["A","A"],"unit":"m"}"#, [.duplicateKey]),
+        ("pareto-column", #"[{"category":"A","value":1},{"category":"A","value":2}]"#, #"{"unit":"m","restCategory":"Other"}"#, [.duplicateKey, .unknownReference]),
+        ("pareto-column", #"[{"category":"A","value":0},{"category":"B","value":0}]"#, #"{"unit":"m"}"#, [.contradiction]),
+        ("pareto-column", #"[{"category":"Other","value":9},{"category":"B","value":0}]"#, #"{"unit":"m","restCategory":"Other"}"#, []),
         ("horizontal-ranked-bar", #"[{"category":"A","value":1},{"category":"A","value":2}]"#, #"{"categoryOrder":["A"],"unit":"m"}"#, [.duplicateKey]),
         ("vertical-category-column", #"[{"category":"B","value":1},{"category":"A","value":0}]"#, #"{"categoryOrder":["A","B"],"unit":"m"}"#, []),
         ("vertical-category-column", #"[{"category":"A","value":1}]"#, #"{"categoryOrder":["A","B"],"unit":"m"}"#, [.emptySegment]),
@@ -99,6 +104,20 @@ import Testing
         ("renko-price-chart", #"[{"brick":0,"open":10,"close":12},{"brick":2,"open":12,"close":13}]"#, nil, [.incompleteRange, .contradiction]),
         ("renko-price-chart", #"[{"brick":0,"open":10,"close":12}]"#, #"{"brickSize":"0","priceBasis":"p","reversalRule":"r","unit":"m"}"#, [.contradiction]),
         ("ohlc-candlestick", #"[{"period":"D1","open":5,"close":7,"high":6,"low":6},{"period":"D2","open":5,"close":5,"high":5,"low":5}]"#, #"{"sessionOrder":"D1,D2","unit":"m"}"#, [.contradiction, .contradiction]),
+        ("high-low-close", #"[{"period":"D1","close":7,"high":6,"low":5},{"period":"D2","close":5,"high":7,"low":6}]"#, #"{"sessionOrder":["D1","D2"],"unit":"m"}"#, [.contradiction, .contradiction]),
+        ("high-low-close", #"[{"period":"D1","close":5,"high":5,"low":5},{"period":"D1","close":5,"high":5,"low":5}]"#, #"{"sessionOrder":["D1","D2"],"unit":"m"}"#, [.duplicateKey, .emptySegment]),
+        ("price-with-volume", #"[{"period":"D1","close":5,"high":6,"low":4,"volume":0},{"period":"D2","close":5,"high":6,"low":4,"volume":1}]"#, sessions, []),
+        ("price-with-volume", #"[{"period":"D1","open":5,"close":5,"high":6,"low":4,"volume":1},{"period":"D2","close":5,"high":6,"low":4,"volume":1}]"#, sessions, [.contradiction]),
+        ("price-with-volume", #"[{"period":"D1","open":7,"close":5,"high":6,"low":4,"volume":1},{"period":"D3","open":3,"close":5,"high":6,"low":4,"volume":1}]"#, sessions,
+         [.outsideDomain, .emptySegment, .contradiction, .contradiction]),
+        ("combined-period-series", combinedRows, #"{"leftUnit":"t","rightUnit":"%","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column"},{"name":"L","mark":"line","axis":"right"}]}"#, []),
+        ("combined-period-series", combinedRows, #"{"leftUnit":"t","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column"},{"name":"L","mark":"line","axis":"right"}]}"#, [.contradiction]),
+        ("combined-period-series", combinedRows, #"{"leftUnit":"t","rightUnit":"%","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column"},{"name":"L","mark":"line"}]}"#, [.contradiction]),
+        ("combined-period-series", combinedRows, #"{"leftUnit":"t","rightUnit":"%","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column","axis":"right"},{"name":"L","mark":"line","axis":"right"}]}"#, [.contradiction]),
+        ("combined-period-series", combinedRows, #"{"leftUnit":"t","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column"},{"name":"C","mark":"line"},{"name":"M","mark":"area"}]}"#,
+         [.duplicateKey, .outsideDomain, .emptySegment]),
+        ("combined-period-series", #"[{"period":"a","series":"C","value":1},{"period":"b","series":"L","value":2},{"period":"b","series":"L","value":null}]"#,
+         #"{"leftUnit":"t","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column"},{"name":"L","mark":"line"}]}"#, [.duplicateKey, .contradiction]),
         ("waterfall-contributions", #"[{"step":"a","kind":"total","value":1},{"step":"b","kind":"change"},{"step":"c","kind":"total","value":3},{"step":"c","kind":"total"}]"#, nil, [.duplicateKey, .missingPair, .contradiction]),
         ("waterfall-contributions", #"[{"step":"a","kind":"total","part":"X","value":3},{"step":"a","kind":"total","part":"Y","value":1},{"step":"b","kind":"change","part":"X","value":-1},{"step":"c","kind":"total"}]"#, nil, []),
         ("waterfall-contributions", #"[{"step":"a","kind":"total","part":"X","value":3},{"step":"b","kind":"change","part":"X","value":-1},{"step":"b","kind":"change","part":"Y","value":2},{"step":"c","kind":"change","value":2},{"step":"d","kind":"total","part":"X"}]"#, nil, [.contradiction, .missingPair, .missingPair]),
@@ -133,6 +152,8 @@ import Testing
         ("barcode-distribution", #"[{"group":"A","value":1},{"group":"A","value":1}]"#, nil, []),
         ("empirical-cdf", #"[{"group":"A","value":1},{"group":"A","value":1}]"#, nil, []),
         ("proportional-area-bubble", #"[{"x":1,"y":1,"size":0},{"x":2,"y":1,"size":0}]"#, nil, [.contradiction]),
+        ("grouped-area-bubble", #"[{"group":"A","x":1,"y":1,"size":0},{"group":"B","x":2,"y":1,"size":0}]"#, nil, [.contradiction]),
+        ("grouped-area-bubble", #"[{"group":"A","x":1,"y":1,"size":0},{"group":"A","x":1,"y":1,"size":3}]"#, nil, []),
         ("quadrant-reference-scatter", #"[{"group":"A","x":1,"y":1}]"#, #"{"xReference":"5 m","xUnit":"m","yReference":" 5 ","yUnit":"m"}"#, [.contradiction]),
         ("grouped-sample-boxplot", #"[{"group":"A","value":1},{"group":"A","value":1},{"group":"A","value":1},{"group":"A","value":1},{"group":"A","value":1},{"group":"B","value":1}]"#,
          #"{"groupOrder":["A","B"],"quartileMethod":"linear-r7","unit":"mm","whiskerPolicy":"tukey-1.5-iqr"}"#, [.contradiction]),
@@ -214,6 +235,12 @@ import Testing
         let field = #"[{"x":0,"y":0,"value":0},{"x":1,"y":0,"value":1}]"#
         #expect(try kinds("sampled-field-raster", #"{"colorScale":"log"}"#, field) == [.outsideDomain])
         #expect(try kinds("sampled-field-raster", #"{"colorScale":"linear"}"#, field) == [])
+        // The example has columns on the left scale and a line on the right one.
+        let combined = try #require(catalog.specimen("combined-period-series"))
+        for (view, count) in [(#"{"leftAxis":"data"}"#, 1), (#"{"rightAxis":"data"}"#, 0), (#"{"columns":"stacked"}"#, 0)] {
+            let found = catalog.checkSemantics(data: combined.example.data, context: combined.example.context, parameters: try JSONValue(json: view), for: combined).diagnostics
+            #expect(found.count == count, "\(view): \(found)")
+        }
     }
 
     @Test(arguments: ["stacked-proportion-column", "diverging-stacked-bar", "horizontal-stacked-composition", "horizontal-stacked-proportion", "radial-part-to-whole",

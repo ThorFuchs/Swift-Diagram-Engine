@@ -224,8 +224,11 @@ private let shared = Result { try Projector.bundled() }
     }
 
     @Test func aTableWithoutCirclesRefusesThem() async throws {
-        await #expect(throws: ProjectionError.additionNotDrawn("display", engine: "plot", engines: ["composition-graphics"])) {
+        do {
             _ = try await table(engine: "plot")
+            Issue.record("Observable Plot has no circles.")
+        } catch ProjectionError.optionsNotDrawn(let found) {
+            #expect(found.map(\.path).contains("context.columns[1].display") && found.allSatisfy { $0.engines == ["composition-graphics"] }, "\(found)")
         }
     }
 }

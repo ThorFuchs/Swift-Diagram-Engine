@@ -14,8 +14,33 @@
   38 types of Swift-Chart-Graphics take it. The total can be switched on where the values are declared additive.
 - **Filled circles in tables**: `display` and `maximum` of a column in `typed-data-table`, drawn by
   Swift-Composition-Graphics.
-- `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow, a break or a circle refuses
+- `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow or a break refuses
   the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
+- **Changed look:** native charts have the finer drawing of Swift-Chart-Graphics 0.8 in both profiles, with values at the marks
+  and quiet axes. `diagram-v1` keeps its colours, corners and font.
+- **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
+  `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
+  Swift-Chart-Graphics 0.8. Rules check their rows, such as that a high is the highest price of its row, that a
+  scale with columns starts at zero, and that the category for the rest of a Pareto chart has a row.
+- **A host can choose the layout of control flows**: `GraphGraphicsDiagramEngine.registration(flowLayout:)` takes any
+  `GraphLayoutProvider` of Swift-Graph-Graphics, such as its optional Graphviz layout. This package links none, and
+  `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing
+  takes its place. `GraphGraphicsDiagramEngine.artwork(of:style:)` draws a scene that the host has placed itself.
+- **Networks with given positions** (`graphs/network/prepared-directed-network`) draw the labels of their links, which were
+  left out before. A declared node that no link names has no position and is refused; it was put at the origin.
+- `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
+  directed ones. They were read and ignored. Documents of the catalogue can't contain them.
+- A cancelled `graph` drawing stops after its layout.
+- **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
+  `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
+  the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
+  refused. With Swift-Diagram-Catalog 1.5.0 it concerns `icon` of `equal-points` and `argument-steps`, and in Observable
+  Plot `display` and `maximum` of `typed-data-table`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
+  for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
+- A document names columns in `unused` that only its rows have, not just the declared ones.
+
+## 0.12.0 — 2026-12-26
+
 - **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
   `strategy-house`, `equal-points` and `argument-steps`, as arrows, stairs, a pyramid or rows. Swift-Composition-Graphics
   draws them from the same rows, as high as their text. Rules check the parts of a house, the order of steps and
@@ -37,8 +62,8 @@
 - **A document style reaches maps, compositions, widgets, calendars and graphs too**, with its gradients and patterns:
   - Maps draw land, water, names, borders, classes and scales in the colours of the style, and follow a theme. Before,
     they had light colours of their own in every theme. The recipes of maps write no fixed colours any more.
-  - Compositions and widgets take colours and font of any style. In the classic profile they now have the colours of
-    the theme; the rounded look stays as it was.
+  - Compositions and widgets take the colours of any style, and its font when it is Source Sans 3 or Inter. In the
+    classic profile they now have the colours of the theme; the rounded look stays as it was.
   - Graphs draw the `fillStyle` of the parts `node` and `group`, and take colours and border of `group` and the colour of
     `edgeLabel`.
   - Colour and typeface specimens draw their sheet in the colours of the style. The swatches and faces stay.
@@ -59,6 +84,8 @@
     part of `label`.
   - A process without a `direction` turns when it would be wider than 616 points and the other way is narrower.
 - The gallery shows a type in the drawing of our own renderer first, if there is one. Before, Swift-Plot came first.
+- `standardCapabilities` says what each engine takes from a document style and what it leaves out. For charts, maps, colours
+  and typefaces it still said that they ignore one.
 - Swift-DiagramKit from 0.3.5, Swift-Color from 0.2.1, Swift-Cartography from 0.7.0, Swift-Composition-Graphics from
   0.9.0, Swift-Temporal-Graphics from 0.6.1, Swift-Graph-Graphics from 0.4.0, Swift-Color-Graphics from 0.2.0 and
   Swift-Typography-Graphics from 0.4.0. Maps, calendars, compositions, colours and typefaces have the new finish of these versions.

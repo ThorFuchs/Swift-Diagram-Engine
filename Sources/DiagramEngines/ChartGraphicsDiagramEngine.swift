@@ -153,7 +153,7 @@ extension DiagramError {
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
-    nonisolated static let rendererVersion = "4"
+    nonisolated static let rendererVersion = "5"
     /// The size of a chart without `DiagramRequest.chartSize`, in points.
     public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
 

@@ -92,7 +92,7 @@ be rebuilt with these pages.
 
 ## Runner split
 
-Ubuntu resolves the release, probes the gallery on Linux, converts **all seven**
+Ubuntu resolves the release, probes the gallery on Linux, converts **all eight**
 catalogues with strict warnings, checks the assembled site and handles Pages.
 Xcode 27.2 is needed for the Apple renderers, PDFKit validation, SwiftUI examples
 and public symbol graphs including DiagramViews. The Linux job relocates the

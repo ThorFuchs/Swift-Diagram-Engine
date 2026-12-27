@@ -249,7 +249,7 @@ jobs:
           name: docs-site-inputs-${{ needs.resolve.outputs.sha }}
           path: native/inputs
           retention-days: 14
-      - name: Build and check all seven catalogs
+      - name: Build and check all eight catalogs
         run: |
           export DOCS_APPLE_GRAPHS="$PWD/source/.docc-graphs"
           options=(--out "$RUNNER_TEMP/site" --source source --inputs "$PWD/native/inputs"

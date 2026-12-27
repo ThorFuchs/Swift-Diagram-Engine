@@ -54,6 +54,9 @@ public struct Projection: Sendable {
     /// Facts the semantic rules still miss, such as unconfirmed additivity.
     /// The projection went ahead; a client should ask for them.
     public var openQuestions: [SemanticDiagnostic]
+    /// Members of the payload that change only the look and that this engine doesn't draw. The drawing is right
+    /// without them; a client can name them.
+    public var leftOut: [OptionFinding]
 }
 
 public enum ProjectionError: Error, Equatable, Sendable {
@@ -74,6 +77,9 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case unknownProfile(String)
     case missingResource(String)
     case template(String)
+    /// The payload has members that this engine can't draw, so the drawing would say less than the data.
+    /// ``OptionFinding/engines`` names the engines that can.
+    case optionsNotDrawn([OptionFinding])
 }
 
 /// Projects a catalogue specimen onto an engine's native source with a
@@ -91,7 +97,8 @@ public enum ProjectionError: Error, Equatable, Sendable {
 /// and semantic rules, fill in parameter defaults, resolve the theme, render
 /// the recipe. Nothing is projected from an invalid payload. A missing fact,
 /// such as unconfirmed additivity, doesn't stop the projection; it is
-/// returned in ``Projection/openQuestions``.
+/// returned in ``Projection/openQuestions``. A member that the engine can't
+/// draw stops it, unless it changes only the look; see ``OptionFinding``.
 /// A backend the theme does not reach (``ThemeReach/none``) gets a request
 /// without style or themed appearance.
 public struct Projector: Sendable {
@@ -164,6 +171,9 @@ public struct Projector: Sendable {
         let semantics = catalog.checkSemantics(data: input.data, context: input.context, parameters: parameters,
                                                qualifications: input.qualifications, for: specimen)
         guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
+        let undrawn = try undrawnOptions(input, specimen: specimen, recipe: recipe)
+        let refused = undrawn.filter { $0.effect == .refused }
+        guard refused.isEmpty else { throw ProjectionError.optionsNotDrawn(refused) }
 
         try checkAdditions(input, specimen: specimen, engine: engineID)
 
@@ -206,11 +216,11 @@ public struct Projector: Sendable {
         }
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
-                          openQuestions: semantics.missingInformation)
+                          openQuestions: semantics.missingInformation, leftOut: undrawn)
     }
 
-    /// An engine that would ignore an addition doesn't get it. A chart without its break or a table without its
-    /// circles would say something else than the document.
+    /// An engine that would ignore an addition doesn't get it. A chart without its break
+    /// would say something else than the document.
     private func checkAdditions(_ input: ProjectionInput, specimen: Specimen, engine: String) throws {
         var wanted: [(name: String, engines: [String])] = []
         for kind in Set(input.annotations.map { $0["kind"]?.stringValue ?? "change" }).sorted() { wanted.append((kind, ["chart-graphics"])) }
@@ -227,8 +237,6 @@ public struct Projector: Sendable {
                 message: isKnown ? "The values are declared not to be additive, so their total means nothing." : "Nobody has confirmed that the values can be added up, so the table can't show a total.",
                 suggestion: isKnown ? "Leave the total out." : "Set additive to true if they can be added up, or leave the total out.")])
         }
-        let columns = specimen.id == "typed-data-table" ? input.context?["columns"]?.arrayValue ?? [] : []
-        if columns.contains(where: { $0["display"].map { $0 != .string("value") } ?? false }) { wanted.append(("display", ["composition-graphics"])) }
         for (name, engines) in wanted where !engines.contains(engine) {
             throw ProjectionError.additionNotDrawn(name, engine: engine, engines: engines.filter { recipes.recipe(specimen: specimen.id, engine: $0) != nil })
         }

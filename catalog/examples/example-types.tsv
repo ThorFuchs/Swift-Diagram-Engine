@@ -418,7 +418,7 @@ antv	bar/variation-waterfall.json	indexed-series/waterfall/waterfall-contributio
 antv	bar/variation-diverging.json	keyed-measures/bar/diverging-bar	
 antv	bar/variation-bullet.json	keyed-measures/bullet/target-bullet	
 antv	bar/variation-lollipop.json	keyed-measures/dot/lollipop-comparison	
-antv	bar/variation-pareto.json	cross-model-composition/dual-axis/dual-axis-chart	
+antv	bar/variation-pareto.json	keyed-measures/bar/pareto-column	
 antv	bar/variation-log-scale.json	keyed-measures/bar/horizontal-ranked-bar	
 antv	bar/variation-radial.json	keyed-measures/bar/horizontal-ranked-bar	
 antv	stacked/simple-energy-mix.json	keyed-measures/bar/stacked-absolute-column	
@@ -484,7 +484,7 @@ antv	boxplot/advanced-battery-life.json	sample-populations/box/prepared-boxplot
 antv	boxplot/showcase-tide-pools.json	sample-populations/box/grouped-sample-boxplot	
 antv	candlestick/simple-honey-days.json	indexed-series/financial/ohlc-candlestick	
 antv	candlestick/advanced-saffron-average.json	indexed-series/financial/ohlc-candlestick	
-antv	candlestick/showcase-tea-with-volume.json	indexed-series/financial/ohlc-candlestick	
+antv	candlestick/showcase-tea-with-volume.json	indexed-series/financial/price-with-volume	
 antv	violin/simple-pumpkin-weights.json	sample-populations/density/violin-density	
 antv	violin/advanced-sleep-by-age.json	sample-populations/density/violin-density	
 antv	violin/showcase-espresso-extraction.json	sample-populations/density/violin-density	
