@@ -127,6 +127,8 @@ data and context file, projects every usable view onto every recipe in both
 themes, checks each source and draws what this platform renders.
 `PreparationClient` computes a document's raw rows, names their source rows and
 draws the result with every engine, in the rounded and the classic look.
+`GraphClient` draws a control flow natively and, when it links that provider, with
+Graphviz (see [Docs/GraphAdapter.md](Docs/GraphAdapter.md)).
 `QuickStart` and `SiteGallery` make the drawings of the documentation site.
 
 ## Gallery
