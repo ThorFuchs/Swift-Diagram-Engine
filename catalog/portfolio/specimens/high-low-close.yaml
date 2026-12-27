@@ -1,0 +1,30 @@
+schemaVersion: 0.1.0
+id: high-low-close
+group: indexed-series
+family: financial
+name: High low close
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: open
+  normalizedWire: List<Record<close, high, low, period>>
+  requiredRoles:
+  - period
+  - high
+  - low
+  - close
+  reason: The prices of each trading period without an opening price.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.8.0
+  recipeGroupCandidate: high-low-close
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

@@ -116,13 +116,13 @@ struct NativeGraphicsTests {
     @Test func everyListedChartIsQualifiedAndEveryContractHasARecipe() throws {
         let catalog = projector.catalog
         let drawn = catalog.realizations.filter { $0.engine == "chart-graphics" }
-        #expect(drawn.count == 130)
+        #expect(drawn.count == 135)
         let listed = Set(drawn.map(\.type.description))
         // A newer Swift-Chart-Graphics may draw charts that the catalogue doesn't list yet, but it has to keep these.
         #expect(listed.subtracting(try ChartGraphicsSource.qualifiedSelectors()) == [])
         let fromDocuments = drawn.filter { $0.route == .recipe }.flatMap { catalog.specimens(for: $0.type) }.map(\.id)
         #expect(Set(Self.specimens("chart-graphics")) == Set(fromDocuments))
-        #expect(fromDocuments.count == 130)
+        #expect(fromDocuments.count == 135)
         let graphs = catalog.realizations.filter { $0.engine == "graph-graphics" && $0.route == .recipe }
         #expect(Set(graphs.map(\.type.description)) == Set(GraphGraphicsSource.Layout.allCases.map(\.rawValue)).subtracting(["graphs/network/prepared-directed-network"]),
                 "that one is read only for earlier sources")

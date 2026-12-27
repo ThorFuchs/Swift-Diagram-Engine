@@ -14,6 +14,19 @@
   Swift-Composition-Graphics.
 - `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow or a break refuses
   the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
+- **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
+  `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
+  Swift-Chart-Graphics 0.8. Rules check their rows, such as that a high is the highest price of its row, that a
+  scale with columns starts at zero, and that the category for the rest of a Pareto chart has a row.
+- **A host can choose the layout of control flows**: `GraphGraphicsDiagramEngine.registration(flowLayout:)` takes any
+  `GraphLayoutProvider` of Swift-Graph-Graphics, such as its optional Graphviz layout. This package links none, and
+  `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing
+  takes its place. `GraphGraphicsDiagramEngine.artwork(of:style:)` draws a scene that the host has placed itself.
+- **Networks with given positions** (`graphs/network/prepared-directed-network`) draw the labels of their links, which were
+  left out before. A declared node that no link names has no position and is refused; it was put at the origin.
+- `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
+  directed ones. They were read and ignored. Documents of the catalogue can't contain them.
+- A cancelled `graph` drawing stops after its layout.
 - **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
   `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
   the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is

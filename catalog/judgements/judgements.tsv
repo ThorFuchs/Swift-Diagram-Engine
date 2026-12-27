@@ -181,3 +181,9 @@ dated-event-timeline	All days belong to the declared calendar and time zone.
 strategy-house	Every pillar supports the goal, and the bases make possible what stands on them.
 equal-points	All points have the same rank and are of the same kind.
 argument-steps	Each step really comes after the one before it.
+combined-period-series	All series of one scale are in its declared unit, and null means unknown, not zero.
+combined-period-series	The two scales are read apart; where their marks meet means nothing.
+grouped-area-bubble	Sizes are comparable amounts across all groups, and a case with size 0 is missing from the drawing.
+pareto-column	The categories do not overlap and together make up the whole.
+price-with-volume	Price and volume come from the same market, and all prices are on one price basis.
+high-low-close	All prices are on one price basis, such as adjusted for splits or not.
