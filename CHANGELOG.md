@@ -7,6 +7,10 @@
   `family-tree` of Swift-Diagram-Catalog 1.6, placed by the layouts of Swift-Graph-Graphics 0.5. Rules check their rows, such as
   that the probabilities after a chance add up to 1. The probabilities of a fault tree and the
   expected values of a decision tree are computed. [What the adapter does](Docs/GraphAdapter.md#types-with-a-layout-of-their-own).
+- **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
+  `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
+  Swift-Chart-Graphics 0.8. Rules check their rows, such as that a high is the highest price of its row, that a
+  scale with columns starts at zero, and that the category for the rest of a Pareto chart has a row.
 - **A host can choose the layout of control flows**: `GraphGraphicsDiagramEngine.registration(flowLayout:)` takes any
   `GraphLayoutProvider` of Swift-Graph-Graphics, such as its optional Graphviz layout. This package links none, and
   `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing

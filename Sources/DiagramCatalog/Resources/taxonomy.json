@@ -262,6 +262,24 @@
        "semanticInput": "factor + lowInput + highInput + outcomeAtLow + outcomeAtHigh",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "chart-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/pareto-column.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "pareto-column",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one row per category. The total is above zero. The category for the rest, if there is one, has a row.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "category + value",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Comparable unit; baseline zero by default; category identity and order."
@@ -1737,6 +1755,24 @@
        "semanticInput": null,
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "chart-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/grouped-area-bubble.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "grouped-area-bubble",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Each row is one case. Sizes are not negative, and at least one is above zero.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "group + x + y + size + name",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
       }
      ],
      "qualification": "Paired coordinates, explicit metric/scale; size is area not radius semantics."
@@ -2056,6 +2092,24 @@
        "supplementalCaseCount": 0
       },
       {
+       "candidateEngines": [
+        "chart-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/combined-period-series.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "combined-period-series",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one row per period and series. The context lists each series once with its mark and its scale; both scales are labelled with their units.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "period + series + value; marks and scales of the series in the context",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
        "candidateEngines": [],
        "contract": "catalog/specimens/ordered-series/timeline/temporal-period-column.yaml",
        "contractMaturity": "documented-reference-not-admitted",
@@ -2249,6 +2303,42 @@
        "requiredChecks": null,
        "runtimeAdmission": "not-established-by-X06",
        "semanticInput": null,
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "chart-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/high-low-close.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "high-low-close",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one row per period, in the declared order. high and low enclose the close.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "period + high + low + close",
+       "status": "candidate-not-admitted",
+       "supplementalCaseCount": 0
+      },
+      {
+       "candidateEngines": [
+        "chart-graphics"
+       ],
+       "contract": "catalog/portfolio/specimens/price-with-volume.yaml",
+       "contractMaturity": "documented-reference-not-admitted",
+       "decisionStatus": "scope-included-design-candidate",
+       "historicalEngines": [],
+       "historicalEvidenceCount": 0,
+       "id": "price-with-volume",
+       "parameters": null,
+       "realizationEvidence": "recipe",
+       "requiredChecks": "Exactly one row per period, in the declared order. high and low enclose the other prices. Every row has an opening price, or none has.",
+       "runtimeAdmission": "recipe",
+       "semanticInput": "period + high + low + close + volume + open",
        "status": "candidate-not-admitted",
        "supplementalCaseCount": 0
       }

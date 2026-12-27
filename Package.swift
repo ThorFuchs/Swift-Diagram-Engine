@@ -121,8 +121,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
-        // The first version that draws the second forms of the catalogue's 1.3.0.
-        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.6.0"),
+        // The first version with two scales in one chart, which five types of the catalogue's 1.6.0 need.
+        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.8.0"),
         // The first version with the layouts of the twelve types that the catalogue's 1.6.0 adds.
         .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.5.0"),
     ],
