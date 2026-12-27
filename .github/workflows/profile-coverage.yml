@@ -1,0 +1,113 @@
+name: Profile coverage
+
+# What was tested of each diagram type, as JSON (Docs/ProfileCoverage.md). Linux runs with the changes that
+# can alter it. The Mac runs only by hand, in parts of bounded length that wait for each other.
+on:
+  pull_request:
+    paths:
+      - 'Examples/CoverageProbe/**'
+      - 'schema/profile-coverage-*'
+      - 'tools/coverage/**'
+      - 'tools/profile_coverage.py'
+      - 'Sources/DiagramCatalog/**'
+      - 'Sources/DiagramProjection/**'
+      - 'Package.swift'
+      - '.github/workflows/profile-coverage.yml'
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: Which of the eight parts to run on the Mac, as a JSON list
+        default: '[1, 2, 3, 4, 5, 6, 7, 8]'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  linux:
+    name: Linux (contract to projection)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Swift 6.4.2
+        run: |
+          curl -sSfL https://download.swift.org/swift-6.4.2-release/ubuntu2404/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-ubuntu24.04.tar.gz | sudo tar xz -C /opt
+          echo /opt/swift-6.4.2-RELEASE-ubuntu24.04/usr/bin >> $GITHUB_PATH
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libharfbuzz-dev libfreetype-dev
+          pip install -r requirements-catalog.txt
+      - name: Tests of the probe
+        run: swift test --package-path Examples/CoverageProbe
+      - name: Observe, export and check
+        run: |
+          python3 tools/profile_coverage.py run --out coverage --jobs 4
+          python3 tools/profile_coverage.py check coverage/coverage.json --require linux
+          cp Examples/CoverageProbe/Package.resolved coverage/
+          cat coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-linux
+          path: coverage
+
+  apple:
+    name: Mac, part ${{ matrix.part }} of 8
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/profile_coverage.py run --out coverage --shard ${{ matrix.part }}/8 --jobs 2 --time-limit 1200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-mac-${{ matrix.part }}
+          path: coverage
+
+  export:
+    name: Join the parts
+    needs: [linux, apple]
+    if: "!cancelled() && github.event_name == 'workflow_dispatch'"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: coverage
+          merge-multiple: true
+          pattern: coverage-*
+      - name: Export and check
+        run: |
+          pip install -r requirements-catalog.txt
+          REVISION=$(python3 -c 'import json, sys; print(json.loads(open(sys.argv[1]).readline())["catalogue"]["revision"])' "$(ls coverage/observations-*.jsonl | head -1)")
+          git clone --quiet https://github.com/ThorFuchs/Swift-Diagram-Catalog.git "$RUNNER_TEMP/catalogue"
+          git -C "$RUNNER_TEMP/catalogue" checkout --quiet "$REVISION"
+          python3 tools/profile_coverage.py export --out coverage --catalogue "$RUNNER_TEMP/catalogue"
+          cat coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/profile_coverage.py check coverage/coverage.json --require linux macOS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage

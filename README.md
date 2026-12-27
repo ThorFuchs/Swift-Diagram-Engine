@@ -154,6 +154,7 @@ and example, is written in
 [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog). See
 [docs/catalog-architecture.md](docs/catalog-architecture.md), and
 [docs/type-coverage.md](docs/type-coverage.md) for which engine draws which type.
+[Docs/ProfileCoverage.md](Docs/ProfileCoverage.md) says how to test that, and how to read the result as JSON.
 
 ## Licence
 

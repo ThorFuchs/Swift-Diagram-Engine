@@ -1,0 +1,1474 @@
+{
+ "base": {
+  "catalogue": {
+   "package": "Swift-Diagram-Catalog",
+   "revision": "736eff37add4c906a52e6fcd2c1c56800beb64dc",
+   "version": "1.6.0"
+  },
+  "engine": {
+   "modified": false,
+   "package": "Swift-Diagram-Engine",
+   "revision": "ba40cf2ba4a4f5dba64acd3d43767a5191ccf1d1",
+   "version": "0.13.0"
+  }
+ },
+ "comparedPlatforms": [
+  "linux",
+  "macOS"
+ ],
+ "existingTypes": {
+  "count": 365,
+  "options": [
+   {
+    "after": "refused",
+    "before": "refused",
+    "change": "reason",
+    "engine": "graph-graphics",
+    "option": "context/groups",
+    "type": "graphs/workflow/control-flow"
+   },
+   {
+    "after": "refused",
+    "before": "refused",
+    "change": "reason",
+    "engine": "graph-graphics",
+    "option": "context/nodes/*/group",
+    "type": "graphs/workflow/control-flow"
+   },
+   {
+    "after": "refused",
+    "before": "refused",
+    "change": "reason",
+    "engine": "graphviz",
+    "option": "context/groups",
+    "type": "graphs/workflow/control-flow"
+   },
+   {
+    "after": "refused",
+    "before": "refused",
+    "change": "reason",
+    "engine": "graphviz",
+    "option": "context/nodes/*/group",
+    "type": "graphs/workflow/control-flow"
+   },
+   {
+    "after": "refused",
+    "before": "refused",
+    "change": "reason",
+    "engine": "mermaid",
+    "option": "context/groups",
+    "type": "graphs/workflow/control-flow"
+   },
+   {
+    "after": "refused",
+    "before": "refused",
+    "change": "reason",
+    "engine": "mermaid",
+    "option": "context/nodes/*/group",
+    "type": "graphs/workflow/control-flow"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "context/currentStep",
+    "type": "role-structured/argument/argument-steps"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "context/targetStep",
+    "type": "role-structured/argument/argument-steps"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "context/turnStep",
+    "type": "role-structured/argument/argument-steps"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "data/*/details",
+    "type": "role-structured/argument/argument-steps"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "data/*/icon",
+    "type": "role-structured/argument/argument-steps"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "parameters/arrangement=valley",
+    "type": "role-structured/argument/argument-steps"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "context/ranked",
+    "type": "role-structured/argument/equal-points"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "data/*/figure",
+    "type": "role-structured/argument/equal-points"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "data/*/icon",
+    "type": "role-structured/argument/equal-points"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "data/*/details",
+    "type": "role-structured/argument/strategy-house"
+   },
+   {
+    "after": null,
+    "before": "refused",
+    "change": "drawn",
+    "engine": "composition-graphics",
+    "option": "parameters/arrangement",
+    "type": "role-structured/argument/strategy-house"
+   }
+  ],
+  "recipesAdded": [],
+  "recipesRemoved": [],
+  "sources": [
+   {
+    "engine": "chart-graphics",
+    "fixture": "option-data-table",
+    "type": "keyed-measures/bar/grouped-column"
+   },
+   {
+    "engine": "chart-graphics",
+    "fixture": "option-data-table-total",
+    "type": "keyed-measures/bar/grouped-column"
+   }
+  ]
+ },
+ "firstRecipes": {
+  "byEngine": {
+   "composition-graphics": 23
+  },
+  "byModel": {
+   "composition": 1,
+   "role-structured": 20,
+   "trees": 2
+  },
+  "types": [
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "composition/editorial/composition.message-figure"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/choice-grid"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/core-rings"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/described-cycle"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/described-milestones"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/driver-tree"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/four-fields"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/grouped-points"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/hub-and-spokes"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/lane-roadmap"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/level-pyramid"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/linked-statements"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/people-cards"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/portfolio-map"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/pros-and-cons"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/question-tree"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/quotes"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/reasons-and-conclusion"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/shifts"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/statement-matrix"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "role-structured/outline/steps-and-support"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "trees/containment-layout/nested-blocks"
+   },
+   {
+    "engines": [
+     "composition-graphics"
+    ],
+    "type": "trees/tree/organization-chart"
+   }
+  ]
+ },
+ "head": {
+  "catalogue": {
+   "package": "Swift-Diagram-Catalog",
+   "revision": "736eff37add4c906a52e6fcd2c1c56800beb64dc",
+   "version": "1.6.0"
+  },
+  "engine": {
+   "modified": false,
+   "package": "Swift-Diagram-Engine",
+   "revision": "ce004c696e8a79eb46503525adaa2900001a69cd",
+   "version": "0.14.0"
+  }
+ },
+ "keys": {
+  "added": [],
+  "base": 388,
+  "contractChanged": [],
+  "head": 388,
+  "removed": []
+ },
+ "noLongerProven": [],
+ "packages": {
+  "linux": {},
+  "macOS": {}
+ },
+ "results": [
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-current-step",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-current-step",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-current-step",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-current-step",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-current-step",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-current-step",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-target-step",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-target-step",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-target-step",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-target-step",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-target-step",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-target-step",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-valley",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-valley",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-valley",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-valley",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-valley",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-valley",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/argument-steps"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-figure",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-figure",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-figure",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-figure",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-figure",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-figure",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-icon",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-ranked",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-ranked",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-ranked",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-ranked",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-ranked",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-ranked",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-unknown-icon",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-unknown-icon",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-unknown-icon",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-unknown-icon",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-unknown-icon",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-unknown-icon",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/equal-points"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-details",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-layers",
+   "format": "pdf",
+   "platform": "linux",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-layers",
+   "format": "png",
+   "platform": "linux",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": "unsupportedPlatform",
+    "result": "unsupported",
+    "stoppedAt": "backend"
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-layers",
+   "format": "svg",
+   "platform": "linux",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-layers",
+   "format": "pdf",
+   "platform": "macOS",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-layers",
+   "format": "png",
+   "platform": "macOS",
+   "type": "role-structured/argument/strategy-house"
+  },
+  {
+   "after": {
+    "code": null,
+    "result": "proven",
+    "stoppedAt": null
+   },
+   "before": {
+    "code": "optionsNotDrawn",
+    "result": "refused",
+    "stoppedAt": "projection"
+   },
+   "engine": "composition-graphics",
+   "fixture": "option-layers",
+   "format": "svg",
+   "platform": "macOS",
+   "type": "role-structured/argument/strategy-house"
+  }
+ ],
+ "version": 1
+}

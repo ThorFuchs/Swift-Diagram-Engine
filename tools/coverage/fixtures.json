@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "fixtures": [
+  {"id": "option-icon", "type": "role-structured/argument/equal-points", "uses": ["data/*/icon"], "set": {"/source/rows/0/icon": "users"}},
+  {"id": "option-unknown-icon", "type": "role-structured/argument/equal-points", "uses": ["data/*/icon"], "set": {"/source/rows/0/icon": "no-such-icon"}},
+  {"id": "option-figure", "type": "role-structured/argument/equal-points", "uses": ["data/*/figure"], "set": {"/source/rows/0/figure": "42 %"}, "shows": ["42"]},
+  {"id": "option-ranked", "type": "role-structured/argument/equal-points", "uses": ["context/ranked"], "set": {"/source/context/ranked": true}},
+  {"id": "option-icon", "type": "role-structured/argument/argument-steps", "uses": ["data/*/icon"], "set": {"/source/rows/0/icon": "users"}},
+  {"id": "option-details", "type": "role-structured/argument/argument-steps", "uses": ["data/*/details"], "set": {"/source/rows/0/details": ["Boards", "Compost"]}, "shows": ["Compost"]},
+  {"id": "option-current-step", "type": "role-structured/argument/argument-steps", "uses": ["context/currentStep"], "set": {"/source/context/currentStep": "Harvest"}},
+  {"id": "option-target-step", "type": "role-structured/argument/argument-steps", "uses": ["context/targetStep"], "set": {"/source/context/targetStep": "Street"}},
+  {"id": "option-valley", "type": "role-structured/argument/argument-steps", "uses": ["context/turnStep", "parameters/arrangement"], "set": {"/source/context/turnStep": "Harvest", "/presentation/arrangement": "valley"}},
+  {"id": "option-details", "type": "role-structured/argument/strategy-house", "uses": ["data/*/details"], "set": {"/source/rows/1/details": ["Compost", "Lentils"]}, "shows": ["Lentils"]},
+  {"id": "option-layers", "type": "role-structured/argument/strategy-house", "uses": ["parameters/arrangement"], "set": {"/presentation/arrangement": "layers"}},
+  {"id": "option-numbered", "type": "role-structured/outline/grouped-points", "uses": ["context/numbered"], "set": {"/source/context/numbered": true}},
+  {"id": "option-stressed", "type": "role-structured/outline/grouped-points", "uses": ["data/*/stressed"], "set": {"/source/rows/0/stressed": true}},
+  {"id": "option-groups", "type": "graphs/workflow/control-flow", "uses": ["context/groups", "context/nodes/*/group"], "set": {"/source/context/groups": [{"group": "Depot"}], "/source/context/nodes/2/group": "Depot"}, "shows": ["Depot"]},
+  {"id": "option-circles", "type": "indexed-grids/indexed-table/typed-data-table", "uses": ["context/columns/*/display", "context/columns/*/maximum"], "set": {"/source/context/columns/1/display": "filledCircle", "/source/context/columns/1/maximum": 3}},
+  {"id": "option-section", "type": "indexed-series/timeline/ordered-event-timeline", "uses": ["data/*/section"], "set": {"/source/rows/0/section": "Preface"}},
+  {"id": "option-symbol-opacity", "type": "geography/symbol-map/proportional-symbol-map", "uses": ["parameters/symbolOpacity"], "set": {"/presentation/symbolOpacity": 0.4}},
+  {"id": "option-size", "type": "graphs/network/directed-network", "uses": ["parameters/width", "parameters/height"], "set": {"/presentation/width": 500, "/presentation/height": 300}},
+  {"id": "option-size", "type": "trees/tree/indented-tree", "uses": ["parameters/width", "parameters/height"], "set": {"/presentation/width": 500, "/presentation/height": 300}},
+  {"id": "option-size", "type": "trees/tree/tidy-tree", "uses": ["parameters/width", "parameters/height"], "set": {"/presentation/width": 500, "/presentation/height": 300}},
+  {"id": "option-change", "type": "keyed-measures/bar/grouped-column", "uses": ["annotations/change"], "set": {"/annotations": [{"kind": "change", "from": {"category": "North", "segment": "Direct"}, "to": {"category": "South", "segment": "Direct"}, "show": "percent"}]}, "shows": ["20"]},
+  {"id": "option-value-line", "type": "keyed-measures/bar/grouped-column", "uses": ["annotations/valueLine"], "set": {"/annotations": [{"kind": "valueLine", "at": 10, "label": "Goal"}]}, "shows": ["Goal"]},
+  {"id": "option-value-break", "type": "keyed-measures/bar/grouped-column", "uses": ["presentation/valueBreak"], "set": {"/presentation/valueBreak": {"from": 5.5, "to": 8}}},
+  {"id": "option-data-table", "type": "keyed-measures/bar/grouped-column", "uses": ["presentation/dataTable"], "set": {"/presentation/dataTable": true}, "shows": ["16.8"]},
+  {"id": "option-data-table-total", "type": "keyed-measures/bar/grouped-column", "uses": ["presentation/dataTable/total"], "set": {"/presentation/dataTable": {"total": true}, "/projection/additive": true}, "shows": ["23.3"]}
+ ]
+}

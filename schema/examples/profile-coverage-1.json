@@ -1,0 +1,768 @@
+{
+"version": 1,
+"catalogue": {
+ "package": "Swift-Diagram-Catalog",
+ "revision": "736eff37add4c906a52e6fcd2c1c56800beb64dc",
+ "version": "1.6.0"
+},
+"engine": {
+ "modified": false,
+ "package": "Swift-Diagram-Engine",
+ "revision": "ce004c696e8a79eb46503525adaa2900001a69cd",
+ "version": "0.14.0"
+},
+"fixtures": "78b20c97fff6c2f765f124c3447bcf8677c838da0873110c17eb210f345b0fc3",
+"probe": "ba946fcff4101e1e6e1679fabddcea15aab127cce4d47056eec186898c0519e7",
+"runs": [
+ {
+  "architecture": "x86_64",
+  "backends": {},
+  "cases": 14,
+  "expectedCases": 14,
+  "packages": [
+   {
+    "identity": "swift-antv",
+    "revision": "553cee72192bdf3aade27bce8cbb32db187cb3ff",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-asn1",
+    "revision": "298eca20ac3bff311aea140d21ee221f1cc04460",
+    "version": "1.8.1"
+   },
+   {
+    "identity": "swift-cartography",
+    "revision": "9d6cac82e78295b602aeb3db74f573ef1f725d53",
+    "version": "0.7.0"
+   },
+   {
+    "identity": "swift-chart-graphics",
+    "revision": "48fde6113a331f72476dd2950755067b52fa738b",
+    "version": "0.8.0"
+   },
+   {
+    "identity": "swift-color",
+    "revision": "26a8b4b977ea5c5a768b98e26040a2d2899320a0",
+    "version": "0.2.1"
+   },
+   {
+    "identity": "swift-color-graphics",
+    "revision": "c633fd23aca33e1174fe2688844cd86ec3364a2c",
+    "version": "0.2.0"
+   },
+   {
+    "identity": "swift-composition-graphics",
+    "revision": "f42b9364f843f70882a2da5c42c5f3fabe4eca53",
+    "version": "0.11.0"
+   },
+   {
+    "identity": "swift-crypto",
+    "revision": "df01f95c89b1e93435419ed15ffd51c9d98293db",
+    "version": "5.4.0"
+   },
+   {
+    "identity": "swift-diagram-catalog",
+    "revision": "736eff37add4c906a52e6fcd2c1c56800beb64dc",
+    "version": "1.6.0"
+   },
+   {
+    "identity": "swift-diagramkit",
+    "revision": "13fdb312d451bb8e9ddfc68ff1c030932e95291b",
+    "version": "0.3.5"
+   },
+   {
+    "identity": "swift-echarts",
+    "revision": "c4c60bd4662018a0e265e3901c721bd88e999c50",
+    "version": "0.4.0"
+   },
+   {
+    "identity": "swift-fonts",
+    "revision": "19dc14b93419043665e6b292ee67cfdf7ccf128b",
+    "version": "0.3.2"
+   },
+   {
+    "identity": "swift-graph-graphics",
+    "revision": "998b85093d4c90299d6472781ca65b9601e80229",
+    "version": "0.5.0"
+   },
+   {
+    "identity": "swift-graphviz",
+    "revision": "4509bd93eaec45f43e0f2410d59077e4ea078454",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-json",
+    "revision": "9e7511b1bf9d2cf7ac2eeb66976d4d7f0a752612",
+    "version": "2.1.0"
+   },
+   {
+    "identity": "swift-liquid",
+    "revision": "bd8ec0e5a6fb88c1956d2bc7d1eaeb8a7192f2e6",
+    "version": "4.1.0"
+   },
+   {
+    "identity": "swift-mermaid",
+    "revision": "5e592447610c5592eec103c5111167c99963935f",
+    "version": "0.5.0"
+   },
+   {
+    "identity": "swift-pivot",
+    "revision": "da8efff2365513a53d3e990b2ce3f44280eecc79",
+    "version": "1.0.0"
+   },
+   {
+    "identity": "swift-plantuml",
+    "revision": "a5c8e29cb8c23e7721fcf51c128f228c876486e2",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-plot",
+    "revision": "eceb25f41934ecbfff816a7fbd585cde0b01491b",
+    "version": "0.2.0"
+   },
+   {
+    "identity": "swift-styles",
+    "revision": "1b30e30da8680d3e9ccb47ff17c9a89be18059c5",
+    "version": "1.0.0"
+   },
+   {
+    "identity": "swift-temporal-graphics",
+    "revision": "f7498c25ea516320118b43a5aff7e8331628aaa0",
+    "version": "0.6.1"
+   },
+   {
+    "identity": "swift-typography",
+    "revision": "6cbd07b10dfc54947667e88af9c3c2f0facc101c",
+    "version": "0.3.2"
+   },
+   {
+    "identity": "swift-typography-graphics",
+    "revision": "45e0b6bb07ad230ca8360bdf53fb41b4b358491a",
+    "version": "0.4.0"
+   },
+   {
+    "identity": "swift-vectorkit",
+    "revision": "6ebbf1aca158329450e3ef239e7860bf60960d21",
+    "version": "0.4.0"
+   },
+   {
+    "identity": "swift-vega-lite",
+    "revision": "5872d89a465b6e09e22dd3713052fccf8916b9da",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-zip",
+    "revision": "e0f94f5815800fbe7d2c08f11c396833b0218117",
+    "version": "0.1.0"
+   }
+  ],
+  "platform": "linux",
+  "system": "Ubuntu 24.04.5 LTS",
+  "toolchain": "Swift version 6.4.2 (swift-6.4.2-RELEASE)"
+ },
+ {
+  "architecture": "arm64",
+  "backends": {
+   "antv-g2": "g2-5.4.8+g-6.3.3+swift-antv.2",
+   "cartography": "swift-cartography-0.7.0+natural-earth-v5.1.2-standard-50m-r2",
+   "chart-graphics": "chart-graphics-5+styles.4aa9e25+macOS.27.3.0+swift-diagram-engine.3",
+   "color-graphics": "color-graphics-cg05.2+request.2",
+   "composition-graphics": "composition-graphics-0.11.0+engines.5408d3da8cca5e49",
+   "echarts": "echarts-6.1.0+swift-echarts.3",
+   "graph-graphics": "graph-graphics-1+swift-diagram-engine.8",
+   "graphviz": "graphviz-graphviz 16.1.0 (graphviz-pure 1.2.0)+swift-diagram-engine.1",
+   "mermaid": "mermaid-12.3.0+swift-mermaid.4",
+   "plantuml": "plantuml-1.2026.10+graphviz-graphviz 16.1.0 (graphviz-pure 1.2.0)+swift-plantuml.3",
+   "plot": "plot-0.6.19+swift-plot.2",
+   "temporal-graphics": "temporal-graphics-0.6.1",
+   "typography-graphics": "typography-graphics-0.4.0+swift-typography.0.3.native",
+   "vega-lite": "vega-lite-6.5.0+vega-6.4.0+swift-vega-lite.4"
+  },
+  "cases": 14,
+  "expectedCases": 14,
+  "packages": [
+   {
+    "identity": "swift-antv",
+    "revision": "553cee72192bdf3aade27bce8cbb32db187cb3ff",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-asn1",
+    "revision": "298eca20ac3bff311aea140d21ee221f1cc04460",
+    "version": "1.8.1"
+   },
+   {
+    "identity": "swift-cartography",
+    "revision": "9d6cac82e78295b602aeb3db74f573ef1f725d53",
+    "version": "0.7.0"
+   },
+   {
+    "identity": "swift-chart-graphics",
+    "revision": "48fde6113a331f72476dd2950755067b52fa738b",
+    "version": "0.8.0"
+   },
+   {
+    "identity": "swift-color",
+    "revision": "26a8b4b977ea5c5a768b98e26040a2d2899320a0",
+    "version": "0.2.1"
+   },
+   {
+    "identity": "swift-color-graphics",
+    "revision": "c633fd23aca33e1174fe2688844cd86ec3364a2c",
+    "version": "0.2.0"
+   },
+   {
+    "identity": "swift-composition-graphics",
+    "revision": "f42b9364f843f70882a2da5c42c5f3fabe4eca53",
+    "version": "0.11.0"
+   },
+   {
+    "identity": "swift-crypto",
+    "revision": "df01f95c89b1e93435419ed15ffd51c9d98293db",
+    "version": "5.4.0"
+   },
+   {
+    "identity": "swift-diagram-catalog",
+    "revision": "736eff37add4c906a52e6fcd2c1c56800beb64dc",
+    "version": "1.6.0"
+   },
+   {
+    "identity": "swift-diagramkit",
+    "revision": "13fdb312d451bb8e9ddfc68ff1c030932e95291b",
+    "version": "0.3.5"
+   },
+   {
+    "identity": "swift-echarts",
+    "revision": "c4c60bd4662018a0e265e3901c721bd88e999c50",
+    "version": "0.4.0"
+   },
+   {
+    "identity": "swift-fonts",
+    "revision": "19dc14b93419043665e6b292ee67cfdf7ccf128b",
+    "version": "0.3.2"
+   },
+   {
+    "identity": "swift-graph-graphics",
+    "revision": "998b85093d4c90299d6472781ca65b9601e80229",
+    "version": "0.5.0"
+   },
+   {
+    "identity": "swift-graphviz",
+    "revision": "4509bd93eaec45f43e0f2410d59077e4ea078454",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-json",
+    "revision": "9e7511b1bf9d2cf7ac2eeb66976d4d7f0a752612",
+    "version": "2.1.0"
+   },
+   {
+    "identity": "swift-liquid",
+    "revision": "bd8ec0e5a6fb88c1956d2bc7d1eaeb8a7192f2e6",
+    "version": "4.1.0"
+   },
+   {
+    "identity": "swift-mermaid",
+    "revision": "5e592447610c5592eec103c5111167c99963935f",
+    "version": "0.5.0"
+   },
+   {
+    "identity": "swift-pivot",
+    "revision": "da8efff2365513a53d3e990b2ce3f44280eecc79",
+    "version": "1.0.0"
+   },
+   {
+    "identity": "swift-plantuml",
+    "revision": "a5c8e29cb8c23e7721fcf51c128f228c876486e2",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-plot",
+    "revision": "eceb25f41934ecbfff816a7fbd585cde0b01491b",
+    "version": "0.2.0"
+   },
+   {
+    "identity": "swift-styles",
+    "revision": "1b30e30da8680d3e9ccb47ff17c9a89be18059c5",
+    "version": "1.0.0"
+   },
+   {
+    "identity": "swift-temporal-graphics",
+    "revision": "f7498c25ea516320118b43a5aff7e8331628aaa0",
+    "version": "0.6.1"
+   },
+   {
+    "identity": "swift-typography",
+    "revision": "6cbd07b10dfc54947667e88af9c3c2f0facc101c",
+    "version": "0.3.2"
+   },
+   {
+    "identity": "swift-typography-graphics",
+    "revision": "45e0b6bb07ad230ca8360bdf53fb41b4b358491a",
+    "version": "0.4.0"
+   },
+   {
+    "identity": "swift-vectorkit",
+    "revision": "6ebbf1aca158329450e3ef239e7860bf60960d21",
+    "version": "0.4.0"
+   },
+   {
+    "identity": "swift-vega-lite",
+    "revision": "5872d89a465b6e09e22dd3713052fccf8916b9da",
+    "version": "0.3.0"
+   },
+   {
+    "identity": "swift-zip",
+    "revision": "e0f94f5815800fbe7d2c08f11c396833b0218117",
+    "version": "0.1.0"
+   }
+  ],
+  "platform": "macOS",
+  "system": "macOS 27.3",
+  "toolchain": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+ }
+],
+"engines": [
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "antv-g2",
+  "language": "g2",
+  "name": "AntV G2",
+  "package": "Swift-AntV",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "cartography",
+  "language": "map",
+  "name": "Cartography",
+  "package": "Swift-Cartography",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png"
+  ],
+  "id": "chart-graphics",
+  "language": "swift-charts",
+  "name": "Chart Graphics",
+  "package": "Swift-Chart-Graphics",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "color-graphics",
+  "language": "color",
+  "name": "Color Graphics",
+  "package": "Swift-Color-Graphics",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "composition-graphics",
+  "language": "composition",
+  "name": "Composition Graphics",
+  "package": "Swift-Composition-Graphics",
+  "platforms": [
+   "iOS",
+   "macOS",
+   "visionOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "echarts",
+  "language": "echarts",
+  "name": "Apache ECharts",
+  "package": "Swift-ECharts",
+  "platforms": [
+   "iOS",
+   "macOS",
+   "visionOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "graph-graphics",
+  "language": "graph",
+  "name": "Graph Graphics",
+  "package": "Swift-Graph-Graphics",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "graphviz",
+  "language": "graphviz",
+  "name": "Graphviz",
+  "package": "Swift-GraphViz",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "mermaid",
+  "language": "mermaid",
+  "name": "Mermaid",
+  "package": "Swift-Mermaid",
+  "platforms": [
+   "iOS",
+   "macOS",
+   "visionOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "plantuml",
+  "language": "plantuml",
+  "name": "PlantUML",
+  "package": "Swift-PlantUML",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "plot",
+  "language": "observable-plot",
+  "name": "Observable Plot",
+  "package": "Swift-Plot",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "temporal-graphics",
+  "language": "temporal",
+  "name": "Temporal Graphics",
+  "package": "Swift-Temporal-Graphics",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "typography-graphics",
+  "language": "typography",
+  "name": "Typography Graphics",
+  "package": "Swift-Typography-Graphics",
+  "platforms": [
+   "iOS",
+   "macOS"
+  ]
+ },
+ {
+  "formats": [
+   "pdf",
+   "png",
+   "svg"
+  ],
+  "id": "vega-lite",
+  "language": "vega-lite",
+  "name": "Vega-Lite",
+  "package": "Swift-Vega-Lite",
+  "platforms": [
+   "iOS",
+   "macOS",
+   "visionOS"
+  ]
+ }
+],
+"outsideCatalogue": [
+ "cross-model-composition/aligned-views/aligned-chart-panels",
+ "cross-model-composition/aligned-views/pie-rose-comparison",
+ "cross-model-composition/coordinated-views/coordinated-chart-panels",
+ "cross-model-composition/dual-axis/dual-axis-chart",
+ "cross-model-composition/metric-panels/metric-dashboard",
+ "cross-model-composition/metric-panels/repeated-metric-panels",
+ "outside-scope/document-typesetting/document-typesetting",
+ "outside-scope/ui-wireframe/ui-wireframe",
+ "presentation-technique/graph-label-layout/rich-node-card-layout",
+ "presentation-technique/graph-label-layout/table-label",
+ "presentation-technique/graph-styling/edge-style-sampler",
+ "presentation-technique/graph-styling/node-shape-sampler",
+ "presentation-technique/metric-typography/typographic-metric-card"
+],
+"summary": {
+ "exampleOnly": 0,
+ "platforms": {
+  "linux": {
+   "drawnTypes": {
+    "pdf": 0,
+    "png": 0,
+    "svg": 0
+   },
+   "projectedTypes": 5,
+   "results": {
+    "refused": 3,
+    "unsupported": 39
+   }
+  },
+  "macOS": {
+   "drawnTypes": {
+    "pdf": 3,
+    "png": 4,
+    "svg": 3
+   },
+   "projectedTypes": 5,
+   "results": {
+    "proven": 28,
+    "refused": 6,
+    "unknown": 2,
+    "unsupported": 6
+   }
+  }
+ },
+ "recipes": 6,
+ "rows": 168,
+ "types": 5,
+ "withRecipe": 5,
+ "withoutRoute": 0
+},
+"profiles": [
+{"candidateEngines":["composition-graphics"],"contract":{"accepts":[],"digest":"cc13d0d19df8881e81e50def17b3d1af469752ef07b6c07c9598ede46be09756"},"formerKeys":[],"isKnownToEngine":true,"name":"Figure card","preparation":{"by":null,"hasComputation":false,"kind":"none","operations":[]},"proven":[],"results":{"notRun":6,"refused":3,"unsupported":3},"route":"recipe","routes":[{"declaration":"recipe","engine":"composition-graphics","examples":3,"language":"composition","undrawnOptions":[]}],"rows":12,"type":"composition/media/composition.figure-card"},
+{"candidateEngines":["cartography"],"contract":{"accepts":[],"digest":"d70552fba2acf0abd11c2ff42c1bfb19258d3499ff838a80af8685c3815e4297"},"formerKeys":[],"isKnownToEngine":true,"name":"Geographic locator map","preparation":{"by":"drawing","hasComputation":false,"kind":"domain","operations":[]},"proven":["cartography/png/macOS"],"results":{"notRun":3,"proven":1,"unknown":2,"unsupported":6},"route":"recipe","routes":[{"declaration":"recipe","engine":"cartography","examples":3,"language":"map","undrawnOptions":[{"effect":"noted","option":"context/outlines","reason":"The coasts and borders come from the map data of Swift-Cartography instead."}]}],"rows":12,"type":"geography/map/geographic-locator-map"},
+{"candidateEngines":[],"contract":{"accepts":[],"digest":"99ff2203cdf400fe0e1a507ae05b11bd973964cd79a82bdc3a80fab0db3e4b9d"},"formerKeys":[],"isKnownToEngine":true,"name":"Typed data table","preparation":{"by":null,"hasComputation":false,"kind":"none","operations":[]},"proven":["composition-graphics/pdf/macOS","composition-graphics/png/macOS","composition-graphics/svg/macOS","plot/pdf/macOS","plot/png/macOS","plot/svg/macOS"],"results":{"notRun":18,"proven":9,"refused":6,"unsupported":39},"route":"recipe","routes":[{"declaration":"recipe","engine":"composition-graphics","examples":0,"language":"composition","undrawnOptions":[]},{"declaration":"example","engine":"echarts","examples":1,"language":"echarts","undrawnOptions":[]},{"declaration":"recipe","engine":"plot","examples":1,"language":"observable-plot","undrawnOptions":[{"effect":"refused","option":"context/columns/*/display=filledCircle","reason":"Observable Plot writes the cells as text."},{"effect":"refused","option":"context/columns/*/display=filledCircleWithValue","reason":"Observable Plot writes the cells as text."},{"effect":"refused","option":"context/columns/*/maximum","reason":"It says when a circle is full, and there are no circles."}]},{"declaration":"example","engine":"vega-lite","examples":1,"language":"vega-lite","undrawnOptions":[]}],"rows":72,"type":"indexed-grids/indexed-table/typed-data-table"},
+{"candidateEngines":["composition-graphics"],"contract":{"accepts":[],"digest":"0b964bc28dd0a756e85068023d0bc977bd35f70a98876d3a26768e26da4da38f"},"formerKeys":[],"isKnownToEngine":true,"name":"Equal points","preparation":{"by":null,"hasComputation":false,"kind":"none","operations":[]},"proven":["composition-graphics/pdf/macOS","composition-graphics/png/macOS","composition-graphics/svg/macOS"],"results":{"notRun":30,"proven":15,"unsupported":15},"route":"recipe","routes":[{"declaration":"recipe","engine":"composition-graphics","examples":0,"language":"composition","undrawnOptions":[]}],"rows":60,"type":"role-structured/argument/equal-points"},
+{"candidateEngines":["composition-graphics"],"contract":{"accepts":[],"digest":"385db3e8c625cb34e99c58d9f9c2baba7d82f365044a3f96d10ab4a4fdbe00c1"},"formerKeys":[],"isKnownToEngine":true,"name":"Quotes","preparation":{"by":null,"hasComputation":false,"kind":"none","operations":[]},"proven":["composition-graphics/pdf/macOS","composition-graphics/png/macOS","composition-graphics/svg/macOS"],"results":{"notRun":6,"proven":3,"unsupported":3},"route":"recipe","routes":[{"declaration":"recipe","engine":"composition-graphics","examples":0,"language":"composition","undrawnOptions":[]}],"rows":12,"type":"role-structured/outline/quotes"}
+],
+"rows": [
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["fit","variant","width"],"drawing":null,"evidence":{"fixtureDigest":"90bf78d1e6555d57a61592ba64dfef8af8e56f081b0145a91722001260a833d7","run":"linux","sourceDigest":"fb9614607874b75912fa6f4bf8e2aca65a7c0297f629077a8c62c1f3070c232f"},"fixture":"example","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["fit","variant","width"],"drawing":null,"evidence":{"fixtureDigest":"90bf78d1e6555d57a61592ba64dfef8af8e56f081b0145a91722001260a833d7","run":"linux","sourceDigest":"fb9614607874b75912fa6f4bf8e2aca65a7c0297f629077a8c62c1f3070c232f"},"fixture":"example","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["fit","variant","width"],"drawing":null,"evidence":{"fixtureDigest":"90bf78d1e6555d57a61592ba64dfef8af8e56f081b0145a91722001260a833d7","run":"linux","sourceDigest":"fb9614607874b75912fa6f4bf8e2aca65a7c0297f629077a8c62c1f3070c232f"},"fixture":"example","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0+engines.5408d3da8cca5e49","code":"backendRefused","declaration":"recipe","defaults":["fit","variant","width"],"drawing":null,"evidence":{"fixtureDigest":"90bf78d1e6555d57a61592ba64dfef8af8e56f081b0145a91722001260a833d7","run":"macOS","sourceDigest":"fb9614607874b75912fa6f4bf8e2aca65a7c0297f629077a8c62c1f3070c232f"},"fixture":"example","format":"pdf","message":"semantic asset.missing at /input/asset/assetID","omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"refused","steps":{"backend":"passed","contract":"passed","output":"refused","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"output","suitability":"suitable","type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0+engines.5408d3da8cca5e49","code":"backendRefused","declaration":"recipe","defaults":["fit","variant","width"],"drawing":null,"evidence":{"fixtureDigest":"90bf78d1e6555d57a61592ba64dfef8af8e56f081b0145a91722001260a833d7","run":"macOS","sourceDigest":"fb9614607874b75912fa6f4bf8e2aca65a7c0297f629077a8c62c1f3070c232f"},"fixture":"example","format":"png","message":"semantic asset.missing at /input/asset/assetID","omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"refused","steps":{"backend":"passed","contract":"passed","output":"refused","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"output","suitability":"suitable","type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0+engines.5408d3da8cca5e49","code":"backendRefused","declaration":"recipe","defaults":["fit","variant","width"],"drawing":null,"evidence":{"fixtureDigest":"90bf78d1e6555d57a61592ba64dfef8af8e56f081b0145a91722001260a833d7","run":"macOS","sourceDigest":"fb9614607874b75912fa6f4bf8e2aca65a7c0297f629077a8c62c1f3070c232f"},"fixture":"example","format":"svg","message":"semantic asset.missing at /input/asset/assetID","omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"refused","steps":{"backend":"passed","contract":"passed","output":"refused","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"output","suitability":"suitable","type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"composition/media/composition.figure-card","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"cartography","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"cartography","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"cartography","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","locale","projection","showCapitals","showLabels","width"],"drawing":null,"evidence":{"fixtureDigest":"6b7c53bf811e000822fce371e97d92167aee9d6606707340f9343c8c90425229","run":"linux","sourceDigest":"8ea7db8f5676b2828f745b1aad00e4df2cc230739634f002954cc05afe37111f"},"fixture":"example","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS","omittedOptions":[],"platform":"linux","requestedEngine":"cartography","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":"cartography"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","locale","projection","showCapitals","showLabels","width"],"drawing":null,"evidence":{"fixtureDigest":"6b7c53bf811e000822fce371e97d92167aee9d6606707340f9343c8c90425229","run":"linux","sourceDigest":"8ea7db8f5676b2828f745b1aad00e4df2cc230739634f002954cc05afe37111f"},"fixture":"example","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS","omittedOptions":[],"platform":"linux","requestedEngine":"cartography","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":"cartography"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","locale","projection","showCapitals","showLabels","width"],"drawing":null,"evidence":{"fixtureDigest":"6b7c53bf811e000822fce371e97d92167aee9d6606707340f9343c8c90425229","run":"linux","sourceDigest":"8ea7db8f5676b2828f745b1aad00e4df2cc230739634f002954cc05afe37111f"},"fixture":"example","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS","omittedOptions":[],"platform":"linux","requestedEngine":"cartography","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":"cartography"},
+{"backendVersion":"swift-cartography-0.7.0+natural-earth-v5.1.2-standard-50m-r2","code":"noLabelFound","declaration":"recipe","defaults":["height","locale","projection","showCapitals","showLabels","width"],"drawing":{"height":440,"labelsExpected":1,"labelsFound":0,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"6b7c53bf811e000822fce371e97d92167aee9d6606707340f9343c8c90425229","run":"macOS","sourceDigest":"8ea7db8f5676b2828f745b1aad00e4df2cc230739634f002954cc05afe37111f"},"fixture":"example","format":"pdf","message":"None of these is in the drawing's text: KE","omittedOptions":[],"platform":"macOS","requestedEngine":"cartography","result":"unknown","steps":{"backend":"passed","contract":"passed","output":"unknown","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"output","suitability":"suitable","type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":"cartography"},
+{"backendVersion":"swift-cartography-0.7.0+natural-earth-v5.1.2-standard-50m-r2","code":null,"declaration":"recipe","defaults":["height","locale","projection","showCapitals","showLabels","width"],"drawing":{"height":440,"width":640},"evidence":{"fixtureDigest":"6b7c53bf811e000822fce371e97d92167aee9d6606707340f9343c8c90425229","run":"macOS","sourceDigest":"8ea7db8f5676b2828f745b1aad00e4df2cc230739634f002954cc05afe37111f"},"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"cartography","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":"cartography"},
+{"backendVersion":"swift-cartography-0.7.0+natural-earth-v5.1.2-standard-50m-r2","code":"noLabelFound","declaration":"recipe","defaults":["height","locale","projection","showCapitals","showLabels","width"],"drawing":{"elements":348,"height":440,"labelsExpected":1,"labelsFound":0,"text":"searchable","width":640},"evidence":{"fixtureDigest":"6b7c53bf811e000822fce371e97d92167aee9d6606707340f9343c8c90425229","run":"macOS","sourceDigest":"8ea7db8f5676b2828f745b1aad00e4df2cc230739634f002954cc05afe37111f"},"fixture":"example","format":"svg","message":"None of these is in the drawing's text: KE","omittedOptions":[],"platform":"macOS","requestedEngine":"cartography","result":"unknown","steps":{"backend":"passed","contract":"passed","output":"unknown","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"output","suitability":"suitable","type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":"cartography"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"cartography","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"cartography","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"cartography","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"geography/map/geographic-locator-map","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":"ff1d8f66a8030b7b2ff4707a33883f137600caccbde1980e4d9dae4ea099384b"},"fixture":"example","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":"ff1d8f66a8030b7b2ff4707a33883f137600caccbde1980e4d9dae4ea099384b"},"fixture":"example","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":"ff1d8f66a8030b7b2ff4707a33883f137600caccbde1980e4d9dae4ea099384b"},"fixture":"example","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"height":219,"labelsExpected":0,"labelsFound":0,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":"ff1d8f66a8030b7b2ff4707a33883f137600caccbde1980e4d9dae4ea099384b"},"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"height":219,"width":640},"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":"ff1d8f66a8030b7b2ff4707a33883f137600caccbde1980e4d9dae4ea099384b"},"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"elements":36,"height":219,"labelsExpected":0,"labelsFound":0,"text":"searchable","width":640},"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":"ff1d8f66a8030b7b2ff4707a33883f137600caccbde1980e4d9dae4ea099384b"},"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"d783121ba48aa9ee2a1a8942a536e8c081c3fc76124a60d2c5316d1200874c9c","run":"linux","sourceDigest":"06a04d8f66789194f56a96d8e0245394549e190c5b8437575bdf9f08961df7bf"},"fixture":"option-circles","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"d783121ba48aa9ee2a1a8942a536e8c081c3fc76124a60d2c5316d1200874c9c","run":"linux","sourceDigest":"06a04d8f66789194f56a96d8e0245394549e190c5b8437575bdf9f08961df7bf"},"fixture":"option-circles","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"d783121ba48aa9ee2a1a8942a536e8c081c3fc76124a60d2c5316d1200874c9c","run":"linux","sourceDigest":"06a04d8f66789194f56a96d8e0245394549e190c5b8437575bdf9f08961df7bf"},"fixture":"option-circles","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"height":219,"labelsExpected":0,"labelsFound":0,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"911f2d70d9475185347c8e99fc3e144fdc89117f20ac04fe062c68128a645ddd","run":"macOS","sourceDigest":"06a04d8f66789194f56a96d8e0245394549e190c5b8437575bdf9f08961df7bf"},"fixture":"option-circles","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"height":219,"width":640},"evidence":{"fixtureDigest":"911f2d70d9475185347c8e99fc3e144fdc89117f20ac04fe062c68128a645ddd","run":"macOS","sourceDigest":"06a04d8f66789194f56a96d8e0245394549e190c5b8437575bdf9f08961df7bf"},"fixture":"option-circles","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"elements":41,"height":219,"labelsExpected":0,"labelsFound":0,"text":"searchable","width":640},"evidence":{"fixtureDigest":"911f2d70d9475185347c8e99fc3e144fdc89117f20ac04fe062c68128a645ddd","run":"macOS","sourceDigest":"06a04d8f66789194f56a96d8e0245394549e190c5b8437575bdf9f08961df7bf"},"fixture":"option-circles","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":null},"fixture":"example","format":"pdf","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"linux","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":null},"fixture":"example","format":"png","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"linux","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":null},"fixture":"example","format":"svg","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"linux","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":null},"fixture":"example","format":"pdf","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"macOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":null},"fixture":"example","format":"png","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"macOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":null},"fixture":"example","format":"svg","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"macOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"echarts","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"plot","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"plot","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"plot","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":"42dc3fae3bc87e26829fb3eb04263ad59383af17f90398fd7b4126bb941f2c52"},"fixture":"example","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS","omittedOptions":[],"platform":"linux","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"plot"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":"42dc3fae3bc87e26829fb3eb04263ad59383af17f90398fd7b4126bb941f2c52"},"fixture":"example","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS","omittedOptions":[],"platform":"linux","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"plot"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["height","width"],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":"42dc3fae3bc87e26829fb3eb04263ad59383af17f90398fd7b4126bb941f2c52"},"fixture":"example","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS","omittedOptions":[],"platform":"linux","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"plot"},
+{"backendVersion":"plot-0.6.19+swift-plot.2","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"height":360,"labelsExpected":0,"labelsFound":0,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":"42dc3fae3bc87e26829fb3eb04263ad59383af17f90398fd7b4126bb941f2c52"},"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"plot","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"plot"},
+{"backendVersion":"plot-0.6.19+swift-plot.2","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"height":360,"width":640},"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":"42dc3fae3bc87e26829fb3eb04263ad59383af17f90398fd7b4126bb941f2c52"},"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"plot","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"plot"},
+{"backendVersion":"plot-0.6.19+swift-plot.2","code":null,"declaration":"recipe","defaults":["height","width"],"drawing":{"elements":36,"height":360,"labelsExpected":0,"labelsFound":0,"text":"searchable","width":640},"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":"42dc3fae3bc87e26829fb3eb04263ad59383af17f90398fd7b4126bb941f2c52"},"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"plot","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":"plot"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"plot","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"plot","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"plot","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"optionsNotDrawn","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"7fa77caf57cafd6bb7efdbc6963435ee32ebd9c6328ffc5992778e9e77249d16","run":"linux","sourceDigest":null},"fixture":"option-circles","format":"pdf","message":"context.columns[1].display: plot doesn't draw this. Observable Plot writes the cells as text. Draw it with composition-graphics, or remove it. context.columns[1].maximum: plot doesn't draw this. It says when a circle is full, and there are no circles. Draw it with composition-graphics, or remove it.","omittedOptions":[{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. Observable Plot writes the cells as text.","option":"context/columns/*/display=filledCircle","path":"context.columns[1].display"},{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. It says when a circle is full, and there are no circles.","option":"context/columns/*/maximum","path":"context.columns[1].maximum"}],"platform":"linux","requestedEngine":"plot","result":"refused","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"refused","selection":"passed"},"stoppedAt":"projection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"optionsNotDrawn","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"7fa77caf57cafd6bb7efdbc6963435ee32ebd9c6328ffc5992778e9e77249d16","run":"linux","sourceDigest":null},"fixture":"option-circles","format":"png","message":"context.columns[1].display: plot doesn't draw this. Observable Plot writes the cells as text. Draw it with composition-graphics, or remove it. context.columns[1].maximum: plot doesn't draw this. It says when a circle is full, and there are no circles. Draw it with composition-graphics, or remove it.","omittedOptions":[{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. Observable Plot writes the cells as text.","option":"context/columns/*/display=filledCircle","path":"context.columns[1].display"},{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. It says when a circle is full, and there are no circles.","option":"context/columns/*/maximum","path":"context.columns[1].maximum"}],"platform":"linux","requestedEngine":"plot","result":"refused","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"refused","selection":"passed"},"stoppedAt":"projection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"optionsNotDrawn","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"7fa77caf57cafd6bb7efdbc6963435ee32ebd9c6328ffc5992778e9e77249d16","run":"linux","sourceDigest":null},"fixture":"option-circles","format":"svg","message":"context.columns[1].display: plot doesn't draw this. Observable Plot writes the cells as text. Draw it with composition-graphics, or remove it. context.columns[1].maximum: plot doesn't draw this. It says when a circle is full, and there are no circles. Draw it with composition-graphics, or remove it.","omittedOptions":[{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. Observable Plot writes the cells as text.","option":"context/columns/*/display=filledCircle","path":"context.columns[1].display"},{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. It says when a circle is full, and there are no circles.","option":"context/columns/*/maximum","path":"context.columns[1].maximum"}],"platform":"linux","requestedEngine":"plot","result":"refused","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"refused","selection":"passed"},"stoppedAt":"projection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"optionsNotDrawn","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"b4e0d76732e57723f9912c497678760efe092e72afe482965af1ed7bfec7bbe0","run":"macOS","sourceDigest":null},"fixture":"option-circles","format":"pdf","message":"context.columns[1].display: plot doesn't draw this. Observable Plot writes the cells as text. Draw it with composition-graphics, or remove it. context.columns[1].maximum: plot doesn't draw this. It says when a circle is full, and there are no circles. Draw it with composition-graphics, or remove it.","omittedOptions":[{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. Observable Plot writes the cells as text.","option":"context/columns/*/display=filledCircle","path":"context.columns[1].display"},{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. It says when a circle is full, and there are no circles.","option":"context/columns/*/maximum","path":"context.columns[1].maximum"}],"platform":"macOS","requestedEngine":"plot","result":"refused","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"refused","selection":"passed"},"stoppedAt":"projection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"optionsNotDrawn","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"b4e0d76732e57723f9912c497678760efe092e72afe482965af1ed7bfec7bbe0","run":"macOS","sourceDigest":null},"fixture":"option-circles","format":"png","message":"context.columns[1].display: plot doesn't draw this. Observable Plot writes the cells as text. Draw it with composition-graphics, or remove it. context.columns[1].maximum: plot doesn't draw this. It says when a circle is full, and there are no circles. Draw it with composition-graphics, or remove it.","omittedOptions":[{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. Observable Plot writes the cells as text.","option":"context/columns/*/display=filledCircle","path":"context.columns[1].display"},{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. It says when a circle is full, and there are no circles.","option":"context/columns/*/maximum","path":"context.columns[1].maximum"}],"platform":"macOS","requestedEngine":"plot","result":"refused","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"refused","selection":"passed"},"stoppedAt":"projection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"optionsNotDrawn","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"b4e0d76732e57723f9912c497678760efe092e72afe482965af1ed7bfec7bbe0","run":"macOS","sourceDigest":null},"fixture":"option-circles","format":"svg","message":"context.columns[1].display: plot doesn't draw this. Observable Plot writes the cells as text. Draw it with composition-graphics, or remove it. context.columns[1].maximum: plot doesn't draw this. It says when a circle is full, and there are no circles. Draw it with composition-graphics, or remove it.","omittedOptions":[{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. Observable Plot writes the cells as text.","option":"context/columns/*/display=filledCircle","path":"context.columns[1].display"},{"effect":"refused","engines":["composition-graphics"],"message":"plot doesn't draw this. It says when a circle is full, and there are no circles.","option":"context/columns/*/maximum","path":"context.columns[1].maximum"}],"platform":"macOS","requestedEngine":"plot","result":"refused","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"refused","selection":"passed"},"stoppedAt":"projection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-circles","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"plot","result":"unsupported","steps":{"backend":"unsupported","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"backend","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":null},"fixture":"example","format":"pdf","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"linux","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":null},"fixture":"example","format":"png","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"linux","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"linux","sourceDigest":null},"fixture":"example","format":"svg","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"linux","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":null},"fixture":"example","format":"pdf","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"macOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":null},"fixture":"example","format":"png","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"macOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"19e17de5fcf33c72c4e444bf561e7839e4a0cf5d27cb0b94a603cdb4d1adbd7a","run":"macOS","sourceDigest":null},"fixture":"example","format":"svg","message":"No recipe turns the contract into a source of this engine.","omittedOptions":[],"platform":"macOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"blocked","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"unsupported","selection":"unsupported"},"stoppedAt":"selection","suitability":"suitable","type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"noRecipe","declaration":"example","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"vega-lite","result":"unsupported","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"unsupported"},"stoppedAt":"selection","suitability":null,"type":"indexed-grids/indexed-table/typed-data-table","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"b8c6aa80c09fe7819fe464972ac5c0afca0bec49d98cc572325e47e6b3b5b98e","run":"linux","sourceDigest":"98be47c70c93f70476bfd72f0bcb6de5437e4094df3283c7ebde45475a1d9fa6"},"fixture":"example","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"b8c6aa80c09fe7819fe464972ac5c0afca0bec49d98cc572325e47e6b3b5b98e","run":"linux","sourceDigest":"98be47c70c93f70476bfd72f0bcb6de5437e4094df3283c7ebde45475a1d9fa6"},"fixture":"example","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"b8c6aa80c09fe7819fe464972ac5c0afca0bec49d98cc572325e47e6b3b5b98e","run":"linux","sourceDigest":"98be47c70c93f70476bfd72f0bcb6de5437e4094df3283c7ebde45475a1d9fa6"},"fixture":"example","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":140,"labelsExpected":6,"labelsFound":6,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"b8c6aa80c09fe7819fe464972ac5c0afca0bec49d98cc572325e47e6b3b5b98e","run":"macOS","sourceDigest":"98be47c70c93f70476bfd72f0bcb6de5437e4094df3283c7ebde45475a1d9fa6"},"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":140,"width":640},"evidence":{"fixtureDigest":"b8c6aa80c09fe7819fe464972ac5c0afca0bec49d98cc572325e47e6b3b5b98e","run":"macOS","sourceDigest":"98be47c70c93f70476bfd72f0bcb6de5437e4094df3283c7ebde45475a1d9fa6"},"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"elements":14,"height":140,"labelsExpected":6,"labelsFound":6,"text":"searchable","width":640},"evidence":{"fixtureDigest":"b8c6aa80c09fe7819fe464972ac5c0afca0bec49d98cc572325e47e6b3b5b98e","run":"macOS","sourceDigest":"98be47c70c93f70476bfd72f0bcb6de5437e4094df3283c7ebde45475a1d9fa6"},"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-figure","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-figure","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-figure","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"9a944053c24093325e04819918f8dcfcada86f4247a89e272587813d74be34aa","run":"linux","sourceDigest":"6a5cbdc40f062238ff0ed38a79c9a91722054cc702d6ca0320e35867b30b58a2"},"fixture":"option-figure","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"9a944053c24093325e04819918f8dcfcada86f4247a89e272587813d74be34aa","run":"linux","sourceDigest":"6a5cbdc40f062238ff0ed38a79c9a91722054cc702d6ca0320e35867b30b58a2"},"fixture":"option-figure","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"9a944053c24093325e04819918f8dcfcada86f4247a89e272587813d74be34aa","run":"linux","sourceDigest":"6a5cbdc40f062238ff0ed38a79c9a91722054cc702d6ca0320e35867b30b58a2"},"fixture":"option-figure","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":172,"labelsExpected":6,"labelsFound":6,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"1e160018fdfd5909f2c4c687139bc0171a65dafc82073b87003c03be3a4e7cda","run":"macOS","sourceDigest":"6a5cbdc40f062238ff0ed38a79c9a91722054cc702d6ca0320e35867b30b58a2"},"fixture":"option-figure","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":172,"width":640},"evidence":{"fixtureDigest":"1e160018fdfd5909f2c4c687139bc0171a65dafc82073b87003c03be3a4e7cda","run":"macOS","sourceDigest":"6a5cbdc40f062238ff0ed38a79c9a91722054cc702d6ca0320e35867b30b58a2"},"fixture":"option-figure","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"elements":15,"height":172,"labelsExpected":6,"labelsFound":6,"text":"searchable","width":640},"evidence":{"fixtureDigest":"1e160018fdfd5909f2c4c687139bc0171a65dafc82073b87003c03be3a4e7cda","run":"macOS","sourceDigest":"6a5cbdc40f062238ff0ed38a79c9a91722054cc702d6ca0320e35867b30b58a2"},"fixture":"option-figure","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-figure","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-figure","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-figure","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-icon","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-icon","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-icon","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"daed0bf12f7930cd885ec2a876743015179c91bd9bc901b49c286b344bcc5b3c","run":"linux","sourceDigest":"41c75a047fea567b69ad74892cf91f91e2ca0f189dd9380b4e326d257a23f4ad"},"fixture":"option-icon","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"daed0bf12f7930cd885ec2a876743015179c91bd9bc901b49c286b344bcc5b3c","run":"linux","sourceDigest":"41c75a047fea567b69ad74892cf91f91e2ca0f189dd9380b4e326d257a23f4ad"},"fixture":"option-icon","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"daed0bf12f7930cd885ec2a876743015179c91bd9bc901b49c286b344bcc5b3c","run":"linux","sourceDigest":"41c75a047fea567b69ad74892cf91f91e2ca0f189dd9380b4e326d257a23f4ad"},"fixture":"option-icon","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":178,"labelsExpected":7,"labelsFound":6,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"e84d148e4b09745291e5c082264a51fe5bc0a27440ac5fc136f3cb7314ea40c1","run":"macOS","sourceDigest":"41c75a047fea567b69ad74892cf91f91e2ca0f189dd9380b4e326d257a23f4ad"},"fixture":"option-icon","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":178,"width":640},"evidence":{"fixtureDigest":"e84d148e4b09745291e5c082264a51fe5bc0a27440ac5fc136f3cb7314ea40c1","run":"macOS","sourceDigest":"41c75a047fea567b69ad74892cf91f91e2ca0f189dd9380b4e326d257a23f4ad"},"fixture":"option-icon","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"elements":19,"height":178,"labelsExpected":7,"labelsFound":6,"text":"searchable","width":640},"evidence":{"fixtureDigest":"e84d148e4b09745291e5c082264a51fe5bc0a27440ac5fc136f3cb7314ea40c1","run":"macOS","sourceDigest":"41c75a047fea567b69ad74892cf91f91e2ca0f189dd9380b4e326d257a23f4ad"},"fixture":"option-icon","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-icon","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-icon","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-icon","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-ranked","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-ranked","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-ranked","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"c9fac433bcc948e6dda56836bb0734cc23ed09872bf6fdf8e9fa5304c1167591","run":"linux","sourceDigest":"47a40004c5937114e38df186e30ca4035daa16289393a216ca29da22b3c33db7"},"fixture":"option-ranked","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"c9fac433bcc948e6dda56836bb0734cc23ed09872bf6fdf8e9fa5304c1167591","run":"linux","sourceDigest":"47a40004c5937114e38df186e30ca4035daa16289393a216ca29da22b3c33db7"},"fixture":"option-ranked","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"c9fac433bcc948e6dda56836bb0734cc23ed09872bf6fdf8e9fa5304c1167591","run":"linux","sourceDigest":"47a40004c5937114e38df186e30ca4035daa16289393a216ca29da22b3c33db7"},"fixture":"option-ranked","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":164,"labelsExpected":6,"labelsFound":6,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"62aba8be4c2beb8afb3f3bba5a4c3d049eeb970a28885d41e34e7e4813cd3525","run":"macOS","sourceDigest":"47a40004c5937114e38df186e30ca4035daa16289393a216ca29da22b3c33db7"},"fixture":"option-ranked","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":164,"width":640},"evidence":{"fixtureDigest":"62aba8be4c2beb8afb3f3bba5a4c3d049eeb970a28885d41e34e7e4813cd3525","run":"macOS","sourceDigest":"47a40004c5937114e38df186e30ca4035daa16289393a216ca29da22b3c33db7"},"fixture":"option-ranked","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"elements":17,"height":164,"labelsExpected":6,"labelsFound":6,"text":"searchable","width":640},"evidence":{"fixtureDigest":"62aba8be4c2beb8afb3f3bba5a4c3d049eeb970a28885d41e34e7e4813cd3525","run":"macOS","sourceDigest":"47a40004c5937114e38df186e30ca4035daa16289393a216ca29da22b3c33db7"},"fixture":"option-ranked","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-ranked","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-ranked","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-ranked","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-unknown-icon","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-unknown-icon","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-unknown-icon","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"98f4a43ef4195afc5ededa7933ee82db192f0b7ef11991b2e89956c79c595aab","run":"linux","sourceDigest":"67b2b183cb975114a30b0447fc8f6dc8b4fb59ba6ff5cc7d1faf0efc033b9738"},"fixture":"option-unknown-icon","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[{"code":"unknownIcon","message":"There is no icon named 'no-such-icon'; a neutral sign is drawn instead.","path":"data[0].icon"}],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"98f4a43ef4195afc5ededa7933ee82db192f0b7ef11991b2e89956c79c595aab","run":"linux","sourceDigest":"67b2b183cb975114a30b0447fc8f6dc8b4fb59ba6ff5cc7d1faf0efc033b9738"},"fixture":"option-unknown-icon","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[{"code":"unknownIcon","message":"There is no icon named 'no-such-icon'; a neutral sign is drawn instead.","path":"data[0].icon"}],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":[],"drawing":null,"evidence":{"fixtureDigest":"98f4a43ef4195afc5ededa7933ee82db192f0b7ef11991b2e89956c79c595aab","run":"linux","sourceDigest":"67b2b183cb975114a30b0447fc8f6dc8b4fb59ba6ff5cc7d1faf0efc033b9738"},"fixture":"option-unknown-icon","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[{"code":"unknownIcon","message":"There is no icon named 'no-such-icon'; a neutral sign is drawn instead.","path":"data[0].icon"}],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":178,"labelsExpected":7,"labelsFound":6,"pages":1,"text":"searchable","width":640},"evidence":{"fixtureDigest":"2a46af3faa3ed7dcd57c5042b74167685f2e04a875850ba8acc3502a2099a24c","run":"macOS","sourceDigest":"67b2b183cb975114a30b0447fc8f6dc8b4fb59ba6ff5cc7d1faf0efc033b9738"},"fixture":"option-unknown-icon","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[{"code":"unknownIcon","message":"There is no icon named 'no-such-icon'; a neutral sign is drawn instead.","path":"data[0].icon"}],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"height":178,"width":640},"evidence":{"fixtureDigest":"2a46af3faa3ed7dcd57c5042b74167685f2e04a875850ba8acc3502a2099a24c","run":"macOS","sourceDigest":"67b2b183cb975114a30b0447fc8f6dc8b4fb59ba6ff5cc7d1faf0efc033b9738"},"fixture":"option-unknown-icon","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[{"code":"unknownIcon","message":"There is no icon named 'no-such-icon'; a neutral sign is drawn instead.","path":"data[0].icon"}],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":[],"drawing":{"elements":23,"height":178,"labelsExpected":7,"labelsFound":6,"text":"searchable","width":640},"evidence":{"fixtureDigest":"2a46af3faa3ed7dcd57c5042b74167685f2e04a875850ba8acc3502a2099a24c","run":"macOS","sourceDigest":"67b2b183cb975114a30b0447fc8f6dc8b4fb59ba6ff5cc7d1faf0efc033b9738"},"fixture":"option-unknown-icon","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/argument/equal-points","unresolvedInputs":[{"code":"unknownIcon","message":"There is no icon named 'no-such-icon'; a neutral sign is drawn instead.","path":"data[0].icon"}],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-unknown-icon","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-unknown-icon","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"option-unknown-icon","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/argument/equal-points","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"iOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["arrangement","crop","locale"],"drawing":null,"evidence":{"fixtureDigest":"c55324c2eee900e2c3e055fbb9342e66abbdb9aa8abcb7ccc14e15218d115150","run":"linux","sourceDigest":"946e7563c133d3e5f9947d69d75d30fc0ff59d76649402dadb08f6062bf97a7a"},"fixture":"example","format":"pdf","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["arrangement","crop","locale"],"drawing":null,"evidence":{"fixtureDigest":"c55324c2eee900e2c3e055fbb9342e66abbdb9aa8abcb7ccc14e15218d115150","run":"linux","sourceDigest":"946e7563c133d3e5f9947d69d75d30fc0ff59d76649402dadb08f6062bf97a7a"},"fixture":"example","format":"png","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":"unsupportedPlatform","declaration":"recipe","defaults":["arrangement","crop","locale"],"drawing":null,"evidence":{"fixtureDigest":"c55324c2eee900e2c3e055fbb9342e66abbdb9aa8abcb7ccc14e15218d115150","run":"linux","sourceDigest":"946e7563c133d3e5f9947d69d75d30fc0ff59d76649402dadb08f6062bf97a7a"},"fixture":"example","format":"svg","message":"the backend is not available on linux; it is linked on macOS, iOS, visionOS","omittedOptions":[],"platform":"linux","requestedEngine":"composition-graphics","result":"unsupported","steps":{"backend":"unsupported","contract":"passed","output":"blocked","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":"backend","suitability":"suitable","type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["arrangement","crop","locale"],"drawing":{"height":224,"labelsExpected":9,"labelsFound":9,"pages":1,"text":"searchable","width":680},"evidence":{"fixtureDigest":"c55324c2eee900e2c3e055fbb9342e66abbdb9aa8abcb7ccc14e15218d115150","run":"macOS","sourceDigest":"946e7563c133d3e5f9947d69d75d30fc0ff59d76649402dadb08f6062bf97a7a"},"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["arrangement","crop","locale"],"drawing":{"height":224,"width":680},"evidence":{"fixtureDigest":"c55324c2eee900e2c3e055fbb9342e66abbdb9aa8abcb7ccc14e15218d115150","run":"macOS","sourceDigest":"946e7563c133d3e5f9947d69d75d30fc0ff59d76649402dadb08f6062bf97a7a"},"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":"composition-graphics-0.11.0","code":null,"declaration":"recipe","defaults":["arrangement","crop","locale"],"drawing":{"elements":18,"height":224,"labelsExpected":9,"labelsFound":9,"text":"searchable","width":680},"evidence":{"fixtureDigest":"c55324c2eee900e2c3e055fbb9342e66abbdb9aa8abcb7ccc14e15218d115150","run":"macOS","sourceDigest":"946e7563c133d3e5f9947d69d75d30fc0ff59d76649402dadb08f6062bf97a7a"},"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"macOS","requestedEngine":"composition-graphics","result":"proven","steps":{"backend":"passed","contract":"passed","output":"passed","preparation":"notNeeded","projection":"passed","selection":"passed"},"stoppedAt":null,"suitability":"suitable","type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":"composition-graphics"},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"pdf","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"png","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":null},
+{"backendVersion":null,"code":null,"declaration":"recipe","defaults":[],"drawing":null,"evidence":null,"fixture":"example","format":"svg","message":null,"omittedOptions":[],"platform":"visionOS","requestedEngine":"composition-graphics","result":"notRun","steps":{"backend":"notRun","contract":"notRun","output":"notRun","preparation":"notRun","projection":"notRun","selection":"notRun"},"stoppedAt":"contract","suitability":null,"type":"role-structured/outline/quotes","unresolvedInputs":[],"usedEngine":null}
+]
+}
