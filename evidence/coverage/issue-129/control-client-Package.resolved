@@ -1,0 +1,249 @@
+{
+  "originHash" : "f78687cd675f569cd66bcb86e2d3bd3fbc924b6e23e9321cc15076cc8b3e020a",
+  "pins" : [
+    {
+      "identity" : "swift-antv",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-AntV.git",
+      "state" : {
+        "revision" : "553cee72192bdf3aade27bce8cbb32db187cb3ff",
+        "version" : "0.3.0"
+      }
+    },
+    {
+      "identity" : "swift-asn1",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-asn1.git",
+      "state" : {
+        "revision" : "298eca20ac3bff311aea140d21ee221f1cc04460",
+        "version" : "1.8.1"
+      }
+    },
+    {
+      "identity" : "swift-cartography",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Cartography.git",
+      "state" : {
+        "revision" : "9d6cac82e78295b602aeb3db74f573ef1f725d53",
+        "version" : "0.7.0"
+      }
+    },
+    {
+      "identity" : "swift-chart-graphics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Chart-Graphics.git",
+      "state" : {
+        "revision" : "48fde6113a331f72476dd2950755067b52fa738b",
+        "version" : "0.8.0"
+      }
+    },
+    {
+      "identity" : "swift-color",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Color.git",
+      "state" : {
+        "revision" : "26a8b4b977ea5c5a768b98e26040a2d2899320a0",
+        "version" : "0.2.1"
+      }
+    },
+    {
+      "identity" : "swift-color-graphics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Color-Graphics.git",
+      "state" : {
+        "revision" : "c633fd23aca33e1174fe2688844cd86ec3364a2c",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "swift-composition-graphics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Composition-Graphics.git",
+      "state" : {
+        "revision" : "f42b9364f843f70882a2da5c42c5f3fabe4eca53",
+        "version" : "0.11.0"
+      }
+    },
+    {
+      "identity" : "swift-crypto",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-crypto.git",
+      "state" : {
+        "revision" : "df01f95c89b1e93435419ed15ffd51c9d98293db",
+        "version" : "5.4.0"
+      }
+    },
+    {
+      "identity" : "swift-diagram-catalog",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git",
+      "state" : {
+        "revision" : "736eff37add4c906a52e6fcd2c1c56800beb64dc",
+        "version" : "1.6.0"
+      }
+    },
+    {
+      "identity" : "swift-diagramkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-DiagramKit.git",
+      "state" : {
+        "revision" : "13fdb312d451bb8e9ddfc68ff1c030932e95291b",
+        "version" : "0.3.5"
+      }
+    },
+    {
+      "identity" : "swift-echarts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-ECharts.git",
+      "state" : {
+        "revision" : "c4c60bd4662018a0e265e3901c721bd88e999c50",
+        "version" : "0.4.0"
+      }
+    },
+    {
+      "identity" : "swift-fonts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Fonts.git",
+      "state" : {
+        "revision" : "19dc14b93419043665e6b292ee67cfdf7ccf128b",
+        "version" : "0.3.2"
+      }
+    },
+    {
+      "identity" : "swift-graph-graphics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Graph-Graphics.git",
+      "state" : {
+        "revision" : "998b85093d4c90299d6472781ca65b9601e80229",
+        "version" : "0.5.0"
+      }
+    },
+    {
+      "identity" : "swift-graphviz",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-GraphViz.git",
+      "state" : {
+        "revision" : "4509bd93eaec45f43e0f2410d59077e4ea078454",
+        "version" : "0.3.0"
+      }
+    },
+    {
+      "identity" : "swift-json",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
+      "state" : {
+        "revision" : "9e7511b1bf9d2cf7ac2eeb66976d4d7f0a752612",
+        "version" : "2.1.0"
+      }
+    },
+    {
+      "identity" : "swift-liquid",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Liquid.git",
+      "state" : {
+        "revision" : "e4be023517b41be93dcdcad0d623027f5fc53493",
+        "version" : "4.2.0"
+      }
+    },
+    {
+      "identity" : "swift-mermaid",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Mermaid.git",
+      "state" : {
+        "revision" : "5e592447610c5592eec103c5111167c99963935f",
+        "version" : "0.5.0"
+      }
+    },
+    {
+      "identity" : "swift-pivot",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Pivot.git",
+      "state" : {
+        "revision" : "da8efff2365513a53d3e990b2ce3f44280eecc79",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-plantuml",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-PlantUML.git",
+      "state" : {
+        "revision" : "a5c8e29cb8c23e7721fcf51c128f228c876486e2",
+        "version" : "0.3.0"
+      }
+    },
+    {
+      "identity" : "swift-plot",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Plot.git",
+      "state" : {
+        "revision" : "eceb25f41934ecbfff816a7fbd585cde0b01491b",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "swift-styles",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Styles.git",
+      "state" : {
+        "revision" : "1b30e30da8680d3e9ccb47ff17c9a89be18059c5",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-temporal-graphics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git",
+      "state" : {
+        "revision" : "f7498c25ea516320118b43a5aff7e8331628aaa0",
+        "version" : "0.6.1"
+      }
+    },
+    {
+      "identity" : "swift-typography",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Typography.git",
+      "state" : {
+        "revision" : "6cbd07b10dfc54947667e88af9c3c2f0facc101c",
+        "version" : "0.3.2"
+      }
+    },
+    {
+      "identity" : "swift-typography-graphics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Typography-Graphics.git",
+      "state" : {
+        "revision" : "45e0b6bb07ad230ca8360bdf53fb41b4b358491a",
+        "version" : "0.4.0"
+      }
+    },
+    {
+      "identity" : "swift-vectorkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-VectorKit.git",
+      "state" : {
+        "revision" : "6ebbf1aca158329450e3ef239e7860bf60960d21",
+        "version" : "0.4.0"
+      }
+    },
+    {
+      "identity" : "swift-vega-lite",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Vega-Lite.git",
+      "state" : {
+        "revision" : "5872d89a465b6e09e22dd3713052fccf8916b9da",
+        "version" : "0.3.0"
+      }
+    },
+    {
+      "identity" : "swift-zip",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-ZIP.git",
+      "state" : {
+        "revision" : "e0f94f5815800fbe7d2c08f11c396833b0218117",
+        "version" : "0.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}

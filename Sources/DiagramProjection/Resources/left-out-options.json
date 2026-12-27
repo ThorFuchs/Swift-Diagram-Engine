@@ -9,8 +9,6 @@
    "reason": "Observable Plot writes the cells as text."},
   {"type": "indexed-grids/indexed-table/typed-data-table", "engine": "plot", "option": "context/columns/*/maximum", "effect": "refused",
    "reason": "It says when a circle is full, and there are no circles."},
-  {"type": "indexed-series/timeline/ordered-event-timeline", "engine": "chart-graphics", "option": "data/*/section", "effect": "noted",
-   "reason": "Swift-Chart-Graphics has no sections in a timeline. The events and their periods are drawn."},
   {"type": "geography/symbol-map/proportional-symbol-map", "engine": "cartography", "option": "parameters/symbolOpacity", "effect": "noted",
    "reason": "Swift-Cartography draws all circles a quarter transparent."},
   {"type": "graphs/network/directed-network", "engine": "graph-graphics", "option": "parameters/width", "effect": "noted",
@@ -25,6 +23,6 @@
    "reason": "A graph is as large as its content."},
   {"type": "trees/tree/tidy-tree", "engine": "graph-graphics", "option": "parameters/height", "effect": "noted",
    "reason": "A graph is as large as its content."},
-  {"type": "geography/*", "engine": "cartography", "option": "context/outlines", "effect": "noted",
-   "reason": "The coasts and borders come from the map data of Swift-Cartography instead."}
+  {"type": "geography/*", "engine": "cartography", "option": "context/outlines", "effect": "noted", "isPartial": true,
+   "reason": "Swift-Cartography takes lines of an author but no areas. The borders are drawn as lines, above its own land and above data that fills areas. Their inside isn't filled, and the place isn't named."}
 ]

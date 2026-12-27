@@ -64,6 +64,10 @@ Compared by observation on: linux, macOS.
 - `keyed-measures/bar/grouped-column` on chart-graphics: option-data-table
 - `keyed-measures/bar/grouped-column` on chart-graphics: option-data-table-total
 
+## Cases of control groups with a change (0; 936 rows compared)
+
+None.
+
 ## Cases with another result
 
 | Type | Engine | Fixture | Platform | Formats | Before | After |

@@ -2,8 +2,8 @@
 
 What was tested of each diagram type, as JSON. One export belongs to one revision of this package and one of
 Swift-Diagram-Catalog. It has an overview of every type, and a row for each combination of type, engine, test
-case, platform and format. The format is [`schema/profile-coverage-1.schema.json`](../schema/profile-coverage-1.schema.json).
-[`schema/examples/profile-coverage-1.json`](../schema/examples/profile-coverage-1.json) has a few types of a real run.
+case, platform and format. The format is [`schema/profile-coverage-2.schema.json`](../schema/profile-coverage-2.schema.json).
+[`schema/examples/profile-coverage-2.json`](../schema/examples/profile-coverage-2.json) has a few types of a real run.
 
 [type-coverage.md](../docs/type-coverage.md) says what the package declares. The coverage says what somebody saw.
 
@@ -96,9 +96,43 @@ here judges beauty or overlap.
 
 ## Test cases
 
-`example` is the example of the contract, and `computation` the rows that the catalogue prepares. The other cases set one
-option in the example. They are in [`tools/coverage/fixtures.json`](../tools/coverage/fixtures.json); add one there for each new
+`example` is the example of the contract, and `computation` the rows that the catalogue prepares. The other cases change the
+example at the places that `set` and `remove` name. They are in [`tools/coverage/fixtures.json`](../tools/coverage/fixtures.json); add one there for each new
 option. An engine that has only examples of its own gets the case `example`, and it stops at `selection`.
+
+### Control groups
+
+Some cases belong together. A group has cases that differ in one fact or one field, and says which with `input`, such as
+`qualifications.additive` or `context.outlines`. The groups are in the same file, under `controls`.
+
+| `role` | Case |
+|---|---|
+| `original` | The example of the contract, in which nobody says whether the values may be added up. |
+| `positive` | The same with `additive: true`. |
+| `negative` | The example with `additive: false`. |
+| `unconfirmed` | The rows of the positive case without that statement, where it has rows of its own. |
+| `without`, `with`, `changed` | A field left out, as in the example, and with another value. |
+
+Nothing is additive by default. A case that says so needs a `basis`, the reason why the parts exclude each other, and the tool refuses a
+file without one. `judgement` says what the example itself supports. Where it leaves the question open, the positive case has rows of its own,
+which `ownData` tells. The rows of a computation take the answer of the preparation, which knows whether it counted or averaged.
+
+Every row names its group and role in `control`, and what the case says in `qualifications`. `unresolvedInputs` has the path of a
+missing fact, `violations` that of a broken rule, and `omittedOptions` that of a field that isn't drawn. The list `controls` of the
+export puts the cases side by side for each engine and platform, and `changes` tells whether the source, the pixels and the SVG differ from the
+example. `wordsFound` counts the words that a case has to show, and `layers` the shapes in each layer that an SVG names.
+
+`check` fails when a group misses a case or names one that is gone, when a denied sum is drawn all the same, when a confirmed one is still asked
+for, and when nobody asks for a missing one.
+
+[`Examples/ControlClient`](../Examples/ControlClient) is a program of its own that looks at the same groups without this tool and without a
+linked renderer. It resolves each map with Swift-Cartography, puts a point on every vertex of the outlines and measures whether the
+drawn line goes through it, and reads the plan of the timeline from Swift-Chart-Graphics:
+
+```bash
+swift run --package-path Examples/ControlClient ControlClient tools/coverage/fixtures.json --svg=drawings
+CONTROL_ENGINE=../engine-0.13.0 swift run --package-path Examples/ControlClient ControlClient tools/coverage/fixtures.json --allow-omitted
+```
 
 ## Compare two
 
@@ -107,7 +141,8 @@ python3 tools/profile_coverage.py compare before/coverage.json after/coverage.js
 ```
 
 It keeps two things apart: types that got their first recipe, and changes to types that had one, with each option
-that is now drawn, refused or named. A type, recipe or proof that is gone fails with `--fail-on-loss`.
+that is now drawn, refused or named. `controls` has every case of a control group before and after, also where nothing changed: the basis,
+the missing facts, broken rules and omitted fields with their paths, the outcome, and the build. A type, recipe or proof that is gone fails with `--fail-on-loss`.
 `extract` cuts some types out of an export.
 
 [`evidence/coverage`](../evidence/coverage) has the summaries of earlier runs and their differences.
