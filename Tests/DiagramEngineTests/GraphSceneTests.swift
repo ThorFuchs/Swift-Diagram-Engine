@@ -42,6 +42,8 @@ struct GraphSceneTests {
         let flaw: Flaw
         let options: String
         let runs = Mutex(0)
+        /// A slow layout ends when the test says so, however busy the machine is.
+        let mayEnd = DispatchSemaphore(value: 0)
         var identity: GraphLayoutIdentity { .init(name: "diagonal", version: "1", options: options, seed: 7) }
 
         init(_ flaw: Flaw = .none, options: String = "", lacks: Set<GraphFeature> = []) {
@@ -51,7 +53,7 @@ struct GraphSceneTests {
 
         func layout(_ input: MeasuredGraph) throws -> GraphScene {
             runs.withLock { $0 += 1 }
-            if flaw == .slow { Thread.sleep(forTimeInterval: 0.3) }
+            if flaw == .slow { _ = mayEnd.wait(timeout: .now() + 60) }
             if flaw == .fails { throw GraphIssue.provider("diagonal", message: "gave up") }
             let nodes = input.nodes.enumerated().map { GraphScene.Node($1, origin: .init(x: Double($0) * 200, y: Double($0) * 100)) }
             let place = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0.frame.center) })
@@ -126,7 +128,41 @@ struct GraphSceneTests {
         for (index, frame) in frames.enumerated() {
             #expect(!scene.nodes.contains { $0.frame.intersects(frame) } && !frames[..<index].contains { $0.intersects(frame) })
         }
-        #expect(message(Self.prepared(rows, parameters: #"{"width": 180}"#))?.contains("make the drawing larger") == true)
+        #expect(message(Self.prepared(rows, parameters: #"{"width": 150}"#))?.contains("make the drawing larger") == true)
+    }
+
+    /// Four things and five links in every direction. No line runs through a label, its own included.
+    @Test func labelsLieBesideTheirLines() throws {
+        let places = ["a": (0, 0), "b": (4, 0), "c": (0, 3), "d": (4, 3)]
+        func rows(_ links: [(String, String, String)]) -> String {
+            links.map { a, b, label in
+                #"{"source": "\#(a)", "target": "\#(b)", "label": "\#(label)", "x1": \#(places[a]!.0), "y1": \#(places[a]!.1), "x2": \#(places[b]!.0), "y2": \#(places[b]!.1)}"#
+            }.joined(separator: ", ")
+        }
+        let square = [("a", "b", "level"), ("b", "d", "upright"), ("d", "c", "back"), ("c", "a", "down"), ("a", "d", "slanted")]
+        for links in [square, [("a", "b", "one"), ("b", "a", "two")], [("a", "b", "one"), ("a", "b", "two"), ("b", "a", "three")],
+                      [("a", "c", "one"), ("a", "c", "two"), ("c", "a", "three"), ("b", "d", "far")]] {
+            let scene = try graph(Self.prepared(rows(links))).scene(measure: Self.measure)
+            #expect(scene.edges.map { $0.label?.text } == links.map(\.2))
+            for edge in scene.edges {
+                let label = try #require(edge.label?.frame)
+                for other in scene.edges {
+                    for section in other.sections {
+                        // Points along the line, closer together than a letter.
+                        let a = section.start, b = section.end
+                        #expect(!(0...2000).contains { step in
+                            let t = Double(step) / 2000, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t
+                            return x > label.x && x < label.maxX && y > label.y && y < label.maxY
+                        }, "\(other.label?.text ?? "") through \(edge.label?.text ?? "")")
+                    }
+                }
+                #expect(!scene.nodes.contains { $0.frame.intersects(label) })
+            }
+        }
+        // Beside the line, and near enough to belong to it.
+        let level = try graph(Self.prepared(rows(square))).scene(measure: Self.measure).edges[0]
+        let gap = try #require(level.sections.first).start.y - (try #require(level.label).frame.maxY)
+        #expect(abs(gap - 4) < 1e-6 && level.sections.count == 1)
     }
 
     @Test(arguments: [
@@ -288,14 +324,16 @@ struct GraphSceneTests {
         let late = Task { try await engine.render(request) }
         while layout.runs.withLock({ $0 }) == 0 { try await Task.sleep(for: .milliseconds(5)) }
         late.cancel()
+        layout.mayEnd.signal()
         await #expect(throws: CancellationError.self) { try await late.value }
         #expect(layout.runs.withLock { $0 } == 1)
 
         let runtime = DiagramRuntime(registry: try registry(layout))
         let first = Task { try await runtime.render(request) }, second = Task { try await runtime.render(request) }
-        while layout.runs.withLock({ $0 }) == 1 { try await Task.sleep(for: .milliseconds(5)) }
+        while layout.runs.withLock({ $0 }) == 1 || runtime.statistics.joins == 0 { try await Task.sleep(for: .milliseconds(5)) }
         first.cancel()
         await #expect(throws: CancellationError.self) { try await first.value }
+        layout.mayEnd.signal()
         #expect(try await second.value.svg?.contains("北京") == true, "the other caller still gets it")
         #expect(layout.runs.withLock { $0 } == 2)
     }
