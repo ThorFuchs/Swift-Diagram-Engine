@@ -43,6 +43,12 @@ private let grouped = "keyed-measures/bar/grouped-column"
         }
         """
 
+    @Test func aColumnThatIsOnlyInTheRowsIsNamedToo() throws {
+        let document = try changed(#""sales": 80 }"#, #""sales": 80, "remark": "Messe" }"#)
+        #expect(try projector.resolve(document).unused.map(\.path) == ["source.columns.remark"])
+        #expect(try projector.resolve(DiagramDocument(parsing: Self.sales)).unused.isEmpty)
+    }
+
     func changed(_ old: String, _ new: String) throws -> DiagramDocument {
         #expect(Self.sales.contains(old))
         return try DiagramDocument(parsing: Self.sales.replacingOccurrences(of: old, with: new))

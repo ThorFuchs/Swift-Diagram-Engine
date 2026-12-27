@@ -10,6 +10,13 @@
 - `equal-points` and `argument-steps` draw the optional `icon` of each point.
 - **An unknown icon is reported.** Where the renderer has no icon of the given name and draws a neutral sign,
   `Projection.openQuestions` names the row, with the new kind `unknownIcon`. The command line prints it.
+- **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
+  `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
+  the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
+  refused. With Swift-Diagram-Catalog 1.5.0 it concerns `display` and `maximum` of `typed-data-table`.
+  `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking** for a `switch` over `ProjectionError`
+  without `default`. [All options and engines](Docs/Options.md).
+- A document names columns in `unused` that only its rows have, not just the declared ones.
 
 ## 0.12.0 — 2026-12-26
 

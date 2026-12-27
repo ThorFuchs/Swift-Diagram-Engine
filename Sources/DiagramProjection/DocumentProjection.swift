@@ -186,9 +186,12 @@ private struct DocumentResolver {
     }
 
     private mutating func noteUnusedColumns(_ bound: [String: String]) {
-        guard case .rows = document.source.content else { return }
+        guard case .rows(let rows) = document.source.content else { return }
         let read = Set(bound.values)
-        for (name, _) in document.source.columns.sorted(by: { $0.key < $1.key }) where !read.contains(name) {
+        // A column needs no declaration, so the rows can have more.
+        var names = Set(document.source.columns.keys)
+        for row in rows { row.objectValue?.forEach { names.insert($0.key.string) } }
+        for name in names.sorted() where !read.contains(name) {
             unused.append(SelectionFinding(rule: "unusedColumn", path: "source.columns.\(name)",
                                            message: "\(specimen.name) doesn't read \(name).",
                                            suggestion: "Bind it to a role if it should be shown."))
