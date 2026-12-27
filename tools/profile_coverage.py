@@ -6,6 +6,7 @@
     python3 tools/profile_coverage.py run --out coverage --shard 2/8   # one bounded part of a run
     python3 tools/profile_coverage.py export --out coverage            # join the parts of every platform
     python3 tools/profile_coverage.py check coverage/coverage.json --require linux
+    python3 tools/profile_coverage.py extract coverage/coverage.json --type TYPE,TYPE --out part.json
     python3 tools/profile_coverage.py compare before/coverage.json after/coverage.json --out delta
 
 `run` builds Examples/CoverageProbe against this checkout, or against another one with `--engine`. `export` joins
@@ -180,13 +181,13 @@ def load_observations(paths: list[Path]) -> dict[str, dict]:
     """The runs by platform, each with its build, its header and its observations by case."""
     runs: dict[str, dict] = {}
     for path in sorted(paths):
-        lines = []
-        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        lines, written = [], path.read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(written, 1):
             try:
                 lines.append(json.loads(line))
             except json.JSONDecodeError:
                 # A run that was stopped leaves half a line at the end, and nowhere else.
-                if number != len(path.read_text(encoding="utf-8").splitlines()):
+                if number != len(written):
                     raise CoverageError(f"{path.name}: line {number} is no JSON") from None
         if len(lines) < 2 or lines[0].get("record") != "build" or lines[1].get("record") != "run":
             raise CoverageError(f"{path.name}: no build and run at the start")
@@ -439,6 +440,20 @@ def problems(data: dict, require: list[str] = ()) -> list[str]:
     return found
 
 
+# MARK: Extract
+
+def extract(data: dict, types: list[str]) -> dict:
+    """The same export with only these types. It holds together by itself, so it can stand as an example."""
+    if missing := sorted(set(types) - {p["type"] for p in data["profiles"]}):
+        raise CoverageError(f"no profile {', '.join(missing)}")
+    profiles = [p for p in data["profiles"] if p["type"] in types]
+    rows = [r for r in data["rows"] if r["type"] in types]
+    cases = {(r["type"], r["requestedEngine"], r["fixture"]) for r in rows}
+    seen = {(r["type"], r["requestedEngine"], r["fixture"], r["platform"]) for r in rows if r["evidence"]}
+    runs = [{**run, "cases": sum(key[3] == run["platform"] for key in seen), "expectedCases": len(cases)} for run in data["runs"]]
+    return {**data, "runs": runs, "summary": summary(profiles, rows, [run["platform"] for run in runs]), "profiles": profiles, "rows": rows}
+
+
 # MARK: Compare
 
 def compare(base: dict, head: dict) -> dict:
@@ -677,6 +692,11 @@ def command_check(arguments) -> int:
     return 1 if found else 0
 
 
+def command_extract(arguments) -> int:
+    Path(arguments.out).write_text(dump(extract(read(Path(arguments.file)), arguments.type.split(","))), encoding="utf-8")
+    return 0
+
+
 def command_compare(arguments) -> int:
     delta = compare(read(Path(arguments.base)), read(Path(arguments.head)))
     if arguments.out:
@@ -717,6 +737,11 @@ def main() -> int:
     check.set_defaults(action=command_check)
     check.add_argument("file")
     check.add_argument("--require", nargs="*", default=[], choices=PLATFORMS, help="platforms on which every case has to be observed")
+    part = commands.add_parser("extract")
+    part.set_defaults(action=command_extract)
+    part.add_argument("file")
+    part.add_argument("--type", required=True, help="types to keep, separated by commas")
+    part.add_argument("--out", required=True, help="file to write")
     comparison = commands.add_parser("compare")
     comparison.set_defaults(action=command_compare)
     comparison.add_argument("base")

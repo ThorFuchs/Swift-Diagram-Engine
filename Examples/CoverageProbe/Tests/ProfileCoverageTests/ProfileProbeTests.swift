@@ -139,6 +139,8 @@ private let key = "keyed-measures/bar/grouped-column", points = "role-structured
             .observe(.init(type: key, engine: "vega-lite", fixture: "example"))
         #expect(other.usedEngine == "echarts" && other.outputs.allSatisfy { $0.step.state == .failed && $0.step.code == "wrongEngine" })
         #expect(try await drawing(svg(Self.sound, version: "stub.2")).step.code == "wrongEngine")
+        // What a version says after a plus sign is no other engine.
+        #expect(try await drawing(svg(Self.sound, version: "stub.1+engines.1")).step.state == .passed)
     }
 
     @Test(arguments: [

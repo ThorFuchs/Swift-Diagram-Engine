@@ -95,7 +95,7 @@ struct DrawingCheck {
             return output
         }
         let box = page.bounds(for: .mediaBox)
-        (output.width, output.height, output.pages) = (box.width.rounded(toPlaces: 2), box.height.rounded(toPlaces: 2), document.pageCount)
+        (output.width, output.height, output.pages) = (Double(box.width).rounded(toPlaces: 2), Double(box.height).rounded(toPlaces: 2), document.pageCount)
         if document.pageCount != 1 {
             output.step = Step(.failed, "wrongPageCount", "The PDF has \(document.pageCount) pages.")
         } else if abs(box.width - artwork.width) > 1 || abs(box.height - artwork.height) > 1 {

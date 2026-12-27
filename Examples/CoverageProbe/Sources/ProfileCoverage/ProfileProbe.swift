@@ -211,11 +211,12 @@ public final class ProfileProbe {
         // Output
         do {
             let artwork = try await runtime.render(projection.request)
-            guard artwork.language == language, artwork.engineVersion == descriptor.engineVersion else {
+            guard artwork.language == language, Self.release(artwork.engineVersion) == Self.release(descriptor.engineVersion) else {
                 found.usedEngine = projector.catalog.engine(for: artwork.language)?.id
                 found.outputs = outputs(Step(.failed, "wrongEngine", "\(artwork.engineVersion) drew it, not \(descriptor.engineVersion)."))
                 return found
             }
+            found.backendVersion = artwork.engineVersion
             let check = DrawingCheck(labels: Self.labels(input, specimen: specimen), shows: fixture.shows, isOutlined: Self.outlined.contains(language.id))
             found.outputs = outputs(Step(.passed)).map { $0.step.state == .passed ? check.output($0.format, of: artwork) : $0 }
         } catch let error as DiagramRenderError {
@@ -232,6 +233,10 @@ public final class ProfileProbe {
     }
 
     // MARK: - Steps
+
+    /// The version without what follows a `+`, where a backend may name the engines that it can nest. A drawing without
+    /// nested diagrams doesn't have that part, and it is the same engine all the same.
+    static func release(_ version: String) -> Substring { version.prefix { $0 != "+" } }
 
     private func check(_ input: ExactProjectionInput, specimen: Specimen) -> Step {
         func lowered(_ value: JSON?, _ name: String) -> JSONValue? { value.map { ExactPayload.lower($0, at: name).value } }
