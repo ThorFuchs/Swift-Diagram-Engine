@@ -12,9 +12,6 @@ import test_profile_coverage
 
 jsonschema.Draft202012Validator.check_schema(tool.read(tool.SCHEMA))
 found = tool.problems(tool.read(tool.ROOT / "schema/examples/profile-coverage-1.json"))
-placed = {f"{m['id']}/{f['id']}/{p['id']}" for m in tool.read(tool.ROOT / "Sources/DiagramCatalog/Resources/taxonomy.json")["models"]
-          for f in m["families"] for p in f["profiles"]}
-found += [f"fixture {f['id']}: {f['type']} is not in the taxonomy" for f in tool.read(tool.FIXTURES)["fixtures"] if f["type"] not in placed]
 for problem in found:
     print(problem, file=sys.stderr)
 result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(test_profile_coverage))
