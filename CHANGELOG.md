@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 — 2026-12-27
 
 - **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
   `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
@@ -18,10 +18,13 @@
 - **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
   `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
   the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
-  refused. With Swift-Diagram-Catalog 1.5.0 it concerns `icon` of `equal-points` and `argument-steps`, and `display` and
-  `maximum` of `typed-data-table`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
+  refused. With Swift-Diagram-Catalog 1.6.0 it concerns the new options of `equal-points`, `argument-steps` and
+  `strategy-house`, `display` and `maximum` of `typed-data-table`, and `groups` of `control-flow` in Mermaid and
+  Graphviz. Engine 0.12.0 takes that catalogue too and drops them. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
   for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
 - A document names columns in `unused` that only its rows have, not just the declared ones.
+- Swift-Diagram-Catalog from 1.6.0 and Swift-Chart-Graphics from 0.8.0. Charts have the refined drawing of that version, in
+  the classic profile too, with its colours and font as before.
 
 ## 0.12.0 — 2026-12-26
 
