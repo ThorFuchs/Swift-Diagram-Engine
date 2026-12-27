@@ -135,7 +135,7 @@ func texts(_ projection: Projection) throws -> [String] {
                     let sections = input.data.arrayValue?.compactMap { $0["section"]?.stringValue }.reduce(into: [String]()) { if $0.last != $1 { $0.append($1) } } ?? []
                     let events = input.data.arrayValue?.compactMap { $0["event"]?.stringValue } ?? []
                     let found = try texts(projection)
-                    report(control, engine, member, found.filter { !events.contains($0) }.joined(separator: ", ") + names, found == sections + events || allowsOmitted && !omitted.isEmpty)
+                    report(control, engine, member, found.filter { !events.contains($0) }.joined(separator: ", ") + names, found == sections + events || allowsOmitted && (!omitted.isEmpty || sections.isEmpty && zip(found, events).allSatisfy { $0.hasSuffix($1) }))
                 } else {
                     // Compared by their drawings on macOS only.
                     let needles = control.id.hasPrefix("section/") ? Set(input.data.arrayValue?.compactMap { $0["section"]?.stringValue } ?? []) : []

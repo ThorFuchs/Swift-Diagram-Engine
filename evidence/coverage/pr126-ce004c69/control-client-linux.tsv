@@ -1,0 +1,132 @@
+ok	additivity/concentric-ring-composition	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/concentric-ring-composition	chart-graphics	positive	projected
+ok	additivity/concentric-ring-composition	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/concentric-ring-composition	chart-graphics	unconfirmed	projected, asks for qualifications.additive
+ok	additivity/diverging-stacked-bar	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/diverging-stacked-bar	chart-graphics	positive	projected
+ok	additivity/diverging-stacked-bar	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/horizontal-stacked-composition	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/horizontal-stacked-composition	chart-graphics	positive	projected
+ok	additivity/horizontal-stacked-composition	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/horizontal-stacked-proportion	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/horizontal-stacked-proportion	chart-graphics	positive	projected
+ok	additivity/horizontal-stacked-proportion	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/horizontal-stacked-proportion	chart-graphics	unconfirmed	projected, asks for qualifications.additive
+ok	additivity/radial-part-to-whole	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/radial-part-to-whole	chart-graphics	positive	projected
+ok	additivity/radial-part-to-whole	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/radial-part-to-whole	echarts	original	projected, asks for qualifications.additive
+ok	additivity/radial-part-to-whole	echarts	positive	projected
+ok	additivity/radial-part-to-whole	echarts	negative	refused at qualifications.additive
+ok	additivity/radial-part-to-whole	vega-lite	original	projected, asks for qualifications.additive
+ok	additivity/radial-part-to-whole	vega-lite	positive	projected
+ok	additivity/radial-part-to-whole	vega-lite	negative	refused at qualifications.additive
+ok	additivity/stacked-absolute-area	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/stacked-absolute-area	chart-graphics	positive	projected
+ok	additivity/stacked-absolute-area	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/stacked-absolute-column	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/stacked-absolute-column	chart-graphics	positive	projected
+ok	additivity/stacked-absolute-column	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/stacked-absolute-column	echarts	original	projected, asks for qualifications.additive
+ok	additivity/stacked-absolute-column	echarts	positive	projected
+ok	additivity/stacked-absolute-column	echarts	negative	refused at qualifications.additive
+ok	additivity/stacked-absolute-column	plot	original	projected, asks for qualifications.additive
+ok	additivity/stacked-absolute-column	plot	positive	projected
+ok	additivity/stacked-absolute-column	plot	negative	refused at qualifications.additive
+ok	additivity/stacked-absolute-column	vega-lite	original	projected, asks for qualifications.additive
+ok	additivity/stacked-absolute-column	vega-lite	positive	projected
+ok	additivity/stacked-absolute-column	vega-lite	negative	refused at qualifications.additive
+ok	additivity/stacked-proportion-area	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/stacked-proportion-area	chart-graphics	positive	projected
+ok	additivity/stacked-proportion-area	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/stacked-proportion-area	chart-graphics	unconfirmed	projected, asks for qualifications.additive
+ok	additivity/stacked-proportion-column	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/stacked-proportion-column	chart-graphics	positive	projected
+ok	additivity/stacked-proportion-column	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/streamgraph	chart-graphics	original	projected, asks for qualifications.additive
+ok	additivity/streamgraph	chart-graphics	positive	projected
+ok	additivity/streamgraph	chart-graphics	negative	refused at qualifications.additive
+ok	additivity/streamgraph	chart-graphics	unconfirmed	projected, asks for qualifications.additive
+ok	additivity/streamgraph	plot	original	projected, asks for qualifications.additive
+ok	additivity/streamgraph	plot	positive	projected
+ok	additivity/streamgraph	plot	negative	refused at qualifications.additive
+ok	additivity/streamgraph	plot	unconfirmed	projected, asks for qualifications.additive
+ok	outlines/geographic-bounding-boxes	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-bounding-boxes	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-bounding-boxes	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-bounding-boxes	plot	without	source only
+ok	outlines/geographic-bounding-boxes	plot	with	source only
+ok	outlines/geographic-bounding-boxes	plot	changed	source only
+ok	outlines/geographic-density-contours	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-density-contours	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-density-contours	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-density-contours	plot	without	source only
+ok	outlines/geographic-density-contours	plot	with	source only
+ok	outlines/geographic-density-contours	plot	changed	source only
+ok	outlines/geographic-grid-contours	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-grid-contours	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-grid-contours	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-grid-contours	plot	without	source only
+ok	outlines/geographic-grid-contours	plot	with	source only
+ok	outlines/geographic-grid-contours	plot	changed	source only
+ok	outlines/geographic-grid-raster	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-grid-raster	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-grid-raster	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-grid-raster	plot	without	source only
+ok	outlines/geographic-grid-raster	plot	with	source only
+ok	outlines/geographic-grid-raster	plot	changed	source only
+ok	outlines/geographic-hexbin	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-hexbin	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-hexbin	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-hexbin	plot	without	source only
+ok	outlines/geographic-hexbin	plot	with	source only
+ok	outlines/geographic-hexbin	plot	changed	source only
+ok	outlines/geographic-point-map	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-point-map	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-point-map	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-point-map	plot	without	source only
+ok	outlines/geographic-point-map	plot	with	source only
+ok	outlines/geographic-point-map	plot	changed	source only
+ok	outlines/geographic-route-line	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-route-line	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-route-line	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-route-line	plot	without	source only
+ok	outlines/geographic-route-line	plot	with	source only
+ok	outlines/geographic-route-line	plot	changed	source only
+ok	outlines/geographic-spike-map	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-spike-map	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-spike-map	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-spike-map	plot	without	source only
+ok	outlines/geographic-spike-map	plot	with	source only
+ok	outlines/geographic-spike-map	plot	changed	source only
+ok	outlines/geographic-valued-route	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-valued-route	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-valued-route	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-valued-route	plot	without	source only
+ok	outlines/geographic-valued-route	plot	with	source only
+ok	outlines/geographic-valued-route	plot	changed	source only
+ok	outlines/geographic-vector-arrows	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/geographic-vector-arrows	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/geographic-vector-arrows	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/geographic-vector-arrows	plot	without	source only
+ok	outlines/geographic-vector-arrows	plot	with	source only
+ok	outlines/geographic-vector-arrows	plot	changed	source only
+ok	outlines/projected-voronoi-map	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/projected-voronoi-map	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/projected-voronoi-map	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/projected-voronoi-map	plot	without	source only
+ok	outlines/projected-voronoi-map	plot	with	source only
+ok	outlines/projected-voronoi-map	plot	changed	source only
+ok	outlines/proportional-symbol-map	cartography	without	0 of 0 rings, 0 of 0 visible vertices
+ok	outlines/proportional-symbol-map	cartography	with	0 of 1 rings, 0 of 26 visible vertices, names context.outlines
+ok	outlines/proportional-symbol-map	cartography	changed	0 of 3 rings, 0 of 13 visible vertices, names context.outlines
+ok	outlines/proportional-symbol-map	plot	without	source only
+ok	outlines/proportional-symbol-map	plot	with	source only
+ok	outlines/proportional-symbol-map	plot	changed	source only
+ok	section/ordered-event-timeline	chart-graphics	without	1998: Club meets in a garage, 2003: Land donated, 2003: First concert, 2006: Dome built, 2008: Telescope installed, 2014: School programme
+ok	section/ordered-event-timeline	chart-graphics	with	1998: Club meets in a garage, 2003: Land donated, 2003: First concert, 2006: Dome built, 2008: Telescope installed, 2014: School programme, names data[0].section
+ok	section/ordered-event-timeline	chart-graphics	changed	1998: Club meets in a garage, 2003: Land donated, 2003: First concert, 2006: Dome built, 2008: Telescope installed, 2014: School programme, names data[0].section
+ok	section/ordered-event-timeline	mermaid	without	source only
+ok	section/ordered-event-timeline	mermaid	with	source only
+ok	section/ordered-event-timeline	mermaid	changed	source only
+all cases as expected
