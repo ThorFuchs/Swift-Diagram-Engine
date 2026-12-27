@@ -19,6 +19,10 @@
   remarks and quotes beside or below them. Each diagram is checked by the contract of its own type, with paths such as
   `data[0].diagram.data[2].value`, and is drawn as wide as it is shown. `Projector.nestedEngines` says which engine
   draws what. The request brings them along (`NestedDiagrams`), so it can be cached and stored like any other.
+- **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
+  `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
+  Swift-Chart-Graphics 0.8. Rules check their rows, such as that a high is the highest price of its row, that a
+  scale with columns starts at zero, and that the category for the rest of a Pareto chart has a row.
 - **A host can choose the layout of control flows**: `GraphGraphicsDiagramEngine.registration(flowLayout:)` takes any
   `GraphLayoutProvider` of Swift-Graph-Graphics, such as its optional Graphviz layout. This package links none, and
   `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing

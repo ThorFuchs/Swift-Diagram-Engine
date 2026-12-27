@@ -63,10 +63,9 @@ The options of arguments and points in words marked `drawn` in the last column, 
 catalogue 1.6.0. Its evidence is [catalogue 1.6.0](../evidence/options/catalog-1.6.0.tsv). The parameters of a
 diagram in `composition.message-figure` belong to the diagram's own type, and its own projection checks them.
 
-17 types of catalogue 1.6.0 have no route yet, and naming one is an error: `bipartite-network`, `bundled-network`,
+Twelve types of catalogue 1.6.0 have no route yet, and naming one is an error: `bipartite-network`, `bundled-network`,
 `causal-loop`, `concept-map`, `neural-network`, `ring-network`, `valued-network`, `data-lineage`, `bow-tie`, `fault-tree`,
-`decision-tree`, `family-tree`, `combined-period-series`, `high-low-close`, `price-with-volume`, `pareto-column` and
-`grouped-area-bubble`.
+`decision-tree` and `family-tree`.
 
 ## As built, 2026-12-26
 

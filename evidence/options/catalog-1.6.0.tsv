@@ -1197,6 +1197,15 @@ indexed-series/area/zero-baseline-area	parameters/curve	vega-lite	drawn
 indexed-series/area/zero-baseline-area	parameters/grid	vega-lite	drawn	
 indexed-series/area/zero-baseline-area	parameters/height	vega-lite	drawn	
 indexed-series/area/zero-baseline-area	parameters/width	vega-lite	drawn	
+indexed-series/bar/combined-period-series	context/rightUnit	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	context/series/*/axis	chart-graphics	unprobed	2 values, one drawing
+indexed-series/bar/combined-period-series	parameters/columns	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	parameters/grid	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	parameters/height	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	parameters/leftAxis	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	parameters/rightAxis	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	parameters/showLegend	chart-graphics	drawn	
+indexed-series/bar/combined-period-series	parameters/width	chart-graphics	drawn	
 indexed-series/bar/ordinal-period-column	parameters/height	chart-graphics	drawn	
 indexed-series/bar/ordinal-period-column	parameters/showZeroRule	chart-graphics	drawn	
 indexed-series/bar/ordinal-period-column	parameters/width	chart-graphics	drawn	
@@ -1219,9 +1228,15 @@ indexed-series/difference/line-with-band	parameters/height	chart-graphics	drawn
 indexed-series/difference/line-with-band	parameters/width	chart-graphics	drawn	
 indexed-series/directional/directional-line-profile	parameters/height	chart-graphics	drawn	
 indexed-series/directional/directional-line-profile	parameters/width	chart-graphics	drawn	
+indexed-series/financial/high-low-close	parameters/height	chart-graphics	drawn	
+indexed-series/financial/high-low-close	parameters/width	chart-graphics	drawn	
 indexed-series/financial/ohlc-candlestick	parameters/candleWidthInset	chart-graphics	drawn	
 indexed-series/financial/ohlc-candlestick	parameters/height	chart-graphics	drawn	
 indexed-series/financial/ohlc-candlestick	parameters/width	chart-graphics	drawn	
+indexed-series/financial/price-with-volume	data/*/open	chart-graphics	drawn	
+indexed-series/financial/price-with-volume	parameters/candleWidthInset	chart-graphics	drawn	
+indexed-series/financial/price-with-volume	parameters/height	chart-graphics	drawn	
+indexed-series/financial/price-with-volume	parameters/width	chart-graphics	drawn	
 indexed-series/financial/renko-price-chart	parameters/height	chart-graphics	drawn	
 indexed-series/financial/renko-price-chart	parameters/width	chart-graphics	drawn	
 indexed-series/horizon/folded-horizon-series	parameters/bandCount	plot	drawn	
@@ -1373,6 +1388,12 @@ keyed-measures/bar/horizontal-stacked-proportion	parameters/width	chart-graphics
 keyed-measures/bar/overlapping-category-bars	parameters/height	chart-graphics	drawn	
 keyed-measures/bar/overlapping-category-bars	parameters/opacity	chart-graphics	drawn	
 keyed-measures/bar/overlapping-category-bars	parameters/width	chart-graphics	drawn	
+keyed-measures/bar/pareto-column	context/restCategory	chart-graphics	drawn	
+keyed-measures/bar/pareto-column	parameters/height	chart-graphics	drawn	
+keyed-measures/bar/pareto-column	parameters/reference	chart-graphics	drawn	
+keyed-measures/bar/pareto-column	parameters/showLegend	chart-graphics	drawn	
+keyed-measures/bar/pareto-column	parameters/showReference	chart-graphics	drawn	
+keyed-measures/bar/pareto-column	parameters/width	chart-graphics	drawn	
 keyed-measures/bar/population-pyramid	parameters/height	chart-graphics	drawn	
 keyed-measures/bar/population-pyramid	parameters/showZeroRule	chart-graphics	drawn	
 keyed-measures/bar/population-pyramid	parameters/width	chart-graphics	drawn	
@@ -1509,6 +1530,12 @@ multivariate-observations/scatter-matrix/scatterplot-matrix	parameters/width	plo
 multivariate-observations/scatter/diverging-color-scatter	parameters/height	chart-graphics	drawn	
 multivariate-observations/scatter/diverging-color-scatter	parameters/showLegend	chart-graphics	drawn	
 multivariate-observations/scatter/diverging-color-scatter	parameters/width	chart-graphics	drawn	
+multivariate-observations/scatter/grouped-area-bubble	data/*/name	chart-graphics	drawn	
+multivariate-observations/scatter/grouped-area-bubble	parameters/grid	chart-graphics	drawn	
+multivariate-observations/scatter/grouped-area-bubble	parameters/height	chart-graphics	drawn	
+multivariate-observations/scatter/grouped-area-bubble	parameters/maximumRadius	chart-graphics	drawn	
+multivariate-observations/scatter/grouped-area-bubble	parameters/showLegend	chart-graphics	drawn	
+multivariate-observations/scatter/grouped-area-bubble	parameters/width	chart-graphics	drawn	
 multivariate-observations/scatter/grouped-scatter	parameters/height	chart-graphics	drawn	
 multivariate-observations/scatter/grouped-scatter	parameters/symbolEncoding	chart-graphics	drawn	
 multivariate-observations/scatter/grouped-scatter	parameters/width	chart-graphics	drawn	
