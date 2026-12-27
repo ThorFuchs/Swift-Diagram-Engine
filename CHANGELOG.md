@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.0 — 2026-12-27
 
 - **Points in words are drawn natively.** Twelve new types of Swift-Diagram-Catalog 1.5 show lists and hierarchies the way
   slides do: `level-pyramid`, `core-rings`, `four-fields`, `grouped-points`, `pros-and-cons`, `hub-and-spokes`,
