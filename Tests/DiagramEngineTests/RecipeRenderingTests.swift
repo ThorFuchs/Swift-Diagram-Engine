@@ -278,7 +278,9 @@ struct RecipeRenderingTests {
 
     /// The graphics that show points in words. Swift-Composition-Graphics reports a field that a form does not know.
     @Test(arguments: ["level-pyramid", "core-rings", "four-fields", "grouped-points", "pros-and-cons", "hub-and-spokes", "described-cycle",
-                      "people-cards", "described-milestones", "quotes", "organization-chart", "nested-blocks"])
+                      "people-cards", "described-milestones", "quotes", "organization-chart", "nested-blocks",
+                      "statement-matrix", "shifts", "lane-roadmap", "portfolio-map", "linked-statements", "reasons-and-conclusion",
+                      "choice-grid", "driver-tree", "question-tree", "steps-and-support"])
     func rendersOutlines(id: String) async throws {
         let projector = try projectorResult.get()
         let specimen = try #require(projector.catalog.specimen(id))
