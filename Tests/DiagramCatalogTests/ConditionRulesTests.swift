@@ -168,6 +168,7 @@ import Testing
          #"{"periodOrder":["Q1","Q2"]}"#, [.unknownReference, .outOfOrder, .contradiction]),
         ("portfolio-map", #"[{"thing":"A","x":1,"y":2,"size":3},{"thing":"B","x":1,"y":2}]"#, #"{\#(axes),"highlight":"Now"}"#, [.contradiction, .contradiction, .unknownReference]),
         ("portfolio-map", #"[{"thing":"A","x":1,"y":2}]"#, #"{\#(axes),"sizeName":"Cost"}"#, [.contradiction]),
+        ("portfolio-map", #"[{"thing":"A","x":1,"y":2}]"#, #"{\#(axes),"zoneNames":["Now","Later","Now","Never"],"highlight":"Now"}"#, [.duplicateKey]),
         ("linked-statements", #"[{"statement":"a","link":"so"},{"statement":"b"}]"#, "{}", [.contradiction]),
         ("reasons-and-conclusion", #"[{"reason":"a"},{"reason":"a"}]"#, #"{"conclusion":"c"}"#, [.duplicateKey]),
         ("choice-grid", #"[{"question":"A","option":"a"},{"question":"A","option":"b","chosen":true},{"question":"B","option":"a"}]"#, #"{"questionOrder":["B","A"]}"#, [.contradiction]),

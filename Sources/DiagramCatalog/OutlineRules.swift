@@ -33,7 +33,7 @@ extension SemanticRules {
         case "lane-roadmap":
             return groupCount(rows, "lane", 1...10) + listed(rows, "lane", context, "laneOrder") + spans(rows, context)
         case "portfolio-map":
-            return repeats(rows, by: ["thing"]) + sizes(rows, context)
+            return repeats(rows, by: ["thing"]) + sizes(rows, context) + repeatedZones(context)
                 + highlighted(context, among: Set(context?["zoneNames"]?.arrayValue?.compactMap(\.stringValue) ?? []), "one of zoneNames")
         case "linked-statements":
             return rows.first?["link"] == nil ? [] : [
@@ -77,6 +77,16 @@ extension SemanticRules {
     private static func highlighted(_ context: JSONValue?, among names: Set<String>, _ what: String) -> [SemanticDiagnostic] {
         guard let name = context?["highlight"]?.stringValue, !names.contains(name) else { return [] }
         return [chartFinding(.unknownReference, "context.highlight", "\(name) is not \(what).", "Correct the name, or leave highlight out.")]
+    }
+
+    /// Four fields of one map, so each has a name of its own. The highlight names one of them.
+    private static func repeatedZones(_ context: JSONValue?) -> [SemanticDiagnostic] {
+        let zones = context?["zoneNames"]?.arrayValue?.map(\.stringValue) ?? []
+        return zones.enumerated().compactMap { index, name in
+            guard let name, let earlier = zones.firstIndex(of: name), earlier < index else { return nil }
+            return chartFinding(.duplicateKey, "context.zoneNames[\(index)]", related: ["context.zoneNames[\(earlier)]"],
+                                "Two zones are named \(name).", "Give each zone its own name.")
+        }
     }
 
     /// One name alone would leave the other side to a guess.
