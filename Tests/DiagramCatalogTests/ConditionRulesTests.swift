@@ -119,6 +119,8 @@ import Testing
         ("combined-period-series", #"[{"period":"a","series":"C","value":1},{"period":"b","series":"L","value":2},{"period":"b","series":"L","value":null}]"#,
          #"{"leftUnit":"t","periodMeaning":"month","periodOrder":["a","b"],"series":[{"name":"C","mark":"column"},{"name":"L","mark":"line"}]}"#, [.duplicateKey, .contradiction]),
         ("waterfall-contributions", #"[{"step":"a","kind":"total","value":1},{"step":"b","kind":"change"},{"step":"c","kind":"total","value":3},{"step":"c","kind":"total"}]"#, nil, [.duplicateKey, .missingPair, .contradiction]),
+        ("waterfall-contributions", #"[{"step":"a","kind":"total","part":"X","value":3},{"step":"a","kind":"total","part":"Y","value":1},{"step":"b","kind":"change","part":"X","value":-1},{"step":"c","kind":"total"}]"#, nil, []),
+        ("waterfall-contributions", #"[{"step":"a","kind":"total","part":"X","value":3},{"step":"b","kind":"change","part":"X","value":-1},{"step":"b","kind":"change","part":"Y","value":2},{"step":"c","kind":"change","value":2},{"step":"d","kind":"total","part":"X"}]"#, nil, [.contradiction, .missingPair, .missingPair]),
         ("seasonal-cycle-plot", #"[{"season":"Q1","period":1,"value":1},{"season":"Q1","period":1,"value":1}]"#, #"{"cycle":"q","period":"y","seasonOrder":"Q1,Q2","unit":"m"}"#, [.duplicateKey, .emptySegment]),
         ("rank-bump-series", #"[{"entity":"A","stage":0,"rank":1},{"entity":"B","stage":0,"rank":1}]"#, #"{"rankPolicy":"unique ranks"}"#, [.duplicateKey]),
         ("rank-bump-series", #"[{"entity":"A","stage":0,"rank":1},{"entity":"B","stage":0,"rank":1}]"#, #"{"rankPolicy":"shared ranks"}"#, []),

@@ -56,6 +56,10 @@ public struct Specimen: Codable, Sendable, Identifiable {
         /// diagram document, such as `legend`, and the parameter it sets,
         /// such as `showLegend`.
         public var presentation: [String: String]
+        /// What the drawing takes besides its parameters, the same for every
+        /// type that takes it: `change`, `valueLine`, `valueBreak`, `dataTable` and
+        /// `dataTableTotal`.
+        public var accepts: [String]
     }
 
     /// Structural binding to the primary semantic model (R3A.1).
