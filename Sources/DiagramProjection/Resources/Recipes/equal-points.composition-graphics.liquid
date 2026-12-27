@@ -13,11 +13,12 @@ text. The frame's height is only the limit.
     "message": {{ context.message | to_json }},
     {%- endif %}
     "units": [
-      {"id": "points", "group": "peers", "items": [
+      {"id": "points", "group": {% if context.ranked %}"ranking"{% else %}"peers"{% endif %}, "items": [
         {%- for row in data %}
         {"id": "point-{{ forloop.index }}", "title": {{ row.point | to_json }}
           {%- if row.statement %}, "text": {{ row.statement | to_json }}{% endif %}
           {%- if row.short %}, "short": {{ row.short | to_json }}{% endif %}
+          {%- if row.figure %}, "figure": {{ row.figure | to_json }}{% endif %}
           {%- if row.icon %}, "icon": {{ row.icon | to_json }}{% endif %}}{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ]}

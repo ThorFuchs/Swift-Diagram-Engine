@@ -199,3 +199,13 @@ grouped-area-bubble	Sizes are comparable amounts across all groups, and a case w
 pareto-column	The categories do not overlap and together make up the whole.
 price-with-volume	Price and volume come from the same market, and all prices are on one price basis.
 high-low-close	All prices are on one price basis, such as adjusted for splits or not.
+statement-matrix	Every statement is about its thing and its aspect.
+shifts	Both states of a row speak about the same subject.
+lane-roadmap	The periods follow each other in time.
+portfolio-map	All things were judged by the same standard.
+linked-statements	Every link is true of the two statements it stands between.
+reasons-and-conclusion	The conclusion follows from the reasons.
+choice-grid	All options of a row answer its question.
+driver-tree	The values fit together as combine says.
+question-tree	The questions below one answer it together.
+steps-and-support	Every support carries all steps.

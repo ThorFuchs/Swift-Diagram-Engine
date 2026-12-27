@@ -128,6 +128,42 @@ import Testing
         #expect(quotes["locale"]?.stringValue == "de")
     }
 
+    @Test func everyFieldOfAGraphicInWordsArrives() async throws {
+        let plans = try await outline("lane-roadmap", data: #"[{"lane": "A", "plan": "p", "start": "1", "end": "2"}, {"lane": "B", "plan": "q", "start": "2", "milestone": true, "text": "t"}, {"lane": "A", "plan": "r", "start": "1"}]"#,
+                                      context: #"{"periodOrder": ["1", "2"], "laneOrder": ["B", "A"]}"#)
+        #expect(try plans["items"] == JSONValue(json: #"""
+        [{"group": "B", "title": "q", "start": "2", "text": "t", "milestone": true}, {"group": "A", "title": "p", "start": "1", "end": "2"}, {"group": "A", "title": "r", "start": "1"}]
+        """#))
+        let map = try await outline("portfolio-map", parameters: #"{"arrangement": "beside"}"#)
+        #expect(map["axes"]?["y"]?["high"]?.stringValue == "large" && map["zones"]?.arrayValue?.count == 4 && map["highlight"]?.stringValue == "Start now")
+        #expect(map["layout"]?["prefer"]?.stringValue == "beside" && map["items"]?.arrayValue?.first?["size"]?.numberValue == 40)
+        let shifts = try await outline("shifts", data: #"[{"before": "a \"b\"", "after": "{{ x }}"}]"#, context: #"{"beforeName": "Now", "afterName": "Then"}"#)
+        #expect(try shifts["columns"] == JSONValue(json: #"["Now", "Then"]"#))
+        #expect(try shifts["items"] == JSONValue(json: #"[{"before": "a \"b\"", "after": "{{ x }}"}]"#))
+        let drivers = try await outline("driver-tree", data: #"[{"driver": "A", "combine": "divide", "value": "2"}, {"driver": "B", "parent": "A"}, {"driver": "C", "parent": "A"}]"#, context: "{}")
+        #expect(try drivers["items"] == JSONValue(json: #"""
+        [{"id": "A", "title": "A", "combine": "divide", "value": "2"}, {"id": "B", "title": "B", "parent": "A"}, {"id": "C", "title": "C", "parent": "A"}]
+        """#))
+        let base = try await outline("steps-and-support")
+        #expect(base["items"]?.arrayValue?.map { $0["part"]?.stringValue } == [nil, nil, nil, "support", "support"])
+        let groups = try await outline("grouped-points", data: #"[{"group": "A", "point": "p", "stressed": true}, {"group": "B", "point": "q", "stressed": false}]"#, context: #"{"numbered": true}"#)
+        #expect(groups["numbers"]?.boolValue == true && groups["items"]?.arrayValue?.map { $0["stressed"]?.boolValue } == [true, nil])
+    }
+
+    @Test func argumentsSayRankFigureAndPlace() async throws {
+        let (points, _) = try await argument("equal-points", data: #"[{"point": "A", "figure": "42 %"}, {"point": "B"}]"#, context: #"{"ranked": true}"#)
+        let unit = points["units"]?.arrayValue?.first
+        #expect(unit?["group"]?.stringValue == "ranking" && unit?["items"]?.arrayValue?.map { $0["figure"]?.stringValue } == ["42 %", nil])
+        let (steps, _) = try await argument("argument-steps", data: #"[{"step": "A"}, {"step": "B", "details": ["x", "y"]}, {"step": "C"}]"#,
+                                            context: #"{"stepOrder": ["C", "B", "A"], "currentStep": "C", "targetStep": "A", "turnStep": "B"}"#, parameters: #"{"arrangement": "valley"}"#)
+        let way = steps["units"]?.arrayValue?.first
+        #expect(way?["current"]?.stringValue == "step-1" && way?["target"]?.stringValue == "step-3" && way?["turn"]?.stringValue == "step-2")
+        #expect(way?["items"]?.arrayValue?[1]["points"]?.arrayValue?.map(\.stringValue) == ["x", "y"])
+        let (house, _) = try await argument("strategy-house", data: #"[{"part": "goal", "title": "G"}, {"part": "pillar", "title": "A", "details": ["d"]}, {"part": "pillar", "title": "B"}]"#,
+                                            context: "{}", parameters: #"{"arrangement": "layers"}"#)
+        #expect(house["layout"]?["prefer"]?.stringValue == "layers" && house["units"]?.arrayValue?[1]["items"]?.arrayValue?.first?["points"]?.arrayValue?.count == 1)
+    }
+
     @Test func aHierarchyKeepsNodesApartFromTheirLabels() async throws {
         let data = #"""
         [{"node": "1", "label": "Lee"}, {"node": "2", "label": "Lee", "parent": "1", "role": "Law", "assistant": true},

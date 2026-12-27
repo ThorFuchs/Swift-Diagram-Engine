@@ -32,11 +32,11 @@ document that uses it gets a finding all the same.
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|
 | `role-structured/argument/equal-points` | `data/*/icon` | composition-graphics | drawn | drawn |
-| `role-structured/argument/equal-points` | `data/*/figure`, `context/ranked` | composition-graphics | — | refused |
+| `role-structured/argument/equal-points` | `data/*/figure`, `context/ranked` | composition-graphics | — | drawn |
 | `role-structured/argument/argument-steps` | `data/*/icon` | composition-graphics | drawn | drawn |
-| `role-structured/argument/argument-steps` | `context/currentStep`, `targetStep`, `turnStep`, `data/*/details` | composition-graphics | — | refused |
-| `role-structured/argument/strategy-house` | `data/*/details`, `parameters/arrangement` | composition-graphics | — | refused |
-| `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | — | refused |
+| `role-structured/argument/argument-steps` | `context/currentStep`, `targetStep`, `turnStep`, `data/*/details` | composition-graphics | — | drawn |
+| `role-structured/argument/strategy-house` | `data/*/details`, `parameters/arrangement` | composition-graphics | — | drawn |
+| `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | — | drawn |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | refused | drawn (#101) |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | plot | refused | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | mermaid, graphviz | — | refused |
@@ -59,11 +59,24 @@ Every other optional member of every type on every engine is in the evidence:
 lose nothing: the `regions` of a tile map are only checked, and a plain box of Mermaid has round
 corners in the rounded look anyway. `unprobed` means that the example gives nothing to vary.
 
-23 types of the next candidate have no route yet, and naming one is an error: `composition.message-figure`,
-`choice-grid`, `driver-tree`, `lane-roadmap`, `linked-statements`, `portfolio-map`, `question-tree`,
-`reasons-and-conclusion`, `shifts`, `statement-matrix`, `steps-and-support`, `bipartite-network`,
-`bundled-network`, `causal-loop`, `concept-map`, `neural-network`, `ring-network`, `valued-network`,
+The options of points in words marked `drawn` in the last column, and ten more types, came with the change for catalogue
+1.6.0. Its evidence is [catalogue 1.6.0](../evidence/options/catalog-1.6.0.tsv).
+
+13 types of catalogue 1.6.0 have no route yet, and naming one is an error: `composition.message-figure`,
+`bipartite-network`, `bundled-network`, `causal-loop`, `concept-map`, `neural-network`, `ring-network`, `valued-network`,
 `data-lineage`, `bow-tie`, `fault-tree`, `decision-tree` and `family-tree`.
+
+## As built, 2026-12-27: argument types
+
+| | |
+|---|---|
+| Base | #104 at `c5c2ebd`, which holds main `85e1baf` |
+| Catalogue | 1.6.0, 388 types |
+| Composition Graphics, Chart Graphics | 0.11.0, 0.8.0 |
+| Registry | `DiagramRuntime.standard()` |
+| Linux, Swift 6.4.2 | passed: 389 tests. Contracts, rules, native sources and diagnostics; the renderers aren't linked there. |
+| SVG | 30 drawings of the ten types and the new fields, made with `composition-render` 0.11.0 on Linux and looked at |
+| macOS, PDF | pending |
 
 ## As built, 2026-12-26
 
