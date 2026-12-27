@@ -30,7 +30,9 @@ and is back since Chart Graphics 0.8.0. An option that a contract doesn't have i
 document that uses it gets a finding all the same.
 
 Version 0.13.0 takes catalogue 1.6.0 without the argument diagrams and points in words. It refuses their options, and
-naming one of their types is an error. For everything else the column *Next candidate* holds.
+naming one of their types is an error. For everything else the column *Next candidate* holds. A data table that had
+no room went missing without a word in 0.13.0. Since then the chart grows, or, in a chosen size, rendering fails
+with a size that has room.
 
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|

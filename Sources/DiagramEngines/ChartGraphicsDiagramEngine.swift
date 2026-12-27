@@ -146,7 +146,9 @@ extension DiagramError {
 /// drawn into a PDF page with embedded fonts. There is no SVG.
 ///
 /// The chart has the request's `DiagramRequest.chartSize` in points, else
-/// 640 × 400. Fonts and colours come from the diagram profiles in Swift-Styles,
+/// 640 × 400, or larger if its data table needs that. A data table that has no room
+/// in a chosen size is an error that names a size with room, so a table never goes
+/// missing unnoticed. Fonts and colours come from the diagram profiles in Swift-Styles,
 /// chosen by the source's `profile` and `theme`. Without a `theme` in the source,
 /// `DiagramRequest.style` applies on top: colours, font, gradients and patterns,
 /// and the shape of marks.
@@ -164,7 +166,7 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         return DiagramEngineDescriptor(
             language: .swiftCharts, displayName: "Swift Charts",
             engineVersion: "chart-graphics-\(rendererVersion)+styles.\(ChartTheme.styleRevision.prefix(7))"
-                + "+\(DiagramPlatform.current.rawValue).\(version)+swift-diagram-engine.2",
+                + "+\(DiagramPlatform.current.rawValue).\(version)+swift-diagram-engine.3",
             upstreamVersion: rendererVersion, package: "Swift-Chart-Graphics", fenceNames: ["swift-charts"],
             fileExtensions: ["chart.json"], sourceFormat: .json,
             maximumSourceLength: ChartGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
@@ -189,18 +191,58 @@ public final class ChartGraphicsDiagramEngine: DiagramEngine {
         try request.style?.validate()
         let source = try await Task.detached(priority: Task.currentPriority) { try ChartGraphicsSource(request) }.value
         try Task.checkCancellation()
-        let size = request.chartSize ?? Self.defaultSize
+        var size = request.chartSize ?? Self.defaultSize
         do {
-            let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme, style: source.style)),
-                                       assets: ChartPictures.images(in: source.request))
-            let pdf = try ChartExport.pdf(scene, size: CGSize(width: size.width, height: size.height))
+            let (first, needed) = try draw(source, size)
+            var pdf = first
+            if let needed {
+                let larger = try fitting(source, needed, from: size)
+                guard request.chartSize == nil, let larger else { throw Self.missingTable(in: size, fits: larger?.size) }
+                (pdf, size) = larger
+            }
             return DiagramArtwork(language: request.language, pdf: pdf, svg: nil, width: size.width, height: size.height,
                                   engineVersion: Self.descriptor.engineVersion)
+        } catch let error as CancellationError {
+            throw error
         } catch ChartExportError.invalidFrame {
             throw DiagramError.invalidOptions("a chart is at most \(Int(ChartExport.largestSide)) points wide and high")
         } catch {
             throw DiagramError(chart: error)
         }
+    }
+
+    /// The page, and the size that a data table needs if the page has none for lack of room.
+    private func draw(_ source: ChartGraphicsSource, _ size: DiagramSize) throws -> (pdf: Data, sizeForTable: CGSize?) {
+        let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme, style: source.style)),
+                                   assets: ChartPictures.images(in: source.request))
+        let pdf = try ChartExport.pdf(scene, size: CGSize(width: size.width, height: size.height))
+        return (pdf, scene.log.sizeForTable)
+    }
+
+    /// The chart in a size that has room for its table. Titles and names break differently in a larger chart, so it is tried.
+    private func fitting(_ source: ChartGraphicsSource, _ needed: CGSize, from size: DiagramSize) throws -> (pdf: Data, size: DiagramSize)? {
+        var next = Self.size(for: needed, from: size)
+        for _ in 0..<4 {
+            try Task.checkCancellation()
+            guard let larger = next else { return nil }
+            let (pdf, more) = try draw(source, larger)
+            guard let more else { return (pdf, larger) }
+            next = Self.size(for: more, from: larger)
+        }
+        return nil
+    }
+
+    private static func missingTable(in size: DiagramSize, fits: DiagramSize?) -> DiagramError {
+        func text(_ size: DiagramSize) -> String { String(format: "%g × %g", size.width, size.height) }
+        guard let fits else { return .invalidOptions("the data table has no room in a chart of \(text(size)) points; draw fewer marks, or leave out the table") }
+        return .invalidOptions("the data table has no room in a chart of \(text(size)) points; it fits \(text(fits)). Make the chart larger, or leave out the table")
+    }
+
+    /// `needed` in whole points. A side that is long enough stays. Nil if no chart is that large.
+    private static func size(for needed: CGSize, from size: DiagramSize) -> DiagramSize? {
+        let width = max(size.width, needed.width.rounded(.up)), height = max(size.height, needed.height.rounded(.up))
+        guard width <= ChartExport.largestSide, height <= ChartExport.largestSide, width > size.width || height > size.height else { return nil }
+        return DiagramSize(width: width, height: height)
     }
 
     public func prewarm() async { _ = try? appearance(Look(profile: .rounded, theme: .standard)) }
