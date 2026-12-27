@@ -105,7 +105,7 @@ extension DiagramRegistry {
             BackendCapability(
                 language: language("graph"), displayName: "Graph Graphics", package: "Swift-Graph-Graphics",
                 platforms: rust, outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
-                limitations: ["Only control flows and swimlanes show the role of a step by its outline; every other node is a box.",
+                limitations: ["An outline has a meaning only in control flows, swimlanes, fault trees and decision trees.",
                               "The owner of a step and the address of a network have one line, which doesn't break.",
                               "The drawing is as large as its content; the request's chart size is not used.",
                               "A font the system doesn't have is replaced by the system font."]),
