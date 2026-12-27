@@ -14,6 +14,8 @@
   Swift-Composition-Graphics.
 - `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow or a break refuses
   the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
+- **Changed look:** native charts have the finer drawing of Swift-Chart-Graphics 0.8 in both profiles, with values at the marks
+  and quiet axes. `diagram-v1` keeps its colours, corners and font.
 - **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
   `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
   Swift-Chart-Graphics 0.8. Rules check their rows, such as that a high is the highest price of its row, that a
