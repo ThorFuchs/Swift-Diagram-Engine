@@ -1,0 +1,104 @@
+{
+ "selector": "multivariate-observations/scatter/grouped-area-bubble",
+ "context": {
+  "xUnit": "price in euros",
+  "yUnit": "mean rating in stars",
+  "sizeUnit": "thousand machines sold"
+ },
+ "data": [
+  {
+   "group": "Filter",
+   "x": 39,
+   "y": 3.9,
+   "size": 64
+  },
+  {
+   "group": "Filter",
+   "x": 55,
+   "y": 4.1,
+   "size": 48
+  },
+  {
+   "group": "Filter",
+   "x": 79,
+   "y": 4.3,
+   "size": 31
+  },
+  {
+   "group": "Filter",
+   "x": 119,
+   "y": 4.5,
+   "size": 12
+  },
+  {
+   "group": "Filter",
+   "x": 169,
+   "y": 4.6,
+   "size": 7,
+   "name": "Brew Pro"
+  },
+  {
+   "group": "Capsule",
+   "x": 69,
+   "y": 3.6,
+   "size": 92,
+   "name": "Cap One"
+  },
+  {
+   "group": "Capsule",
+   "x": 89,
+   "y": 3.8,
+   "size": 71
+  },
+  {
+   "group": "Capsule",
+   "x": 109,
+   "y": 3.7,
+   "size": 38
+  },
+  {
+   "group": "Capsule",
+   "x": 149,
+   "y": 4.0,
+   "size": 26
+  },
+  {
+   "group": "Capsule",
+   "x": 199,
+   "y": 4.1,
+   "size": 9
+  },
+  {
+   "group": "Espresso",
+   "x": 99,
+   "y": 3.4,
+   "size": 29
+  },
+  {
+   "group": "Espresso",
+   "x": 159,
+   "y": 3.9,
+   "size": 35
+  },
+  {
+   "group": "Espresso",
+   "x": 249,
+   "y": 4.2,
+   "size": 22
+  },
+  {
+   "group": "Espresso",
+   "x": 379,
+   "y": 4.5,
+   "size": 14
+  },
+  {
+   "group": "Espresso",
+   "x": 549,
+   "y": 4.7,
+   "size": 8,
+   "name": "Barista X"
+  }
+ ],
+ "parameters": {}
+}

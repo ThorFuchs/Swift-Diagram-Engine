@@ -1213,6 +1213,11 @@ charts	fields/planar-route-paths.chart.json	fields/planar-path/planar-route-path
 charts	fields/group-convex-hull.chart.json	fields/tessellation/group-convex-hull
 charts	fields/tile-grid-map.chart.json	fields/tile-map/tile-grid-map
 charts	fields/vector-field.chart.json	fields/vector-field/vector-field
+charts	indexed-series/combined-period-series.chart.json	indexed-series/bar/combined-period-series
+charts	indexed-series/high-low-close.chart.json	indexed-series/financial/high-low-close
+charts	indexed-series/price-with-volume.chart.json	indexed-series/financial/price-with-volume
+charts	keyed-measures/pareto-column.chart.json	keyed-measures/bar/pareto-column
+charts	multivariate-observations/grouped-area-bubble.chart.json	multivariate-observations/scatter/grouped-area-bubble
 trees	orchestra-indented.graph.json	trees/tree/indented-tree	
 trees	project-folder.graph.json	trees/tree/indented-tree	
 trees	orchestra-tidy.graph.json	trees/tree/tidy-tree	
