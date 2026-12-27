@@ -32,7 +32,7 @@ again by a layout. A raw `graph` source with the earlier key keeps its positions
 |---|---|---|
 | Given positions | scaled to the drawing; more links don't move them; no layout runs | `givenPositionsNeedNoLayout` |
 | Identity, order, parallel links, direction | one link per row, `link 0`, `link 1` … | the same |
-| Labels of links between given positions | drawn on the link; an error if there is no room | `linksBetweenGivenPositionsKeepTheirLabels` |
+| Labels of links between given positions | drawn beside the link; the label of a link between two others interrupts its line; an error if there is no room | `linksBetweenGivenPositionsKeepTheirLabels`, `labelsLieBesideTheirLines` |
 | Node without a position | error | `whatCannotBeDrawnIsAnError` |
 | Groups of a control flow, ports, constraints in rows | error: not in the contract of `graph` sources | the same |
 | Groups, ports, loops and hidden constraints in a scene of the host | drawn; a constraint is not | `drawsASceneOfTheHost` |

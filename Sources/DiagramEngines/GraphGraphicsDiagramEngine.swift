@@ -1126,7 +1126,7 @@ private struct Network: Sendable {
         // Links between the same two nodes run side by side.
         var lanes: [Set<NodeID>: [Int]] = [:]
         for (index, edge) in graph.edges.enumerated() { lanes[ends(edge), default: []].append(index) }
-        let edges = try graph.edges.enumerated().compactMap { index, edge -> GraphScene.Edge? in
+        let lines = graph.edges.enumerated().map { index, edge -> (start: GraphPoint, end: GraphPoint)? in
             guard let a = edge.source.nodeID, let b = edge.target.nodeID, let from = frames[a], let to = frames[b] else { return nil }
             let lane = lanes[ends(edge)] ?? [index], position = Double(lane.firstIndex(of: index) ?? 0) - Double(lane.count - 1) / 2
             let step = min(10, min(from.width, from.height, to.width, to.height) * 0.7 / Double(max(lane.count - 1, 1)))
@@ -1135,24 +1135,69 @@ private struct Network: Sendable {
             let side = (a < b ? 1 : -1) * position * step / length
             let start = GraphPoint(x: from.center.x - dy * side, y: from.center.y + dx * side)
             let end = GraphPoint(x: to.center.x - dy * side, y: to.center.y + dx * side)
-            let points = [border(of: from, from: start, toward: end), border(of: to, from: end, toward: start)]
-            guard let section = GraphSection(polyline: points) else { return nil }
-            // Labels of links side by side follow each other along the way, from the same end for both directions.
-            let share = Double((lane.firstIndex(of: index) ?? 0) + 1) / Double(lane.count + 1), way = a < b ? share : 1 - share
-            let label = edge.label.map { GraphScene.Label($0, center: .init(x: points[0].x + (points[1].x - points[0].x) * way,
-                                                                            y: points[0].y + (points[1].y - points[0].y) * way)) }
-            if let label, nodes.contains(where: { $0.frame.intersects(label.frame) }) {
-                throw Problem("the label '\(label.text)' has no room between '\(a.rawValue)' and '\(b.rawValue)'; make the drawing larger", at: "/parameters")
-            }
-            return .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: [section], label: label)
+            return (border(of: from, from: start, toward: end), border(of: to, from: end, toward: start))
         }
-        let labels = edges.compactMap(\.label)
-        for (index, label) in labels.enumerated() {
-            if let other = labels[..<index].first(where: { $0.frame.intersects(label.frame) }) {
-                throw Problem("the labels '\(other.text)' and '\(label.text)' overlap; make the drawing larger", at: "/parameters")
+        let labels = try labels(of: graph.edges, beside: lines, lanes: lanes, nodes: nodes)
+        let edges = graph.edges.enumerated().compactMap { index, edge -> GraphScene.Edge? in
+            guard let line = lines[index] else { return nil }
+            // A line leaves room for the labels that lie between it and the lines beside it.
+            let gaps = (lanes[ends(edge)] ?? []).compactMap { labels[$0] }.filter(\.isOnLine).compactMap {
+                $0.label.frame.insetBy(-2).share(ofLineFrom: line.start, to: line.end)
+            }.sorted { $0.lowerBound < $1.lowerBound }
+            var pieces: [GraphSection] = [], from = 0.0
+            func point(_ share: Double) -> GraphPoint {
+                .init(x: line.start.x + (line.end.x - line.start.x) * share, y: line.start.y + (line.end.y - line.start.y) * share)
             }
+            for gap in gaps + [1...1] {
+                if gap.lowerBound > from, let piece = GraphSection(polyline: [point(from), point(gap.lowerBound)]) { pieces.append(piece) }
+                from = max(from, gap.upperBound)
+            }
+            return .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: pieces, label: labels[index]?.label)
         }
         return try GraphScene(nodes: nodes, edges: edges)
+    }
+
+    /// Puts each label beside its line, 4 points away, where it covers no node, no other label and as few lines as possible.
+    /// The label of a line between two others has no such place. It lies on its line, which is interrupted there.
+    private func labels(of edges: [MeasuredEdge], beside lines: [(start: GraphPoint, end: GraphPoint)?], lanes: [Set<NodeID>: [Int]],
+                        nodes: [GraphScene.Node]) throws -> [Int: (label: GraphScene.Label, isOnLine: Bool)] {
+        var found: [Int: (label: GraphScene.Label, isOnLine: Bool)] = [:], taken: [GraphScene.Label] = []
+        for (index, edge) in edges.enumerated() {
+            guard let text = edge.label, let line = lines[index], let a = edge.source.nodeID, let b = edge.target.nodeID else { continue }
+            let lane = lanes[ends(edge)] ?? [index], place = lane.firstIndex(of: index) ?? 0
+            let dx = line.end.x - line.start.x, dy = line.end.y - line.start.y, length = (dx * dx + dy * dy).squareRoot()
+            // Labels of links side by side follow each other along the way, from the same end for both directions.
+            let share = Double(place + 1) / Double(lane.count + 1), way = a < b ? share : 1 - share
+            let isInner = place > 0 && place < lane.count - 1
+            var best: (label: GraphScene.Label, isOnLine: Bool, cost: Double)?
+            for (order, shift) in [0, -0.08, 0.08, -0.16, 0.16, -0.24, 0.24].enumerated() where 0.1...0.9 ~= way + shift {
+                for side in isInner ? [-1.0, 1, 0] : [-1, 1] {
+                    // Upwards or to the left first.
+                    let turn = dx > 0 || (dx == 0 && dy < 0) ? side : -side
+                    let nx = length > 0 ? -dy / length * turn : 0, ny = length > 0 ? dx / length * turn : 0
+                    let distance = abs(nx) * text.width / 2 + abs(ny) * text.height / 2 + 4
+                    let label = GraphScene.Label(text, center: .init(x: line.start.x + dx * (way + shift) + nx * distance,
+                                                                     y: line.start.y + dy * (way + shift) + ny * distance))
+                    let crossed = lines.indices.count { other in
+                        guard let line = lines[other], side != 0 || !lane.contains(other) else { return false }
+                        return label.frame.share(ofLineFrom: line.start, to: line.end) != nil
+                    }
+                    let covered = nodes.count { $0.frame.intersects(label.frame) } + taken.count { $0.frame.intersects(label.frame) }
+                    let cost = Double(order) * 0.4 + (side > 0 ? 0.1 : side == 0 ? 3 : 0) + 5 * Double(crossed) + 1000 * Double(covered)
+                    if cost < best?.cost ?? .infinity { best = (label, side == 0, cost) }
+                }
+            }
+            guard let best else { continue }
+            if nodes.contains(where: { $0.frame.intersects(best.label.frame) }) {
+                throw Problem("the label '\(text.text)' has no room between '\(a.rawValue)' and '\(b.rawValue)'; make the drawing larger", at: "/parameters")
+            }
+            if let other = taken.first(where: { $0.frame.intersects(best.label.frame) }) {
+                throw Problem("the labels '\(other.text)' and '\(text.text)' overlap; make the drawing larger", at: "/parameters")
+            }
+            taken.append(best.label)
+            found[index] = (best.label, best.isOnLine)
+        }
+        return found
     }
 
     private func ends(_ edge: MeasuredEdge) -> Set<NodeID> { Set([edge.source.nodeID, edge.target.nodeID].compactMap { $0 }) }
@@ -1164,6 +1209,23 @@ private struct Network: Sendable {
         let y = dy == 0 ? .infinity : ((dy > 0 ? box.maxY : box.y) - inside.y) / dy
         let share = min(x, y, 1)
         return .init(x: inside.x + dx * share, y: inside.y + dy * share)
+    }
+}
+
+private extension GraphRect {
+    /// The part of a straight line inside the box, as shares of its length, or `nil` where the line only touches the box or misses it.
+    func share(ofLineFrom a: GraphPoint, to b: GraphPoint) -> ClosedRange<Double>? {
+        var low = 0.0, high = 1.0
+        for (start, delta, minimum, maximum) in [(a.x, b.x - a.x, x, maxX), (a.y, b.y - a.y, y, maxY)] {
+            if abs(delta) < 1e-12 {
+                if start <= minimum || start >= maximum { return nil }
+                continue
+            }
+            let first = (minimum - start) / delta, second = (maximum - start) / delta
+            low = max(low, min(first, second))
+            high = min(high, max(first, second))
+        }
+        return high - low > 1e-9 ? low...high : nil
     }
 }
 
