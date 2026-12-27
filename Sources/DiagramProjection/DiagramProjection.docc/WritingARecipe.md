@@ -84,3 +84,6 @@ quotation mark cannot break the source.
 Bundled recipes are files named `<specimen>.<engine>.liquid` in
 `Sources/DiagramProjection/Resources/Recipes`. A recipe needs a test that compares
 its output with the data: every value present, in the declared order.
+
+A bundled recipe draws every optional member of its contract, or `left-out-options.json` says why not. A test
+varies each member and finds what changes nothing.

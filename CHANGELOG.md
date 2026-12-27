@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
+  `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
+  the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
+  refused. With Swift-Diagram-Catalog 1.5.0 it concerns `icon` of `equal-points` and `argument-steps`, and `display` and
+  `maximum` of `typed-data-table`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
+  for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
+- A document names columns in `unused` that only its rows have, not just the declared ones.
+
 ## 0.12.0 — 2026-12-26
 
 - **Argument graphics are drawn natively.** Three new types of Swift-Diagram-Catalog 1.4 show what a statement rests on:
