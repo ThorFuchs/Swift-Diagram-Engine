@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **A data table no longer goes missing.** Where a chart had no room for it, the chart was drawn without it, and nobody
+  was told. A chart whose document or request names no size now becomes as large as its table needs. In a chosen size
+  that has no room, rendering throws `DiagramError.invalidOptions`, which names a size that has.
 - **Updates on a Mac**: the repository held `Docs/Architecture.md` and `docs/architecture.md`. A Mac volume keeps only
   one of the two, so SwiftPM took the checkout for changed and could refuse to move to another version. The second file
   is now `docs/catalog-architecture.md`. Leaving one of the versions 0.4.0 to 0.13.0 can still need `swift package reset` once.
