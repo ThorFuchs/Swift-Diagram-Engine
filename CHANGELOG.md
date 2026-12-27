@@ -26,6 +26,14 @@
 - **Updates on a Mac**: the repository held `Docs/Architecture.md` and `docs/architecture.md`. A Mac volume keeps only
   one of the two, so SwiftPM took the checkout for changed and could refuse to move to another version. The second file
   is now `docs/catalog-architecture.md`. Leaving one of the versions 0.4.0 to 0.13.0 can still need `swift package reset` once.
+- **What was tested of each diagram type**, as JSON: `tools/profile_coverage.py` runs every type on every engine that draws it and
+  exports each step from the contract to the decoded file, with the engine that was asked for and the one that answered,
+  options that were refused, and the reason. It compares two revisions as well. Test cases that differ in one fact or field are linked, and
+  a case that declares values additive has to say why. See [Docs/ProfileCoverage.md](Docs/ProfileCoverage.md).
+- **Changed look: timelines have their sections** with Swift-Chart-Graphics. The periods of `ordered-event-timeline` stand on the axis instead of in front of
+  each event, and a heading spans the periods of a section. Before, `Projection.leftOut` named the sections.
+- **Changed look: maps have the borders of `context.outlines`** with Swift-Cartography, for the 14 types that take them. They are lines
+  above the land of the map data. Their inside isn't filled, so `Projection.leftOut` still names the member and says that it is partly drawn.
 
 ## 0.13.0 — 2026-12-27
 

@@ -56,8 +56,10 @@ private let shared = Result { try Projector.bundled() }
     }
 
     @Test func whatADiagramLeavesOutHasItsPlaceInTheFigure() async throws {
-        let timeline = try await project(.array([diagram("ordered-event-timeline")]))
-        #expect(timeline.leftOut.map(\.path) == ["data[0].diagram.data[0].section"])
+        let map = try await project(.array([diagram("proportional-symbol-map", parameters: JSONValue(json: #"{"symbolOpacity": 0.5}"#))]))
+        #expect(Set(map.leftOut.map(\.path)) == ["data[0].diagram.context.outlines", "data[0].diagram.parameters.symbolOpacity"])
+        // The sections of a timeline are drawn.
+        #expect(try await project(.array([diagram("ordered-event-timeline")])).leftOut.isEmpty)
         var flow = try #require(try diagram("control-flow").objectValue), own = try #require(flow["diagram"]?.objectValue)
         var context = try #require(own["context"]?.objectValue)
         context["groups"] = try JSONValue(json: #"[{"group": "a", "label": "Checks"}]"#)

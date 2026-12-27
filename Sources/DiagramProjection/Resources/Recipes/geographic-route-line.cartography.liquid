@@ -1,7 +1,7 @@
 {%- comment -%}
 geography/map/geographic-route-line → Swift-Cartography. One path along great circles per route. The legend is a box of at most half the map, so long
 names are shortened there, and it is left out if there are too many routes for the height.
-The coasts and borders are Natural Earth's; context.outlines would only repeat them. The colours are those of the document style.
+The coasts and borders are Natural Earth's. context.outlines comes on top of them as lines without a filled area. The colours are those of the document style.
 {%- endcomment -%}
 {%- assign frame = data | geo_frame -%}
 {%- assign world = frame.wide -%}
@@ -41,7 +41,8 @@ The coasts and borders are Natural Earth's; context.outlines would only repeat t
   "layers": [
     {"id": "land", "source": {"kind": "catalog", "role": "land"}, "portrayal": "area", "legend": {"mode": "hidden"}},
     {"id": "coasts", "source": {"kind": "catalog", "role": "coastlines"}, "portrayal": "line", "legend": {"mode": "hidden"}},
-    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}},
+    {"id": "borders", "source": {"kind": "catalog", "role": "boundaries"}, "requirement": "optional", "portrayal": "line", "legend": {"mode": "hidden"}}{% if context.outlines %},
+    {"id": "outlines", "source": {"kind": "input", "id": "outlines"}, "portrayal": "line", "style": {"stroke": {{ style.labelColor | to_json }}, "strokeWidth": 1.2}, "legend": {"mode": "hidden"}}{% endif %},
     {%- for route in routes %}
     {%- assign place = forloop.index0 | modulo: style.palette.size %}
     {%- assign share = forloop.index0 | divided_by: style.palette.size | times: 0.4 | at_most: 0.8 %}
@@ -53,6 +54,9 @@ The coasts and borders are Natural Earth's; context.outlines would only repeat t
   "labels": {"mode": "off"},
   "decorations": [{"kind": "water"}, {"kind": "graticule", "longitudeStep": {% if world %}30{% else %}10{% endif %}, "latitudeStep": {% if world %}30{% else %}10{% endif %}}{% if legend %}, {"kind": "legend", "corner": "bottomLeft"}{% endif %}{% if world %}, {"kind": "sphereOutline"}{% endif %}],
   "inputs": {
+    {%- if context.outlines %}
+    "outlines": {{ context.outlines | geo_outlines | to_json }},
+    {%- endif %}
     {%- for route in routes %}
     {%- assign stops = points | where: "route", route %}
     "route-{{ forloop.index0 }}": [{"id": "way-{{ forloop.index0 }}", "geometry": {"type": "path", "edge": "greatCircle", "coordinates": [{% for stop in stops %}[{{ stop.lon }}, {{ stop.lat }}]{% unless forloop.last %}, {% endunless %}{% endfor %}]}}]{% if parameters.showWaypoints %},

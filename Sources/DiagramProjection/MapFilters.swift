@@ -7,7 +7,7 @@ import Liquid
 /// with `west`, `south`, `east` and `north`, or with a GeoJSON `geometry`, or on
 /// positions `[lon, lat]`.
 enum MapFilters {
-    static let all = [frame, window, inside, features, boxes, cells, extent, distances, circle, country, mix, sqrt]
+    static let all = [frame, window, inside, features, outlines, boxes, cells, extent, distances, circle, country, mix, sqrt]
 
     private static func json(_ value: LiquidValue) throws -> JSONValue {
         try JSONValue(json: JSONFilter.encode(value))
@@ -108,6 +108,35 @@ enum MapFilters {
             let geometry = properties.removeValue(forKey: "geometry") ?? .null
             return .object(["type": .string("Feature"), "properties": .object(properties), "geometry": wound(geometry)])
         })]))
+    }
+
+    /// `geo_outlines`: the borders of rows with a `geometry` as author lines of
+    /// Swift-Cartography, which takes points and open paths but no areas. Each
+    /// ring, holes included, comes back to its first position. An edge along the
+    /// 180th meridian or at a pole is where the data was cut, not a border, so
+    /// the line has a gap there.
+    static let outlines = LiquidFilter("geo_outlines") { value, _, _ in
+        func isSeam(_ a: (lon: Double, lat: Double), _ b: (lon: Double, lat: Double)) -> Bool {
+            (abs(a.lon) == 180 && abs(b.lon) == 180) || (abs(a.lat) == 90 && a.lat == b.lat)
+        }
+        let rows = try json(value).arrayValue ?? []
+        return try liquid(.array(rows.enumerated().flatMap { index, row -> [JSONValue] in
+            let rings = (row["geometry"].map(polygons) ?? []).joined()
+            let lines = rings.flatMap { ring -> [[(lon: Double, lat: Double)]] in
+                var lines: [[(lon: Double, lat: Double)]] = [[]]
+                for (place, next) in zip(ring, ring.dropFirst()) where place != next {
+                    if lines[lines.count - 1].isEmpty { lines[lines.count - 1].append(place) }
+                    if isSeam(place, next) { lines.append([]) } else { lines[lines.count - 1].append(next) }
+                }
+                return lines.filter { $0.count > 1 }
+            }
+            return lines.enumerated().map { part, line in
+                .object(["id": .string("outline-\(index)-\(part)"), "geometry": .object([
+                    "type": .string("path"), "edge": .string("coordinateLinear"),
+                    "coordinates": .array(line.map { .array([.number($0.lon), .number($0.lat)]) }),
+                ])])
+            }
+        }))
     }
 
     /// `geo_inside`: a place `lon` and `lat` inside the `geometry` of a row, for

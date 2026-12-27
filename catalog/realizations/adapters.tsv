@@ -159,3 +159,4 @@ multivariate-observations/scatter/grouped-area-bubble	chart-graphics
 keyed-measures/bar/pareto-column	chart-graphics
 indexed-series/financial/price-with-volume	chart-graphics
 indexed-series/financial/high-low-close	chart-graphics
+indexed-series/timeline/ordered-event-timeline	chart-graphics

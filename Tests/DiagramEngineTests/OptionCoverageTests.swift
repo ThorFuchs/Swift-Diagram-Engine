@@ -83,7 +83,8 @@ private let shared = Result { try Projector.bundled() }
         // A recipe that draws a member now has no entry any more. What another package starts to draw is no failure here.
         for entry in index.leftOut where entry.engine != "graph-graphics" && !entry.option.contains("=") {
             let drawn = found.first { entry.covers($0.type) && $0.engine == entry.engine && $0.path == entry.option && $0.outcome == .drawn }
-            #expect(drawn == nil, "\(entry.type) on \(entry.engine) draws \(entry.option): remove it from left-out-options.json")
+            // A partial entry says that something is missing from what the recipe draws.
+            #expect((drawn != nil) == (entry.isPartial == true), "\(entry.type) on \(entry.engine) and \(entry.option): left-out-options.json says something else than the drawing")
         }
     }
 
@@ -153,10 +154,14 @@ private let shared = Result { try Projector.bundled() }
 
     /// The payload is right without them, so the drawing goes ahead and says what is missing.
     @Test func whatChangesOnlyTheLookIsNoted() async throws {
-        let timeline = try input("ordered-event-timeline") { _ in }
-        let chart = try await projector.project(timeline, engine: "chart-graphics")
-        #expect(chart.leftOut.map(\.path) == ["data[0].section"] && chart.leftOut.first?.engines == ["mermaid"])
-        #expect(try await projector.project(timeline, engine: "mermaid").leftOut.isEmpty)
+        let map = try input("geographic-point-map") { _ in }
+        let drawn = try await projector.project(map, engine: "cartography")
+        #expect(drawn.leftOut.map(\.path) == ["context.outlines"] && drawn.leftOut.first?.engines == ["plot"])
+        #expect(drawn.leftOut.first?.message.hasPrefix("cartography draws only part of this.") == true)
+        #expect(try await projector.project(map, engine: "plot").leftOut.isEmpty)
+        for engine in ["chart-graphics", "mermaid"] {
+            #expect(try await projector.project(input("ordered-event-timeline") { _ in }, engine: engine).leftOut.isEmpty)
+        }
         let half = try input("calendar.month-grid") { $0["parameters"] = .object(["width": .number(400)]) }
         let calendar = try await projector.project(half, engine: "temporal-graphics")
         #expect(calendar.leftOut.map(\.path) == ["parameters.width"] && calendar.request.chartSize == nil)

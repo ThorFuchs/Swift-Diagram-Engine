@@ -129,6 +129,8 @@ themes, checks each source and draws what this platform renders.
 draws the result with every engine, in the rounded and the classic look.
 `GraphClient` draws a control flow natively and, when it links that provider, with
 Graphviz (see [Docs/GraphAdapter.md](Docs/GraphAdapter.md)).
+`CoverageProbe` and `ControlClient` test every diagram type, and cases that differ in
+one fact (see [Docs/ProfileCoverage.md](Docs/ProfileCoverage.md)).
 `QuickStart` and `SiteGallery` make the drawings of the documentation site.
 
 ## Gallery
@@ -154,6 +156,7 @@ and example, is written in
 [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog). See
 [docs/catalog-architecture.md](docs/catalog-architecture.md), and
 [docs/type-coverage.md](docs/type-coverage.md) for which engine draws which type.
+[Docs/ProfileCoverage.md](Docs/ProfileCoverage.md) says how to test that, and how to read the result as JSON.
 
 ## Licence
 
