@@ -1,0 +1,29 @@
+schemaVersion: 0.1.0
+id: combined-period-series
+group: indexed-series
+family: bar
+name: Combined period series
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: open
+  normalizedWire: List<Record<period, series, value>>
+  requiredRoles:
+  - period
+  - series
+  - value
+  reason: Several series of one or two units over the same ordered periods.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.8.0
+  recipeGroupCandidate: combined-period-series
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

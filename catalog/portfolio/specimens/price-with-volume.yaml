@@ -1,0 +1,31 @@
+schemaVersion: 0.1.0
+id: price-with-volume
+group: indexed-series
+family: financial
+name: Price with volume
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: indexed-series
+  domainPolicy: open
+  normalizedWire: List<Record<close, high, low, open?, period, volume>>
+  requiredRoles:
+  - period
+  - high
+  - low
+  - close
+  - volume
+  reason: The prices of each trading period and the amount traded in it.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.8.0
+  recipeGroupCandidate: price-with-volume
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

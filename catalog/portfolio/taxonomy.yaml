@@ -202,3 +202,22 @@ extensions:
   - id: containment-layout
     profiles:
     - nested-blocks
+- model: indexed-series
+  families:
+  - id: bar
+    profiles:
+    - combined-period-series
+  - id: financial
+    profiles:
+    - high-low-close
+    - price-with-volume
+- model: keyed-measures
+  families:
+  - id: bar
+    profiles:
+    - pareto-column
+- model: multivariate-observations
+  families:
+  - id: scatter
+    profiles:
+    - grouped-area-bubble

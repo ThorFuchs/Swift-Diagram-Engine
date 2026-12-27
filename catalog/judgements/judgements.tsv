@@ -193,3 +193,9 @@ described-milestones	The events follow time.
 quotes	The wording is that of the person.
 organization-chart	Everyone reports to the one named as the parent.
 nested-blocks	Every block is a part of its parent, or stands on it.
+combined-period-series	All series of one scale are in its declared unit, and null means unknown, not zero.
+combined-period-series	The two scales are read apart; where their marks meet means nothing.
+grouped-area-bubble	Sizes are comparable amounts across all groups, and a case with size 0 is missing from the drawing.
+pareto-column	The categories do not overlap and together make up the whole.
+price-with-volume	Price and volume come from the same market, and all prices are on one price basis.
+high-low-close	All prices are on one price basis, such as adjusted for splits or not.

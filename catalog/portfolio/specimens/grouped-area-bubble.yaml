@@ -1,0 +1,30 @@
+schemaVersion: 0.1.0
+id: grouped-area-bubble
+group: multivariate-observations
+family: scatter
+name: Grouped area bubble
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: multivariate-observations
+  domainPolicy: open
+  normalizedWire: List<Record<group, name?, size, x, y>>
+  requiredRoles:
+  - group
+  - x
+  - y
+  - size
+  reason: Three measures and a group of each case.
+  status: proposed-not-admitted
+implementation:
+  engine: chart-graphics
+  apiVersion: 0.8.0
+  recipeGroupCandidate: grouped-area-bubble
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.
