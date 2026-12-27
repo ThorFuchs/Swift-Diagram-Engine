@@ -19,6 +19,29 @@
   remarks and quotes beside or below them. Each diagram is checked by the contract of its own type, with paths such as
   `data[0].diagram.data[2].value`, and is drawn as wide as it is shown. `Projector.nestedEngines` says which engine
   draws what. The request brings them along (`NestedDiagrams`), so it can be cached and stored like any other.
+- Swift-Composition-Graphics from 0.11.0. With these types every type of Swift-Diagram-Catalog 1.6.0 is drawn.
+- **Updates on a Mac**: the repository held `Docs/Architecture.md` and `docs/architecture.md`. A Mac volume keeps only
+  one of the two, so SwiftPM took the checkout for changed and could refuse to move to another version. The second file
+  is now `docs/catalog-architecture.md`. Leaving one of the versions 0.4.0 to 0.13.0 can still need `swift package reset` once.
+
+## 0.13.0 — 2026-12-27
+
+- **Arrows between data points**: `annotations` in a diagram document hold arrows with the change from one mark to
+  another, named by the values of its columns. In percent, absolute, both or per year; right-angled or straight; above
+  the marks or from middle to middle. Ten types of columns, bars, waterfalls and lines take them.
+- **Lines at a value**: an annotation of the kind `valueLine` draws the mean, the median or a target across the plot,
+  for the same ten types.
+- **Waterfalls with parts**: rows with the same `step` and a `part` each are the pieces of one step.
+- **A break in the value axis** for outliers: `presentation.valueBreak` with `from` and `to`, or `auto`. Eight types of
+  columns, bars and waterfalls take it. Without it no axis is ever cut.
+- **A data table at the marks**: `presentation.dataTable`, `true` or with `total` and further `columns` of the source.
+  38 types of Swift-Chart-Graphics take it. The total can be switched on where the values are declared additive.
+- **Filled circles in tables**: `display` and `maximum` of a column in `typed-data-table`, drawn by
+  Swift-Composition-Graphics.
+- `Specimen.Parameters.accepts` lists what a type takes. An engine that can't draw an arrow or a break refuses
+  the document with `ProjectionError.additionNotDrawn`, which names the engines that can.
+- **Changed look:** native charts have the finer drawing of Swift-Chart-Graphics 0.8 in both profiles, with values at the marks
+  and quiet axes. `diagram-v1` keeps its colours, corners and font.
 - **Five more charts are drawn natively**: `combined-period-series` (columns, lines and areas on one scale or two),
   `grouped-area-bubble`, `pareto-column`, `price-with-volume` and `high-low-close` of Swift-Diagram-Catalog 1.6, by
   Swift-Chart-Graphics 0.8. Rules check their rows, such as that a high is the highest price of its row, that a
@@ -28,17 +51,26 @@
   `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing
   takes its place. `GraphGraphicsDiagramEngine.artwork(of:style:)` draws a scene that the host has placed itself.
 - **Networks with given positions** (`graphs/network/prepared-directed-network`) draw the labels of their links, which were
-  left out before. A declared node that no link names has no position and is refused; it was put at the origin.
+  left out before. A label lies beside its line, and a line between two others is interrupted for its label. A declared node
+  that no link names has no position and is refused; it was put at the origin.
 - `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
   directed ones. They were read and ignored. Documents of the catalogue can't contain them.
 - A cancelled `graph` drawing stops after its layout.
+- **Twelve more trees and networks are drawn natively**: `bipartite-network`, `bundled-network`, `causal-loop`, `concept-map`,
+  `neural-network`, `ring-network`, `valued-network`, `data-lineage`, `bow-tie`, `fault-tree`, `decision-tree` and
+  `family-tree` of Swift-Diagram-Catalog 1.6, placed by the layouts of Swift-Graph-Graphics 0.5. Rules check their rows, such as
+  that the probabilities after a chance add up to 1. The probabilities of a fault tree and the
+  expected values of a decision tree are computed. [What the adapter does](Docs/GraphAdapter.md#types-with-a-layout-of-their-own).
 - **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
   `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
   the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
-  refused. It concerns `display` and `maximum` of `typed-data-table` and the groups of `control-flow`.
-  `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking** for a `switch` over `ProjectionError`
-  without `default`. [All options and engines](Docs/Options.md).
+  refused. With Swift-Diagram-Catalog 1.6.0 it concerns the new options of `equal-points`, `argument-steps`,
+  `strategy-house` and `grouped-points`, `groups` of `control-flow`, and in Observable Plot `display` and `maximum` of
+  `typed-data-table`. Version 0.12.0 takes that catalogue too and drops them. `Projector.undrawnOptions(_:engine:)` asks
+  beforehand. **Source-breaking**
+  for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
 - A document names columns in `unused` that only its rows have, not just the declared ones.
+- Swift-Diagram-Catalog from 1.6.0, Swift-Chart-Graphics from 0.8.0 and Swift-Composition-Graphics from 0.10.0.
 
 ## 0.12.0 — 2026-12-26
 

@@ -25,9 +25,12 @@ Only bundled recipes are checked. A recipe of your own may read what it likes.
 
 *Catalogue 1.5.0* means `main` with the released packages. *Next candidate* means the catalogue at
 [`e74cd78`](https://github.com/ThorFuchs/Swift-Diagram-Catalog/commit/e74cd78) with pull requests
-#101, #102, #104 and #105. #101 has been taken back since (#111) and returns
-with Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
+#101, #102, #104 and #105. #101 was taken back in #111
+and is back since Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
 document that uses it gets a finding all the same.
+
+Version 0.13.0 takes catalogue 1.6.0 without the argument diagrams and points in words. It refuses their options, and
+naming one of their types is an error. For everything else the column *Next candidate* holds.
 
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|
@@ -37,14 +40,14 @@ document that uses it gets a finding all the same.
 | `role-structured/argument/argument-steps` | `context/currentStep`, `targetStep`, `turnStep`, `data/*/details` | composition-graphics | — | drawn |
 | `role-structured/argument/strategy-house` | `data/*/details`, `parameters/arrangement` | composition-graphics | — | drawn |
 | `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | no route | drawn |
-| `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | refused | drawn (#101) |
+| `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | drawn | drawn (#101) |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | plot | refused | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | mermaid, graphviz | — | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | graph-graphics | — | refused |
-| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | chart-graphics | — | drawn (#101) |
-| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
-| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | chart-graphics | — | drawn (#101) |
-| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
+| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | chart-graphics | drawn | drawn (#101) |
+| `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | vega-lite, echarts, plot | refused (`additionNotDrawn`) | refused (`additionNotDrawn`) |
+| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | chart-graphics | drawn | drawn (#101) |
+| `keyed-measures/bar/grouped-column` | `presentation.valueBreak` | vega-lite, echarts, plot | refused (`additionNotDrawn`) | refused (`additionNotDrawn`) |
 | `keyed-measures/bar/grouped-column` | `presentation.dataTable`, with and without `total` | chart-graphics | — | drawn (#102) |
 | `keyed-measures/bar/grouped-column` | `presentation.dataTable`, with and without `total` | vega-lite, echarts, plot | — | refused (`additionNotDrawn`) |
 | `indexed-series/timeline/ordered-event-timeline` | `data/*/section` | chart-graphics | noted | noted |
@@ -59,13 +62,12 @@ Every other optional member of every type on every engine is in the evidence:
 lose nothing: the `regions` of a tile map are only checked, and a plain box of Mermaid has round
 corners in the rounded look anyway. `unprobed` means that the example gives nothing to vary.
 
-The options of arguments and points in words marked `drawn` in the last column, and eleven more types, came with the change for
-catalogue 1.6.0. Its evidence is [catalogue 1.6.0](../evidence/options/catalog-1.6.0.tsv). The parameters of a
+The options of arguments and points in words marked `drawn` in the last column came with the change for the argument
+diagrams of catalogue 1.6.0. Its evidence is [catalogue 1.6.0](../evidence/options/catalog-1.6.0.tsv). The parameters of a
 diagram in `composition.message-figure` belong to the diagram's own type, and its own projection checks them.
 
-Twelve types of catalogue 1.6.0 have no route yet, and naming one is an error: `bipartite-network`, `bundled-network`,
-`causal-loop`, `concept-map`, `neural-network`, `ring-network`, `valued-network`, `data-lineage`, `bow-tie`, `fault-tree`,
-`decision-tree` and `family-tree`.
+Every type of catalogue 1.6.0 has a route. The twelve graph types are drawn by Graph Graphics with every member of
+their contracts ([Docs/GraphAdapter.md](GraphAdapter.md#types-with-a-layout-of-their-own)).
 
 ## As built, 2026-12-26
 

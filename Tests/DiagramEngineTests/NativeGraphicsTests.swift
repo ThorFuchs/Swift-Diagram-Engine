@@ -9,6 +9,7 @@ import DiagramRuntime
 import Diagrams
 import Foundation
 import GraphGraphicsCore
+import JSON
 import Testing
 #if canImport(ChartGraphicsSwiftUI)
 import ChartGraphicsSwiftUI
@@ -51,6 +52,82 @@ struct NativeGraphicsTests {
     func parseError(_ body: () throws -> Any) -> String? {
         do { _ = try body() } catch DiagramError.parse(let diagnostic) { return diagnostic.message } catch { return "not a parse error: \(error)" }
         return nil
+    }
+
+    // MARK: - Arrows and breaks
+
+    /// The first and the last row of the catalogue's own example, joined by an arrow, for every type that takes one.
+    @Test func everyTypeThatTakesAnArrowDrawsIt() async throws {
+        let keys: Set = ["category", "segment", "component", "period", "start", "step", "level", "x", "series"]
+        let accepting = projector.catalog.specimens.filter { $0.parameters.accepts.contains("change") }
+        #expect(!accepting.isEmpty)
+        for specimen in accepting {
+            var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+            // The columns of an example have the names of their roles.
+            func place(_ row: JSONObject?) throws -> JSON {
+                .object(try JSONObject(members: row?.filter { keys.contains($0.key.string) }.map { $0 } ?? []))
+            }
+            guard case .rows(let rows) = document.source.content else { Issue.record("\(specimen.id) has no rows"); continue }
+            document.annotations = [.object(try JSONObject(members: [
+                JSONMember("kind", value: .string("change")), JSONMember("show", value: .string("absolute")),
+                JSONMember("from", value: try place(rows.first?.objectValue)), JSONMember("to", value: try place(rows.last?.objectValue)),
+            ]))]
+            let plan = try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan
+            #expect(plan.panels.flatMap { $0.changes ?? [] }.count == 1, "\(specimen.id)")
+            #expect(specimen.parameters.accepts.contains("valueLine"), "\(specimen.id)")
+            document.annotations = [.object(try JSONObject(members: [JSONMember("kind", value: .string("valueLine")), JSONMember("at", value: .number(3))]))]
+            #expect(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.panels.contains { $0.valueLines?.count == 1 }, "\(specimen.id)")
+        }
+    }
+
+    @Test(arguments: [#""auto""#, #"{"from": 1000, "to": 40000}"#])
+    func anOutlierIsCutOnlyWhereTheDocumentAsksForIt(valueBreak: String) async throws {
+        func document(_ presentation: String) throws -> DiagramDocument {
+            try DiagramDocument(parsing: """
+                {"version": 1, "source": {"columns": {"land": {"kind": "dimension", "order": ["A", "B", "C"]}, "wert": {"kind": "measure", "unit": "t"}},
+                 "rows": [{"land": "A", "wert": 400}, {"land": "B", "wert": 48000}, {"land": "C", "wert": 700}]},
+                 "projection": {"type": "keyed-measures/bar/vertical-category-column", "roles": {"category": "land", "value": "wert"}},
+                 "presentation": {\(presentation)}, "style": {"theme": "editorial"}}
+                """)
+        }
+        func plan(_ presentation: String) async throws -> ChartPlan {
+            try chart(try await projector.project(try document(presentation), engine: "chart-graphics").request.source).plan
+        }
+        #expect(try await plan("").panels.allSatisfy { $0.valueBreak == nil })
+        #expect(try await plan("\"valueBreak\": \(valueBreak)").panels.contains { $0.valueBreak != nil })
+    }
+
+    @Test func aWaterfallWithPartsIsDrawnFromADocument() async throws {
+        let document = try DiagramDocument(parsing: """
+            {"version": 1, "source": {"columns": {"schritt": {"kind": "dimension"}, "region": {"kind": "dimension"}, "betrag": {"kind": "measure", "unit": "Mio. €"}},
+             "rows": [{"schritt": "2024", "art": "total", "region": "Nord", "betrag": 60}, {"schritt": "2024", "art": "total", "region": "Süd", "betrag": 40},
+                      {"schritt": "Neu", "art": "change", "region": "Nord", "betrag": 25}, {"schritt": "Neu", "art": "change", "region": "Süd", "betrag": 15},
+                      {"schritt": "2025", "art": "total"}]},
+             "projection": {"type": "indexed-series/waterfall/waterfall-contributions", "roles": {"step": "schritt", "kind": "art", "part": "region", "value": "betrag"}},
+             "annotations": [{"kind": "change", "from": {"schritt": "2024"}, "to": {"schritt": "2025"}}]}
+            """)
+        let plan = try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan
+        #expect(plan.legend.map(\.label) == ["Nord", "Süd", "Total"])
+        #expect(plan.panels[0].changes?.map(\.text) == ["+40\u{A0}%"])
+    }
+
+    // MARK: - The data table
+
+    /// The catalogue says which types take a table and a total, and the renderer agrees for every one of them.
+    @Test func everyTypeThatTakesATableDrawsIt() async throws {
+        let specimens = projector.catalog.specimens.filter { $0.parameters.accepts.contains("dataTable") }
+        #expect(specimens.count == 38)
+        for specimen in specimens {
+            var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+            document.presentation["dataTable"] = .boolean(true)
+            let table = try #require(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.dataTable, "\(specimen.id)")
+            #expect(!table.lines.isEmpty && !table.lines.contains { $0.isTotal || $0.sum != nil }, "\(specimen.id)")
+            guard specimen.parameters.accepts.contains("dataTableTotal") else { continue }
+            document.projection.additive = true
+            document.presentation["dataTable"] = try JSON.parse(#"{"total": true}"#)
+            let totalled = try #require(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.dataTable, "\(specimen.id)")
+            #expect(totalled.lines.contains { $0.isTotal || $0.sum != nil }, "\(specimen.id)")
+        }
     }
 
     // MARK: - Coverage
@@ -178,7 +255,8 @@ struct NativeGraphicsTests {
         try MeasuredNode(id: id, label: label, width: Double(label.count) * 8 + 16, height: 28)
     }
 
-    @Test(arguments: specimens("graph-graphics"))
+    /// The types with a layout of their own are in `GraphFigureTests`.
+    @Test(arguments: specimens("graph-graphics").filter { !GraphFigureTests.types.contains($0) })
     func placesTheCatalogueExample(id: String) async throws {
         let request = try await project(id, "graph-graphics")
         #expect(request.language == .graph)
@@ -262,7 +340,7 @@ struct NativeGraphicsTests {
     }
 
     /// The size of a text of 12 points, about.
-    nonisolated static func size(_ text: String) throws -> MeasuredLabel { try MeasuredLabel(text, width: Double(max(1, text.count)) * 7, height: 15) }
+    nonisolated static func size(_ text: String) -> MeasuredLabel { MeasuredLabel(text, width: Double(max(1, text.count)) * 7, height: 15) }
 
     /// The address of a machine on one network stands in its box, and its link has no label.
     @Test func theOnlyAddressStandsInTheBox() throws {
@@ -275,7 +353,7 @@ struct NativeGraphicsTests {
                       #"{"selector": "graphs/workflow/process-chain", "data": [{"step": "Preparation of the summer festival"}]}"#])
     func aLongNameBreaksIntoLines(source: String) throws {
         func label(_ scale: Double) throws -> MeasuredNode {
-            let text = { (text: String) in try MeasuredLabel(text, width: Self.size(text).width * scale, height: 15 * scale) }
+            let text = { (text: String) in MeasuredLabel(text, width: Self.size(text).width * scale, height: 15 * scale) }
             let scene = try graph(source).scene(measure: Self.measure, measureText: text)
             return try #require(scene.nodes.first { $0.value.label.hasPrefix("Preparation") }).value
         }
@@ -353,7 +431,7 @@ struct NativeGraphicsTests {
     }
 
     /// The same tree as parents and as paths, in every layout.
-    @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree))
+    @Test(arguments: [GraphGraphicsSource.Layout.indentedTree, .tidyTree, .radialTree, .mindmap, .workBreakdown])
     func readsParentsAndPaths(layout: GraphGraphicsSource.Layout) throws {
         let parents = try graph("""
             {"selector": "\(layout.rawValue)", "context": {"rootSentinel": "-"},
@@ -557,7 +635,7 @@ struct NativeGraphicsTests {
         } catch DiagramError.invalidOptions {}
     }
 
-    @Test(arguments: specimens("graph-graphics"))
+    @Test(arguments: specimens("graph-graphics").filter { !GraphFigureTests.types.contains($0) })
     func drawsTheCatalogueGraph(id: String) async throws {
         let request = try await project(id, "graph-graphics")
         let artwork = try await DiagramRuntime.standard().render(request)
@@ -568,7 +646,7 @@ struct NativeGraphicsTests {
         Evidence.record("native \(id)", artwork)
     }
 
-    @Test(arguments: GraphGraphicsSource.Layout.allCases.filter(\.isTree), [DiagramAppearance.light, .dark])
+    @Test(arguments: [GraphGraphicsSource.Layout.indentedTree, .tidyTree, .radialTree, .mindmap, .workBreakdown], [DiagramAppearance.light, .dark])
     func drawsEveryTreeLayout(layout: GraphGraphicsSource.Layout, appearance: DiagramAppearance) async throws {
         let source = #"{"selector": "\#(layout.rawValue)", "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}, {"node": "Tools", "parent": "Garden"}]}"#
         let registry = DiagramRegistry.standard()

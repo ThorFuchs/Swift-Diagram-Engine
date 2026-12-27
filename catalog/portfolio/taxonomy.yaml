@@ -207,12 +207,32 @@ extensions:
     origin: portfolio-2026-12
 - model: trees
   families:
+  - id: cause-effect
+    profiles:
+    - bow-tie
+    - fault-tree
   - id: tree
     profiles:
     - organization-chart
+    - decision-tree
+    - family-tree
   - id: containment-layout
     profiles:
     - nested-blocks
+- model: graphs
+  families:
+  - id: network
+    profiles:
+    - bipartite-network
+    - bundled-network
+    - causal-loop
+    - concept-map
+    - neural-network
+    - ring-network
+    - valued-network
+  - id: workflow
+    profiles:
+    - data-lineage
 - model: indexed-series
   families:
   - id: bar

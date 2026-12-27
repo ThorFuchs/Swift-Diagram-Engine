@@ -1,15 +1,16 @@
 # Diagram documents
 
-One diagram in one JSON file: data, computation, projection, presentation and
-style, and no engine.
+One diagram in one JSON file: data, computation, projection, annotations,
+presentation and style, and no engine.
 
-## Five parts
+## Its parts
 
 | Part | Question | Holds |
 | --- | --- | --- |
 | `source` | What is the data? | columns with kind, unit and order; the rows |
 | `prepare` | What is computed from it first? | steps such as counts, sums and bins; optional |
 | `projection` | What is shown? | the diagram type, the column for each role, options |
+| `annotations` | What is pointed out? | arrows with a change, lines at a mean or target |
 | `presentation` | How is the drawing laid out? | size, legend, grid |
 | `style` | How does it look? | the theme |
 
@@ -117,6 +118,72 @@ as an estimate and its bounds, their units must agree.
 An option changes what is computed, selected or stated, such as the bin width of a
 histogram. A presentation setting changes only the drawing. If you put one in the
 wrong part, the error names the right one.
+
+An axis is never cut by itself. `valueBreak` in the presentation leaves out a stretch
+of the value axis when one value dwarfs the others, and the drawing marks the cut:
+
+```json
+"presentation": { "valueBreak": { "from": 1000, "to": 47800 } }
+```
+
+`"auto"` takes the widest gap between the marks. Only columns, bars and waterfalls take a
+break, because it would change the shape of a line or a share.
+
+`dataTable` shows the numbers as a table that shares the places of the marks: below columns,
+lines and areas, beside bars and dots. It replaces the legend, the names on that axis and the
+numbers at the marks.
+
+```json
+"projection": { "type": "keyed-measures/bar/grouped-column", "additive": true },
+"presentation": { "dataTable": { "total": true, "columns": ["stores"] } }
+```
+
+- `true` is a table without a total and without further columns.
+- `total` adds the sum. The projection has to say that the values are `additive`.
+- `columns` are up to six further columns of the source, with one value for each category or point.
+
+`Specimen.Parameters.accepts` lists `dataTable`, and `dataTableTotal` where the values can have a
+sum. Only Swift-Chart-Graphics draws the table: the JavaScript engines don't say where they put
+a mark, so they refuse it. If the drawing is too small for the table, the chart is drawn without it.
+
+## Annotations
+
+An annotation points something out. An arrow goes from one data point to another, with the
+change between them. Name both by the values of their columns:
+
+```json
+"annotations": [
+  {
+    "kind": "change",
+    "from": { "year": "2021" },
+    "to": { "year": "2025" },
+    "show": "percent",
+    "form": "angled",
+    "position": "above"
+  }
+]
+```
+
+- `show`: `percent`, `absolute`, `both` or `annualGrowth`. The number is calculated from the
+  data and never written in the document.
+- `form`: `angled` for right angles, `straight` for a direct line.
+- `position`: `above` the marks, or from `middle` to middle. Between pieces of stacks only `middle` works, and it is the
+  default there.
+
+A line stands at a mean, a median or a number of yours, across the whole plot:
+
+```json
+"annotations": [
+  { "kind": "valueLine", "at": "mean" },
+  { "kind": "valueLine", "at": 180, "label": "Target" }
+]
+```
+
+With groups or several lines, `of` picks the values of a mean: `"of": { "region": "North" }`.
+
+`Specimen.Parameters.accepts` says which types take arrows (`change`), lines (`valueLine`) and a break
+(`valueBreak`). Swift-Chart-Graphics draws them. Projecting such a document onto another
+engine is an error that names the engine to use; nothing is left out silently.
 
 `additive` confirms that a measure can be added up in this grouping. It is part of
 the projection, because the same measure can be additive over channels and not over

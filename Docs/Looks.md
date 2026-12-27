@@ -16,6 +16,11 @@ let classic = try Projector.bundled(profile: .v1)        // classic for everythi
 theme: ["theme": "midnight", "profile": "diagram-v1"]
 ```
 
+The profile sets colours, corners and font. How a native chart, a board, a Gantt chart
+or a table is arranged does not depend on it: values stand at the marks, axes are
+quiet and names stand beside their series in both looks, since Swift-Chart-Graphics 0.8
+and Swift-Composition-Graphics 0.10.
+
 In a diagram document, `style` takes the same two members. The command line has
 `--profile diagram-v1`, and a native chart takes `"profile"` in its source.
 

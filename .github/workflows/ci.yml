@@ -216,6 +216,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-catalog.txt
+      - name: No two paths that differ only in case
+        # A Mac volume keeps one of them, and SwiftPM then takes the checkout for changed.
+        run: |
+          same="$(git ls-files | sort -f | uniq -Di)"
+          if [[ -n "$same" ]]; then echo "::error::Paths differ only in case: ${same//$'\n'/, }"; exit 1; fi
       - name: Swift resources match the catalogue sources
         run: python3 tools/build_swift_resources.py --check
       - name: Validators

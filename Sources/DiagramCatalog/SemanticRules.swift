@@ -152,6 +152,7 @@ public enum SemanticRules {
             ?? assessmentFindings(id, rows: rows, context: context)
             ?? argumentFindings(id, rows: rows, context: context, parameters: parameters)
             ?? outlineFindings(id, rows: rows, context: context)
+            ?? figureFindings(id, rows: rows, context: context)
             ?? chartFindings(id, rows: rows, context: context)
             ?? notationFindings(id, rows: rows, context: context)
             ?? gaugeFindings(id, rows: rows, context: context)

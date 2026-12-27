@@ -53,6 +53,17 @@ extension DiagramLanguage {
 ///  "context": {"nodes": [{"node": "Ask", "lane": "Guest"}, {"node": "Known?", "lane": "Host", "kind": "decision"}]}}
 /// ```
 ///
+/// Twelve more types have rows that only their layout can read, such as the branches of a decision
+/// with their probabilities or the people of a family with both parents. What follows from the rows
+/// is computed: whether a loop reinforces, how likely a fault is and what a decision is worth.
+///
+/// ```json
+/// {"selector": "trees/tree/decision-tree",
+///  "data": [{"node": "start", "kind": "decision"},
+///           {"node": "new", "kind": "result", "parent": "start", "branch": "New product", "value": 100},
+///           {"node": "old", "kind": "result", "parent": "start", "branch": "Keep the old one", "value": 70}]}
+/// ```
+///
 /// The selector chooses the layout and nothing replaces it. Rows keep their
 /// order: siblings are never sorted.
 ///
@@ -79,9 +90,21 @@ public struct GraphGraphicsSource: Sendable {
         case processChain = "graphs/workflow/process-chain"
         case controlFlow = "graphs/workflow/control-flow"
         case swimlaneProcess = "graphs/workflow/swimlane-process"
+        case bipartiteNetwork = "graphs/network/bipartite-network"
+        case bundledNetwork = "graphs/network/bundled-network"
+        case causalLoop = "graphs/network/causal-loop"
+        case conceptMap = "graphs/network/concept-map"
+        case neuralNetwork = "graphs/network/neural-network"
+        case ringNetwork = "graphs/network/ring-network"
+        case valuedNetwork = "graphs/network/valued-network"
+        case dataLineage = "graphs/workflow/data-lineage"
+        case bowTie = "trees/cause-effect/bow-tie"
+        case faultTree = "trees/cause-effect/fault-tree"
+        case decisionTree = "trees/tree/decision-tree"
+        case familyTree = "trees/tree/family-tree"
 
-        /// Whether the rows name nodes with their parents. The rows of the others give links.
-        public var isTree: Bool { rawValue.hasPrefix("trees/") }
+        /// Whether each row names a node and its parent. Bow-ties and families have rows of another kind.
+        public var isTree: Bool { rawValue.hasPrefix("trees/") && self != .bowTie && self != .familyTree }
     }
 
     /// One node. A root and the nodes of a network have no parent.
@@ -104,9 +127,14 @@ public struct GraphGraphicsSource: Sendable {
     /// The links of a network in the order of the rows. Empty for a tree.
     public let links: [Link]
     private let network: Network?
+    private let figure: (any GraphFigure)?
 
     /// The longest source, in UTF-8 bytes.
     public static let maximumSourceLength = 4 << 20
+
+    /// The colors of groups without a document style. They show on light and dark pages.
+    private static let palette = ["#2F6FB7", "#D9822B", "#3C8D5A", "#B8455A", "#8A5BB5", "#2A8C99", "#A07A1F", "#6B7280"]
+        .compactMap { DiagramColor(hex: $0).map { GraphColor($0) } }
 
     /// Reads and checks the source of `request`.
     public init(_ request: DiagramRequest) throws(DiagramError) {
@@ -119,6 +147,13 @@ public struct GraphGraphicsSource: Sendable {
                 throw Problem("'\(selector)' is not one of \(Layout.allCases.map(\.rawValue).joined(separator: ", "))", at: "/selector")
             }
             self.layout = layout
+            if let type = layout.figure {
+                let given = request.style?.palette.map { GraphColor($0) } ?? []
+                let figure = try type.init(source, palette: given.isEmpty ? Self.palette : given)
+                (nodes, links, network, self.figure) = (figure.nodes, figure.links, nil, figure)
+                return
+            }
+            figure = nil
             switch layout {
             case .networkTopology:
                 (nodes, links, network) = try JSONDecoder().decode(TopologyPayload.self, from: source).graph()
@@ -159,14 +194,16 @@ public struct GraphGraphicsSource: Sendable {
     public func scene(measure: (NodeID, String) throws -> MeasuredNode,
                       measureText: ((String) throws -> MeasuredLabel)? = nil,
                       flowLayout: (any GraphLayoutProvider<MeasuredGraph>)? = nil) throws(DiagramError) -> GraphScene {
+        func size(_ text: String) throws -> MeasuredLabel {
+            if let measureText { return try measureText(text) }
+            let box = try measure("text", text)
+            return MeasuredLabel(text, width: box.width, height: box.height)
+        }
         do {
+            if let figure { return try withoutActuallyEscaping(size) { try figure.scene(GraphFigureText(line: $0)) } }
             if var network {
                 if layout == .controlFlow { network.provider = flowLayout }
-                return try network.fitted(layout, nodes: nodes, links: links) { text in
-                    if let measureText { return try measureText(text) }
-                    let box = try measure("text", text)
-                    return MeasuredLabel(text, width: box.width, height: box.height)
-                }
+                return try network.fitted(layout, nodes: nodes, links: links, text: size)
             }
             let items = try nodes.map { node in
                 let box = try measureText.map { try LabelBox(node, limit: layout == .radialTree ? 120 : 150, text: $0).node(node.id) }
@@ -190,9 +227,7 @@ public struct GraphGraphicsSource: Sendable {
         let base: GraphStyle = request.appearance == .dark ? .dark : .light
         let given = request.style
         func color(_ value: DiagramColor?, _ standard: GraphColor) -> GraphColor {
-            guard let value else { return standard }
-            return GraphColor(red: Double(value.red) / 255, green: Double(value.green) / 255, blue: Double(value.blue) / 255,
-                              alpha: Double(value.alpha) / 255)
+            value.map { GraphColor($0) } ?? standard
         }
         var style = GraphStyle(ink: color(given?.ink, base.nodeLabel), paper: given?.background.map { color($0, base.nodeFill) },
                                rule: color(given?.lineColor, base.edge), accent: color(given?.accent, base.nodeStroke))
@@ -221,11 +256,26 @@ public struct GraphGraphicsSource: Sendable {
             style.nodePattern = GraphFill(given.part(.node).fillStyle, color: style.nodeFill, page: page)
             style.groupPattern = GraphFill(given.part(.group).fillStyle, color: style.groupFill, page: page)
         }
+        switch layout {
+        case .ringNetwork:
+            // Rings lie on each other, so an edge tells them apart.
+            style.groupBorderWidth = max(style.groupBorderWidth ?? 0, 1)
+            style.groupStroke = style.nodeLabel.over(paper, 0.3)
+            style.nodeBorderWidth = max(style.nodeBorderWidth ?? 0, 1.5)
+        case .neuralNetwork, .valuedNetwork, .faultTree, .decisionTree:
+            // The shape of a mark without words has to be seen by itself.
+            style.nodeBorderWidth = max(style.nodeBorderWidth ?? 0, 1.5)
+            if layout == .decisionTree { style.cornerRadius = min(style.cornerRadius, 3) }
+        default: break
+        }
         style.nodeDetail = style.nodeLabel.quiet(on: [style.nodeFill.over(paper, 1)])
         style.font = .init(name: given?.fontFamily, size: given?.fontSize ?? base.font.size)
         if layout == .indentedTree {
             style.nodeAlignment = .leading
             style.nodePadding = 12
+        } else if layout == .dataLineage {
+            style.nodeAlignment = .leading
+            style.nodePadding = 8
         } else {
             style.nodePadding = 7
         }
@@ -234,6 +284,10 @@ public struct GraphGraphicsSource: Sendable {
 }
 
 extension GraphColor {
+    init(_ color: DiagramColor) {
+        self.init(red: Double(color.red) / 255, green: Double(color.green) / 255, blue: Double(color.blue) / 255, alpha: Double(color.alpha) / 255)
+    }
+
     /// This color with `share` of its opacity over an opaque one.
     fileprivate func over(_ ground: GraphColor, _ share: Double) -> GraphColor {
         let top = alpha * share
@@ -255,7 +309,7 @@ extension GraphColor {
 }
 
 /// The lines of a label in its box: the name in up to `limit` points, then the quiet detail in one line.
-private struct LabelBox {
+struct LabelBox {
     /// The width of a text column, which a drawing should not exceed.
     static let pageWidth = 616.0
 
@@ -288,16 +342,13 @@ extension GraphFill {
     /// The gradient or pattern of a part whose plain color is `color`. Nil without one, and for a pattern that the
     /// tile catalog does not have, so that the part keeps its plain color.
     fileprivate init?(_ fill: DiagramFill?, color: GraphColor, page: DiagramColor) {
-        func graph(_ color: DiagramColor) -> GraphColor {
-            GraphColor(red: Double(color.red) / 255, green: Double(color.green) / 255, blue: Double(color.blue) / 255, alpha: Double(color.alpha) / 255)
-        }
         func rgb(_ color: DiagramColor) -> RGBColor {
             RGBColor(red: Double(color.red) / 255, green: Double(color.green) / 255, blue: Double(color.blue) / 255)
         }
         switch fill {
         case nil, .plain: return nil
         case .gradient(let gradient):
-            self = .gradient(angle: gradient.angle, stops: gradient.stops.map { .init(offset: $0.offset, color: graph($0.color)) })
+            self = .gradient(angle: gradient.angle, stops: gradient.stops.map { .init(offset: $0.offset, color: GraphColor($0.color)) })
         case .pattern(let pattern):
             guard let tile = try? TileCatalog.bundled().pattern(pattern.name) else { return nil }
             // The shapes are opaque, so a translucent plain color counts as what it gives on the page.
@@ -325,7 +376,7 @@ extension GraphFill {
 
 // MARK: - Reading
 
-private struct Problem: Error, CustomStringConvertible {
+struct Problem: Error, CustomStringConvertible {
     let message: String, path: String
     init(_ message: String, at path: String) { (self.message, self.path) = (message, path) }
 
@@ -351,7 +402,7 @@ private struct AnyKey: CodingKey {
 
 extension Decoder {
     /// A misspelled field is an error, not a silently different drawing.
-    fileprivate func allow<Key: CodingKey & CaseIterable>(only keys: Key.Type) throws -> KeyedDecodingContainer<Key> {
+    func allow<Key: CodingKey & CaseIterable>(only keys: Key.Type) throws -> KeyedDecodingContainer<Key> {
         let known = Set(keys.allCases.map(\.stringValue))
         if let extra = try container(keyedBy: AnyKey.self).allKeys.map(\.stringValue).filter({ !known.contains($0) }).min() {
             throw DecodingError.dataCorrupted(.init(codingPath: codingPath, debugDescription: "unknown field '\(extra)'"))
@@ -1126,7 +1177,7 @@ private struct Network: Sendable {
         // Links between the same two nodes run side by side.
         var lanes: [Set<NodeID>: [Int]] = [:]
         for (index, edge) in graph.edges.enumerated() { lanes[ends(edge), default: []].append(index) }
-        let edges = try graph.edges.enumerated().compactMap { index, edge -> GraphScene.Edge? in
+        let lines = graph.edges.enumerated().map { index, edge -> (start: GraphPoint, end: GraphPoint)? in
             guard let a = edge.source.nodeID, let b = edge.target.nodeID, let from = frames[a], let to = frames[b] else { return nil }
             let lane = lanes[ends(edge)] ?? [index], position = Double(lane.firstIndex(of: index) ?? 0) - Double(lane.count - 1) / 2
             let step = min(10, min(from.width, from.height, to.width, to.height) * 0.7 / Double(max(lane.count - 1, 1)))
@@ -1135,24 +1186,69 @@ private struct Network: Sendable {
             let side = (a < b ? 1 : -1) * position * step / length
             let start = GraphPoint(x: from.center.x - dy * side, y: from.center.y + dx * side)
             let end = GraphPoint(x: to.center.x - dy * side, y: to.center.y + dx * side)
-            let points = [border(of: from, from: start, toward: end), border(of: to, from: end, toward: start)]
-            guard let section = GraphSection(polyline: points) else { return nil }
-            // Labels of links side by side follow each other along the way, from the same end for both directions.
-            let share = Double((lane.firstIndex(of: index) ?? 0) + 1) / Double(lane.count + 1), way = a < b ? share : 1 - share
-            let label = edge.label.map { GraphScene.Label($0, center: .init(x: points[0].x + (points[1].x - points[0].x) * way,
-                                                                            y: points[0].y + (points[1].y - points[0].y) * way)) }
-            if let label, nodes.contains(where: { $0.frame.intersects(label.frame) }) {
-                throw Problem("the label '\(label.text)' has no room between '\(a.rawValue)' and '\(b.rawValue)'; make the drawing larger", at: "/parameters")
-            }
-            return .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: [section], label: label)
+            return (border(of: from, from: start, toward: end), border(of: to, from: end, toward: start))
         }
-        let labels = edges.compactMap(\.label)
-        for (index, label) in labels.enumerated() {
-            if let other = labels[..<index].first(where: { $0.frame.intersects(label.frame) }) {
-                throw Problem("the labels '\(other.text)' and '\(label.text)' overlap; make the drawing larger", at: "/parameters")
+        let labels = try labels(of: graph.edges, beside: lines, lanes: lanes, nodes: nodes)
+        let edges = graph.edges.enumerated().compactMap { index, edge -> GraphScene.Edge? in
+            guard let line = lines[index] else { return nil }
+            // A line leaves room for the labels that lie between it and the lines beside it.
+            let gaps = (lanes[ends(edge)] ?? []).compactMap { labels[$0] }.filter(\.isOnLine).compactMap {
+                $0.label.frame.insetBy(-2).share(ofLineFrom: line.start, to: line.end)
+            }.sorted { $0.lowerBound < $1.lowerBound }
+            var pieces: [GraphSection] = [], from = 0.0
+            func point(_ share: Double) -> GraphPoint {
+                .init(x: line.start.x + (line.end.x - line.start.x) * share, y: line.start.y + (line.end.y - line.start.y) * share)
             }
+            for gap in gaps + [1...1] {
+                if gap.lowerBound > from, let piece = GraphSection(polyline: [point(from), point(gap.lowerBound)]) { pieces.append(piece) }
+                from = max(from, gap.upperBound)
+            }
+            return .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: pieces, label: labels[index]?.label)
         }
         return try GraphScene(nodes: nodes, edges: edges)
+    }
+
+    /// Puts each label beside its line, 4 points away, where it covers no node, no other label and as few lines as possible.
+    /// The label of a line between two others has no such place. It lies on its line, which is interrupted there.
+    private func labels(of edges: [MeasuredEdge], beside lines: [(start: GraphPoint, end: GraphPoint)?], lanes: [Set<NodeID>: [Int]],
+                        nodes: [GraphScene.Node]) throws -> [Int: (label: GraphScene.Label, isOnLine: Bool)] {
+        var found: [Int: (label: GraphScene.Label, isOnLine: Bool)] = [:], taken: [GraphScene.Label] = []
+        for (index, edge) in edges.enumerated() {
+            guard let text = edge.label, let line = lines[index], let a = edge.source.nodeID, let b = edge.target.nodeID else { continue }
+            let lane = lanes[ends(edge)] ?? [index], place = lane.firstIndex(of: index) ?? 0
+            let dx = line.end.x - line.start.x, dy = line.end.y - line.start.y, length = (dx * dx + dy * dy).squareRoot()
+            // Labels of links side by side follow each other along the way, from the same end for both directions.
+            let share = Double(place + 1) / Double(lane.count + 1), way = a < b ? share : 1 - share
+            let isInner = place > 0 && place < lane.count - 1
+            var best: (label: GraphScene.Label, isOnLine: Bool, cost: Double)?
+            for (order, shift) in [0, -0.08, 0.08, -0.16, 0.16, -0.24, 0.24].enumerated() where 0.1...0.9 ~= way + shift {
+                for side in isInner ? [-1.0, 1, 0] : [-1, 1] {
+                    // Upwards or to the left first.
+                    let turn = dx > 0 || (dx == 0 && dy < 0) ? side : -side
+                    let nx = length > 0 ? -dy / length * turn : 0, ny = length > 0 ? dx / length * turn : 0
+                    let distance = abs(nx) * text.width / 2 + abs(ny) * text.height / 2 + 4
+                    let label = GraphScene.Label(text, center: .init(x: line.start.x + dx * (way + shift) + nx * distance,
+                                                                     y: line.start.y + dy * (way + shift) + ny * distance))
+                    let crossed = lines.indices.count { other in
+                        guard let line = lines[other], side != 0 || !lane.contains(other) else { return false }
+                        return label.frame.share(ofLineFrom: line.start, to: line.end) != nil
+                    }
+                    let covered = nodes.count { $0.frame.intersects(label.frame) } + taken.count { $0.frame.intersects(label.frame) }
+                    let cost = Double(order) * 0.4 + (side > 0 ? 0.1 : side == 0 ? 3 : 0) + 5 * Double(crossed) + 1000 * Double(covered)
+                    if cost < best?.cost ?? .infinity { best = (label, side == 0, cost) }
+                }
+            }
+            guard let best else { continue }
+            if nodes.contains(where: { $0.frame.intersects(best.label.frame) }) {
+                throw Problem("the label '\(text.text)' has no room between '\(a.rawValue)' and '\(b.rawValue)'; make the drawing larger", at: "/parameters")
+            }
+            if let other = taken.first(where: { $0.frame.intersects(best.label.frame) }) {
+                throw Problem("the labels '\(other.text)' and '\(text.text)' overlap; make the drawing larger", at: "/parameters")
+            }
+            taken.append(best.label)
+            found[index] = (best.label, best.isOnLine)
+        }
+        return found
     }
 
     private func ends(_ edge: MeasuredEdge) -> Set<NodeID> { Set([edge.source.nodeID, edge.target.nodeID].compactMap { $0 }) }
@@ -1164,6 +1260,23 @@ private struct Network: Sendable {
         let y = dy == 0 ? .infinity : ((dy > 0 ? box.maxY : box.y) - inside.y) / dy
         let share = min(x, y, 1)
         return .init(x: inside.x + dx * share, y: inside.y + dy * share)
+    }
+}
+
+private extension GraphRect {
+    /// The part of a straight line inside the box, as shares of its length, or `nil` where the line only touches the box or misses it.
+    func share(ofLineFrom a: GraphPoint, to b: GraphPoint) -> ClosedRange<Double>? {
+        var low = 0.0, high = 1.0
+        for (start, delta, minimum, maximum) in [(a.x, b.x - a.x, x, maxX), (a.y, b.y - a.y, y, maxY)] {
+            if abs(delta) < 1e-12 {
+                if start <= minimum || start >= maximum { return nil }
+                continue
+            }
+            let first = (minimum - start) / delta, second = (maximum - start) / delta
+            low = max(low, min(first, second))
+            high = min(high, max(first, second))
+        }
+        return high - low > 1e-9 ? low...high : nil
     }
 }
 
@@ -1186,6 +1299,8 @@ extension DiagramError {
         case GraphIssue.unsupported(let feature, let provider, let element):
             self = .invalidOptions("\(provider) does not support \(feature.rawValue)" + (element.map { ", which \($0) needs" } ?? ""))
         case GraphIssue.provider(let provider, let message): self = .engine("\(provider): \(message)")
+        case GraphIssue.misplaced(let id), GraphIssue.notACycle(let id), GraphIssue.invalidFamily(let id), GraphIssue.invalidProbability(let id):
+            self = parse("the node '\(id.rawValue)' doesn't fit its place")
         case GraphIssue.tooLarge: self = parse("the tree or network is too large; it has at most \(GraphLimits.nodes) nodes")
         default: self = .engine(String(describing: error))
         }
@@ -1201,7 +1316,7 @@ extension DiagramError {
 @MainActor
 public final class GraphGraphicsDiagramEngine: DiagramEngine {
     public nonisolated static let descriptor = DiagramEngineDescriptor(
-        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.7",
+        language: .graph, displayName: "Graph Graphics", engineVersion: "graph-graphics-1+swift-diagram-engine.8",
         upstreamVersion: "1", package: "Swift-Graph-Graphics", fenceNames: ["graph"], fileExtensions: ["graph.json"],
         sourceFormat: .json, maximumSourceLength: GraphGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 

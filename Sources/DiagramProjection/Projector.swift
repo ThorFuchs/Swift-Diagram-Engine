@@ -15,16 +15,26 @@ public struct ProjectionInput: Sendable {
     public var theme: [String: String]
     /// Facts about the data that its values can't show, such as additivity.
     public var qualifications: DataQualifications
+    /// Arrows between two marks and lines at a value, by the fields of the contract.
+    public var annotations: [JSONValue]
+    /// The stretch of the value axis to leave out, as `{"from", "to"}` or `"auto"`.
+    public var valueBreak: JSONValue?
+    public var dataTable: DiagramDataTable<JSONValue>?
 
     public init(selector: ProfileSelector, data: JSONValue, context: JSONValue? = nil,
                 parameters: JSONValue? = nil, theme: [String: String] = [:],
-                qualifications: DataQualifications = DataQualifications()) {
+                qualifications: DataQualifications = DataQualifications(),
+                annotations: [JSONValue] = [], valueBreak: JSONValue? = nil,
+                dataTable: DiagramDataTable<JSONValue>? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
         self.parameters = parameters
         self.theme = theme
         self.qualifications = qualifications
+        self.annotations = annotations
+        self.valueBreak = valueBreak
+        self.dataTable = dataTable
     }
 }
 
@@ -58,6 +68,11 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case semanticViolations([SemanticDiagnostic])
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
+    /// The diagram type takes no such addition: `change` for arrows, `valueLine`, `valueBreak`,
+    /// `dataTable` or `dataTableTotal`.
+    case additionNotAccepted(String, specimen: String)
+    /// The type takes it, but this engine can't draw it. It is never left out silently; `engines` can.
+    case additionNotDrawn(String, engine: String, engines: [String])
     case missingStyleRole(String)
     /// The theme names a `DiagramProfile` that does not exist.
     case unknownProfile(String)
@@ -166,16 +181,22 @@ public struct Projector: Sendable {
         let refused = undrawn.filter { $0.effect == .refused }
         guard refused.isEmpty else { throw ProjectionError.optionsNotDrawn(refused) }
 
+        try checkAdditions(input, specimen: specimen, engine: engineID)
+
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try roles(theme: input.theme)
         let nested = try await nestedProjections(of: input, specimen: specimen, parameters: parameters)
-        let context: LiquidObject = [
-            "data": try Self.liquid(input.data),
-            "context": try Self.liquid(input.context ?? .object([:])),
-            "parameters": try Self.liquid(parameters),
-            "style": try Self.liquid(style.recipeValue()),
-            "diagrams": try Self.liquid(.object(nested.requests)),
+        var entries: [LiquidObject.Entry] = [
+            .init("data", try Self.liquid(input.data)),
+            .init("context", try Self.liquid(input.context ?? .object([:]))),
+            .init("parameters", try Self.liquid(parameters)),
+            .init("style", try Self.liquid(style.recipeValue())),
+            .init("diagrams", try Self.liquid(.object(nested.requests))),
         ]
+        if !input.annotations.isEmpty { entries.append(.init("annotations", try Self.liquid(.array(input.annotations)))) }
+        if let valueBreak = input.valueBreak { entries.append(.init("valueBreak", try Self.liquid(valueBreak))) }
+        if let dataTable = input.dataTable { entries.append(.init("dataTable", try Self.liquid(dataTable.payload))) }
+        let context = LiquidObject(entries)
         var source: String
         do {
             let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter] + GraphFilters.all + MapFilters.all + SampleFilters.all + LayoutFilters.all + TimelineFilters.all, strictFilters: true)
@@ -205,6 +226,29 @@ public struct Projector: Sendable {
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
                           openQuestions: semantics.missingInformation + unknownIcons + nested.openQuestions, leftOut: undrawn + nested.leftOut)
+    }
+
+    /// An engine that would ignore an addition doesn't get it. A chart without its break
+    /// would say something else than the document.
+    private func checkAdditions(_ input: ProjectionInput, specimen: Specimen, engine: String) throws {
+        var wanted: [(name: String, engines: [String])] = []
+        for kind in Set(input.annotations.map { $0["kind"]?.stringValue ?? "change" }).sorted() { wanted.append((kind, ["chart-graphics"])) }
+        if input.valueBreak != nil { wanted.append(("valueBreak", ["chart-graphics"])) }
+        // The JavaScript engines don't say where they put a mark, so none of them gets a table.
+        if let table = input.dataTable { wanted += (["dataTable"] + (table.total ? ["dataTableTotal"] : [])).map { ($0, ["chart-graphics"]) } }
+        for (name, _) in wanted where !specimen.parameters.accepts.contains(name) {
+            throw ProjectionError.additionNotAccepted(name, specimen: specimen.id)
+        }
+        if input.dataTable?.total == true, input.qualifications.additive != true {
+            let isKnown = input.qualifications.additive == false
+            throw ProjectionError.semanticViolations([SemanticDiagnostic(
+                kind: isKnown ? .notAdditive : .additivityUnconfirmed, severity: .violation, path: "qualifications.additive",
+                message: isKnown ? "The values are declared not to be additive, so their total means nothing." : "Nobody has confirmed that the values can be added up, so the table can't show a total.",
+                suggestion: isKnown ? "Leave the total out." : "Set additive to true if they can be added up, or leave the total out.")])
+        }
+        for (name, engines) in wanted where !engines.contains(engine) {
+            throw ProjectionError.additionNotDrawn(name, engine: engine, engines: engines.filter { recipes.recipe(specimen: specimen.id, engine: $0) != nil })
+        }
     }
 
     /// The names of the top-level defaults ``withDefaults(_:schema:)`` fills in.

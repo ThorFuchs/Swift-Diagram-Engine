@@ -1,0 +1,27 @@
+schemaVersion: 0.1.0
+id: family-tree
+group: trees
+family: tree
+name: Family tree
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: trees
+  domainPolicy: finite-order
+  normalizedWire: List<Record<person, label?, detail?, parents?>>
+  requiredRoles:
+  - person
+  reason: People with both of their parents, which a tree with one parent cannot say.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: family-tree
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

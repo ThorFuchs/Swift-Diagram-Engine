@@ -204,6 +204,18 @@ driver-tree	The values fit together as combine says.
 question-tree	The parts of a question answer it completely.
 steps-and-support	Every support is needed for all steps.
 composition.message-figure	The diagrams show what the message says.
+bipartite-network	Each link really holds, and the weights are comparable.
+bundled-network	The groups are the ones the reader knows, because links are read by group.
+causal-loop	Each effect is a cause, not only something that happens at the same time.
+concept-map	Each row reads as a true sentence.
+neural-network	Every layer is fully linked with the next one.
+ring-network	The values measure importance, and all of them measure the same.
+valued-network	All values are in one unit, and so are all weights.
+data-lineage	The links name every source that a result is computed from.
+bow-tie	Each barrier works on its own path and in this order.
+fault-tree	The causes do not depend on each other; the computed probabilities rely on that.
+decision-tree	All values are in one unit, and the expected value is the right measure for this decision.
+family-tree	Parents are meant in the same way for everybody, such as by birth or by law.
 combined-period-series	All series of one scale are in its declared unit, and null means unknown, not zero.
 combined-period-series	The two scales are read apart; where their marks meet means nothing.
 grouped-area-bubble	Sizes are comparable amounts across all groups, and a case with size 0 is missing from the drawing.

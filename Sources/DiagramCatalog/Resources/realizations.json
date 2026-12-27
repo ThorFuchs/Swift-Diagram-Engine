@@ -5482,6 +5482,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/keyed-measures/pareto-column.chart.json",
+   "type": "keyed-measures/bar/pareto-column"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/keyed-measures/target-bullet.chart.json",
    "type": "keyed-measures/bullet/target-bullet"
   },
@@ -5742,6 +5747,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/grouped-area-bubble.chart.json",
+   "type": "multivariate-observations/scatter/grouped-area-bubble"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/multivariate-observations/ternary-composition.chart.json",
    "type": "multivariate-observations/ternary/ternary-composition"
   },
@@ -5802,6 +5812,11 @@
   },
   {
    "engine": "chart-graphics",
+   "path": "charts/indexed-series/combined-period-series.chart.json",
+   "type": "indexed-series/bar/combined-period-series"
+  },
+  {
+   "engine": "chart-graphics",
    "path": "charts/indexed-series/temporal-period-column.chart.json",
    "type": "indexed-series/bar/temporal-period-column"
   },
@@ -5844,6 +5859,16 @@
    "engine": "chart-graphics",
    "path": "charts/indexed-series/renko-price-chart.chart.json",
    "type": "indexed-series/financial/renko-price-chart"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/high-low-close.chart.json",
+   "type": "indexed-series/financial/high-low-close"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/price-with-volume.chart.json",
+   "type": "indexed-series/financial/price-with-volume"
   },
   {
    "engine": "chart-graphics",
@@ -6069,31 +6094,6 @@
    "engine": "chart-graphics",
    "path": "charts/fields/vector-field.chart.json",
    "type": "fields/vector-field/vector-field"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/indexed-series/combined-period-series.chart.json",
-   "type": "indexed-series/bar/combined-period-series"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/indexed-series/high-low-close.chart.json",
-   "type": "indexed-series/financial/high-low-close"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/indexed-series/price-with-volume.chart.json",
-   "type": "indexed-series/financial/price-with-volume"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/keyed-measures/pareto-column.chart.json",
-   "type": "keyed-measures/bar/pareto-column"
-  },
-  {
-   "engine": "chart-graphics",
-   "path": "charts/multivariate-observations/grouped-area-bubble.chart.json",
-   "type": "multivariate-observations/scatter/grouped-area-bubble"
   },
   {
    "engine": "graph-graphics",
@@ -8907,6 +8907,18 @@
    "type": "trees/cause-effect/ishikawa-cause-effect"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/cause-effect/bow-tie"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/cause-effect/fault-tree"
+  },
+  {
    "engine": "graphviz",
    "examples": 3,
    "route": "recipe",
@@ -9109,6 +9121,18 @@
    "examples": 0,
    "route": "recipe",
    "type": "trees/tree/organization-chart"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/tree/decision-tree"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "trees/tree/family-tree"
   },
   {
    "engine": "plantuml",
@@ -9393,6 +9417,48 @@
    "type": "graphs/network/weighted-adjacency-matrix"
   },
   {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/bipartite-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/bundled-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/causal-loop"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/concept-map"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/neural-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/ring-network"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/network/valued-network"
+  },
+  {
    "engine": "chart-graphics",
    "examples": 1,
    "route": "recipe",
@@ -9571,6 +9637,12 @@
    "examples": 0,
    "route": "recipe",
    "type": "graphs/workflow/process-cycle"
+  },
+  {
+   "engine": "graph-graphics",
+   "examples": 0,
+   "route": "recipe",
+   "type": "graphs/workflow/data-lineage"
   },
   {
    "engine": "plot",
