@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 — 2026-12-27
 
 - **Arrows between data points**: `annotations` in a diagram document hold arrows with the change from one mark to
   another, named by the values of its columns. In percent, absolute, both or per year; right-angled or straight; above
@@ -27,7 +27,8 @@
   `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing
   takes its place. `GraphGraphicsDiagramEngine.artwork(of:style:)` draws a scene that the host has placed itself.
 - **Networks with given positions** (`graphs/network/prepared-directed-network`) draw the labels of their links, which were
-  left out before. A declared node that no link names has no position and is refused; it was put at the origin.
+  left out before. A label lies beside its line, and a line between two others is interrupted for its label. A declared node
+  that no link names has no position and is refused; it was put at the origin.
 - `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
   directed ones. They were read and ignored. Documents of the catalogue can't contain them.
 - A cancelled `graph` drawing stops after its layout.
@@ -39,10 +40,13 @@
 - **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
   `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
   the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is
-  refused. With Swift-Diagram-Catalog 1.5.0 it concerns `icon` of `equal-points` and `argument-steps`, and in Observable
-  Plot `display` and `maximum` of `typed-data-table`. `Projector.undrawnOptions(_:engine:)` asks beforehand. **Source-breaking**
+  refused. With Swift-Diagram-Catalog 1.6.0 it concerns the new options of `equal-points`, `argument-steps`,
+  `strategy-house` and `grouped-points`, `groups` of `control-flow`, and in Observable Plot `display` and `maximum` of
+  `typed-data-table`. Version 0.12.0 takes that catalogue too and drops them. `Projector.undrawnOptions(_:engine:)` asks
+  beforehand. **Source-breaking**
   for a `switch` over `ProjectionError` without `default`. [All options and engines](Docs/Options.md).
 - A document names columns in `unused` that only its rows have, not just the declared ones.
+- Swift-Diagram-Catalog from 1.6.0, Swift-Chart-Graphics from 0.8.0 and Swift-Composition-Graphics from 0.10.0.
 
 ## 0.12.0 — 2026-12-26
 

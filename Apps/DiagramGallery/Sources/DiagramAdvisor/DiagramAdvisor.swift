@@ -13,7 +13,8 @@ import NaturalLanguage
 /// 1. The model reads a summary of every type and picks a longlist.
 /// 2. It reads the full cards of those and recommends up to three.
 ///
-/// The summary of all types takes about 22,000 tokens. A model with a smaller
+/// The summary of all types takes about 24,000 tokens. Where that is too long, each
+/// type keeps only the first question it answers. A model with a smaller
 /// context first picks what the person wants to show, such as a share or a flow,
 /// and reads the types for that in as many parts as it needs.
 /// What a model names is looked up in the catalogue, so advice never contains
@@ -68,7 +69,10 @@ public struct DiagramAdvisor: Sendable {
                         report: @Sendable (Step) async -> Void) async throws -> Advice {
         var types = digest.catalogue.types
         var fewest = Self.shortestOfAll
-        if Self.chooseTypes(request, digest.overview(of: types)).tokens > budget {
+        // Of a catalogue that has outgrown the context, a shorter summary of every type is better than two topics.
+        let whole = [false, true].first { Self.chooseTypes(request, digest.overview(of: types, brief: $0)).tokens <= budget }
+        let brief = whole ?? false
+        if whole == nil {
             fewest = Self.shortest
             let topics = digest.topics
             await report(.topics(topics.count))
@@ -81,7 +85,7 @@ public struct DiagramAdvisor: Sendable {
 
         await report(.longlist(types.count))
         let named = try await choose(from: types, count: fewest...Self.longlist, budget: budget, model: model,
-                                     prompt: { Self.chooseTypes(request, digest.overview(of: $0), ids: $0.map(digest.id), fewest: fewest) })
+                                     prompt: { Self.chooseTypes(request, digest.overview(of: $0, brief: brief), ids: $0.map(digest.id), fewest: fewest) })
         // A type that wasn't on offer is still one of the catalogue, so it may stay.
         let longlist = Array(Self.unique(named.compactMap(digest.type)).prefix(Self.longlist))
         guard !longlist.isEmpty else { throw AdvisorError.nothingFound }
@@ -159,7 +163,7 @@ extension DiagramAdvisor {
             question the person wants answered and by the data they have, not by the words alone. Pick \
             \(fewest == shortest ? "at least three" : "\(fewest) to \(longlist)"), \
             with different approaches; a later step compares them. Answer only with ids from the catalogue, exactly as written there.
-            """, text: text(request, "Catalogue of diagram types, id and content", overview), ids: ids)
+            """, text: text(request, "Catalogue of diagram types, id and content, with other names in brackets", overview), ids: ids)
     }
 
     static func compare(_ request: String, _ cards: [String]) -> AdvisorPrompt {

@@ -29,20 +29,21 @@ struct CatalogueDigest: Sendable {
 
     // MARK: Overview
 
-    /// What a type is for, what it answers and what people call it.
-    func summary(_ type: DiagramType) -> String {
+    /// What a type is for, what it answers and, in brackets, what people call it.
+    /// - Parameter brief: only the first of the questions it answers.
+    func summary(_ type: DiagramType, brief: Bool = false) -> String {
         var parts = [catalogue.profile(type)?.purpose ?? ""]
-        if let answers = catalogue.cards[type]?.answers { parts.append(answers.joined(separator: " ")) }
+        if let answers = catalogue.cards[type]?.answers { parts.append(answers.prefix(brief ? 1 : answers.count).joined(separator: " ")) }
         if let names = catalogue.commonNames[type], !names.isEmpty {
-            parts.append("Also called \(names.joined(separator: ", ")).")
+            parts.append("(\(names.joined(separator: ", ")))")
         }
         return parts.filter { !$0.isEmpty }.joined(separator: " ")
     }
 
     /// `{"model name": {"id": "summary"}}` in the catalogue's order.
-    func overview(of types: [DiagramType]) -> String {
+    func overview(of types: [DiagramType], brief: Bool = false) -> String {
         grouped(types.map { type in
-            (catalogue.models.first { $0.id == type.model }?.name ?? type.model, id(type), summary(type))
+            (catalogue.models.first { $0.id == type.model }?.name ?? type.model, id(type), summary(type, brief: brief))
         })
     }
 
