@@ -642,6 +642,46 @@ struct NativeGraphicsTests {
         #expect(share([0xFF, 0xF4, 0xD6]) > 0.2)
     }
 
+    /// The chart is never drawn without a table that was asked for. The error names a size, and in that size the table is there.
+    @Test(arguments: ["columns", "names"])
+    func aTableWithoutRoomIsAnErrorThatNamesASize(marks: String) async throws {
+        let names = marks == "columns" ? (1...30).map { "Tag \($0)" } : ["Donaudampfschifffahrtsgesellschaft", "Mecklenburg-Vorpommern", "Nord", "Süd", "West", "Ost"]
+        let data = names.enumerated().map { #"{"category": "\#($1)", "value": \#(1000 + $0)}"# }.joined(separator: ", ")
+        let order = names.map { "\"\($0)\"" }.joined(separator: ", ")
+        let source = """
+        {"selector": "keyed-measures/bar/vertical-category-column", "data": [\(data)], "context": {"unit": "h", "categoryOrder": [\(order)]},
+         "dataTable": {"total": false, "columns": []}}
+        """
+        let engine = ChartGraphicsDiagramEngine()
+        var request = DiagramRequest(language: .swiftCharts, source: source, chartSize: DiagramSize(width: 300, height: 200))
+        let error = await #expect(throws: DiagramError.self) { try await engine.render(request) }
+        guard case .invalidOptions(let message)? = error else { Issue.record("\(String(describing: error))"); return }
+        #expect(message.contains("300 × 200"))
+        let fits = try #require(message.firstMatch(of: /fits (\d+) × (\d+)/), "\(message)")
+        request.chartSize = DiagramSize(width: try #require(Double(fits.1)), height: try #require(Double(fits.2)))
+        let artwork = try await engine.render(request)
+        #expect(artwork.width > 300)
+        let text = try #require(PDFDocument(data: artwork.pdf)?.string).filter { !$0.isWhitespace }
+        #expect(text.contains(marks == "names" ? "Nord" : "Tag30"))
+
+        // Without a chosen size the chart takes that room itself.
+        request.chartSize = nil
+        let own = try await engine.render(request)
+        #expect(own.width >= 640 && own.height >= 400)
+        #expect(marks == "names" || own.width > 640)
+    }
+
+    /// No document names a size, so every table is drawn, also where the size of the type would be too small.
+    @Test func everyTypeThatTakesATableHasASizeForIt() async throws {
+        let engine = ChartGraphicsDiagramEngine()
+        for specimen in projector.catalog.specimens where specimen.parameters.accepts.contains("dataTable") {
+            var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+            document.presentation["dataTable"] = .boolean(true)
+            let request = try await projector.project(document, engine: "chart-graphics").request
+            await #expect(throws: Never.self, "\(specimen.id)") { try await engine.render(request) }
+        }
+    }
+
     @Test func aChartHasALargestSize() async throws {
         let request = DiagramRequest(language: .swiftCharts, source: Samples.raw["swift-charts"]!, chartSize: DiagramSize(width: 1e6, height: 400))
         do {

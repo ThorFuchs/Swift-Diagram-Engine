@@ -144,7 +144,9 @@ numbers at the marks.
 
 `Specimen.Parameters.accepts` lists `dataTable`, and `dataTableTotal` where the values can have a
 sum. Only Swift-Chart-Graphics draws the table: the JavaScript engines don't say where they put
-a mark, so they refuse it. If the drawing is too small for the table, the chart is drawn without it.
+a mark, so they refuse it. Without `width` and `height` the chart is made as
+large as its table needs. If a chosen size has no room for the table, rendering throws
+`DiagramError.invalidOptions` and names a size that has.
 
 ## Annotations
 

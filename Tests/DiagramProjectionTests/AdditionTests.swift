@@ -198,6 +198,18 @@ private let shared = Result { try Projector.bundled() }
         _ = try await projector.project(input, engine: "chart-graphics")
     }
 
+    /// Only a document that names a size keeps it, because the default of a type can be too small for its table.
+    @Test func aTableWithoutAChosenSizeLeavesTheSizeToTheEngine() async throws {
+        let specimen = try #require(projector.catalog.specimen("temporal-period-column"))
+        var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+        (document.presentation["width"], document.presentation["height"]) = (nil, nil)
+        #expect(try await projector.project(document, engine: "chart-graphics").request.chartSize != nil)
+        document.presentation["dataTable"] = .boolean(true)
+        #expect(try await projector.project(document, engine: "chart-graphics").request.chartSize == nil)
+        document.presentation["width"] = try JSON.parse("700")
+        #expect(try await projector.project(document, engine: "chart-graphics").request.chartSize?.width == 700)
+    }
+
     @Test func thePublishedSchemaKnowsTheTable() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("schema/diagram-document-1.schema.json")
