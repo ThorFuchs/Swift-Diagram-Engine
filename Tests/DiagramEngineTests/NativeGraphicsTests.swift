@@ -9,6 +9,7 @@ import DiagramRuntime
 import Diagrams
 import Foundation
 import GraphGraphicsCore
+import JSON
 import Testing
 #if canImport(ChartGraphicsSwiftUI)
 import ChartGraphicsSwiftUI
@@ -51,6 +52,63 @@ struct NativeGraphicsTests {
     func parseError(_ body: () throws -> Any) -> String? {
         do { _ = try body() } catch DiagramError.parse(let diagnostic) { return diagnostic.message } catch { return "not a parse error: \(error)" }
         return nil
+    }
+
+    // MARK: - Arrows and breaks
+
+    /// The first and the last row of the catalogue's own example, joined by an arrow, for every type that takes one.
+    @Test func everyTypeThatTakesAnArrowDrawsIt() async throws {
+        let keys: Set = ["category", "segment", "component", "period", "start", "step", "level", "x", "series"]
+        let accepting = projector.catalog.specimens.filter { $0.parameters.accepts.contains("change") }
+        #expect(!accepting.isEmpty)
+        for specimen in accepting {
+            var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+            // The columns of an example have the names of their roles.
+            func place(_ row: JSONObject?) throws -> JSON {
+                .object(try JSONObject(members: row?.filter { keys.contains($0.key.string) }.map { $0 } ?? []))
+            }
+            guard case .rows(let rows) = document.source.content else { Issue.record("\(specimen.id) has no rows"); continue }
+            document.annotations = [.object(try JSONObject(members: [
+                JSONMember("kind", value: .string("change")), JSONMember("show", value: .string("absolute")),
+                JSONMember("from", value: try place(rows.first?.objectValue)), JSONMember("to", value: try place(rows.last?.objectValue)),
+            ]))]
+            let plan = try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan
+            #expect(plan.panels.flatMap { $0.changes ?? [] }.count == 1, "\(specimen.id)")
+            #expect(specimen.parameters.accepts.contains("valueLine"), "\(specimen.id)")
+            document.annotations = [.object(try JSONObject(members: [JSONMember("kind", value: .string("valueLine")), JSONMember("at", value: .number(3))]))]
+            #expect(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.panels.contains { $0.valueLines?.count == 1 }, "\(specimen.id)")
+        }
+    }
+
+    @Test(arguments: [#""auto""#, #"{"from": 1000, "to": 40000}"#])
+    func anOutlierIsCutOnlyWhereTheDocumentAsksForIt(valueBreak: String) async throws {
+        func document(_ presentation: String) throws -> DiagramDocument {
+            try DiagramDocument(parsing: """
+                {"version": 1, "source": {"columns": {"land": {"kind": "dimension", "order": ["A", "B", "C"]}, "wert": {"kind": "measure", "unit": "t"}},
+                 "rows": [{"land": "A", "wert": 400}, {"land": "B", "wert": 48000}, {"land": "C", "wert": 700}]},
+                 "projection": {"type": "keyed-measures/bar/vertical-category-column", "roles": {"category": "land", "value": "wert"}},
+                 "presentation": {\(presentation)}, "style": {"theme": "editorial"}}
+                """)
+        }
+        func plan(_ presentation: String) async throws -> ChartPlan {
+            try chart(try await projector.project(try document(presentation), engine: "chart-graphics").request.source).plan
+        }
+        #expect(try await plan("").panels.allSatisfy { $0.valueBreak == nil })
+        #expect(try await plan("\"valueBreak\": \(valueBreak)").panels.contains { $0.valueBreak != nil })
+    }
+
+    @Test func aWaterfallWithPartsIsDrawnFromADocument() async throws {
+        let document = try DiagramDocument(parsing: """
+            {"version": 1, "source": {"columns": {"schritt": {"kind": "dimension"}, "region": {"kind": "dimension"}, "betrag": {"kind": "measure", "unit": "Mio. €"}},
+             "rows": [{"schritt": "2024", "art": "total", "region": "Nord", "betrag": 60}, {"schritt": "2024", "art": "total", "region": "Süd", "betrag": 40},
+                      {"schritt": "Neu", "art": "change", "region": "Nord", "betrag": 25}, {"schritt": "Neu", "art": "change", "region": "Süd", "betrag": 15},
+                      {"schritt": "2025", "art": "total"}]},
+             "projection": {"type": "indexed-series/waterfall/waterfall-contributions", "roles": {"step": "schritt", "kind": "art", "part": "region", "value": "betrag"}},
+             "annotations": [{"kind": "change", "from": {"schritt": "2024"}, "to": {"schritt": "2025"}}]}
+            """)
+        let plan = try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan
+        #expect(plan.legend.map(\.label) == ["Nord", "Süd", "Total"])
+        #expect(plan.panels[0].changes?.map(\.text) == ["+40\u{A0}%"])
     }
 
     // MARK: - Coverage
