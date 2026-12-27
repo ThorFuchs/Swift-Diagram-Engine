@@ -123,7 +123,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
         // The first version with two scales, arrows, lines at a value, a break in the axis and waterfalls with parts.
         .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.8.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.4.0"),
+        // The first version with the layouts of the twelve types that the catalogue's 1.6.0 adds.
+        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.5.0"),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),

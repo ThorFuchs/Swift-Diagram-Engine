@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: bow-tie
+group: trees
+family: cause-effect
+name: Bow-tie
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: trees
+  domainPolicy: finite-order
+  normalizedWire: List<Record<side, path, barrier?>>
+  requiredRoles:
+  - side
+  - path
+  reason: Barriers in order on the ways to and from one event.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: bow-tie
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.
