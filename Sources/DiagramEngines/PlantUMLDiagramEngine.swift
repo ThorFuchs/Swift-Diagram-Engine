@@ -29,7 +29,9 @@ public final class PlantUMLDiagramEngine: DiagramEngine {
     }
 
     func options(for request: DiagramRequest) -> PlantUMLOptions {
-        PlantUMLOptions(dark: request.appearance == .dark, idPrefix: request.idPrefix)
+        var options = PlantUMLOptions(dark: request.appearance == .dark, idPrefix: request.idPrefix)
+        options.look = request.style?.look ?? .normal
+        return options
     }
 
     /// The style as `skinparam` lines after the `@start` line, if any.

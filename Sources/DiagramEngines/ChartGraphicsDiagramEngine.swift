@@ -67,7 +67,7 @@ public struct ChartGraphicsSource: Sendable {
                 style = nil
             } else {
                 theme = request.appearance == .dark ? .midnight : .standard
-                style = request.style.flatMap { $0.isEmpty ? nil : ChartStyle($0) }
+                style = request.style.flatMap { $0.isEmptyApartFromLook ? nil : ChartStyle($0) }
             }
             if let value = members.removeValue(forKey: "profile") {
                 guard let profile = value.stringValue.flatMap(DiagramProfile.init(rawValue:)) else {

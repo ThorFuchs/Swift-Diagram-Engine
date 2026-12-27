@@ -152,6 +152,7 @@ struct ProjectionFailure: Error, Hashable, Sendable {
             message = "\(engine) can't draw \(addition). " + (engines.isEmpty ? "No engine draws it for this type yet." : "Use \(engines.joined(separator: " or ")).")
         case .missingStyleRole(let role): message = "The theme has no style role \(role)."
         case .unknownProfile(let name): message = "Swift-Styles has no profile \(name)."
+        case .unknownLook(let name): message = "There is no look \(name), only normal and notebook."
         case .missingResource(let resource): message = "Missing resource \(resource)."
         case .template(let detail): message = "The recipe failed: \(detail)"
         }

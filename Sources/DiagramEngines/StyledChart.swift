@@ -24,8 +24,9 @@ struct StyledChart {
             source = CategoryColors.source(source, language: original.language, palette: style.palette, replacing: fills.standIns) ?? source
         }
         let marks = style.marks
+        // The notebook look hatches plain colours only, so a gradient would keep an area from it.
         source = MarkShaping.source(source, language: original.language, shape: MarkShape(
-            radius: marks.radius ?? 0, gap: marks.gap ?? 0, lift: marks.lift ?? 0,
+            radius: marks.radius ?? 0, gap: marks.gap ?? 0, lift: style.look == .notebook ? 0 : marks.lift ?? 0,
             palette: (fills?.style ?? style).palette.map(\.hex), background: style.paper(for: original.appearance).hex,
             filled: Set(fills?.entries.map(\.standIn) ?? []))) ?? source
         isChanged = source != original.source

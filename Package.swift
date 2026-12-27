@@ -101,14 +101,14 @@ let package = Package(
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
         .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.5"),
-        // ECharts 0.3.1, Vega-Lite 0.2.1 and AntV 0.2.1 are the first versions on Swift-JSON 2.
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.4.3"),
-        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.3.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", from: "0.2.1"),
-        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", from: "0.2.1"),
+        // The first versions with the notebook look.
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.4.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.2.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.2.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.1.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-PlantUML.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Plot.git", from: "0.2.0"),
         // Draws the PDF of a chart after gradients and patterns are put into its SVG.
         .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
         // Cartography 0.6.0 and Graph-Graphics 0.4.0 are the first versions that draw the
