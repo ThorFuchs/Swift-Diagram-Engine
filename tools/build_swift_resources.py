@@ -531,7 +531,7 @@ def main() -> int:
         from profile_coverage import CoverageError, Inventory, write_export
         resources = {target.stem: json.loads(text) for target, text in built.items() if target.suffix == ".json"}
         try:
-            write_export(args.coverage, Inventory(ROOT, args.catalogue, resources), sorted(args.coverage.glob("observations-*.jsonl")), ROOT, args.catalogue)
+            write_export(args.coverage, Inventory(ROOT, args.catalogue, resources), sorted(args.coverage.glob("observations-*.jsonl*")), ROOT, args.catalogue)
         except CoverageError as error:
             print(f"error: {error}", file=sys.stderr)
             return 1

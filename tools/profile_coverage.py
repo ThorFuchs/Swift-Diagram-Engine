@@ -6,6 +6,7 @@
     python3 tools/profile_coverage.py run --out coverage --shard 2/8   # one bounded part of a run
     python3 tools/profile_coverage.py export --out coverage            # join the parts of every platform
     python3 tools/profile_coverage.py check coverage/coverage.json --require linux
+    python3 tools/profile_coverage.py pack coverage/observations-*.jsonl --out observations.jsonl.xz
     python3 tools/profile_coverage.py extract coverage/coverage.json --type TYPE,TYPE --out part.json
     python3 tools/profile_coverage.py compare before/coverage.json after/coverage.json --out delta
 
@@ -20,6 +21,7 @@ import collections
 import datetime as dt
 import hashlib
 import json
+import lzma
 import os
 import platform as host
 import shutil
@@ -177,41 +179,62 @@ class Inventory:
 
 # MARK: What a run saw
 
+def written(path: Path) -> list[tuple[str, list[dict]]]:
+    """The parts in one file. `pack` puts several in one, and each starts with its build."""
+    text = (lzma.decompress(path.read_bytes()) if path.suffix == ".xz" else path.read_bytes()).decode("utf-8").splitlines()
+    parts: list[list[dict]] = []
+    for number, line in enumerate(text, 1):
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            # A run that was stopped leaves half a line at the end, and nowhere else.
+            if number != len(text):
+                raise CoverageError(f"{path.name}: line {number} is no JSON") from None
+            continue
+        if record.get("record") == "build" or not parts:
+            parts.append([])
+        parts[-1].append(record)
+    return [(path.name + (f", part {number}" if len(parts) > 1 else ""), part) for number, part in enumerate(parts or [[]], 1)]
+
+
 def load_observations(paths: list[Path]) -> dict[str, dict]:
     """The runs by platform, each with its build, its header and its observations by case."""
     runs: dict[str, dict] = {}
-    for path in sorted(paths):
-        lines, written = [], path.read_text(encoding="utf-8").splitlines()
-        for number, line in enumerate(written, 1):
-            try:
-                lines.append(json.loads(line))
-            except json.JSONDecodeError:
-                # A run that was stopped leaves half a line at the end, and nowhere else.
-                if number != len(written):
-                    raise CoverageError(f"{path.name}: line {number} is no JSON") from None
+    for name, lines in (part for path in sorted(paths) for part in written(path)):
         if len(lines) < 2 or lines[0].get("record") != "build" or lines[1].get("record") != "run":
-            raise CoverageError(f"{path.name}: no build and run at the start")
+            raise CoverageError(f"{name}: no build and run at the start")
         build, header, rest = lines[0], lines[1], lines[2:]
         if header["format"] != 1:
-            raise CoverageError(f"{path.name}: format {header['format']}")
+            raise CoverageError(f"{name}: format {header['format']}")
         run = runs.setdefault(header["platform"], {"build": build, "header": header, "cases": {}, "parts": []})
         if run["build"] != build:
-            raise CoverageError(f"{path.name}: another build than the other parts for {header['platform']}")
+            raise CoverageError(f"{name}: another build than the other parts for {header['platform']}")
         same = ("architecture", "catalogueTypes", "backends")
         if any(run["header"][key] != header[key] for key in same):
-            raise CoverageError(f"{path.name}: another catalogue or other backends than the other parts for {header['platform']}")
+            raise CoverageError(f"{name}: another catalogue or other backends than the other parts for {header['platform']}")
         seen = [line for line in rest if line.get("record") == "observation"]
         end = next((line for line in rest if line.get("record") == "end"), None)
         if end and end["observations"] != len(seen):
-            raise CoverageError(f"{path.name}: {len(seen)} of {end['observations']} observations")
+            raise CoverageError(f"{name}: {len(seen)} of {end['observations']} observations")
         for one in seen:
             key = (one["type"], one["engine"], one["fixture"])
             if key in run["cases"]:
-                raise CoverageError(f"{path.name}: {' '.join(key)} was observed before")
+                raise CoverageError(f"{name}: {' '.join(key)} was observed before")
             run["cases"][key] = one
-        run["parts"].append({"file": path.name, "shard": header["shard"], "shards": header["shards"], "observations": len(seen),
+        run["parts"].append({"file": name, "shard": header["shard"], "shards": header["shards"], "observations": len(seen),
                              "complete": end is not None, "seconds": end["seconds"] if end else None})
     return runs
+
+
+def pack(paths: list[Path]) -> bytes:
+    """The parts of a run in one small file to keep. The digests of the artwork go: they differ from run to run and hardly compress."""
+    lines = []
+    for _, part in (part for path in sorted(paths) for part in written(path)):
+        for record in part:
+            for output in record.get("outputs", []):
+                output.pop("digest", None)
+            lines.append(json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
+    return lzma.compress("".join(lines).encode(), preset=9 | lzma.PRESET_EXTREME)
 
 
 # MARK: Export
@@ -679,7 +702,7 @@ def command_export(arguments) -> int:
     catalogue = Path(arguments.catalogue) if arguments.catalogue else scratch_of(arguments) / "checkouts/Swift-Diagram-Catalog"
     if not (catalogue / "VERSION").exists():
         raise CoverageError(f"no catalogue in {catalogue}: run first, or give --catalogue")
-    observations = [Path(p) for p in arguments.observations] if arguments.observations else sorted(out.glob("observations-*.jsonl"))
+    observations = [Path(p) for p in arguments.observations] if arguments.observations else sorted(out.glob("observations-*.jsonl*"))
     write_export(out, Inventory(engine, catalogue), observations, engine, catalogue)
     return 0
 
@@ -690,6 +713,13 @@ def command_check(arguments) -> int:
         print(problem, file=sys.stderr)
     print(f"{len(found)} problems" if found else "ok")
     return 1 if found else 0
+
+
+def command_pack(arguments) -> int:
+    paths = [Path(p) for p in arguments.observations]
+    load_observations(paths)
+    Path(arguments.out).write_bytes(pack(paths))
+    return 0
 
 
 def command_extract(arguments) -> int:
@@ -737,6 +767,10 @@ def main() -> int:
     check.set_defaults(action=command_check)
     check.add_argument("file")
     check.add_argument("--require", nargs="*", default=[], choices=PLATFORMS, help="platforms on which every case has to be observed")
+    packing = commands.add_parser("pack")
+    packing.set_defaults(action=command_pack)
+    packing.add_argument("observations", nargs="+", help="files of one revision to put in one")
+    packing.add_argument("--out", required=True, help="file to write, ending in .jsonl.xz")
     part = commands.add_parser("extract")
     part.set_defaults(action=command_extract)
     part.add_argument("file")

@@ -228,6 +228,13 @@ class CoverageTests(unittest.TestCase):
         parts = [self.part(f"part-{n}", self.all[n - 1::3], shard=n, shards=3) for n in (3, 1, 2)]
         self.assertEqual(tool.dump(self.export(*parts)), one)
 
+    def test_a_packed_run_gives_the_same_export(self):
+        parts = [self.part(f"part-{n}", self.all[n - 1::2], shard=n, shards=2) for n in (1, 2)]
+        packed = self.folder / "run.jsonl.xz"
+        packed.write_bytes(tool.pack(parts))
+        self.assertEqual(tool.dump(self.export(packed)), tool.dump(self.export(*parts)))
+        self.refused("was observed before", packed, parts[0])
+
     def test_the_same_case_twice_is_an_error(self):
         self.refused("was observed before", self.part("one", self.all), self.part("two", self.all[:1]))
 
