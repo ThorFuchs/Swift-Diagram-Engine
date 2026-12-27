@@ -108,6 +108,14 @@ jobs:
           (cd $DIST && ./StandardClient out) | tee evidence-out/standard-client.txt
           cp -R $DIST/out evidence-out/standard-client-artwork
           ls $DIST | tee evidence-out/standard-client-files.txt
+      - name: Graph client, without and with the optional Graphviz layout
+        if: "!cancelled()"
+        working-directory: Examples/GraphClient
+        run: |
+          OUT=$GITHUB_WORKSPACE/evidence-out/graph-client
+          mkdir -p "$OUT/native" "$OUT/graphviz"
+          swift run GraphClient "$OUT/native" | tee "$OUT/native.txt"
+          GRAPH_CLIENT_GRAPHVIZ=1 swift run --scratch-path .build/graphviz GraphClient "$OUT/graphviz" | tee "$OUT/graphviz.txt"
       - name: Dataset client (one dataset, two views, only drawable outputs)
         run: |
           F=$PWD/Tests/DiagramProjectionTests/Fixtures/sales-by-channel
@@ -170,6 +178,7 @@ jobs:
           (cd Examples/DatasetClient && swift run DatasetClient $F/data.json $F/context.json --additive yes \
             --parameters $F/parameters.json) | tee evidence-out/dataset-client-linux.txt
           (cd Examples/CoreClient && swift run DiagramsClient) | tee evidence-out/diagrams-client-linux.txt
+          (cd Examples/GraphClient && swift run GraphClient /tmp) | tee evidence-out/graph-client-linux.txt
           Scripts/CI/compare-baseline.sh candidate "$RUNNER_TEMP/compare" | tee evidence-out/compare.txt
       - uses: actions/upload-artifact@v4
         if: always()
