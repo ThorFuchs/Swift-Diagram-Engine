@@ -19,7 +19,7 @@ import Foundation
 public final class CompositionLookEngine: DiagramEngine {
     private let classic: CompositionDiagramEngine
     private let rounded: CompositionDiagramEngine
-    /// The version of what this engine draws with nested diagrams.
+    /// The version of the descriptor, for everything that this engine draws.
     private let version: String
     private let nested: [DiagramRegistry.Registration]
     private var registry: DiagramRegistry?
@@ -73,7 +73,7 @@ public final class CompositionLookEngine: DiagramEngine {
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
         guard request.language == .composition, let parts = try NestedDiagrams.parts(of: request.source) else {
-            return try await engine(for: request).render(request)
+            return stamped(try await engine(for: request).render(request))
         }
         var options = engine(for: request).options
         for (id, diagram) in parts.diagrams {
@@ -94,8 +94,14 @@ public final class CompositionLookEngine: DiagramEngine {
             try CompositionDiagramEngine.artwork(for: document, options: options).get()
         }.value
         try Task.checkCancellation()
-        return DiagramArtwork(language: artwork.language, pdf: artwork.pdf, svg: artwork.svg, width: artwork.width, height: artwork.height,
-                              baseline: artwork.baseline, engineVersion: version)
+        return stamped(artwork)
+    }
+
+    /// The drawing with the version of the descriptor, which names the engines for nested diagrams too. Every drawing has
+    /// it, also one without nested diagrams, so that hosts can compare the two.
+    private nonisolated func stamped(_ artwork: DiagramArtwork) -> DiagramArtwork {
+        DiagramArtwork(language: artwork.language, pdf: artwork.pdf, svg: artwork.svg, width: artwork.width, height: artwork.height,
+                       baseline: artwork.baseline, engineVersion: version)
     }
 
     /// The engines for nested diagrams.
@@ -114,7 +120,7 @@ public final class CompositionLookEngine: DiagramEngine {
     }
 
     public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
-        engine(for: request).cached(request)
+        engine(for: request).cached(request)?.map(stamped)
     }
 
     public func reset() {
