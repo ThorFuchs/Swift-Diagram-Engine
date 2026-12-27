@@ -1,0 +1,28 @@
+schemaVersion: 0.1.0
+id: bundled-network
+group: graphs
+family: network
+name: Bundled network
+input:
+  sourceShape: Graph (links as rows)
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: declared-domain
+  normalizedWire: List<Record<source, target>>
+  requiredRoles:
+  - source
+  - target
+  reason: Links between nodes in a hierarchy of groups.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: bundled-network
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

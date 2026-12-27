@@ -1,0 +1,29 @@
+schemaVersion: 0.1.0
+id: concept-map
+group: graphs
+family: network
+name: Concept map
+input:
+  sourceShape: Graph (links as rows)
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: graphs
+  domainPolicy: open
+  normalizedWire: List<Record<source, label, target>>
+  requiredRoles:
+  - source
+  - label
+  - target
+  reason: Statements about terms, with words on the links.
+  status: proposed-not-admitted
+implementation:
+  engine: graph-graphics
+  apiVersion: 0.5.0
+  recipeGroupCandidate: concept-map
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

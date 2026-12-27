@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Twelve more trees and networks are drawn natively**: `bipartite-network`, `bundled-network`, `causal-loop`, `concept-map`,
+  `neural-network`, `ring-network`, `valued-network`, `data-lineage`, `bow-tie`, `fault-tree`, `decision-tree` and
+  `family-tree` of Swift-Diagram-Catalog 1.6, placed by the layouts of Swift-Graph-Graphics 0.5. Rules check their rows, such as
+  that the probabilities after a chance add up to 1. The probabilities of a fault tree and the
+  expected values of a decision tree are computed. [What the adapter does](Docs/GraphAdapter.md#types-with-a-layout-of-their-own).
+- **A host can choose the layout of control flows**: `GraphGraphicsDiagramEngine.registration(flowLayout:)` takes any
+  `GraphLayoutProvider` of Swift-Graph-Graphics, such as its optional Graphviz layout. This package links none, and
+  `DiagramRegistry.standard()` draws natively as before. A provider that fails or lacks a feature is an error; nothing
+  takes its place. `GraphGraphicsDiagramEngine.artwork(of:style:)` draws a scene that the host has placed itself.
+- **Networks with given positions** (`graphs/network/prepared-directed-network`) draw the labels of their links, which were
+  left out before. A declared node that no link names has no position and is refused; it was put at the origin.
+- `graph` sources refuse `direction`, `showLevels` and `nodeRadius` for networks that don't use them, and `directed: false` for
+  directed ones. They were read and ignored. Documents of the catalogue can't contain them.
+- A cancelled `graph` drawing stops after its layout.
 - **An option that an engine can't draw is no longer dropped silently.** The projection refuses it with the new
   `ProjectionError.optionsNotDrawn` and names the engines that draw it, or lists it in the new `Projection.leftOut` where
   the drawing is right without it. This holds for a newer catalogue too: a member that the recipes don't know is

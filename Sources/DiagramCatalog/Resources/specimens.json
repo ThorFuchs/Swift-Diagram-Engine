@@ -8477,6 +8477,48 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<left, right, weight?>>",
+    "primaryModel": "graphs",
+    "reason": "Links between two kinds of things; the sides are separate names.",
+    "requiredRoles": [
+     "left",
+     "right"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "bipartite-network",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "bipartite-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Each link really holds, and the weights are comparable."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Bipartite network",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/bipartite-network",
+   "sourcePath": "catalog/portfolio/specimens/bipartite-network.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "finite-order",
     "normalizedWire": "List<Record<block, label?, span?, gap?, shape?>>",
     "primaryModel": "graphs",
@@ -8590,6 +8632,90 @@
    "schemaVersion": "0.1.0",
    "selector": "keyed-measures/gauge/bounded-value-gauge",
    "sourcePath": "catalog/portfolio/specimens/bounded-value-gauge.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<side, path, barrier?>>",
+    "primaryModel": "trees",
+    "reason": "Barriers in order on the ways to and from one event.",
+    "requiredRoles": [
+     "side",
+     "path"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "cause-effect",
+   "group": "trees",
+   "id": "bow-tie",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "bow-tie",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Each barrier works on its own path and in this order."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Bow-tie",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/cause-effect/bow-tie",
+   "sourcePath": "catalog/portfolio/specimens/bow-tie.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "List<Record<source, target>>",
+    "primaryModel": "graphs",
+    "reason": "Links between nodes in a hierarchy of groups.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "bundled-network",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "bundled-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The groups are the ones the reader knows, because links are read by group."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Bundled network",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/bundled-network",
+   "sourcePath": "catalog/portfolio/specimens/bundled-network.yaml"
   },
   {
    "binding": {
@@ -9745,6 +9871,49 @@
    "schemaVersion": "0.1.0",
    "selector": "civil-temporal-structure/calendar-period-grid/calendar.year",
    "sourcePath": "catalog/portfolio/specimens/calendar.year.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, target, effect>>",
+    "primaryModel": "graphs",
+    "reason": "Effects of causes on each other, with their direction.",
+    "requiredRoles": [
+     "source",
+     "target",
+     "effect"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "causal-loop",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "causal-loop",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Each effect is a cause, not only something that happens at the same time."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Causal loop",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/causal-loop",
+   "sourcePath": "catalog/portfolio/specimens/causal-loop.yaml"
   },
   {
    "binding": {
@@ -11792,6 +11961,49 @@
   },
   {
    "binding": {
+    "domainPolicy": "open",
+    "normalizedWire": "List<Record<source, label, target>>",
+    "primaryModel": "graphs",
+    "reason": "Statements about terms, with words on the links.",
+    "requiredRoles": [
+     "source",
+     "label",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "concept-map",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "concept-map",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Each row reads as a true sentence."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Concept map",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/concept-map",
+   "sourcePath": "catalog/portfolio/specimens/concept-map.yaml"
+  },
+  {
+   "binding": {
     "domainPolicy": "ordered-numeric",
     "normalizedWire": "List<Record<period, value>>",
     "primaryModel": "indexed-series",
@@ -11989,6 +12201,48 @@
   {
    "binding": {
     "domainPolicy": "open",
+    "normalizedWire": "List<Record<dataset, column>>",
+    "primaryModel": "graphs",
+    "reason": "Columns of data sets; the links between them are declared.",
+    "requiredRoles": [
+     "dataset",
+     "column"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "workflow",
+   "group": "graphs",
+   "id": "data-lineage",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "data-lineage",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The links name every source that a result is computed from."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Data lineage",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/workflow/data-lineage",
+   "sourcePath": "catalog/portfolio/specimens/data-lineage.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "open",
     "normalizedWire": "List<Record<date, label, lane?, size?>>",
     "primaryModel": "indexed-series",
     "reason": "Events at their dates; the distance between two is the time between them.",
@@ -12027,6 +12281,48 @@
    "schemaVersion": "0.1.0",
    "selector": "indexed-series/timeline/dated-event-timeline",
    "sourcePath": "catalog/portfolio/specimens/dated-event-timeline.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<node, kind, parent?, branch?, probability?, value?>>",
+    "primaryModel": "trees",
+    "reason": "Decisions, chances and results with the branch that leads to each.",
+    "requiredRoles": [
+     "node",
+     "kind"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "tree",
+   "group": "trees",
+   "id": "decision-tree",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "decision-tree",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All values are in one unit, and the expected value is the right measure for this decision."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Tree (nodes with their parents)"
+   },
+   "name": "Decision tree",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/tree/decision-tree",
+   "sourcePath": "catalog/portfolio/specimens/decision-tree.yaml"
   },
   {
    "binding": {
@@ -12465,6 +12761,88 @@
    "schemaVersion": "0.1.0",
    "selector": "indexed-series/line/faceted-series",
    "sourcePath": "catalog/portfolio/specimens/faceted-series.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<person, label?, detail?, parents?>>",
+    "primaryModel": "trees",
+    "reason": "People with both of their parents, which a tree with one parent cannot say.",
+    "requiredRoles": [
+     "person"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "tree",
+   "group": "trees",
+   "id": "family-tree",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "family-tree",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Parents are meant in the same way for everybody, such as by birth or by law."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Family tree",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/tree/family-tree",
+   "sourcePath": "catalog/portfolio/specimens/family-tree.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<node, parent?, gate?, label?, probability?>>",
+    "primaryModel": "trees",
+    "reason": "Events with the gate that joins their causes.",
+    "requiredRoles": [
+     "node"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "cause-effect",
+   "group": "trees",
+   "id": "fault-tree",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "fault-tree",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The causes do not depend on each other; the computed probabilities rely on that."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Tree (nodes with their parents)"
+   },
+   "name": "Fault tree",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "trees/cause-effect/fault-tree",
+   "sourcePath": "catalog/portfolio/specimens/fault-tree.yaml"
   },
   {
    "binding": {
@@ -13413,6 +13791,48 @@
    "schemaVersion": "0.1.0",
    "selector": "graphs/network/network-topology",
    "sourcePath": "catalog/portfolio/specimens/network-topology.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "finite-order",
+    "normalizedWire": "List<Record<layer, nodes, label?>>",
+    "primaryModel": "graphs",
+    "reason": "Layers in order with their number of nodes; all links follow from them.",
+    "requiredRoles": [
+     "layer",
+     "nodes"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "neural-network",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "neural-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "Every layer is fully linked with the next one."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "List<Record>"
+   },
+   "name": "Neural network",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/neural-network",
+   "sourcePath": "catalog/portfolio/specimens/neural-network.yaml"
   },
   {
    "binding": {
@@ -14602,6 +15022,48 @@
    "schemaVersion": "0.1.0",
    "selector": "role-structured/responsibility/responsibility-assignment-matrix",
    "sourcePath": "catalog/portfolio/specimens/responsibility-assignment-matrix.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "List<Record<source, target>>",
+    "primaryModel": "graphs",
+    "reason": "Links between nodes that a declared measure sorts into rings.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "ring-network",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "ring-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "The values measure importance, and all of them measure the same."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Ring network",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/ring-network",
+   "sourcePath": "catalog/portfolio/specimens/ring-network.yaml"
   },
   {
    "binding": {
@@ -16218,6 +16680,48 @@
    "schemaVersion": "0.1.0",
    "selector": "role-structured/journey/user-journey",
    "sourcePath": "catalog/portfolio/specimens/user-journey.yaml"
+  },
+  {
+   "binding": {
+    "domainPolicy": "declared-domain",
+    "normalizedWire": "List<Record<source, target, weight?>>",
+    "primaryModel": "graphs",
+    "reason": "Links with weights between nodes with sizes and groups.",
+    "requiredRoles": [
+     "source",
+     "target"
+    ],
+    "status": "proposed-not-admitted"
+   },
+   "example": {
+    "notes": [
+     "Illustrative values."
+    ]
+   },
+   "family": "network",
+   "group": "graphs",
+   "id": "valued-network",
+   "implementation": {
+    "apiVersion": "0.5.0",
+    "engine": "graph-graphics",
+    "qualification": "projected-and-rendered-tested",
+    "recipeGroupCandidate": "valued-network",
+    "recipeStatus": "authored"
+   },
+   "input": {
+    "judgements": [
+     "All values are in one unit, and so are all weights."
+    ],
+    "qualification": "The schemas and every listed constraint are checked before a projection (SemanticRules).",
+    "sourceShape": "Graph (links as rows)"
+   },
+   "name": "Valued network",
+   "parameters": {
+    "semantics": "A default is what the drawing uses when the parameter is left out."
+   },
+   "schemaVersion": "0.1.0",
+   "selector": "graphs/network/valued-network",
+   "sourcePath": "catalog/portfolio/specimens/valued-network.yaml"
   },
   {
    "binding": {
