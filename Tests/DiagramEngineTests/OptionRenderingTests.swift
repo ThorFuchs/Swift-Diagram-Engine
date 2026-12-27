@@ -95,7 +95,32 @@ struct OptionRenderingTests {
         for engine in ["mermaid", "graphviz", "graph-graphics"] {
             cases.append(Case(option: "control-flow groups", engine: engine, plain: flow(), given: flow(node: #", "group": "Lager""#, context: #", "groups": [{"group": "Lager"}]"#), sign: .text(["Lager"])))
         }
+        for id in ["geographic-density-contours", "geographic-hexbin", "geographic-bounding-boxes", "geographic-grid-contours", "geographic-grid-raster", "projected-voronoi-map",
+                   "geographic-valued-route", "geographic-vector-arrows", "geographic-point-map", "geographic-route-line", "geographic-spike-map", "proportional-symbol-map"] {
+            for engine in ["cartography", "plot"] {
+                cases.append(Case(option: "\(id) outlines", engine: engine, plain: example(id) { $0["context"] = Self.without("outlines", $0["context"]) }, given: example(id), sign: .picture(keeps: [])))
+            }
+        }
+        for engine in ["chart-graphics", "mermaid"] {
+            let bare = example("ordered-event-timeline") { $0["rows"] = .array(($0["rows"]?.arrayValue ?? []).map { Self.without("section", $0) }) }
+            cases.append(Case(option: "ordered-event-timeline section", engine: engine, plain: bare, given: example("ordered-event-timeline"), sign: .text(["Founding", "Growing"])))
+        }
         return cases
+    }
+
+    nonisolated static func without(_ name: String, _ value: JSONValue?) -> JSONValue {
+        var members = value?.objectValue ?? [:]
+        members[name] = nil
+        return .object(members)
+    }
+
+    /// The catalogue's example of a type, with a changed `source`.
+    nonisolated static func example(_ id: String, _ change: (inout [String: JSONValue]) -> Void = { _ in }) -> String {
+        guard let specimen = try? projectorResult.get().catalog.specimen(id), let text = try? DiagramDocument(example: specimen, style: ["theme": "editorial"]).text(),
+              var root = try? JSONValue(json: text).objectValue, var source = root["source"]?.objectValue else { return "" }
+        change(&source)
+        root["source"] = .object(source)
+        return (try? JSONEncoder().encode(JSONValue.object(root))).map { String(decoding: $0, as: UTF8.self) } ?? ""
     }
 
     private func draw(_ text: String, _ engine: String) async throws -> (artwork: DiagramArtwork, text: String) {
@@ -114,6 +139,23 @@ struct OptionRenderingTests {
     private func pixels(_ pdf: Data) throws -> Data {
         let page = try #require(PDFDocument(data: pdf)?.page(at: 0))
         return try #require(page.thumbnail(of: CGSize(width: 900, height: 900), for: .mediaBox).tiffRepresentation)
+    }
+
+    /// Swift-Cartography names the layers of its SVG, so a border can't be mistaken for a coast. A line has a halo below it.
+    @Test func eachRingOfAnOutlineIsALine() async throws {
+        func lines(_ text: String) async throws -> Int {
+            let svg = try #require(try await draw(text, "cartography").artwork.svg)
+            return svg.components(separatedBy: "<g data-layer=\"outlines\">").dropFirst().reduce(0) { $0 + ($1.components(separatedBy: "</g>")[0].components(separatedBy: "<path").count - 1) }
+        }
+        let ring = "[[-20,64.2],[-20,65.4],[-17,65.4],[-20,64.2]]", hole = "[[-19.6,64.8],[-18.6,65.2],[-19.6,65.2],[-19.6,64.8]]"
+        let changed = try JSONValue(json: #"[{"geometry":{"type":"Polygon","coordinates":[\#(ring),\#(hole)]}}]"#)
+        #expect(try await lines(Self.example("geographic-point-map") { $0["context"] = Self.without("outlines", $0["context"]) }) == 0)
+        #expect(try await lines(Self.example("geographic-point-map")) == 2)
+        #expect(try await lines(Self.example("geographic-point-map") { source in
+            var context = source["context"]?.objectValue ?? [:]
+            context["outlines"] = changed
+            source["context"] = .object(context)
+        }) == 4)
     }
 
     private func keep(_ name: String, _ artwork: DiagramArtwork) throws {
