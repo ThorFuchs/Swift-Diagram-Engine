@@ -83,9 +83,10 @@ struct OptionRenderingTests {
         for engine in ["composition-graphics", "plot"] {
             cases.append(Case(option: "typed-data-table display", engine: engine, plain: table(""), given: table(#", "display": "filledCircle", "maximum": 4"#), sign: .picture(keeps: ["Nord", "Eignung"])))
         }
+        // A name that Swift-Composition-Graphics doesn't have gives a neutral sign, which would differ from no icon too.
         for (type, role) in [("equal-points", "point"), ("argument-steps", "step")] {
             let order = type == "argument-steps" ? #""stepOrder": ["Menü", "Lage", "Team"]"# : ""
-            cases.append(Case(option: "\(type) icon", engine: "composition-graphics", plain: argument(type, role, context: order), given: argument(type, role, member: #", "icon": "leaf""#, context: order), sign: .picture(keeps: ["Menü", "Lage"])))
+            cases.append(Case(option: "\(type) icon", engine: "composition-graphics", plain: argument(type, role, context: order), given: argument(type, role, member: #", "icon": "users""#, context: order), sign: .picture(keeps: ["Menü", "Lage"])))
         }
         cases.append(Case(option: "equal-points figure", engine: "composition-graphics", plain: argument("equal-points", "point"), given: argument("equal-points", "point", member: #", "figure": "42 %""#), sign: .text(["42"])))
         let order = #""stepOrder": ["Menü", "Lage", "Team"]"#
