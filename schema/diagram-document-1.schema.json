@@ -111,6 +111,20 @@
               "properties": { "from": { "type": "number" }, "to": { "type": "number" } }
             }
           ]
+        },
+        "dataTable": {
+          "description": "The numbers as a table at the marks. The diagram type decides whether it stands below or beside them.",
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "total": { "type": "boolean", "default": false, "description": "Whether the table has the sum. The projection has to declare the values additive." },
+                "columns": { "type": "array", "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "Further columns of the source, with one value for each place." }
+              }
+            }
+          ]
         }
       }
     },

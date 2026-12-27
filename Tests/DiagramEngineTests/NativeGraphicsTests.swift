@@ -111,6 +111,25 @@ struct NativeGraphicsTests {
         #expect(plan.panels[0].changes?.map(\.text) == ["+40\u{A0}%"])
     }
 
+    // MARK: - The data table
+
+    /// The catalogue says which types take a table and a total, and the renderer agrees for every one of them.
+    @Test func everyTypeThatTakesATableDrawsIt() async throws {
+        let specimens = projector.catalog.specimens.filter { $0.parameters.accepts.contains("dataTable") }
+        #expect(specimens.count == 38)
+        for specimen in specimens {
+            var document = try DiagramDocument(example: specimen, style: ["theme": "editorial"])
+            document.presentation["dataTable"] = .boolean(true)
+            let table = try #require(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.dataTable, "\(specimen.id)")
+            #expect(!table.lines.isEmpty && !table.lines.contains { $0.isTotal || $0.sum != nil }, "\(specimen.id)")
+            guard specimen.parameters.accepts.contains("dataTableTotal") else { continue }
+            document.projection.additive = true
+            document.presentation["dataTable"] = try JSON.parse(#"{"total": true}"#)
+            let totalled = try #require(try chart(try await projector.project(document, engine: "chart-graphics").request.source).plan.dataTable, "\(specimen.id)")
+            #expect(totalled.lines.contains { $0.isTotal || $0.sum != nil }, "\(specimen.id)")
+        }
+    }
+
     // MARK: - Coverage
 
     @Test func everyListedChartIsQualifiedAndEveryContractHasARecipe() throws {
