@@ -6071,6 +6071,31 @@
    "type": "fields/vector-field/vector-field"
   },
   {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/combined-period-series.chart.json",
+   "type": "indexed-series/bar/combined-period-series"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/high-low-close.chart.json",
+   "type": "indexed-series/financial/high-low-close"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/indexed-series/price-with-volume.chart.json",
+   "type": "indexed-series/financial/price-with-volume"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/keyed-measures/pareto-column.chart.json",
+   "type": "keyed-measures/bar/pareto-column"
+  },
+  {
+   "engine": "chart-graphics",
+   "path": "charts/multivariate-observations/grouped-area-bubble.chart.json",
+   "type": "multivariate-observations/scatter/grouped-area-bubble"
+  },
+  {
    "engine": "graph-graphics",
    "path": "trees/orchestra-indented.graph.json",
    "type": "trees/tree/indented-tree"
@@ -6405,7 +6430,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "keyed-measures/bar/pareto-column"
   },
@@ -7515,7 +7540,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "multivariate-observations/scatter/grouped-area-bubble"
   },
@@ -7773,7 +7798,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "indexed-series/bar/combined-period-series"
   },
@@ -7923,7 +7948,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "indexed-series/financial/high-low-close"
   },
@@ -7935,7 +7960,7 @@
   },
   {
    "engine": "chart-graphics",
-   "examples": 0,
+   "examples": 1,
    "route": "recipe",
    "type": "indexed-series/financial/price-with-volume"
   },

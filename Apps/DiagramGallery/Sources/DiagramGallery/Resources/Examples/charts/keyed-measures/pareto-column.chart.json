@@ -1,0 +1,38 @@
+{
+ "selector": "keyed-measures/bar/pareto-column",
+ "context": {
+  "unit": "complaints",
+  "restCategory": "Other"
+ },
+ "data": [
+  {
+   "category": "Damaged",
+   "value": 124
+  },
+  {
+   "category": "Late",
+   "value": 318
+  },
+  {
+   "category": "Wrong address",
+   "value": 41
+  },
+  {
+   "category": "Lost",
+   "value": 67
+  },
+  {
+   "category": "No notice",
+   "value": 203
+  },
+  {
+   "category": "Rude service",
+   "value": 19
+  },
+  {
+   "category": "Other",
+   "value": 28
+  }
+ ],
+ "parameters": {}
+}
