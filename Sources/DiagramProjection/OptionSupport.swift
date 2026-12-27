@@ -44,6 +44,8 @@ struct OptionIndex: Sendable {
         var option: String
         var effect: OptionFinding.Effect
         var reason: String
+        /// Whether the drawing shows something of it. The reason says what is missing.
+        var isPartial: Bool?
 
         func covers(_ selector: String) -> Bool {
             type.hasSuffix("/*") ? selector.hasPrefix(type.dropLast()) : selector == type
@@ -167,7 +169,7 @@ extension Projector {
                     && !index.missing(specimen, engine: other).contains { $0.option == missing.option }
             }
             found.append(OptionFinding(path: path, option: missing.option, engine: recipe.engine, engines: others, effect: missing.effect,
-                                       message: "\(recipe.engine) doesn't draw this. \(missing.reason)"))
+                                       message: "\(recipe.engine) \(missing.isPartial == true ? "draws only part of this" : "doesn't draw this"). \(missing.reason)"))
         }
         // A size needs both sides. With one, the drawing takes the size that suits it.
         let sides = ["width", "height"].filter { specimen.parameters.schema["properties"]?[$0] != nil }

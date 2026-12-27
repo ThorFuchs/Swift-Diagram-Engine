@@ -215,6 +215,35 @@ import Testing
         #expect(marks(full, "geo").count == 1 && marks(full, "text").count == 1)
     }
 
+    /// Swift-Cartography takes author lines but no areas, so every ring is a closed line. Without outlines nothing is added.
+    @Test(arguments: ["geographic-density-contours", "geographic-hexbin", "geographic-bounding-boxes", "geographic-grid-contours", "geographic-grid-raster",
+                      "projected-voronoi-map", "geographic-valued-route", "geographic-vector-arrows", "geographic-point-map", "geographic-route-line",
+                      "geographic-spike-map", "proportional-symbol-map", "geographic-graticule-map", "geographic-centered-distance-map"])
+    func outlinesAreAuthorLinesOfCartography(id: String) async throws {
+        let specimen = try #require(projector.catalog.specimen(id))
+        func source(_ outlines: String?) async throws -> JSONValue {
+            var context = specimen.example.context?.objectValue ?? [:]
+            context["outlines"] = try outlines.map { try JSONValue(json: $0) }
+            let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: .object(context), parameters: nil, theme: ["theme": "editorial"])
+            return try JSONValue(json: try await projector.project(input, engine: "cartography").request.source)
+        }
+        func layers(_ map: JSONValue) -> [String] { map["layers"]?.arrayValue?.compactMap { $0["id"]?.stringValue } ?? [] }
+        let bare = try await source(nil)
+        #expect(!layers(bare).contains("outlines") && bare["inputs"]?["outlines"] == nil)
+        let island = "[[1.123456789012345,2],[1,4],[3,4],[1.123456789012345,2]]", hole = "[[1.5,3],[1.6,3.5],[1.9,3.5],[1.5,3]]"
+        let drawn = try await source(#"[{"place":"A","geometry":{"type":"Polygon","coordinates":[\#(island),\#(hole)]}},{"geometry":{"type":"MultiPolygon","coordinates":[[\#(hole)]]}}]"#)
+        #expect(layers(drawn).filter { $0 != "outlines" } == layers(bare))
+        let lines = try #require(drawn["inputs"]?["outlines"]?.arrayValue)
+        #expect(lines.compactMap { $0["id"]?.stringValue } == ["outline-0-0", "outline-0-1", "outline-1-0"])
+        #expect(try lines.map { $0["geometry"]?["coordinates"] } == [island, hole, hole].map { try JSONValue(json: $0) })
+    }
+
+    /// A shape that was split at the 180th meridian, or that reaches a pole, has no border there.
+    @Test func aCutIsNoBorder() async throws {
+        let lines = try await filtered(#"[{"geometry":{"type":"Polygon","coordinates":[[[180,-90],[180,-70],[170,-60],[160,-70],[160,-90],[180,-90]]]}}]"#, "geo_outlines")
+        #expect(try lines.arrayValue?.map { $0["geometry"]?["coordinates"] } == [JSONValue(json: "[[180,-70],[170,-60],[160,-70],[160,-90]]")])
+    }
+
     @Test func aNameStaysAName() async throws {
         let name = #"</text>"{{ row }}" \ & {% raw %}"#
         let data = JSONValue.array([.object(["lon": .number(1), "lat": .number(2), "label": .string(name)])])
