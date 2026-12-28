@@ -1,4 +1,5 @@
 import SwiftUI
+import DiagramAdvisor
 
 /// One example, drawn large and live, with its source in the editor below:
 /// edit it and the drawing follows; reset restores the original.
@@ -8,6 +9,7 @@ struct ExampleDetail: View {
     @State private var settled: String?
     @State private var showsSource = true
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     private var source: String { model.source(of: example) }
     private var edited: Bool { source != example.source }
@@ -48,10 +50,10 @@ struct ExampleDetail: View {
                     Text("\(drawing.milliseconds, format: .number.precision(.fractionLength(0))) ms")
                         .font(.callout.monospacedDigit())
                         .foregroundStyle(.secondary)
-                        .help("Drawn on this Mac by \(example.engine.package)")
+                        .help("Drawn on \(Device.this) by \(example.engine.package)")
                 }
             }
-            ToolbarItemGroup(placement: .primaryAction) {
+            ToolbarItemGroup(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
                 if edited {
                     Button("Reset", systemImage: "arrow.uturn.backward") {
                         withAnimation(.smooth) { model.setSource(example.source, of: example) }

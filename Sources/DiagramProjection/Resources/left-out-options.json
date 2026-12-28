@@ -11,6 +11,8 @@
    "reason": "The adapter draws no frames around steps yet."},
   {"type": "graphs/workflow/control-flow", "engine": "graph-graphics", "option": "context/nodes/*/group", "effect": "refused",
    "reason": "The adapter draws no frames around steps yet."},
+  {"type": "indexed-grids/heatmap-records/categorical-heatmap", "engine": "chart-graphics", "option": "parameters/showCellLabels", "effect": "refused",
+   "reason": "Swift-Chart-Graphics writes no numbers into the cells yet."},
   {"type": "indexed-grids/indexed-table/typed-data-table", "engine": "plot", "option": "context/columns/*/display=filledCircle", "effect": "refused",
    "reason": "Observable Plot writes the cells as text."},
   {"type": "indexed-grids/indexed-table/typed-data-table", "engine": "plot", "option": "context/columns/*/display=filledCircleWithValue", "effect": "refused",

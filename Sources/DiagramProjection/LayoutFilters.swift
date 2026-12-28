@@ -5,7 +5,7 @@ import Liquid
 
 /// Filters for recipes that count, set numbers in columns, make room for labels or place circles.
 enum LayoutFilters {
-    static let all = [bins, decimals, labelWidth, labelMargin, pack]
+    static let all = [bins, decimals, labelWidth, labelMargin, cellLabels, pack]
 
     private static func number(_ value: LiquidValue?) throws -> Double? {
         try value.flatMap { try JSONValue(json: JSONFilter.encode($0)).numberValue }
@@ -75,14 +75,15 @@ enum LayoutFilters {
     /// The most a margin may take from the width of a drawing.
     static let labelShare = 2.0 / 3
 
-    /// `names | label_width: fontSize`: the room that the widest name needs, in pixels.
+    /// `names | label_width: fontSize`: the room that the widest name, or a single one, needs, in pixels.
     static let labelWidth = LiquidFilter("label_width") { value, arguments, _ in
         guard arguments.count == 1, let size = try number(arguments[0]) else { throw LiquidFilterFailure("label_width: needs the font size") }
         return .number((try names(value).map(ems).max() ?? 0) * size)
     }
 
     private static func names(_ value: LiquidValue) throws -> [String] {
-        try JSONValue(json: JSONFilter.encode(value)).arrayValue?.compactMap(\.stringValue) ?? []
+        let names = try JSONValue(json: JSONFilter.encode(value))
+        return names.stringValue.map { [$0] } ?? names.arrayValue?.compactMap(\.stringValue) ?? []
     }
 
     /// `names | label_margin: fontSize, least, width`: the margin that shows
@@ -131,6 +132,55 @@ enum LayoutFilters {
         case "A"..."Z": return 0.78
         default: return 0.66
         }
+    }
+
+    // MARK: Numbers in cells
+
+    /// The smallest size of a number in a cell, in pixels.
+    static let leastCellLabel = 8.0
+
+    /// `data | cell_labels: style, across, down`: what a heatmap writes into its cells when they share this many
+    /// pixels. `size` is the font size, at most that of the style. `cells` has a row for each row of `data`, in the same order, with
+    /// `row`, `column`, `value`, `text` and `color`: the text or the background colour, whichever stands out more from the colour
+    /// of the cell. That colour runs from the stroke to the first palette colour, mixed in sRGB as the engines do it.
+    ///
+    /// An engine would write a number over its neighbours or leave it out. So numbers without room are an error.
+    static let cellLabels = LiquidFilter("cell_labels") { value, arguments, _ in
+        guard arguments.count == 3, let across = try number(arguments[1]), let down = try number(arguments[2]) else {
+            throw LiquidFilterFailure("cell_labels: needs the style and the room across and down")
+        }
+        let style = try JSONValue(json: JSONFilter.encode(arguments[0]))
+        guard let size = style["fontSize"]?.numberValue, let pale = style["stroke"]?.stringValue,
+              let strong = style["palette"]?.arrayValue?.first?.stringValue, let ink = style["labelColor"]?.stringValue,
+              let paper = style["background"]?.stringValue else {
+            throw LiquidFilterFailure("cell_labels: the first argument is not a style")
+        }
+        let rows = try JSONValue(json: JSONFilter.encode(value)).arrayValue ?? []
+        let labels = try cellLabels(rows, size: size, ramp: (pale, strong), inks: [ink, paper], across: across, down: down)
+        return try Projector.liquid(.object(["size": .number(labels.size), "cells": .array(labels.cells)]))
+    }
+
+    static func cellLabels(_ data: [JSONValue], size: Double, ramp: (String, String), inks: [String],
+                           across: Double, down: Double) throws(ProjectionError) -> (size: Double, cells: [JSONValue]) {
+        let values = data.map { $0["value"]?.numberValue ?? 0 }, texts = values.map { decimals($0, nil) }
+        guard let least = values.min(), let most = values.max(), let widest = texts.max(by: { ems($0) < ems($1) }) else { return (size, []) }
+        let columns = Double(Set(data.compactMap { $0["column"]?.stringValue }).count), rows = Double(Set(data.compactMap { $0["row"]?.stringValue }).count)
+        // Air on both sides, and lines of 1.2 ems.
+        let air = 8.0, wide = ems(widest)
+        let fitting = min(size, (across / columns - air) / wide, (down / rows - air) / 1.2)
+        guard fitting >= min(size, leastCellLabel) else {
+            throw .semanticViolations([SemanticDiagnostic(
+                kind: .contradiction, severity: .violation, path: "parameters.showCellLabels",
+                message: "The cells have no room for their numbers, such as \(widest).",
+                suggestion: "Give the cells \(Int(((wide * leastCellLabel + air) * columns).rounded(.up))) × \(Int(((1.2 * leastCellLabel + air) * rows).rounded(.up))) px together, round the values, or leave out showCellLabels.")])
+        }
+        let cells = zip(data, zip(values, texts)).map { row, label -> JSONValue in
+            let share = most > least ? (label.0 - least) / (most - least) : 0
+            let color = StyleRoles.mostReadable(inks, on: ramp, at: share)
+            return .object(["row": row["row"] ?? .null, "column": row["column"] ?? .null, "value": .number(label.0),
+                            "text": .string(label.1), "color": .string(color)])
+        }
+        return ((fitting * 10).rounded(.down) / 10, cells)
     }
 
     // MARK: Circles

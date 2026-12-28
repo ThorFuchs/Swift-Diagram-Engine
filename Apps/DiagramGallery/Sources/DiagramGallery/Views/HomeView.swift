@@ -1,5 +1,8 @@
-import AppKit
 import SwiftUI
+import DiagramAdvisor
+#if os(iOS)
+import VectorKit
+#endif
 
 /// The front page of Swift-Diagram-Engine's showcase: the engine's banner, a
 /// diagram from each engine on Liquid Glass, the numbers of the gallery, and a
@@ -9,6 +12,7 @@ struct HomeView: View {
     @Bindable var model: GalleryModel
     @State private var index = 0
     @State private var width: CGFloat = 0
+    @Environment(\.showsOneColumn) private var showsOneColumn
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
 
@@ -28,7 +32,7 @@ struct HomeView: View {
                 stats
                 tiles
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal, showsOneColumn ? 16 : 28)
             .padding(.vertical, 32)
             .frame(maxWidth: 1080)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
@@ -175,7 +179,7 @@ struct HomeView: View {
 
     private var stats: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
-            Stat(value: "\(model.engines.count)", label: "engines on this Mac", symbol: "cpu")
+            Stat(value: "\(model.engines.count)", label: "engines on \(Device.this)", symbol: "cpu")
             Stat(value: "\(model.catalogue.allExamples.count)", label: "examples to explore", symbol: "square.grid.2x2")
             Stat(value: "\(model.types.all.count)", label: drawnTypes == model.types.all.count ? "diagram types, all drawn here" : "diagram types, \(drawnTypes) of them drawn here", symbol: "square.stack.3d.up")
             Stat(value: "\(model.projections.looks.count)", label: "design-token themes, one switch for \(themed.count) engines", symbol: "paintpalette")
@@ -232,9 +236,8 @@ struct Banner: View {
 
     var body: some View {
         if let image = dark ? Self.darkImage : Self.lightImage {
-            Image(nsImage: image)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
+            image
+                .aspectRatio(1600 / 540, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 28, style: .continuous))
                 .accessibilityLabel("Swift Diagram Engine")
                 .accessibilityAddTraits(.isHeader)
@@ -249,7 +252,17 @@ struct Banner: View {
         Bundle.module.url(forResource: name, withExtension: "svg", subdirectory: "Banner")
     }
 
-    private static func image(_ name: String) -> NSImage? { url(name).flatMap(NSImage.init(contentsOf:)) }
+    #if os(macOS)
+    private static func image(_ name: String) -> VectorPicture? {
+        url(name).flatMap(NSImage.init(contentsOf:)).map(VectorPicture.init)
+    }
+    #else
+    private static func image(_ name: String) -> VectorPicture? {
+        guard let url = url(name), let svg = try? String(contentsOf: url, encoding: .utf8),
+              let pdf = try? VectorRenderer().pdf(from: svg) else { return nil }
+        return VectorPicture(pdf: pdf.data)
+    }
+    #endif
 }
 
 private extension Color {

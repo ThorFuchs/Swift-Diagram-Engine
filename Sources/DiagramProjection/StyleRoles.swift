@@ -162,6 +162,18 @@ public struct StyleRoles: Hashable, Sendable, Codable {
         return Self.mix(color, labelColor, min(0.4 * Double(round), 0.8)).map(Self.hex) ?? color
     }
 
+    /// The colour of `inks` with the highest contrast to the colour that is `share` of the way from one end of `ramp` to the other.
+    static func mostReadable(_ inks: [String], on ramp: (String, String), at share: Double) -> String {
+        // The first of equal ones.
+        inks.dropFirst().reduce(inks[0]) { contrast($1, on: ramp, at: share) > contrast($0, on: ramp, at: share) ? $1 : $0 }
+    }
+
+    /// WCAG contrast of `ink` to that colour; 0 where a colour can't be read.
+    static func contrast(_ ink: String, on ramp: (String, String), at share: Double) -> Double {
+        guard let ground = mix(ramp.0, ramp.1, share).map(luminance), let light = mix(ink, ink, 0).map(luminance) else { return 0 }
+        return (max(light, ground) + 0.05) / (min(light, ground) + 0.05)
+    }
+
     private static func mix(_ first: String, _ second: String, _ share: Double) -> RGBColor? {
         guard let from = ColorFilter.components(first), let to = ColorFilter.components(second) else { return nil }
         let parts = zip(from, to).map { $0 + ($1 - $0) * share }

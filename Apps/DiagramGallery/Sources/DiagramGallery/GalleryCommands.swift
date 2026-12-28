@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 
 /// The gallery's menus: Open, the playground, the home page and one
 /// shortcut per engine.
@@ -10,7 +9,7 @@ public struct GalleryCommands: Commands {
 
     public var body: some Commands {
         CommandGroup(replacing: .newItem) {
-            Button("Open…") { open() }
+            Button("Open…") { model?.chooseFile(.diagram) }
                 .keyboardShortcut("o", modifiers: .command)
                 .disabled(model == nil)
         }
@@ -68,10 +67,5 @@ public struct GalleryCommands: Commands {
             }
             .disabled(model == nil)
         }
-    }
-
-    @MainActor private func open() {
-        guard let model, let url = Export.chooseFile() else { return }
-        do { try model.open(url) } catch { NSAlert(error: error).runModal() }
     }
 }

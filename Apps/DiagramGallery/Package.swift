@@ -3,7 +3,7 @@
 import PackageDescription
 
 // Swift Diagram Gallery: the demo and showcase app of Swift-Diagram-Engine,
-// for macOS 27. It lives in the engine repository and builds against the
+// for macOS 27, iOS 27 and iPadOS 27. It lives in the engine repository and builds against the
 // engine in the same checkout (`path: "../.."`), so every change to the
 // engine shows up here at once and the app shows exactly what the engine
 // draws: every diagram goes through `DiagramRuntime` over the engine's
@@ -12,12 +12,12 @@ import PackageDescription
 //
 // The library holds the whole app; `swift run diagram-gallery` opens it,
 // `swift run diagram-gallery-overview` writes one overview image per engine, and
-// App/DiagramGallery.xcodeproj builds a sandboxed Mac app around it. The app
+// App/DiagramGallery.xcodeproj builds the app for Mac, iPhone and iPad around it. The app
 // is a separate package so that the engine's own manifest keeps its platform
 // floor (macOS 15, iOS 18, visionOS 2) and never depends on the editor.
 let package = Package(
     name: "DiagramGallery",
-    platforms: [.macOS(.v27)],
+    platforms: [.macOS(.v27), .iOS(.v27)],
     products: [
         .library(name: "DiagramGallery", targets: ["DiagramGallery"]),
         .executable(name: "diagram-gallery", targets: ["DiagramGalleryMac"]),
@@ -33,6 +33,8 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The code editor and the diagram grammars (shipped in 1.6.0).
         .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
+        // The banner on iPhone and iPad, where UIKit reads no SVG; the same range as the engine's.
+        .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
     ],
     targets: [
         // Finds diagram types for a request in plain words, with Apple's foundation models. It knows the
@@ -60,6 +62,7 @@ let package = Package(
                 .product(name: "JSON", package: "Swift-JSON"),
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
+                .product(name: "VectorKit", package: "Swift-VectorKit", condition: .when(platforms: [.iOS])),
             ],
             resources: [.copy("Resources/Examples"), .copy("Resources/Datasets"), .copy("Resources/Banner")]
         ),

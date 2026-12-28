@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 import Diagrams
 
 /// The playground's middle column: the engine to write for, and examples
@@ -13,6 +12,7 @@ struct PlaygroundSidebar: View {
                 ForEach(model.engines) { engine in
                     Button {
                         withAnimation(.smooth) { model.playgroundEngine = engine }
+                        model.leaveControls()
                     } label: {
                         HStack {
                             Label {
@@ -31,7 +31,7 @@ struct PlaygroundSidebar: View {
                 }
             }
             Section("Start from") {
-                Button("Open File…", systemImage: "folder") { openFile() }
+                Button("Open File…", systemImage: "folder") { model.chooseFile(.diagram) }
                     .buttonStyle(.plain)
                 Button("Blank \(model.playgroundEngine.title) Starter", systemImage: "doc.badge.plus") {
                     model.openInPlayground(model.playgroundEngine.starter, engine: model.playgroundEngine)
@@ -50,20 +50,43 @@ struct PlaygroundSidebar: View {
         }
         .navigationTitle("Playground")
     }
+}
 
-    private func openFile() {
-        guard let url = Export.chooseFile() else { return }
-        do { try model.open(url) } catch { NSAlert(error: error).runModal() }
+/// The source and its drawing: with a divider to drag on the Mac, side by side on a wide iPad, and
+/// the drawing above the source where there is less room.
+private struct Panes<Source: View, Drawn: View>: View {
+    @ViewBuilder let source: Source
+    @ViewBuilder let drawing: Drawn
+    #if os(iOS)
+    @State private var isWide = false
+    #endif
+
+    var body: some View {
+        #if os(macOS)
+        HSplitView {
+            source
+            drawing
+        }
+        #else
+        let layout = isWide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+        layout {
+            drawing
+            source
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onGeometryChange(for: Bool.self) { $0.size.width >= 700 } action: { isWide = $0 }
+        #endif
     }
 }
 
 /// Write a diagram in any engine and watch it drawn as you type: the
-/// highlighted source on the left, the drawing on the right.
+/// highlighted source beside the drawing.
 struct PlaygroundView: View {
     @Bindable var model: GalleryModel
     /// The source a moment after the last keystroke, and its engine.
     @State private var settled: (engine: GalleryEngine, source: String)?
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     private var engine: GalleryEngine { model.playgroundEngine }
     private var key: DrawingKey {
@@ -78,15 +101,20 @@ struct PlaygroundView: View {
     }
 
     var body: some View {
-        HSplitView {
+        Panes {
             SourceEditor(text: $model.playgroundSource, engine: engine, failure: failure)
                 .clipShape(.rect(cornerRadius: 18))
                 .glassEffect(.regular, in: .rect(cornerRadius: 18))
                 .padding(16)
+                #if os(macOS)
                 .frame(minWidth: 280, idealWidth: 460)
+                #endif
                 .id(engine)
+        } drawing: {
             LiveCanvas(key: key, store: model.store, paper: key.paper(darkAppearance: colorScheme == .dark), paperColor: key.paperColor)
+                #if os(macOS)
                 .frame(minWidth: 320)
+                #endif
         }
         .background { AuroraBackground(tint: engine.tint).ignoresSafeArea() }
         .navigationTitle("Playground")
@@ -108,10 +136,10 @@ struct PlaygroundView: View {
                 .pickerStyle(.menu)
                 .help("The engine that draws the source")
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
                 ThemeMenu(model: model, engine: engine)
             }
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
                 RequestButton(request: GalleryRenderer.request(engine, source: key.source, dark: key.dark,
                                                                hints: key.hints, look: key.look))
             }
@@ -183,6 +211,6 @@ struct RequestInspector: View {
             Button("Copy Source", systemImage: "doc.on.doc") { Export.copySource(request.source) }
         }
         .padding(16)
-        .frame(width: 520, height: 460)
+        .popoverSize(width: 520, height: 460)
     }
 }
