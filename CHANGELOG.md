@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Design tokens come from Swift-Style-Engine 2.0**, the new name of Swift-Styles. Imports and drawings stay the same. If
+  another package still asks for Swift-Styles, that one has to be 1.3.0 or newer. Xcode needs to be 27 or newer while both
+  names are in one project.
 - **Numbers in the cells of a heatmap.** With `"showCellLabels": true`, `categorical-heatmap` writes each value into its cell in ECharts, Vega-Lite and
   Observable Plot, dark or light, whichever can be read better on its colour. Numbers get smaller in small cells, down to 8 px. Without room
   for that, the projection fails and names a size that is enough. Swift-Chart-Graphics doesn't draw them yet, so the option is refused there.

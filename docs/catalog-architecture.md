@@ -16,7 +16,7 @@ architecture of the whole package is [ADR 0001](../Docs/Architecture.md).
         │  validated input
         ▼
  DiagramProjection   recipe per contract and engine (Swift-Liquid),
-                     design tokens (Swift-Styles)
+                     design tokens (Swift-Style-Engine)
         │  DiagramRequest: language + source + style
         ▼
  DiagramRuntime  →  registered engine  →  PDF, and SVG where the engine has it
