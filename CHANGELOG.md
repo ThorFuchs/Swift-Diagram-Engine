@@ -11,6 +11,9 @@
 - **The unit above a column chart is whole in ECharts.** In `vertical-category-column`, `grouped-column` and
   `stacked-absolute-column` it was centred on the axis, so the edge of the drawing cut off a long one. It now starts at the
   axis, and stands below the legend where the two would meet. Without a legend, a chart leaves room for it at the top.
+- **A cancelled projection stays cancelled.** When the task of `Projector.project` was cancelled while its recipe
+  rendered, the projection threw `ProjectionError.template("CancellationError()")`. It now throws `CancellationError`, as it
+  already did when the cancellation came earlier. Other render failures are still `ProjectionError.template`.
 
 ## 0.14.0 — 2026-12-28
 
