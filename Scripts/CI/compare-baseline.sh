@@ -7,6 +7,8 @@
 # baseline has nothing to compare with, so both sides draw the baseline's engines.
 # The baseline knows only the classic look, so this checkout draws that one too,
 # in the baseline's font: since then the classic look names its own.
+# A recipe whose drawing changed on purpose since the baseline is in `changed`. Both sides draw the present one,
+# so the engine below it is still compared, and its own tests say what the recipe draws.
 #
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
@@ -17,6 +19,10 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 
 # The engines whose grouped column is compared.
 engines=(echarts plot vega-lite)
+
+# The unit above the columns stands at the axis instead of over its middle (#138).
+changed=(grouped-column.echarts)
+recipes=Sources/DiagramProjection/Resources/Recipes
 
 clients() { # package root, output folder; DIAGRAM_PROFILE and DIAGRAM_FONT choose the look
     local bin
@@ -47,6 +53,9 @@ baseline)
         rm -rf "$source/Examples/$client"
         cp -R "$root/Examples/$client" "$source/Examples/$client"
         rm -rf "$source/Examples/$client/.build" "$source/Examples/$client/Package.resolved"
+    done
+    for recipe in "${changed[@]}"; do
+        cp "$root/$recipes/$recipe.liquid" "$source/$recipes/"
     done
     clients "$source" "$folder/baseline"
     ;;
@@ -81,7 +90,7 @@ candidate)
     exit $status
     ;;
 *)
-    sed -n '2,14s/^# \{0,1\}//p' "$0"
+    sed -n '2,16s/^# \{0,1\}//p' "$0"
     exit 2
     ;;
 esac

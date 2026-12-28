@@ -102,7 +102,7 @@ public struct StyleRoles: Hashable, Sendable, Codable {
     static let notebookFont = "Noteworthy"
 
     /// The roles as `language` can draw them. The notebook look brings its handwriting font, and no gradients,
-    /// because only plain colours are hatched. For a language without that look, these are the normal roles.
+    /// because only plain colours are hatched. Bars of Vega-Lite have no round corners. For a language without that look, these are the normal roles.
     func drawn(in language: DiagramLanguage) -> StyleRoles {
         guard look == .notebook else { return self }
         var roles = self
@@ -114,6 +114,8 @@ public struct StyleRoles: Hashable, Sendable, Codable {
         roles.markGradient = 0
         // Their gap is a line in the colour of the background, which would take the place of the drawn outline.
         if [.vegaLite, .echarts].contains(language) { roles.markGap = 0 }
+        // Vega-Lite rounds bars by clipping them, which cuts off the drawn outline as well.
+        if language == .vegaLite { roles.markRadius = 0 }
         return roles
     }
 

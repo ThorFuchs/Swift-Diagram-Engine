@@ -351,5 +351,48 @@ struct RecipeRenderingTests {
             for label in labels { #expect(text.contains(label), "\(input.selector): \(label) is cut off") }
         }
     }
+
+    /// Five equal parts take the same area each in the PDF as Core Graphics draws it. A part that is named in the
+    /// legend but painted over has next to none.
+    @Test(arguments: ["vega-lite", "echarts", "chart-graphics"])
+    func everyPartOfARingIsDrawn(engine: String) async throws {
+        let projector = try projectorResult.get()
+        let specimen = try #require(projector.catalog.specimen("radial-part-to-whole"))
+        let data = ["Berlin", "Hamburg", "München", "Kiel", "Bremen"].map { name in
+            JSONValue.object(["category": .string(name), "value": .number(20)])
+        }
+        let input = ProjectionInput(selector: specimen.selector, data: .array(data), context: specimen.example.context,
+                                    parameters: specimen.example.parameters, theme: ["theme": "editorial"])
+        let projection = try await projector.project(input, engine: engine)
+        let artwork = try await DiagramRuntime.standard().render(projection.request)
+        Evidence.record("ring of five \(engine)", artwork)
+
+        let page = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0))
+        let (width, height) = (Int(artwork.width), Int(artwork.height))
+        let sRGB = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+        let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 4 * width,
+                                             space: sRGB, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        page.draw(with: .mediaBox, to: context)
+        let bytes = try #require(context.data).assumingMemoryBound(to: UInt8.self)
+        // A pixel belongs to a colour when it is that colour, moved towards white by at most a third.
+        let palette = try projection.style.palette.prefix(5).map { hex -> [Double] in
+            let color = try #require(DiagramColor(hex: hex))
+            return [color.red, color.green, color.blue].map(Double.init)
+        }
+        var areas = Array(repeating: 0, count: palette.count)
+        for pixel in 0..<width * height {
+            let channels = (0..<3).map { Double(bytes[4 * pixel + $0]) }
+            for (index, color) in palette.enumerated() {
+                let low = color.indices.min { color[$0] < color[$1] }!
+                let share = (channels[low] - color[low]) / (255 - color[low])
+                if (-0.02...0.34).contains(share), (0..<3).allSatisfy({ abs(color[$0] + (255 - color[$0]) * share - channels[$0]) <= 6 }) {
+                    areas[index] += 1
+                    break
+                }
+            }
+        }
+        let largest = try #require(areas.max()), smallest = try #require(areas.min())
+        #expect(largest > width * height / 50 && Double(smallest) > 0.85 * Double(largest), "\(engine): \(areas)")
+    }
 }
 #endif

@@ -2,6 +2,7 @@
 keyed-measures/composition/radial-part-to-whole → ECharts 5 option.
 One pie series, slices clockwise from 12 o'clock in input order;
 parameters.innerRadius is the fraction of the outer radius (70 %) left open.
+The notebook look draws outlines, which a line between the parts would hide.
 {%- endcomment -%}
 {
   "animation": false,
@@ -21,7 +22,7 @@ parameters.innerRadius is the fraction of the outer radius (70 %) left open.
       "startAngle": 90,
       "clockwise": true,
       "avoidLabelOverlap": true,
-      "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": {{ style.separator }}},
+      "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": {% if style.look == "notebook" %}0{% else %}{{ style.separator }}{% endif %}},
       "label": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
       "labelLine": {"lineStyle": {"color": {{ style.stroke | to_json }}}},
       "data": [

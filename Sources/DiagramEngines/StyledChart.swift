@@ -28,8 +28,10 @@ struct StyledChart {
         // ECharts a gap is a line in the colour of the background, in place of the drawn outline.
         let isNotebook = style.look == .notebook
         let hasOutline = isNotebook && [.vegaLite, .echarts].contains(original.language)
+        // Vega-Lite rounds bars by clipping them, which cuts off the drawn outline as well.
+        let isClipped = isNotebook && original.language == .vegaLite
         source = MarkShaping.source(source, language: original.language, shape: MarkShape(
-            radius: marks.radius ?? 0, gap: hasOutline ? 0 : marks.gap ?? 0, lift: isNotebook ? 0 : marks.lift ?? 0,
+            radius: isClipped ? 0 : marks.radius ?? 0, gap: hasOutline ? 0 : marks.gap ?? 0, lift: isNotebook ? 0 : marks.lift ?? 0,
             palette: (fills?.style ?? style).palette.map(\.hex), background: style.paper(for: original.appearance).hex,
             filled: Set(fills?.entries.map(\.standIn) ?? []))) ?? source
         isChanged = source != original.source

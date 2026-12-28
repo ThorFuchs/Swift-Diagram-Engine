@@ -181,6 +181,8 @@ extension MarkShape {
             added += [("stroke", background), ("strokeWidth", gap)]
         }
         var overlay: String?
+        // Fills for the second layer that need no transparency.
+        var solid: String?
         if type != "rect", hasGradient, !says("fill", exactly: true), encoding["fill"] == nil {
             if color == nil {
                 let own = mark["color"] ?? config?[type]?["color"] ?? config?["mark"]?["color"]
@@ -192,7 +194,11 @@ extension MarkShape {
                       ["row", "column", "facet", "detail", "tooltip"].allSatisfy({ encoding[$0] == nil }) {
                 // A colour scale has no room for gradients. The same mark again, in white that fades, gives the same
                 // picture: white with the opacity g over a colour is that colour moved by g towards white.
-                overlay = edit.text(field.range)
+                // Core Graphics loses the transparency of shapes with coordinates outside the page before their transform,
+                // and paints the white over them. Sectors lie around the origin, so they get their colours again
+                // instead, and stay plain where the source doesn't say which colour belongs to which category.
+                if type == "arc" { solid = fills(of: color?["scale"], by: edit.text(field.range), edit) }
+                if type != "arc" || solid != nil { overlay = edit.text(field.range) }
             }
         }
         guard !added.isEmpty || overlay != nil, let extra = JSONTextEdit.fragment(added) else { return }
@@ -201,12 +207,25 @@ extension MarkShape {
         if let field = overlay, let fade = JSONTextEdit.fragment([("fill", gradient(white(lift), white(0)))]) {
             let kept = own.enumerated().filter { !mark.isObject || !["color", "fill", "line", "point", "tooltip"].contains(mark.members[$0.offset].key) }
                 .map(\.element)
-            let faded = (kept + (extra.isEmpty ? [] : [extra]) + [fade]).joined(separator: ", ")
+            let faded = (kept + (extra.isEmpty ? [] : [extra]) + (solid == nil ? [fade] : [])).joined(separator: ", ")
+            let fill = solid.map { "\"fill\": \($0), " } ?? ""
             edit.replace(member.keyRange.lowerBound..<mark.range.upperBound, with:
-                "\"layer\": [{\"mark\": {\(styled)}}, {\"mark\": {\(faded)}, \"encoding\": {\"color\": null, \"detail\": {\"field\": \(field)}}}]")
+                "\"layer\": [{\"mark\": {\(styled)}}, {\"mark\": {\(faded)}, \"encoding\": {\"color\": null, \(fill)\"detail\": {\"field\": \(field)}}}]")
         } else {
             edit.replace(mark.range, with: "{\(styled)}")
         }
+    }
+
+    /// The gradient of each category of `scale` as a fill channel. Nil when the scale doesn't list its categories
+    /// and colours, or none of them gets a gradient.
+    private func fills(of scale: Node?, by field: String, _ edit: JSONTextEdit) -> String? {
+        guard let domain = scale?["domain"]?.elements, let range = scale?["range"]?.elements, !range.isEmpty else { return nil }
+        let conditions = domain.enumerated().compactMap { index, category -> String? in
+            guard let ends = ends(range[index % range.count].string),
+                  let value = JSONTextEdit.fragment([("value", gradient(ends.top, ends.bottom))]) else { return nil }
+            return "{\"test\": {\"field\": \(field), \"equal\": \(edit.text(category.range))}, \(value)}"
+        }
+        return conditions.isEmpty ? nil : "{\"condition\": [\(conditions.joined(separator: ", "))], \"value\": \"transparent\"}"
     }
 
     /// Bars that share a place and differ in colour lie on each other. Those of a group stand side by side, without

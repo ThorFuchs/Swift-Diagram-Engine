@@ -285,6 +285,18 @@ struct StandardEnginesTests {
         }
     }
 
+    /// Vega-Lite rounds bars by clipping them, which would cut off the drawn outline.
+    @Test func drawnBarsAreNotClipped() async throws {
+        let projector = try Projector.bundled(), language = DiagramLanguage.vegaLite
+        let raw = DiagramRequest(language: language, source: try #require(Self.samples[language]))
+        func isClipped(_ theme: [String: String]) async throws -> Bool {
+            let svg = try await registry.render(try projector.themedRequest(raw, theme: theme)).svg
+            return try #require(svg).contains("clip-path=")
+        }
+        #expect(try await isClipped(["theme": "editorial"]))
+        #expect(try await !isClipped(["theme": "editorial", "look": "notebook"]))
+    }
+
     #if os(macOS)
     /// The notebook look of Observable Plot is set by hand, in the PDF as well.
     @Test func filledPlotsKeepTheHandwriting() async throws {
