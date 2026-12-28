@@ -58,6 +58,8 @@ struct NotebookLookTests {
         if engine == "vega-lite" {
             // The line in the colour of the background would hide the drawn outline.
             #expect(normal.request.source.contains("\"strokeWidth\"") && !notebook.request.source.contains("\"strokeWidth\""))
+            // Vega-Lite rounds bars by clipping them, which would cut off that outline.
+            #expect(normal.request.source.contains("cornerRadius") && !notebook.request.source.contains("cornerRadius"))
         }
         #expect(notebook.leftOut == normal.leftOut)
     }
