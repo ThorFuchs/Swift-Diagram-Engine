@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.1 — 2026-12-28
+
+- **Rings of Vega-Lite show all their parts on Apple platforms.** Parts named in the legend could be missing from the PDF
+  and from images made of it, or have their light gradient on a part of their area only. Core Graphics drops the
+  transparency of shapes around the origin, so the white that gave them their gradient covered them. Sectors now get
+  opaque gradients. In a source of your own whose colour scale doesn't list `domain` and `range`, they stay plain.
+
 ## 0.14.0 — 2026-12-28
 
 - **Points in words are drawn natively.** Twelve new types of Swift-Diagram-Catalog 1.5 show lists and hierarchies the way
