@@ -40,7 +40,7 @@ ranked by value (parameters.order), ties in declared order. The zero rule is the
     "type": "value",
     "scale": false,
     "name": {{ context.unit | to_json }},
-    "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "nameTextStyle": {"align": "left", "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
     "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
     "splitLine": {"show": {{ parameters.grid }}, "lineStyle": {"color": {{ style.stroke | to_json }}}}
   },

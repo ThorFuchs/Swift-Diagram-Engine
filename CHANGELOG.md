@@ -8,6 +8,9 @@
   without the look draws as usual, and `Projection.leftOut` says so. The default stays `normal`, with the same drawings.
   `ProjectionError` has the new case `unknownLook`. Needs Swift-Mermaid 0.5, Swift-PlantUML, Swift-Vega-Lite and
   Swift-AntV 0.3, Swift-ECharts 0.4 and Swift-Plot 0.2.
+- **The unit above a column chart is whole in ECharts.** In `vertical-category-column`, `grouped-column` and
+  `stacked-absolute-column` it was centred on the axis, so the edge of the drawing cut off a long one. It now starts at the
+  axis, and stands below the legend where the two would meet. Without a legend, a chart leaves room for it at the top.
 
 ## 0.14.0 — 2026-12-28
 
