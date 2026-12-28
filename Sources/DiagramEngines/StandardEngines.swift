@@ -70,8 +70,9 @@ extension DiagramRegistry {
         #endif
         #if canImport(CompositionDiagrams)
         // Swift-Composition-Graphics is built on DiagramKit and brings its own engines.
-        // The document style of a request chooses between the rounded and the classic look.
-        registrations += CompositionLookEngine.registrations()
+        // The document style of a request chooses between the rounded and the classic look. They come in below,
+        // because they get the other engines for the diagrams that a composition brings along.
+        let composition = registrations.count
         #endif
         #if canImport(TemporalDiagrams)
         // Swift-Temporal-Graphics is built on DiagramKit and brings its own engine.
@@ -100,6 +101,9 @@ extension DiagramRegistry {
         #endif
         #if canImport(CoreText) && canImport(GraphGraphicsPDF)
         registrations.append(GraphGraphicsDiagramEngine.registration)
+        #endif
+        #if canImport(CompositionDiagrams)
+        registrations.insert(contentsOf: CompositionLookEngine.registrations(nested: registrations), at: composition)
         #endif
         return registrations
     }

@@ -1,0 +1,38 @@
+{%- comment -%}
+composition/editorial/composition.message-figure → Swift-Composition-Graphics.
+The words stand beside one diagram and below several, unless another arrangement is given. The diagrams come as complete
+requests in the member `diagrams`; the engine draws them first (`NestedDiagrams`).
+The graphic is as high as its content; the height of the frame is no limit.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "figure": {
+    "message": {{ context.message | to_json }},
+    {%- if context.title %}
+    "title": {{ context.title | to_json }},
+    {%- endif %}
+    {%- if context.source %}
+    "source": {{ context.source | to_json }},
+    {%- endif %}
+    "layout": {"emphasis": {{ parameters.emphasis | to_json }}{% if parameters.arrangement %}, "prefer": {{ parameters.arrangement | to_json }}{% endif %}},
+    "items": [
+      {%- for row in data %}
+      {%- case row.part %}
+      {%- when "diagram" %}
+      {"kind": "diagram", "asset": "diagram-{{ forloop.index }}", "alt": {{ row.text | to_json }}
+        {%- if row.title %}, "title": {{ row.title | to_json }}{% endif %}}
+      {%- when "number" %}
+      {"kind": "number", "value": {{ row.value | to_json }}, "text": {{ row.text | to_json }}}
+      {%- when "point" %}
+      {"kind": "point", "text": {{ row.text | to_json }}
+        {%- if row.title %}, "title": {{ row.title | to_json }}{% endif %}}
+      {%- when "quote" %}
+      {"kind": "quote", "text": {{ row.text | to_json }}
+        {%- if row.speaker %}, "by": {{ row.speaker | to_json }}{% endif %}}
+      {%- endcase %}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16},
+  "diagrams": {{ diagrams | to_json }}
+}

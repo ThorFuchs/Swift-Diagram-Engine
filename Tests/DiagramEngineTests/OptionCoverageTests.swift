@@ -71,6 +71,8 @@ private let shared = Result { try Projector.bundled() }
             }
             // The list says which regions have to be there. It is checked and has nothing to draw.
             if finding.type == "fields/tile-map/tile-grid-map", finding.path == "context/regions" { continue }
+            // They belong to the contract of the diagram in the figure, and its own projection checks them.
+            if finding.type == "composition/editorial/composition.message-figure", finding.path == "data/*/diagram/parameters" { continue }
             let specimen = try #require(projector.catalog.specimens(for: ProfileSelector(finding.type)!).first)
             let recorded = index.missing(specimen, engine: finding.engine).contains { entry in
                 let option = entry.option.split(separator: "=")[0]
