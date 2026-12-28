@@ -23,8 +23,8 @@
 - **A data table no longer goes missing.** Where a chart had no room for it, the chart was drawn without it, and nobody
   was told. A chart whose document or request names no size now becomes as large as its table needs. In a chosen size
   that has no room, rendering throws `DiagramError.invalidOptions`, which names a size that has.
-- Swift-Chart-Graphics from 0.8.1. Long names break at syllables, names beside a chart take up to four lines where there is
-  room, and a bar with a break in its axis has its number once beside a data table.
+- Swift-Diagram-Catalog from 1.7.0 and Swift-Chart-Graphics from 0.9.0. Long names break at syllables, names beside a chart
+  take up to four lines where there is room, and a bar with a break in its axis has its number once beside a data table.
 - **Updates on a Mac**: the repository held `Docs/Architecture.md` and `docs/architecture.md`. A Mac volume keeps only
   one of the two, so SwiftPM took the checkout for changed and could refuse to move to another version. The second file
   is now `docs/catalog-architecture.md`. Leaving one of the versions 0.4.0 to 0.13.0 can still need `swift package reset` once.
