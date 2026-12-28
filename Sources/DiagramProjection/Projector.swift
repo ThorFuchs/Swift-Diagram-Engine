@@ -23,6 +23,9 @@ public struct ProjectionInput: Sendable {
     public var dataTable: DiagramDataTable<JSONValue>?
     /// The member that stands for several small ones.
     public var others: DiagramOthers<JSONValue>?
+    /// The style of the text around the diagram. What it sets takes the place of the theme's font, colours and shapes,
+    /// in the recipe as well as in the request; ``theme`` fills in the rest.
+    public var documentStyle: DiagramStyle?
 
     public init(selector: ProfileSelector, data: JSONValue, context: JSONValue? = nil,
                 parameters: JSONValue? = nil, theme: [String: String] = [:],
@@ -207,7 +210,9 @@ public struct Projector: Sendable {
         try checkAdditions(input, specimen: specimen, engine: engineID)
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
-        let themed = try roles(theme: input.theme), style = themed.drawn(in: language)
+        var themed = try roles(theme: input.theme)
+        if let own = input.documentStyle { themed = themed.taking(own) }
+        let style = themed.drawn(in: language)
         if themed.look != style.look {
             let others = engines(for: input.selector).filter { id in
                 catalog.engines.first { $0.id == id }?.language.map(ThemedSource.drawsNotebook) ?? false
@@ -236,7 +241,8 @@ public struct Projector: Sendable {
         var source = try await Self.render(recipe.template, context: context)
         // Calendars and native charts draw their own themes; they take the document's by name.
         source = ThemedSource.namedThemeSource(source, language: language, roles: style, themeName: input.theme["theme"]) ?? source
-        source = MarkShaping.source(source, language: language, roles: style) ?? source
+        // The engine gives marks the shape of a document style, together with its gradients and patterns.
+        if input.documentStyle == nil { source = MarkShaping.source(source, language: language, roles: style) ?? source }
         var size = parameters["width"]?.numberValue.flatMap { width in
             parameters["height"]?.numberValue.map { DiagramSize(width: width, height: $0) }
         }
@@ -248,9 +254,10 @@ public struct Projector: Sendable {
             // style and keeps the default appearance, as a raw request does.
             request = DiagramRequest(language: language, source: source, chartSize: size)
         } else {
+            var own = language == ThemedSource.graph ? DiagramStyle(roles: style).borderlessNodes(style) : DiagramStyle(roles: style)
+            if let given = input.documentStyle { own = given.completed(by: own, roles: style) }
             request = DiagramRequest(language: language, source: source,
-                                     appearance: style.isDark ? .dark : .light, chartSize: size,
-                                     style: language == ThemedSource.graph ? DiagramStyle(roles: style).borderlessNodes(style) : DiagramStyle(roles: style))
+                                     appearance: style.isDark ? .dark : .light, chartSize: size, style: own)
         }
         let unknownIcons = engineID == IconNames.engine ? try IconNames.bundled().unknown(in: input.data) : []
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,

@@ -263,12 +263,7 @@ extension Projector {
                                                for: specimen)
         violations += semantics.violations.map(SelectionFinding.init)
         missing += semantics.missingInformation.map(SelectionFinding.init)
-        let routes = recipes.engines(for: specimen.id).map { engine in
-            let language = catalog.engines.first { $0.id == engine }?.language
-            return SelectionRoute(engine: engine, language: language,
-                                  rendering: language.map(support.rendering(of:))
-                                      ?? .sourceOnly(reason: "the catalogue engine \(engine) has no language"))
-        }
+        let routes = recipes.engines(for: specimen.id).map { route(to: $0, support: support) }
         let suitability: SelectionCandidate.Suitability =
             !violations.isEmpty ? .unsuitable : !missing.isEmpty ? .needsInformation : .suitable
         return SelectionCandidate(
@@ -276,6 +271,13 @@ extension Projector {
             purpose: specimen.semantics.purpose, recommendWhen: specimen.semantics.recommendWhen,
             avoidWhen: specimen.semantics.avoidWhen, suitability: suitability, coverage: semantics.coverage,
             violations: violations, missing: missing, routes: routes)
+    }
+
+    package func route(to engine: String, support: RenderSupport) -> SelectionRoute {
+        let language = catalog.engines.first { $0.id == engine }?.language
+        return SelectionRoute(engine: engine, language: language,
+                              rendering: language.map(support.rendering(of:))
+                                  ?? .sourceOnly(reason: "the catalogue engine \(engine) has no language"))
     }
 
     /// Renames each bound field of every data row to its role. Fields that

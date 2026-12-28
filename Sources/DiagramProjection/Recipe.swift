@@ -79,6 +79,19 @@ public struct RecipeBook: Sendable {
         })
     }
 
+    /// A number that changes with any bundled recipe, for versions that belong to a cache key.
+    package static let bundledRevision: UInt64 = {
+        guard let folder = Bundle.module.url(forResource: "Recipes", withExtension: nil, subdirectory: "Resources")
+            ?? Bundle.module.url(forResource: "Recipes", withExtension: nil),
+              let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) else { return 0 }
+        var hash = StableHash()
+        for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
+            hash.add(Data(file.lastPathComponent.utf8))
+            if let data = try? Data(contentsOf: file) { hash.add(data) }
+        }
+        return hash.value
+    }()
+
     public mutating func add(_ recipe: Recipe) {
         if self.recipe(specimen: recipe.specimen, engine: recipe.engine) != nil {
             recipes.removeAll { $0.specimen == recipe.specimen && $0.engine == recipe.engine }

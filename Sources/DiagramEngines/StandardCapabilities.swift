@@ -110,6 +110,14 @@ extension DiagramRegistry {
                               "The owner of a step and the address of a network have one line, which doesn't break.",
                               "The drawing is as large as its content; the request's chart size is not used.",
                               "A font the system doesn't have is replaced by the system font."]),
+            BackendCapability(
+                language: .diagram, displayName: "Diagram document", package: "Swift-Diagram-Engine", platforms: apple,
+                outputs: [.pdf, .svg], supportsDarkAppearance: true, sourceFormat: .json,
+                limitations: ["Drawn by the other backends of the platform; a type that none of them draws is reported as such.",
+                              "No SVG where only Swift Charts draws the document, as with arrows, a data table or a break in the axis.",
+                              "A theme or profile in the document wins over the request's style and appearance.",
+                              "The size is the document's; the request's chart size is not used.",
+                              "Documents up to 1 MiB."]),
         ]
     }
 }

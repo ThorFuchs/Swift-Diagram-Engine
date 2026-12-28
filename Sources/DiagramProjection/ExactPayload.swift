@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import DiagramCatalog
+import Diagrams
 import Foundation
 import JSON
 
@@ -92,6 +93,8 @@ public struct ExactProjectionInput: Sendable {
     public var dataTable: DiagramDataTable<JSON>?
     /// The member that stands for several small ones.
     public var others: DiagramOthers<JSON>?
+    /// The style of the text around the diagram; see ``ProjectionInput/documentStyle``.
+    public var documentStyle: DiagramStyle?
 
     public init(selector: ProfileSelector, data: JSON, context: JSON? = nil, parameters: JSON? = nil,
                 theme: [String: String] = [:], precision: PrecisionPolicy = .exact,
@@ -177,24 +180,26 @@ extension Projector {
     /// projected.
     public func project(_ input: ExactProjectionInput, engine: String) async throws -> Projection {
         var issues: [PrecisionIssue] = []
-        func lowered(_ value: JSON?, _ root: String) -> JSONValue? {
+        func lower(_ value: JSON?, _ root: String) -> JSONValue? {
             guard let value else { return nil }
             let (result, found) = ExactPayload.lower(value, at: root)
             issues += found
             return result
         }
-        let data = lowered(input.data, "data") ?? .null
-        let context = lowered(input.context, "context")
-        let parameters = lowered(input.parameters, "parameters")
-        let annotations = input.annotations.enumerated().compactMap { lowered($1, "annotations[\($0)]") }
-        let valueBreak = lowered(input.valueBreak, "presentation.valueBreak")
-        let dataTable = input.dataTable?.map { lowered($0, $1) ?? .null }
-        let others = input.others?.map { lowered($0, $1) ?? .null }
+        let data = lower(input.data, "data") ?? .null
+        let context = lower(input.context, "context")
+        let parameters = lower(input.parameters, "parameters")
+        let annotations = input.annotations.enumerated().compactMap { lower($1, "annotations[\($0)]") }
+        let valueBreak = lower(input.valueBreak, "presentation.valueBreak")
+        let dataTable = input.dataTable?.map { lower($0, $1) ?? .null }
+        let others = input.others?.map { lower($0, $1) ?? .null }
         let blocking = issues.filter(input.precision.blocks)
         guard blocking.isEmpty else { throw ExactPayloadError(issues: blocking) }
-        return try await project(ProjectionInput(selector: input.selector, data: data, context: context,
-                                                 parameters: parameters, theme: input.theme,
-                                                 qualifications: input.qualifications, annotations: annotations,
-                                                 valueBreak: valueBreak, dataTable: dataTable, others: others), engine: engine)
+        var lowered = ProjectionInput(selector: input.selector, data: data, context: context,
+                                      parameters: parameters, theme: input.theme,
+                                      qualifications: input.qualifications, annotations: annotations,
+                                      valueBreak: valueBreak, dataTable: dataTable, others: others)
+        lowered.documentStyle = input.documentStyle
+        return try await project(lowered, engine: engine)
     }
 }

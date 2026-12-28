@@ -42,7 +42,8 @@ import MapDiagrams
 extension DiagramRegistry {
     /// The registrations of every engine this build links, in a stable order:
     /// Mermaid, PlantUML, Graphviz, Vega-Lite, ECharts, AntV G2, Observable Plot, widget markup,
-    /// composition requests, temporal graphics, colour specimens, typography specimens and maps.
+    /// composition requests, temporal graphics, colour specimens, typography specimens, maps, native charts, native
+    /// graphs and, drawn by all of these, diagram documents.
     public nonisolated static var standardRegistrations: [Registration] {
         var registrations: [Registration] = []
         #if canImport(Mermaid)
@@ -105,6 +106,8 @@ extension DiagramRegistry {
         #if canImport(CompositionDiagrams)
         registrations.insert(contentsOf: CompositionLookEngine.registrations(nested: registrations), at: composition)
         #endif
+        // Diagram documents name no engine. They are drawn by those above, so without any there is nothing to register.
+        if !registrations.isEmpty { registrations.append(DiagramDocumentEngine.registration(engines: registrations)) }
         return registrations
     }
 

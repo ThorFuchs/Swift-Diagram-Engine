@@ -78,6 +78,10 @@ jobs:
           CLI=$(swift build -c release --show-bin-path)/diagram-engine
           $CLI capabilities | tee evidence-out/capabilities-macos.txt
           printf 'flowchart LR\n  A --> B\n' > /tmp/flow.mmd
+          $CLI document keyed-measures/bar/grouped-column > /tmp/sales.diagram.json
+          $CLI render /tmp/sales.diagram.json --format svg --embed-source --output evidence-out/cli-document.svg
+          $CLI source evidence-out/cli-document.svg | cmp - /tmp/sales.diagram.json
+          $CLI render /tmp/sales.diagram.json --appearance dark --format png --output evidence-out/cli-document-dark.png
           $CLI render /tmp/flow.mmd --format svg --output evidence-out/cli-flow.svg
           $CLI project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight --output evidence-out/cli-grouped-column.pdf
           $CLI project keyed-measures/bar/grouped-column --engine chart-graphics --theme midnight --output evidence-out/cli-native-chart.pdf

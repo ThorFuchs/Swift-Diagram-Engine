@@ -43,8 +43,10 @@ extension Projector {
             let engine = engines[choice]
             result.leftOut += placed(undrawn[choice])
             let (sized, height) = Self.sized(diagram.parameters, schema: own.parameters.schema, width: width)
-            let projection = try await project(ProjectionInput(selector: own.selector, data: diagram.data, context: diagram.context, parameters: sized,
-                                                            theme: input.theme, qualifications: input.qualifications), engine: engine)
+            var placedInput = ProjectionInput(selector: own.selector, data: diagram.data, context: diagram.context, parameters: sized,
+                                              theme: input.theme, qualifications: input.qualifications)
+            placedInput.documentStyle = input.documentStyle
+            let projection = try await project(placedInput, engine: engine)
             // The figure's own check has the missing facts of its diagrams already.
             result.openQuestions += projection.openQuestions.filter { $0.kind == .unknownIcon }.map {
                 var question = $0

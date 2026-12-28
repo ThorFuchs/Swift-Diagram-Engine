@@ -15,7 +15,7 @@ import Foundation
 ///     diagram-engine render - --language mermaid < flow.mmd > flow.pdf
 ///     diagram-engine project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight
 ///     diagram-engine document keyed-measures/bar/grouped-column > sales.json
-///     diagram-engine project sales.json --engine vega-lite --output sales.pdf
+///     diagram-engine project sales.json --output sales.pdf
 ///     diagram-engine select --data sales.json --context context.json --additive yes
 ///
 /// Exit status: 0 drawn (or selected), 1 invalid input, 2 usage, 3 backend
@@ -26,14 +26,15 @@ struct DiagramEngineCLI {
         usage: diagram-engine capabilities
                diagram-engine render <file|-> [--language <id>] [--appearance light|dark]
                                      [--look normal|notebook]
-                                     [--format pdf|svg|png] [--output <file>]
+                                     [--format pdf|svg|png] [--embed-source] [--output <file>]
+               diagram-engine source <drawing.svg|-> [--output <file>]
                diagram-engine project <model/family/profile> --engine <id> [--data <file>]
                                      [--context <file>] [--parameters <file>] [--theme <name>]
                              [--profile diagram-rounded-v1|diagram-v1] [--look normal|notebook]
                                      [--additive yes|no] [--allow-rounding <path,...>]
                                      [--source-only] [--format pdf|svg|png] [--output <file>]
-               diagram-engine project <document.json|-> --engine <id>
-                                     [--source-only] [--format pdf|svg|png] [--output <file>]
+               diagram-engine project <document.json|-> [--engine <id>]
+                                     [--source-only] [--format pdf|svg|png] [--embed-source] [--output <file>]
                diagram-engine document <model/family/profile> [--theme <name>] [--profile <name>]
                                      [--look normal|notebook] [--output <file>]
                diagram-engine select --data <file> [--context <file>] [--additive yes|no]
@@ -51,6 +52,7 @@ struct DiagramEngineCLI {
             case "render": try await render(Options(arguments))
             case "project": try await project(Options(arguments))
             case "document": try document(Options(arguments))
+            case "source": try source(Options(arguments))
             case "select": try select(Options(arguments))
             case "-h", "--help", "help": print(usage)
             default: fail(usage, status: 2)
@@ -76,6 +78,8 @@ struct DiagramEngineCLI {
             fail("\(specimen) takes no \(addition)", status: 1)
         } catch ProjectionError.additionNotDrawn(let addition, let engine, let engines) {
             fail("\(engine) can't draw \(addition)" + (engines.isEmpty ? "" : "\n  fix: use --engine \(engines.joined(separator: " or "))"), status: 1)
+        } catch let error as NoRendererError {
+            fail("\(error)\n  fix: --engine <id> --source-only writes the source of one of them", status: 3)
         } catch let error as UsageError {
             fail("\(error.message)\n\(usage)", status: 2)
         } catch {
@@ -122,7 +126,7 @@ struct DiagramEngineCLI {
                 FileHandle.standardError.write(Data("left out: \(language) has no notebook look\n".utf8))
             }
         }
-        try write(try await runtime.render(request), options: options)
+        try write(try await runtime.render(request), of: request, options: options)
     }
 
     @MainActor
@@ -130,7 +134,6 @@ struct DiagramEngineCLI {
         guard let text = options.positional.first else {
             throw UsageError("project needs a model/family/profile selector or a document")
         }
-        guard let engine = options["engine"] else { throw UsageError("project needs --engine") }
         _ = try options.look()
         let projector = try Projector.bundled()
         if text == "-" || text.hasSuffix(".json") {
@@ -139,13 +142,22 @@ struct DiagramEngineCLI {
             guard extra.isEmpty else {
                 throw UsageError("a document already contains \(extra.map { "--\($0)" }.joined(separator: ", "))")
             }
-            let resolved = try projector.resolve(projector.prepare(DiagramDocument(parsing: readText(text))).document)
+            let text = try readText(text)
+            let document = try DiagramDocument(parsing: text), drawn = DiagramRequest(language: .diagram, source: text)
+            guard let engine = options["engine"] else {
+                let projection = try await projector.project(document, for: RenderSupport(runtime: .standard()))
+                FileHandle.standardError.write(Data("engine: \(projection.engine)\n".utf8))
+                try await deliver(projection, of: drawn, options: options)
+                return
+            }
+            let resolved = try projector.resolve(projector.prepare(document).document)
             for finding in resolved.unused {
                 FileHandle.standardError.write(Data("unused: \(finding.path): \(finding.message)\n".utf8))
             }
-            try await deliver(try await projector.project(resolved.input, engine: engine), options: options)
+            try await deliver(try await projector.project(resolved.input, engine: engine), of: drawn, options: options)
             return
         }
+        guard let engine = options["engine"] else { throw UsageError("project needs --engine") }
         guard let selector = ProfileSelector(text) else {
             throw UsageError("project needs a model/family/profile selector or a document")
         }
@@ -177,7 +189,7 @@ struct DiagramEngineCLI {
 
     /// Writes the native source or the drawing, and says what is still open.
     @MainActor
-    static func deliver(_ projection: Projection, options: Options) async throws {
+    static func deliver(_ projection: Projection, of drawn: DiagramRequest? = nil, options: Options) async throws {
         for question in projection.openQuestions {
             FileHandle.standardError.write(Data("open: \(question.path): \(question.message)\n  \(question.suggestion)\n".utf8))
         }
@@ -191,7 +203,15 @@ struct DiagramEngineCLI {
             try emit(Data(projection.request.source.utf8), to: options["output"])
             return
         }
-        try write(try await DiagramRuntime.standard().render(projection.request), options: options)
+        try write(try await DiagramRuntime.standard().render(projection.request), of: drawn ?? projection.request, options: options)
+    }
+
+    /// The source in an SVG that was drawn with `--embed-source`.
+    static func source(_ options: Options) throws {
+        guard let path = options.positional.first else { throw UsageError("source needs an SVG file or -") }
+        guard let found = EmbeddedSource(svg: try readText(path)) else { fail("\(path) holds no source of a diagram", status: 1) }
+        FileHandle.standardError.write(Data("language: \(found.language)\n".utf8))
+        try emit(Data(found.source.utf8), to: options["output"])
     }
 
     /// The example of a diagram type as a document, to start from.
@@ -246,14 +266,15 @@ struct DiagramEngineCLI {
 
     // MARK: - Output
 
-    static func write(_ artwork: DiagramArtwork, options: Options) throws {
+    static func write(_ artwork: DiagramArtwork, of request: DiagramRequest, options: Options) throws {
         let format = options["format"] ?? options["output"].map { URL(fileURLWithPath: $0).pathExtension } ?? "pdf"
-        let data: Data
+        let data: Data, embeds = options.flags.contains("embed-source")
+        if embeds, format != "svg" { throw UsageError("--embed-source needs --format svg") }
         switch format {
         case "pdf": data = artwork.pdf
         case "svg":
             guard let svg = artwork.svg else { throw UsageError("this backend makes no SVG") }
-            data = Data(svg.utf8)
+            data = Data((embeds ? try EmbeddedSource(request).embedding(in: svg) : svg).utf8)
         case "png":
             #if canImport(CoreGraphics)
             data = try artwork.png()
@@ -296,7 +317,7 @@ struct Options {
     var values: [String: String] = [:]
     var flags: Set<String> = []
     var positional: [String] = []
-    static let flagNames: Set<String> = ["source-only"]
+    static let flagNames: Set<String> = ["source-only", "embed-source"]
 
     init(_ arguments: [String]) throws {
         var rest = arguments[...]

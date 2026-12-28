@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **Diagram documents are a language of their own, `diagram`.** `DiagramRuntime.standard()` draws a `DiagramDocument` like a
+  Mermaid source, so a Markdown block with the word `diagram` can hold the JSON. It computes `prepare`, chooses an engine that
+  draws all of the document here, SVG before PDF alone, and takes the request's style and appearance unless the document
+  names a theme or profile. A mistake names its place in the document, such as `source.columns.region.order`. New are
+  `DiagramDocumentEngine`, `Projector.project(_:for:appearance:style:)`, `NoRendererError` and
+  `ProjectionInput.documentStyle`. On the command line `project <document>` no longer needs `--engine`.
+  `DiagramEngines` now links `DiagramPreparation` and what it needs. Lists of `standardRegistrations` have one more entry.
+- **An SVG can carry the source of its diagram**, in SVG's element `metadata` with a namespace of its own. Every viewer shows the
+  drawing, and `EmbeddedSource(svg:)` gives an editor the source back, unchanged. `DiagramArtwork.svg(embedding:)` adds it, and
+  `EmbeddedSource.markdownBlock(_:)` makes the SVG a block of raw HTML for Markdown. It is never added unasked, because
+  the source holds all data, also what the drawing doesn't show. On the command line: `--embed-source` and `diagram-engine source`.
+
 ## 0.15.0 — 2026-12-28
 
 - **Design tokens come from Swift-Style-Engine 2.0**, the new name of Swift-Styles. Imports and drawings stay the same. If

@@ -131,6 +131,9 @@ let package = Package(
             name: "DiagramEngines",
             dependencies: nativeGraphics + [
                 "Diagrams", "DiagramRuntime",
+                // Diagram documents, the language `diagram`: computed, projected and then drawn by the other engines.
+                "DiagramPreparation", "DiagramProjection", "DiagramCatalog",
+                .product(name: "JSON", package: "Swift-JSON"),
                 // The tiles of patterns.
                 .product(name: "ColorKit", package: "Swift-Color"),
                 .product(name: "Paint", package: "Swift-Color"),
