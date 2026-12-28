@@ -14,6 +14,8 @@ import Liquid
 /// - `parameters`: the parameters with the schema's defaults filled in.
 /// - `annotations`, `valueBreak` and `dataTable`: only where the document asks for them. The projector gives them to no
 ///   recipe of an engine that can't draw them.
+/// - `others`: only where a member stands for several small ones, its `role`, `label` and `entries`. It comes last, and
+///   `style.palette` then has its grey at its place, if the type colours that role.
 /// - `style`: the resolved style roles (see ``StyleRoles``), and made from them
 ///   `gridColor`, a faint line colour, and `fontStack`, the family with generic
 ///   fallbacks as a CSS list.
@@ -102,7 +104,8 @@ extension Recipe {
             {"selector": "\(specimen.selector)", "data": {{ data | to_json }}, "context": {{ context | to_json }}, \
             "parameters": {{ parameters | to_json }}{% if annotations %}, "annotations": {{ annotations | to_json }}{% endif %}\
             {% if valueBreak %}, "valueBreak": {{ valueBreak | to_json }}{% endif %}\
-            {% if dataTable %}, "dataTable": {{ dataTable | to_json }}{% endif %}}
+            {% if dataTable %}, "dataTable": {{ dataTable | to_json }}{% endif %}\
+            {% if others %}, "others": {{ others | to_json }}{% endif %}}
             """)
         isBundled = true
     }

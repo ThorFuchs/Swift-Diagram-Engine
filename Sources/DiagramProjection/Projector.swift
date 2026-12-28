@@ -20,12 +20,15 @@ public struct ProjectionInput: Sendable {
     /// The stretch of the value axis to leave out, as `{"from", "to"}` or `"auto"`.
     public var valueBreak: JSONValue?
     public var dataTable: DiagramDataTable<JSONValue>?
+    /// The member that stands for several small ones.
+    public var others: DiagramOthers<JSONValue>?
 
     public init(selector: ProfileSelector, data: JSONValue, context: JSONValue? = nil,
                 parameters: JSONValue? = nil, theme: [String: String] = [:],
                 qualifications: DataQualifications = DataQualifications(),
                 annotations: [JSONValue] = [], valueBreak: JSONValue? = nil,
-                dataTable: DiagramDataTable<JSONValue>? = nil) {
+                dataTable: DiagramDataTable<JSONValue>? = nil,
+                others: DiagramOthers<JSONValue>? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
@@ -35,6 +38,7 @@ public struct ProjectionInput: Sendable {
         self.annotations = annotations
         self.valueBreak = valueBreak
         self.dataTable = dataTable
+        self.others = others
     }
 }
 
@@ -57,6 +61,9 @@ public struct Projection: Sendable {
     /// Members of the payload that change only the look and that this engine doesn't draw. The drawing is right
     /// without them; a client can name them.
     public var leftOut: [OptionFinding]
+    /// The entries behind a gathered member, where the input asks for a note and this engine doesn't draw it.
+    /// A client writes it next to the drawing.
+    public var othersNote: String?
 }
 
 public enum ProjectionError: Error, Equatable, Sendable {
@@ -68,7 +75,7 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case noRecipe(specimen: String, engine: String)
     case engineHasNoLanguage(String)
     /// The diagram type takes no such addition: `change` for arrows, `valueLine`, `valueBreak`,
-    /// `dataTable` or `dataTableTotal`.
+    /// `dataTable`, `dataTableTotal`, or `others` for this role.
     case additionNotAccepted(String, specimen: String)
     /// The type takes it, but this engine can't draw it. It is never left out silently; `engines` can.
     case additionNotDrawn(String, engine: String, engines: [String])
@@ -179,15 +186,21 @@ public struct Projector: Sendable {
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
         let style = try roles(theme: input.theme)
+        var recipeStyle = style
+        if let others = input.others, others.role == specimen.parameters.others.first?.role {
+            let order = specimen.input.roles.first { $0.name == others.role }?.order ?? "\(others.role)Order"
+            recipeStyle.palette = others.palette(style, data: input.data, context: input.context, order: order)
+        }
         var entries: [LiquidObject.Entry] = [
             .init("data", try Self.liquid(input.data)),
             .init("context", try Self.liquid(input.context ?? .object([:]))),
             .init("parameters", try Self.liquid(parameters)),
-            .init("style", try Self.liquid(style.recipeValue())),
+            .init("style", try Self.liquid(recipeStyle.recipeValue())),
         ]
         if !input.annotations.isEmpty { entries.append(.init("annotations", try Self.liquid(.array(input.annotations)))) }
         if let valueBreak = input.valueBreak { entries.append(.init("valueBreak", try Self.liquid(valueBreak))) }
         if let dataTable = input.dataTable { entries.append(.init("dataTable", try Self.liquid(dataTable.payload))) }
+        if let others = input.others { entries.append(.init("others", try Self.liquid(others.payload))) }
         let context = LiquidObject(entries)
         var source: String
         do {
@@ -218,7 +231,8 @@ public struct Projector: Sendable {
         }
         return Projection(request: request, specimen: specimen.id, engine: engineID, style: style, parameters: parameters,
                           defaultedParameters: defaulted, coverage: semantics.coverage,
-                          openQuestions: semantics.missingInformation, leftOut: undrawn)
+                          openQuestions: semantics.missingInformation, leftOut: undrawn,
+                          othersNote: engineID == "chart-graphics" ? nil : input.others?.text)
     }
 
     /// An engine that would ignore an addition doesn't get it. A chart without its break
@@ -238,6 +252,9 @@ public struct Projector: Sendable {
                 kind: isKnown ? .notAdditive : .additivityUnconfirmed, severity: .violation, path: "qualifications.additive",
                 message: isKnown ? "The values are declared not to be additive, so their total means nothing." : "Nobody has confirmed that the values can be added up, so the table can't show a total.",
                 suggestion: isKnown ? "Leave the total out." : "Set additive to true if they can be added up, or leave the total out.")])
+        }
+        if let others = input.others, !specimen.parameters.others.contains(where: { $0.role == others.role }) {
+            throw ProjectionError.additionNotAccepted("others", specimen: specimen.id)
         }
         for (name, engines) in wanted where !engines.contains(engine) {
             throw ProjectionError.additionNotDrawn(name, engine: engine, engines: engines.filter { recipes.recipe(specimen: specimen.id, engine: $0) != nil })
