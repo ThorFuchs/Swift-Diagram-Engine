@@ -44,8 +44,8 @@ A document takes `"look": "notebook"` in its `style`, and the command line `--lo
 - The colours are those of the theme. There are no gradients, because only plain colours are hatched. In Vega-Lite and
   ECharts, marks that touch have their drawn outlines instead of a gap.
 - Mermaid, Vega-Lite and ECharts take a `fontFamily` that you set in the style instead of the handwriting.
-- Heat maps, maps and contours keep plain areas, and so do very light colours. A drawing with any light text keeps
-  them too, wherever the text stands. So most drawings in a dark theme have wavering lines without hatching.
+- Drawings with many fill colours or detailed outlines, such as heat maps, large maps and dense contours, keep plain
+  areas, and so do very light colours. A drawing with any light text keeps them too, wherever the text stands. So most drawings in a dark theme have wavering lines without hatching.
 
 ## The rules
 
