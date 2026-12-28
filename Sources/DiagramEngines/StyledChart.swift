@@ -24,8 +24,12 @@ struct StyledChart {
             source = CategoryColors.source(source, language: original.language, palette: style.palette, replacing: fills.standIns) ?? source
         }
         let marks = style.marks
+        // The notebook look hatches plain colours only, so a gradient would keep an area from it. In Vega-Lite and
+        // ECharts a gap is a line in the colour of the background, in place of the drawn outline.
+        let isNotebook = style.look == .notebook
+        let hasOutline = isNotebook && [.vegaLite, .echarts].contains(original.language)
         source = MarkShaping.source(source, language: original.language, shape: MarkShape(
-            radius: marks.radius ?? 0, gap: marks.gap ?? 0, lift: marks.lift ?? 0,
+            radius: marks.radius ?? 0, gap: hasOutline ? 0 : marks.gap ?? 0, lift: isNotebook ? 0 : marks.lift ?? 0,
             palette: (fills?.style ?? style).palette.map(\.hex), background: style.paper(for: original.appearance).hex,
             filled: Set(fills?.entries.map(\.standIn) ?? []))) ?? source
         isChanged = source != original.source

@@ -19,7 +19,7 @@ public final class PlotStyleEngine: DiagramEngine {
 
     /// A renderer with the font of the style, and with the handwriting in which Plot sets the notebook look.
     private nonisolated static func fonts(for request: DiagramRequest) -> VectorRenderer? {
-        StyleFonts.renderer(for: request.style, more: request.style?.look == .notebook ? ["Noteworthy"] : [])
+        StyleFonts.renderer(for: request.style, more: request.style?.notebookFonts ?? [])
     }
 
     private let engine: PlotDiagramEngine

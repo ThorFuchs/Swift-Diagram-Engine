@@ -33,8 +33,10 @@ public final class G2DiagramEngine: DiagramEngine {
 
     func options(for request: DiagramRequest) -> G2Options {
         let size = request.chartSize ?? Self.defaultChartSize
-        return G2Options(width: size.width, height: size.height,
-                         theme: request.appearance == .dark ? G2Theme.dark : G2Theme.light, idPrefix: request.idPrefix)
+        var options = G2Options(width: size.width, height: size.height,
+                                theme: request.appearance == .dark ? G2Theme.dark : G2Theme.light, idPrefix: request.idPrefix)
+        options.look = request.style?.look ?? .normal
+        return options
     }
 
     /// The specification with the document style as theme defaults, or the

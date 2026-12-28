@@ -24,6 +24,28 @@ and Swift-Composition-Graphics 0.10.
 In a diagram document, `style` takes the same two members. The command line has
 `--profile diagram-v1`, and a native chart takes `"profile"` in its source.
 
+## The notebook look
+
+A theme can also be drawn as in a notebook, with wavering lines, hatched areas and the
+system's handwriting font, Noteworthy. It goes with both profiles:
+
+```swift
+theme: ["theme": "editorial", "look": "notebook"]
+
+// Or for a request of your own, without a theme:
+var style = DiagramStyle()
+style.look = .notebook
+```
+
+A document takes `"look": "notebook"` in its `style`, and the command line `--look notebook`.
+
+- Mermaid, PlantUML, Vega-Lite, ECharts, AntV G2 and Observable Plot draw it. Every other
+  engine draws the theme with exact lines, and `Projection.leftOut` names the engines that can.
+- The colours are those of the theme. There are no gradients, because only plain colours are hatched. In Vega-Lite and
+  ECharts, marks that touch have their drawn outlines instead of a gap.
+- Mermaid, Vega-Lite and ECharts take a `fontFamily` that you set in the style instead of the handwriting.
+- Heat maps, maps, contours and areas under light text keep plain areas.
+
 ## The rules
 
 - What the source says itself wins: its own radius, border, colour or gradient.

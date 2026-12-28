@@ -14,6 +14,16 @@ extension DiagramStyle {
         fontSize.map { $0 / Self.pointsPerCSSPixel }
     }
 
+    /// Whether the style changes nothing but the look, so that an engine keeps its default theme.
+    var isEmptyApartFromLook: Bool {
+        var style = self
+        style.look = .normal
+        return style.isEmpty
+    }
+
+    /// The font in which the engines set the notebook look, for the PDF: VectorKit doesn't load it by itself.
+    var notebookFonts: [String] { look == .notebook ? ["Noteworthy"] : [] }
+
     /// The background the diagram is drawn on, for mixing tints: the style's,
     /// or white or black for the appearance.
     func paper(for appearance: DiagramAppearance) -> DiagramColor {
