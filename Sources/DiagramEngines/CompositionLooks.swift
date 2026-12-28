@@ -42,9 +42,7 @@ public final class CompositionLookEngine: DiagramEngine {
         options: CompositionDiagramOptions = CompositionDiagramOptions(), nested: [DiagramRegistry.Registration] = []) -> [DiagramRegistry.Registration] {
         let engines = CompositionDiagramEngine.registrations(options: options)
         let own = Set(engines.map(\.descriptor.language)), others = nested.filter { !own.contains($0.descriptor.language) }
-        // FNV-1a: short, and equal in every process.
-        let versions = others.map(\.descriptor.engineVersion).joined(separator: "\n").utf8.reduce(0xcbf2_9ce4_8422_2325 as UInt64) { ($0 ^ UInt64($1)) &* 0x100_0000_01b3 }
-        let suffix = others.isEmpty ? "" : "+engines." + String(versions, radix: 16)
+        let suffix = others.isEmpty ? "" : "+engines." + StableHash.text(of: others.map(\.descriptor.engineVersion))
         var rounded = options
         #if canImport(FontPackSans)
         if let light = try? WidgetThemeTokens.rounded(.light), let dark = try? WidgetThemeTokens.rounded(.dark) {

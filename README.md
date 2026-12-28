@@ -34,7 +34,7 @@ independent packages; Swift-DiagramKit stays the contract below them.
 | `Diagrams` | Re-exports Swift-DiagramKit: languages, requests, artwork, errors, `DiagramEngine`, `DiagramRegistry`. | DiagramKit |
 | `DiagramCatalog` | Taxonomy `model/family/profile`, 388 specimens with JSON Schemas, payload validation. | Diagrams, DesignTokens (Swift-Styles), DiagramProfiles (Swift-Diagram-Catalog) |
 | `DiagramProjection` | Validated payload + parameters + DTCG theme → a renderer's native source via a Liquid recipe. | Catalog, Color, Liquid |
-| `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms |
+| `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms; Preparation and Projection for the language `diagram` |
 | `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |
 | `DiagramViews` | `DiagramView`, a SwiftUI view on the runtime path. | Runtime, SwiftUI |
 | `diagram-engine` | CLI on the same runtime path. | everything |
@@ -50,6 +50,10 @@ import Diagrams
 import Foundation
 
 let runtime = DiagramRuntime.standard()
+
+// 0. A diagram document: JSON with data and view that names no engine. The fence `diagram` in Markdown.
+let document = try String(contentsOfFile: "sales.diagram.json", encoding: .utf8)
+let sales = try await runtime.render(DiagramRequest(language: .diagram, source: document))
 
 // 1. Raw source and language.
 let flow = DiagramRequest(language: .mermaid, source: "flowchart LR\n  A --> B")

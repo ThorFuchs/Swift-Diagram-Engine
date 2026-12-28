@@ -11,7 +11,7 @@ makes one, the size in points and the engine version.
 
 `Diagrams` contains no engine. Depend on it alone in a package that only routes
 diagrams, such as a Markdown parser. An app that draws them adds the
-`DiagramEngines` product, which registers the thirteen languages of this
+`DiagramEngines` product, which registers the languages of this
 package, and usually `DiagramRuntime`, which adds caching, shared work and
 cancellation.
 

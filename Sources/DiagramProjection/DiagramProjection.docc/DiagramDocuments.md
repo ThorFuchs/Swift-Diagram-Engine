@@ -50,6 +50,10 @@ func specification(of text: String, engine: String) async throws -> String {
 }
 ```
 
+In Markdown a document stands in a code block with the word `diagram`. `DiagramRuntime.standard()` of
+`DiagramEngines` draws that language and chooses the engine itself. A finished SVG can carry the document
+along, see `EmbeddedSource` in `Diagrams`.
+
 ## Compute before drawing
 
 A histogram needs counts, a ranking needs totals. `prepare` says how they come from

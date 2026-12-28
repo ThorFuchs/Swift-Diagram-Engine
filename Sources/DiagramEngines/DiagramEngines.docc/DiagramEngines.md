@@ -1,6 +1,6 @@
 # ``DiagramEngines``
 
-The bundled renderers, registered for thirteen languages.
+The bundled renderers, registered for sixteen languages.
 
 ## Overview
 
@@ -40,6 +40,10 @@ for capability in runtime.capabilities {
 | Map | `map` | Swift-Cartography |
 | Swift Charts | `swift-charts` | Swift-Chart-Graphics |
 | Tree | `graph` | Swift-Graph-Graphics |
+| Diagram document | `diagram` | the packages above |
+
+A diagram document is JSON with data and how to show it. It names no engine: ``DiagramDocumentEngine``
+computes it and lets one of the others draw it.
 
 The adapters here translate a request, its appearance and its document style
 into the renderer's own options. Parsing and layout belong to the renderer
@@ -61,3 +65,4 @@ that does not reach it here.
 - ``VegaLiteDiagramEngine``
 - ``EChartsDiagramEngine``
 - ``G2DiagramEngine``
+- ``DiagramDocumentEngine``

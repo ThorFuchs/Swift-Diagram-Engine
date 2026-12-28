@@ -30,6 +30,29 @@ Every row of the table names the rows of the original source behind it.
 A mistake is a `DiagramDocumentError` with its place in the document, such as
 `prepare.steps[0].pivot.measures[0].column`.
 
+## One call for a drawing
+
+A document names no engine. `project(_:for:appearance:style:)` computes it and chooses an
+engine that draws all of it on this device:
+
+```swift
+import DiagramPreparation
+import DiagramProjection
+import DiagramRuntime
+import Diagrams
+
+@MainActor
+func draw(_ text: String, with runtime: DiagramRuntime, style: DiagramStyle?) async throws -> DiagramArtwork {
+    let projector = try Projector.bundled()
+    let projection = try await projector.project(
+        DiagramDocument(parsing: text), for: RenderSupport(runtime: runtime), style: style)
+    return try await runtime.render(projection.request)
+}
+```
+
+`style` is that of the text around the diagram. A theme or profile in the document wins over it.
+With `DiagramEngines` the same is a language, `diagram`, and needs no projector.
+
 ## Numbers and missing values
 
 Sums are exact. A division that doesn't come out even is rounded to 15 significant
@@ -50,3 +73,7 @@ rows doesn't link Swift-Pivot.
 ### Results
 
 - ``PreparedDocument``
+
+### Errors
+
+- ``NoRendererError``

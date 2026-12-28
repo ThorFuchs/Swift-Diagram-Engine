@@ -212,6 +212,7 @@ enum Samples {
         "composition": #"{"schemaVersion": 1, "profile": "composition.scalar-card", "input": {"title": "Employees", "value": 1280}, "parameters": {}, "frame": {"width": 320, "height": 200, "unit": "pt", "padding": 12}}"#,
         "swift-charts": #"{"selector": "keyed-measures/bar/vertical-category-column", "data": [{"category": "North", "value": 12}, {"category": "South", "value": 18}], "context": {"unit": "items", "categoryOrder": ["North", "South"]}}"#,
         "graph": #"{"selector": "trees/mindmap/mindmap", "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}, {"node": "Tools", "parent": "Garden"}]}"#,
+        "diagram": #"{"version": 1, "source": {"columns": {"region": {"order": ["North", "South"]}, "sales": {"unit": "items"}}, "rows": [{"region": "North", "sales": 12.5}, {"region": "South", "sales": 18}]}, "projection": {"type": "keyed-measures/bar/vertical-category-column", "roles": {"category": "region", "value": "sales"}}}"#,
     ]
 }
 
