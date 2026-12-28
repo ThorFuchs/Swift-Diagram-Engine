@@ -1,23 +1,31 @@
 // SPDX-License-Identifier: Apache-2.0
-#if canImport(FoundationModels) && os(macOS)
+#if canImport(FoundationModels) && (os(macOS) || os(iOS))
 import Foundation
 import FoundationModels
+#if os(macOS)
 import Security
+#endif
 
 /// Apple's two foundation models, and which of them this app may use now.
 public enum AppleModel: String, CaseIterable, Identifiable, Hashable, Sendable {
     /// Apple's server model with a context of 32K tokens and reasoning. Needs a network connection, has a
     /// daily limit per person and an entitlement that Apple grants to a developer account.
     case privateCloudCompute
-    /// The model on this Mac: 4K or 8K tokens, offline, without a limit.
+    /// The model on the device: 4K or 8K tokens, offline, without a limit.
     case onDevice
+
+    #if os(iOS)
+    /// An app on iPhone and iPad can't read its own entitlements. Without Apple's, a prompt to Private
+    /// Cloud Compute ends the app, so only the model on the device is offered there.
+    public static let allCases: [AppleModel] = [.onDevice]
+    #endif
 
     public var id: Self { self }
 
     public var title: String {
         switch self {
         case .privateCloudCompute: "Private Cloud Compute"
-        case .onDevice: "On This Mac"
+        case .onDevice: Device.title
         }
     }
 
@@ -57,8 +65,12 @@ public enum AppleModel: String, CaseIterable, Identifiable, Hashable, Sendable {
     /// Whether this app is signed with Apple's entitlement. The framework reports
     /// the model as available without it and then stops the app at the first prompt.
     static let isEntitled: Bool = {
+        #if os(macOS)
         guard let task = SecTaskCreateFromSelf(nil) else { return false }
         return SecTaskCopyValueForEntitlement(task, entitlement as CFString, nil) as? Bool ?? false
+        #else
+        return false
+        #endif
     }()
 
     /// One instance for the app, because each checks in with the server.
@@ -70,7 +82,7 @@ public enum AppleModel: String, CaseIterable, Identifiable, Hashable, Sendable {
         }
         switch cloud.availability {
         case .available: break
-        case .unavailable(.deviceNotEligible): return .unavailable("This Mac doesn't support Apple Intelligence.")
+        case .unavailable(.deviceNotEligible): return .unavailable("\(Device.start) doesn't support Apple Intelligence.")
         case .unavailable(.systemNotReady): return .unavailable("Private Cloud Compute isn't ready yet. Try again later.")
         default: return .unavailable("Private Cloud Compute isn't available.")
         }
@@ -95,10 +107,10 @@ public enum AppleModel: String, CaseIterable, Identifiable, Hashable, Sendable {
     private static var deviceStatus: Status {
         switch SystemLanguageModel.default.availability {
         case .available: .ready
-        case .unavailable(.deviceNotEligible): .unavailable("This Mac doesn't support Apple Intelligence.")
-        case .unavailable(.appleIntelligenceNotEnabled): .unavailable("Apple Intelligence is turned off in System Settings.")
-        case .unavailable(.modelNotReady): .unavailable("The model on this Mac is still being prepared. Try again later.")
-        default: .unavailable("The model on this Mac isn't available.")
+        case .unavailable(.deviceNotEligible): .unavailable("\(Device.start) doesn't support Apple Intelligence.")
+        case .unavailable(.appleIntelligenceNotEnabled): .unavailable("Apple Intelligence is turned off in \(Device.settings).")
+        case .unavailable(.modelNotReady): .unavailable("The model on \(Device.this) is still being prepared. Try again later.")
+        default: .unavailable("The model on \(Device.this) isn't available.")
         }
     }
 }

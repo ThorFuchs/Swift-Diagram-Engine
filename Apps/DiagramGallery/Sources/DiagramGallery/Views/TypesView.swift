@@ -46,11 +46,13 @@ struct TypeList: View {
     let item: SidebarItem
     let title: String
     let showsExamples: Bool
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
         let families = model.families(of: item)
         let types = families.flatMap(\.types)
-        List(selection: Binding(get: { model.typeSelection(in: item) }, set: { model.select($0, in: item) })) {
+        List(selection: model.rowSelection(inOneColumn: showsOneColumn, get: { model.typeSelection(in: item) },
+                                           set: { model.select($0, in: item) })) {
             if showsExamples {
                 ForEach(types) { type in
                     Section {
@@ -145,6 +147,7 @@ private struct StatusIcon: View {
 struct TypeDetail: View {
     @Bindable var model: GalleryModel
     let type: DiagramTypes.Kind
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     private var document: DiagramDocument? {
         type.specimen.flatMap { model.projections.document(of: $0, theme: model.documentTheme) }
@@ -181,7 +184,7 @@ struct TypeDetail: View {
                 .help("Show or hide what the diagram says, hides and is not for")
             }
             if let specimen = type.specimen, let document {
-                ToolbarItemGroup(placement: .primaryAction) {
+                ToolbarItemGroup(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
                     if model.projections.isEdited(specimen) {
                         Button("Reset", systemImage: "arrow.uturn.backward") {
                             withAnimation(.smooth) { model.projections.reset(specimen) }
@@ -212,7 +215,7 @@ struct TypeDetail: View {
     @ViewBuilder private var drawings: some View {
         let examples = type.representatives
         if !type.recipeEngines.isEmpty || !examples.isEmpty {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 360), spacing: 16)], spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: .wideTile), spacing: 16)], spacing: 16) {
                 if let document {
                     ForEach(type.recipeEngines, id: \.self) { engine in
                         DocumentTile(model: model, document: document, engine: engine)
@@ -263,7 +266,7 @@ private struct DocumentButton: View {
                     Button("Copy Document", systemImage: "doc.on.doc") { Export.copySource(text) }
                 }
                 .padding(16)
-                .frame(width: 520, height: 520)
+                .popoverSize(width: 520, height: 520)
             }
     }
 }
@@ -428,7 +431,7 @@ private struct ProjectedSource: View {
             Button("Copy Source", systemImage: "doc.on.doc") { Export.copySource(projection.request.source) }
         }
         .padding(16)
-        .frame(width: 520, height: 420)
+        .popoverSize(width: 520, height: 420)
     }
 }
 
@@ -444,6 +447,7 @@ private struct DocumentCards: View {
     let isDrawn: Bool
     @State private var sourceText = ""
     @State private var sourceProblem: String?
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
         let findings = model.projections.findings(in: document)
@@ -454,14 +458,15 @@ private struct DocumentCards: View {
                     .foregroundStyle(.secondary)
             }
             ForEach(findings.problems, id: \.self) { FindingRow(finding: $0, symbol: "exclamationmark.triangle") }
-            HStack(alignment: .top, spacing: 16) {
+            let layout = showsOneColumn ? AnyLayout(VStackLayout(spacing: 16)) : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
+            layout {
                 data
                 VStack(spacing: 16) {
                     projection
                     presentation
                     style
                 }
-                .frame(minWidth: 280, maxWidth: 380)
+                .frame(minWidth: 280, maxWidth: showsOneColumn ? .infinity : 380)
             }
         }
         // An edit elsewhere, such as Reset, brings its own text.

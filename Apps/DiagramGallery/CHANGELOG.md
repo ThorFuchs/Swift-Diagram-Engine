@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **iPhone and iPad:** the same app runs on iOS 27 and iPadOS 27. Pages stack where there is one column, drawings go
+  to other apps through the share sheet, and the advisor uses the model on the device.
 - **Catalogue:** every diagram type on one page, as a drawing in the chosen
   style. Filters by question, data and engine work together, and the search also
   reads the types' cards, so the words of a question find a type.

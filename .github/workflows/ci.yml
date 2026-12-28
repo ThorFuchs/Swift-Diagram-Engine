@@ -287,6 +287,10 @@ jobs:
         run: >-
           xcodebuild -project App/DiagramGallery.xcodeproj -scheme "Diagram Gallery"
           -destination 'generic/platform=macOS' build CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Build the app for iPhone and iPad
+        run: >-
+          xcodebuild -project App/DiagramGallery.xcodeproj -scheme "Diagram Gallery"
+          -destination 'generic/platform=iOS Simulator' build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet
 
   gallery-examples:
     name: Gallery example manifests

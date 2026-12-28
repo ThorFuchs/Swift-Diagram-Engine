@@ -2,34 +2,87 @@ import SwiftUI
 
 /// The whole gallery in three columns: the engines or the diagram types in
 /// the sidebar, their examples in the middle, and the selected diagram drawn
-/// live in the detail.
+/// live in the detail. Where only one column fits, they lie on one another.
 public struct GalleryView: View {
     @State private var model = GalleryModel(defaults: .standard)
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
+
+    private var showsOneColumn: Bool {
+        #if os(iOS)
+        sizeClass == .compact
+        #else
+        false
+        #endif
+    }
 
     public init() {}
 
     public var body: some View {
-        NavigationSplitView {
-            Sidebar(model: model)
-                .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
-        } content: {
-            ContentColumn(model: model)
-                .navigationSplitViewColumnWidth(min: 260, ideal: 320, max: 420)
-        } detail: {
-            DetailColumn(model: model)
+        Group {
+            if showsOneColumn {
+                OneColumn(model: model)
+            } else {
+                NavigationSplitView {
+                    Sidebar(model: model)
+                        .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
+                } content: {
+                    ContentColumn(model: model)
+                        .navigationSplitViewColumnWidth(min: 260, ideal: 320, max: 420)
+                } detail: {
+                    DetailColumn(model: model)
+                }
+                .searchable(text: $model.search, placement: .sidebar, prompt: "Search types and examples")
+            }
         }
-        .searchable(text: $model.search, placement: .sidebar, prompt: "Search types and examples")
+        .environment(\.showsOneColumn, showsOneColumn)
         .focusedSceneValue(\.galleryModel, model)
+        .modifier(FileOpening(model: model))
         .task { await model.loadKnowledge() }
         .task { await GalleryRenderer.prewarm() }
     }
 }
 
-private struct Sidebar: View {
+/// The columns on one another, for an iPhone and a narrow window.
+///
+/// A split view would collapse by itself, but then the page behind a row of the sidebar counts as gone as soon
+/// as it is there: its tasks are cancelled, and nothing draws on it.
+private struct OneColumn: View {
     @Bindable var model: GalleryModel
 
     var body: some View {
-        List(selection: $model.selection) {
+        NavigationStack(path: $model.path) {
+            Group {
+                if model.isSearching { SearchResults(model: model) } else { Sidebar(model: model) }
+            }
+            .searchable(text: $model.search, prompt: "Search types and examples")
+            .navigationDestination(for: Step.self) { step in
+                switch step {
+                case .middle: ContentColumn(model: model)
+                case .detail: DetailColumn(model: model)
+                }
+            }
+        }
+        // What the catalogue was searched for would hide the sidebar.
+        .onChange(of: model.path.isEmpty) { _, isSidebar in
+            if isSidebar { model.search = "" }
+        }
+    }
+}
+
+private struct Sidebar: View {
+    @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
+
+    /// A single column goes on to a row at once, so no row stays selected there.
+    private var selection: Binding<SidebarItem?> {
+        guard showsOneColumn else { return $model.selection }
+        return Binding(get: { nil }, set: { if let item = $0 { model.selection = item } })
+    }
+
+    var body: some View {
+        List(selection: selection) {
             Section {
                 Label("Home", systemImage: "sparkles")
                     .tag(SidebarItem.home)
@@ -143,42 +196,80 @@ private struct Sidebar: View {
     }
 }
 
-/// The middle column: search results, an engine's examples, or the way
-/// into the playground.
-private struct ContentColumn: View {
-    @Bindable var model: GalleryModel
+/// What the search finds: types first, then examples.
+private struct SearchResults: View {
+    let model: GalleryModel
 
     var body: some View {
-        // The catalogue page shows what the search finds itself, as drawings.
-        if !model.search.trimmingCharacters(in: .whitespaces).isEmpty, model.selection != .catalogue {
-            let results = model.searchResults
-            let types = model.typeResults
-            List {
-                if !types.isEmpty {
-                    Section("Diagram Types") {
-                        ForEach(types) { type in
-                            Button { model.show(type) } label: {
-                                TypeRow(model: model, type: type,
-                                        foundAs: type.commonName(matching: model.search.trimmingCharacters(in: .whitespaces)))
-                            }
+        let results = model.searchResults
+        let types = model.typeResults
+        List {
+            if !types.isEmpty {
+                Section("Diagram Types") {
+                    ForEach(types) { type in
+                        Button { model.show(type) } label: {
+                            TypeRow(model: model, type: type,
+                                    foundAs: type.commonName(matching: model.search.trimmingCharacters(in: .whitespaces)))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            if !results.isEmpty {
+                Section("Examples") {
+                    ForEach(results) { example in
+                        Button { model.show(example) } label: { ExampleRow(model: model, example: example, showsEngine: true) }
                             .buttonStyle(.plain)
-                        }
-                    }
-                }
-                if !results.isEmpty {
-                    Section("Examples") {
-                        ForEach(results) { example in
-                            Button { model.show(example) } label: { ExampleRow(model: model, example: example, showsEngine: true) }
-                                .buttonStyle(.plain)
-                        }
                     }
                 }
             }
-            .overlay {
-                if results.isEmpty, types.isEmpty { ContentUnavailableView.search(text: model.search) }
-            }
-            .navigationTitle("Search")
-            .navigationSubtitle("\(types.count) types, \(results.count) examples")
+        }
+        .overlay {
+            if results.isEmpty, types.isEmpty { ContentUnavailableView.search(text: model.search) }
+        }
+        .navigationTitle("Search")
+        .navigationSubtitle("\(types.count) types, \(results.count) examples")
+    }
+}
+
+/// The middle column: search results, an engine's examples, or the way
+/// into the playground. In a single column a page stands here itself, with its controls in a sheet.
+private struct ContentColumn: View {
+    @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
+
+    var body: some View {
+        if showsOneColumn, let page = model.selection, page.isPage {
+            DetailColumn(model: model)
+                .toolbar {
+                    // Home has the engines on the page, and a type opened in the catalogue has no filters.
+                    if page != .home, model.openedType(in: page) == nil {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button("Controls", systemImage: page == .catalogue ? "line.3.horizontal.decrease" : "slider.horizontal.3") {
+                                model.showsControls = true
+                            }
+                        }
+                    }
+                }
+                .sheet(isPresented: $model.showsControls, onDismiss: { model.controlsClosed() }) {
+                    NavigationStack {
+                        column.toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done", systemImage: "checkmark") { model.showsControls = false }
+                            }
+                        }
+                    }
+                    .presentationDetents([.medium, .large])
+                }
+        } else {
+            column
+        }
+    }
+
+    @ViewBuilder private var column: some View {
+        // The catalogue page shows what the search finds itself, as drawings.
+        if model.isSearching, model.selection != .catalogue {
+            SearchResults(model: model)
         } else {
             switch model.selection {
             case .engine(let engine):
@@ -211,6 +302,7 @@ private struct ContentColumn: View {
     }
 }
 
+/// What the selection of the sidebar shows, large.
 private struct DetailColumn: View {
     @Bindable var model: GalleryModel
 
@@ -279,6 +371,7 @@ private struct DetailColumn: View {
 struct ExampleList: View {
     @Bindable var model: GalleryModel
     let engine: GalleryEngine
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     private var sections: [GallerySection] {
         model.catalogue.sections(of: engine).compactMap { section in
@@ -292,7 +385,8 @@ struct ExampleList: View {
     var body: some View {
         let sections = sections
         let count = sections.reduce(0) { $0 + $1.examples.count }
-        List(selection: Binding(get: { model.selectedExample[engine] }, set: { model.selectedExample[engine] = $0 })) {
+        List(selection: model.rowSelection(inOneColumn: showsOneColumn, get: { model.selectedExample[engine] },
+                                           set: { model.selectedExample[engine] = $0 })) {
             ForEach(sections) { section in
                 Section {
                     ForEach(section.examples) { example in
@@ -341,8 +435,8 @@ private struct EngineInfoButton: View {
             .popover(isPresented: $shown, arrowEdge: .bottom) {
                 if let capability = GalleryRenderer.runtime.capabilities.first(where: { $0.language == engine.diagramLanguage }) {
                     CapabilityCard(capability: capability)
-                        .frame(width: 400)
                         .padding(8)
+                        .popoverSize(width: 416)
                 } else {
                     Text(engine.tagline).padding()
                 }

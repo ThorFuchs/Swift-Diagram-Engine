@@ -78,12 +78,24 @@ struct OpenedType: View {
     let item: SidebarItem
     let type: DiagramTypes.Kind
     let back: String
+    @Environment(\.showsOneColumn) private var showsOneColumn
+
+    /// On iPhone and iPad `navigation` can end up among the actions on the right.
+    private var backPlacement: ToolbarItemPlacement {
+        #if os(iOS)
+        .topBarLeading
+        #else
+        .navigation
+        #endif
+    }
 
     var body: some View {
         TypeDetail(model: model, type: type)
             .id(type.id)
+            // A single column has its own way back, which would skip the page this one belongs to.
+            .navigationBarBackButtonHidden(showsOneColumn)
             .toolbar {
-                ToolbarItem(placement: .navigation) {
+                ToolbarItem(placement: backPlacement) {
                     Button(back, systemImage: "chevron.backward") {
                         withAnimation(.smooth) { model.select(nil, in: item) }
                     }
