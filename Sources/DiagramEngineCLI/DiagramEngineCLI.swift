@@ -184,6 +184,9 @@ struct DiagramEngineCLI {
         for finding in projection.leftOut {
             FileHandle.standardError.write(Data("left out: \(finding.path): \(finding.message)\n".utf8))
         }
+        if let note = projection.othersNote {
+            FileHandle.standardError.write(Data("note: \(note)\n".utf8))
+        }
         if options.flags.contains("source-only") {
             try emit(Data(projection.request.source.utf8), to: options["output"])
             return

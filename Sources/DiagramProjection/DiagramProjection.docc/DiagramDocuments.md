@@ -148,6 +148,36 @@ a mark, so they refuse it. Without `width` and `height` the chart is made as
 large as its table needs. If a chosen size has no room for the table, rendering throws
 `DiagramError.invalidOptions` and names a size that has.
 
+## Gathering small members
+
+A pie with twenty slices or a stack with fifteen colours can't be read. `others` keeps the
+largest members and gathers all others into one, and `othersNote` writes below the drawing what is in it:
+
+```json
+"projection": {
+  "type": "keyed-measures/composition/radial-part-to-whole",
+  "additive": true,
+  "others": { "max": 6, "label": "Other" }
+},
+"presentation": { "othersNote": true }
+```
+
+- `max` counts the gathered member too: 6 shows the five largest and “Other”. With six or fewer nothing is gathered.
+- `label` is its name. A member that has this name already is gathered too.
+- `role` says which members are meant where a type has two, such as the `segment` or the `category` of a stack.
+- `"auto"` instead of the object takes the number that the type recommends, `Specimen.Parameters.others`.
+
+The gathered member comes last and is grey, even if it is the largest. The others keep their order. In a
+stack the sum over all columns decides which segments are the largest, so every column gathers the same ones.
+
+The values are added up, so the projection has to say that they are `additive`. Averages, rates and values below
+zero are refused. `Projector.prepare(_:)` computes it, after `prepare` if there is one, and the document it
+returns lists what was gathered in `others.entries`. Every engine draws the computed rows.
+
+The note has the largest entries first and at most three lines; what has no room is counted and
+added up at its end. `{ "more": "und {count} weitere" }` instead of `true` gives the words for that. Only
+Swift-Chart-Graphics draws the note. For another engine the whole text is in `Projection.othersNote`.
+
 ## Annotations
 
 An annotation points something out. An arrow goes from one data point to another, with the

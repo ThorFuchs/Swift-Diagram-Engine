@@ -75,6 +75,7 @@ groups:
     - composition.executive-summary
     - composition.profile-sheet
     - composition.explanatory-figure
+    - composition.message-figure
   - id: multi-figure
     qualification: Panels stay independent unless a shared contract is declared.
     origin: portfolio-2026-12
@@ -180,6 +181,30 @@ extensions:
     - argument-steps
     qualification: What a statement rests on, as roles and relations. The arrangement is only a preference.
     origin: portfolio-2026-12
+  - id: outline
+    profiles:
+    - level-pyramid
+    - core-rings
+    - four-fields
+    - grouped-points
+    - pros-and-cons
+    - hub-and-spokes
+    - described-cycle
+    - people-cards
+    - described-milestones
+    - quotes
+    - statement-matrix
+    - shifts
+    - lane-roadmap
+    - portfolio-map
+    - linked-statements
+    - reasons-and-conclusion
+    - choice-grid
+    - driver-tree
+    - question-tree
+    - steps-and-support
+    qualification: Points in words, by how they belong together. Places and widths measure nothing.
+    origin: portfolio-2026-12
 - model: trees
   families:
   - id: cause-effect
@@ -188,8 +213,12 @@ extensions:
     - fault-tree
   - id: tree
     profiles:
+    - organization-chart
     - decision-tree
     - family-tree
+  - id: containment-layout
+    profiles:
+    - nested-blocks
 - model: graphs
   families:
   - id: network

@@ -11,7 +11,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: engine),
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.6.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.7.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // Digests on Linux; Apple platforms have CryptoKit.
         .package(url: "https://github.com/apple/swift-crypto.git", "5.2.0"..<"6.0.0"),

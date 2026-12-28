@@ -48,6 +48,7 @@ package.
 - ``DiagramAppearance``
 - ``DiagramSize``
 - ``DiagramStyle``
+- ``NestedDiagrams``
 
 ### Results
 

@@ -1,0 +1,29 @@
+{%- comment -%}
+role-structured/outline/statement-matrix → Swift-Composition-Graphics.
+A column for each thing and a row for each aspect. A pair without a statement stays empty.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "matrix",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    {%- if context.thingOrder %}
+    "columns": {{ context.thingOrder | to_json }},
+    {%- endif %}
+    {%- if context.aspectOrder %}
+    "rows": {{ context.aspectOrder | to_json }},
+    {%- endif %}
+    {%- if context.highlight %}
+    "highlight": {{ context.highlight | to_json }},
+    {%- endif %}
+    "items": [
+      {%- for row in data %}
+      {"column": {{ row.thing | to_json }}, "row": {{ row.aspect | to_json }}, "text": {{ row.statement | to_json }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

@@ -1,0 +1,27 @@
+schemaVersion: 0.1.0
+id: level-pyramid
+group: role-structured
+family: outline
+name: Level pyramid
+input:
+  sourceShape: List<Record>
+  qualification: The schemas and every listed constraint are checked before a projection (SemanticRules).
+parameters:
+  semantics: A default is what the drawing uses when the parameter is left out.
+binding:
+  primaryModel: role-structured
+  domainPolicy: finite-order
+  normalizedWire: List<Record<level, text?>>
+  requiredRoles:
+  - level
+  reason: Levels in one declared order, from top to bottom.
+  status: proposed-not-admitted
+implementation:
+  engine: composition-graphics
+  apiVersion: 0.9.0
+  recipeGroupCandidate: level-pyramid
+  recipeStatus: authored
+  qualification: projected-and-rendered-tested
+example:
+  notes:
+  - Illustrative values.

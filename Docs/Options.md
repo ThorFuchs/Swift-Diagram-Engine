@@ -25,24 +25,28 @@ Only bundled recipes are checked. A recipe of your own may read what it likes.
 
 ## Matrix
 
-*Catalogue 1.5.0* means the released packages. *Next candidate* means the catalogue at
+*Catalogue 1.5.0* means `main` with the released packages. *Next candidate* means the catalogue at
 [`e74cd78`](https://github.com/ThorFuchs/Swift-Diagram-Catalog/commit/e74cd78) with pull requests
 #101, #102, #104 and #105. #101 was taken back in #111
 and is back since Chart Graphics 0.8.0. An option that a contract doesn't have is marked —, and a
 document that uses it gets a finding all the same.
 
-Version 0.13.0 takes catalogue 1.6.0 with #101 and #102, and without #104: it refuses the `icon` options. For
-everything else the column *Next candidate* holds. A data table that had no room went missing without a word in
-0.13.0. Since then the chart grows, or, in a chosen size, rendering fails with a size that has room.
+Version 0.13.0 takes catalogue 1.6.0 without the argument diagrams and points in words. It refuses their options, and
+naming one of their types is an error. For everything else the column *Next candidate* holds. A data table that had
+no room went missing without a word in 0.13.0. Since then the chart grows, or, in a chosen size, rendering fails
+with a size that has room.
+
+`projection.others` and `presentation.othersNote` came after 0.13.0, for 22 types. Every backend draws the gathered rows; the
+note is drawn by Swift-Chart-Graphics, and `Projection.othersNote` has its text for the other backends.
 
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|
-| `role-structured/argument/equal-points` | `data/*/icon` | composition-graphics | refused | drawn (#104) |
-| `role-structured/argument/equal-points` | `data/*/figure`, `context/ranked` | composition-graphics | — | refused |
-| `role-structured/argument/argument-steps` | `data/*/icon` | composition-graphics | refused | drawn (#104) |
-| `role-structured/argument/argument-steps` | `context/currentStep`, `targetStep`, `turnStep`, `data/*/details` | composition-graphics | — | refused |
-| `role-structured/argument/strategy-house` | `data/*/details`, `parameters/arrangement` | composition-graphics | — | refused |
-| `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | no route | refused |
+| `role-structured/argument/equal-points` | `data/*/icon` | composition-graphics | refused | drawn |
+| `role-structured/argument/equal-points` | `data/*/figure`, `context/ranked` | composition-graphics | — | drawn |
+| `role-structured/argument/argument-steps` | `data/*/icon` | composition-graphics | refused | drawn |
+| `role-structured/argument/argument-steps` | `context/currentStep`, `targetStep`, `turnStep`, `data/*/details` | composition-graphics | — | drawn |
+| `role-structured/argument/strategy-house` | `data/*/details`, `parameters/arrangement` | composition-graphics | — | drawn |
+| `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | no route | drawn |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | drawn | drawn (#101) |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | plot | refused | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | mermaid, graphviz | — | refused |
@@ -73,13 +77,17 @@ Every other optional member of every type on every engine is in the evidence:
 lose nothing: the `regions` of a tile map are only checked, and a plain box of Mermaid has round
 corners in the rounded look anyway. `unprobed` means that the example gives nothing to vary.
 
-11 types of the next candidate have no route yet, and naming one is an error: `composition.message-figure`,
-`choice-grid`, `driver-tree`, `lane-roadmap`, `linked-statements`, `portfolio-map`, `question-tree`,
-`reasons-and-conclusion`, `shifts`, `statement-matrix` and `steps-and-support`. The twelve new
-graph types are drawn by Graph Graphics with every member of their contracts
-([Docs/GraphAdapter.md](GraphAdapter.md#types-with-a-layout-of-their-own)).
+The options of arguments and points in words marked `drawn` in the last column came with the change for the argument
+diagrams of catalogue 1.6.0. Its evidence is [catalogue 1.6.0](../evidence/options/catalog-1.6.0.tsv). The parameters of a
+diagram in `composition.message-figure` belong to the diagram's own type, and its own projection checks them.
+
+Every type of catalogue 1.6.0 has a route. The twelve graph types are drawn by Graph Graphics with every member of
+their contracts ([Docs/GraphAdapter.md](GraphAdapter.md#types-with-a-layout-of-their-own)).
 
 ## As built, 2026-12-26
+
+This table describes the check before #104 was merged. With #104, the twelve outline types and the icons of points and
+steps are drawn too; the evidence for catalogue 1.5.0 above includes them.
 
 | | Released packages | Next candidate |
 |---|---|---|
@@ -95,10 +103,11 @@ graph types are drawn by Graph Graphics with every member of their contracts
 
 Risks that remain:
 
-- **An unknown icon name isn't reported yet.** Swift-Composition-Graphics draws a neutral sign for a name it doesn't have,
-  such as `leaf`, and says so in its own diagnostics. `DiagramArtwork` has no place for them, so an app doesn't
-  learn of it. This matters once #104 draws icons. The SVG of 0.11.0 has the right pictures for `users`, `book` and `map`,
-  drawn on Linux with its own tool.
+- An unknown icon name, such as `leaf`, gives a neutral sign. `Projection.openQuestions` reports it with the kind
+  `unknownIcon`. The names come from Swift-Composition-Graphics (`tools/build_icon_names.py`); a version with other icons
+  needs a new list, and `IconNamesTests` fails when a listed name is gone.
+- Missing pictures and arrangements that the renderer changes aren't reported, because `DiagramArtwork` has no place for
+  its notes.
 - Between a catalogue release and the engine that draws it, a document with a new field is refused. That is
   intended, and an app has to show the error.
 - `undrawn` is found by comparing sources. A renderer that takes a member and ignores it shows up only in
