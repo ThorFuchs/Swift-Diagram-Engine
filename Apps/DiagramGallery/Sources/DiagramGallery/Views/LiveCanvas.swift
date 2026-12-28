@@ -22,7 +22,7 @@ struct LiveCanvas: View {
         ZStack(alignment: .bottom) {
             if let shown {
                 Page(paper: paper, color: paperColor) {
-                    PDFCanvas(pdf: shown.pdf, paper: paper)
+                    PDFCanvas(pdf: shown.pdf, paper: paper, color: paperColor)
                 }
                 .padding(20)
                 .opacity(failure == nil ? 1 : 0.35)
@@ -89,22 +89,29 @@ struct DrawingActions: View {
     let source: String
     let engine: GalleryEngine
     let name: String
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
+        // In a single column Copy moves into the menu and leaves the bar to the title.
+        if !showsOneColumn { copy }
+        Menu(Self.exportTitle, systemImage: Self.exportSymbol) {
+            ForEach(ExportFormat.allCases) { format in
+                ExportButton(format: format, drawing: drawing, source: source, engine: engine, name: name)
+            }
+            Divider()
+            if showsOneColumn { copy }
+            Button("Copy Source", systemImage: "doc.plaintext") { Export.copySource(source) }
+        }
+        .help("Save the drawing as PDF, SVG or PNG, or its source")
+    }
+
+    private var copy: some View {
         Button("Copy", systemImage: "doc.on.doc") {
             if let drawing { Export.copy(drawing, source: source) }
         }
         .disabled(drawing == nil)
         .help("Copy the drawing as PDF and PNG, with its source")
         .keyboardShortcut("c", modifiers: [.command, .shift])
-        Menu(Self.exportTitle, systemImage: Self.exportSymbol) {
-            ForEach(ExportFormat.allCases) { format in
-                ExportButton(format: format, drawing: drawing, source: source, engine: engine, name: name)
-            }
-            Divider()
-            Button("Copy Source", systemImage: "doc.plaintext") { Export.copySource(source) }
-        }
-        .help("Save the drawing as PDF, SVG or PNG, or its source")
     }
 
     #if os(macOS)

@@ -84,7 +84,7 @@ struct EngineRoomDetail: View {
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: .wideTile), spacing: 16)], alignment: .leading, spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: min(340, .wideTile)), spacing: 16)], alignment: .leading, spacing: 16) {
                 ForEach(GalleryRenderer.runtime.capabilities, id: \.language) { capability in
                     CapabilityCard(capability: capability) { engine in
                         model.search = ""
