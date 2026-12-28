@@ -78,7 +78,7 @@ WORDS = {"uml": "UML", "c4": "C4", "roc": "ROC", "ohlc": "OHLC", "xy": "XY", "ui
          "kanban": "Kanban", "sankey": "Sankey", "marimekko": "Marimekko"}
 
 # The DTCG style inputs under contracts/design/ are not bundled here: the
-# resolver and its candidate themes ship in Swift-Styles, which this
+# resolver and its candidate themes ship in Swift-Style-Engine, which this
 # module depends on.
 
 
