@@ -134,13 +134,14 @@ public final class ProfileProbe {
 
         // Preparation comes before the rest of the contract can be checked: raw rows aren't the rows of the contract.
         var document = fixture.document
-        if document.prepare == nil {
+        // Neither are the entries behind "Other", which only the preparation gathers.
+        if document.prepare == nil && document.projection.others == nil {
             found.preparation = Step(.notNeeded)
         } else {
             do {
                 let prepared = try projector.prepare(document)
                 document = prepared.document
-                let isTraced = prepared.computation?.table.rows.contains { !$0.sourceRows.isEmpty } == true
+                let isTraced = fixture.document.prepare == nil || prepared.computation?.table.rows.contains { !$0.sourceRows.isEmpty } == true
                 found.preparation = isTraced && document.prepare == nil ? Step(.passed) : Step(.failed, "untracedRows", "The computed rows name no rows of the source.")
             } catch {
                 found.preparation = Self.step(error)
