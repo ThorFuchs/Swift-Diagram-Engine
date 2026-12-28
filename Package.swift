@@ -226,7 +226,7 @@ let package = Package(
                                             condition: .when(platforms: apple + [.linux]))],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
-                    dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",
+                    dependencies: nativeGraphics + ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime", "DiagramEngines",
                                    .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
                                    .product(name: "JSON", package: "Swift-JSON"),
                                    .product(name: "Pivot", package: "Swift-Pivot"),

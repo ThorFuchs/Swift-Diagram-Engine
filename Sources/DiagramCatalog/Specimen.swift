@@ -60,6 +60,16 @@ public struct Specimen: Codable, Sendable, Identifiable {
         /// type that takes it: `change`, `valueLine`, `valueBreak`, `dataTable` and
         /// `dataTableTotal`.
         public var accepts: [String]
+        /// The roles whose smallest members can be gathered into one, such as “Other”. The first is meant where a
+        /// document names none.
+        public var others: [Others]
+    }
+
+    /// A role whose smallest members can be gathered into one.
+    public struct Others: Codable, Hashable, Sendable {
+        public var role: String
+        /// The recommended largest number of members, the gathered one included.
+        public var limit: Int
     }
 
     /// Structural binding to the primary semantic model (R3A.1).
