@@ -100,9 +100,9 @@ let package = Package(
         // 0.3.5 is the first version with `DiagramStyle.fills` and `marks`.
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.5"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.6"),
         // The first versions with the notebook look.
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.5.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", from: "0.3.0"),

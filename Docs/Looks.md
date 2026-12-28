@@ -45,7 +45,8 @@ A document takes `"look": "notebook"` in its `style`, and the command line `--lo
   ECharts, marks that touch have their drawn outlines instead of a gap.
 - Mermaid, Vega-Lite and ECharts take a `fontFamily` that you set in the style instead of the handwriting.
 - Drawings with many fill colours or detailed outlines, such as heat maps, large maps and dense contours, keep plain
-  areas, and so do very light colours. A drawing with any light text keeps them too, wherever the text stands. So most drawings in a dark theme have wavering lines without hatching.
+  areas. So do colours that hardly differ from the paper, and drawings with words as light or as dark as the paper,
+  which need the area behind them. Areas side by side are all hatched or all plain. Dark themes are hatched too.
 
 ## The rules
 

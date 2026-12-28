@@ -6,8 +6,8 @@
   and Observable Plot. Set `DiagramStyle.look` of a request, write `"look": "notebook"` next to the theme of a projection or
   document, or give `--look notebook` on the command line. Before, only Observable Plot took it from the style. An engine
   without the look draws as usual, and `Projection.leftOut` says so. The default stays `normal`, with the same drawings.
-  `ProjectionError` has the new case `unknownLook`. Needs Swift-Mermaid 0.5, Swift-PlantUML, Swift-Vega-Lite and
-  Swift-AntV 0.3, Swift-ECharts 0.4 and Swift-Plot 0.2.
+  `ProjectionError` has the new case `unknownLook`. Needs Swift-DiagramKit 0.3.6, Swift-Mermaid 0.5.1, Swift-PlantUML,
+  Swift-Vega-Lite and Swift-AntV 0.3, Swift-ECharts 0.4 and Swift-Plot 0.2.
 - **Rings of Vega-Lite show all their parts on Apple platforms.** Parts named in the legend could be missing from the PDF
   and from images made of it, or have their light gradient on a part of their area only. Core Graphics drops the
   transparency of shapes around the origin, so the white that gave them their gradient covered them. Sectors now get
