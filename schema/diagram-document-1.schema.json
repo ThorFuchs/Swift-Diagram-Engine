@@ -66,33 +66,7 @@
         "type": { "type": "string", "pattern": "^[^/]+/[^/]+/[^/]+$", "description": "model/family/profile of the catalogue." },
         "roles": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The column for each role." },
         "options": { "type": "object", "description": "Parameters that change what is computed or selected." },
-        "additive": { "type": "boolean", "description": "Whether the measure can be added up in this grouping. Left out while nobody has confirmed it." },
-        "others": {
-          "description": "Gathers the smallest members of a role into one, which comes last. The values have to be additive. Auto takes the number that the diagram type recommends.",
-          "oneOf": [
-            { "const": "auto" },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "max": { "type": "integer", "minimum": 2, "description": "How many members are shown at most, the gathered one included. With no more than that nothing is gathered." },
-                "label": { "type": "string", "minLength": 1, "default": "Other", "description": "The name of the gathered member." },
-                "role": { "type": "string", "minLength": 1, "description": "The role whose members are gathered. Left out: the first that the diagram type names." },
-                "entries": {
-                  "type": "array",
-                  "description": "What was gathered, the largest first. Only a computed document has it, together with label and role.",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": ["name", "value"],
-                    "properties": { "name": { "type": "string" }, "value": { "type": "number" } }
-                  }
-                }
-              },
-              "dependentRequired": { "entries": ["label", "role"] }
-            }
-          ]
-        }
+        "additive": { "type": "boolean", "description": "Whether the measure can be added up in this grouping. Left out while nobody has confirmed it." }
       }
     },
     "annotations": {
@@ -149,18 +123,6 @@
                 "total": { "type": "boolean", "default": false, "description": "Whether the table has the sum. The projection has to declare the values additive." },
                 "columns": { "type": "array", "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "Further columns of the source, with one value for each place." }
               }
-            }
-          ]
-        },
-        "othersNote": {
-          "description": "Whether the gathered members are written below the drawing, each with its number. An object gives the words for those without room.",
-          "oneOf": [
-            { "type": "boolean" },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["more"],
-              "properties": { "more": { "type": "string", "pattern": "\\{count\\}", "description": "Such as: and {count} more" } }
             }
           ]
         }

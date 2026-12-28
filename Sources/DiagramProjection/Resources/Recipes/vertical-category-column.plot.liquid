@@ -16,11 +16,6 @@ ranked by value (parameters.order), ties in declared order. No legend, so the pl
 {%- else -%}
   {%- assign ranked = ordered -%}
 {%- endif -%}
-{%- if others -%}
-  {%- comment -%} What stands for several small ones comes last, whatever its value. {%- endcomment -%}
-  {%- assign rest = ranked | where: "category", others.label -%}
-  {%- assign ranked = ranked | reject: "category", others.label | concat: rest -%}
-{%- endif -%}
 {%- assign domain = ranked | map: "category" -%}
 {
   "width": {{ parameters.width }},
@@ -30,10 +25,9 @@ ranked by value (parameters.order), ties in declared order. No legend, so the pl
             "fontFamily": {{ style.fontFamily | to_json }}, "fontSize": "{{ style.fontSize }}px"},
   "x": {"domain": {{ domain | to_json }}, "label": null, "padding": 0.2},
   "y": {"grid": {{ parameters.grid }}, "label": {{ context.unit | to_json }}},
-  "data": {"rows": {% if others %}{{ ranked | reject: "category", others.label | to_json }}, "rest": {{ rest | to_json }}{% else %}{{ ranked | to_json }}{% endif %}},
+  "data": {"rows": {{ ranked | to_json }}},
   "marks": [
-    {"mark": "barY", "data": "rows", "options": {"x": "category", "y": "value", "fill": {{ style.palette | first | to_json }}}}{% if others %},
-    {"mark": "barY", "data": "rest", "options": {"x": "category", "y": "value", "fill": {{ style.gathered | to_json }}}}{% endif %}{% if parameters.showZeroRule %},
+    {"mark": "barY", "data": "rows", "options": {"x": "category", "y": "value", "fill": {{ style.palette | first | to_json }}}}{% if parameters.showZeroRule %},
     {"mark": "ruleY", "data": [0], "options": {"stroke": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}}{% endif %}
   ]
 }

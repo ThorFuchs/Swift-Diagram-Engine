@@ -219,7 +219,7 @@ let package = Package(
                                    .product(name: "Liquid", package: "Swift-Liquid")],
                     resources: [.copy("Fixtures")]),
         .testTarget(name: "DiagramPreparationTests",
-                    dependencies: nativeGraphics + ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime", "DiagramEngines",
+                    dependencies: ["DiagramPreparation", "DiagramProjection", "DiagramCatalog", "DiagramRuntime",
                                    .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
                                    .product(name: "JSON", package: "Swift-JSON"),
                                    .product(name: "Pivot", package: "Swift-Pivot"),

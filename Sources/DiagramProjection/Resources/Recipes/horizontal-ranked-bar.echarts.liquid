@@ -16,11 +16,6 @@ ranked by value (parameters.order), ties in declared order. The zero rule is the
 {%- else -%}
   {%- assign ranked = ordered -%}
 {%- endif -%}
-{%- if others -%}
-  {%- comment -%} What stands for several small ones comes last, whatever its value. {%- endcomment -%}
-  {%- assign rest = ranked | where: "category", others.label -%}
-  {%- assign ranked = ranked | reject: "category", others.label | concat: rest -%}
-{%- endif -%}
 {%- assign domain = ranked | map: "category" -%}
 {
   "animation": false,
@@ -49,10 +44,6 @@ ranked by value (parameters.order), ties in declared order. The zero rule is the
   },
   "series": [
     {"type": "bar", "name": {{ context.unit | to_json }}, "itemStyle": {"color": {{ style.palette | first | to_json }}},
-     "data": {% if others %}[
-      {%- for row in ranked -%}
-        {% if row.category == others.label %}{"value": {{ row.value | to_json }}, "itemStyle": {"color": {{ style.gathered | to_json }}}}{% else %}{{ row.value | to_json }}{% endif %}{% unless forloop.last %}, {% endunless %}
-      {%- endfor -%}
-      ]{% else %}{{ ranked | map: "value" | to_json }}{% endif %}}
+     "data": {{ ranked | map: "value" | to_json }}}
   ]
 }

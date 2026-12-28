@@ -35,9 +35,6 @@ Version 0.13.0 takes catalogue 1.6.0 with #101 and #102, and without #104: it re
 everything else the column *Next candidate* holds. A data table that had no room went missing without a word in
 0.13.0. Since then the chart grows, or, in a chosen size, rendering fails with a size that has room.
 
-`projection.others` and `presentation.othersNote` came after 0.13.0, for 22 types. Every backend draws the gathered rows; the
-note is drawn by Swift-Chart-Graphics, and `Projection.othersNote` has its text for the other backends.
-
 | Type | Option | Backend | Catalogue 1.5.0 | Next candidate |
 |---|---|---|---|---|
 | `role-structured/argument/equal-points` | `data/*/icon` | composition-graphics | refused | drawn (#104) |

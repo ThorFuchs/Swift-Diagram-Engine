@@ -16,11 +16,6 @@ One bar per category in the first palette colour; categories in declared order o
 {%- else -%}
   {%- assign ranked = ordered -%}
 {%- endif -%}
-{%- if others -%}
-  {%- comment -%} What stands for several small ones comes last, whatever its value. {%- endcomment -%}
-  {%- assign rest = ranked | where: "category", others.label -%}
-  {%- assign ranked = ranked | reject: "category", others.label | concat: rest -%}
-{%- endif -%}
 {%- assign domain = ranked | map: "category" -%}
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -30,14 +25,11 @@ One bar per category in the first palette colour; categories in declared order o
   "background": {{ style.background | to_json }},
   "data": {"values": {{ ranked | to_json }}},
   "layer": [
-    {"mark": {"type": "bar", "color": {{ style.palette | first | to_json }}},{% if others %}
-     "data": {"values": {{ ranked | reject: "category", others.label | to_json }}},{% endif %}
+    {"mark": {"type": "bar", "color": {{ style.palette | first | to_json }}},
      "encoding": {
        "x": {"field": "category", "type": "nominal", "sort": {{ domain | to_json }}, "title": null, "axis": {"labelAngle": 0}},
        "y": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }}, "scale": {"zero": true}, "axis": {"grid": {{ parameters.grid }}}}
-     }}{% if others %},
-    {"mark": {"type": "bar", "color": {{ style.gathered | to_json }}}, "data": {"values": {{ rest | to_json }}},
-     "encoding": {"x": {"field": "category", "type": "nominal", "sort": {{ domain | to_json }}, "title": null, "axis": {"labelAngle": 0}}, "y": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }}}}}{% endif %}{% if parameters.showZeroRule %},
+     }}{% if parameters.showZeroRule %},
     {"mark": {"type": "rule", "color": {{ style.stroke | to_json }}, "strokeWidth": {{ style.strokeWidth }}}, "encoding": {"y": {"datum": 0}}}{% endif %}
   ],
   "config": {

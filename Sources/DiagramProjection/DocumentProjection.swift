@@ -89,15 +89,9 @@ extension DiagramDocument {
                 })
             }
         }
-        let others = input.others.map { others in
-            Others(label: others.label, role: others.role, entries: others.entries.map { .init(name: $0.name, value: $0.value) })
-        }
-        if let others = input.others, others.note {
-            presentation["othersNote"] = try others.more.map { .object(try JSONObject(members: [JSONMember("more", value: .string($0))])) } ?? .boolean(true)
-        }
         self.init(
             source: Source(columns: columns, content: data.arrayValue.map(Content.rows) ?? .value(data), context: context),
-            projection: View(type: input.selector, options: options, additive: input.qualifications.additive, others: others),
+            projection: View(type: input.selector, options: options, additive: input.qualifications.additive),
             annotations: input.annotations, presentation: presentation, style: input.theme)
     }
 
@@ -132,25 +126,19 @@ private struct DocumentResolver {
                    "Call prepare(_:) of DiagramPreparation first and project the document it returns.")
             throw DiagramDocumentError(findings: findings)
         }
-        if let others = document.projection.others, others.entries == nil {
-            report("others", "projection.others", "The smallest members haven't been gathered yet.",
-                   "Call prepare(_:) of DiagramPreparation first and project the document it returns.")
-            throw DiagramDocumentError(findings: findings)
-        }
         let bound = bindRoles()
         let context = context(bound)
         let parameters = parameters()
         let annotations = annotations(bound)
         let valueBreak = valueBreak()
         let dataTable = dataTable(bound)
-        let others = others()
         noteUnusedColumns(bound, table: dataTable)
         guard findings.isEmpty else { throw DiagramDocumentError(findings: findings) }
         let input = ExactProjectionInput(
             selector: specimen.selector, data: try data(bound), context: try context.map(Self.object),
             parameters: try Self.object(parameters), theme: document.style, precision: .everyDigit,
             qualifications: DataQualifications(additive: document.projection.additive),
-            annotations: annotations, valueBreak: valueBreak, dataTable: dataTable, others: others)
+            annotations: annotations, valueBreak: valueBreak, dataTable: dataTable)
         return ResolvedDocument(input: input, unused: unused)
     }
 
@@ -315,29 +303,6 @@ private struct DocumentResolver {
         return table
     }
 
-    /// The gathered member of a computed document, and whether its entries are written below the drawing.
-    private mutating func others() -> DiagramOthers<JSON>? {
-        let known = specimen.parameters.others.map(\.role)
-        var note = false, more: String?
-        // A type without gathered members doesn't know the setting; `parameters()` reports it.
-        if let value = document.presentation["othersNote"], !known.isEmpty {
-            if let flag = value.booleanValue {
-                note = flag
-            } else if let words = value.objectValue, words.count == 1, let text = words["more"]?.stringValue, text.contains("{count}") {
-                (note, more) = (true, text)
-            } else {
-                report("presentation", "presentation.othersNote", "This has to be true, false or the words for entries without room.", "Write true, or { \"more\": \"and {count} more\" }.")
-            }
-        }
-        guard let others = document.projection.others, let entries = others.entries, let label = others.label, let role = others.role else { return nil }
-        guard known.contains(role) else {
-            report("others", "projection.others.role", "\(specimen.name) can't gather members of \(role).",
-                   known.isEmpty ? "Remove others." : "Use \(known.joined(separator: ", ")).")
-            return nil
-        }
-        return DiagramOthers(role: role, label: label, entries: entries.map { .init(name: $0.name, value: $0.value) }, note: note, more: more)
-    }
-
     private mutating func noteUnusedColumns(_ bound: [String: String], table: DiagramDataTable<JSON>?) {
         guard case .rows(let rows) = document.source.content else { return }
         let read = Set(bound.values).union(table?.columns.map(\.name) ?? [])
@@ -406,7 +371,7 @@ private struct DocumentResolver {
                 report("options", "projection.options.\(name)", "\(name) is not an option of this diagram type.", list(options))
             }
         }
-        for (name, value) in document.presentation.sorted(by: { $0.key < $1.key }) where !["valueBreak", "dataTable"].contains(name) && (name != "othersNote" || specimen.parameters.others.isEmpty) {
+        for (name, value) in document.presentation.sorted(by: { $0.key < $1.key }) where !["valueBreak", "dataTable"].contains(name) {
             if let parameter = presentation[name] {
                 parameters[parameter] = value
             } else if options.contains(name) {

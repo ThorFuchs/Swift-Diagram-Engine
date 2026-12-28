@@ -90,14 +90,11 @@ public struct ExactProjectionInput: Sendable {
     /// The stretch of the value axis to leave out.
     public var valueBreak: JSON?
     public var dataTable: DiagramDataTable<JSON>?
-    /// The member that stands for several small ones.
-    public var others: DiagramOthers<JSON>?
 
     public init(selector: ProfileSelector, data: JSON, context: JSON? = nil, parameters: JSON? = nil,
                 theme: [String: String] = [:], precision: PrecisionPolicy = .exact,
                 qualifications: DataQualifications = DataQualifications(),
-                annotations: [JSON] = [], valueBreak: JSON? = nil, dataTable: DiagramDataTable<JSON>? = nil,
-                others: DiagramOthers<JSON>? = nil) {
+                annotations: [JSON] = [], valueBreak: JSON? = nil, dataTable: DiagramDataTable<JSON>? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
@@ -108,7 +105,6 @@ public struct ExactProjectionInput: Sendable {
         self.annotations = annotations
         self.valueBreak = valueBreak
         self.dataTable = dataTable
-        self.others = others
     }
 
     /// Reads data, context and parameters from JSON text.
@@ -189,12 +185,11 @@ extension Projector {
         let annotations = input.annotations.enumerated().compactMap { lowered($1, "annotations[\($0)]") }
         let valueBreak = lowered(input.valueBreak, "presentation.valueBreak")
         let dataTable = input.dataTable?.map { lowered($0, $1) ?? .null }
-        let others = input.others?.map { lowered($0, $1) ?? .null }
         let blocking = issues.filter(input.precision.blocks)
         guard blocking.isEmpty else { throw ExactPayloadError(issues: blocking) }
         return try await project(ProjectionInput(selector: input.selector, data: data, context: context,
                                                  parameters: parameters, theme: input.theme,
                                                  qualifications: input.qualifications, annotations: annotations,
-                                                 valueBreak: valueBreak, dataTable: dataTable, others: others), engine: engine)
+                                                 valueBreak: valueBreak, dataTable: dataTable), engine: engine)
     }
 }

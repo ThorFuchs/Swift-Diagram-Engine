@@ -7,7 +7,7 @@ import PivotStatistics
 
 /// A document whose preparation has been computed.
 public struct PreparedDocument: Sendable {
-    /// The same diagram over the computed rows, without a preparation and with its smallest members gathered. Project this one.
+    /// The same diagram over the computed rows, without a preparation. Project this one.
     public var document: DiagramDocument
     /// The computed table, whose rows name the rows of the original source,
     /// and what each step found. `nil` if the document has no preparation.
@@ -24,10 +24,7 @@ extension Projector {
     ///
     /// A division that doesn't come out even is rounded to 15 significant
     /// digits, as many as every engine's numbers keep, unless the
-    /// preparation sets `digits`.
-    ///
-    /// Then the smallest members are gathered, if `projection.others` asks for it. The document names them in
-    /// `projection.others.entries`. A document with neither comes back unchanged.
+    /// preparation sets `digits`. A document without one comes back unchanged.
     ///
     /// - Throws: `DiagramDocumentError` with the place in the document,
     ///   such as `prepare.steps[0].pivot.measures[0].column`, or `CancellationError` in a cancelled task.
@@ -40,13 +37,9 @@ extension Projector {
     }
 
     private func computed(_ document: DiagramDocument, limits: PivotLimits) throws -> PreparedDocument {
-        guard document.prepare != nil || document.projection.others != nil else { return PreparedDocument(document: document) }
+        guard let preparation = document.prepare else { return PreparedDocument(document: document) }
         guard let specimen = catalog.specimens(for: document.projection.type).first else {
             throw ProjectionError.unknownSelector(document.projection.type.description)
-        }
-        let gathering = Gathering(specimen: specimen)
-        guard let preparation = document.prepare else {
-            return PreparedDocument(document: try gathering.apply(to: document, limits: limits))
         }
         guard case .rows(let rows) = document.source.content else {
             throw DiagramDocumentError(findings: [SelectionFinding(
@@ -90,7 +83,7 @@ extension Projector {
         if prepared.projection.additive == nil {
             prepared.projection.additive = additivity(of: result, roles: document.projection.roles, in: specimen)
         }
-        return PreparedDocument(document: try gathering.apply(to: prepared, limits: limits), computation: computation)
+        return PreparedDocument(document: prepared, computation: computation)
     }
 
     /// The significant digits an ordinary number of an engine keeps.

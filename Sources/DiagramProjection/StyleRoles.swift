@@ -98,15 +98,13 @@ public struct StyleRoles: Hashable, Sendable, Codable {
     /// The roles as a recipe reads them, with values made from them. `gridColor` and `fontStack` are for
     /// engines whose source wins over the document style. They are what the
     /// adapters fill in themselves when a source leaves them out. `separator` is the
-    /// width of the lines between cells and sectors: the gap, or a stroke where there is none. `gathered` is the
-    /// grey of a member that stands for several small ones.
+    /// width of the lines between cells and sectors: the gap, or a stroke where there is none.
     func recipeValue() throws -> JSONValue {
         guard case .object(var roles) = try JSONValue(data: JSONEncoder().encode(self)) else {
             throw ProjectionError.missingStyleRole("style")
         }
         roles["gridColor"] = .string(gridColor)
         roles["fontStack"] = .string("\"\(fontFamily)\", system-ui, sans-serif")
-        roles["gathered"] = .string(gathered)
         roles["separator"] = .number(markGap > 0 ? markGap : strokeWidth)
         return .object(roles)
     }
@@ -117,31 +115,6 @@ public struct StyleRoles: Hashable, Sendable, Codable {
         func channel(_ a: UInt8, _ b: UInt8) -> UInt8 { UInt8((Double(b) + (Double(a) - Double(b)) * 0.35).rounded()) }
         return DiagramColor(red: channel(line.red, paper.red), green: channel(line.green, paper.green),
                             blue: channel(line.blue, paper.blue)).hex
-    }
-
-    /// The palest step from the background to ``labelColor`` that a mark can have, with a contrast of 3.
-    var gathered: String {
-        guard let paper = Self.mix(background, background, 0) else { return labelColor }
-        let ground = Self.luminance(paper)
-        for step in 1..<20 {
-            guard let color = Self.mix(background, labelColor, Double(step) / 20) else { return labelColor }
-            let light = Self.luminance(color)
-            if (max(light, ground) + 0.05) / (min(light, ground) + 0.05) >= 3 { return Self.hex(color) }
-        }
-        return labelColor
-    }
-
-    /// The colour of the member at `place`. After the last palette colour, the next round is mixed with the text colour.
-    func color(at place: Int) -> String {
-        let color = palette[place % palette.count], round = place / palette.count
-        guard round > 0 else { return color }
-        return Self.mix(color, labelColor, min(0.4 * Double(round), 0.8)).map(Self.hex) ?? color
-    }
-
-    private static func mix(_ first: String, _ second: String, _ share: Double) -> RGBColor? {
-        guard let from = ColorFilter.components(first), let to = ColorFilter.components(second) else { return nil }
-        let parts = zip(from, to).map { $0 + ($1 - $0) * share }
-        return RGBColor(red: parts[0], green: parts[1], blue: parts[2])
     }
 
     static func hex(_ color: RGBColor) -> String {

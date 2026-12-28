@@ -3,12 +3,6 @@ keyed-measures/tile-composition/proportional-tile-composition → ECharts 6 opti
 A treemap of one level, the largest tile first. A tile too small for its name stays without one.
 {%- endcomment -%}
 {%- assign names = data | map: "category" -%}
-{%- assign rows = data -%}
-{%- if others -%}
-  {%- comment -%} What stands for several small ones comes last, whatever its value. {%- endcomment -%}
-  {%- assign rest = data | where: "category", others.label -%}
-  {%- assign rows = data | reject: "category", others.label | reverse | sort: "value" | reverse | concat: rest -%}
-{%- endif -%}
 {
   "animation": false,
   "backgroundColor": {{ style.background | to_json }},
@@ -17,16 +11,13 @@ A treemap of one level, the largest tile first. A tile too small for its name st
   "title": {"text": {{ context.unit | to_json }}, "left": 12, "bottom": 6, "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": 11, "fontWeight": "normal", "width": {{ parameters.width | minus: 24 | at_least: 1 }}, "overflow": "truncate", "ellipsis": "…"}},
   "series": [
     {
-      "type": "treemap", "left": 8, "right": 8, "top": 8, "bottom": 28, "roam": false, "nodeClick": false, "breadcrumb": {"show": false},{% if others %} "sort": false,{% endif %}
+      "type": "treemap", "left": 8, "right": 8, "top": 8, "bottom": 28, "roam": false, "nodeClick": false, "breadcrumb": {"show": false},
       "itemStyle": {"borderColor": {{ style.background | to_json }}, "borderWidth": 0, "gapWidth": 3},
       "visibleMin": 2600,
       "label": {"position": "insideTopLeft", "distance": 6, "color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}, "lineHeight": {{ style.fontSize | times: 1.4 }}, "overflow": "truncate", "ellipsis": "…"},
       "data": [
-      {%- for row in rows -%}
+      {%- for row in data -%}
         {%- assign place = forloop.index0 | modulo: style.palette.size -%}
-        {%- if others -%}
-          {%- for name in names -%}{%- if name == row.category -%}{%- assign place = forloop.index0 | modulo: style.palette.size -%}{%- endif -%}{%- endfor -%}
-        {%- endif -%}
         {%- capture label -%}{{ row.category }}{% if parameters.showValues %}
 {{ row.value | decimals }}{% endif %}{%- endcapture -%}
         {"name": {{ label | to_json }}, "value": {{ row.value }}, "itemStyle": {"color": {{ style.background | mix: style.palette[place], 0.45 | to_json }}}}{% unless forloop.last %}, {% endunless %}
