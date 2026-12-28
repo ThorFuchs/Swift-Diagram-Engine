@@ -62,6 +62,21 @@ struct NotebookLookTests {
         #expect(notebook.leftOut == normal.leftOut)
     }
 
+    /// The parts of a ring have their drawn outlines, not the line in the colour of the background.
+    @Test(arguments: ["echarts", "vega-lite"])
+    func ringsKeepTheirOutlines(engine: String) async throws {
+        let specimen = try #require(projector.catalog.specimen("radial-part-to-whole"))
+        func width(_ theme: [String: String]) async throws -> JSONValue? {
+            let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                        parameters: specimen.example.parameters, theme: theme)
+            let source = try JSONValue(json: await projector.project(input, engine: engine).request.source)
+            if engine == "echarts" { return source["series"]?.arrayValue?.first?["itemStyle"]?["borderWidth"] }
+            return (source["mark"] ?? source["layer"]?.arrayValue?.first?["mark"])?["strokeWidth"]
+        }
+        #expect(try await width(theme) == .number(0))
+        #expect(try await width(["theme": "editorial"]) == .number(2.5))
+    }
+
     /// An engine without the look draws the theme as usual, and the projection says so.
     @Test func anEngineWithoutTheLookIsNamed() async throws {
         let selector = try #require(ProfileSelector("keyed-measures/bar/grouped-column"))
