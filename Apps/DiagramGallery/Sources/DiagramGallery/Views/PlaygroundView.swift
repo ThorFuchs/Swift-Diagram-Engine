@@ -12,7 +12,7 @@ struct PlaygroundSidebar: View {
                 ForEach(model.engines) { engine in
                     Button {
                         withAnimation(.smooth) { model.playgroundEngine = engine }
-                        model.compactColumn = .detail
+                        model.leaveControls()
                     } label: {
                         HStack {
                             Label {

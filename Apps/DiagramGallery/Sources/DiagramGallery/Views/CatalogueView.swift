@@ -98,8 +98,17 @@ private struct FilterRow: View {
 /// look. The search field and the filters narrow it.
 struct CatalogueWall: View {
     @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
+        if showsOneColumn {
+            wall.searchable(text: $model.search, prompt: "Search types")
+        } else {
+            wall
+        }
+    }
+
+    @ViewBuilder private var wall: some View {
         let models = model.catalogueModels
         ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], alignment: .leading, spacing: 14) {

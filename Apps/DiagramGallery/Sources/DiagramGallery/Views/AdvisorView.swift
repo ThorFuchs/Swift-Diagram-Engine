@@ -44,7 +44,7 @@ struct AdvisorPanel: View {
                         Button {
                             desk.show(advice)
                             model.select(nil, in: .advisor)
-                            model.compactColumn = .detail
+                            model.leaveControls()
                         } label: {
                             Label(advice.request, systemImage: "clock")
                                 .lineLimit(2)
@@ -62,7 +62,7 @@ struct AdvisorPanel: View {
     private func ask() {
         guard let knowledge = model.knowledge, desk.canAsk else { return }
         model.select(nil, in: .advisor)
-        model.compactColumn = .detail
+        model.leaveControls()
         desk.ask(knowledge)
     }
 }

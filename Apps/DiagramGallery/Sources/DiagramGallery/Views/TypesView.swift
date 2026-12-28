@@ -46,11 +46,13 @@ struct TypeList: View {
     let item: SidebarItem
     let title: String
     let showsExamples: Bool
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
         let families = model.families(of: item)
         let types = families.flatMap(\.types)
-        List(selection: Binding(get: { model.typeSelection(in: item) }, set: { model.select($0, in: item) })) {
+        List(selection: model.rowSelection(inOneColumn: showsOneColumn, get: { model.typeSelection(in: item) },
+                                           set: { model.select($0, in: item) })) {
             if showsExamples {
                 ForEach(types) { type in
                     Section {
@@ -145,6 +147,7 @@ private struct StatusIcon: View {
 struct TypeDetail: View {
     @Bindable var model: GalleryModel
     let type: DiagramTypes.Kind
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     private var document: DiagramDocument? {
         type.specimen.flatMap { model.projections.document(of: $0, theme: model.documentTheme) }
@@ -181,7 +184,7 @@ struct TypeDetail: View {
                 .help("Show or hide what the diagram says, hides and is not for")
             }
             if let specimen = type.specimen, let document {
-                ToolbarItemGroup(placement: .primaryAction) {
+                ToolbarItemGroup(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
                     if model.projections.isEdited(specimen) {
                         Button("Reset", systemImage: "arrow.uturn.backward") {
                             withAnimation(.smooth) { model.projections.reset(specimen) }

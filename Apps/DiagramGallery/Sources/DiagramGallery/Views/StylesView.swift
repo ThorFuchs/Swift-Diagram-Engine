@@ -5,12 +5,13 @@ import Diagrams
 /// design-token themes the engine resolves into a document style.
 struct StyleList: View {
     @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
-        List(selection: Binding<String?>(get: { model.theme ?? StyleList.ownLook },
-                                         set: { choice in
-                                             withAnimation(.smooth) { model.theme = choice == StyleList.ownLook ? nil : choice }
-                                         })) {
+        List(selection: model.rowSelection(inOneColumn: showsOneColumn, get: { model.theme ?? StyleList.ownLook },
+                                           set: { choice in
+                                               withAnimation(.smooth) { model.theme = choice == StyleList.ownLook ? nil : choice }
+                                           })) {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Engine Defaults").font(.headline)

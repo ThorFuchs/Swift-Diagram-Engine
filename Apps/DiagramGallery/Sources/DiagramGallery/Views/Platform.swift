@@ -32,6 +32,22 @@ extension View {
     }
 }
 
+extension GalleryModel {
+    /// The selection of a list in the middle column.
+    ///
+    /// A single column goes on to the page as soon as its list has a selected row, and clears the selection on
+    /// the way back. So the list shows none there, keeps the last choice, and every tap opens the page.
+    func rowSelection<Row: Hashable>(inOneColumn: Bool, get: @escaping @MainActor () -> Row?,
+                                     set: @escaping @MainActor (Row?) -> Void) -> Binding<Row?> {
+        guard inOneColumn else { return Binding(get: get, set: set) }
+        return Binding(get: { nil }, set: { row in
+            guard let row else { return }
+            set(row)
+            self.leaveControls()
+        })
+    }
+}
+
 /// What a file dialog is open for.
 enum FileKind {
     /// A diagram source, for the playground.

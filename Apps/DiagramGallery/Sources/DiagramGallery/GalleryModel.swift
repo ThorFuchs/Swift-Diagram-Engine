@@ -24,13 +24,22 @@ public enum SidebarItem: Hashable, Sendable {
     /// A family, `model/family`, with its types and their examples.
     case family(String)
 
-    /// Whether the page itself is in the detail column, with only its controls in the middle one.
-    var opensDetail: Bool {
+    /// Whether the middle column holds only the controls of the page in the detail column. The others lead
+    /// from a list, or from the question to the advisor, to what the detail column shows.
+    var isPage: Bool {
         switch self {
-        case .home, .catalogue, .advisor, .playground, .dataset, .styles, .engineRoom: true
-        case .engine, .model, .question, .family: false
+        case .home, .catalogue, .playground, .dataset, .styles, .engineRoom: true
+        case .advisor, .engine, .model, .question, .family: false
         }
     }
+}
+
+/// What lies on the sidebar where only one column fits, as on an iPhone.
+enum Step: Hashable, Sendable {
+    /// The page, or the list of examples or types.
+    case middle
+    /// The example, type or answer chosen there.
+    case detail
 }
 
 /// The two ways into the examples, chosen at the top of the sidebar.
@@ -126,7 +135,11 @@ enum DrawingState: Sendable {
     func state(_ key: DrawingKey) -> DrawingState? { states[key] }
 
     func load(_ key: DrawingKey) async {
-        guard states[key] == nil, !inFlight.contains(key) else { return }
+        // The view that is drawing the key may go away and store nothing, so wait for its end and look again.
+        while inFlight.contains(key) {
+            do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
+        }
+        guard states[key] == nil else { return }
         inFlight.insert(key)
         defer { inFlight.remove(key) }
         let state: DrawingState
@@ -176,7 +189,8 @@ enum DrawingState: Sendable {
 
     var selection: SidebarItem? = .home {
         didSet {
-            if let selection { compactColumn = selection.opensDetail ? .detail : .content }
+            showsControls = false
+            path = [.middle]
             switch selection {
             case .engine: entrance = .engines
             case .model(let id): entrance = .types; expandedModels.insert(id)
@@ -186,11 +200,14 @@ enum DrawingState: Sendable {
             }
         }
     }
-    /// The column in front where only one fits, as on an iPhone.
-    var compactColumn = NavigationSplitViewColumn.detail
+    /// The way from the sidebar to what is in front, where only one column fits.
+    var path: [Step] = [.middle]
+    /// Whether a sheet shows the controls of the page, where only one column fits.
+    var showsControls = false
     /// Whether the Open dialog is up, and for what.
     var opensFile = false
     private(set) var fileKind = FileKind.diagram
+    @ObservationIgnored private var opensFileNext = false
     /// Which list the sidebar shows. Use ``enter(_:)`` to switch.
     private(set) var entrance: Entrance = .engines
     /// The models whose families the sidebar shows.
@@ -288,7 +305,25 @@ enum DrawingState: Sendable {
     /// Shows the Open dialog; ``FileOpening`` reads the file.
     func chooseFile(_ kind: FileKind) {
         fileKind = kind
-        opensFile = true
+        // Over a sheet the dialog would not open, so it follows the sheet.
+        if showsControls {
+            opensFileNext = true
+            showsControls = false
+        } else {
+            opensFile = true
+        }
+    }
+
+    /// The controls are gone; now the Open dialog has room.
+    func controlsClosed() {
+        if opensFileNext { opensFile = true }
+        opensFileNext = false
+    }
+
+    /// Goes from the controls or a list to what they lead to, where only one column fits.
+    func leaveControls() {
+        showsControls = false
+        if selection?.isPage == false { path = [.middle, .detail] }
     }
 
     /// Opens a file in the playground, choosing the engine by its name and,
@@ -302,6 +337,8 @@ enum DrawingState: Sendable {
         }
         openInPlayground(source, engine: engine, file: url)
     }
+
+    var isSearching: Bool { !search.trimmingCharacters(in: .whitespaces).isEmpty }
 
     /// Examples whose title, summary or source contains the search text.
     var searchResults: [GalleryExample] {
@@ -325,7 +362,7 @@ enum DrawingState: Sendable {
         search = ""
         selection = .engine(example.engine)
         selectedExample[example.engine] = example.id
-        compactColumn = .detail
+        path = [.middle, .detail]
     }
 
     // MARK: Diagram types
@@ -340,7 +377,7 @@ enum DrawingState: Sendable {
         let family = SidebarItem.family("\(type.selector.model)/\(type.selector.family)")
         selectedType[family] = .type(type.id)
         selection = family
-        compactColumn = .detail
+        path = [.middle, .detail]
     }
 
     /// Opens a type from a tile or a card: in place on the catalogue and advisor pages, otherwise under its family.
@@ -385,8 +422,8 @@ enum DrawingState: Sendable {
     func enter(_ entrance: Entrance) {
         guard entrance != self.entrance else { return }
         // Only the sidebar's list changes, so a single column stays where it is.
-        let column = compactColumn
-        defer { compactColumn = column }
+        let path = path
+        defer { self.path = path }
         switch (entrance, selection) {
         case (.types, .some(.engine(let engine))):
             if let example = selectedExample[engine].flatMap(catalogue.example(id:)), let type = type(of: example) {

@@ -196,10 +196,10 @@ or open `Apps/DiagramGallery/App/DiagramGallery.xcodeproj`, choose your team
 under Signing & Capabilities, and run the *Diagram Gallery* scheme on the Mac, an
 iPhone, an iPad or a simulator.
 
-On an iPhone the three columns become one, and *Show Page* leads from a page's
-controls to the page. *Save As* is *Share* there, and the advisor offers only the
-model on the device, because an app on iOS can't check its own entitlement for
-Private Cloud Compute.
+On an iPhone the pages lie in one stack behind the sidebar, and what stands beside
+a page on the Mac opens as a sheet with *Controls*. *Save As* is *Share* there, and
+the advisor offers only the model on the device, because an app on iOS can't check
+its own entitlement for Private Cloud Compute.
 
 ### Overview images
 
