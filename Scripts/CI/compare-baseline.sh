@@ -41,6 +41,12 @@ specimens() { # catalog.txt; fails without exactly one count
     echo "$count"
 }
 
+hold() { # manifest, package, first version that is too new
+    grep -qE "$2\.git\", from: \"[0-9.]+\"" "$1" || { echo "$1 does not ask for $2 as expected" >&2; return 1; }
+    sed -E "s/($2\.git\"), from: (\"[0-9.]+\")/\1, \2..<\"$3\"/" "$1" > "$1.held"
+    mv "$1.held" "$1"
+}
+
 revisionless() { sed -E 's/(\+swift-[a-z-]+)\.[0-9]+/\1/g' "$1"; }
 
 case ${1:-} in
@@ -57,6 +63,11 @@ baseline)
     for recipe in "${changed[@]}"; do
         cp "$root/$recipes/$recipe.liquid" "$source/$recipes/"
     done
+    # The baseline asks for Swift-Styles before 1.0. Later releases of these three ask for Swift-Style-Engine, its new
+    # name, and SwiftPM refuses both in one graph. None of the three is compared.
+    hold "$source/Package.swift" Swift-Composition-Graphics 0.11.1
+    hold "$source/Package.swift" Swift-Temporal-Graphics 0.6.2
+    hold "$source/Package.swift" Swift-Chart-Graphics 0.9.1
     clients "$source" "$folder/baseline"
     ;;
 candidate)
