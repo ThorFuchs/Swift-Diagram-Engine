@@ -32,8 +32,14 @@ public final class EChartsDiagramEngine: DiagramEngine {
     }
 
     func options(for request: DiagramRequest) -> EChartsOptions {
+        var options = themedOptions(for: request)
+        options.look = request.style?.look ?? .normal
+        return options
+    }
+
+    private func themedOptions(for request: DiagramRequest) -> EChartsOptions {
         let size = request.chartSize ?? Self.defaultChartSize
-        guard let style = request.style, !style.isEmpty else {
+        guard let style = request.style, !style.isEmptyApartFromLook else {
             return EChartsOptions(width: size.width, height: size.height,
                                   theme: request.appearance == .dark ? .dark : .default, idPrefix: request.idPrefix)
         }
@@ -48,13 +54,18 @@ public final class EChartsDiagramEngine: DiagramEngine {
                               fontFamily: style.cssFontFamily, idPrefix: request.idPrefix)
     }
 
+    /// The renderer for the PDF with the fonts of the style and of its look, or nil when the default one has them.
+    private nonisolated static func fonts(for request: DiagramRequest) -> VectorRenderer? {
+        StyleFonts.renderer(for: request.style, more: request.style?.notebookFonts ?? [])
+    }
+
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
         try request.style?.validate()
         let chart = StyledChart(request)
         let options = options(for: chart.request)
         do {
             let artwork: Artwork
-            let fonts = StyleFonts.renderer(for: request.style)
+            let fonts = Self.fonts(for: request)
             if chart.fills != nil || fonts != nil {
                 let source = chart.request.source, fills = chart.fills, renderer = renderer
                 artwork = try await Task.detached(priority: Task.currentPriority) {
@@ -80,7 +91,7 @@ public final class EChartsDiagramEngine: DiagramEngine {
     /// Nil for a chart with gradients, patterns or a font of its own, which this engine doesn't keep.
     public func cached(_ request: DiagramRequest) -> Result<DiagramArtwork, DiagramError>? {
         let chart = StyledChart(request)
-        guard chart.fills == nil, StyleFonts.renderer(for: request.style) == nil else { return nil }
+        guard chart.fills == nil, Self.fonts(for: request) == nil else { return nil }
         return renderer.cached(chart.request.source, options: options(for: chart.request)).map { result in
             result.map { artwork in
                 DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg,

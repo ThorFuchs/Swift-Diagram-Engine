@@ -166,6 +166,6 @@
         }
       }
     },
-    "style": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The theme and other modifiers of Swift-Styles." }
+    "style": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "The theme and other modifiers of Swift-Styles. `profile` names diagram-rounded-v1 or diagram-v1, `look` is normal or notebook." }
   }
 }

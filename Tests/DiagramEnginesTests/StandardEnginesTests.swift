@@ -256,6 +256,35 @@ struct StandardEnginesTests {
         }
     }
 
+    /// Every engine with a notebook look gets it from the style, alone and in a theme, and draws it every time.
+    @Test func scriptEnginesDrawTheNotebookLook() async throws {
+        let projector = try Projector.bundled()
+        for language in [DiagramLanguage.mermaid, .plantUML, .vegaLite, .echarts, .g2, DiagramLanguage(id: "observable-plot")!] {
+            let raw = DiagramRequest(language: language, source: try #require(Self.samples[language]))
+            var alone = raw
+            alone.style = DiagramStyle()
+            alone.style?.look = .notebook
+            let requests = [("alone", raw, alone),
+                            ("in a theme", try projector.themedRequest(raw, theme: ["theme": "editorial"]),
+                             try projector.themedRequest(raw, theme: ["theme": "editorial", "look": "notebook"]))]
+            for (name, normal, notebook) in requests {
+                let exact = try await registry.render(normal), drawn = try await registry.render(notebook)
+                let exactSVG = try #require(exact.svg), svg = try #require(drawn.svg)
+                #expect(svg != exactSVG && svg.contains("Noteworthy") && !exactSVG.contains("Noteworthy"), "\(language.id) \(name)")
+                // rough.js writes curves with round ends in place of exact shapes.
+                #expect(svg.contains("stroke-linecap"), "\(language.id) \(name)")
+                #expect(drawn.pdf.starts(with: Data("%PDF".utf8)) && drawn.pdf != exact.pdf, "\(language.id) \(name)")
+                // The second time, the drawing may come from a cache, which must not mix the looks.
+                #expect(try await registry.render(notebook).svg == svg, "\(language.id) \(name)")
+                #expect(try await registry.render(normal).svg == exactSVG, "\(language.id) \(name)")
+                #if os(macOS)
+                let fonts = try fontNames(in: drawn.pdf)
+                #expect(fonts.contains { $0.contains("Noteworthy") }, "\(language.id) \(name): \(fonts)")
+                #endif
+            }
+        }
+    }
+
     #if os(macOS)
     /// The notebook look of Observable Plot is set by hand, in the PDF as well.
     @Test func filledPlotsKeepTheHandwriting() async throws {

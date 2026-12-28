@@ -45,7 +45,8 @@ jobs:
     if: needs.linux.outputs.prose != 'true'
     name: Apple platforms / Xcode 27.2
     runs-on: xcode-27
-    timeout-minutes: 90
+    # The job takes 57 to 90 minutes, depending on the runner.
+    timeout-minutes: 120
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -81,6 +82,14 @@ jobs:
           $CLI project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight --output evidence-out/cli-grouped-column.pdf
           $CLI project keyed-measures/bar/grouped-column --engine chart-graphics --theme midnight --output evidence-out/cli-native-chart.pdf
           $CLI project trees/tree/tidy-tree --engine graph-graphics --theme editorial --output evidence-out/cli-native-tree.pdf
+          for engine in echarts vega-lite plot; do
+            $CLI project keyed-measures/bar/grouped-column --engine $engine --theme editorial --look notebook --format png --output evidence-out/notebook-$engine.png
+          done
+          $CLI render /tmp/flow.mmd --look notebook --format png --output evidence-out/notebook-mermaid.png
+          printf '{"type": "interval", "data": [{"a": "x", "v": 3}, {"a": "y", "v": 5}], "encode": {"x": "a", "y": "v", "color": "a"}}' > /tmp/bars.g2.json
+          $CLI render /tmp/bars.g2.json --look notebook --format png --output evidence-out/notebook-antv-g2.png
+          printf '@startuml\nAlice -> Bob: Light\n@enduml\n' > /tmp/light.puml
+          $CLI render /tmp/light.puml --look notebook --format png --output evidence-out/notebook-plantuml.png
           F=Tests/DiagramProjectionTests/Fixtures/sales-by-channel
           $CLI select --data $F/data.json --context $F/context.json --additive yes \
             --profile keyed-measures/bar/grouped-column,keyed-measures/bar/stacked-absolute-column | tee evidence-out/cli-select.txt

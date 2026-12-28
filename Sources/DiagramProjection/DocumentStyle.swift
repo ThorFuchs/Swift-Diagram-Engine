@@ -19,6 +19,7 @@ import Foundation
 /// | `lineColor`         | `stroke`                               |
 /// | `accent`            | the palette's first color              |
 /// | `palette`           | `palette`, at most 16 colors           |
+/// | `look`              | `look`; a notebook has no `fontFamily`, so engines take their handwriting |
 /// | `parts`: node, edge, group | `nodeFill`, `nodeRadius` and shades of `labelColor` and the accent, only when the theme shapes nodes |
 ///
 /// Recipes keep the original CSS pixels. Convert only the document style,
@@ -39,6 +40,9 @@ extension DiagramStyle {
             accent: colors.first,
             palette: Self.paletteSizes.contains(palette.count) ? palette : []
         )
+        if let look = roles.look { self.look = look }
+        // Without a font of its own the style leaves the notebook look its handwriting.
+        if look == .notebook { fontFamily = nil }
         addNodeParts(roles)
     }
 

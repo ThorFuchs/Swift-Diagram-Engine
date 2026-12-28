@@ -32,12 +32,14 @@ public final class MermaidDiagramEngine: DiagramEngine {
 
     func options(for request: DiagramRequest) -> MermaidRenderOptions {
         let theme: MermaidTheme
-        if let style = request.style, !style.isEmpty {
+        if let style = request.style, !style.isEmptyApartFromLook {
             theme = .custom(Self.variables(style, appearance: request.appearance))
         } else {
             theme = request.appearance == .dark ? .dark : .default
         }
-        return MermaidRenderOptions(theme: theme, idPrefix: request.idPrefix, lockTheme: lockTheme)
+        var options = MermaidRenderOptions(theme: theme, idPrefix: request.idPrefix, lockTheme: lockTheme)
+        options.look = request.style?.look ?? .normal
+        return options
     }
 
     /// Mermaid's `base` theme from the document style: nodes are a light tint

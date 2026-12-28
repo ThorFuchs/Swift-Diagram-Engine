@@ -35,6 +35,12 @@ What the source sets itself usually wins. A calendar takes one of the bundled
 themes by name. In a colour document the colours are the data, and in a type
 specimen the faces are. A theme changes only the sheet around them.
 
+## Notebook look
+
+Add `"look": "notebook"` to a theme to draw it with wavering lines, hatched areas and handwriting.
+``ThemedSource/drawsNotebook(_:)`` tells which engines do. The others draw the theme as usual, and
+``Projection/leftOut`` says so.
+
 ## Backgrounds
 
 Some drawings have no background of their own. Place a themed drawing on the

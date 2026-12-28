@@ -78,6 +78,12 @@ public enum ThemedSource {
         }
     }
 
+    /// Whether the engine of `language` draws the notebook look: Mermaid, PlantUML, Vega-Lite, ECharts, G2 and
+    /// Observable Plot. The others draw the theme as usual.
+    public static func drawsNotebook(_ language: DiagramLanguage) -> Bool {
+        [.mermaid, .plantUML, .vegaLite, .echarts, .g2, observablePlot].contains(language)
+    }
+
     /// `request` in the theme of `roles`: its style and appearance, and for
     /// Plot and temporal graphics its source. A backend the theme does not
     /// reach gets the request unchanged.
@@ -90,6 +96,7 @@ public enum ThemedSource {
     public static func request(_ request: DiagramRequest, roles: StyleRoles, themeName: String?) -> DiagramRequest {
         let reach = reach(of: request.language)
         guard reach != .none else { return request }
+        let roles = roles.drawn(in: request.language)
         var themed = request
         themed.appearance = roles.isDark ? .dark : .light
         themed.style = DiagramStyle(roles: roles)

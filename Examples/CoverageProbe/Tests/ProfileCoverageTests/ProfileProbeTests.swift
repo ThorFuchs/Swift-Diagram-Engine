@@ -97,6 +97,18 @@ private let key = "keyed-measures/bar/grouped-column", points = "role-structured
         #expect(no.additive == false && no.contract.state == .refused && no.violations.map(\.path) == [path] && no.violations.first?.code == "notAdditive")
     }
 
+    /// The entries behind "Other" aren't in the contract before the preparation, though the document computes nothing else.
+    @Test func smallMembersAreGatheredFirst() async throws {
+        let type = "keyed-measures/composition/radial-part-to-whole"
+        let own = try probe(fixtures: [OptionFixture(id: "others", type: type, uses: [], set: ["/projection/others": .object(["max": .number(2)]), OptionFixture.additive: .bool(true)],
+                                                     basis: "Each vote was cast for one party.")])
+        let whole = await own.observe(.init(type: type, engine: "vega-lite", fixture: "example"))
+        let gathered = await own.observe(.init(type: type, engine: "vega-lite", fixture: "others"))
+        #expect(whole.preparation.state == .notNeeded)
+        #expect(gathered.preparation.state == .passed && gathered.contract.state == .passed && gathered.additive == true)
+        #expect(gathered.projection.state == .passed && gathered.sourceDigest != whole.sourceDigest)
+    }
+
     @Test func aMemberCanBeLeftOut() async throws {
         let type = "indexed-series/timeline/ordered-event-timeline"
         let bare = OptionFixture(id: "bare", type: type, uses: [], set: [:], remove: (0..<6).map { "/source/rows/\($0)/section" })

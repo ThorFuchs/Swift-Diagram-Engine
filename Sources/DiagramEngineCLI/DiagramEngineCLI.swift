@@ -25,15 +25,17 @@ struct DiagramEngineCLI {
     static let usage = """
         usage: diagram-engine capabilities
                diagram-engine render <file|-> [--language <id>] [--appearance light|dark]
+                                     [--look normal|notebook]
                                      [--format pdf|svg|png] [--output <file>]
                diagram-engine project <model/family/profile> --engine <id> [--data <file>]
                                      [--context <file>] [--parameters <file>] [--theme <name>]
-                             [--profile diagram-rounded-v1|diagram-v1]
+                             [--profile diagram-rounded-v1|diagram-v1] [--look normal|notebook]
                                      [--additive yes|no] [--allow-rounding <path,...>]
                                      [--source-only] [--format pdf|svg|png] [--output <file>]
                diagram-engine project <document.json|-> --engine <id>
                                      [--source-only] [--format pdf|svg|png] [--output <file>]
-               diagram-engine document <model/family/profile> [--theme <name>] [--profile <name>] [--output <file>]
+               diagram-engine document <model/family/profile> [--theme <name>] [--profile <name>]
+                                     [--look normal|notebook] [--output <file>]
                diagram-engine select --data <file> [--context <file>] [--additive yes|no]
                                      [--profile <model/family/profile>,...] [--allow-rounding <path,...>]
         """
@@ -111,7 +113,15 @@ struct DiagramEngineCLI {
             throw UsageError("give --language; no linked backend claims \(path)")
         }
         let source = try readText(path)
-        let request = DiagramRequest(language: language, source: source, appearance: try options.appearance())
+        var request = DiagramRequest(language: language, source: source, appearance: try options.appearance())
+        if let look = try options.look() {
+            var style = DiagramStyle()
+            style.look = look
+            request.style = style
+            if look == .notebook, !ThemedSource.drawsNotebook(language) {
+                FileHandle.standardError.write(Data("left out: \(language) has no notebook look\n".utf8))
+            }
+        }
         try write(try await runtime.render(request), options: options)
     }
 
@@ -121,10 +131,11 @@ struct DiagramEngineCLI {
             throw UsageError("project needs a model/family/profile selector or a document")
         }
         guard let engine = options["engine"] else { throw UsageError("project needs --engine") }
+        _ = try options.look()
         let projector = try Projector.bundled()
         if text == "-" || text.hasSuffix(".json") {
             // A document says everything but the engine; a second source for one fact would be ambiguous.
-            let extra = ["data", "context", "parameters", "theme", "profile", "additive", "allow-rounding"].filter { options[$0] != nil }
+            let extra = ["data", "context", "parameters", "theme", "profile", "look", "additive", "allow-rounding"].filter { options[$0] != nil }
             guard extra.isEmpty else {
                 throw UsageError("a document already contains \(extra.map { "--\($0)" }.joined(separator: ", "))")
             }
@@ -192,6 +203,7 @@ struct DiagramEngineCLI {
         guard let specimen = try Catalog.bundled().specimens(for: selector).first else {
             throw UsageError("no specimen for \(selector)")
         }
+        _ = try options.look()
         let document = try DiagramDocument(example: specimen, style: options.theme)
         try emit(Data((try document.text() + "\n").utf8), to: options["output"])
     }
@@ -305,9 +317,9 @@ struct Options {
 
     subscript(name: String) -> String? { values[name] }
 
-    /// The theme context and the profile, for a projection or a document.
+    /// The theme context, the profile and the look, for a projection or a document.
     var theme: [String: String] {
-        values.filter { ["theme", Projector.profileKey].contains($0.key) }
+        values.filter { ["theme", Projector.profileKey, Projector.lookKey].contains($0.key) }
     }
 
     func additive() throws -> Bool? {
@@ -321,6 +333,13 @@ struct Options {
 
     func precision() throws -> PrecisionPolicy {
         PrecisionPolicy(roundingAllowed: Set(values["allow-rounding"]?.split(separator: ",").map(String.init) ?? []))
+    }
+
+    func look() throws -> DiagramLook? {
+        try values[Projector.lookKey].map { text in
+            guard let look = DiagramLook(rawValue: text) else { throw UsageError("--look takes normal or notebook, not \(text)") }
+            return look
+        }
     }
 
     func appearance() throws -> DiagramAppearance {

@@ -11,7 +11,8 @@ public struct ProjectionInput: Sendable {
     public var context: JSONValue?
     public var parameters: JSONValue?
     /// DTCG modifier contexts, for example `["theme": "midnight"]`, and with `profile` the look itself:
-    /// `["profile": "diagram-v1"]` is the classic one. See ``Projector/profileKey``.
+    /// `["profile": "diagram-v1"]` is the classic one. See ``Projector/profileKey``. `["look": "notebook"]` draws
+    /// as in a notebook, see ``Projector/lookKey``.
     public var theme: [String: String]
     /// Facts about the data that its values can't show, such as additivity.
     public var qualifications: DataQualifications
@@ -83,6 +84,8 @@ public enum ProjectionError: Error, Equatable, Sendable {
     case missingStyleRole(String)
     /// The theme names a `DiagramProfile` that does not exist.
     case unknownProfile(String)
+    /// The theme names a look other than `normal` and `notebook`.
+    case unknownLook(String)
     case missingResource(String)
     case template(String)
     /// The payload has members that this engine can't draw, so the drawing would say less than the data.
@@ -125,6 +128,10 @@ public struct Projector: Sendable {
     /// The member of a theme that names a `DiagramProfile` for one request, next to `theme`.
     public static let profileKey = "profile"
 
+    /// The member of a theme that names a `DiagramLook`: `normal` or `notebook`. A notebook has wavering lines,
+    /// hatched areas and handwriting. ``ThemedSource/drawsNotebook(_:)`` tells which engines draw it.
+    public static let lookKey = "look"
+
     public init(catalog: Catalog, recipes: RecipeBook, resolver: DTCGResolver, bindings: StyleBindings) {
         self.catalog = catalog
         self.recipes = recipes
@@ -147,9 +154,18 @@ public struct Projector: Sendable {
 
     /// The style roles of a theme, from the profile that it names or else from the projector's own tokens.
     ///
-    /// - Throws: ``ProjectionError/unknownProfile(_:)``, or ``ProjectionError/missingStyleRole(_:)`` when the
+    /// - Throws: ``ProjectionError/unknownProfile(_:)``, ``ProjectionError/unknownLook(_:)``, or ``ProjectionError/missingStyleRole(_:)`` when the
     ///   theme does not define a role.
     public func roles(theme: [String: String] = [:]) throws -> StyleRoles {
+        var context = theme
+        guard let name = context.removeValue(forKey: Self.lookKey) else { return try profiledRoles(theme: context) }
+        guard let look = DiagramLook(rawValue: name) else { throw ProjectionError.unknownLook(name) }
+        var roles = try profiledRoles(theme: context)
+        if look != .normal { roles.look = look }
+        return roles
+    }
+
+    private func profiledRoles(theme: [String: String]) throws -> StyleRoles {
         var context = theme
         guard let name = context.removeValue(forKey: Self.profileKey), name != profile?.rawValue else {
             var roles = try StyleRoles(theme: resolver.resolve(context: context), bindings: bindings)
@@ -184,14 +200,21 @@ public struct Projector: Sendable {
         let semantics = catalog.checkSemantics(data: input.data, context: input.context, parameters: parameters,
                                                qualifications: input.qualifications, for: specimen)
         guard semantics.violations.isEmpty else { throw ProjectionError.semanticViolations(semantics.violations) }
-        let undrawn = try undrawnOptions(input, specimen: specimen, recipe: recipe)
+        var undrawn = try undrawnOptions(input, specimen: specimen, recipe: recipe)
         let refused = undrawn.filter { $0.effect == .refused }
         guard refused.isEmpty else { throw ProjectionError.optionsNotDrawn(refused) }
 
         try checkAdditions(input, specimen: specimen, engine: engineID)
 
         let defaulted = Self.defaultedNames(input.parameters, schema: specimen.parameters.schema)
-        let style = try roles(theme: input.theme)
+        let themed = try roles(theme: input.theme), style = themed.drawn(in: language)
+        if themed.look != style.look {
+            let others = engines(for: input.selector).filter { id in
+                catalog.engines.first { $0.id == id }?.language.map(ThemedSource.drawsNotebook) ?? false
+            }
+            undrawn.append(OptionFinding(path: "style.look", option: "style/look=notebook", engine: engineID, engines: others, effect: .noted,
+                                         message: "\(engineID) has no notebook look, so the drawing has exact lines."))
+        }
         let nested = try await nestedProjections(of: input, specimen: specimen, parameters: parameters)
         var recipeStyle = style
         if let others = input.others, others.role == specimen.parameters.others.first?.role {
