@@ -12,7 +12,7 @@ let package = Package(
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: engine),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.8.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.9.0"),
     ],
     targets: [
         .executableTarget(name: "ControlClient", dependencies: [

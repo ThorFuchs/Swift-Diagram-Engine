@@ -28,8 +28,8 @@ extension DiagramLanguage {
 /// ```
 ///
 /// `annotations` are arrows with the change from one mark to another, and `valueBreak`
-/// leaves out a stretch of the value axis. `dataTable` shows the numbers at the marks;
-/// see `ChartRequest`.
+/// leaves out a stretch of the value axis. `dataTable` shows the numbers at the marks,
+/// and `others` names the member that stands for several small ones; see `ChartRequest`.
 ///
 /// `parameters` and `theme` are optional. Without a `theme` the request's
 /// appearance decides, `standard` when light and `midnight` when dark, and
@@ -82,7 +82,7 @@ public struct ChartGraphicsSource: Sendable {
             let data = members.removeValue(forKey: "data"), context = members.removeValue(forKey: "context")
             let parameters = members.removeValue(forKey: "parameters") ?? [:]
             let annotations = members.removeValue(forKey: "annotations"), valueBreak = members.removeValue(forKey: "valueBreak")
-            let dataTable = members.removeValue(forKey: "dataTable")
+            let dataTable = members.removeValue(forKey: "dataTable"), others = members.removeValue(forKey: "others")
             if let extra = members.keys.min() { throw ChartIssue(.malformed, "unknown field '\(extra)'", path: "/\(extra)") }
             guard let selector, let data, let context else {
                 throw ChartIssue(.malformed, "selector, data and context are required")
@@ -92,7 +92,7 @@ public struct ChartGraphicsSource: Sendable {
             guard try Self.qualified.get().contains(ChartContract.forward(from: selector)?.selector ?? selector) else {
                 throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified chart", path: "/selector")
             }
-            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters, annotations: annotations, valueBreak: valueBreak, dataTable: dataTable)
+            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters, annotations: annotations, valueBreak: valueBreak, dataTable: dataTable, others: others)
             plan = try ChartPlan(self.request)
         } catch {
             throw DiagramError(chart: error)
@@ -155,7 +155,7 @@ extension DiagramError {
 @MainActor
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
     /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
-    nonisolated static let rendererVersion = "5"
+    nonisolated static let rendererVersion = "6"
     /// The size of a chart without `DiagramRequest.chartSize`, in points.
     public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
 

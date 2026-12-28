@@ -115,11 +115,12 @@ struct CatalogueTests {
         #expect(!drawing.pdf.isEmpty)
     }
 
-    /// The runtime keys its cache by engine version, which holds a fingerprint of the pictures.
+    /// The runtime keys its cache by engine version, which holds a fingerprint of the pictures and one of the engines
+    /// that draw the diagrams inside a document.
     @Test func theRuntimeDrawsWithThePictures() throws {
         let descriptor = try #require(GalleryRenderer.runtime.registry.descriptor(for: GalleryEngine.composition.diagramLanguage))
-        #expect(descriptor.engineVersion == CompositionAssets.options.engineVersion)
-        #expect(descriptor.engineVersion.contains("+assets."))
+        #expect(CompositionAssets.options.engineVersion.contains("+assets."))
+        #expect(descriptor.engineVersion.hasPrefix(CompositionAssets.options.engineVersion + "+engines."))
     }
 
     @Test func aPictureNobodyHandedOverIsAnError() async throws {

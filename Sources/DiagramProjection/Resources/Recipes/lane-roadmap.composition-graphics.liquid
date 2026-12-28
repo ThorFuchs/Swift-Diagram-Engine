@@ -1,0 +1,30 @@
+{%- comment -%}
+role-structured/outline/lane-roadmap → Swift-Composition-Graphics.
+A row for each lane. The periods are equally wide, and their widths do not measure time.
+The graphic is as high as its text; the height of the frame is no limit.
+{%- endcomment -%}
+{%- assign names = data | map: "lane" | uniq -%}
+{%- if context.laneOrder %}{% assign names = context.laneOrder %}{% endif -%}
+{
+  "schemaVersion": 1,
+  "outline": {
+    "form": "roadmap",
+    {%- if context.message %}
+    "message": {{ context.message | to_json }},
+    {%- endif %}
+    "periods": {{ context.periodOrder | to_json }},
+    "items": [
+      {%- for name in names %}
+      {%- assign rows = data | where: "lane", name %}
+      {%- assign outer = forloop.last %}
+      {%- for row in rows %}
+      {"group": {{ row.lane | to_json }}, "title": {{ row.plan | to_json }}, "start": {{ row.start | to_json }}
+        {%- if row.text %}, "text": {{ row.text | to_json }}{% endif %}
+        {%- if row.end %}, "end": {{ row.end | to_json }}{% endif %}
+        {%- if row.milestone %}, "milestone": true{% endif %}}{% unless outer and forloop.last %},{% endunless %}
+      {%- endfor %}
+      {%- endfor %}
+    ]
+  },
+  "frame": {"width": 680, "height": 400, "unit": "pt", "padding": 16}
+}

@@ -181,6 +181,29 @@ dated-event-timeline	All days belong to the declared calendar and time zone.
 strategy-house	Every pillar supports the goal, and the bases make possible what stands on them.
 equal-points	All points have the same rank and are of the same kind.
 argument-steps	Each step really comes after the one before it.
+level-pyramid	Every level rests on the one below it.
+core-rings	Every ring contains the ones inside it.
+four-fields	Every point is on the right side of both opposites.
+grouped-points	Every point belongs to its group and to no other.
+pros-and-cons	Both sides answer the same question.
+hub-and-spokes	Every point belongs directly to the subject in the middle.
+described-cycle	The last step leads back to the first.
+people-cards	Name, role and picture belong to the same person.
+described-milestones	The events follow time.
+quotes	The wording is that of the person.
+organization-chart	Everyone reports to the one named as the parent.
+nested-blocks	Every block is a part of its parent, or stands on it.
+statement-matrix	All things are judged by the same aspects.
+shifts	Before and after are about the same subject.
+lane-roadmap	The periods follow each other without a gap.
+portfolio-map	All things are judged by the same two scales.
+linked-statements	Each statement really follows from the one before it, as its link says.
+reasons-and-conclusion	The reasons together are enough for the conclusion.
+choice-grid	The options of a question exclude each other, unless several are chosen.
+driver-tree	The values fit together as combine says.
+question-tree	The parts of a question answer it completely.
+steps-and-support	Every support is needed for all steps.
+composition.message-figure	The diagrams show what the message says.
 bipartite-network	Each link really holds, and the weights are comparable.
 bundled-network	The groups are the ones the reader knows, because links are read by group.
 causal-loop	Each effect is a cause, not only something that happens at the same time.

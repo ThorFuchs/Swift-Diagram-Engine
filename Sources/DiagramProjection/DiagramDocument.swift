@@ -74,7 +74,8 @@ public struct DiagramDocument: Hashable, Sendable {
     /// `{"from": 1000, "to": 47800}` or `"auto"`, where the type takes one
     /// (`Specimen.Parameters.accepts`). Without it an axis is never cut.
     /// `dataTable` shows the numbers as a table at the marks, `true` or `{"total": true, "columns": ["stores"]}`
-    /// with further columns of the source.
+    /// with further columns of the source. `othersNote` writes the entries behind ``View/others`` below the drawing,
+    /// `true` or `{"more": "and {count} more"}` with the words for those without room.
     public var presentation: [String: JSON]
     /// The theme and any other modifier of Swift-Styles, such as
     /// `["theme": "midnight"]`.
@@ -155,12 +156,51 @@ public struct DiagramDocument: Hashable, Sendable {
         /// Whether the measure can be added up in this grouping; `nil` while
         /// nobody has confirmed it.
         public var additive: Bool?
+        /// Gathers the smallest members of a role into one. `nil`: every member is shown.
+        public var others: Others?
 
-        public init(type: ProfileSelector, roles: [String: String] = [:], options: [String: JSON] = [:], additive: Bool? = nil) {
+        public init(type: ProfileSelector, roles: [String: String] = [:], options: [String: JSON] = [:], additive: Bool? = nil,
+                    others: Others? = nil) {
             self.type = type
             self.roles = roles
             self.options = options
             self.additive = additive
+            self.others = others
+        }
+    }
+
+    /// Gathers the smallest members of a role into one, such as “Other”: `"auto"`, or
+    /// `{"max": 6, "label": "Other", "role": "segment"}` with any of these members.
+    ///
+    /// The values are added up, so the view has to declare them additive. The largest members stay in their
+    /// order, and the gathered one comes last. In a stack the sum over all columns decides, so
+    /// each column gathers the same segments. `Projector.prepare(_:)` of the module `DiagramPreparation` computes it.
+    public struct Others: Hashable, Sendable {
+        /// How many members are shown at most, the gathered one included. With no more members than that nothing
+        /// is gathered. `nil`: as many as the diagram type recommends (`Specimen.Parameters.others`).
+        public var max: Int?
+        /// The name of the gathered member; `nil` is “Other”. A member that has this name already is gathered too.
+        public var label: String?
+        /// The role whose members are gathered. `nil`: the first that the diagram type names.
+        public var role: String?
+        /// What was gathered, the largest first, once it is computed. The rows then have the sum under ``label``.
+        public var entries: [Entry]?
+
+        public init(max: Int? = nil, label: String? = nil, role: String? = nil, entries: [Entry]? = nil) {
+            self.max = max
+            self.label = label
+            self.role = role
+            self.entries = entries
+        }
+
+        public struct Entry: Hashable, Sendable {
+            public var name: String
+            public var value: JSON
+
+            public init(name: String, value: JSON) {
+                self.name = name
+                self.value = value
+            }
         }
     }
 }
@@ -220,6 +260,15 @@ extension DiagramDocument {
             }
             if !self.projection.options.isEmpty { projection["options"] = try Self.object(self.projection.options) }
             projection["additive"] = self.projection.additive.map(JSON.boolean)
+            projection["others"] = try self.projection.others.map { others in
+                guard others != Others() else { return .string("auto") }
+                var members: [String: JSON] = [:]
+                members["max"] = try others.max.map { try JSON.parse(String($0)) }
+                members["label"] = others.label.map(JSON.string)
+                members["role"] = others.role.map(JSON.string)
+                members["entries"] = try others.entries.map { .array(try $0.map { try Self.object(["name": .string($0.name), "value": $0.value]) }) }
+                return try Self.object(members, first: ["role", "max", "label"])
+            }
 
             var members: [JSONMember] = [
                 JSONMember("version", value: try JSON.parse(String(Self.version))),
@@ -404,7 +453,7 @@ private struct DocumentReader {
             report("projection", "The document has no projection.", "Add the diagram type and its roles.")
             return nil
         }
-        guard let members = members(json, at: "projection", allowed: ["type", "roles", "options", "additive"]) else { return nil }
+        guard let members = members(json, at: "projection", allowed: ["type", "roles", "options", "additive", "others"]) else { return nil }
         let roles = strings(members["roles"], at: "projection.roles")
         let options = self.members(members["options"], at: "projection.options") ?? [:]
         var additive: Bool?
@@ -414,10 +463,41 @@ private struct DocumentReader {
                 report("projection.additive", "This has to be true or false.", "Leave it out while it isn't confirmed.")
             }
         }
+        let others = others(members["others"], at: "projection.others")
         guard let type = string(members["type"], at: "projection.type").flatMap({ ProfileSelector($0) }) else {
             report("projection.type", "The projection names no diagram type.", "Use model/family/profile, such as keyed-measures/bar/grouped-column.")
             return nil
         }
-        return DiagramDocument.View(type: type, roles: roles, options: options, additive: additive)
+        return DiagramDocument.View(type: type, roles: roles, options: options, additive: additive, others: others)
+    }
+
+    private mutating func others(_ json: JSON?, at path: String) -> DiagramDocument.Others? {
+        guard let json else { return nil }
+        if json.stringValue == "auto" { return DiagramDocument.Others() }
+        guard json.objectValue != nil else {
+            report(path, "This has to be \"auto\" or an object.", "Write \"auto\", or { \"max\": 6 }.")
+            return nil
+        }
+        let members = members(json, at: path, allowed: ["max", "label", "role", "entries"]) ?? [:]
+        var others = DiagramDocument.Others(label: string(members["label"], at: "\(path).label"), role: string(members["role"], at: "\(path).role"))
+        if let value = members["max"] {
+            others.max = value.intValue
+            if (others.max ?? 0) < 2 {
+                report("\(path).max", "This has to be a whole number from 2 on.", "The number counts the gathered member, so 6 shows the five largest and that one.")
+            }
+        }
+        if let value = members["entries"] {
+            let entries = value.arrayValue?.compactMap { entry -> DiagramDocument.Others.Entry? in
+                guard let object = entry.objectValue, object.count == 2, let name = object["name"]?.stringValue, let number = object["value"], number.numberValue != nil else { return nil }
+                return .init(name: name, value: number)
+            }
+            if let entries, entries.count == value.arrayValue?.count, others.label != nil, others.role != nil {
+                others.entries = entries
+            } else {
+                report("\(path).entries", "These are the gathered members of a computed document, each with its name and number, together with label and role.",
+                       "Leave them out; prepare(_:) computes them.")
+            }
+        }
+        return others
     }
 }
