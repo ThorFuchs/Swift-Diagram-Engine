@@ -206,7 +206,8 @@ struct FindingRow: View {
 /// changes the drawings, never the data.
 struct DatasetDetail: View {
     @Bindable var model: GalleryModel
-    @Environment(\.showsOneColumn) private var showsOneColumn
+    /// Whether the views lie one below the other. Beside the two other columns of an iPad there is no room for two.
+    @State private var isNarrow = false
 
     private var workbench: DatasetWorkbench { model.workbench }
 
@@ -222,7 +223,7 @@ struct DatasetDetail: View {
                     Button("Load Sample", systemImage: "tray.and.arrow.down") { workbench.loadSample() }
                 }
             } else {
-                if showsOneColumn {
+                if isNarrow {
                     ScrollView {
                         VStack(spacing: 16) {
                             panels
@@ -241,6 +242,9 @@ struct DatasetDetail: View {
                 }
             }
         }
+        #if os(iOS)
+        .onGeometryChange(for: Bool.self) { $0.size.width < 720 } action: { isNarrow = $0 }
+        #endif
         .background { AuroraBackground(tint: .mint).ignoresSafeArea() }
         .navigationTitle(workbench.origin ?? "Your Data")
         .toolbar {
@@ -248,7 +252,7 @@ struct DatasetDetail: View {
                 Button("Open Data…", systemImage: "folder") { model.chooseFile(.data) }
                     .help("Open a JSON file of rows; a context.json next to it comes along")
             }
-            ToolbarItemGroup(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
+            ToolbarItemGroup(placement: isNarrow ? .secondaryAction : .primaryAction) {
                 Picker("Additivity", selection: Binding(get: { workbench.additivity }, set: { workbench.additivity = $0 })) {
                     ForEach(DatasetWorkbench.Additivity.allCases) { Text($0.title).tag($0) }
                 }
@@ -257,10 +261,10 @@ struct DatasetDetail: View {
                     Picker("Theme", selection: Binding(get: { workbench.theme }, set: { workbench.theme = $0 })) {
                         ForEach(projector.resolver.modifiers["theme"] ?? [], id: \.self) { Text($0.capitalized).tag($0) }
                     }
-                    .toolbarPicker(asMenu: showsOneColumn)
+                    .toolbarPicker(asMenu: isNarrow)
                     .help("The design-token theme both views draw with")
                     ShapePicker(model: model)
-                        .toolbarPicker(asMenu: showsOneColumn)
+                        .toolbarPicker(asMenu: isNarrow)
                 }
             }
         }
