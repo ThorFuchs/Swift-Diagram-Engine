@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Numbers in the cells of a heatmap.** With `"showCellLabels": true`, `categorical-heatmap` writes each value into its cell in ECharts, Vega-Lite and
+  Observable Plot, dark or light, whichever can be read better on its colour. Numbers get smaller in small cells, down to 8 px. Without room
+  for that, the projection fails and names a size that is enough. Swift-Chart-Graphics doesn't draw them yet, so the option is refused there.
+  Without the option every drawing stays the same. Needs Swift-Diagram-Catalog 1.8.
 - **The notebook look**: wavering lines, hatched areas and handwriting, in Mermaid, PlantUML, Vega-Lite, ECharts, AntV G2
   and Observable Plot. Set `DiagramStyle.look` of a request, write `"look": "notebook"` next to the theme of a projection or
   document, or give `--look notebook` on the command line. Before, only Observable Plot took it from the style. An engine

@@ -5,21 +5,40 @@ stroke colour (the rule role, distinct from the background) to the first palette
 {%- endcomment -%}
 {%- assign rows = data | map: "row" | uniq -%}
 {%- assign columns = data | map: "column" | uniq -%}
+{%- assign cells = data -%}
+{%- comment -%} The cells get what the labels and the legend leave. {%- endcomment -%}
+{%- if parameters.showCellLabels -%}
+  {%- assign beside = rows | label_width: style.fontSize | plus: 24 -%}
+  {%- if parameters.showLegend %}{% assign unit = context.unit | label_width: style.fontSize | at_least: 60 %}{% assign beside = beside | plus: unit | plus: 24 %}{% endif -%}
+  {%- assign above = style.fontSize | times: 1.2 | plus: 24 -%}
+  {%- assign across = parameters.width | minus: beside -%}
+  {%- assign down = parameters.height | minus: above -%}
+  {%- assign labels = data | cell_labels: style, across, down -%}
+  {%- assign cells = labels.cells -%}
+  {%- assign inks = cells | map: "color" | uniq -%}
+{%- endif -%}
+{%- capture mark %}{"type": "rect", "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.separator }}}{% endcapture -%}
+{%- capture color %}{"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
+              "scale": {"range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}], "interpolate": "rgb"},
+              "legend": {% if parameters.showLegend %}{"orient": "right", "titleLimit": 0}{% else %}null{% endif %}}{% endcapture -%}
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "width": {{ parameters.width }},
   "height": {{ parameters.height }},
   "autosize": {"type": "fit", "contains": "padding"},
   "background": {{ style.background | to_json }},
-  "data": {"values": {{ data | to_json }}},
-  "mark": {"type": "rect", "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.separator }}},
+  "data": {"values": {{ cells | to_json }}},
+  {% if labels %}"layer": [
+    {"mark": {{ mark }}, "encoding": {"color": {{ color }}}}{% for ink in inks %},
+    {"transform": [{"filter": {"field": "color", "equal": {{ ink | to_json }}}}],
+     "mark": {"type": "text", "fontSize": {{ labels.size }}, "fontWeight": {{ style.fontWeight }}, "color": {{ ink | to_json }}},
+     "encoding": {"text": {"field": "text", "type": "nominal"}}}{% endfor %}
+  ],{% else %}"mark": {{ mark }},{% endif %}
   "encoding": {
     "x": {"field": "column", "type": "nominal", "sort": {{ columns | to_json }}, "title": null,
           "axis": {"labelAngle": 0, "orient": "top"}},
-    "y": {"field": "row", "type": "nominal", "sort": {{ rows | to_json }}, "title": null},
-    "color": {"field": "value", "type": "quantitative", "title": {{ context.unit | to_json }},
-              "scale": {"range": [{{ style.stroke | to_json }}, {{ style.palette | first | to_json }}], "interpolate": "rgb"},
-              "legend": {% if parameters.showLegend %}{"orient": "right", "titleLimit": 0}{% else %}null{% endif %}}
+    "y": {"field": "row", "type": "nominal", "sort": {{ rows | to_json }}, "title": null}{% unless labels %},
+    "color": {{ color }}{% endunless %}
   },
   "config": {
     "font": {{ style.fontStack | to_json }},
