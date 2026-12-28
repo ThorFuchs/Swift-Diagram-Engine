@@ -69,6 +69,29 @@ enum GroupedColumns {
         #expect(option["color"]?.arrayValue?.count == 3)
     }
 
+    /// ECharts centres the name of a vertical axis on it, so the left edge would cut off a long unit.
+    @Test(arguments: ["vertical-category-column", "grouped-column", "stacked-absolute-column"])
+    func theUnitOfAnEChartsColumnChartIsWhole(profile: String) async throws {
+        let selector = try #require(ProfileSelector("keyed-measures/bar/\(profile)"))
+        let example = try #require(projector.catalog.specimens(for: selector).first).example
+        func option(unit: String, parameters: [String: JSONValue] = [:]) async throws -> JSONValue {
+            var context = example.context?.objectValue ?? [:]
+            context["unit"] = .string(unit)
+            let all = (example.parameters?.objectValue ?? [:]).merging(parameters) { $1 }
+            let input = ProjectionInput(selector: selector, data: example.data, context: .object(context), parameters: .object(all))
+            return try JSONDecoder().decode(JSONValue.self, from: Data(try await projector.project(input, engine: "echarts").request.source.utf8))
+        }
+        let short = try await option(unit: "count"), long = try await option(unit: "renewable output of the year in terawatt-hours")
+        #expect(short["yAxis"]?["nameTextStyle"]?["align"] == .string("left"))
+        guard profile != "vertical-category-column" else { return }
+        // The legend is in the middle at the top. A unit that would reach it stands below.
+        #expect(short["grid"]?["top"] == .number(40) && long["grid"]?["top"] == .number(60))
+        #expect(try await option(unit: "count", parameters: ["showLegend": .bool(false)])["grid"]?["top"] == .number(36))
+        guard profile == "grouped-column" else { return }
+        let horizontal = try await option(unit: "renewable output of the year in terawatt-hours", parameters: ["orientation": .string("horizontal")])
+        #expect(horizontal["grid"]?["top"] == .number(40) && horizontal["xAxis"]?["nameTextStyle"]?["align"] == nil)
+    }
+
     @Test func projectsGroupedColumnOntoPlot() async throws {
         let projection = try await projector.project(example(), engine: "plot")
         #expect(projection.request.language == DiagramLanguage(id: "observable-plot"))

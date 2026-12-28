@@ -5,6 +5,19 @@ y axis from the top for horizontal bars.
 {%- endcomment -%}
 {%- assign horizontal = false -%}
 {%- if parameters.orientation == "horizontal" -%}{%- assign horizontal = true -%}{%- endif -%}
+{%- comment -%}
+The unit starts at the axis, so that its beginning isn't cut off. Where it would reach the legend in the middle, it gets
+a line of its own below. The widths are estimates: 0.6 of the font size for a letter, and 40 for the symbol of an entry.
+{%- endcomment -%}
+{%- assign letter = style.fontSize | times: 0.6 -%}
+{%- assign names = context.segmentOrder | join: "" -%}
+{%- assign symbols = context.segmentOrder | size | times: 40 -%}
+{%- assign legendHalf = names | size | times: letter | plus: symbols | divided_by: 2.0 -%}
+{%- assign legendStart = parameters.width | divided_by: 2.0 | minus: legendHalf -%}
+{%- assign unitEnd = context.unit | size | times: letter | plus: 48 -%}
+{%- assign top = 16 -%}
+{%- unless horizontal -%}{%- assign top = 36 -%}{%- endunless -%}
+{%- if parameters.showLegend -%}{%- assign top = 40 -%}{%- if unitEnd > legendStart and horizontal == false -%}{%- assign top = 60 -%}{%- endif -%}{%- endif -%}
 {
   "animation": false,
   "backgroundColor": {{ style.background | to_json }},
@@ -13,7 +26,7 @@ y axis from the top for horizontal bars.
                 "fontWeight": {{ style.fontWeight }}, "color": {{ style.labelColor | to_json }}},
   "legend": {"show": {{ parameters.showLegend }}, "top": 0, "data": {{ context.segmentOrder | to_json }},
              "textStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}}},
-  "grid": {"left": 8, "right": {% if horizontal %}24{% else %}8{% endif %}, "bottom": {% if horizontal %}32{% else %}8{% endif %}, "top": {% if parameters.showLegend %}40{% else %}16{% endif %}, "containLabel": true},
+  "grid": {"left": 8, "right": {% if horizontal %}24{% else %}8{% endif %}, "bottom": {% if horizontal %}32{% else %}8{% endif %}, "top": {{ top }}, "containLabel": true},
   "{% if horizontal %}yAxis{% else %}xAxis{% endif %}": {
     "type": "category",{% if horizontal %}
     "inverse": true,{% endif %}
@@ -30,7 +43,7 @@ y axis from the top for horizontal bars.
     {%- endif %}
     "name": {{ context.unit | to_json }},{% if horizontal %}
     "nameLocation": "middle", "nameGap": 28,{% endif %}
-    "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
+    "nameTextStyle": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}{% unless horizontal %}, "align": "left"{% endunless %}},
     "axisLabel": {"color": {{ style.labelColor | to_json }}, "fontSize": {{ style.fontSize }}},
     "splitLine": {"show": {{ parameters.grid }}, "lineStyle": {"color": {{ style.stroke | to_json }}}}
   },
