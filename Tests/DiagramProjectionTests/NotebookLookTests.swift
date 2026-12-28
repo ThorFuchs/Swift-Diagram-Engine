@@ -58,8 +58,25 @@ struct NotebookLookTests {
         if engine == "vega-lite" {
             // The line in the colour of the background would hide the drawn outline.
             #expect(normal.request.source.contains("\"strokeWidth\"") && !notebook.request.source.contains("\"strokeWidth\""))
+            // Vega-Lite rounds bars by clipping them, which would cut off that outline.
+            #expect(normal.request.source.contains("cornerRadius") && !notebook.request.source.contains("cornerRadius"))
         }
         #expect(notebook.leftOut == normal.leftOut)
+    }
+
+    /// The parts of a ring have their drawn outlines, not the line in the colour of the background.
+    @Test(arguments: ["echarts", "vega-lite"])
+    func ringsKeepTheirOutlines(engine: String) async throws {
+        let specimen = try #require(projector.catalog.specimen("radial-part-to-whole"))
+        func width(_ theme: [String: String]) async throws -> JSONValue? {
+            let input = ProjectionInput(selector: specimen.selector, data: specimen.example.data, context: specimen.example.context,
+                                        parameters: specimen.example.parameters, theme: theme)
+            let source = try JSONValue(json: await projector.project(input, engine: engine).request.source)
+            if engine == "echarts" { return source["series"]?.arrayValue?.first?["itemStyle"]?["borderWidth"] }
+            return (source["mark"] ?? source["layer"]?.arrayValue?.first?["mark"])?["strokeWidth"]
+        }
+        #expect(try await width(theme) == .number(0))
+        #expect(try await width(["theme": "editorial"]) == .number(2.5))
     }
 
     /// An engine without the look draws the theme as usual, and the projection says so.

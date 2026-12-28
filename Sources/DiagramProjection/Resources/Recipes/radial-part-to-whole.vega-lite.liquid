@@ -2,6 +2,7 @@
 keyed-measures/composition/radial-part-to-whole → Vega-Lite 5.
 Arcs in input order, colours in that order; parameters.innerRadius is the
 fraction of the outer radius left open (0 draws a pie).
+The notebook look draws outlines, which a line between the parts would hide.
 {%- endcomment -%}
 {%- capture inner -%}{{ parameters.innerRadius }} * min(width, height) / 2{%- endcapture -%}
 {
@@ -13,7 +14,7 @@ fraction of the outer radius left open (0 draws a pie).
   "data": {"values": {{ data | to_json }}},
   "transform": [{"window": [{"op": "row_number", "as": "inputRank"}]}],
   "mark": {"type": "arc", "innerRadius": {"expr": {{ inner | to_json }}},
-           "stroke": {{ style.background | to_json }}, "strokeWidth": {{ style.separator }}},
+           "stroke": {{ style.background | to_json }}, "strokeWidth": {% if style.look == "notebook" %}0{% else %}{{ style.separator }}{% endif %}},
   "encoding": {
     "theta": {"field": "value", "type": "quantitative", "stack": true, "title": {{ context.unit | to_json }}},
     "order": {"field": "inputRank", "type": "quantitative"},

@@ -7,6 +7,8 @@
 # baseline has nothing to compare with, so both sides draw the baseline's engines.
 # The baseline knows only the classic look, so this checkout draws that one too,
 # in the baseline's font: since then the classic look names its own.
+# A recipe whose drawing changed on purpose since the baseline is in `changed`. Both sides draw the present one,
+# so the engine below it is still compared, and its own tests say what the recipe draws.
 #
 #   compare-baseline.sh baseline <commit> <folder>   builds and runs the clients on the commit
 #   compare-baseline.sh candidate <folder>           the same on this checkout, then compares
@@ -17,6 +19,10 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 
 # The engines whose grouped column is compared.
 engines=(echarts plot vega-lite)
+
+# The unit above the columns stands at the axis instead of over its middle (#138).
+changed=(grouped-column.echarts)
+recipes=Sources/DiagramProjection/Resources/Recipes
 
 clients() { # package root, output folder; DIAGRAM_PROFILE and DIAGRAM_FONT choose the look
     local bin
@@ -35,6 +41,12 @@ specimens() { # catalog.txt; fails without exactly one count
     echo "$count"
 }
 
+hold() { # manifest, package, first version that is too new
+    grep -qE "$2\.git\", from: \"[0-9.]+\"" "$1" || { echo "$1 does not ask for $2 as expected" >&2; return 1; }
+    sed -E "s/($2\.git\"), from: (\"[0-9.]+\")/\1, \2..<\"$3\"/" "$1" > "$1.held"
+    mv "$1.held" "$1"
+}
+
 revisionless() { sed -E 's/(\+swift-[a-z-]+)\.[0-9]+/\1/g' "$1"; }
 
 case ${1:-} in
@@ -48,6 +60,14 @@ baseline)
         cp -R "$root/Examples/$client" "$source/Examples/$client"
         rm -rf "$source/Examples/$client/.build" "$source/Examples/$client/Package.resolved"
     done
+    for recipe in "${changed[@]}"; do
+        cp "$root/$recipes/$recipe.liquid" "$source/$recipes/"
+    done
+    # The baseline asks for Swift-Styles before 1.0. Later releases of these three ask for Swift-Style-Engine, its new
+    # name, and SwiftPM refuses both in one graph. None of the three is compared.
+    hold "$source/Package.swift" Swift-Composition-Graphics 0.11.1
+    hold "$source/Package.swift" Swift-Temporal-Graphics 0.6.2
+    hold "$source/Package.swift" Swift-Chart-Graphics 0.9.1
     clients "$source" "$folder/baseline"
     ;;
 candidate)
@@ -81,7 +101,7 @@ candidate)
     exit $status
     ;;
 *)
-    sed -n '2,14s/^# \{0,1\}//p' "$0"
+    sed -n '2,16s/^# \{0,1\}//p' "$0"
     exit 2
     ;;
 esac

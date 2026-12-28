@@ -19,7 +19,7 @@ import PackageDescription
 //   Schemas, and payload validation. The schemas, rules and examples come from
 //   Swift-Diagram-Catalog. The YAML sources of the rest live in `catalog/`;
 //   `tools/build_swift_resources.py` projects them into JSON resources. It
-//   links no engine; style tokens come from Swift-Styles.
+//   links no engine; style tokens come from Swift-Style-Engine.
 // - `DiagramProjection` projects a catalogue specimen onto an engine's native
 //   source with a Liquid recipe (Swift-Liquid) and returns the
 //   `DiagramRequest` that `DiagramEngines` renders. It links no engine.
@@ -45,11 +45,11 @@ import PackageDescription
 // The dependency graph of the family runs one way:
 //
 //   Swift-Fonts → Swift-Typography ─┐
-//                 Swift-Color ──────┴→ Swift-Styles (DesignTokens) ─┬→ Swift-Diagram-Engine
-//   Swift-DiagramKit (no dependencies) → engines ───────────────────┤
-//   Swift-JSON → Swift-Diagram-Catalog (contracts) ─────────────────┘
+//                 Swift-Color ──────┴→ Swift-Style-Engine (DesignTokens) ─┬→ Swift-Diagram-Engine
+//   Swift-DiagramKit (no dependencies) → engines ─────────────────────────┤
+//   Swift-JSON → Swift-Diagram-Catalog (contracts) ───────────────────────┘
 //
-// Of the engines only Swift-Composition-Graphics reads tokens itself, from the same Swift-Styles.
+// Of the engines only Swift-Composition-Graphics reads tokens itself, from the same Swift-Style-Engine.
 let apple: [Platform] = [.macOS, .iOS, .visionOS]
 
 // Charts and trees drawn natively. Their cores read a source on Linux too; on Linux
@@ -57,7 +57,7 @@ let apple: [Platform] = [.macOS, .iOS, .visionOS]
 var nativeGraphics: [Target.Dependency] = [
     .product(name: "ChartGraphicsCore", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
     .product(name: "ChartGraphicsStyles", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
-    .product(name: "DesignTokensCore", package: "Swift-Styles", condition: .when(platforms: [.macOS, .iOS, .linux])),
+    .product(name: "DesignTokensCore", package: "Swift-Style-Engine", condition: .when(platforms: [.macOS, .iOS, .linux])),
     .product(name: "GraphGraphicsCore", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
     .product(name: "GraphGraphicsPDF", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS])),
 ]
@@ -86,9 +86,8 @@ let package = Package(
     dependencies: [
         // The only provider of the module `DesignTokens`, which `DiagramCatalog` re-exports. The trait
         // carries the published API: without it `Theme`, `TokenValue` and `resolve(context:)` are absent.
-        // 0.2.1 is the first version with the rounded profile, `diagram-rounded-v1`.
-        // The range includes Swift-Styles 1, so that its first stable release fits this package.
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", "0.2.1"..<"2.0.0",
+        // Called Swift-Styles before 2.0.
+        .package(url: "https://github.com/ThorFuchs/Swift-Style-Engine.git", from: "2.0.0",
                  traits: ["FontResolution"]),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
         // The contracts of the diagram types. They are written there and nowhere else.
@@ -100,9 +99,9 @@ let package = Package(
         // 0.3.5 is the first version with `DiagramStyle.fills` and `marks`.
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.5"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.6"),
         // The first versions with the notebook look.
-        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.5.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.5.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Vega-Lite.git", from: "0.3.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-AntV.git", from: "0.3.0"),
@@ -174,7 +173,7 @@ let package = Package(
         .target(
             name: "DiagramCatalog",
             dependencies: [
-                "Diagrams", .product(name: "DesignTokens", package: "Swift-Styles"),
+                "Diagrams", .product(name: "DesignTokens", package: "Swift-Style-Engine"),
                 .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
                 .product(name: "JSON", package: "Swift-JSON"),
             ],

@@ -238,15 +238,7 @@ public struct Projector: Sendable {
         if let dataTable = input.dataTable { entries.append(.init("dataTable", try Self.liquid(dataTable.payload))) }
         if let others = input.others { entries.append(.init("others", try Self.liquid(others.payload))) }
         let context = LiquidObject(entries)
-        var source: String
-        do {
-            let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter] + GraphFilters.all + MapFilters.all + SampleFilters.all + LayoutFilters.all + TimelineFilters.all, strictFilters: true)
-            source = try await liquid.render(recipe.template, context: context)
-        } catch let error as ProjectionError {
-            throw error
-        } catch {
-            throw ProjectionError.template(String(describing: error))
-        }
+        var source = try await Self.render(recipe.template, context: context)
         // Calendars and native charts draw their own themes; they take the document's by name.
         source = ThemedSource.namedThemeSource(source, language: language, roles: style, themeName: input.theme["theme"]) ?? source
         // The engine gives marks the shape of a document style, together with its gradients and patterns.
@@ -314,6 +306,26 @@ public struct Projector: Sendable {
             if let value = property["default"] { members[name] = value }
         }
         return .object(members)
+    }
+
+    /// Renders a recipe with the projection filters. A cancelled render stays a
+    /// `CancellationError`, so a caller can tell it from a broken recipe; every
+    /// other failure becomes ``ProjectionError/template(_:)``.
+    static func render(_ template: LiquidTemplate, context: LiquidObject) async throws -> String {
+        let source: String
+        do {
+            let liquid = try LiquidEngine(filters: [JSONFilter.filter, ColorFilter.filter] + GraphFilters.all + MapFilters.all + SampleFilters.all + LayoutFilters.all + TimelineFilters.all, strictFilters: true)
+            source = try await liquid.render(template, context: context)
+        } catch let cancellation as CancellationError {
+            throw cancellation
+        } catch let error as ProjectionError {
+            throw error
+        } catch {
+            try Task.checkCancellation()
+            throw ProjectionError.template(String(describing: error))
+        }
+        try Task.checkCancellation()
+        return source
     }
 
     static func liquid(_ value: JSONValue) throws -> LiquidValue {

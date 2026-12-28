@@ -85,6 +85,30 @@ private let shared = Result { try Projector.bundled() }
         #expect(grouped["layer"]?.arrayValue?[0]["mark"]?["stroke"] == nil)
     }
 
+    /// Core Graphics paints transparent white over sectors, so their gradients are opaque, or left out.
+    @Test func vegaLiteSectorsGetNoTransparentGradient() throws {
+        func ring(_ scale: String) throws -> JSONValue {
+            try shaped("""
+                {"mark": {"type": "arc", "innerRadius": 40}, "encoding": {"theta": {"field": "v"}, "color": {"field": "c", "type": "nominal"\(scale)}}}
+                """, .vegaLite)
+        }
+        let listed = try ring(##", "scale": {"domain": ["A \"b\"", "C", "D"], "range": ["#000000", "red"]}"##)
+        let layers = try #require(listed["layer"]?.arrayValue)
+        #expect(layers.count == 2 && layers[1]["mark"]?["fill"] == nil && layers[1]["encoding"]?["color"] == .null)
+        #expect(layers[1]["mark"]?["innerRadius"] == .number(40) && layers[1]["mark"]?["stroke"] == layers[0]["mark"]?["stroke"])
+        // The second colour is no hex text, so its category stays as it is. The third takes the first colour again.
+        let fill = try #require(layers[1]["encoding"]?["fill"]), conditions = try #require(fill["condition"]?.arrayValue)
+        #expect(fill["value"] == .string("transparent") && conditions.count == 2)
+        #expect(conditions[0]["test"] == .object(["field": .string("c"), "equal": .string("A \"b\"")]))
+        #expect(conditions[1]["test"]?["equal"] == .string("D"))
+        let stops = try #require(conditions[0]["value"]?["stops"]?.arrayValue)
+        #expect(stops[0]["color"]?.stringValue?.hasPrefix("#") == true && stops[0]["color"] != stops[1]["color"])
+        #expect(stops[1]["color"] == .string("#000000"))
+
+        let open = try ring("")
+        #expect(open["layer"] == nil && open["mark"]?["fill"] == nil && open["mark"]?["cornerRadius"] == .number(8))
+    }
+
     /// Vega-Lite clips a rounded bar by its stack, and a bar from one value to another has none.
     @Test func vegaLiteIntervalsAreNotStacked() throws {
         let histogram = try shaped(#"{"mark": "bar", "encoding": {"x": {"field": "lower"}, "x2": {"field": "upper"}, "y": {"field": "count"}}}"#, .vegaLite)

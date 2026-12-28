@@ -3,7 +3,7 @@
 
   swift package show-dependencies --format json | python3 Scripts/CI/check-package-graph.py
 
-Every package must resolve to one version, Swift-Styles must be the token
+Every package must resolve to one version, Swift-Style-Engine must be the token
 provider, and Swift-DesignTokens must not come in through any engine. Prints
 the packages and exits with 1 when a check fails.
 """
@@ -28,7 +28,7 @@ def problems(versions, users):
     found = [f'{name} resolves to {sorted(v)}' for name, v in sorted(versions.items()) if len(v) > 1]
     if 'swift-designtokens' in versions:
         found.append(f'Swift-DesignTokens is in the graph through {sorted(users["swift-designtokens"])}')
-    for name in ('swift-styles', 'swift-diagramkit'):
+    for name in ('swift-style-engine', 'swift-diagramkit'):
         if name not in versions:
             found.append(f'{name} is missing')
     return found

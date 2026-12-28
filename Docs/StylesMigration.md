@@ -1,5 +1,8 @@
 # Swift-Styles as the token provider
 
+Swift-Styles has been called [Swift-Style-Engine](https://github.com/ThorFuchs/Swift-Style-Engine) since 2.0. This note keeps the
+name and the versions of the move it describes.
+
 As built · 2026-12-22 · [Issue 35](https://github.com/ThorFuchs/Swift-Diagram-Engine/issues/35) · follows [ADR 0001](Architecture.md)
 
 `DiagramCatalog` re-exports the module `DesignTokens`. That module now comes
