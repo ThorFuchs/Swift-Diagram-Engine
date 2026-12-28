@@ -26,6 +26,16 @@ import Testing
 
     // MARK: - Stand-ins
 
+    /// Vega-Lite rounds bars by clipping them, which would cut off the outline of the notebook look.
+    @Test func drawnBarsOfVegaLiteAreNotRounded() {
+        let source = #"{"mark": "bar", "encoding": {"x": {"field": "a"}, "y": {"field": "b", "type": "quantitative"}}}"#
+        var style = DiagramStyle()
+        style.marks.radius = 4
+        #expect(chart(source, .vegaLite, style).request.source.contains("cornerRadius"))
+        style.look = .notebook
+        #expect(!chart(source, .vegaLite, style).request.source.contains("cornerRadius"))
+    }
+
     @Test func aFilledColourGetsACloseStandIn() throws {
         let fills = try fills()
         #expect(fills.entries.map(\.color) == [Self.blue, Self.green])

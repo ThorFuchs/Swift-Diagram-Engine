@@ -12,6 +12,9 @@
   and from images made of it, or have their light gradient on a part of their area only. Core Graphics drops the
   transparency of shapes around the origin, so the white that gave them their gradient covered them. Sectors now get
   opaque gradients. In a source of your own whose colour scale doesn't list `domain` and `range`, they stay plain.
+- **The unit above a column chart is whole in ECharts.** In `vertical-category-column`, `grouped-column` and
+  `stacked-absolute-column` it was centred on the axis, so the edge of the drawing cut off a long one. It now starts at the
+  axis, and stands below the legend where the two would meet. Without a legend, a chart leaves room for it at the top.
 
 ## 0.14.0 — 2026-12-28
 
