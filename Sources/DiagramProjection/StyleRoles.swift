@@ -112,6 +112,8 @@ public struct StyleRoles: Hashable, Sendable, Codable {
         }
         roles.fontFamily = Self.notebookFont
         roles.markGradient = 0
+        // Their gap is a line in the colour of the background, which would take the place of the drawn outline.
+        if [.vegaLite, .echarts].contains(language) { roles.markGap = 0 }
         return roles
     }
 

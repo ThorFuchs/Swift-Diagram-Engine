@@ -55,6 +55,10 @@ struct NotebookLookTests {
         #expect(!notebook.request.source.contains("Inter"))
         if engine == "echarts" { #expect(normal.request.source.contains("colorStops")) }
         #expect(!notebook.request.source.contains("colorStops"))
+        if engine == "vega-lite" {
+            // The line in the colour of the background would hide the drawn outline.
+            #expect(normal.request.source.contains("\"strokeWidth\"") && !notebook.request.source.contains("\"strokeWidth\""))
+        }
         #expect(notebook.leftOut == normal.leftOut)
     }
 

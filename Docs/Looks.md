@@ -41,7 +41,8 @@ A document takes `"look": "notebook"` in its `style`, and the command line `--lo
 
 - Mermaid, PlantUML, Vega-Lite, ECharts, AntV G2 and Observable Plot draw it. Every other
   engine draws the theme with exact lines, and `Projection.leftOut` names the engines that can.
-- The colours are those of the theme. There are no gradients, because only plain colours are hatched.
+- The colours are those of the theme. There are no gradients, because only plain colours are hatched. In Vega-Lite and
+  ECharts, marks that touch have their drawn outlines instead of a gap.
 - Mermaid, Vega-Lite and ECharts take a `fontFamily` that you set in the style instead of the handwriting.
 - Heat maps, maps, contours and areas under light text keep plain areas.
 
