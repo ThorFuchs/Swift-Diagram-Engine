@@ -8,9 +8,18 @@ its SVG height (50) plus 5 pt, so the plot gets the requested outer height minus
 {%- assign columns = data | map: "column" | uniq -%}
 {%- comment -%} Plot doesn't measure labels, so the left margin follows the widest one. {%- endcomment -%}
 {%- assign marginLeft = rows | label_margin: style.fontSize, 60, parameters.width -%}
+{%- assign height = parameters.height -%}
+{%- if parameters.showLegend %}{% assign height = parameters.height | minus: 55 | at_least: 1 %}{% endif -%}
+{%- if parameters.showCellLabels -%}
+  {%- comment -%} The cells get what the margins leave. {%- endcomment -%}
+  {%- assign across = parameters.width | minus: marginLeft | minus: 20 -%}
+  {%- assign down = height | minus: 44 -%}
+  {%- assign labels = data | cell_labels: style, across, down -%}
+  {%- assign inks = labels.cells | map: "color" | uniq -%}
+{%- endif -%}
 {
   "width": {{ parameters.width }},
-  "height": {% if parameters.showLegend %}{{ parameters.height | minus: 55 | at_least: 1 }}{% else %}{{ parameters.height }}{% endif %},
+  "height": {{ height }},
   "marginTop": 24,
   "marginLeft": {{ marginLeft }},
   "style": {"background": {{ style.background | to_json }}, "color": {{ style.labelColor | to_json }},
@@ -21,6 +30,7 @@ its SVG height (50) plus 5 pt, so the plot gets the requested outer height minus
             "label": {{ context.unit | to_json }}, "legend": {{ parameters.showLegend }}, "marginLeft": 10},
   "data": {"cells": {{ data | to_json }}},
   "marks": [
-    {"mark": "cell", "data": "cells", "options": {"x": "column", "y": "row", "fill": "value", "inset": {% if style.markGap > 0 %}{{ style.markGap | divided_by: 2.0 }}{% else %}0.5{% endif %}}}
+    {"mark": "cell", "data": "cells", "options": {"x": "column", "y": "row", "fill": "value", "inset": {% if style.markGap > 0 %}{{ style.markGap | divided_by: 2.0 }}{% else %}0.5{% endif %}}}{% for ink in inks %},
+    {"mark": "text", "data": {{ labels.cells | where: "color", ink | to_json }}, "options": {"x": "column", "y": "row", "text": "text", "fontSize": {{ labels.size }}, "fontWeight": {{ style.fontWeight }}, "fill": {{ ink | to_json }}}}{% endfor %}
   ]
 }

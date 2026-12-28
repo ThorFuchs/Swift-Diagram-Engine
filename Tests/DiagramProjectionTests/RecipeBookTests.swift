@@ -634,6 +634,54 @@ private let shared = Result { try Projector.bundled() }
         #expect(bare["height"] == .number(360))
     }
 
+    /// Numbers in the cells are a choice. They are the values of the data, readable on their colour and never cut off.
+    @Test func heatmapWritesItsValuesOnlyWhenAsked() async throws {
+        func cells(_ values: [Double], columns: Int = 2) -> JSONValue {
+            .array(values.enumerated().map { .object(["row": .string("R\($0 / columns)"), "column": .string("C\($0 % columns)"), "value": .number($1)]) })
+        }
+        let data = cells([-1, 13.5, 1200, 700]), on: [String: JSONValue] = ["showCellLabels": .bool(true)]
+        let texts = ["\u{2212}1", "13.5", "1,200", "700"].map(JSONValue.string)
+        for engine in ["echarts", "vega-lite", "plot"] {
+            let (plain, _) = try await project("categorical-heatmap", engine, data: data)
+            let (off, _) = try await project("categorical-heatmap", engine, parameters: ["showCellLabels": .bool(false)], data: data)
+            #expect(plain.request.source == off.request.source && !plain.request.source.contains("13.5\""), "\(engine)")
+        }
+
+        let (projection, option) = try await project("categorical-heatmap", "echarts", parameters: on, data: data)
+        let style = projection.style, series = try #require(option["series"]?.arrayValue?.first)
+        let items = try #require(series["data"]?.arrayValue)
+        #expect(items.map { $0["label"]?["formatter"] } == texts)
+        #expect(items.map { $0["value"]?.arrayValue?.last } == [-1, 13.5, 1200, 700].map(JSONValue.number))
+        #expect(series["label"]?["show"] == .bool(true) && series["label"]?["fontSize"] == .number(style.fontSize))
+        #expect(items[0]["label"]?["color"] == .string(style.labelColor), "dark on the pale end")
+
+        let (_, vega) = try await project("categorical-heatmap", "vega-lite", parameters: on, data: data)
+        #expect(vega["data"]?["values"]?.arrayValue?.map { $0["text"] } == texts)
+        #expect((vega["layer"]?.arrayValue?.count ?? 0) >= 2 && vega["mark"] == nil && vega["encoding"]?["color"] == nil)
+        let (_, plot) = try await project("categorical-heatmap", "plot", parameters: on, data: data)
+        let written = try #require(plot["marks"]?.arrayValue).dropFirst().flatMap { $0["data"]?.arrayValue ?? [] }
+        #expect(Set(written.map { $0["text"] }) == Set(texts) && written.count == 4)
+
+        // Many columns make the numbers smaller. Without room there is no drawing, and the finding says what is enough.
+        let many = cells((0..<40).map { Double($0) * 111 }, columns: 20)
+        for engine in ["echarts", "vega-lite", "plot"] {
+            await #expect(throws: ProjectionError.self, "\(engine)") { try await project("categorical-heatmap", engine, parameters: on, data: many) }
+            let wide = try await project("categorical-heatmap", engine, parameters: on.merging(["width": .number(1100)]) { $1 }, data: many).0
+            #expect(wide.request.source.contains("4,329"))
+        }
+    }
+
+    @Test func cellNumbersContrastWithTheirCell() async throws {
+        for theme in ["editorial", "midnight"] {
+            let style = try await project("categorical-heatmap", "echarts", theme: theme).0.style
+            for step in 0...20 {
+                let share = Double(step) / 20
+                let ink = StyleRoles.mostReadable([style.labelColor, style.background], on: (style.stroke, style.palette[0]), at: share)
+                #expect(StyleRoles.contrast(ink, on: (style.stroke, style.palette[0]), at: share) >= 3, "\(theme) \(share)")
+            }
+        }
+    }
+
     /// Observable Plot draws labels past the left margin without a warning, so
     /// the recipe has to leave room for the longest one.
     @Test func plotLeavesRoomForLongRowLabels() async throws {

@@ -49,6 +49,8 @@ note is drawn by Swift-Chart-Graphics, and `Projection.othersNote` has its text 
 | `role-structured/outline/grouped-points` | `data/*/stressed`, `context/numbered` | composition-graphics | no route | drawn |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | composition-graphics | drawn | drawn (#101) |
 | `indexed-grids/indexed-table/typed-data-table` | `context/columns/*/display`, `maximum` | plot | refused | refused |
+| `indexed-grids/heatmap-records/categorical-heatmap` | `parameters/showCellLabels` | echarts, vega-lite, plot | — | — (drawn from catalogue 1.8.0 on) |
+| `indexed-grids/heatmap-records/categorical-heatmap` | `parameters/showCellLabels` | chart-graphics | — | — (refused from catalogue 1.8.0 on) |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | mermaid, graphviz | — | refused |
 | `graphs/workflow/control-flow` | `context/groups`, `context/nodes/*/group` | graph-graphics | — | refused |
 | `keyed-measures/bar/grouped-column` | `annotations`: `change`, `valueLine` | chart-graphics | drawn | drawn (#101) |
