@@ -5,11 +5,22 @@ import SwiftUI
 /// live in the detail.
 public struct GalleryView: View {
     @State private var model = GalleryModel(defaults: .standard)
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
+
+    private var showsOneColumn: Bool {
+        #if os(iOS)
+        sizeClass == .compact
+        #else
+        false
+        #endif
+    }
 
     public init() {}
 
     public var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(preferredCompactColumn: $model.compactColumn) {
             Sidebar(model: model)
                 .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 300)
         } content: {
@@ -19,7 +30,9 @@ public struct GalleryView: View {
             DetailColumn(model: model)
         }
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search types and examples")
+        .environment(\.showsOneColumn, showsOneColumn)
         .focusedSceneValue(\.galleryModel, model)
+        .modifier(FileOpening(model: model))
         .task { await model.loadKnowledge() }
         .task { await GalleryRenderer.prewarm() }
     }
@@ -147,8 +160,24 @@ private struct Sidebar: View {
 /// into the playground.
 private struct ContentColumn: View {
     @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
+        column
+            .toolbar {
+                // In a single column, the way from a page's controls to the page.
+                #if os(iOS)
+                if showsOneColumn, model.selection?.opensDetail != false {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button("Show Page", systemImage: "arrow.right") { model.compactColumn = .detail }
+                            .labelStyle(.titleAndIcon)
+                    }
+                }
+                #endif
+            }
+    }
+
+    @ViewBuilder private var column: some View {
         // The catalogue page shows what the search finds itself, as drawings.
         if !model.search.trimmingCharacters(in: .whitespaces).isEmpty, model.selection != .catalogue {
             let results = model.searchResults
@@ -341,8 +370,8 @@ private struct EngineInfoButton: View {
             .popover(isPresented: $shown, arrowEdge: .bottom) {
                 if let capability = GalleryRenderer.runtime.capabilities.first(where: { $0.language == engine.diagramLanguage }) {
                     CapabilityCard(capability: capability)
-                        .frame(width: 400)
                         .padding(8)
+                        .popoverSize(width: 416)
                 } else {
                     Text(engine.tagline).padding()
                 }

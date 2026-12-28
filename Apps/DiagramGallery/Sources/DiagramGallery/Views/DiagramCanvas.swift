@@ -1,16 +1,15 @@
 import SwiftUI
 import PDFKit
-import AppKit
 
 /// A drawn diagram as a zoomable, scrollable PDF page (or pages), the way
 /// Preview shows it: pinch or ⌘-scroll to zoom, text selectable where the
 /// engine kept text as text.
-struct PDFCanvas: NSViewRepresentable {
+struct PDFCanvas {
     let pdf: Data
     /// A light page under engines that only draw on white.
     let paper: Bool
 
-    func makeNSView(context: Context) -> PDFView {
+    @MainActor private func makeView() -> PDFView {
         let view = PDFView()
         view.autoScales = true
         view.displayMode = .singlePageContinuous
@@ -22,9 +21,9 @@ struct PDFCanvas: NSViewRepresentable {
         return view
     }
 
-    func updateNSView(_ view: PDFView, context: Context) {
-        guard context.coordinator.pdf != pdf else { return }
-        context.coordinator.pdf = pdf
+    @MainActor private func update(_ view: PDFView, _ coordinator: Coordinator) {
+        guard coordinator.pdf != pdf else { return }
+        coordinator.pdf = pdf
         view.document = PDFDocument(data: pdf)
         view.autoScales = true
         view.displaysPageBreaks = paper
@@ -37,16 +36,73 @@ struct PDFCanvas: NSViewRepresentable {
     }
 }
 
+#if os(macOS)
+extension PDFCanvas: NSViewRepresentable {
+    func makeNSView(context: Context) -> PDFView { makeView() }
+    func updateNSView(_ view: PDFView, context: Context) { update(view, context.coordinator) }
+}
+#else
+extension PDFCanvas: UIViewRepresentable {
+    func makeUIView(context: Context) -> PDFView { makeView() }
+    func updateUIView(_ view: PDFView, context: Context) { update(view, context.coordinator) }
+}
+#endif
+
+/// A vector picture that scales sharply and keeps its proportions.
+///
+/// AppKit draws a PDF as an image. UIKit has no such image, so there the page is drawn into a canvas.
+struct VectorPicture: View {
+    #if os(macOS)
+    private let image: NSImage
+
+    init(_ image: NSImage) { self.image = image }
+
+    init?(pdf: Data) {
+        guard let image = NSImage(data: pdf) else { return nil }
+        self.init(image)
+    }
+
+    var body: some View {
+        Image(nsImage: image)
+            .resizable()
+            .interpolation(.high)
+            .aspectRatio(contentMode: .fit)
+    }
+    #else
+    private let page: CGPDFPage
+    private let box: CGRect
+
+    init?(pdf: Data) {
+        guard let provider = CGDataProvider(data: pdf as CFData),
+              let page = CGPDFDocument(provider)?.page(at: 1) else { return nil }
+        let box = page.getBoxRect(.cropBox)
+        guard box.width > 0, box.height > 0 else { return nil }
+        self.page = page
+        self.box = box
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            context.withCGContext { context in
+                context.translateBy(x: 0, y: size.height)
+                context.scaleBy(x: size.width / box.width, y: -size.height / box.height)
+                context.translateBy(x: -box.minX, y: -box.minY)
+                context.interpolationQuality = .high
+                context.drawPDFPage(page)
+            }
+        }
+        .aspectRatio(box.width / box.height, contentMode: .fit)
+    }
+    #endif
+}
+
 /// The first page of a PDF as a vector image that scales sharply.
 struct PDFThumbnail: View {
     let pdf: Data
 
     var body: some View {
-        if let image = NSImage(data: pdf) {
-            Image(nsImage: image)
-                .resizable()
-                .interpolation(.high)
-                .aspectRatio(contentMode: .fit)
+        if let picture = VectorPicture(pdf: pdf) {
+            picture
         } else {
             Image(systemName: "questionmark.square.dashed")
                 .font(.largeTitle)

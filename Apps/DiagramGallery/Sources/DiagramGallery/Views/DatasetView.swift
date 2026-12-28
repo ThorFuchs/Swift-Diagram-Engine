@@ -1,5 +1,5 @@
 import SwiftUI
-import AppKit
+import DiagramAdvisor
 import UniformTypeIdentifiers
 import Diagrams
 import DiagramCatalog
@@ -91,6 +91,8 @@ import SwiftHighlightEditor
     /// Reads a JSON file of rows; a context file next to it named
     /// `<name>.context.json` or `context.json` comes along.
     func open(_ url: URL) throws {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         dataText = try String(contentsOf: url, encoding: .utf8)
         let folder = url.deletingLastPathComponent()
         let stem = url.deletingPathExtension().lastPathComponent
@@ -204,6 +206,7 @@ struct FindingRow: View {
 /// changes the drawings, never the data.
 struct DatasetDetail: View {
     @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     private var workbench: DatasetWorkbench { model.workbench }
 
@@ -215,32 +218,37 @@ struct DatasetDetail: View {
                 } description: {
                     Text("Rows with a category, a segment and a value, and a context with the unit and the order of categories and segments. The engine tells you which views fit.")
                 } actions: {
-                    Button("Open Data…", systemImage: "folder") { open() }
+                    Button("Open Data…", systemImage: "folder") { model.chooseFile(.data) }
                     Button("Load Sample", systemImage: "tray.and.arrow.down") { workbench.loadSample() }
                 }
             } else {
-                VStack(spacing: 0) {
-                    HStack(alignment: .top, spacing: 16) {
-                        ForEach(workbench.views) { choice in
-                            DatasetViewPanel(model: model, choice: choice)
+                if showsOneColumn {
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            panels
+                            editors.frame(height: 260)
                         }
+                        .padding(16)
                     }
-                    .padding(16)
-                    HStack(spacing: 12) {
-                        editor("Data", text: Binding(get: { workbench.dataText }, set: { workbench.dataText = $0 }))
-                        editor("Context", text: Binding(get: { workbench.contextText }, set: { workbench.contextText = $0 }))
+                } else {
+                    VStack(spacing: 0) {
+                        HStack(alignment: .top, spacing: 16) { panels }
+                            .padding(16)
+                        HStack(spacing: 12) { editors }
+                            .frame(minHeight: 160, idealHeight: 220, maxHeight: 320)
+                            .padding([.horizontal, .bottom], 16)
                     }
-                    .frame(minHeight: 160, idealHeight: 220, maxHeight: 320)
-                    .padding([.horizontal, .bottom], 16)
                 }
             }
         }
         .background { AuroraBackground(tint: .mint).ignoresSafeArea() }
         .navigationTitle(workbench.origin ?? "Your Data")
         .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
-                Button("Open Data…", systemImage: "folder") { open() }
+            ToolbarItem(placement: .primaryAction) {
+                Button("Open Data…", systemImage: "folder") { model.chooseFile(.data) }
                     .help("Open a JSON file of rows; a context.json next to it comes along")
+            }
+            ToolbarItemGroup(placement: showsOneColumn ? .secondaryAction : .primaryAction) {
                 Picker("Additivity", selection: Binding(get: { workbench.additivity }, set: { workbench.additivity = $0 })) {
                     ForEach(DatasetWorkbench.Additivity.allCases) { Text($0.title).tag($0) }
                 }
@@ -249,13 +257,24 @@ struct DatasetDetail: View {
                     Picker("Theme", selection: Binding(get: { workbench.theme }, set: { workbench.theme = $0 })) {
                         ForEach(projector.resolver.modifiers["theme"] ?? [], id: \.self) { Text($0.capitalized).tag($0) }
                     }
-                    .pickerStyle(.segmented)
+                    .toolbarPicker(asMenu: showsOneColumn)
                     .help("The design-token theme both views draw with")
                     ShapePicker(model: model)
-                        .pickerStyle(.segmented)
+                        .toolbarPicker(asMenu: showsOneColumn)
                 }
             }
         }
+    }
+
+    private var panels: some View {
+        ForEach(workbench.views) { choice in
+            DatasetViewPanel(model: model, choice: choice)
+        }
+    }
+
+    @ViewBuilder private var editors: some View {
+        editor("Data", text: Binding(get: { workbench.dataText }, set: { workbench.dataText = $0 }))
+        editor("Context", text: Binding(get: { workbench.contextText }, set: { workbench.contextText = $0 }))
     }
 
     private func editor(_ title: String, text: Binding<String>) -> some View {
@@ -269,16 +288,6 @@ struct DatasetDetail: View {
                 .clipShape(.rect(cornerRadius: 14))
                 .glassEffect(.regular, in: .rect(cornerRadius: 14))
         }
-    }
-
-    private func open() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.json]
-        panel.allowsMultipleSelection = false
-        panel.title = "Open Data"
-        panel.message = "A JSON array of rows; a context.json next to it is read too"
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        do { try workbench.open(url) } catch { NSAlert(error: error).runModal() }
     }
 }
 
@@ -320,7 +329,7 @@ private struct DatasetViewPanel: View {
                 }
                 .labelsHidden()
                 .disabled(routes.isEmpty)
-                .help(choice.engine == nil ? "Chosen automatically: the first route this Mac draws" : "Chosen by you")
+                .help(choice.engine == nil ? "Chosen automatically: the first route \(Device.this) draws" : "Chosen by you")
             }
             ZStack {
                 if let lastGood {
@@ -343,7 +352,7 @@ private struct DatasetViewPanel: View {
                 if candidate.routes.isEmpty {
                     Text("No recipe for this view yet.").font(.caption).foregroundStyle(.secondary)
                 } else if routes.isEmpty, let reason = candidate.routes.first.flatMap(sourceOnlyReason) {
-                    Text("Source only on this Mac: \(reason)").font(.caption).foregroundStyle(.secondary)
+                    Text("Source only on \(Device.this): \(reason)").font(.caption).foregroundStyle(.secondary)
                 }
                 ForEach(candidate.missing, id: \.self) { FindingRow(finding: $0, symbol: "questionmark.bubble") }
             }
@@ -354,13 +363,12 @@ private struct DatasetViewPanel: View {
                         .foregroundStyle(.secondary)
                     Spacer()
                     ForEach(ExportFormat.allCases.filter { $0.isAvailable(for: lastGood.drawing) }) { format in
-                        Button(format.title, systemImage: format.symbol) {
-                            guard let galleryEngine = GalleryEngine(language: lastGood.projection.request.language) else { return }
-                            Export.save(format, drawing: lastGood.drawing, source: lastGood.projection.request.source,
-                                        engine: galleryEngine, name: lastGood.projection.specimen)
+                        if let galleryEngine = GalleryEngine(language: lastGood.projection.request.language) {
+                            ExportButton(format: format, drawing: lastGood.drawing, source: lastGood.projection.request.source,
+                                         engine: galleryEngine, name: lastGood.projection.specimen)
+                                .buttonStyle(.borderless)
+                                .help("Save the \(format.title) of this view")
                         }
-                        .buttonStyle(.borderless)
-                        .help("Save the \(format.title) of this view")
                     }
                 }
             }
@@ -400,7 +408,7 @@ private struct DatasetViewPanel: View {
             return
         }
         guard let engine else {
-            fail(DrawingFailure("No engine on this Mac draws this view."))
+            fail(DrawingFailure("No engine on \(Device.this) draws this view."))
             return
         }
         do {

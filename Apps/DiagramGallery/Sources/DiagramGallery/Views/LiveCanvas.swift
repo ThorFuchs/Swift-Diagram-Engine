@@ -97,16 +97,19 @@ struct DrawingActions: View {
         .disabled(drawing == nil)
         .help("Copy the drawing as PDF and PNG, with its source")
         .keyboardShortcut("c", modifiers: [.command, .shift])
-        Menu("Save As", systemImage: "square.and.arrow.down") {
+        Menu(Self.exportTitle, systemImage: Self.exportSymbol) {
             ForEach(ExportFormat.allCases) { format in
-                Button("\(format.title)…", systemImage: format.symbol) {
-                    Export.save(format, drawing: drawing, source: source, engine: engine, name: name)
-                }
-                .disabled(!format.isAvailable(for: drawing))
+                ExportButton(format: format, drawing: drawing, source: source, engine: engine, name: name)
             }
             Divider()
             Button("Copy Source", systemImage: "doc.plaintext") { Export.copySource(source) }
         }
         .help("Save the drawing as PDF, SVG or PNG, or its source")
     }
+
+    #if os(macOS)
+    private static let exportTitle = "Save As", exportSymbol = "square.and.arrow.down"
+    #else
+    private static let exportTitle = "Share", exportSymbol = "square.and.arrow.up"
+    #endif
 }

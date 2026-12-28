@@ -23,6 +23,14 @@ public enum SidebarItem: Hashable, Sendable {
     case question(String)
     /// A family, `model/family`, with its types and their examples.
     case family(String)
+
+    /// Whether the page itself is in the detail column, with only its controls in the middle one.
+    var opensDetail: Bool {
+        switch self {
+        case .home, .catalogue, .advisor, .playground, .dataset, .styles, .engineRoom: true
+        case .engine, .model, .question, .family: false
+        }
+    }
 }
 
 /// The two ways into the examples, chosen at the top of the sidebar.
@@ -168,6 +176,7 @@ enum DrawingState: Sendable {
 
     var selection: SidebarItem? = .home {
         didSet {
+            if let selection { compactColumn = selection.opensDetail ? .detail : .content }
             switch selection {
             case .engine: entrance = .engines
             case .model(let id): entrance = .types; expandedModels.insert(id)
@@ -177,6 +186,11 @@ enum DrawingState: Sendable {
             }
         }
     }
+    /// The column in front where only one fits, as on an iPhone.
+    var compactColumn = NavigationSplitViewColumn.detail
+    /// Whether the Open dialog is up, and for what.
+    var opensFile = false
+    private(set) var fileKind = FileKind.diagram
     /// Which list the sidebar shows. Use ``enter(_:)`` to switch.
     private(set) var entrance: Entrance = .engines
     /// The models whose families the sidebar shows.
@@ -271,6 +285,12 @@ enum DrawingState: Sendable {
         selection = .playground
     }
 
+    /// Shows the Open dialog; ``FileOpening`` reads the file.
+    func chooseFile(_ kind: FileKind) {
+        fileKind = kind
+        opensFile = true
+    }
+
     /// Opens a file in the playground, choosing the engine by its name and,
     /// for JSON, by its content.
     func open(_ url: URL) throws {
@@ -305,6 +325,7 @@ enum DrawingState: Sendable {
         search = ""
         selection = .engine(example.engine)
         selectedExample[example.engine] = example.id
+        compactColumn = .detail
     }
 
     // MARK: Diagram types
@@ -319,6 +340,7 @@ enum DrawingState: Sendable {
         let family = SidebarItem.family("\(type.selector.model)/\(type.selector.family)")
         selectedType[family] = .type(type.id)
         selection = family
+        compactColumn = .detail
     }
 
     /// Opens a type from a tile or a card: in place on the catalogue and advisor pages, otherwise under its family.
@@ -362,6 +384,9 @@ enum DrawingState: Sendable {
     /// is found under its type, a type under the engine that draws it.
     func enter(_ entrance: Entrance) {
         guard entrance != self.entrance else { return }
+        // Only the sidebar's list changes, so a single column stays where it is.
+        let column = compactColumn
+        defer { compactColumn = column }
         switch (entrance, selection) {
         case (.types, .some(.engine(let engine))):
             if let example = selectedExample[engine].flatMap(catalogue.example(id:)), let type = type(of: example) {

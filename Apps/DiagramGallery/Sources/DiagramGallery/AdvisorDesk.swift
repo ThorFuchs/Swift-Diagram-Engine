@@ -14,7 +14,7 @@ import DiagramProfiles
     }
 
     var request = ""
-    /// The person's choice; nil takes Private Cloud Compute where it is ready, or else the model on this Mac.
+    /// The person's choice; nil takes Private Cloud Compute where it is ready, or else the model on the device.
     var preferred: AppleModel?
     private(set) var phase: Phase = .idle
     /// Why another model answered than the one asked first.
@@ -69,7 +69,7 @@ import DiagramProfiles
     func finish() async { await task?.value }
 
     private func answer(_ request: String, advisor: DiagramAdvisor, models: [any AdvisorModel]) async {
-        var message = "No Apple foundation model is ready on this Mac."
+        var message = "No Apple foundation model is ready on \(Device.this)."
         for (index, model) in models.enumerated() {
             do {
                 let advice = try await advisor.advise(on: request, with: model) { [weak self] step in

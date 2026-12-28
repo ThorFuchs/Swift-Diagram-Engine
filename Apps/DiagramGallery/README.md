@@ -1,7 +1,7 @@
 # Swift Diagram Gallery
 
-The demo and showcase app of [Swift-Diagram-Engine](../../README.md): a macOS 27
-app that shows what the engine draws, live on the Mac, in Liquid Glass. A gallery
+The demo and showcase app of [Swift-Diagram-Engine](../../README.md): an app for
+macOS 27, iOS 27 and iPadOS 27 that shows what the engine draws, live on the device, in Liquid Glass. A gallery
 of examples for every engine, a playground to write your own, the engine's
 catalogue projected onto every engine side by side, design-token themes that
 restyle every engine they reach at once, and an engine room with every backend's
@@ -184,7 +184,7 @@ before the tree.
 
 ## Running it
 
-The gallery needs macOS 27 and Xcode 27; the engine itself runs on macOS 15,
+The gallery needs macOS 27, iOS 27 or iPadOS 27, and Xcode 27; the engine itself runs on macOS 15,
 iOS 18 and visionOS 2.
 
 ```bash
@@ -193,7 +193,13 @@ swift run diagram-gallery
 ```
 
 or open `Apps/DiagramGallery/App/DiagramGallery.xcodeproj`, choose your team
-under Signing & Capabilities, and run the *Diagram Gallery* scheme.
+under Signing & Capabilities, and run the *Diagram Gallery* scheme on the Mac, an
+iPhone, an iPad or a simulator.
+
+On an iPhone the three columns become one, and *Show Page* leads from a page's
+controls to the page. *Save As* is *Share* there, and the advisor offers only the
+model on the device, because an app on iOS can't check its own entitlement for
+Private Cloud Compute.
 
 ### Overview images
 
@@ -225,7 +231,7 @@ examples and engine versions appear in them without further steps.
 | `Sources/DiagramGallery/Views/` | The split view, lists, detail, playground, diagram types, styles, engine room, home page and live canvas. |
 | `Sources/DiagramGallery/Export.swift` | Copy, Save As, Open and the PNG rendering. |
 | `Sources/DiagramGallery/Overview.swift`, `Sources/DiagramGalleryOverview/` | The overview images and their command. |
-| `App/` | The sandboxed Xcode app: one `@main` file around `GalleryView`, and its Liquid Glass app icon (`AppIcon.icon`, two glass layers from Icon Composer's format). |
+| `App/` | The sandboxed Xcode app for Mac, iPhone and iPad: one `@main` file around `GalleryView`, and its Liquid Glass app icon (`AppIcon.icon`, two glass layers from Icon Composer's format). |
 | `Tests/DiagramGalleryTests` | Draws every example, every starter (in both appearances and every theme) and every diagram document on macOS CI. |
 | `Scripts/sync-examples.py`, `Scripts/example-sources.json` | Copies the catalogues of the eight engines that keep `Examples/Catalog`. |
 | `Scripts/import-native-examples.py` | Builds the Composition, Colour and Maps examples from those engines' released tags. |

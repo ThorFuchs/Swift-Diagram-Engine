@@ -14,7 +14,7 @@ struct StyleList: View {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Engine Defaults").font(.headline)
-                    Text("Every engine draws in its own look and follows the Mac's appearance.")
+                    Text("Every engine draws in its own look and follows the appearance of the system.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
@@ -84,6 +84,7 @@ struct PaletteStrip: View {
 /// theme; the others keep their own look, and say so.
 struct StyleDetail: View {
     @Bindable var model: GalleryModel
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
         ScrollView {
@@ -105,13 +106,17 @@ struct StyleDetail: View {
         .navigationTitle(model.look.map { "\($0.title) Theme" } ?? "Engine Defaults")
         .navigationSubtitle("\(model.engines.filter(\.takesThemes).count) of \(model.engines.count) engines take on a theme")
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                ThemePicker(model: model)
-            }
-            ToolbarItem(placement: .primaryAction) {
-                ShapePicker(model: model)
-                    .pickerStyle(.segmented)
-                    .disabled(model.look == nil)
+            if showsOneColumn {
+                ToolbarItem(placement: .primaryAction) { ThemeMenu(model: model) }
+            } else {
+                ToolbarItem(placement: .primaryAction) {
+                    ThemePicker(model: model)
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    ShapePicker(model: model)
+                        .pickerStyle(.segmented)
+                        .disabled(model.look == nil)
+                }
             }
         }
     }

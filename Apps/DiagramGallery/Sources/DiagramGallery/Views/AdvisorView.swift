@@ -44,6 +44,7 @@ struct AdvisorPanel: View {
                         Button {
                             desk.show(advice)
                             model.select(nil, in: .advisor)
+                            model.compactColumn = .detail
                         } label: {
                             Label(advice.request, systemImage: "clock")
                                 .lineLimit(2)
@@ -61,6 +62,7 @@ struct AdvisorPanel: View {
     private func ask() {
         guard let knowledge = model.knowledge, desk.canAsk else { return }
         model.select(nil, in: .advisor)
+        model.compactColumn = .detail
         desk.ask(knowledge)
     }
 }
@@ -71,9 +73,11 @@ private struct ModelSection: View {
 
     var body: some View {
         Section {
-            Picker("Model", selection: $desk.preferred) {
-                Text("Best Available").tag(AppleModel?.none)
-                ForEach(AppleModel.allCases) { Text($0.title).tag(AppleModel?.some($0)) }
+            if AppleModel.allCases.count > 1 {
+                Picker("Model", selection: $desk.preferred) {
+                    Text("Best Available").tag(AppleModel?.none)
+                    ForEach(AppleModel.allCases) { Text($0.title).tag(AppleModel?.some($0)) }
+                }
             }
             ForEach(AppleModel.allCases) { model in
                 switch model.status {
@@ -88,7 +92,9 @@ private struct ModelSection: View {
             }
             .font(.caption)
             // A footer would show only the first line here.
-            Text("On This Mac works offline. With Private Cloud Compute your question goes to Apple's servers, which don't keep it.")
+            Text(AppleModel.allCases.contains(.privateCloudCompute)
+                ? "\(AppleModel.onDevice.title) works offline. With Private Cloud Compute your question goes to Apple's servers, which don't keep it."
+                : "The model works offline, and your question stays on \(Device.this).")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -209,11 +215,14 @@ private struct RecommendationCard: View {
     let type: DiagramTypes.Kind
     let choice: Advice.Choice
     let isFirst: Bool
+    @Environment(\.showsOneColumn) private var showsOneColumn
 
     var body: some View {
-        HStack(alignment: .top, spacing: 20) {
+        let layout = showsOneColumn ? AnyLayout(VStackLayout(spacing: 20)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
+        layout {
             TypeDrawing(model: model, type: type)
-                .frame(width: 340, height: isFirst ? 250 : 200)
+                .frame(maxWidth: showsOneColumn ? .infinity : 340)
+                .frame(height: isFirst ? 250 : 200)
             VStack(alignment: .leading, spacing: 10) {
                 Text(type.name).font(isFirst ? .title2.weight(.semibold) : .title3.weight(.semibold))
                 Text(choice.reason)
