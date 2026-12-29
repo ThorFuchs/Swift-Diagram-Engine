@@ -7,14 +7,14 @@ Rhoe-Graphics or select its outstanding source union and numerical rules.
 Evidence pinned to Rhoe-Graphics commit
 `b2240e2ec10d810aa9935a8ae4da8353ab9e0e61`:
 
-- [Semantic visualizations working draft](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/spec/subsystems/visualizations-draft.md)
+- Semantic visualizations working draft
   (informative, incomplete): separation of source/projection/result; accepted
   local Chart, Diagram, GeoMap View directions; unresolved source unions and
   profile bindings.
-- [Chart profile inventory](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/clusters/visualizations/chart/profile-inventory.tsv):
+- Chart profile inventory:
   35 source mentions, 34 distinct historical candidate names, not an accepted
   registry.
-- [Chart discovery and open questions](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/clusters/visualizations/chart/discovery.md):
+- Chart discovery and open questions:
   Q-0087 source/axis/unit/derivation contracts; Q-0088 profile admission.
 
 Notable candidate crosswalk:
