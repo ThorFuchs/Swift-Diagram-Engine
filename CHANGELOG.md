@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.17.0 — 2026-12-29
 
 - **The command line is called `dgc`**, like `jnc`, `lqc`, `mdc` and `mtc`. `diagram-engine` stays as its second name. It now follows the
   same contract: `help <command>`, `--version`, `completions` for bash, zsh and fish, `capabilities --json` with commands, options, exit
