@@ -31,7 +31,7 @@ import PackageDescription
 //   rejection of obsolete results and typed diagnostics that keep the
 //   request. It links no engine: the registry is injected.
 // - `DiagramViews` shows artwork from a runtime in SwiftUI, where SwiftUI exists.
-// - `diagram-engine` is a thin CLI over the same runtime path.
+// - `dgc`, also called `diagram-engine`, is a thin CLI over the same runtime path.
 //
 // The engines run on Apple platforms only (WebKit, JavaScriptCore, Rust
 // bridges). On Linux `DiagramEngines` builds without them, so the core,
@@ -81,6 +81,8 @@ let package = Package(
         .library(name: "DiagramPreparation", targets: ["DiagramPreparation"]),
         .library(name: "DiagramRuntime", targets: ["DiagramRuntime"]),
         .library(name: "DiagramViews", targets: ["DiagramViews"]),
+        // One program under its short and its former name.
+        .executable(name: "dgc", targets: ["DiagramEngineCLI"]),
         .executable(name: "diagram-engine", targets: ["DiagramEngineCLI"]),
     ],
     dependencies: [
@@ -202,8 +204,10 @@ let package = Package(
         .target(name: "DiagramViews", dependencies: ["DiagramRuntime"]),
         .executableTarget(
             name: "DiagramEngineCLI",
-            dependencies: ["DiagramRuntime", "DiagramEngines", "DiagramPreparation", "DiagramProjection", "DiagramCatalog"]
+            dependencies: ["DiagramRuntime", "DiagramEngines", "DiagramPreparation", "DiagramProjection", "DiagramCatalog",
+                           .product(name: "JSON", package: "Swift-JSON")]
         ),
+        .testTarget(name: "DiagramEngineCLITests", dependencies: ["DiagramEngineCLI", "DiagramRuntime", "DiagramEngines"]),
         .testTarget(name: "DiagramsTests", dependencies: ["Diagrams"]),
         .testTarget(name: "DiagramRuntimeTests", dependencies: ["DiagramRuntime"]),
         .testTarget(

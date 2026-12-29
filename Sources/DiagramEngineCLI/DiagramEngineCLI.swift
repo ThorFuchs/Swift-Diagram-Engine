@@ -6,366 +6,456 @@ import DiagramProjection
 import DiagramRuntime
 import Diagrams
 import Foundation
+import JSON
 
-/// `diagram-engine`: a thin command line over the same runtime path as the
-/// API and the views.
+/// `dgc`, also called `diagram-engine`: a thin command line over the same runtime path as the API and the views.
 ///
-///     diagram-engine capabilities
-///     diagram-engine render flow.mmd --format svg --output flow.svg
-///     diagram-engine render - --language mermaid < flow.mmd > flow.pdf
-///     diagram-engine project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight
-///     diagram-engine document keyed-measures/bar/grouped-column > sales.json
-///     diagram-engine project sales.json --output sales.pdf
-///     diagram-engine select --data sales.json --context context.json --additive yes
+///     dgc render flow.mmd --output flow.svg
+///     dgc render - --language mermaid < flow.mmd > flow.pdf
+///     dgc check sales.json
+///     dgc types "stacked column"
+///     dgc document keyed-measures/bar/grouped-column > sales.json
+///     dgc project sales.json --output sales.pdf
+///     dgc project keyed-measures/bar/grouped-column --engine vega-lite --theme midnight --output chart.svg
+///     dgc select --data sales.json --context context.json --additive yes
 ///
-/// Exit status: 0 drawn (or selected), 1 invalid input, 2 usage, 3 backend
-/// unavailable, 4 backend failure.
+/// Commands.swift lists the commands and options, `ExitStatus` what a run ends with.
 @main
 struct DiagramEngineCLI {
-    static let usage = """
-        usage: diagram-engine capabilities
-               diagram-engine render <file|-> [--language <id>] [--appearance light|dark]
-                                     [--look normal|notebook]
-                                     [--format pdf|svg|png] [--embed-source] [--output <file>]
-               diagram-engine source <drawing.svg|-> [--output <file>]
-               diagram-engine project <model/family/profile> --engine <id> [--data <file>]
-                                     [--context <file>] [--parameters <file>] [--theme <name>]
-                             [--profile diagram-rounded-v1|diagram-v1] [--look normal|notebook]
-                                     [--additive yes|no] [--allow-rounding <path,...>]
-                                     [--source-only] [--format pdf|svg|png] [--output <file>]
-               diagram-engine project <document.json|-> [--engine <id>]
-                                     [--source-only] [--format pdf|svg|png] [--embed-source] [--output <file>]
-               diagram-engine document <model/family/profile> [--theme <name>] [--profile <name>]
-                                     [--look normal|notebook] [--output <file>]
-               diagram-engine select --data <file> [--context <file>] [--additive yes|no]
-                                     [--profile <model/family/profile>,...] [--allow-rounding <path,...>]
-        """
-
     @MainActor
     static func main() async {
-        var arguments = Array(CommandLine.arguments.dropFirst())
-        guard !arguments.isEmpty else { fail(usage, status: 2) }
-        let command = arguments.removeFirst()
+        exit(await run(Array(CommandLine.arguments.dropFirst()), streams: .process).rawValue)
+    }
+
+    /// Runs one call and says everything that there is to say about it.
+    @MainActor
+    static func run(_ arguments: [String], streams: Streams) async -> ExitStatus {
+        // A wrong call is reported in the format it asks for.
+        let beforeOperands = arguments.prefix { $0 != "--" }
+        let isJSON = beforeOperands.contains("--diagnostics=json")
+            || zip(beforeOperands, beforeOperands.dropFirst()).contains { $0 == "--diagnostics" && $1 == "json" }
+        let reporter = Reporter(isJSON: isJSON, write: streams.writeError)
         do {
-            switch command {
-            case "capabilities": capabilities()
-            case "render": try await render(Options(arguments))
-            case "project": try await project(Options(arguments))
-            case "document": try document(Options(arguments))
-            case "source": try source(Options(arguments))
-            case "select": try select(Options(arguments))
-            case "-h", "--help", "help": print(usage)
-            default: fail(usage, status: 2)
+            if let text = try information(arguments) {
+                try streams.print(text)
+            } else {
+                try await Run(call: contract.parse(arguments), streams: streams, reporter: reporter).run()
             }
-        } catch let error as DiagramRenderError {
-            let status: Int32 = switch error.failure {
-            case .invalidInput: 1
-            case .unavailable: 3
-            case .backendFailure: 4
-            }
-            fail(error.description, status: status)
-        } catch let error as ExactPayloadError {
-            fail(error.description, status: 1)
-        } catch let error as DiagramDocumentError {
-            fail(error.findings.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
-        } catch ProjectionError.semanticViolations(let found) {
-            fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
-        } catch ProjectionError.optionsNotDrawn(let found) {
-            fail(found.map { "\($0.path): \($0.message)\n  fix: \($0.suggestion)" }.joined(separator: "\n"), status: 1)
-        } catch ProjectionError.invalidPayload(let violations) {
-            fail(violations.map(\.description).joined(separator: "\n"), status: 1)
-        } catch ProjectionError.additionNotAccepted(let addition, let specimen) {
-            fail("\(specimen) takes no \(addition)", status: 1)
-        } catch ProjectionError.additionNotDrawn(let addition, let engine, let engines) {
-            fail("\(engine) can't draw \(addition)" + (engines.isEmpty ? "" : "\n  fix: use --engine \(engines.joined(separator: " or "))"), status: 1)
-        } catch let error as NoRendererError {
-            fail("\(error)\n  fix: --engine <id> --source-only writes the source of one of them", status: 3)
-        } catch let error as UsageError {
-            fail("\(error.message)\n\(usage)", status: 2)
+            return .success
         } catch {
-            fail(String(describing: error), status: 1)
+            let failure = Failure(any: error)
+            for problem in failure.problems { reporter.report(problem) }
+            return failure.status
+        }
+    }
+
+    /// The answer to a call for help or the version; nil for every other one.
+    private static func information(_ arguments: [String]) throws -> String? {
+        guard let first = arguments.first else { throw UsageError("no command") }
+        switch first {
+        case "help", "--help", "-h":
+            guard let name = arguments.dropFirst().first else { return contract.help }
+            guard arguments.count == 2 else { throw UsageError("help takes one command") }
+            guard let command = contract.command(name) else { throw UsageError("unknown command: \(name)") }
+            return contract.help(for: command)
+        case "--version":
+            switch Array(arguments.dropFirst()) {
+            case []: return "\(contract.name) \(contract.version)\n"
+            case ["--json"]: return "{\"name\":\"\(contract.name)\",\"version\":\"\(contract.version)\"}\n"
+            default: throw UsageError("--version takes only --json")
+            }
+        default:
+            guard let command = contract.command(first),
+                  arguments.dropFirst().prefix(while: { $0 != "--" }).contains(where: { $0 == "--help" || $0 == "-h" }) else { return nil }
+            return contract.help(for: command)
+        }
+    }
+}
+
+extension Streams {
+    func print(_ text: String) throws {
+        do { try write(Data(text.utf8)) } catch { throw Failure(.inputOutput, "standard output: \(Self.reason(error))") }
+    }
+
+    /// A file error as a short reason, such as "no such file or directory".
+    static func reason(_ error: any Error) -> String {
+        let error = error as NSError
+        let posix = error.domain == NSPOSIXErrorDomain ? error : error.userInfo[NSUnderlyingErrorKey] as? NSError
+        if let posix, posix.domain == NSPOSIXErrorDomain, let text = strerror(Int32(posix.code)) { return String(cString: text).lowercased() }
+        return switch error.code {
+        case NSFileNoSuchFileError, NSFileReadNoSuchFileError: "no such file or directory"
+        case NSFileReadNoPermissionError, NSFileWriteNoPermissionError: "permission denied"
+        default: error.localizedDescription
+        }
+    }
+}
+
+/// One call of a command.
+@MainActor
+struct Run {
+    let call: Invocation
+    let streams: Streams
+    let reporter: Reporter
+
+    /// The catalogue and its recipes, read by the first command that needs them.
+    private static let bundled = Result { try Projector.bundled() }
+
+    func run() async throws {
+        let files = [call.operand, call.value("--data"), call.value("--context"), call.value("--parameters")]
+        guard files.count(where: { $0 == "-" }) < 2 else { throw UsageError("only one input can come from standard input") }
+        switch call.command {
+        case "render": try await render()
+        case "check": try await check()
+        case "types": try types()
+        case "document": try document()
+        case "select": try select()
+        case "project": try await project()
+        case "source": try source()
+        case "capabilities": try capabilities()
+        case "completions": try streams.print(call.operand.flatMap(contract.completions) ?? "")
+        default: throw UsageError("unknown command: \(call.command)")
         }
     }
 
     // MARK: - Commands
 
-    @MainActor
-    static func capabilities() {
+    private func capabilities() throws {
         let runtime = DiagramRuntime.standard()
-        print("platform: \(DiagramPlatform.current)")
-        for capability in runtime.capabilities {
-            let state: String = switch runtime.availability(of: capability.language) {
-            case .available(let descriptor): "linked \(descriptor.engineVersion)"
-            case .unavailable(let reason): "unavailable (\(reason))"
+        let languages = runtime.capabilities.map { capability in
+            var version: String?, reason: String?
+            switch runtime.availability(of: capability.language) {
+            case .available(let descriptor): version = descriptor.engineVersion
+            case .unavailable(let found): reason = found.description
             }
-            let outputs = capability.outputs.map(\.rawValue).joined(separator: "+")
-            print("\(capability.language)\t\(outputs)\tdark=\(capability.supportsDarkAppearance)\t\(state)")
+            return LanguageReport(
+                id: capability.language.description, name: capability.displayName, package: capability.package,
+                outputs: capability.outputs.map(\.rawValue), sourceFormat: capability.sourceFormat.rawValue,
+                supportsDarkAppearance: capability.supportsDarkAppearance, limitations: capability.limitations,
+                isAvailable: version != nil, engineVersion: version, reason: reason)
         }
+        if call.has("--json") { return try streams.print(contract.capabilities(platform: DiagramPlatform.current.rawValue, languages: languages)) }
+        let lines = languages.map { language in
+            let state = language.engineVersion.map { "linked \($0)" } ?? "unavailable (\(language.reason ?? ""))"
+            return "\(language.id)\t\(language.outputs.joined(separator: "+"))\tdark=\(language.supportsDarkAppearance)\t\(state)"
+        }
+        try streams.print((["platform: \(DiagramPlatform.current)"] + lines).joined(separator: "\n") + "\n")
     }
 
-    @MainActor
-    static func render(_ options: Options) async throws {
-        guard let path = options.positional.first else { throw UsageError("render needs a file or -") }
-        let runtime = DiagramRuntime.standard()
-        let language: DiagramLanguage
-        if let id = options["language"] {
-            guard let named = DiagramLanguage(id: id) else { throw UsageError("invalid language \(id)") }
-            language = named
-        } else if path != "-", let found = runtime.registry.language(forFileName: path) {
-            language = found
-        } else {
-            throw UsageError("give --language; no linked backend claims \(path)")
-        }
-        let source = try readText(path)
-        var request = DiagramRequest(language: language, source: source, appearance: try options.appearance())
-        if let look = try options.look() {
+    private func render() async throws {
+        let format = try drawingFormat(), runtime = DiagramRuntime.standard()
+        let (language, source) = try readSource(runtime)
+        var request = DiagramRequest(language: language, source: source, appearance: call.value("--appearance") == "dark" ? .dark : .light)
+        if let look = call.value("--look").flatMap(DiagramLook.init(rawValue:)) {
             var style = DiagramStyle()
             style.look = look
             request.style = style
             if look == .notebook, !ThemedSource.drawsNotebook(language) {
-                FileHandle.standardError.write(Data("left out: \(language) has no notebook look\n".utf8))
+                reporter.report(.report("leftOut", "\(language) has no notebook look"), label: "left out")
             }
         }
-        try write(try await runtime.render(request), of: request, options: options)
+        try write(await runtime.render(request), of: request, as: format)
     }
 
-    @MainActor
-    static func project(_ options: Options) async throws {
-        guard let text = options.positional.first else {
-            throw UsageError("project needs a model/family/profile selector or a document")
-        }
-        _ = try options.look()
-        let projector = try Projector.bundled()
-        if text == "-" || text.hasSuffix(".json") {
-            // A document says everything but the engine; a second source for one fact would be ambiguous.
-            let extra = ["data", "context", "parameters", "theme", "profile", "look", "additive", "allow-rounding"].filter { options[$0] != nil }
-            guard extra.isEmpty else {
-                throw UsageError("a document already contains \(extra.map { "--\($0)" }.joined(separator: ", "))")
-            }
-            let text = try readText(text)
-            let document = try DiagramDocument(parsing: text), drawn = DiagramRequest(language: .diagram, source: text)
-            guard let engine = options["engine"] else {
-                let projection = try await projector.project(document, for: RenderSupport(runtime: .standard()))
-                FileHandle.standardError.write(Data("engine: \(projection.engine)\n".utf8))
-                try await deliver(projection, of: drawn, options: options)
-                return
-            }
-            let resolved = try projector.resolve(projector.prepare(document).document)
-            for finding in resolved.unused {
-                FileHandle.standardError.write(Data("unused: \(finding.path): \(finding.message)\n".utf8))
-            }
-            try await deliver(try await projector.project(resolved.input, engine: engine), of: drawn, options: options)
+    private func check() async throws {
+        let runtime = DiagramRuntime.standard()
+        let (language, source) = try readSource(runtime)
+        guard language == .diagram else {
+            _ = try await runtime.render(DiagramRequest(language: language, source: source))
             return
         }
-        guard let engine = options["engine"] else { throw UsageError("project needs --engine") }
-        guard let selector = ProfileSelector(text) else {
-            throw UsageError("project needs a model/family/profile selector or a document")
+        let document = try parse(source), projector = try Self.bundled.get()
+        let projection: Projection
+        do {
+            projection = try await projector.project(document, for: RenderSupport(runtime: runtime))
+        } catch let error as NoRendererError where !error.routes.isEmpty {
+            // The document can still be checked against the engines that would draw it elsewhere.
+            let elsewhere = runtime.capabilities.map { ($0.language, LocalRendering.renderable(engineVersion: "", outputs: $0.outputs)) }
+            projection = try await projector.project(document, for: RenderSupport(Dictionary(elsewhere, uniquingKeysWith: { first, _ in first })))
+            try reportFindings(of: projection, unused: projector.resolve(projector.prepare(document).document).unused)
+            reporter.report(.report("notDrawn", "checked without drawing, because nothing here draws \(document.projection.type)"), label: "note")
+            return
         }
-        guard let specimen = projector.catalog.specimens(for: selector).first else {
-            throw UsageError("no specimen for \(selector)")
+        try reportFindings(of: projection, unused: projector.resolve(projector.prepare(document).document).unused)
+        _ = try await runtime.render(projection.request)
+    }
+
+    private func types() throws {
+        let projector = try Self.bundled.get(), catalog = projector.catalog
+        let words = (call.operand ?? "").lowercased().split(whereSeparator: \.isWhitespace)
+        /// 0 for a match in the name, 1 for one with the other names, 2 with the purpose, nil for none.
+        func rank(_ specimen: Specimen) -> Int? {
+            let texts = [[specimen.selector.description, specimen.name], catalog.commonNames[specimen.selector] ?? [], [specimen.semantics.purpose]]
+            return texts.indices.first { last in
+                let text = texts[...last].joined().joined(separator: "\n").lowercased()
+                return words.allSatisfy { text.contains($0) }
+            }
         }
+        let ranked = catalog.specimens.map { ($0, rank($0)) }
+        let found = (0...2).flatMap { place -> [Specimen] in ranked.filter { $0.1 == place }.map(\.0) }
+        guard !found.isEmpty else { throw Failure(.negative, "no diagram type matches \(call.operand ?? "")") }
+        guard call.has("--json") else {
+            return try emit(Data(found.map { "\($0.selector)\t\($0.name)\n" }.joined().utf8))
+        }
+        struct Entry: Encodable {
+            let type: String, name: String, otherNames: [String], purpose: String, engines: [String]
+        }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        let entries = found.map { specimen in
+            Entry(type: specimen.selector.description, name: specimen.name, otherNames: catalog.commonNames[specimen.selector] ?? [],
+                  purpose: specimen.semantics.purpose, engines: projector.recipes.engines(for: specimen.id))
+        }
+        try emit(encoder.encode(entries) + Data("\n".utf8))
+    }
+
+    private func project() async throws {
+        let format = call.has("--source-only") ? nil : try drawingFormat()
+        let operand = call.operand ?? "", projector = try Self.bundled.get()
+        if operand == "-" || operand.lowercased().hasSuffix(".json") {
+            // A document says everything but the engine; a second source for one fact would be ambiguous.
+            let extra = ["--data", "--context", "--parameters", "--theme", "--profile", "--look", "--additive", "--allow-rounding"].filter(call.has)
+            guard extra.isEmpty else { throw UsageError("a document already contains \(extra.joined(separator: ", "))") }
+            let text = try readText(operand), document = try parse(text), drawn = DiagramRequest(language: .diagram, source: text)
+            guard let engine = call.value("--engine") else {
+                let projection = try await projector.project(document, for: RenderSupport(runtime: .standard()))
+                reporter.report(.report("engine", projection.engine), label: "engine")
+                return try await deliver(projection, of: drawn, as: format)
+            }
+            let resolved = try projector.resolve(projector.prepare(document).document)
+            let projection = try await projector.project(resolved.input, engine: checked(engine, for: document.projection.type, projector))
+            return try await deliver(projection, of: drawn, unused: resolved.unused, as: format)
+        }
+        guard let engine = call.value("--engine") else { throw UsageError("project needs --engine") }
+        let specimen = try specimen(operand, in: projector.catalog)
+        _ = try checked(engine, for: specimen.selector, projector)
         // Files are read exactly (Swift-JSON); a number that would round is reported by field.
         // Without --data the specimen's whole example is used, and said so; with --data nothing
         // comes from the example, so a missing context is reported instead of filled in.
-        let useExample = options["data"] == nil
-        if useExample {
-            FileHandle.standardError.write(Data("note: no --data; projecting the example of \(specimen.id)\n".utf8))
-        }
-        func payload(_ name: String, _ example: JSONValue?) throws -> String? {
-            if let path = options[name] { return try readText(path) }
+        let useExample = !call.has("--data")
+        if useExample { reporter.report(.report("example", "no --data; projecting the example of \(specimen.id)"), label: "note") }
+        func payload(_ option: String, _ example: JSONValue?) throws -> String? {
+            if let path = call.value(option) { return try readJSON(path) }
             guard useExample else { return nil }
             return try example.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) }
         }
-        var precision = try options.precision()
+        var precision = precision
         // The example has been read already: its 14.2 is as good as it was written.
         if useExample { precision.acceptsRoundTrips = true }
         let input = try ExactProjectionInput(
-            selector: selector, data: payload("data", specimen.example.data) ?? "null",
-            context: payload("context", specimen.example.context), parameters: payload("parameters", specimen.example.parameters),
-            theme: options.theme, precision: precision,
-            qualifications: DataQualifications(additive: try options.additive()))
-        try await deliver(try await projector.project(input, engine: engine), options: options)
-    }
-
-    /// Writes the native source or the drawing, and says what is still open.
-    @MainActor
-    static func deliver(_ projection: Projection, of drawn: DiagramRequest? = nil, options: Options) async throws {
-        for question in projection.openQuestions {
-            FileHandle.standardError.write(Data("open: \(question.path): \(question.message)\n  \(question.suggestion)\n".utf8))
-        }
-        for finding in projection.leftOut {
-            FileHandle.standardError.write(Data("left out: \(finding.path): \(finding.message)\n".utf8))
-        }
-        if let note = projection.othersNote {
-            FileHandle.standardError.write(Data("note: \(note)\n".utf8))
-        }
-        if options.flags.contains("source-only") {
-            try emit(Data(projection.request.source.utf8), to: options["output"])
-            return
-        }
-        try write(try await DiagramRuntime.standard().render(projection.request), of: drawn ?? projection.request, options: options)
+            selector: specimen.selector, data: payload("--data", specimen.example.data) ?? "null",
+            context: payload("--context", specimen.example.context), parameters: payload("--parameters", specimen.example.parameters),
+            theme: style(projector), precision: precision, qualifications: DataQualifications(additive: isAdditive))
+        try await deliver(await projector.project(input, engine: engine), as: format)
     }
 
     /// The source in an SVG that was drawn with `--embed-source`.
-    static func source(_ options: Options) throws {
-        guard let path = options.positional.first else { throw UsageError("source needs an SVG file or -") }
-        guard let found = EmbeddedSource(svg: try readText(path)) else { fail("\(path) holds no source of a diagram", status: 1) }
-        FileHandle.standardError.write(Data("language: \(found.language)\n".utf8))
-        try emit(Data(found.source.utf8), to: options["output"])
+    private func source() throws {
+        let path = call.operand ?? "-"
+        guard let found = EmbeddedSource(svg: try readText(path)) else { throw Failure(.negative, "\(path) holds no source of a diagram") }
+        reporter.report(.report("language", found.language.description), label: "language")
+        try emit(Data(found.source.utf8))
     }
 
     /// The example of a diagram type as a document, to start from.
-    @MainActor
-    static func document(_ options: Options) throws {
-        guard let text = options.positional.first, let selector = ProfileSelector(text) else {
-            throw UsageError("document needs a model/family/profile selector")
-        }
-        guard let specimen = try Catalog.bundled().specimens(for: selector).first else {
-            throw UsageError("no specimen for \(selector)")
-        }
-        _ = try options.look()
-        let document = try DiagramDocument(example: specimen, style: options.theme)
-        try emit(Data((try document.text() + "\n").utf8), to: options["output"])
+    private func document() throws {
+        let projector = try Self.bundled.get()
+        let document = try DiagramDocument(example: specimen(call.operand ?? "", in: projector.catalog), style: style(projector))
+        try emit(Data((try document.text() + "\n").utf8))
     }
 
     /// Which catalogue profiles fit a dataset, what is missing and what this
     /// device draws. Starts no renderer.
-    @MainActor
-    static func select(_ options: Options) throws {
-        guard let dataPath = options["data"] else { throw UsageError("select needs --data") }
-        let selectors = try options["profile"].map { list in
-            try list.split(separator: ",").map { text in
-                guard let selector = ProfileSelector(String(text)) else { throw UsageError("invalid profile \(text)") }
-                return selector
-            }
+    private func select() throws {
+        guard let dataPath = call.value("--data") else { throw UsageError("select needs --data") }
+        let projector = try Self.bundled.get()
+        let selectors = try call.value("--profile").map { list in
+            try list.split(separator: ",").map { try specimen(String($0), in: projector.catalog).selector }
         }
-        let dataset = try Dataset(data: readText(dataPath), context: options["context"].map(readText),
-                                  qualifications: DataQualifications(additive: try options.additive()),
-                                  precision: try options.precision())
-        let projector = try Projector.bundled()
+        let dataset = try Dataset(data: readJSON(dataPath), context: call.value("--context").map(readJSON),
+                                  qualifications: DataQualifications(additive: isAdditive), precision: precision)
         let selection = projector.select(dataset, among: selectors, support: RenderSupport(runtime: .standard()))
-        for finding in selection.inputFindings {
-            print("input\t\(finding.path): \(finding.message)")
-        }
+        var lines = selection.inputFindings.map { "input\t\($0.path): \($0.message)" }
         for candidate in selection.candidates {
             let coverage = candidate.coverage == .checked ? "checked" : "schema only"
-            print("\(candidate.selector)\t\(candidate.suitability.rawValue)\t\(coverage)")
-            print("  \(candidate.purpose)")
-            for finding in candidate.violations { print("  violation \(finding.path): \(finding.message)\n    fix: \(finding.suggestion)") }
-            for finding in candidate.missing { print("  missing \(finding.path): \(finding.message)\n    ask: \(finding.suggestion)") }
-            if candidate.routes.isEmpty { print("  no recipe") }
-            for route in candidate.routes {
-                let state: String = switch route.rendering {
+            lines += ["\(candidate.selector)\t\(candidate.suitability.rawValue)\t\(coverage)", "  \(candidate.purpose)"]
+            lines += candidate.violations.map { "  violation \($0.path): \($0.message)\n    fix: \($0.suggestion)" }
+            lines += candidate.missing.map { "  missing \($0.path): \($0.message)\n    ask: \($0.suggestion)" }
+            if candidate.routes.isEmpty { lines.append("  no recipe") }
+            lines += candidate.routes.map { route in
+                let state = switch route.rendering {
                 case .renderable(let version, let outputs): "draws \(outputs.map(\.rawValue).joined(separator: "+")) (\(version))"
                 case .sourceOnly(let reason): "source only: \(reason)"
                 }
-                print("  route \(route.engine)\t\(state)")
+                return "  route \(route.engine)\t\(state)"
             }
         }
+        try streams.print(lines.map { $0 + "\n" }.joined())
+    }
+
+    // MARK: - Options
+
+    private var isAdditive: Bool? { call.value("--additive").map { $0 == "yes" } }
+
+    private var precision: PrecisionPolicy {
+        PrecisionPolicy(roundingAllowed: Set(call.value("--allow-rounding")?.split(separator: ",").map(String.init) ?? []))
+    }
+
+    /// The theme, the profile and the look, for a projection or a document.
+    private func style(_ projector: Projector) throws -> [String: String] {
+        var style: [String: String] = [:]
+        if let theme = call.value("--theme") {
+            let themes = projector.resolver.modifiers["theme"] ?? []
+            guard themes.contains(theme) else { throw UsageError("--theme takes \(themes.joined(separator: ", ")), not \(theme)") }
+            style["theme"] = theme
+        }
+        if let profile = call.value("--profile") {
+            let profiles = DiagramProfile.allCases.map(\.rawValue)
+            guard profiles.contains(profile) else { throw UsageError("--profile takes \(profiles.joined(separator: ", ")), not \(profile)") }
+            style[Projector.profileKey] = profile
+        }
+        style[Projector.lookKey] = call.value("--look")
+        return style
+    }
+
+    /// `engine`, if it exists and has a recipe for `type`.
+    private func checked(_ engine: String, for type: ProfileSelector, _ projector: Projector) throws -> String {
+        let known = projector.nestedEngines, engines = projector.engines(for: type)
+        guard known.contains(engine) else { throw UsageError("--engine takes \(known.joined(separator: ", ")), not \(engine)") }
+        guard engines.contains(engine) else {
+            throw Failure(.unavailable, "\(engine) has no recipe for \(type)",
+                          suggestion: engines.isEmpty ? nil : "use --engine \(engines.joined(separator: " or "))")
+        }
+        return engine
+    }
+
+    private func specimen(_ type: String, in catalog: Catalog) throws -> Specimen {
+        guard let selector = ProfileSelector(type) else {
+            throw Failure(.usage, "\(type) is no diagram type; they are written model/family/profile, see \(contract.name) types")
+        }
+        guard let specimen = catalog.specimens(for: selector).first else {
+            throw Failure(.usage, "the catalogue has no diagram type \(type); see \(contract.name) types")
+        }
+        return specimen
+    }
+
+    private func drawingFormat() throws -> String {
+        let format = call.value("--format") ?? call.value("--output").flatMap { path -> String? in
+            path == "-" ? nil : URL(fileURLWithPath: path).pathExtension.lowercased()
+        } ?? "pdf"
+        guard ["pdf", "svg", "png"].contains(format) else {
+            throw UsageError(format.isEmpty ? "--output has no extension, so --format is needed" : "unknown format \(format); use pdf, svg or png")
+        }
+        if call.has("--embed-source"), format != "svg" { throw UsageError("--embed-source needs --format svg") }
+        if format != "svg", streams.outputIsTerminal, [nil, "-"].contains(call.value("--output")) {
+            throw UsageError("a \(format.uppercased()) doesn't belong in a terminal; use --output")
+        }
+        return format
+    }
+
+    // MARK: - Input
+
+    private func readSource(_ runtime: DiagramRuntime) throws -> (DiagramLanguage, String) {
+        let path = call.operand ?? "-", language: DiagramLanguage
+        if let id = call.value("--language") {
+            guard let named = DiagramLanguage(id: id) else { throw UsageError("invalid language \(id)") }
+            language = named
+        } else if path == "-" {
+            throw UsageError("standard input needs --language")
+        } else if let found = runtime.registry.language(forFileName: path) {
+            language = found
+        } else if path.lowercased().hasSuffix(".json") {
+            // Other JSON languages have an extension of their own, such as .vl.json.
+            language = .diagram
+        } else if runtime.registry.languages.isEmpty {
+            throw Failure(.unavailable, "No renderer is available on \(DiagramPlatform.current).")
+        } else {
+            throw UsageError("give --language; no linked renderer claims \(path)")
+        }
+        return (language, try readText(path))
+    }
+
+    private func readText(_ path: String) throws -> String {
+        let data: Data
+        do {
+            data = path == "-" ? try streams.readInput() : try Data(contentsOf: URL(fileURLWithPath: path))
+        } catch {
+            throw Failure(.inputOutput, "\(path): \(Streams.reason(error))")
+        }
+        guard let text = String(validating: data, as: UTF8.self) else { throw Failure(.negative, "\(path) is not UTF-8 text") }
+        return text
+    }
+
+    /// The text of a JSON file, after a look at whether it is JSON, so that the message can name file and line.
+    private func readJSON(_ path: String) throws -> String {
+        let text = try readText(path)
+        do {
+            _ = try JSON.parse(text)
+        } catch {
+            var failure = Failure(any: error, in: text)
+            for index in failure.problems.indices { failure.problems[index].path = path }
+            throw failure
+        }
+        return text
+    }
+
+    private func parse(_ text: String) throws -> DiagramDocument {
+        do { return try DiagramDocument(parsing: text) } catch { throw Failure(any: error, in: text) }
     }
 
     // MARK: - Output
 
-    static func write(_ artwork: DiagramArtwork, of request: DiagramRequest, options: Options) throws {
-        let format = options["format"] ?? options["output"].map { URL(fileURLWithPath: $0).pathExtension } ?? "pdf"
-        let data: Data, embeds = options.flags.contains("embed-source")
-        if embeds, format != "svg" { throw UsageError("--embed-source needs --format svg") }
+    /// Says what is still open or was left out.
+    private func reportFindings(of projection: Projection, unused: [SelectionFinding] = []) {
+        for finding in unused { reporter.report(.report("unused", path: finding.path, finding.message), label: "unused") }
+        for question in projection.openQuestions {
+            reporter.report(.report("open", path: question.path, question.message, suggestion: question.suggestion), label: "open")
+        }
+        for finding in projection.leftOut { reporter.report(.report("leftOut", path: finding.path, finding.message), label: "left out") }
+        if let note = projection.othersNote { reporter.report(.report("others", note), label: "note") }
+    }
+
+    /// Writes the native source, for a nil format, or the drawing.
+    private func deliver(_ projection: Projection, of drawn: DiagramRequest? = nil, unused: [SelectionFinding] = [], as format: String?) async throws {
+        reportFindings(of: projection, unused: unused)
+        guard let format else { return try emit(Data(projection.request.source.utf8)) }
+        try write(await DiagramRuntime.standard().render(projection.request), of: drawn ?? projection.request, as: format)
+    }
+
+    private func write(_ artwork: DiagramArtwork, of request: DiagramRequest, as format: String) throws {
+        let data: Data
         switch format {
-        case "pdf": data = artwork.pdf
         case "svg":
-            guard let svg = artwork.svg else { throw UsageError("this backend makes no SVG") }
-            data = Data((embeds ? try EmbeddedSource(request).embedding(in: svg) : svg).utf8)
+            guard let svg = artwork.svg else { throw Failure(.unavailable, "\(artwork.engineVersion) makes no SVG", suggestion: "use --format pdf") }
+            data = Data((call.has("--embed-source") ? try EmbeddedSource(request).embedding(in: svg) : svg).utf8)
         case "png":
             #if canImport(CoreGraphics)
             data = try artwork.png()
             #else
-            throw UsageError("PNG needs CoreGraphics")
+            throw Failure(.unavailable, "PNG needs CoreGraphics")
             #endif
-        default: throw UsageError("unknown format \(format)")
+        default: data = artwork.pdf
         }
-        try emit(data, to: options["output"])
-        FileHandle.standardError.write(Data("\(artwork.engineVersion) \(artwork.width)×\(artwork.height) pt\n".utf8))
+        try emit(data)
+        reporter.report(.report("drawn", "\(artwork.engineVersion) \(artwork.width)×\(artwork.height) pt"))
     }
 
-    static func emit(_ data: Data, to path: String?) throws {
-        if let path, path != "-" {
-            try data.write(to: URL(fileURLWithPath: path))
-        } else {
-            FileHandle.standardOutput.write(data)
+    /// Writes to standard output or to a file, which then is whole or as before.
+    private func emit(_ data: Data) throws {
+        guard let path = call.value("--output"), path != "-" else {
+            do { return try streams.write(data) } catch { throw Failure(.inputOutput, "standard output: \(Streams.reason(error))") }
         }
-    }
-
-    static func readText(_ path: String) throws -> String {
-        let data = path == "-" ? FileHandle.standardInput.readDataToEndOfFile()
-            : try Data(contentsOf: URL(fileURLWithPath: path))
-        return String(decoding: data, as: UTF8.self)
-    }
-
-    static func fail(_ message: String, status: Int32) -> Never {
-        FileHandle.standardError.write(Data((message + "\n").utf8))
-        exit(status)
-    }
-}
-
-struct UsageError: Error {
-    let message: String
-    init(_ message: String) { self.message = message }
-}
-
-/// `--name value` options, `--flag` flags and positional arguments.
-struct Options {
-    var values: [String: String] = [:]
-    var flags: Set<String> = []
-    var positional: [String] = []
-    static let flagNames: Set<String> = ["source-only", "embed-source"]
-
-    init(_ arguments: [String]) throws {
-        var rest = arguments[...]
-        while let argument = rest.popFirst() {
-            if argument.hasPrefix("--") {
-                let name = String(argument.dropFirst(2))
-                if Self.flagNames.contains(name) {
-                    flags.insert(name)
-                } else {
-                    guard let value = rest.popFirst() else { throw UsageError("--\(name) needs a value") }
-                    values[name] = value
-                }
+        // Something like /dev/null is written to, not replaced.
+        let type = try? FileManager.default.attributesOfItem(atPath: path)[.type] as? FileAttributeType
+        do {
+            if let type, ![.typeRegular, .typeSymbolicLink].contains(type) {
+                let handle = try FileHandle(forWritingTo: URL(fileURLWithPath: path))
+                try handle.write(contentsOf: data)
+                try handle.close()
             } else {
-                positional.append(argument)
+                try data.write(to: URL(fileURLWithPath: path).resolvingSymlinksInPath(), options: .atomic)
             }
+        } catch {
+            throw Failure(.inputOutput, "\(path): \(Streams.reason(error))")
         }
-    }
-
-    subscript(name: String) -> String? { values[name] }
-
-    /// The theme context, the profile and the look, for a projection or a document.
-    var theme: [String: String] {
-        values.filter { ["theme", Projector.profileKey, Projector.lookKey].contains($0.key) }
-    }
-
-    func additive() throws -> Bool? {
-        switch values["additive"] {
-        case nil: nil
-        case "yes", "true": true
-        case "no", "false": false
-        case let other?: throw UsageError("--additive takes yes or no, not \(other)")
-        }
-    }
-
-    func precision() throws -> PrecisionPolicy {
-        PrecisionPolicy(roundingAllowed: Set(values["allow-rounding"]?.split(separator: ",").map(String.init) ?? []))
-    }
-
-    func look() throws -> DiagramLook? {
-        try values[Projector.lookKey].map { text in
-            guard let look = DiagramLook(rawValue: text) else { throw UsageError("--look takes normal or notebook, not \(text)") }
-            return look
-        }
-    }
-
-    func appearance() throws -> DiagramAppearance {
-        guard let text = values["appearance"] else { return .light }
-        guard let appearance = DiagramAppearance(rawValue: text) else { throw UsageError("invalid appearance \(text)") }
-        return appearance
     }
 }
