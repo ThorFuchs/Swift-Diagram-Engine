@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.16.0 — 2026-12-29
 
 - **Diagram documents are a language of their own, `diagram`.** `DiagramRuntime.standard()` draws a `DiagramDocument` like a
   Mermaid source, so a Markdown block with the word `diagram` can hold the JSON. It computes `prepare`, chooses an engine that
