@@ -1,4 +1,4 @@
-# diagram-engine
+# dgc
 
 Draw diagrams, project data and check datasets from the command line.
 
@@ -8,23 +8,28 @@ Draw diagrams, project data and check datasets from the command line.
 
 ## Overview
 
-`diagram-engine` uses the same runtime and recipes as the Swift API.
+`dgc`, also called `diagram-engine`, uses the same runtime and recipes as the Swift API.
 
 ```bash
-swift run diagram-engine render flow.mmd --format svg --output flow.svg
+swift run dgc render flow.mmd --output flow.svg
 ```
-
-It has four commands:
 
 | Command | Does |
 | --- | --- |
-| `capabilities` | Lists every language with its outputs and whether it is linked here |
 | `render` | Draws a source file or standard input |
-| `select` | Tells which profiles fit a dataset; starts no renderer |
+| `check` | Reports every problem of a diagram and writes nothing else |
+| `types` | Finds the diagram types of the catalogue |
+| `document` | Writes the example of a type as a diagram document |
+| `select` | Tells which types fit a dataset; starts no renderer |
 | `project` | Turns data into a chart, or only into its source |
+| `source` | Writes the source that an SVG carries |
+| `capabilities` | Lists every language with its outputs and whether it is linked here |
+| `completions` | Writes the completions for bash, zsh or fish |
 
-The renderers run on macOS. On Linux `capabilities`, `select` and
-`project --source-only` work; `render` reports that the renderer is unavailable.
+`dgc help <command>` shows the options, `dgc --version` the version.
+
+The renderers run on macOS. On Linux everything works that doesn't draw: `check` for diagram documents, `types`,
+`document`, `select`, `project --source-only` and `source`. The rest ends with 3.
 
 ## Topics
 

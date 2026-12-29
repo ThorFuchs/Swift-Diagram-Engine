@@ -119,7 +119,7 @@ public final class DiagramDocumentEngine: DiagramEngine {
 
 extension DiagramDiagnostic {
     /// Text that isn't JSON, with its place. Swift-JSON counts columns in UTF-8 bytes, a diagnostic in UTF-16 units.
-    init(json failure: JSONFailure, in source: String) {
+    package init(json failure: JSONFailure, in source: String) {
         self.init(message: "This is not valid JSON (\(failure.code.rawValue)).")
         guard let place = failure.location, let bytes = Int(exactly: place.byteOffset), bytes <= source.utf8.count else { return }
         let before = String(decoding: source.utf8.prefix(bytes), as: UTF8.self)

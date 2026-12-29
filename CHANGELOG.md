@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- **The command line is called `dgc`**, like `jnc`, `lqc`, `mdc` and `mtc`. `diagram-engine` stays as its second name. It now follows the
+  same contract: `help <command>`, `--version`, `completions` for bash, zsh and fish, `capabilities --json` with commands, options, exit
+  statuses and languages, `-o`, and `--diagnostics json` with one object per message.
+- **New commands.** `dgc check` reports every problem of a diagram and writes nothing. It also checks a diagram document where nothing draws
+  it, such as on Linux. `dgc types [text]` finds the diagram types of the catalogue by name, by another name or by purpose.
+- `render` and `check` take a `.json` file that no other language claims for a diagram document.
+- **Changed exit statuses of the command line.** A file that can't be read or written ends with 7 instead of 1, a source that is too long
+  with 6 instead of 1, and an engine without a recipe or without SVG with 3 instead of 1 or 2. An option that a command doesn't have
+  is an error; before, it was ignored. A PDF or PNG is no longer written to a terminal, and a file is written completely or not at all.
+- **Finished programs** for macOS and Linux can be built with `Scripts/CLI/package_cli.py`; see [CLI-PROGRAMS](Docs/CLI-PROGRAMS.md).
+
 ## 0.16.0 — 2026-12-29
 
 - **Diagram documents are a language of their own, `diagram`.** `DiagramRuntime.standard()` draws a `DiagramDocument` like a

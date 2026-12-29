@@ -37,7 +37,7 @@ independent packages; Swift-DiagramKit stays the contract below them.
 | `DiagramEngines` | Adapters and explicit registrations of the linked renderers; `DiagramRegistry.standard()`, `standardCapabilities`, `DiagramRuntime.standard()`. | every renderer, on Apple platforms; Preparation and Projection for the language `diagram` |
 | `DiagramRuntime` | One render path over an injected registry: shared work for equal requests, bounded cache, cancellation per subscriber, obsolete-result rejection, capability diagnostics. | Diagrams only |
 | `DiagramViews` | `DiagramView`, a SwiftUI view on the runtime path. | Runtime, SwiftUI |
-| `diagram-engine` | CLI on the same runtime path. | everything |
+| `dgc` | CLI on the same runtime path, also called `diagram-engine`. | everything |
 
 ## Usage
 
@@ -94,11 +94,15 @@ place holds a `DiagramSlot`, which drops results that a newer request made
 obsolete.
 
 ```
-diagram-engine capabilities
-diagram-engine render flow.mmd --format svg --output flow.svg
-diagram-engine project keyed-measures/bar/grouped-column --engine echarts --theme editorial --output chart.pdf
-diagram-engine select --data rows.json --context context.json --additive yes
+dgc render flow.mmd --output flow.svg
+dgc types "stacked column"
+dgc document keyed-measures/bar/grouped-column > sales.json
+dgc check sales.json
+dgc project sales.json --output sales.pdf
+dgc select --data rows.json --context context.json --additive yes
 ```
+
+`dgc help` lists all commands. On Linux those that draw end with 3; the others work.
 
 ## Documentation
 
