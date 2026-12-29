@@ -58,6 +58,12 @@ struct StandardEnginesTests {
         DiagramLanguage(id: "typography")!: #"{"profile": "typography.geometry.glyph-anatomy", "data": {"font": {"ref": "sans.source", "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6", "faceIndex": 0}, "glyph": "U+0067"}, "properties": {"emSize": 320, "showCodepoints": true}}"#,
         DiagramLanguage(id: "swift-charts")!: #"{"selector": "keyed-measures/bar/vertical-category-column", "data": [{"category": "North", "value": 12}, {"category": "South", "value": 18}], "context": {"unit": "items", "categoryOrder": ["North", "South"]}}"#,
         DiagramLanguage(id: "graph")!: #"{"selector": "trees/mindmap/mindmap", "data": [{"node": "Garden"}, {"node": "Plants", "parent": "Garden"}, {"node": "Tools", "parent": "Garden"}]}"#,
+        .diagram: """
+            {"version": 1,
+             "source": {"columns": {"region": {"order": ["North", "South"]}, "sales": {"unit": "items"}},
+                        "rows": [{"region": "North", "sales": 125}, {"region": "South", "sales": 80}]},
+             "projection": {"type": "keyed-measures/bar/vertical-category-column", "roles": {"category": "region", "value": "sales"}}}
+            """,
     ]
 
     static let broken: [DiagramLanguage: String] = [
@@ -76,6 +82,7 @@ struct StandardEnginesTests {
         DiagramLanguage(id: "typography")!: "{\"profile\": ",
         DiagramLanguage(id: "swift-charts")!: "{\"selector\": \"keyed-measures/bar/nope\", \"data\": [], \"context\": {}}",
         DiagramLanguage(id: "graph")!: "{\"selector\": \"trees/mindmap/mindmap\", \"data\": []}",
+        .diagram: "{\"version\": 1, \"source\": ",
     ]
 
     let registry = DiagramRegistry.standard()
@@ -104,6 +111,8 @@ struct StandardEnginesTests {
         #expect(registry.language(forFence: "echarts") == .echarts)
         #expect(registry.language(forFileName: "chart.vl.json") == .vegaLite)
         #expect(registry.language(forFileName: "flow.mmd") == .mermaid)
+        #expect(registry.language(forFence: "diagram") == .diagram)
+        #expect(registry.language(forFileName: "sales.diagram.json") == .diagram)
         #expect(registry.language(forFileName: "data.json") == nil)
         for descriptor in registry.descriptors {
             #expect(!descriptor.engineVersion.isEmpty)
