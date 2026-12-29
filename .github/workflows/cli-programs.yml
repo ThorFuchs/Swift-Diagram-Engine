@@ -12,8 +12,6 @@ on:
       - Scripts/CLI/**
       - ThirdPartyLicenses/StaticLinux/**
       - Sources/DiagramEngineCLI/**
-  push:
-    branches: [claude/project-thread-6gisg0]
   workflow_dispatch:
 
 permissions:
