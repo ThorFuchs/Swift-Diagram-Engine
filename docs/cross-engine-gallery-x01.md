@@ -40,12 +40,12 @@ All types have simple, advanced, and showcase entries; tier is not a new semanti
 
 ## Rhoe Graphics reconciliation
 
-Frozen [Rhoe-Graphics main b2240e2e](https://github.com/ThorFuchs/Rhoe-Graphics/tree/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61):
+Frozen Rhoe-Graphics main b2240e2e:
 
-- [Record adapters](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/clusters/visualizations/record-adapters/discovery.md) records the historical "Schema-driven View" peer classification (SRC-0007/SRC-0097), and later schema-specific Record-to-View adapter terminology (SRC-0098:200–216, REL-0103 proposed). Public taxonomy/dispatch remain Q-0049/Q-0094/Q-0095, and implementation evidence is not implied.
-- [Profile inventory](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/clusters/visualizations/record-adapters/profile-inventory.tsv) explicitly names Sequence, Venn, Railroad, Packet, Hypergraph, NaryGraph, SecurityMatrix, StoryMap, and historical Ansoff, SWOT, Porter, OperatingModel, ValueChain.
-- [Boundary matrix](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/clusters/visualizations/record-adapters/boundary-matrix.tsv) distinguishes Ansoff's fixed framework from quantitative BCG, and domain-schema identity from the chosen Table/Diagram/Board implementation.
-- [Board discovery](https://github.com/ThorFuchs/Rhoe-Graphics/blob/b2240e2ec10d810aa9935a8ae4da8353ab9e0e61/clusters/visualizations/board/discovery.md): DEC-0009 accepts Story as the semantic source; DEC-0015 selects local View. The historical solver work distinguishes hard versus preferred constraints and infeasible versus indeterminate versus execution failure. X01 adopts the user's explicit scope boundary: **Story-to-Board narrative projection is excluded.** A title, annotations, swimlanes, or a dashboard are not sufficient evidence for Story. A specialist chart can later be a child of a Board without becoming Board.
+- Record adapters records the historical "Schema-driven View" peer classification (SRC-0007/SRC-0097), and later schema-specific Record-to-View adapter terminology (SRC-0098:200–216, REL-0103 proposed). Public taxonomy/dispatch remain Q-0049/Q-0094/Q-0095, and implementation evidence is not implied.
+- Profile inventory explicitly names Sequence, Venn, Railroad, Packet, Hypergraph, NaryGraph, SecurityMatrix, StoryMap, and historical Ansoff, SWOT, Porter, OperatingModel, ValueChain.
+- Boundary matrix distinguishes Ansoff's fixed framework from quantitative BCG, and domain-schema identity from the chosen Table/Diagram/Board implementation.
+- Board discovery: DEC-0009 accepts Story as the semantic source; DEC-0015 selects local View. The historical solver work distinguishes hard versus preferred constraints and infeasible versus indeterminate versus execution failure. X01 adopts the user's explicit scope boundary: **Story-to-Board narrative projection is excluded.** A title, annotations, swimlanes, or a dashboard are not sufficient evidence for Story. A specialist chart can later be a child of a Board without becoming Board.
 
 ## Domain-specific role contracts: evidence and interpretation
 
