@@ -26,7 +26,7 @@ takes, so a change to the engine shows up here at once.
 | Colour | [Swift-Color-Graphics](https://github.com/ThorFuchs/Swift-Color-Graphics) | Colour request JSON |
 | Typography | [Swift-Typography-Graphics](https://github.com/ThorFuchs/Swift-Typography-Graphics) | Specimen request JSON |
 | Maps | [Swift-Cartography](https://github.com/ThorFuchs/Swift-Cartography) | Map request JSON |
-| Swift Charts | [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) | Chart JSON: type, data, context, parameters |
+| Chart Graphics | [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) | Chart JSON: type, data, context, parameters |
 | Trees | [Swift-Graph-Graphics](https://github.com/ThorFuchs/Swift-Graph-Graphics) | Tree JSON: type, rows with a parent or a path |
 
 ## What it does
