@@ -7,6 +7,7 @@ import GraphGraphicsCore
 import Paint
 #if canImport(CoreText) && canImport(GraphGraphicsPDF)
 import GraphGraphicsPDF
+import GraphGraphicsScene
 #endif
 
 extension DiagramLanguage {
@@ -1394,8 +1395,11 @@ public final class GraphGraphicsDiagramEngine: DiagramEngine {
         let renderer = GraphRenderer(scene, style: style)
         do {
             let canvas = renderer.drawing.canvas
-            return DiagramArtwork(language: .graph, pdf: try renderer.pdf(), svg: SVGExporter(style: style).svg(scene),
-                                  width: canvas.width, height: canvas.height, engineVersion: engineVersion)
+            var artwork = DiagramArtwork(language: .graph, pdf: try renderer.pdf(), svg: SVGExporter(style: style).svg(scene),
+                                         width: canvas.width, height: canvas.height, engineVersion: engineVersion)
+            let text = GraphText(font: style.font)
+            artwork.scene = DiagramScene(scene, style: style, measure: { text.measure($0).width })
+            return artwork
         } catch {
             throw DiagramError(graph: error)
         }

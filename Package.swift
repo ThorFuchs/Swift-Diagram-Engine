@@ -52,23 +52,24 @@ import PackageDescription
 // Of the engines only Swift-Composition-Graphics reads tokens itself, from the same Swift-Style-Engine.
 let apple: [Platform] = [.macOS, .iOS, .visionOS]
 
-// Charts and trees drawn natively. Their cores read a source on Linux too; on Linux
-// Swift-Chart-Graphics has no products that draw, and only a manifest read on macOS names them.
-var nativeGraphics: [Target.Dependency] = [
-    .product(name: "ChartGraphicsCore", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
-    .product(name: "ChartGraphicsStyles", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
-    .product(name: "DesignTokensCore", package: "Swift-Style-Engine", condition: .when(platforms: [.macOS, .iOS, .linux])),
-    .product(name: "GraphGraphicsCore", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS, .linux])),
+// Charts and trees drawn natively. Both make a scene and an SVG on Linux too; an artwork also needs a PDF, which
+// only Apple platforms make so far.
+let native: [Platform] = [.macOS, .iOS, .linux]
+let nativeGraphics: [Target.Dependency] = [
+    .product(name: "ChartGraphicsCore", package: "Swift-Chart-Graphics", condition: .when(platforms: native)),
+    .product(name: "ChartGraphicsStyles", package: "Swift-Chart-Graphics", condition: .when(platforms: native)),
+    .product(name: "ChartGraphicsScene", package: "Swift-Chart-Graphics", condition: .when(platforms: native)),
+    .product(name: "DesignTokensCore", package: "Swift-Style-Engine", condition: .when(platforms: native)),
+    .product(name: "GraphGraphicsCore", package: "Swift-Graph-Graphics", condition: .when(platforms: native)),
     .product(name: "GraphGraphicsPDF", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS])),
+    .product(name: "GraphGraphicsScene", package: "Swift-Graph-Graphics", condition: .when(platforms: [.macOS, .iOS])),
+    .product(name: "DiagramKitUI", package: "Swift-DiagramKit", condition: .when(platforms: [.macOS, .iOS])),
+    // Charts are measured with exact faces.
+    .product(name: "Typography", package: "Swift-Typography", condition: .when(platforms: native)),
+    .product(name: "Fonts", package: "Swift-Fonts", condition: .when(platforms: native)),
+    // Inter, about 18 MB. The rounded profile is the default of native charts.
+    .product(name: "FontPackSans", package: "Swift-Fonts", condition: .when(platforms: native)),
 ]
-#if os(macOS)
-nativeGraphics += [
-    .product(name: "ChartGraphicsSwiftUI", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS])),
-    .product(name: "ChartGraphicsExport", package: "Swift-Chart-Graphics", condition: .when(platforms: [.macOS, .iOS])),
-    // Inter, about 18 MB. Native charts draw exact faces only, and the rounded profile is their default.
-    .product(name: "FontPackSans", package: "Swift-Fonts", condition: .when(platforms: [.macOS, .iOS])),
-]
-#endif
 
 let package = Package(
     name: "Swift-Diagram-Engine",
@@ -98,10 +99,10 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The arithmetic of `DiagramPreparation`. 1.0 is the first version with pipelines.
         .package(url: "https://github.com/ThorFuchs/Swift-Pivot.git", from: "1.0.0"),
-        // 0.3.5 is the first version with `DiagramStyle.fills` and `marks`.
+        // 0.4.1 is the first version with `DiagramStyle.values` and `grid`, 0.4.0 the first with `DiagramScene`.
         // 0.3.2 and Composition 0.2 are the first versions without Swift-DesignTokens. Older ones bring a
         // second `DesignTokens` target into the graph, which SwiftPM refuses.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.3.6"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.4.1"),
         // The first versions with the notebook look.
         .package(url: "https://github.com/ThorFuchs/Swift-Mermaid.git", from: "0.5.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-ECharts.git", from: "0.4.0"),
@@ -118,14 +119,14 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Temporal-Graphics.git", from: "0.6.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Color-Graphics.git", from: "0.2.0"),
         // Typography specimens: the TypographyDiagrams adapter over Swift-Typography's glyph geometry.
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.0"),
+        // 0.4.0 is the first version with `FontStack`, which measures the charts.
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography-Graphics.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Cartography.git", from: "0.7.0"),
-        // The first version with two scales, arrows, lines at a value, a break in the axis and waterfalls with parts.
-        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.9.0"),
-        // The first version with the layouts of the twelve types that the catalogue's 1.6.0 adds.
-        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.5.0"),
+        // The first versions that lay out charts and graphs in the scene of Swift-DiagramKit.
+        .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.11.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.6.0", traits: ["DiagramScene"]),
     ],
     targets: [
         .target(name: "Diagrams", dependencies: [.product(name: "DiagramKit", package: "Swift-DiagramKit")]),

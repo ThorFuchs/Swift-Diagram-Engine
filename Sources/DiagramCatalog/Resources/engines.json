@@ -165,9 +165,9 @@
    "lifecycle": "existing-package",
    "name": "Chart Graphics",
    "package": "Swift-Chart-Graphics",
-   "realization": "Apple Swift Charts; PDF and images, no SVG",
+   "realization": "Native Swift layout and scene; SVG on every platform, PDF on Apple platforms",
    "repository": "ThorFuchs/Swift-Chart-Graphics",
-   "scope": "Quantitative charts on Apple platforms.",
+   "scope": "Quantitative charts.",
    "technicalDispatch": "linked-macos-ios"
   },
   {

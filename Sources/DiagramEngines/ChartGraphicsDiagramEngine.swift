@@ -6,14 +6,14 @@ import DesignTokensCore
 import DiagramRuntime
 import Diagrams
 import Foundation
-#if canImport(ChartGraphicsExport)
-import ChartGraphicsExport
-import ChartGraphicsSwiftUI
+#if canImport(ChartGraphicsScene) && canImport(VectorKit)
+import VectorKit
 #endif
 
 extension DiagramLanguage {
-    /// Charts drawn natively with Swift Charts: one JSON document with a
-    /// qualified selector, data, context and parameters.
+    /// Charts drawn by Swift-Chart-Graphics: one JSON document with a
+    /// qualified selector, data, context and parameters. The name is older than
+    /// the drawing, which Swift Charts has no part in any more.
     public static let swiftCharts = DiagramLanguage(id: "swift-charts")!
 }
 
@@ -30,6 +30,7 @@ extension DiagramLanguage {
 /// `annotations` are arrows with the change from one mark to another, and `valueBreak`
 /// leaves out a stretch of the value axis. `dataTable` shows the numbers at the marks,
 /// and `others` names the member that stands for several small ones; see `ChartRequest`.
+/// `interaction` has the texts for the pointer, `{"hints": [{"at": {"category": "North"}, "text": "New shop"}]}`.
 ///
 /// `parameters` and `theme` are optional. Without a `theme` the request's
 /// appearance decides, `standard` when light and `midnight` when dark, and
@@ -83,6 +84,7 @@ public struct ChartGraphicsSource: Sendable {
             let parameters = members.removeValue(forKey: "parameters") ?? [:]
             let annotations = members.removeValue(forKey: "annotations"), valueBreak = members.removeValue(forKey: "valueBreak")
             let dataTable = members.removeValue(forKey: "dataTable"), others = members.removeValue(forKey: "others")
+            let interaction = members.removeValue(forKey: "interaction")
             if let extra = members.keys.min() { throw ChartIssue(.malformed, "unknown field '\(extra)'", path: "/\(extra)") }
             guard let selector, let data, let context else {
                 throw ChartIssue(.malformed, "selector, data and context are required")
@@ -92,7 +94,7 @@ public struct ChartGraphicsSource: Sendable {
             guard try Self.qualified.get().contains(ChartContract.forward(from: selector)?.selector ?? selector) else {
                 throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified chart", path: "/selector")
             }
-            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters, annotations: annotations, valueBreak: valueBreak, dataTable: dataTable, others: others)
+            self.request = ChartRequest(selector: selector, data: data, context: context, parameters: parameters, annotations: annotations, valueBreak: valueBreak, dataTable: dataTable, others: others, interaction: interaction)
             plan = try ChartPlan(self.request)
         } catch {
             throw DiagramError(chart: error)
@@ -106,7 +108,7 @@ public struct ChartGraphicsSource: Sendable {
 }
 
 extension ChartStyle {
-    /// The colours, the font, the fills and the shape of marks of a document style. Its text size stays out, because the
+    /// The colours, the font, the fills, the shape of marks, the place of values and the grid of a document style. Its text size stays out, because the
     /// charts are laid out with the sizes of their profile.
     init(_ style: DiagramStyle) {
         func rgb(_ color: DiagramColor) -> ChartRGB {
@@ -122,6 +124,9 @@ extension ChartStyle {
             }
         }
         (radius, gap, lift, lineWidth) = (style.marks.radius, style.marks.gap, style.marks.lift, style.marks.lineWidth)
+        // Both sides write the same words, and an engine newer than the chart package may know one more.
+        values = style.values.flatMap { ValuePlacement(rawValue: $0.rawValue) }
+        grid = style.grid.flatMap { GridDensity(rawValue: $0.rawValue) }
     }
 }
 
@@ -141,123 +146,60 @@ extension DiagramError {
     }
 }
 
-#if canImport(ChartGraphicsExport)
-/// Quantitative charts through Swift-Chart-Graphics: Swift Charts and SwiftUI,
-/// drawn into a PDF page with embedded fonts. There is no SVG.
+#if canImport(ChartGraphicsScene) && canImport(VectorKit)
+/// Quantitative charts through Swift-Chart-Graphics, as SVG, as a PDF page with embedded fonts made from that SVG,
+/// and as the scene for a `DiagramSceneView` with selection (``Diagrams/DiagramArtwork/scene``).
 ///
 /// The chart has the request's `DiagramRequest.chartSize` in points, else
 /// 640 × 400, or larger if its data table needs that. A data table that has no room
 /// in a chosen size is an error that names a size with room, so a table never goes
-/// missing unnoticed. Fonts and colours come from the diagram profiles in Swift-Styles,
+/// missing unnoticed. Fonts and colours come from the diagram profiles in Swift-Style-Engine,
 /// chosen by the source's `profile` and `theme`. Without a `theme` in the source,
 /// `DiagramRequest.style` applies on top: colours, font, gradients and patterns,
-/// and the shape of marks.
-@MainActor
+/// the shape of marks, the place of values and the grid.
+///
+/// The scene alone is made on every platform, see ``ChartGraphicsSource/scene(size:)``.
 public final class ChartGraphicsDiagramEngine: DiagramEngine {
-    /// `ChartScene.rendererVersion`, which is isolated to the main actor. A test compares them.
-    nonisolated static let rendererVersion = "6"
     /// The size of a chart without `DiagramRequest.chartSize`, in points.
-    public nonisolated static let defaultSize = DiagramSize(width: 640, height: 400)
+    public nonisolated static let defaultSize = ChartGraphicsSource.defaultSize
 
-    /// Swift Charts is part of the system and its layout differs between releases, so the system version belongs to the artwork's version.
-    public nonisolated static let descriptor: DiagramEngineDescriptor = {
-        let system = ProcessInfo.processInfo.operatingSystemVersion
-        let version = "\(system.majorVersion).\(system.minorVersion).\(system.patchVersion)"
-        return DiagramEngineDescriptor(
-            language: .swiftCharts, displayName: "Swift Charts",
-            engineVersion: "chart-graphics-\(rendererVersion)+styles.\(ChartTheme.styleRevision.prefix(7))"
-                + "+\(DiagramPlatform.current.rawValue).\(version)+swift-diagram-engine.3",
-            upstreamVersion: rendererVersion, package: "Swift-Chart-Graphics", fenceNames: ["swift-charts"],
-            fileExtensions: ["chart.json"], sourceFormat: .json,
-            maximumSourceLength: ChartGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
-    }()
+    public nonisolated static let descriptor = DiagramEngineDescriptor(
+        language: .swiftCharts, displayName: "Chart Graphics",
+        engineVersion: "chart-graphics-\(DiagramScene.chartRendererVersion)+styles.\(ChartTheme.styleRevision.prefix(7))+swift-diagram-engine.4",
+        upstreamVersion: DiagramScene.chartRendererVersion, package: "Swift-Chart-Graphics", fenceNames: ["swift-charts"],
+        fileExtensions: ["chart.json"], sourceFormat: .json,
+        maximumSourceLength: ChartGraphicsSource.maximumSourceLength, supportsDarkAppearance: true)
 
     /// A registration that creates an engine.
     public nonisolated static var registration: DiagramRegistry.Registration {
         DiagramRegistry.Registration(descriptor: descriptor) { ChartGraphicsDiagramEngine() }
     }
 
-    /// Fonts and colours are resolved once per theme and style.
-    private struct Look: Hashable {
-        let profile: DiagramProfile, theme: ChartTheme.Context
-        var style: ChartStyle?
-    }
-
-    private var appearances: [Look: ChartAppearance] = [:]
-
     public init() {}
 
     public func render(_ request: DiagramRequest) async throws -> DiagramArtwork {
         try request.style?.validate()
-        let source = try await Task.detached(priority: Task.currentPriority) { try ChartGraphicsSource(request) }.value
-        try Task.checkCancellation()
-        var size = request.chartSize ?? Self.defaultSize
-        do {
-            let (first, needed) = try draw(source, size)
-            var pdf = first
-            if let needed {
-                let larger = try fitting(source, needed, from: size)
-                guard request.chartSize == nil, let larger else { throw Self.missingTable(in: size, fits: larger?.size) }
-                (pdf, size) = larger
-            }
-            return DiagramArtwork(language: request.language, pdf: pdf, svg: nil, width: size.width, height: size.height,
-                                  engineVersion: Self.descriptor.engineVersion)
-        } catch let error as CancellationError {
-            throw error
-        } catch ChartExportError.invalidFrame {
-            throw DiagramError.invalidOptions("a chart is at most \(Int(ChartExport.largestSide)) points wide and high")
-        } catch {
-            throw DiagramError(chart: error)
-        }
-    }
-
-    /// The page, and the size that a data table needs if the page has none for lack of room.
-    private func draw(_ source: ChartGraphicsSource, _ size: DiagramSize) throws -> (pdf: Data, sizeForTable: CGSize?) {
-        let scene = try ChartScene(plan: source.plan, appearance: appearance(Look(profile: source.profile, theme: source.theme, style: source.style)),
-                                   assets: ChartPictures.images(in: source.request))
-        let pdf = try ChartExport.pdf(scene, size: CGSize(width: size.width, height: size.height))
-        return (pdf, scene.log.sizeForTable)
-    }
-
-    /// The chart in a size that has room for its table. Titles and names break differently in a larger chart, so it is tried.
-    private func fitting(_ source: ChartGraphicsSource, _ needed: CGSize, from size: DiagramSize) throws -> (pdf: Data, size: DiagramSize)? {
-        var next = Self.size(for: needed, from: size)
-        for _ in 0..<4 {
+        let work = Task.detached(priority: Task.currentPriority) {
+            let source = try ChartGraphicsSource(request)
             try Task.checkCancellation()
-            guard let larger = next else { return nil }
-            let (pdf, more) = try draw(source, larger)
-            guard let more else { return (pdf, larger) }
-            next = Self.size(for: more, from: larger)
+            let (scene, fonts) = try source.drawing(size: request.chartSize)
+            try Task.checkCancellation()
+            let svg = scene.svg(idPrefix: request.idPrefix ?? "")
+            let pdf: Data
+            do { pdf = try fonts.renderer(for: scene).pdf(from: svg).data } catch { throw DiagramError.engine(String(describing: error)) }
+            var artwork = DiagramArtwork(language: request.language, pdf: pdf, svg: svg, width: scene.size.width, height: scene.size.height,
+                                         engineVersion: Self.descriptor.engineVersion)
+            artwork.scene = scene
+            return artwork
         }
-        return nil
+        return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
     }
 
-    private static func missingTable(in size: DiagramSize, fits: DiagramSize?) -> DiagramError {
-        func text(_ size: DiagramSize) -> String { String(format: "%g × %g", size.width, size.height) }
-        guard let fits else { return .invalidOptions("the data table has no room in a chart of \(text(size)) points; draw fewer marks, or leave out the table") }
-        return .invalidOptions("the data table has no room in a chart of \(text(size)) points; it fits \(text(fits)). Make the chart larger, or leave out the table")
+    public func prewarm() async {
+        await Task.detached(priority: Task.currentPriority) { _ = try? ChartFonts.shared.look(ChartFonts.Key(profile: .rounded, theme: .standard)) }.value
     }
 
-    /// `needed` in whole points. A side that is long enough stays. Nil if no chart is that large.
-    private static func size(for needed: CGSize, from size: DiagramSize) -> DiagramSize? {
-        let width = max(size.width, needed.width.rounded(.up)), height = max(size.height, needed.height.rounded(.up))
-        guard width <= ChartExport.largestSide, height <= ChartExport.largestSide, width > size.width || height > size.height else { return nil }
-        return DiagramSize(width: width, height: height)
-    }
-
-    public func prewarm() async { _ = try? appearance(Look(profile: .rounded, theme: .standard)) }
-
-    public func reset() { appearances.removeAll() }
-
-    private func appearance(_ look: Look) throws -> ChartAppearance {
-        if let known = appearances[look] { return known }
-        let theme = try ChartTheme(profile: look.profile, context: look.theme)
-        let made = try ChartAppearance(theme: look.style.map(theme.styled) ?? theme)
-        // A host that lets people change a style would otherwise keep every step of it.
-        if appearances.count >= 16 { appearances.removeAll() }
-        appearances[look] = made
-        return made
-    }
+    public func reset() { ChartFonts.shared.reset() }
 }
 #endif
 #endif

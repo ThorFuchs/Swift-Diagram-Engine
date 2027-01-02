@@ -25,7 +25,8 @@ extension Projector {
     ///
     /// The document names no engine, so this call chooses one that `support` can draw with. Engines that also draw SVG come
     /// first, because their drawing stays sharp on the web, too; within that the order of `nestedEngines` holds. An engine that can't draw
-    /// a part of the document, such as an arrow or the note about gathered members, gives way to the next one.
+    /// a part of the document, such as an arrow or the note about gathered members, gives way to the next one, and one without the
+    /// notebook look to one that has it, if the style asks for that look.
     /// Nothing is left out silently.
     ///
     /// ```swift
@@ -61,12 +62,17 @@ extension Projector {
         let drawable = routes.filter(\.rendering.isRenderable)
         guard !drawable.isEmpty else { throw NoRendererError(type: specimen.selector, routes: routes) }
         let ordered = drawable.filter { $0.delivers(.svg) } + drawable.filter { !$0.delivers(.svg) }
-        var refusal: [SelectionFinding]?
+        var refusal: [SelectionFinding]?, exact: Projection?
         for route in ordered {
             try Task.checkCancellation()
             do {
                 let projection = try await project(input, engine: route.engine)
-                if projection.othersNote == nil { return projection }
+                if projection.othersNote == nil {
+                    guard projection.leftOut.contains(where: { $0.path == "style.look" }) else { return projection }
+                    // The notebook look was asked for, so an engine that has it is better.
+                    exact = exact ?? projection
+                    continue
+                }
                 refusal = refusal ?? [SelectionFinding(
                     rule: "addition", path: "presentation.othersNote", message: "\(route.engine) can't write the note with the gathered entries.",
                     suggestion: "Remove it.")]
@@ -83,6 +89,7 @@ extension Projector {
                 throw DiagramDocumentError(findings: locations.findings(of: error) ?? [])
             }
         }
+        if let exact { return exact }
         throw DiagramDocumentError(findings: refusal ?? [])
     }
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **Native charts are drawn without Swift Charts.** They come from the scene of Swift-Chart-Graphics, as SVG and as a PDF made from it. The
+  drawing no longer depends on the version of the system. **Changed look:** columns and bars have the measures of Swift Charts on
+  macOS 27, values stand at the bars, and names at the ends of lines replace the legend.
+- **Changed choice:** a diagram document without an engine is now drawn by our own charts first, because they deliver SVG too.
+  Observable Plot, Vega-Lite and ECharts follow where a type has no native chart. A style with the notebook look goes to an engine that has it.
+- **`DiagramArtwork.scene`** holds the drawing with its elements for native charts and graphs, also through a diagram document. Show it with
+  `DiagramSceneView(scene, fonts: .catalogue)` for selection, texts at the pointer and menus. On Linux,
+  `ChartGraphicsSource.scene(size:)` gives the scene and its SVG.
+- `DiagramStyle.values` and `DiagramStyle.grid` place the values of bars and choose the grid of native charts.
+- A `swift-charts` source takes `interaction` with texts for the pointer.
+- The engine is called "Chart Graphics" in lists. Its language stays `swift-charts`.
+- Needs Swift-DiagramKit 0.4.1, Swift-Typography 0.4, Swift-Chart-Graphics 0.11 and Swift-Graph-Graphics 0.6.
+
 ## 0.17.0 — 2026-12-29
 
 - **The command line is called `dgc`**, like `jnc`, `lqc`, `mdc` and `mtc`. `diagram-engine` stays as its second name. It now follows the
