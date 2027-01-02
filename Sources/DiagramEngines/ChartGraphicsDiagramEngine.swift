@@ -148,7 +148,7 @@ extension DiagramError {
 
 #if canImport(ChartGraphicsScene) && canImport(VectorKit)
 /// Quantitative charts through Swift-Chart-Graphics, as SVG, as a PDF page with embedded fonts made from that SVG,
-/// and as the scene for a `DiagramSceneView` with selection (``Diagrams/DiagramArtwork/scene``).
+/// and as the scene for a `DiagramSceneView` with selection (`DiagramArtwork.scene`).
 ///
 /// The chart has the request's `DiagramRequest.chartSize` in points, else
 /// 640 × 400, or larger if its data table needs that. A data table that has no room
