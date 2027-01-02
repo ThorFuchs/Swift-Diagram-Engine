@@ -109,6 +109,9 @@ takes, so a change to the engine shows up here at once.
   `.composition.json`, `.temporal.json`, `.color.json`, `.map.json`) or the content (Vega-Lite's `$schema` or `mark`, Plot's
   `marks`, a composition's `profile`, ECharts' `series`, G2's `type` and
   `encode`) and can be changed in the toolbar.
+- **Select or zoom.** Native charts and graphs know their elements. On a large drawing, point at a mark for its value, click or use
+  the arrow keys to select it, and copy it from its menu. The switch in the corner shows the PDF page instead, which
+  zooms. Every other drawing is always the page.
 - **Copy and Save As.** Copy (⇧⌘C) puts the drawing on the pasteboard as PDF and
   PNG, with its SVG and source, so it pastes as vectors into Keynote, Pages or
   Preview. Save As writes PDF, SVG, PNG at three pixels per point, or the source.

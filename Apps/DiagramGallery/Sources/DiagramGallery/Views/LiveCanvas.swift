@@ -1,6 +1,9 @@
 import SwiftUI
 import SwiftHighlight
 import SwiftHighlightEditor
+import DiagramEngines
+import DiagramKitUI
+import Diagrams
 
 /// The diagram drawn live: while a new version draws, the last one stays
 /// in place; when the source doesn't draw, the engine's message floats
@@ -13,6 +16,8 @@ struct LiveCanvas: View {
     /// Its colour: white, or the background of the chosen theme.
     var paperColor: Color = .white
     @State private var shown: Drawing?
+    @State private var selection: DiagramElementID?
+    @AppStorage("canvasSelects") private var selects = true
 
     private var failure: DrawingFailure? {
         if case .failed(let failure) = store.state(key) { failure } else { nil }
@@ -22,7 +27,12 @@ struct LiveCanvas: View {
         ZStack(alignment: .bottom) {
             if let shown {
                 Page(paper: paper, color: paperColor) {
-                    PDFCanvas(pdf: shown.pdf, paper: paper, color: paperColor)
+                    if selects, let scene = shown.scene {
+                        DiagramSceneView(scene, selection: $selection, fonts: .catalogue, style: shown.style)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        PDFCanvas(pdf: shown.pdf, paper: paper, color: paperColor)
+                    }
                 }
                 .padding(20)
                 .opacity(failure == nil ? 1 : 0.35)
@@ -39,7 +49,11 @@ struct LiveCanvas: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .topTrailing) {
+            if shown?.scene != nil { modes }
+        }
         .animation(.smooth(duration: 0.25), value: failure)
+        .onChange(of: key) { selection = nil }
         .task(id: key) {
             if case .drawn(let drawing) = store.state(key) { shown = drawing; return }
             await store.load(key)
@@ -47,6 +61,23 @@ struct LiveCanvas: View {
                 withAnimation(.smooth(duration: 0.2)) { shown = drawing }
             }
         }
+    }
+}
+
+private extension LiveCanvas {
+    /// A drawing with elements can be explored or, as a PDF page, zoomed.
+    var modes: some View {
+        Picker("Pointer", selection: $selects) {
+            Label("Select", systemImage: "cursorarrow").tag(true)
+                .help("Point at a mark for its value, click to select it")
+            Label("Zoom", systemImage: "plus.magnifyingglass").tag(false)
+                .help("Zoom and scroll the drawing as a PDF page")
+        }
+        .pickerStyle(.segmented)
+        .labelStyle(.iconOnly)
+        .labelsHidden()
+        .fixedSize()
+        .padding(12)
     }
 }
 
