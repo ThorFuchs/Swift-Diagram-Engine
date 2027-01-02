@@ -35,6 +35,7 @@ struct LiveCanvas: View {
                     }
                 }
                 .padding(20)
+                .padding(.top, shown.scene == nil ? 0 : 28)
                 .opacity(failure == nil ? 1 : 0.35)
                 .blur(radius: failure == nil ? 0 : 2)
             } else if failure == nil {

@@ -24,26 +24,23 @@ struct PDFCanvas {
     }
 
     @MainActor private func update(_ view: PDFView, _ coordinator: Coordinator, dark: Bool = false) {
+        let shade = paper ? color : dark ? Color(white: 0.11) : .white
         #if os(iOS)
-        let backdrop = UIColor(paper ? color : dark ? Color(white: 0.11) : .white).cgColor
+        let backdrop = UIColor(shade).cgColor
+        #else
+        let backdrop = NSColor(shade).cgColor
+        #endif
         guard coordinator.pdf != pdf || coordinator.backdrop != backdrop else { return }
         coordinator.backdrop = backdrop
-        #else
-        guard coordinator.pdf != pdf else { return }
-        #endif
         coordinator.pdf = pdf
         let document = PDFDocument(data: pdf)
-        #if os(iOS)
         document?.delegate = coordinator
         for index in 0..<(document?.pageCount ?? 0) {
             (document?.page(at: index) as? BackedPage)?.backdrop = backdrop
         }
-        #endif
         view.document = document
-        #if os(iOS)
-        // A continuous view fits the width only and cuts off a tall drawing in the low canvas of an iPhone.
+        // A continuous view fits the width only and cuts off a tall drawing in a low canvas.
         view.displayMode = view.document?.pageCount == 1 ? .singlePage : .singlePageContinuous
-        #endif
         view.autoScales = true
         view.displaysPageBreaks = paper
     }
@@ -52,13 +49,10 @@ struct PDFCanvas {
 
     final class Coordinator: NSObject {
         var pdf: Data?
-        #if os(iOS)
         var backdrop: CGColor?
-        #endif
     }
 }
 
-#if os(iOS)
 extension PDFCanvas.Coordinator: PDFDocumentDelegate {
     nonisolated func classForPage() -> AnyClass { BackedPage.self }
 }
@@ -78,12 +72,11 @@ private final class BackedPage: PDFPage {
         super.draw(with: box, to: context)
     }
 }
-#endif
 
 #if os(macOS)
 extension PDFCanvas: NSViewRepresentable {
     func makeNSView(context: Context) -> PDFView { makeView() }
-    func updateNSView(_ view: PDFView, context: Context) { update(view, context.coordinator) }
+    func updateNSView(_ view: PDFView, context: Context) { update(view, context.coordinator, dark: context.environment.colorScheme == .dark) }
 }
 #else
 extension PDFCanvas: UIViewRepresentable {
