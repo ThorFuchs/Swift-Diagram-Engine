@@ -199,7 +199,7 @@ extension ChartFonts.Look {
         }
         guard needsSystem else { return VectorRenderer(fonts: try VectorFontSet(fonts: files, sansSerif: files.isEmpty ? nil : 0)) }
         let catalog = try FontCatalog.bundled()
-        for family in catalog.runtimeFamilies where families.contains(where: { name in catalog.entries.contains { $0.familyID == family.familyID && $0.displayName == name } }) {
+        for family in catalog.runtimeFamilies where families.contains(family.entry.displayName) {
             // Registering a file twice fails, which changes nothing.
             for face in family.faces { _ = CTFontManagerRegisterFontsForURL(try catalog.url(of: face) as CFURL, .process, nil) }
         }
