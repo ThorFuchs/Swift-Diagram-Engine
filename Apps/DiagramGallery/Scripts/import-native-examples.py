@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the gallery's examples for the native engines: Composition,
-Colour, Maps and Swift Charts.
+Colour, Maps and Chart Graphics.
 
 The native engines keep their examples in their own formats, not in an
 `Examples/Catalog/catalog.json` like the JavaScript and Rust engines. This
@@ -46,7 +46,7 @@ SOURCES = {
     "composition": {"repository": "https://github.com/ThorFuchs/Swift-Composition-Graphics", "ref": "0.11.0"},
     "color": {"repository": "https://github.com/ThorFuchs/Swift-Color-Graphics", "ref": "0.2.0"},
     "map": {"repository": "https://github.com/ThorFuchs/Swift-Cartography", "ref": "0.7.0"},
-    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "0.9.0"},
+    "charts": {"repository": "https://github.com/ThorFuchs/Swift-Chart-Graphics", "ref": "0.11.0"},
 }
 
 FAMILY_SYMBOLS = {

@@ -21,8 +21,8 @@ engines:
   lifecycle: existing-package
   technicalDispatch: linked-macos-ios
   input: Selector, data, context and parameters in the form of this catalogue’s contracts
-  realization: Apple Swift Charts; PDF and images, no SVG
-  scope: Quantitative charts on Apple platforms.
+  realization: Native Swift layout and scene; SVG on every platform, PDF on Apple platforms
+  scope: Quantitative charts.
   holds: At most three categories by colour.
 - id: graph-graphics
   name: Graph Graphics

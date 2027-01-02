@@ -71,8 +71,7 @@ public final class DiagramDocumentEngine: DiagramEngine {
         guard request.source.utf8.count <= Self.maximumSourceLength else { throw DiagramError.tooLong(limit: Self.maximumSourceLength) }
         let projection = try await projection(for: request)
         let artwork = try await engines().render(projection.request)
-        return DiagramArtwork(language: request.language, pdf: artwork.pdf, svg: artwork.svg, width: artwork.width, height: artwork.height,
-                              baseline: artwork.baseline, engineVersion: version)
+        return artwork.stamped(language: request.language, engineVersion: version)
     }
 
     /// The request to the engine that draws the document, and what the projection found.
@@ -114,6 +113,16 @@ public final class DiagramDocumentEngine: DiagramEngine {
     public func reset() {
         registry?.unload()
         projector = nil
+    }
+}
+
+extension DiagramArtwork {
+    /// The same drawing under another language or version.
+    func stamped(language: DiagramLanguage? = nil, engineVersion: String) -> DiagramArtwork {
+        var copy = DiagramArtwork(language: language ?? self.language, pdf: pdf, svg: svg, width: width, height: height, baseline: baseline,
+                                  engineVersion: engineVersion)
+        copy.scene = scene
+        return copy
     }
 }
 

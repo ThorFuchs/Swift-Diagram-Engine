@@ -300,10 +300,11 @@ run uploads them as `evidence-apple` and `evidence-linux`.
   - `swift-charts` (`*.chart.json`) draws all 135 charts of the package on
     macOS and iOS. Pictures of the image scatter come from its context.
     The source is `{selector, data, context, parameters, theme}` in the form of
-    the catalogue's contracts; unknown fields are an error. PDF only.
-    `theme` is `standard`, `editorial` or `midnight`; the request's style is not
-    applied. More than three categories in colour are an error. The engine
-    version contains the system version, because Swift Charts belongs to it.
+    the catalogue's contracts; unknown fields are an error. SVG, and a PDF made
+    from it with Swift-VectorKit. Swift Charts has no part in it: the package lays
+    the chart out in the scene of Swift-DiagramKit, which the artwork carries too.
+    `theme` is `standard`, `editorial` or `midnight`; without one the request's
+    style applies. On Linux `ChartGraphicsSource.scene(size:)` gives scene and SVG.
   - `graph` (`*.graph.json`) draws indented, tidy and radial trees and mind maps
     from rows with a parent or with a path. PDF and SVG, with the document
     style. A drawing is as large as its tree. Later releases of the

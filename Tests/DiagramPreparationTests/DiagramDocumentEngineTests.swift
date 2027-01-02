@@ -70,11 +70,19 @@ struct DiagramDocumentEngineTests {
         #expect(try #require(recorder.requests.first).source.contains("2.3"))
     }
 
-    /// Swift Charts makes no SVG, so it draws only what no other engine can.
-    @Test func theEngineWithSVGComesFirstUnlessItLeavesSomethingOut() async throws {
+    /// Our own charts come first. The notebook look is drawn by others.
+    @Test func ownChartsComeFirstUnlessTheyLeaveSomethingOut() async throws {
         let runtime = try runtime()
         _ = try await runtime.render(DiagramRequest(language: .diagram, source: Self.sales))
-        #expect(recorder.requests.last?.language.id == "observable-plot")
+        #expect(recorder.requests.last?.language == .swiftCharts)
+
+        var notebook = Self.style
+        notebook.look = .notebook
+        _ = try await runtime.render(DiagramRequest(language: .diagram, source: Self.sales, style: notebook))
+        #expect(recorder.requests.last?.language.id == "observable-plot" && recorder.requests.last?.style?.look == .notebook)
+        // Without such an engine the drawing has exact lines.
+        _ = try await self.runtime(["swift-charts"]).render(DiagramRequest(language: .diagram, source: Self.sales, style: notebook))
+        #expect(recorder.requests.last?.language == .swiftCharts)
 
         let arrow = changed(#""projection""#, #""annotations": [{"kind": "change", "from": {"region": "Nord"}, "to": {"region": "Süd"}}], "projection""#)
         _ = try await runtime.render(DiagramRequest(language: .diagram, source: arrow))

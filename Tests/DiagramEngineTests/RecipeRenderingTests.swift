@@ -374,7 +374,9 @@ struct RecipeRenderingTests {
                                              space: sRGB, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
         page.draw(with: .mediaBox, to: context)
         let bytes = try #require(context.data).assumingMemoryBound(to: UInt8.self)
-        // A pixel belongs to a colour when it is that colour, moved towards white by at most a third.
+        // A pixel belongs to a colour when it is that colour, moved towards white by at most a third, or
+        // anywhere in the gradient of native charts, whose light end is that of `Color.gradient` in SwiftUI.
+        let isNative = engine == "chart-graphics"
         let palette = try projection.style.palette.prefix(5).map { hex -> [Double] in
             let color = try #require(DiagramColor(hex: hex))
             return [color.red, color.green, color.blue].map(Double.init)
@@ -383,9 +385,10 @@ struct RecipeRenderingTests {
         for pixel in 0..<width * height {
             let channels = (0..<3).map { Double(bytes[4 * pixel + $0]) }
             for (index, color) in palette.enumerated() {
+                let light = color.map { isNative ? min(255, 0.875 * $0 + 51) : 255 }
                 let low = color.indices.min { color[$0] < color[$1] }!
-                let share = (channels[low] - color[low]) / (255 - color[low])
-                if (-0.02...0.34).contains(share), (0..<3).allSatisfy({ abs(color[$0] + (255 - color[$0]) * share - channels[$0]) <= 6 }) {
+                let share = (channels[low] - color[low]) / (light[low] - color[low])
+                if (-0.02...(isNative ? 1.05 : 0.34)).contains(share), (0..<3).allSatisfy({ abs(color[$0] + (light[$0] - color[$0]) * share - channels[$0]) <= 6 }) {
                     areas[index] += 1
                     break
                 }

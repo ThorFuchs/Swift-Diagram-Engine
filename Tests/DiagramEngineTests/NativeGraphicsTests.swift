@@ -11,8 +11,8 @@ import Foundation
 import GraphGraphicsCore
 import JSON
 import Testing
-#if canImport(ChartGraphicsSwiftUI)
-import ChartGraphicsSwiftUI
+#if canImport(VectorKit)
+import DiagramKitUI
 import PDFKit
 #endif
 
@@ -605,11 +605,43 @@ struct NativeGraphicsTests {
 
     // MARK: - Drawing
 
-    #if canImport(ChartGraphicsSwiftUI)
-    @Test func theRendererVersionIsThePackagesOwn() {
-        #expect(ChartGraphicsDiagramEngine.descriptor.upstreamVersion == ChartScene.rendererVersion)
+    /// On every platform, in the size that the engine draws.
+    @Test(arguments: specimens("chart-graphics"))
+    func laysTheCatalogueExampleOut(id: String) async throws {
+        let request = try await project(id, "chart-graphics")
+        let scene = try ChartGraphicsSource(request).scene(size: request.chartSize)
+        let size = request.chartSize ?? ChartGraphicsSource.defaultSize
+        #expect(scene.size == .init(width: size.width, height: size.height) && scene.elements.contains { $0.role == "mark" })
+        #expect(scene.svg().hasPrefix("<svg"))
     }
 
+    @Test func theDocumentStylePlacesValuesAndGrid() throws {
+        func texts(_ values: DiagramValuePlacement?, _ grid: DiagramGridDensity?) throws -> [String] {
+            var style = Self.ownStyle
+            (style.values, style.grid) = (values, grid)
+            let scene = try ChartGraphicsSource(DiagramRequest(language: .swiftCharts, source: Samples.raw["swift-charts"]!, style: style)).scene()
+            return scene.nodes.compactMap { if case .text(let text) = $0 { text.string } else { nil } }
+        }
+        #expect(try texts(.outsideEnd, .hidden).contains("18") && !texts(.outsideEnd, .hidden).contains("5"))
+        #expect(try texts(.hidden, .normal).contains("5") && !texts(.hidden, .normal).contains("18"))
+    }
+
+    @Test func aChartHasTextsForThePointer() throws {
+        let source = Samples.raw["swift-charts"]!.dropLast() + #", "interaction": {"hints": [{"at": {"category": "North"}, "text": "New shop"}]}}"#
+        let hints = try chart(String(source)).scene().elements.compactMap(\.hint)
+        #expect(hints.contains("New shop"))
+    }
+
+    /// A family that the catalogue doesn't have leaves the fonts of the profile. Characters that no font has still take their room.
+    @Test func everyFontAndCharacterFindsAPlace() throws {
+        let source = Samples.raw["swift-charts"]!.replacingOccurrences(of: "North", with: "北🙂")
+        let scene = try ChartGraphicsSource(DiagramRequest(language: .swiftCharts, source: source, style: DiagramStyle(fontFamily: "No Such Font"))).scene()
+        #expect(Set(scene.resources.fonts.values.map(\.family)) == ["Inter"])
+        let name = scene.nodes.lazy.compactMap { if case .text(let text) = $0, text.string == "北🙂" { text } else { nil } }.first
+        #expect(try #require(name).width > 1.5 * #require(name).size)
+    }
+
+    #if canImport(VectorKit)
     @Test(arguments: specimens("chart-graphics"), ["editorial", "midnight"])
     func drawsTheCatalogueExample(id: String, theme: String) async throws {
         let request = try await project(id, "chart-graphics", theme: theme)
@@ -618,8 +650,17 @@ struct NativeGraphicsTests {
         let page = try #require(PDFDocument(data: artwork.pdf)?.page(at: 0)).bounds(for: .mediaBox)
         #expect(artwork.width == size.width && artwork.height == size.height)
         #expect(abs(page.width - size.width) < 1 && abs(page.height - size.height) < 1, "the page has the declared size")
-        #expect(artwork.svg == nil)
+        #expect(artwork.svg?.contains("data-element") == true && artwork.scene?.size == .init(width: size.width, height: size.height))
         Evidence.record("native \(id) \(theme)", artwork)
+    }
+
+    /// The package draws the fonts itself; what they lack, such as Chinese and emoji, comes from the system.
+    @Test func aPDFHasTheCharactersThatOnlyTheSystemHas() async throws {
+        let source = Samples.raw["swift-charts"]!.replacingOccurrences(of: "North", with: "北京")
+        let artwork = try await DiagramRegistry.standard().render(DiagramRequest(language: .swiftCharts, source: source))
+        let document = try #require(PDFDocument(data: artwork.pdf))
+        #expect(document.string?.contains("北京") == true && document.string?.contains("South") == true)
+        Evidence.record("native system characters", artwork)
     }
 
     /// The bars have the colour of the style, and the paper has its background.

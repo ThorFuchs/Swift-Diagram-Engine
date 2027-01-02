@@ -66,7 +66,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: "Colour"
         case .typography: "Typography"
         case .map: "Maps"
-        case .charts: "Swift Charts"
+        case .charts: "Chart Graphics"
         case .trees: "Trees"
         }
     }
@@ -86,7 +86,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .color: "Swatches, palettes, contrast and theme matrices, from a JSON colour request."
         case .typography: "Pangrams, type scales, code charts and glyph anatomy of exact Swift-Fonts faces, from a JSON specimen request."
         case .map: "World, country and regional maps on Natural Earth, from a JSON map request."
-        case .charts: "Quantitative charts drawn natively with Swift Charts, from rows in a JSON document."
+        case .charts: "Quantitative charts drawn natively, from rows in a JSON document."
         case .trees: "Trees and mind maps placed natively, from rows with a parent."
         }
     }

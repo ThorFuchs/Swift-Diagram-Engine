@@ -98,8 +98,7 @@ public final class CompositionLookEngine: DiagramEngine {
     /// The drawing with the version of the descriptor, which names the engines for nested diagrams too. Every drawing has
     /// it, also one without nested diagrams, so that hosts can compare the two.
     private nonisolated func stamped(_ artwork: DiagramArtwork) -> DiagramArtwork {
-        DiagramArtwork(language: artwork.language, pdf: artwork.pdf, svg: artwork.svg, width: artwork.width, height: artwork.height,
-                       baseline: artwork.baseline, engineVersion: version)
+        artwork.stamped(engineVersion: version)
     }
 
     /// The engines for nested diagrams.
