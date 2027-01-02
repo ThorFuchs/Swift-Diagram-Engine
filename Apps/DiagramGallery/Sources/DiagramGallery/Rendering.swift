@@ -12,18 +12,28 @@ public struct Drawing: Sendable {
     public let pdf: Data
     public let svg: String?
     public let size: CGSize
+    /// The same drawing with its elements, for native charts and graphs.
+    let scene: DiagramScene?
+    /// The style it was drawn in, which decides how a selected element looks.
+    let style: DiagramStyle?
     /// How long the engine took, in milliseconds.
     public let milliseconds: Double
 
     public init(pdf: Data, svg: String?, size: CGSize, milliseconds: Double) {
+        self.init(pdf: pdf, svg: svg, size: size, scene: nil, style: nil, milliseconds: milliseconds)
+    }
+
+    private init(pdf: Data, svg: String?, size: CGSize, scene: DiagramScene?, style: DiagramStyle?, milliseconds: Double) {
         self.pdf = pdf
         self.svg = svg
         self.size = size
+        self.scene = scene
+        self.style = style
         self.milliseconds = milliseconds
     }
 
-    init(_ artwork: DiagramArtwork, milliseconds: Double) {
-        self.init(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size, milliseconds: milliseconds)
+    init(_ artwork: DiagramArtwork, style: DiagramStyle?, milliseconds: Double) {
+        self.init(pdf: artwork.pdf, svg: artwork.svg, size: artwork.size, scene: artwork.scene, style: style, milliseconds: milliseconds)
     }
 }
 
@@ -143,7 +153,7 @@ public struct DrawingFailure: Error, Sendable, Hashable, CustomStringConvertible
             let elapsed = ContinuousClock.now - start
             let milliseconds = Double(elapsed.components.seconds) * 1000
                 + Double(elapsed.components.attoseconds) / 1e15
-            return Drawing(artwork, milliseconds: milliseconds)
+            return Drawing(artwork, style: request.style, milliseconds: milliseconds)
         } catch let error as DiagramRenderError {
             throw DrawingFailure(error)
         } catch is CancellationError {

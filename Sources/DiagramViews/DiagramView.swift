@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #if canImport(SwiftUI) && canImport(CoreGraphics)
 import CoreGraphics
+import DiagramKitUI
 import Diagrams
 import DiagramRuntime
 import ImageIO
@@ -11,12 +12,22 @@ import SwiftUI
 /// The view uses the same path as every other host: a `DiagramSlot`, so a
 /// result for an older request is never shown over a newer one. While a
 /// diagram draws, or when it fails, the source stays visible.
+///
+/// With ``init(_:runtime:fonts:selection:onElementTap:)`` the marks of native charts and graphs can be selected.
 public struct DiagramView: View {
     let request: DiagramRequest
     let runtime: DiagramRuntime
+    /// Nil shows every drawing as an image.
+    private let elements: Elements?
     @State private var slot: DiagramSlot?
     @State private var phase: Phase = .drawing
     @Environment(\.displayScale) private var displayScale
+
+    private struct Elements {
+        let fonts: SceneFonts
+        let selection: Binding<DiagramElementID?>?
+        let onTap: ((DiagramElement) -> Void)?
+    }
 
     enum Phase {
         case drawing
@@ -27,6 +38,28 @@ public struct DiagramView: View {
     public init(_ request: DiagramRequest, runtime: DiagramRuntime) {
         self.request = request
         self.runtime = runtime
+        elements = nil
+    }
+
+    /// A diagram whose elements show their texts at the pointer, can be selected and copied, and are known to assistive technologies.
+    ///
+    /// That needs a drawing with a scene (`DiagramArtwork.scene`), as native charts and graphs have. Every other drawing is
+    /// an image, as with ``init(_:runtime:)``. How a selected element looks is part of the request's style,
+    /// `DiagramStyle.highlight`. For a menu of your own, show the scene in a `DiagramSceneView`.
+    ///
+    /// ```swift
+    /// DiagramView(request, runtime: runtime, fonts: .catalogue, selection: $selected) { element in open(element.id) }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - fonts: The fonts that measured the drawing. With `DiagramEngines` these are `SceneFonts.catalogue`.
+    ///   - selection: The marked element. Without a binding, nothing can be selected.
+    ///   - onElementTap: Called for a tap or click on an element, and for Return on the selected one.
+    public init(_ request: DiagramRequest, runtime: DiagramRuntime, fonts: SceneFonts, selection: Binding<DiagramElementID?>? = nil,
+                onElementTap: ((DiagramElement) -> Void)? = nil) {
+        self.request = request
+        self.runtime = runtime
+        elements = Elements(fonts: fonts, selection: selection, onTap: onElementTap)
     }
 
     public var body: some View {
@@ -38,6 +71,8 @@ public struct DiagramView: View {
         switch phase {
         case .drawing:
             source.overlay(alignment: .topTrailing) { ProgressView().controlSize(.small).padding(4) }
+        case .drawn(let artwork, _) where elements != nil && artwork.scene != nil:
+            if let elements, let scene = artwork.scene { interactive(scene, elements) }
         case .drawn(let artwork, let image?):
             Image(decorative: image, scale: displayScale)
                 .resizable()
@@ -52,6 +87,11 @@ public struct DiagramView: View {
                 source
             }
         }
+    }
+
+    @ViewBuilder private func interactive(_ scene: DiagramScene, _ elements: Elements) -> some View {
+        let view = DiagramSceneView(scene, selection: elements.selection, fonts: elements.fonts, style: request.style)
+        if let onTap = elements.onTap { view.onElementTap(onTap) } else { view }
     }
 
     private var source: some View {
@@ -78,7 +118,8 @@ public struct DiagramView: View {
     @MainActor private func show(_ result: Result<DiagramArtwork, DiagramRenderError>) {
         switch result {
         case .success(let artwork):
-            phase = .drawn(artwork, Self.image(artwork, scale: displayScale))
+            let isScene = elements != nil && artwork.scene != nil
+            phase = .drawn(artwork, isScene ? nil : Self.image(artwork, scale: displayScale))
         case .failure(let error):
             phase = .failed(error)
         }

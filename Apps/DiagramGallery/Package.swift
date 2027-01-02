@@ -25,6 +25,8 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "Swift-Diagram-Engine", path: "../.."),
+        // The view of a drawing with selection; the same range as the engine's.
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.4.1"),
         // Pictures for the Composition examples (CompositionAssets.swift); the same range as the engine's.
         .package(url: "https://github.com/ThorFuchs/Swift-Composition-Graphics.git", from: "0.7.0"),
         // The cards and names that the advisor and the type pages read; the same range as the engine's.
@@ -51,6 +53,7 @@ let package = Package(
             dependencies: [
                 "DiagramAdvisor",
                 .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
+                .product(name: "DiagramKitUI", package: "Swift-DiagramKit"),
                 .product(name: "Diagrams", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramEngines", package: "Swift-Diagram-Engine"),
                 .product(name: "DiagramRuntime", package: "Swift-Diagram-Engine"),
