@@ -33,6 +33,7 @@ resolve = load('resolve_release', 'resolve-release.py')
 native = load('native_inputs', 'native.py')
 site = load('site', 'site.py')
 check = load('check_site', 'check-site.py')
+graphs = load('symbol_graphs', '../CI/symbol-graphs.py')
 sheets, diagram_types = site.sheets, site.diagram_types
 
 
@@ -516,6 +517,19 @@ class Checks(unittest.TestCase):
     def test_chart_that_drifts_from_the_data_fails(self):
         self.put('examples/data.json', json.dumps([{**ROWS[0], 'value': 41}, *ROWS[1:]]))
         self.assertFails('[data]')
+
+
+
+class SymbolGraphTests(unittest.TestCase):
+    def test_the_program_is_extracted_under_one_name(self):
+        manifest = (Path(HERE) / '../../Package.swift').read_text()
+        self.assertEqual(manifest.count('targets: ["DiagramEngineCLI"]'), 2)
+        single = graphs.single_name(manifest)
+        self.assertEqual(single.count('targets: ["DiagramEngineCLI"]'), 1)
+        self.assertIn('.executable(name: "dgc"', single)
+        # A release before dgc has the old name only.
+        older = manifest.replace('.executable(name: "dgc", targets: ["DiagramEngineCLI"]),', '')
+        self.assertEqual(graphs.single_name(older), older)
 
 
 if __name__ == '__main__':
