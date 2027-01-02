@@ -68,6 +68,9 @@ baseline)
     hold "$source/Package.swift" Swift-Composition-Graphics 0.11.1
     hold "$source/Package.swift" Swift-Temporal-Graphics 0.6.2
     hold "$source/Package.swift" Swift-Chart-Graphics 0.9.1
+    # DiagramKit 0.4 has a SceneTile of its own, which these older releases of Composition and Temporal Graphics can't
+    # tell from theirs.
+    hold "$source/Package.swift" Swift-DiagramKit 0.4.0
     clients "$source" "$folder/baseline"
     ;;
 candidate)
