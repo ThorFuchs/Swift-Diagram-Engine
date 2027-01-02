@@ -46,11 +46,7 @@ modules+=(DiagramEngineCLI)
 
 graphs="${DOCS_APPLE_GRAPHS:-}"
 if [[ -z "$graphs" ]]; then
-    # Extension blocks: DiagramEngines and DiagramProjection extend types of other modules.
-    swift package dump-symbol-graph --minimum-access-level public --emit-extension-block-symbols \
-        >"$work/graphs.log" 2>&1 || { cat "$work/graphs.log"; exit 1; }
-    graphs="$(sed -n 's/^Files written to //p' "$work/graphs.log" | tail -1)"
-    [[ -d "$graphs" ]] || { cat "$work/graphs.log"; echo "error: no symbol graphs" >&2; exit 1; }
+    graphs="$(python3 "$repo/Scripts/CI/symbol-graphs.py" "$source_dir")"
 fi
 
 built=()

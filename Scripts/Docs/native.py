@@ -13,7 +13,7 @@ BUNDLE = Path('native')
 # Exact git objects, including the Swift snippets compiled from the README.
 SOURCE_INPUTS = ['Package.swift', 'Package.resolved', 'VERSION', 'README.md', 'Sources',
                  'Scripts/CI/doc-examples.py', 'Apps', 'Tests', 'Examples', 'Docs/Site/examples']
-TOOL_INPUTS = ['Scripts/Docs/inputs.py', 'Scripts/Docs/native.py', 'Examples',
+TOOL_INPUTS = ['Scripts/CI/symbol-graphs.py', 'Scripts/Docs/inputs.py', 'Scripts/Docs/native.py', 'Examples',
                'Docs/Site/site.json', 'Docs/Site/gallery.json', 'Docs/Site/examples']
 MODULES = ['Diagrams', 'DiagramRuntime', 'DiagramEngines', 'DiagramCatalog',
            'DiagramPreparation', 'DiagramProjection', 'DiagramViews']
@@ -36,11 +36,8 @@ def key(source, tooling, resolved):
 def export_graphs():
     # Keep only public product graphs. Relocate them on Linux for DocC's
     # --checkout-path so declaration links use the documented checkout.
-    output = subprocess.check_output(['swift', 'package', 'dump-symbol-graph',
-                                      '--minimum-access-level', 'public',
-                                      '--emit-extension-block-symbols'], cwd=SOURCE, text=True)
-    graphs = Path(next(line.removeprefix('Files written to ') for line in output.splitlines()
-                       if line.startswith('Files written to ')))
+    graphs = Path(subprocess.check_output([sys.executable, TOOLING / 'Scripts/CI/symbol-graphs.py', SOURCE],
+                                          text=True).strip())
     dest = BUNDLE / 'graphs'
     dest.mkdir()
     for name in MODULES:
