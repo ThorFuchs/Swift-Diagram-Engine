@@ -36,6 +36,32 @@ drawing at its own size as an image for the display's scale. For zooming, for
 print or for your own error design, use `DiagramSlot` from `DiagramRuntime` and
 the PDF page of the artwork.
 
+### Elements
+
+Native charts and graphs know their elements. Give the view the fonts that measured
+them, and a mark shows its text at the pointer and can be selected, by pointer or keyboard:
+
+```swift
+import DiagramEngines
+import DiagramKitUI
+import DiagramRuntime
+import DiagramViews
+import Diagrams
+import SwiftUI
+
+struct Sales: View {
+    let request: DiagramRequest
+    let runtime: DiagramRuntime
+    @State private var selected: DiagramElementID?
+
+    var body: some View {
+        DiagramView(request, runtime: runtime, fonts: .catalogue, selection: $selected)
+    }
+}
+```
+
+Other drawings stay images.
+
 ## Topics
 
 ### Views

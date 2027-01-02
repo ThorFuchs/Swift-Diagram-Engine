@@ -202,7 +202,9 @@ let package = Package(
             ]
         ),
         .target(name: "DiagramRuntime", dependencies: ["Diagrams"]),
-        .target(name: "DiagramViews", dependencies: ["DiagramRuntime"]),
+        .target(name: "DiagramViews", dependencies: [
+            "DiagramRuntime", .product(name: "DiagramKitUI", package: "Swift-DiagramKit", condition: .when(platforms: apple)),
+        ]),
         .executableTarget(
             name: "DiagramEngineCLI",
             dependencies: ["DiagramRuntime", "DiagramEngines", "DiagramPreparation", "DiagramProjection", "DiagramCatalog",

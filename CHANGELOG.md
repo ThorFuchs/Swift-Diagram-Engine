@@ -10,6 +10,8 @@
 - **`DiagramArtwork.scene`** holds the drawing with its elements for native charts and graphs, also through a diagram document. Show it with
   `DiagramSceneView(scene, fonts: .catalogue)` for selection, texts at the pointer and menus. On Linux,
   `ChartGraphicsSource.scene(size:)` gives the scene and its SVG.
+- **`DiagramView` can select.** `DiagramView(request, runtime:, fonts: .catalogue, selection: $selected)` shows native charts and graphs with
+  selection, texts at the pointer, a menu that copies, and one element for each mark for VoiceOver. Without `fonts` it draws an image as before.
 - `DiagramStyle.values` and `DiagramStyle.grid` place the values of bars and choose the grid of native charts.
 - A `swift-charts` source takes `interaction` with texts for the pointer.
 - The engine is called "Chart Graphics" in lists. Its language stays `swift-charts`.
